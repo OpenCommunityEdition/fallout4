@@ -19,6 +19,7 @@ class __declspec(dllexport) BGSLoadFormBuffer;
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -209,6 +210,7 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, BSPointerHandle<Acto
 template void BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<SaveForm, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<SaveForm, 8>::Swap(SaveForm *, SaveForm *);
 template BSTArrayConstIterator<BGSLoadFormData *> BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BGSLoadFormData *> BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator>::end() const;
 

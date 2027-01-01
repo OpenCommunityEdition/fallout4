@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMultiBoundRoom.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSMultiBoundRoom;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiCullingProcess;
+#endif
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsmultibound.h"
@@ -13,6 +16,9 @@ class __declspec(dllexport) BSMultiBoundRoom;
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicullingprocess.h"
+#endif
 
 template BSTArray<BSLight *, BSTArrayHeapAllocator>::BSTArray();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::NiTListBase();

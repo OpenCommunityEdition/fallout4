@@ -250,13 +250,44 @@ void CombatInventoryItemSlot::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&Slot.usRequiredSlots, 2);
 }
 
+void CombatInventoryItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::SaveGame(apSaveGameBuffer);
+    Item.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fScore, sizeof(fScore), 0);
+    Slot.SaveGame(apSaveGameBuffer);
+    Flags.SaveGame(apSaveGameBuffer);
+}
+
+void CombatInventoryItem::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::LoadGame(apLoadGameBuffer);
+    Item.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&fScore, sizeof(fScore));
+    Slot.LoadGame(apLoadGameBuffer);
+    Flags.LoadGame(apLoadGameBuffer);
+}
+
 void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatInventoryItem::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveFormID(pSecondaryItem, 0);
 }
 
+void CombatInventoryItemComposite::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatInventoryItem::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadFormID(pSecondaryItem);
+}
+
 float CombatInventoryItemMelee::GetEquipRange() const {
     return fCombatInventoryMeleeEquipRange.uValue.f + fMaxRange;
+}
+
+void CombatInventoryItemMelee::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatInventoryItem::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fMaxRange, sizeof(fMaxRange), 0);
+}
+
+void CombatInventoryItemMelee::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatInventoryItem::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&fMaxRange, sizeof(fMaxRange));
 }
 
 TESAmmo *CombatInventoryItemRanged::QAmmo() const {
@@ -285,8 +316,28 @@ float CombatInventoryItemShield::GetEquipRange() const {
     return fCombatInventoryShieldEquipRange.uValue.f + fMaxRange;
 }
 
+void CombatInventoryItemShield::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatInventoryItem::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fMaxRange, sizeof(fMaxRange), 0);
+}
+
+void CombatInventoryItemShield::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatInventoryItem::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&fMaxRange, sizeof(fMaxRange));
+}
+
 float CombatInventoryItemTorch::GetEquipRange() const {
     return fCombatInventoryTorchEquipRange.uValue.f + fMaxRange;
+}
+
+void CombatInventoryItemTorch::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatInventoryItem::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fMaxRange, sizeof(fMaxRange), 0);
+}
+
+void CombatInventoryItemTorch::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatInventoryItem::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&fMaxRange, sizeof(fMaxRange));
 }
 
 CombatInventoryItem::TYPE CombatInventoryItemMagic::GetEquipType(unsigned int auiSlotIndex) const {

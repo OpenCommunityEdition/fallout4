@@ -486,23 +486,6 @@ uint32_t MissingFormVisitor::lambda_9fa51917_op_call(TESForm* form)
 }
 }   // namespace f4m_140203df0
 
-// @f4 0x140203e80
-// <lambda_06d9d0e3509f7160d8315866fce3036d>::operator()   workshop.cpp:3976
-namespace f4m_140203e90 {
-uint64_t Workshop_ExtraData_RemoveConnection(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
-
-uint32_t lambda_06d9d0e3_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return 1;
-    }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    Workshop_ExtraData_RemoveConnection(value2, value1, arg2, 0, 1);
-    return 1;
-}
-}   // namespace f4m_140203e90
-
 // @f4 0x140203eb0
 // SoundUtils::PlaySound   workshop.cpp:4097
 namespace f4m_140203ec0 {

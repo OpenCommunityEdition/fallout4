@@ -6,12 +6,14 @@ class __declspec(dllexport) hkMemoryTrack;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/io/writer/array/hkarraystreamwriter.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<unsigned char *>(unsigned char **, int, unsigned char *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<unsigned char *>(unsigned char **, int, hkTrait::TraitBool<1>);
 template unsigned char * hkAllocateChunk<unsigned char>(int, int);

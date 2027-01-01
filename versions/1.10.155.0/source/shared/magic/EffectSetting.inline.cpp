@@ -10,6 +10,7 @@ class __declspec(dllexport) BGSDualCastData;
 class __declspec(dllexport) BGSReferenceEffect;
 class __declspec(dllexport) BGSDamageType;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"

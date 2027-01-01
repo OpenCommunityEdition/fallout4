@@ -1,12 +1,28 @@
+#include "bshavok/bhkworld.h"
 #include "game/misc/seendata.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "shared/extradata/extradatacell.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/havok/cellhfcollision.h"
 #include "shared/regions/tesregion.h"
 #include "shared/regions/tesregionlist.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
 #include "shared/tesforms/gameplay/bgsmusictype.h"
 #include "shared/tesforms/world/bgsgodrays.h"
 #include "shared/tesforms/world/tesimagespace.h"
+
+ExtraCell3D::ExtraCell3D(NiNode *apRoot) : BSExtraData(2), spCellNode(apRoot) {}
+
+ExtraCell3D::~ExtraCell3D() {}
+
+ExtraHavok::ExtraHavok(bhkWorld *apWorld) : BSExtraData(1), spWorld(apWorld) {}
+
+ExtraHavok::ExtraHavok(CellHfCollision *apWorld) : BSExtraData(1), spCellHfCollision(apWorld) {}
+
+ExtraHavok::~ExtraHavok() {
+    spCellHfCollision = 0;
+    spWorld = 0;
+}
 
 ExtraRegionList::ExtraRegionList(TESRegionList *apList) : BSExtraData(4), pList(apList) {}
 

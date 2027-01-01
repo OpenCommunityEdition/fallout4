@@ -1,14 +1,32 @@
+#include <float.h>
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingfacetarget.h"
+#include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/imovementsetpathfollowing.h"
 #include "bspathfinding/ipathfolloweraction.h"
 #include "bspathfinding/ipathfollowerstate.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
+#include "bspathfinding/movementagentpathfollowerstandard.local.h"
+#include "bspathfinding/movementhandleragentupdatedata.h"
+#include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementmessage.h"
+#include "bspathfinding/movementplannerupdatedata.h"
+#include "bspathfinding/movementtweeneragentoutputdata.h"
+#include "bspathfinding/pathfollowerstatefollowtoparameter.h"
+#include "bspathfinding/pathfollowerstatekeeplastdirection.h"
 #include "bspathfinding/pathfollowerstateshortcut.h"
+#include "bspathfinding/pathfollowerstateturntoangle.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -114,9 +132,66 @@ bool IPathFollowerAction::Init(const PathFollowerStateUpdateData &arPathFollower
     return false;
 }
 
+void MovementAgentPathFollowerStandard::UnregisterWithController() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(IMovementQueryPathFollowing::TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementSetPathFollowing::TypeString);
+        pRegisterInterface = 0;
+    }
+}
+
+const BSFixedString &MovementAgentPathFollowerStandard::GetAgentType() const {
+    static BSFixedString typeString("Path Follower");
+    return typeString;
+}
+
+const BSFixedString &MovementAgentPathFollowerStandard::QClassAgentType() {
+    static BSFixedString typeString("Path Follower");
+    return typeString;
+}
+
+unsigned char MovementAgentPathFollowerStandard::GetAgentSaveType() const {
+    return 13;
+}
+
+unsigned char MovementAgentPathFollowerStandard::QClassAgentSaveType() {
+    return 13;
+}
+
+void MovementAgentPathFollowerStandard::StartLoadedPathCompleteState() {
+    KeepLastDirectionState.Init(LastMovementEuler, spRequest->QGoal().QNormalizedSpeedAtGoal(), StoppedMovingFunctor);
+    pCurrentState = &KeepLastDirectionState;
+    eState = LOADED_PATH_COMPLETE;
+}
+
+void MovementAgentPathFollowerStandard::StartWaitingForFullStopState() {
+    KeepLastDirectionState.Init(LastMovementEuler, 0.0f, StoppedMovingFunctor);
+    pCurrentState = &KeepLastDirectionState;
+    eState = WAITING_FOR_FULL_STOP;
+}
+
+void MovementAgentPathFollowerStandard::StartRotatingTowardsGoal() {
+    BSPathingFaceTarget kPathingFaceTarget;
+    kPathingFaceTarget.eType = BSPathingFaceTarget::FACE_TARGET_NONE;
+    kPathingFaceTarget.Point = NiPoint3::INFINITY_POINT3;
+    kPathingFaceTarget.fAngle = 0.0f;
+    kPathingFaceTarget.fAngleToleranceCCW = FLT_MAX;
+    kPathingFaceTarget.fAngleToleranceCW = FLT_MAX;
+    GetCurrentGoalFaceTarget(kPathingFaceTarget);
+    TurnToAngleState.Init(kPathingFaceTarget);
+    pCurrentState = &TurnToAngleState;
+    eState = ROTATE_AFTER_MOVING;
+}
+
 void MovementAgentPathFollowerStandard::StartShortcut() {
     eState = DOING_SHORTCUT;
     pCurrentState = &ShortcutState;
+}
+
+void MovementAgentPathFollowerStandard::StartMovingOnPathAfterRotation() {
+    eState = eState == ROTATE_WHILE_MOVING_FIRST_HALF ? FOLLOWING_PATH_FIRST_HALF : FOLLOWING_PATH_SECOND_HALF;
+    FollowPathToParameterState.Init();
+    pCurrentState = &FollowPathToParameterState;
 }
 
 void MovementAgentPathFollowerStandard::StartPathCompleteState() {
@@ -124,10 +199,49 @@ void MovementAgentPathFollowerStandard::StartPathCompleteState() {
     pCurrentState = 0;
 }
 
+void MovementAgentPathFollowerStandard::StartPathInterruptedState() {
+    KeepLastDirectionState.Init(LastMovementEuler, 0.0f, StoppedMovingFunctor);
+    pCurrentState = &KeepLastDirectionState;
+    eState = PATH_INTERRUPTED;
+}
+
+void MovementAgentPathFollowerStandard::StartWaitForPathUpdateState() {
+    KeepLastDirectionState.Init(LastMovementEuler, 0.0f, StoppedMovingFunctor);
+    pCurrentState = &KeepLastDirectionState;
+    eState = WAITING_FOR_PATH_UPDATE;
+}
+
 void MovementAgentPathFollowerStandard::StartWaitingToPlayStartIdle() {
     eState = WAITING_TO_PLAY_PATH_START_IDLE;
     pCurrentState = 0;
 }
+
+void MovementAgentPathFollowerStandard::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
+
+const BSFixedString &MovementAgentPathFollowerStandard::GetTweenerAgentType() const {
+    return GetAgentType();
+}
+
+void MovementAgentPathFollowerStandard::Update(const MovementHandlerOutputDataSmallDelta &arMovementHandlerOutputDataSmallDelta,
+                                               MovementTweenerAgentOutputData &arMovementTweenerAgentOutputData) {
+    arMovementTweenerAgentOutputData = TweenerOutput;
+}
+
+float MovementAgentPathFollowerStandard::QCurrentPathParameter() const {
+    return fLastParameter;
+}
+
+namespace {
+
+CheckEndReachedFunctorMapper::~CheckEndReachedFunctorMapper() {}
+
+const ICheckEndReachedFunctor *CheckEndReachedFunctorMapper::GetCheckEndReachedFunctorFromIndex(unsigned int auiIndex) const {
+    if (auiIndex < FunctorsA.QSize())
+        return FunctorsA[auiIndex];
+    return 0;
+}
+
+}  // namespace
 
 bool MovementAgentPathFollowerStandard::IsReadyToPlayStartIdle() const {
     return eCannedTurnState == ALLOW_CANNED_TURNS;
@@ -141,16 +255,50 @@ void MovementAgentPathFollowerStandard::PlayActionAtCurrentGoal(const PathFollow
     PlayActionAtNode(arUpdateData, spPath->GetNodeCount() - 1);
 }
 
+void MovementAgentPathFollowerStandard::OnPlayIdleResult(unsigned int aIdleFormID, bool abResult) {
+    PlayIdleState.OnPlayIdleResult(aIdleFormID, abResult);
+}
+
+const BSFixedString &MovementAgentPathFollowerStandard::GetHandlerAgentType() const {
+    return GetAgentType();
+}
+
+const BSFixedString &MovementAgentPathFollowerStandard::GetPlannerAgentType() const {
+    return GetAgentType();
+}
+
+const BSFixedString &MovementAgentPathFollowerStandard::GetPathManagerAgentType() const {
+    return GetAgentType();
+}
+
+void MovementAgentPathFollowerStandard::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}
+
+void MovementAgentPathFollowerStandard::RecalculateNextActionNode(float aParameter) {
+    if (spPath->GetNodeCount() != 0) {
+        uiNextNodeWithAction = static_cast<unsigned int>(static_cast<__int64>(aParameter));
+        SetNextActionParameter();
+        fNextActionSpeed = spPath && uiNextNodeWithAction < spPath->GetNodeCount() - 1 ? spRequest->QDefaultParameters()->GetMaxSpeed() :
+            GetCurrentNormalizedSpeedAtGoal();
+        bNextActionNormalized = true;
+    }
+}
+
+CheckParameterReachedFunctor::CheckParameterReachedFunctor() : fParameter(0.0f) {}
+
 CheckParameterReachedFunctor::~CheckParameterReachedFunctor() {}
 
 void CheckParameterReachedFunctor::SetParameter(float afParameter) {
     fParameter = afParameter;
 }
 
+CheckGoalReachedFunctor::CheckGoalReachedFunctor() : fPointOnRadiusParameter(0.0f) {}
+
 CheckGoalReachedFunctor::~CheckGoalReachedFunctor() {}
 
 void CheckGoalReachedFunctor::SetPointOnRadiusParameter(float afPointOnRadiusParameter) {
     fPointOnRadiusParameter = afPointOnRadiusParameter;
 }
+
+CheckStoppedMovingFunctor::CheckStoppedMovingFunctor() {}
 
 CheckStoppedMovingFunctor::~CheckStoppedMovingFunctor() {}

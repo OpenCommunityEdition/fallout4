@@ -1,4 +1,13 @@
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h"
+#include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree3d.h"
+#include "havok/geometry/collide/datastructures/planar/csg/hkcdplanarcsgoperand.h"
 #include "havok/geometry/collide/datastructures/planar/csg/hkcdplanarcsgoperand.local.h"
+#include "havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h"
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
+#include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 
 namespace hkcdOperandImpl {
 
@@ -7,3 +16,38 @@ bool SrcPoly::less(const SrcPoly &arSrcPoly, const SrcPoly &arSrcPoly2) {
 }
 
 }  // namespace hkcdOperandImpl
+
+hkcdPlanarCsgOperand::hkcdPlanarCsgOperand() {}
+
+hkcdPlanarCsgOperand::GeomSource::GeomSource() {
+    m_geometry = 0;
+    m_materialOffset = 0;
+    m_numMaterialIds = 0;
+    m_flipPolygons = 0;
+}
+
+hkcdPlanarCsgOperand::GeomSource::GeomSource(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_geometry(aFinishLoadedObjectFlag) {}
+
+hkcdPlanarCsgOperand::GeomSource::~GeomSource() {}
+
+const hkcdPlanarGeometryPlanesCollection *hkcdPlanarCsgOperand::getPlanesCollection() const {
+    if (m_solid)
+        return m_solid->getPlanesCollection();
+    if (!m_geometry) {
+        if (m_regions)
+            return m_regions->getGeometry()->getPlanesCollection();
+        return 0;
+    }
+    return m_geometry->getPlanesCollection();
+}
+
+void hkcdPlanarCsgOperand::collectUsedPlaneIds(hkBitField &arBitField) const {
+    if (m_geometry)
+        m_geometry->collectUsedPlaneIds(arBitField);
+    if (m_danglingGeometry)
+        m_danglingGeometry->collectUsedPlaneIds(arBitField);
+    if (m_solid)
+        m_solid->collectUsedPlaneIds(arBitField);
+    if (m_regions)
+        m_regions->getGeometry()->collectUsedPlaneIds(arBitField);
+}

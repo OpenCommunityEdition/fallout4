@@ -21,6 +21,8 @@ ErrorLogger::PerThreadErrorCounts::PerThreadErrorCounts() : uiFatalCount(0), uiE
 
 ErrorLogger::ErrorLogger(const char *asLogName) : sLogName(asLogName) {}
 
+ErrorLogger::~ErrorLogger() {}
+
 ErrorLogger::TotalFatalFunctor::TotalFatalFunctor() : uiTotal(0) {}
 
 BSContainer::ForEachResult ErrorLogger::TotalFatalFunctor::operator()(unsigned int auiValue,

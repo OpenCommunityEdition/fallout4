@@ -25,7 +25,6 @@
 "?DAT_1438cc980@f4m_141b95610@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b95610@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?DeepCopyStream_SaveHeader@f4m_141b95e10@@YA_K_K@Z": "?SaveHeader@DeepCopyStream@?A0x3f176177@@EEAAXXZ",
 "?DeepCopyStream_ctor@f4m_141b95470@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0DeepCopyStream@?A0x3f176177@@QEAA@XZ",
 "?GenerateCRC@BSCRC32@f4m_141b94c30@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?GenerateCRC@BSCRC32@f4m_141b94ce0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",

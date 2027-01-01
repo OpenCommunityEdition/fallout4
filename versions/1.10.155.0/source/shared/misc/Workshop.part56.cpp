@@ -345,68 +345,6 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
 }
 }   // namespace f4m_14020a3a0
 
-// @f4 0x1402100e0
-// Workshop::IsMovingItem   workshop.cpp:6300
-namespace f4m_1402100f0 {
-extern "C" uint8_t Workshop_bEnabled;
-extern "C" uint32_t BSUntypedPointerHandle_hNull;
-extern "C" uint32_t Workshop_hPlacementItem;
-extern "C" bool Workshop_IsWorkshopItem();
-extern "C" uint32_t* TESObjectREFR_GetHandle(void* self, void* out);
-extern "C" bool Workshop_IsMovingStackedItem(void* self);
-
-extern "C" bool Workshop_IsMovingItem(void* self)
-{
-    uint32_t tmp;
-    if (Workshop_bEnabled == 0) {
-        goto fail;
-    }
-    if (!Workshop_IsWorkshopItem()) {
-        goto fail;
-    }
-    if (Workshop_hPlacementItem == BSUntypedPointerHandle_hNull) {
-        goto fail;
-    }
-    {
-        uint32_t* p = TESObjectREFR_GetHandle(self, &tmp);
-        if (*p != Workshop_hPlacementItem) {
-            if (!Workshop_IsMovingStackedItem(self)) {
-                goto fail;
-            }
-        }
-    }
-    return true;
-fail:
-    return false;
-}
-}   // namespace f4m_1402100f0
-
-// @f4 0x140210150
-// Workshop::IsInteractionBlocked   workshop.cpp:6320
-namespace f4m_140210160 {
-struct Interface
-{
-    virtual void unknown000();
-    virtual bool unknown008(void* pointer, uint32_t value);
-};
-
-struct Object
-{
-    uint8_t unknown000[0x50];
-    Interface unknown050;
-};
-
-extern void* DAT_1458e0800;
-
-bool Workshop_IsInteractionBlocked(Object* object)
-{
-    void* pointer = DAT_1458e0800;
-    if (pointer != NULL && object->unknown050.unknown008(pointer, 0))
-        return true;
-    return false;
-}
-}   // namespace f4m_140210160
-
 // @f4 0x140210190
 // Workshop::HasEnoughBeds   workshop.cpp:6330
 namespace f4m_1402101a0 {
@@ -624,19 +562,6 @@ void HandleTurretLifeStateChange(TESObjectREFR &arTurret) {
 }
 } // namespace Workshop
 }   // namespace f4m_140210240
-
-// @f4 0x140210740
-// Workshop::SetSnapInfo   workshop.cpp:6486
-namespace f4m_140210750 {
-extern uint32_t Workshop_hSnappedReference;
-uint32_t* TESObjectREFR_GetHandle(void*, void*);
-
-void Workshop_SetSnapInfo(void* a, void* b, void* c)
-{
-    uint32_t d;
-    Workshop_hSnappedReference = *TESObjectREFR_GetHandle(a, &d);
-}
-}   // namespace f4m_140210750
 
 // @f4 0x140210790
 // Workshop::GetPlayerInPlayableArea   workshop.cpp:6509

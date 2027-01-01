@@ -33,7 +33,6 @@
 "?TESActorBaseData_LoadGame@f4m_1405a2ac0@@YAXPEAXPEAUSourceFile1405a2ac0@1@@Z": "?LoadGame@TESActorBaseData@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESActorBaseData_SaveGame@f4m_1405a2a40@@YA_K_K0@Z": "?SaveGame@TESActorBaseData@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?TESActorBase_GetActorValue@ActorValueOwner1405a25d0@f4m_1405a25d0@@QEAAMPEAUActorValueInfo1405a25d0@2@@Z": "?GetActorValue@TESActorBase@@UEBAMAEBVActorValueInfo@@@Z",
-"?TESActorBase_GetIsPlayerOwner@FUN_1405a2830_Inner@f4m_1405a2830@@QEBA_NXZ": "?GetIsPlayerOwner@TESActorBase@@UEBA_NXZ",
 "?TESActorBase_IsAutoCalc@FUN_1405a2580_Form@f4m_1405a2580@@QEBA_NXZ": "?IsAutoCalc@TESActorBase@@UEBA_NXZ",
 "?TESActorBase_LoadGame@f4m_1405a2ac0@@YAXPEAULoadedForm1405a2ac0@1@PEAUSourceFile1405a2ac0@1@@Z": "?LoadGame@TESActorBase@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESActorBase_Reset3DForLoadedActors@f4m_1405a2b90@@YAXPEAX_N@Z": "?Reset3DForLoadedActors@TESActorBase@@QEAAXE@Z",

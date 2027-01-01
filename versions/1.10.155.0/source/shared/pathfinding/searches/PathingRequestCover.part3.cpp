@@ -321,30 +321,6 @@ uint64_t PathingCoverLocation_ctor_3(uint64_t arg1, uint64_t arg2, uint64_t arg3
 }
 }   // namespace f4m_140791110
 
-// @f4 0x1407911a0
-// PathingCoverLocation::PathingCoverLocation   pathingrequestcover.cpp:69
-namespace f4m_1407911b0 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-void BSPathingLocation_ctor_2(void* apThis);
-extern void* DAT_142cff6b0[];
-
-Object* PathingCoverLocation_ctor_4(Object* apThis)
-{
-	BSPathingLocation_ctor_2(&apThis->k8);
-	apThis->pVtable = DAT_142cff6b0;
-	return apThis;
-}
-}   // namespace f4m_1407911b0
-
 // @f4 0x1407911d0
 // PathingCoverLocation::Read   pathingrequestcover.cpp:272
 namespace f4m_1407911e0 {
@@ -492,34 +468,6 @@ void PathingCoverLocation_Write(Object* apThis, Arg1* apArg1)
 	apArg1->V8(apThis->u62);
 }
 }   // namespace f4m_1407912f0
-
-// @f4 0x1407913f0
-// PathingCoverLocation::SetCoverData   pathingrequestcover.cpp:185
-namespace f4m_140791400 {
-struct FilterParams_140791400
-{
-    uint8_t unk00[0x5c];
-    uint8_t value;          
-    uint8_t atLeastMin;     
-    uint8_t aboveMax;       
-    uint8_t flag5f;          
-    uint8_t flag60;          
-    uint8_t flag61;          
-    uint8_t flag62;          
-};
-
-void PathingCoverLocation_SetCoverData(FilterParams_140791400* params, uint16_t value, uint16_t minValue, uint16_t maxValue,
-                   uint8_t flag5f, uint8_t flag60, uint8_t flag61)
-{
-    params->value = (uint8_t)value;
-    params->flag62 = 0;
-    params->atLeastMin = value >= minValue;
-    params->aboveMax = value > maxValue;
-    params->flag5f = flag5f;
-    params->flag60 = flag60;
-    params->flag61 = flag61;
-}
-}   // namespace f4m_140791400
 
 // @f4 0x140791430
 // PathingCoverLocation::operator=   pathingrequestcover.cpp:158

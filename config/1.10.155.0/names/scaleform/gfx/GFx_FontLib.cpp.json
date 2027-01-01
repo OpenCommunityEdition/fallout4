@@ -29,14 +29,12 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "3": {
-"?AddRef@Resource@GFx@Scaleform@f4m_1422e9890@@QEAAXXZ": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
 "?DAT_142d274a0@f4m_1422e97d0@@3PAEA": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142eb8ff8@f4m_1422e8780@@3PAEA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142eb8ff8@f4m_1422e8a20@@3PEAXEA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142ee8500@f4m_1422e8780@@3PAEA": "??_7FontLib@GFx@Scaleform@@6B@",
 "?DAT_142ee8500@f4m_1422e8a20@@3PEAXEA": "??_7FontLib@GFx@Scaleform@@6B@",
 "?DAT_142ee8510@f4m_1422e97d0@@3PAEA": "??_7DefaultFontLibNameState@GFx@Scaleform@@6B@",
-"?FontLib_FontResult_dtor@f4m_1422e8860@@YAXPEAUObject_1422e8860@1@@Z": "??1FontResult@FontLib@GFx@Scaleform@@QEAA@XZ",
 "?GFx_FontLibImpl_ctor@f4m_1422e85d0@@YAPEAUFontLibStub@1@PEAU21@@Z": "??0FontLibImpl@GFx@Scaleform@@QEAA@XZ",
 "?GFx_FontLibImpl_dtor@f4m_1422e8780@@YAXPEAX@Z": "??1FontLibImpl@GFx@Scaleform@@QEAA@XZ",
 "?GFx_FontLibImpl_dtor@f4m_1422e87e0@@YAXPEAUObject@1@@Z": "??1FontLibImpl@GFx@Scaleform@@QEAA@XZ",
@@ -49,12 +47,10 @@
 "?GFx_FontLib_scalar_deleting_destructor@f4m_1422e8a20@@YAPEAUState_1422e8a20@1@PEAU21@H@Z": "??_EFontLib@GFx@Scaleform@@UEAAPEAXI@Z",
 "?GFx_Resource_AddRef@f4m_1422e8ae0@@YAX_K@Z": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
 "?GFx_Resource_Release@f4m_1422e87e0@@YAXPEAX@Z": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
-"?GFx_Resource_Release@f4m_1422e8860@@YAXPEAX@Z": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
 "?GFx_Resource_Release@f4m_1422e8ae0@@YAX_K@Z": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
 "?GFx_StateBag_GetDefaultFontLibName@f4m_1422e91c0@@YAPEAXPEAUInterface1422e91c0_1422e91c0@1@@Z": "?GetDefaultFontLibName@StateBag@GFx@Scaleform@@QEBAPEBDXZ",
 "?GFx_StateBag_SetDefaultFontLibName@f4m_1422e97d0@@YAXPEAE0@Z": "?SetDefaultFontLibName@StateBag@GFx@Scaleform@@QEAAXPEBD@Z",
 "?MovieDataDef_LoadTaskData_WaitForLoadFinish@f4m_1422e94e0@@YAXPEAX@Z": "?WaitForLoadFinish@LoadTaskData@MovieDataDef@GFx@Scaleform@@QEAAXXZ",
-"?Release@Resource@GFx@Scaleform@f4m_1422e9890@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
 "?Render_Matrix3x4_Identity@f4m_142b243a0@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Scaleform_ArrayDataBase_ResizeNoConstruct@f4m_1422e8ae0@@YAX_K00@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$Ptr@VMovieDataDef@GFx@Scaleform@@@Scaleform@@U?$AllocatorGH@V?$Ptr@VMovieDataDef@GFx@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
 "?Scaleform_HashSetBase_Set@f4m_1422e94e0@@YAXPEAX00@Z": "??$Set@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@@?$HashSetBase@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@V?$FixedSizeHash@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@@2@V32@U?$AllocatorGH@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@$01@2@V?$HashsetCachedEntry@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@V?$FixedSizeHash@V?$Ptr@VFont@Render@Scaleform@@@Scaleform@@@2@@2@@Scaleform@@QEAAXPEAXAEBV?$Ptr@VFont@Render@Scaleform@@@1@@Z",
@@ -69,7 +65,6 @@
 "?Scaleform_RefCountImpl_Release@f4m_1422e97d0@@YAXPEAE@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_StringLH_ctor@f4m_1422e97d0@@YAPEAEPEAE@Z": "??0StringLH@Scaleform@@QEAA@XZ",
 "?Scaleform_String_op_assign_2@f4m_1422e97d0@@YAXPEAE0@Z": "??4String@Scaleform@@QEAAXPEBD@Z",
-"?SetResult@FontResult@FontLib@GFx@Scaleform@f4m_1422e9890@@QEAAXPEAVMovieDef@345@PEAVFontResource@345@@Z": "?SetResult@FontResult@FontLib@GFx@Scaleform@@AEAAXPEAVMovieDef@34@PEAVFontResource@34@@Z",
 "?init_Identity@f4m_142b243a0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "Scaleform_String_ctor_2": "??0String@Scaleform@@QEAA@XZ"
 }

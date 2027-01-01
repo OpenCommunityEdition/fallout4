@@ -444,65 +444,6 @@ bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectileView* projectile)
 }
 }   // namespace f4m_140fa5700
 
-// @f4 0x140fa5850
-// BeamProjectile::FindBeamLength   beamprojectile.cpp:458
-namespace f4m_140fa5860 {
-extern uint32_t DAT_145ad6c48;
-extern void FindBeamLength_5_destroy_stbeamEnd();
-
-void BSFixedString_ctor(void*, const char*);
-int atexit_f(void (*func)());
-
-class NiAVObject;
-extern BSFixedString stbeamEnd_f;
-
-class BeamProjectileBase
-{
-public:
-    virtual NiAVObject* GetModel();
-};
-
-class BeamProjectile : public BeamProjectileBase
-{
-protected:
-    float FindBeamLength(NiAVObject* obj);
-private:
-    uint8_t pad08[0x370];
-public:
-    float fBaseModelLength;
-};
-
-struct GetModelVTable {
-    char pad[0x460];
-    NiAVObject* (*pfnGetModel)(BeamProjectile*);
-};
-
-struct BSUtilities {
-    static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool arg3, bool arg4);
-};
-
-// src: PC_PDB_2019 0x140fa5860
-float BeamProjectile::FindBeamLength(NiAVObject* __formal)
-{
-    float length = fBaseModelLength;
-    if (!(length > 0.0f)) {
-        if (!(DAT_145ad6c48 & 1)) {
-            DAT_145ad6c48 |= 1;
-            BSFixedString_ctor(&stbeamEnd_f, "BeamEnd");
-            atexit_f(FindBeamLength_5_destroy_stbeamEnd);
-        }
-        GetModelVTable* vt = *(GetModelVTable**)this;
-        NiAVObject* model = vt->pfnGetModel(this);
-        NiAVObject* beamEnd = BSUtilities::GetObjectByName(model, stbeamEnd_f, true, true);
-        if (beamEnd) {
-            length = *(float*)((uint8_t*)beamEnd + 0x64);
-            fBaseModelLength = length;
-        }
-    }
-    return length;
-}
-}   // namespace f4m_140fa5860
-
 // @f4 0x140fa5910
 // <lambda_bd5d6023ff084703540c4faf4a29a6ca>::operator()   beamprojectile.cpp:147
 namespace f4m_140fa5920 {
@@ -1292,14 +1233,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142be8450
-
-// @f4 0x142be8490
-// `BeamProjectile::FindBeamLength'::`5'::`dynamic atexit destructor for 'stbeamEnd''
-namespace f4m_142be84a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char stbeamEnd_f;
-void BSFixedString_dtor(void *object);
-
-void FindBeamLength_5_destroy_stbeamEnd_2() { BSFixedString_dtor(&stbeamEnd_f); }
-}   // namespace f4m_142be84a0

@@ -221,15 +221,6 @@ void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* event)
 }
 }   // namespace f4m_140266760
 
-// @f4 0x1402667c0
-// NVFlex::DebrisRenderer::EndUpdateDebris   debrisrenderer.cpp:134
-namespace f4m_1402667d0 {
-// Does nothing (an empty override or callback).
-void NVFlex_DebrisRenderer_EndUpdateDebris()
-{
-}
-}   // namespace f4m_1402667d0
-
 // @f4 0x1402667d0
 // <lambda_3633d3082a0964abb218fd7c28359367>::operator()   debrisrenderer.cpp:49
 namespace f4m_1402667e0 {

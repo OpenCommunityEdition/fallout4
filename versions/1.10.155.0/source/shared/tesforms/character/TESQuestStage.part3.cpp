@@ -88,25 +88,6 @@ void TESQuestStage_AddStageItem(PointerArray* array, void* value)
 }
 }   // namespace f4m_1405f8e90
 
-// @f4 0x1405f8ee0
-// TESQuestStage::GetStageItemAt   tesqueststage.cpp:128
-namespace f4m_1405f8ef0 {
-// An array of pointers with its count at +0x10.  src: reasoned name
-struct List {
-    void** items;
-    char unknown008[8];
-    uint32_t count;
-
-    void* TESQuestStage_GetStageItemAt(uint32_t index) const;
-};
-
-// The item at the index, or null past the end.
-void* List::TESQuestStage_GetStageItemAt(uint32_t index) const
-{
-    return count > index ? items[index] : 0;
-}
-}   // namespace f4m_1405f8ef0
-
 // @f4 0x1405f8f00
 // TESQuestStage::GetStageItem   tesqueststage.cpp:179
 namespace f4m_1405f8f10 {

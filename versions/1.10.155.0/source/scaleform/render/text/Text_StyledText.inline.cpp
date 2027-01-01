@@ -28,6 +28,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int Scaleform::Render::Text::FixpToPixels<int>(int);
 template unsigned __int64 Scaleform::Format<float>(Scaleform::MsgFormat::Sink const &, char const *, float const &);
 template unsigned __int64 Scaleform::Format<Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, Scaleform::String const &);
@@ -102,8 +110,8 @@ template Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & Scaleform::A
 template Scaleform::Render::Text::StyledText::ParagraphPtrWrapper const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> & Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const & Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat>::operator Scaleform::Render::Text::ParagraphFormat *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::TextFormat>::operator Scaleform::Render::Text::TextFormat *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat>, Scaleform::Render::Text::ParagraphFormat *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::Render::Text::TextFormat *>;
 template Scaleform::Render::Text::FontHandle * Scaleform::Ptr<Scaleform::Render::Text::FontHandle>::operator->() const;
 template Scaleform::Render::Text::ParagraphFormat * Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat>::operator->() const;
 template Scaleform::Render::Text::TextFormat * Scaleform::Ptr<Scaleform::Render::Text::TextFormat>::operator->() const;

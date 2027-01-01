@@ -196,32 +196,6 @@ BSIStateManagerModifier::BSIStateManagerModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace f4m_141f67d60
 
-// @f4 0x141f67e20
-// BSIStateManagerModifier::cloneNode   bsistatemanagermodifier.cpp:64
-namespace f4m_141f67e30 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSIStateManagerModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f67e30(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x88);
-    return mem ? BSIStateManagerModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f67e30
-
 // @f4 0x141f67fe0
 // BSIStateManagerModifier::BSIStateManagerStateListener::onEnterImplementation   bsistatemanagermodifier.cpp:141
 namespace f4m_141f67ff0 {

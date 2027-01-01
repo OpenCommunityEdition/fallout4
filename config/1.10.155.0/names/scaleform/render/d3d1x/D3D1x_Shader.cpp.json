@@ -2,9 +2,7 @@
 "2": {
 "?Add@?$MultiKeyCollection@UVertexElement@Render@Scaleform@f4m_14233b8f0@@UVertexFormat@234@$0CA@$07@Render@Scaleform@f4m_14233b8f0@@QEAAPEAUVertexFormat@234@PEAPEAUVertexElement@234@PEAU6234@I@Z": "?Add@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@Render@Scaleform@@QEAAPEAUVertexFormat@23@PEAPEAUVertexElement@23@PEAU523@I@Z",
 "?D3D1x_FragShader_Init@f4m_14233bb00@@YA_NPEAUFragShader_14233bb00@1@PEAUDevice_14233bb00@1@PEBUShaderDesc_14233bb00@1@@Z": "?Init@FragShader@D3D1x@Render@Scaleform@@QEAA_NPEAUID3D11Device@@PEBUFragShaderDesc@234@@Z",
-"?D3D1x_ShaderConstantRange_Finish@f4m_14233b400@@YAXPEAUObject@1@_N@Z": "?Finish@ShaderConstantRange@D3D1x@Render@Scaleform@@QEAAX_N@Z",
 "?D3D1x_ShaderDesc_IsShaderVersionSupported@f4m_14233bb00@@YA_NI@Z": "?IsShaderVersionSupported@ShaderDesc@D3D1x@Render@Scaleform@@SA_NW4ShaderVersion@1234@@Z",
-"?D3D1x_ShaderManager_HasInstancingSupport@FUN_14233b970_Object@f4m_14233b970@@QEBA_NXZ": "?HasInstancingSupport@ShaderManager@D3D1x@Render@Scaleform@@QEBA_NXZ",
 "?D3D1x_ShaderManager_Initialize@f4m_14233bb00@@YA_NPEAUShaderManager_14233bb00@1@PEAUHAL_14233bb00@1@@Z": "?Initialize@ShaderManager@D3D1x@Render@Scaleform@@QEAA_NPEAVHAL@234@@Z",
 "?D3D1x_VertexShader_Init@f4m_14233bb00@@YA_NPEAUVertexShader_14233bb00@1@PEAUDevice_14233bb00@1@PEBUShaderDesc_14233bb00@1@@Z": "?Init@VertexShader@D3D1x@Render@Scaleform@@QEAA_NPEAUID3D11Device@@PEBUVertexShaderDesc@234@@Z",
 "?Find@?$MultiKeyCollection@UVertexElement@Render@Scaleform@f4m_14233b8f0@@UVertexFormat@234@$0CA@$07@Render@Scaleform@f4m_14233b8f0@@QEAAPEAUVertexFormat@234@PEAUVertexElement@234@I@Z": "?Find@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@Render@Scaleform@@QEAAPEAUVertexFormat@23@PEAUVertexElement@23@I@Z",
@@ -17,9 +15,6 @@
 "D3D1x_VertexShaderDesc_Descs": "?Descs@VertexShaderDesc@D3D1x@Render@Scaleform@@2PAPEBU1234@A"
 },
 "3": {
-"?D3D1x_ShaderInterface_BeginScene@f4m_14233b120@@YAXPEAUResetOwner@1@@Z": "?BeginScene@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXXZ",
-"?D3D1x_ShaderManager_BeginScene@f4m_14233b1b0@@YAXXZ": "?BeginScene@ShaderManager@D3D1x@Render@Scaleform@@QEAAXXZ",
-"?D3D1x_ShaderManager_EndScene@f4m_14233b330@@YAXXZ": "?EndScene@ShaderManager@D3D1x@Render@Scaleform@@QEAAXXZ",
 "?Render_PagedItemBuffer_AddItem@f4m_14233b060@@YA_J_J@Z": "?AddItem@?$PagedItemBuffer@UValueItem@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@Render@Scaleform@@$07@Render@Scaleform@@QEAAPEAUValueItem@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@23@XZ",
 "?Render_PagedItemBuffer_ensureCountAvailable@f4m_14233b060@@YAX_K0@Z": "?ensureCountAvailable@?$PagedItemBuffer@UValueItem@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@Render@Scaleform@@$07@Render@Scaleform@@AEAAXI@Z"
 },
@@ -43,7 +38,6 @@
 "??1Base_Render_SystemVertexFormat_dtor@f4m_14233aef0@@UEAA@XZ": "??1SystemVertexFormat@Render@Scaleform@@UEAA@XZ",
 "??3Base_Render_SystemVertexFormat_dtor@f4m_14233aef0@@SAXPEAX@Z": "??1SystemVertexFormat@Render@Scaleform@@UEAA@XZ",
 "?D3D1x_FragShaderDesc_Descs@f4m_14233c4b0@@3PAPEAURegistration_14233c4b0@1@A": "?Descs@FragShaderDesc@D3D1x@Render@Scaleform@@2PAPEBU1234@A",
-"?D3D1x_FragShader_Shutdown@f4m_14233c810@@YAXPEAUArray_14233c810@1@@Z": "?Shutdown@FragShader@D3D1x@Render@Scaleform@@QEAAXXZ",
 "?D3D1x_HAL_getNextConstantBuffer@f4m_14233c890@@YAPEAXPEAURenderer@1@@Z": "?getNextConstantBuffer@HAL@D3D1x@Render@Scaleform@@QEAAPEAUID3D11Buffer@@XZ",
 "?D3D1x_ShaderConstantRange_Update@DynamicBuffer@f4m_14233c890@@QEAAXHHH@Z": "?Update@ShaderConstantRange@D3D1x@Render@Scaleform@@QEAAXHHH@Z",
 "?D3D1x_ShaderInterface_SetStaticShader@f4m_14233c6a0@@YA_NPEAUSelf_14233c6a0@1@IPEAUThing_14233c6a0@1@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
@@ -51,7 +45,6 @@
 "?D3D1x_SysVertexFormat_dtor@f4m_14233aca0@@YAXPEAX@Z": "??1SysVertexFormat@D3D1x@Render@Scaleform@@UEAA@XZ",
 "?D3D1x_SysVertexFormat_scalar_deleting_destructor@Derived_14233aef0@f4m_14233aef0@@QEAAPEAXI@Z": "??_ESysVertexFormat@D3D1x@Render@Scaleform@@UEAAPEAXI@Z",
 "?D3D1x_VertexShaderDesc_Descs@f4m_14233c4b0@@3PAPEAURegistration_14233c4b0@1@A": "?Descs@VertexShaderDesc@D3D1x@Render@Scaleform@@2PAPEBU1234@A",
-"?D3D1x_VertexShader_Shutdown@f4m_14233c840@@YAX_K@Z": "?Shutdown@VertexShader@D3D1x@Render@Scaleform@@QEAAXXZ",
 "?DAT_142eeb750@f4m_14233a970@@3PAPEBXA": "??_7ShaderManager@D3D1x@Render@Scaleform@@6B@",
 "?Render_Matrix3x4_Identity@f4m_142b24a90@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Render_PagedItemBuffer_ensureCountAvailable@f4m_14233c940@@YAX_K0@Z": "?ensureCountAvailable@?$PagedItemBuffer@UValueItem@?$MultiKeyCollection@UVertexElement@Render@Scaleform@@UVertexFormat@23@$0CA@$07@Render@Scaleform@@$07@Render@Scaleform@@AEAAXI@Z",

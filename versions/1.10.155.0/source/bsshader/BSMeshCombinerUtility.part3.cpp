@@ -427,20 +427,3 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
     BSGraphics_gRenderer.DecRef(transforms);
 }
 }   // namespace f4m_14285a4d0
-
-// @f4 0x14285a770
-// BSMeshCombinerUtility::QComputeShaderEnabledS   bsmeshcombinerutility.cpp:53
-namespace f4m_14285a780 {
-extern uint8_t BSMeshCombinerUtility_ComputeShaderEnabledS;
-extern uint8_t DAT_1438c9500;
-
-bool BSMeshCombinerUtility_QComputeShaderEnabledS()
-{
-    if (BSMeshCombinerUtility_ComputeShaderEnabledS != 0) {
-        if (DAT_1438c9500 == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_14285a780

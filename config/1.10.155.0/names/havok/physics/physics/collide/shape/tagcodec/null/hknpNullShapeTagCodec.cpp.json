@@ -4,7 +4,6 @@
 "??_7hknpShapeTagCodec@f4m_14176a710@@6B@": "??_7hknpShapeTagCodec@@6B@",
 "?DAT_142dc4808@f4m_14176a6d0@@3PAEA": "??_7hknpNullShapeTagCodec@@6B@",
 "?hknpNullShapeTagCodec_ctor@f4m_14176a6d0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpNullShapeTagCodec@@QEAA@XZ",
-"?hknpNullShapeTagCodec_decode@hkBaseObject@f4m_14176a6f0@@UEAAXXZ": "?decode@hknpNullShapeTagCodec@@UEBAXGW4Enum@hknpCollisionQueryType@@PEBVhknpBody@@PEBVhknpShape@@2I2PEAUhknpQueryFilterData@@@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

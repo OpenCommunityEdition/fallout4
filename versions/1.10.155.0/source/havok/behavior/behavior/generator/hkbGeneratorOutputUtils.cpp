@@ -11,6 +11,10 @@ void hkbGeneratorOutputUtils::copyGeneratorOutput(const hkbGeneratorOutput &arHk
     copyTrackData(arHkbGeneratorOutput, arHkbGeneratorOutput2, true);
 }
 
+int hkbGeneratorOutputUtils::getSizeOfBoneWeightsBuffer(int aiValue) {
+    return static_cast<__int64>(aiValue + 1) * 4 + 15 & ~0xF;
+}
+
 int hkbGeneratorOutputUtils::getSizeOfPartitionInfoBuffer() {
     return 48;
 }

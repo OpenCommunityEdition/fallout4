@@ -1,8 +1,13 @@
 #include <float.h>
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsdevices/bsinputevent.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/interface/menus/gamemenubase.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
 
 HelpMessageManager::Data::Data(const BGSMessage *apMsg, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes,
@@ -23,8 +28,45 @@ void HelpMessageManager::ResetHelpMessage(const BSFixedString &arEvent) {
     DeactivateMessageIndex(FindDataAndPreventCompletionEvent(arEvent));
 }
 
+void HelpMessageManager::ClearHelpMessages() {
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
+    for (unsigned int i = 0; i < ActiveArray.QSize(); ++i) {
+        if (ActiveArray[i].bActive) {
+            ActiveArray[i].bGenerateCompletionEvent = false;
+            DeactivateMessageIndex(i);
+        }
+    }
+}
+
 BSEventNotifyControl HelpMessageManager::ProcessEvent(const ControlsRemappedEvent &arControlsRemappedEvent,
                                                       BSTEventSource<ControlsRemappedEvent> *apTEventSource) {
     QueueRefreshDescriptions = true;
     return Continue;
+}
+
+void HelpMessageManager::ShowHelpMessage(unsigned int auiIndex) {
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
+    if (uiCurrentMessageIndex >= ActiveArray.QSize() && auiIndex < ActiveArray.QSize()) {
+        HelpMessageManager::Data *pData = &ActiveArray[0];
+        if (pData[auiIndex].IsInContext() && (iCurrentMessageGroup == 0 || iCurrentMessageGroup == pData[auiIndex].iGroup)) {
+            --pData[auiIndex].uiShowingsLeft;
+            pData[auiIndex].fTimeElapsed = 0.0f;
+            uiCurrentMessageIndex = auiIndex;
+        }
+    }
+}
+
+void HelpMessageManager::EndCurrentShowing() {
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
+    if (uiCurrentMessageIndex < ActiveArray.QSize()) {
+        if (ActiveArray[uiCurrentMessageIndex].uiShowingsLeft == 0)
+            ActiveArray[uiCurrentMessageIndex].bActive = false;
+        uiCurrentMessageIndex = 0xFFFFFFFF;
+    }
+}
+
+void HelpMessageManager::FinishLoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
+    if (ActiveArray.QSize() != 0)
+        BSInputEventQueue::QInstance().RestartTimeCount(*this);
 }

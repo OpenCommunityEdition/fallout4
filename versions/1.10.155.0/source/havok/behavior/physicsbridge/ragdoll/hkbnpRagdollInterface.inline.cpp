@@ -12,6 +12,7 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -39,6 +40,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template hknpShape * hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::LoadCast<hknpShape *>(unsigned __int64);
@@ -77,6 +86,8 @@ template void hkRefPtr<hkbnpPhysicsInterface>::operator=(hkRefPtr<hkbnpPhysicsIn
 template hkReferencedObject *& hkArrayBase<hkReferencedObject *>::operator[](int);
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
 template hkRefPtr<hkReferencedObject> const & hkArrayBase<hkRefPtr<hkReferencedObject>>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkLocalFrame>, hkLocalFrame *>;
+template struct EmitConversion<hkRefPtr<hknpRagdollData>, hknpRagdollData *>;
 template hkbnpPhysicsInterface * hkRefPtr<hkbnpPhysicsInterface>::operator->() const;
 template hknpShape * hkPointerMapCast<hknpShape *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hknpShape *, unsigned __int64>::StoreCast(hknpShape *);

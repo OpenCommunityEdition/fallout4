@@ -8,6 +8,16 @@
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+ConditionCheckParams::ConditionCheckParams() : pActionRef(0), pTargetRef(0), pScopeQuest(0), pScopeEvent(0), pScopeActor(0),
+                                           pRunningPackageData(0), pObjectTemplateItem(0), bOutDispFailure(false) {
+    pExtraForms[0] = 0;
+    pExtraForms[1] = 0;
+    pExtraForms[2] = 0;
+    pExtraForms[3] = 0;
+    pExtraForms[4] = 0;
+    uiExtraFormCount = 0;
+}
+
 ConditionCheckParams::ConditionCheckParams(TESObjectREFR *apActionRef) {
     pActionRef = apActionRef;
     pTargetRef = 0;
@@ -43,6 +53,31 @@ ConditionCheckParams::ConditionCheckParams(TESObjectREFR *apActionRef, TESObject
     InitFromForm(apScopeForm);
 }
 
+void ConditionCheckParams::Clear() {
+    pActionRef = 0;
+    pTargetRef = 0;
+    pScopeQuest = 0;
+    pScopeEvent = 0;
+    pScopeActor = 0;
+    bOutDispFailure = false;
+    pRunningPackageData = 0;
+    pExtraForms[0] = 0;
+    pExtraForms[1] = 0;
+    pExtraForms[2] = 0;
+    pExtraForms[3] = 0;
+    pExtraForms[4] = 0;
+    uiExtraFormCount = 0;
+}
+
+void ConditionCheckParams::ClearExtraForms() {
+    pExtraForms[0] = 0;
+    pExtraForms[1] = 0;
+    pExtraForms[2] = 0;
+    pExtraForms[3] = 0;
+    pExtraForms[4] = 0;
+    uiExtraFormCount = 0;
+}
+
 const ConditionCheckParams &ConditionCheckParams::operator=(const ConditionCheckParams &arSource) {
     pActionRef = arSource.pActionRef;
     pTargetRef = arSource.pTargetRef;
@@ -61,6 +96,12 @@ const ConditionCheckParams &ConditionCheckParams::operator=(const ConditionCheck
     return *this;
 }
 
+TESCondition::TESCondition() : pHead(0) {}
+
+TESCondition::~TESCondition() {
+    ClearAllConditionItems();
+}
+
 void TESCondition::Load(TESFile *apFile) {
     CHUNK_ID conditionDataTag = CIDA_ID;
     if (apFile && apFile->GetTESChunk() == conditionDataTag) {
@@ -71,6 +112,11 @@ void TESCondition::Load(TESFile *apFile) {
             link = reinterpret_cast<TESCondition *>(link->pHead);
         link->pHead = pCondItem;
     }
+}
+
+void TESCondition::InitItem(TESForm *apOwner) {
+    for (TESConditionItem *pHead2 = pHead; pHead2; pHead2 = pHead2->QNext())
+        pHead2->InitItem(apOwner);
 }
 
 void TESCondition::LoadCompact(TESFile *apFile) {
@@ -121,6 +167,11 @@ bool TESCondition::Compare(const TESCondition *apCompare) const {
 
 bool ConditionItemIsTrue::operator()(const TESConditionItem &arItem, ConditionCheckParams &arParams) const {
     return arItem.IsTrue(arParams);
+}
+
+bool TESCondition::IsTrue(ConditionCheckParams &aParamData) const {
+    ConditionItemIsTrue kConditionItemIsTrue;
+    return IsTrue(aParamData, kConditionItemIsTrue);
 }
 
 const char *TESCondition::GetComparisonConditionSymbol(ENUM_COMPARISON_CONDITION aiComp) {

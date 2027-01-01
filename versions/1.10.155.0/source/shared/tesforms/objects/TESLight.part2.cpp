@@ -595,38 +595,6 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 }
 }   // namespace f4m_140320580
 
-// @f4 0x1403208b0
-// TESObjectLIGH::UnClone3D   teslight.cpp:736
-namespace f4m_1403208c0 {
-// src: modding community (TESObjectLIGH::UnClone3D, reconstructed 1.10.984 PDB, paired by vtable slot)
-extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
-
-struct MemoryContextScope
-{
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class TESObjectREFR;
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    virtual void UnClone3D(TESObjectREFR* reference);
-};
-
-void TESObject_ClearRequesterHandle(TESObjectLIGH* object, TESObjectREFR* reference);   // the base class's UnClone3D
-
-void TESObjectLIGH::UnClone3D(TESObjectREFR* reference)
-{
-    MemoryContextScope scope(0x64);
-    TESObject_ClearRequesterHandle(this, reference);
-}
-}   // namespace f4m_1403208c0
-
 // @f4 0x140321be0
 // TESObjectLIGH::LoadGraphics   teslight.cpp:682
 namespace f4m_140321bf0 {

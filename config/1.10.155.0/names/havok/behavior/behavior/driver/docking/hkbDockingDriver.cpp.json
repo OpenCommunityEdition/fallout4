@@ -1,8 +1,6 @@
 {
 "3": {
 "?computeFractionOfRemaining@hkbBlendCurveUtils@f4m_141a6b510@@SAMHMM@Z": "?computeFractionOfRemaining@hkbBlendCurveUtils@@SAMHMM@Z",
-"?getError@hkbDockingDriver@f4m_141a6b510@@IEAAXAEBVhkQsTransformf@@0MMAEAV3@@Z": "?getError@hkbDockingDriver@@IEAAXAEBVhkQsTransformf@@0MMAEAV2@@Z",
-"?hkMath_quadReciprocal@f4m_141a6a750@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_141a6a770@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot"
+"?getError@hkbDockingDriver@f4m_141a6b510@@IEAAXAEBVhkQsTransformf@@0MMAEAV3@@Z": "?getError@hkbDockingDriver@@IEAAXAEBVhkQsTransformf@@0MMAEAV2@@Z"
 }
 }

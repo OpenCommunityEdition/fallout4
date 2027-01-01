@@ -6,38 +6,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x14002acc0
-// ImportantEventData::ImportantEventData   animationeventlookupsingleton.cpp:87
-namespace f4m_14002acc0 {
-void BSFixedString_ctor(void*);
-void BSTArrayBase_ctor(void*);
-
-void* ImportantEventData_ctor(void* self)
-{
-    BSFixedString_ctor(self);
-    *(uint32_t*)((char*)self + 8) = 0x80000000;
-    BSTArrayBase_ctor((char*)self + 0x18);
-    *(char*)((char*)self + 0x20) = 0;
-    return self;
-}
-}   // namespace f4m_14002acc0
-
-// @f4 0x14002ad00
-// ImportantEventData::ImportantEventData   animationeventlookupsingleton.cpp:92
-namespace f4m_14002ad00 {
-void BSFixedString_ctor_2(void*);
-void BSTArrayBase_ctor(void*);
-
-void* ImportantEventData_ctor_2(void* self)
-{
-    BSFixedString_ctor_2(self);
-    *(uint32_t*)((char*)self + 8) = 0x80000000;
-    BSTArrayBase_ctor((char*)self + 0x18);
-    *(char*)((char*)self + 0x20) = 0;
-    return self;
-}
-}   // namespace f4m_14002ad00
-
 // @f4 0x14002ad80
 // ImportantEventData::operator==   animationeventlookupsingleton.cpp:103
 namespace f4m_14002ad80 {
@@ -1254,16 +1222,6 @@ SwapArray_14002d5c0* BehaviorGraphSpecificData_ctor(SwapArray_14002d5c0* first, 
     return first;
 }
 }   // namespace f4m_14002d5c0
-
-// @f4 0x14002d630
-// `anonymous namespace'::BehaviorGraphSpecificData::BehaviorGraphSpecificData   animationeventlookupsingleton.cpp:34
-namespace f4m_14002d630 {
-struct S { char pad[0x10]; void* f10; void* f18; };
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSFixedString_ctor(void*);
-S* BehaviorGraphSpecificData_ctor_2(S* self) { BSTArrayHeapAllocator_ctor(self); BSTArrayBase_ctor(&self->f10); BSFixedString_ctor(&self->f18); return self; }
-}   // namespace f4m_14002d630
 
 // @f4 0x14002e1b0
 // `anonymous namespace'::BehaviorGraphSpecificDataLookupSingleton::`scalar deleting destructor'

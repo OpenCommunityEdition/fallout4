@@ -6,6 +6,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"

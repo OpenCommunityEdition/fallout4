@@ -6,6 +6,14 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/nonmorphfacemanagement.local.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::BSTArrayConstIterator(BSAnimationGraphManager::DependentManagerSmartPtr const *);
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::BSTArrayIterator(BSAnimationGraphManager::DependentManagerSmartPtr *);
 template BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::BSTPointerAndFlags(BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1> const &);
@@ -13,6 +21,7 @@ template BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::~BSTArrayIterator();
 template BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::~BSTPointerAndFlags();
 template bool BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator!=(BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr> const &) const;
+template struct EmitConversion<BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>, BSAnimationGraphManager *>;
 template BSAnimationGraphManager::DependentManagerSmartPtr & BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator*() const;
 template BSAnimationGraphManager & BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator*() const;
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr> & BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::operator++();

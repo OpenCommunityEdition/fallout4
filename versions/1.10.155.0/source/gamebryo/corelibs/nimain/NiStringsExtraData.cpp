@@ -10,6 +10,7 @@
 
 void * _NiMalloc(unsigned __int64 stSizeInBytes);
 void _NiFree(void * pvMem);
+void *_NiMalloc(unsigned __int64);
 
 NiStringsExtraData::NiStringsExtraData(unsigned int uiSize, char const *const *ppcValue) {
     m_ppcValue = 0;
@@ -68,6 +69,20 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiStringsExtraData
+
+void NiStringsExtraData::LoadBinary(NiStream &kStream) {
+    NiExtraData::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uiSize);
+    if (m_uiSize != 0) {
+        m_ppcValue = static_cast<char **>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) << 3));
+        for (unsigned int i = 0; i < m_uiSize; ++i) {
+            m_ppcValue[i] = 0;
+            kStream.LoadCString(m_ppcValue[i]);
+        }
+    } else {
+        m_ppcValue = 0;
+    }
+}
 
 void NiStringsExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

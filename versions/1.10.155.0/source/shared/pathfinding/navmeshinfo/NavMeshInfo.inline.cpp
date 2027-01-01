@@ -26,7 +26,14 @@ class __declspec(dllexport) BSNavmeshInfo;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
 template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int AddUnique<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);

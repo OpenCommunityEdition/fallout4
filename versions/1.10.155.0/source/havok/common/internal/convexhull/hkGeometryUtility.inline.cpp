@@ -10,6 +10,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

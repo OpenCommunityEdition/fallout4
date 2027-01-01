@@ -1,22 +1,41 @@
 #include <float.h>
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bsdevices/bsinputevent.h"
+#include "bshavok/bhkcollisionquery.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/swftocodefunctionhandler.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/combat/vats.h"
+#include "game/ai/playercharacter.h"
 #include "game/gameenums.h"
+#include "game/interface/menus/vatsmenu.h"
 #include "game/interface/menus/vatsmenu.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "scaleform/gfx/gfx_player.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/vatseffectcontrol.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 extern BGSDefaultObject VATSRestrictedTarget_DO;
 extern const VATSMenuPrivate::MenuState MenuStates[9];
+extern NiPointer<PlayerCharacter> pPlayer;
+extern BGSDefaultObject KeywordStimpakObject;
+extern SettingT<GameSettingCollection> fVATSAPCostStimpak;
 
 SettingT<INISettingCollection> fVATSWaitWeaponSightedRelease("fVATSWaitWeaponSightedRelease:VATS", 0.5f);
 SettingT<INISettingCollection> fVATSWaitIntroDelay("fVATSWaitIntroDelay:VATS", 0.1f);
@@ -52,7 +71,14 @@ bool ShouldRestrictTargeting(const NiPointer<TESObjectREFR> &aspTarget) {
     return aspTarget->HasKeyword(static_cast<const BGSKeyword *>(VATSRestrictedTarget_DO.QForm()), 0);
 }
 
+PotentialVATSTarget::PotentialVATSTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, float afDistance) :
+                                         hTarget(ahTarget), fDistance(afDistance), bVisible(false) {}
+
+GameState::GameState() : fWorldFOV(0.0f), fActionPointRestoreMult(100.0f), bCullFirstPerson(false), bCullBloodSplatter(false) {}
+
 TargetHeading::TargetHeading() : uiTargetIndex(0xFFFFFFFF), fHeadingOffset(FLT_MAX) {}
+
+PartInfo::~PartInfo() {}
 
 const BGSBodyPart *PartInfo::QPart() const {
     return pPart;
@@ -107,12 +133,25 @@ void PartInfo::ResetOcclusionResults() {
     OcclusionResults[1] = 0xFFFFFFFF;
 }
 
+ASFunctionHandler::ASFunctionHandler(VatsMenuObj &arImpl) : refVatsMenuObj(arImpl) {}
+
+ThumbstickInputHandler::ThumbstickInputHandler() {
+    NiPoint2 kZERO = NiPoint2::ZERO;
+    fHeldTimeSec = 0.0f;
+    bInputAllowed = true;
+    Input = kZERO;
+}
+
 const NiPoint2 &ThumbstickInputHandler::QInput() {
     return Input;
 }
 
 float ThumbstickInputHandler::QHeldTime() {
     return fHeldTimeSec;
+}
+
+void ThumbstickInputHandler::SetInputAllowed(bool abAllowed) {
+    bInputAllowed = abAllowed;
 }
 
 bool VatsMenuObj::QTransitioning() const {
@@ -135,6 +174,8 @@ void VatsMenuObj::SetWantFreeLook(bool abWantFreeLook) {
     bWantFreeLook = abWantFreeLook;
 }
 
+VatsMenuObj::FXPartInfo::PartInfoInit::PartInfoInit() : fHealth(0.0f), bOffsetPosition(false) {}
+
 VatsMenuObj *VatsMenuObj::QThis() {
     return this;
 }
@@ -144,4 +185,55 @@ void VatsMenuObj::CancelPlayback() {
         VATS::QInstance().QuitVATSPlayback(true, false, false);
 }
 
+bool VatsMenuObj::GetCurrentTarget(NiPointer<TESObjectREFR> &aspTarget) {
+    if (uiHeadingTargetIndex < TargetsByHeadingA.QSize())
+        aspTarget = TargetsA[TargetsByHeadingA[uiHeadingTargetIndex].uiTargetIndex];
+    else
+        aspTarget = 0;
+    return aspTarget != 0;
+}
+
+BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent &arContainerChangedEvent,
+                                               BSTEventSource<TESContainerChangedEvent> *apTEventSource) {
+    if (arContainerChangedEvent.uiOldContainerFormID == pPlayer->GetFormID() && arContainerChangedEvent.uiNewContainerFormID == 0) {
+        BGSKeywordForm *pFormAsKeywordForm =
+            BGSKeywordForm::GetFormAsKeywordForm(TESForm::GetFormByNumericID(arContainerChangedEvent.uiBaseObjFormID));
+        if (pFormAsKeywordForm && pFormAsKeywordForm->HasKeyword(static_cast<const BGSKeyword *>(KeywordStimpakObject.QForm()), 0))
+            pPlayer->ModActorValue(AVM_DAMAGE, pPlayer->GetActionCostActorValue(), -fVATSAPCostStimpak.Float());
+    }
+    return Continue;
+}
+
+void ASFunctionHandler::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("SelectPart", 0);
+    MapCodeMethodToASFunction("QueueAction", 2);
+    MapCodeMethodToASFunction("StartPlayback", 3);
+    MapCodeMethodToASFunction("CycleTarget", 5);
+    MapCodeMethodToASFunction("ExecuteCritical", 6);
+    MapCodeMethodToASFunction("CancelPlayback", 7);
+    MapCodeMethodToASFunction("onCancel", 1);
+    MapCodeMethodToASFunction("CycleBodyPart", 4);
+}
+
 }  // namespace VATSMenuPrivate
+
+void VATSMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
+    IMenu::AdvanceMovie(afTimeDelta, auiTime);
+    pVatsMenuObj->Update(afTimeDelta);
+}
+
+bool VATSMenu::ShouldHandleEvent(const InputEvent *apEvent) {
+    return pVatsMenuObj->ShouldHandleEvent(apEvent);
+}
+
+void VATSMenu::HandleEvent(const CursorMoveEvent *apEvent) {
+    pVatsMenuObj->HandleEvent(apEvent);
+}
+
+void VATSMenu::HandleEvent(const ThumbstickEvent *apEvent) {
+    pVatsMenuObj->HandleEvent(apEvent);
+}
+
+void VATSMenu::PreDisplay() {
+    pVatsMenuObj->PreDisplay();
+}

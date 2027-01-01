@@ -6,61 +6,6 @@
 #include <stddef.h>
 #include <new>
 
-// @f4 0x141c33ec0
-// NiBoolInterpolator::LoadBinary   niboolinterpolator.cpp:250
-namespace f4m_141c33ed0 {
-uint64_t NiKeyBasedInterpolator_LoadBinary();
-class DispatchInterface141c33ed0_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-uint64_t NiStream_ResolveLinkID(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141c33ed0_64 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t NiBoolInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c33ed0_31*>(value261)->Invoke(arg1 + 0x18, 1);
-    *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
-    const uint64_t callResult591 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (value641 == callResult591) {
-        return callResult591;
-    } else {
-        if (!(callResult591 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = callResult591;
-        if (value641 == 0) {
-            return callResult591;
-        } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
-            if (atomicValue911 != 0) {
-                return callResult591;
-            } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface141c33ed0_64*>(value641)->Invoke();
-                return callResult1001;
-            }
-        }
-    }
-}
-}   // namespace f4m_141c33ed0
-
 // @f4 0x141c34000
 // NiBoolInterpolator::IsEqual   niboolinterpolator.cpp:284
 namespace f4m_141c34010 {
@@ -239,28 +184,6 @@ NiObject* NiBoolInterpolator::CreateObject()
     return new NiBoolInterpolator;
 }
 }   // namespace f4m_141c34090
-
-// @f4 0x141c34150
-// NiBoolInterpolator::NiBoolInterpolator   niboolinterpolator.cpp:25
-namespace f4m_141c34160 {
-extern uint8_t NiInterpolator_INVALID_BOOL;
-extern uint8_t DAT_142e20318[];
-void NiKeyBasedInterpolator_ctor();
-
-uint64_t * NiBoolInterpolator_ctor(uint64_t *argument1,int64_t argument2)
-
-{
-  NiKeyBasedInterpolator_ctor();
-  *argument1 = (uint64_t)DAT_142e20318;
-  *(uint8_t *)(argument1 + 3) = NiInterpolator_INVALID_BOOL;
-  argument1[4] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
-  }
-  *(uint32_t *)(argument1 + 5) = 0;
-  return argument1;
-}
-}   // namespace f4m_141c34160
 
 // @f4 0x141c34360
 // NiBoolInterpolator::GetKeyType   niboolinterpolator.cpp:54

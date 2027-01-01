@@ -10,6 +10,8 @@ LinearHeap &Snapshot::GetChangeHeap() {
     return Heaps.GetFirst()->ChangeHeap;
 }
 
+EntryData::~EntryData() {}
+
 void SnapshotPage::Free() {
     if (pNewerSnapshotPage)
         pNewerSnapshotPage->pOlderSnapshotPage = pOlderSnapshotPage;
@@ -23,6 +25,8 @@ void Snapshot::FreeChangeItem(EntryChange *apEntryChange) {
     apEntryChange->pNextFreeNode = pFreeChangeNodes;
     pFreeChangeNodes = apEntryChange;
 }
+
+RTHandle::~RTHandle() {}
 
 Entry *RTHandle::GetRenderEntry() const {
     if (pData && pData->State == State_Valid)

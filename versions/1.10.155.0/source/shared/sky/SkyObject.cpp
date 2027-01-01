@@ -6,6 +6,10 @@ SkyObject::SkyObject() {
     spRoot = 0;
 }
 
+SkyObject::~SkyObject() {
+    spRoot = 0;
+}
+
 NiNode *SkyObject::GetRoot() const {
     return spRoot;
 }

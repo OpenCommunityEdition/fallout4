@@ -3,21 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab4b60
-// hkxVertexBuffer::hkxVertexBuffer   hkxvertexbuffer.cpp:52
-namespace f4m_141ab4b70 {
-extern void* DAT_142e071c8;
-
-void hkxVertexDescription_ctor(void* self);
-
-void* hkxVertexBuffer_ctor(void* self)
-{
-    *(void**)self = &DAT_142e071c8;
-    hkxVertexDescription_ctor((char*)self + 0x78);
-    return self;
-}
-}   // namespace f4m_141ab4b70
-
 // @f4 0x141ab4f50
 // hkxVertexBuffer::getVertexDataPtr   hkxvertexbuffer.cpp:189
 namespace f4m_141ab4f60 {

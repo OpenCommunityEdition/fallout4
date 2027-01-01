@@ -105,8 +105,6 @@
 "?sNoneC_f@@3VBSFixedString@@A": "sNoneC"
 },
 "8": {
-"??0BSFixedString@f4m_1413466a0@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"??0ProfileCallQueryTranslator@GameScript@f4m_1413466a0@@QEAA@AEBV?$BSTSmartPointer@UIFuncCallQuery@Internal@BSScript@f4m_1413466a0@@@2@@Z": "??0ProfileCallQueryTranslator@?A0x95c9ded5@GameScript@@QEAA@AEBV?$BSTSmartPointer@VIFuncCallQuery@Internal@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCRC32_GenerateCRC_2@f4m_141343680@@YAXAEAIPEBXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSFixedString_ctor@f4m_141344d50@@YA_KXZ": "??0BSFixedString@@QEAA@AEBV0@@Z",

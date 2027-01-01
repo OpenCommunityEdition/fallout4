@@ -123,38 +123,6 @@ void TESObjectDOOR_dtor(uint64_t *argument1)
 }
 }   // namespace f4m_14033afc0
 
-// @f4 0x14033b100
-// TESObjectDOOR::InitializeData   tesobjectdoor.cpp:199
-namespace f4m_14033b110 {
-// Sets a door form's data to its defaults: no sounds, no flags.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h.
-class BGSSoundDescriptorForm;
-
-// src: RTTI (TESObjectDOOR)
-class TESObjectDOOR
-{
-public:
-    void TESObjectDOOR_InitializeData();
-
-    unsigned char unknown000[0x118];
-    BGSSoundDescriptorForm* openSound;
-    BGSSoundDescriptorForm* closeSound;
-    BGSSoundDescriptorForm* loopSound;
-    int8_t flags;
-};
-
-void TESObjectDOOR::TESObjectDOOR_InitializeData()
-{
-    openSound = 0;
-    closeSound = 0;
-    loopSound = 0;
-    flags = 0;
-}
-}   // namespace f4m_14033b110
-
 // @f4 0x14033b240
 // TESObjectDOOR::Load   tesobjectdoor.cpp:312
 namespace f4m_14033b250 {
@@ -1236,34 +1204,6 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned
 }
 }   // namespace f4m_14033d280
 
-// @f4 0x14033d490
-// TESObjectDOOR::HandleCloseStart   tesobjectdoor.cpp:1341
-namespace f4m_14033d4a0 {
-extern "C" void* TESObjectREFR_GetTeleport(void* self);
-extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
-extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
-extern "C" void* pPlayer;
-
-struct Cls_14033d4a0 {
-    uint8_t unk00[0x58];
-    void* ptr58;
-};
-
-extern "C" void TESObjectDOOR_HandleCloseStart(Cls_14033d4a0* self, void* arg, uint8_t flag, uint8_t flag2)
-{
-    if (flag2 != 0) {
-        return;
-    }
-    if (self->ptr58 != nullptr && arg != nullptr) {
-        if (TESObjectREFR_GetTeleport(arg) == nullptr) {
-            if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
-                TESObjectREFR_PlayOneShotSoundAtRef(arg, self->ptr58);
-            }
-        }
-    }
-}
-}   // namespace f4m_14033d4a0
-
 // @f4 0x14033ded0
 // TESObjectDOOR::CanActorIgnoreLock   tesobjectdoor.cpp:1621
 namespace f4m_14033dee0 {
@@ -2339,68 +2279,6 @@ bool ShouldRefMoveWithTransCell(TESObjectREFR& arRef)
 }
 }   // namespace f4m_14033fc50
 
-// @f4 0x14033ffe0
-// `anonymous namespace'::DetachTransitionCell   tesobjectdoor.cpp:678
-namespace f4m_14033fff0 {
-// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
-
-// src: PDB 1.10.155 (DetachTransitionCell)
-
-class TESObject {};
-
-class TESObjectCELL;
-
-class DoorTeleportData {
-public:
-    void Copy(DoorTeleportData* source);
-    TESObjectCELL* GetCell() const { return cell; }
-
-    TESObjectCELL* cell;
-};
-
-class TESObjectCELL : public TESObject {
-public:
-};
-
-// the real callee, called by address (free form: same registers as the member call)
-TESObject* TESObjectCELL_GetFirstRefr(TESObjectCELL* self, TESObject* filter, bool skipDisabled);
-
-class TESObjectREFR : public TESObject {
-public:
-    DoorTeleportData* GetTeleport() const;
-    DoorTeleportData* AddTeleport();
-
-    uint8_t reserved[0xe0];
-    TESObject* filter;
-};
-
-class BGSOpenCloseForm {
-public:
-    static bool SetOpenState(TESObjectREFR* refr, bool open, bool playAnim);
-};
-
-namespace {
-
-void DetachTransitionCell(TESObjectREFR* refr)
-{
-    DoorTeleportData* teleport = refr->GetTeleport();
-    TESObjectCELL* cell = teleport ? teleport->GetCell() : nullptr;
-    if (!cell)
-        return;
-
-    TESObject* first = TESObjectCELL_GetFirstRefr(cell, refr->filter, true);
-    if (!first)
-        return;
-
-    TESObjectREFR* other = static_cast<TESObjectREFR*>(first);
-    DoorTeleportData* target = other->AddTeleport();
-    target->Copy(teleport);
-    BGSOpenCloseForm::SetOpenState(other, false, true);
-}
-
-}  // namespace
-}   // namespace f4m_14033fff0
-
 // @f4 0x140340090
 // <lambda_967a31034e3e0bb2cabbe4becbf0a191>::operator()   tesobjectdoor.cpp:771
 namespace f4m_1403400a0 {
@@ -3475,22 +3353,6 @@ void* TESObjectDOOR_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140342920
 
-// @f4 0x140343940
-// `anonymous namespace'::NormalDoorFadeCallback::OnFadeComplete   tesobjectdoor.cpp:1303
-namespace f4m_140343950 {
-extern void TESObjectDOOR_HandlePlayerTeleport(void *object, const uint32_t *handle);
-// src: RTTI for NormalDoorFadeCallback, reasoned forwarding of the stored
-// handle.
-void InvokeDoorFadeCallback(const void *callback) {
-  const uint8_t *data = static_cast<const uint8_t *>(callback);
-  void *object = *reinterpret_cast<void *const *>(data + 0x10);
-  if (object) {
-    uint32_t handle = *reinterpret_cast<const uint32_t *>(data + 0x18);
-    TESObjectDOOR_HandlePlayerTeleport(object, &handle);
-  }
-}
-}   // namespace f4m_140343950
-
 // @f4 0x1429c5d70
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_1429c5d80 {
@@ -3507,19 +3369,6 @@ void InitIdentityMatrix_1429c5d80()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429c5d80
-
-// @f4 0x1429c5e10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeomet   bsresourcestreamer.h:162
-namespace f4m_1429c5e20 {
-void destroy_MaxKeyValue_6();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_6()
-{
-    atexit_f(destroy_MaxKeyValue_6);
-}
-}   // namespace f4m_1429c5e20
 
 // @f4 0x1429c5e20
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -3645,16 +3494,6 @@ void init_sDoorFactory()
 	atexit_f(destroy_sDoorFactory);
 }
 }   // namespace f4m_1429c6300
-
-// @f4 0x142b651f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCell
-namespace f4m_142b65200 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b65200
 
 // @f4 0x142b65200
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

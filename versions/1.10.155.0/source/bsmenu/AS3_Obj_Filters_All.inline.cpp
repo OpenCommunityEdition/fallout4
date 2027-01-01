@@ -25,6 +25,14 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_filters.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> const &);
@@ -103,6 +111,7 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::B
 template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
 template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>>::~UnboxArgV0();
 template Scaleform::Ptr<Scaleform::Render::Filter> const & Scaleform::Ptr<Scaleform::Render::Filter>::operator=(Scaleform::Render::Filter &);
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Point>, Scaleform::GFx::AS3::Instances::fl_geom::Point *>;
 template Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter>::operator->() const;
@@ -173,7 +182,7 @@ template Scaleform::GFx::AS3::StringManager & Scaleform::GFx::AS3::UnboxArgV0<Sc
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>>::GetVM() const;
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>);
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>::UnboxArgV1(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs1<Scaleform::GFx::AS3::Instances::fl_geom::Point *> const &);
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>::~UnboxArgV1();
 #endif

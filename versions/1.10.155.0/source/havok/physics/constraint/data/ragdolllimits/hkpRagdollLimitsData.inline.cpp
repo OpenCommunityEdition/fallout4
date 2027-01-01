@@ -6,6 +6,7 @@ struct __declspec(dllexport) hkpTwistLimitConstraintAtom;
 class __declspec(dllexport) hkpRagdollLimitsData;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.h"

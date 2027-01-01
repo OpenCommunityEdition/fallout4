@@ -65,7 +65,6 @@
 },
 "5": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSAutoWater_CloneWaterRipples@Owner@f4m_1407d16f0@@QEAAHXZ": "?CloneWaterRipples@BGSAutoWater@@QEAAPEAVNiAVObject@@XZ",
 "?BGSAutoWater_dtor@f4m_1407d1250@@YAXPEAUObject@1@@Z": "??1BGSAutoWater@@QEAA@XZ",
 "?BSGraphics_Utility_CreateTriShape@f4m_1407d1400@@YAPEAUWaterMesh@1@IPEBGIPEBUMeshPoint@1@PEBUMeshUV@1@2111PEBUMeshColor@1@PEBX4444_N@Z": "?CreateTriShape@Utility@BSGraphics@@YAPEAVBSTriShape@@IPEAGIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@11133PEAE33PEAM_N@Z",
 "?BSTArrayBase_AddUninitialized@f4m_1407d2c90@@YAIPEAIPEAUShapeAllocation@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
@@ -90,7 +89,6 @@
 "?DAT_142d02434@f4m_142a67eb0@@3MA": "__real@3d000000",
 "?DAT_1458d0ab8@f4m_1407d1250@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSAutoWater@@U?$BSTSingletonSDMOpStaticBuffer@VBGSAutoWater@@@@@@@@CAAEAPEAVBGSAutoWater@@XZ@4PEAV3@EA",
 "?DAT_145a579dc@f4m_1407d1400@@3IA": "$S22",
-"?NiObject_Clone@f4m_1407d16f0@@YAHPEAUPart@1@@Z": "?Clone@NiObject@@QEAAPEAV1@XZ",
 "?SubBound_CreateMultiBound@f4m_1407d2c90@@YAPEAUShape@1@PEBUShapeParameters@1@M@Z": "?CreateMultiBound@SubBound@?A0x1a695b83@@QEBAPEAVBSMultiBoundAABB@@M@Z",
 "?atexit_f@f4m_142a67e70@@YAPEAXPEAX@Z": "atexit",
 "?destroy_MaxKeyValue_4@f4m_142a67e70@@3EA": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",

@@ -7,6 +7,14 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+void _NiFree(void *);
+
+NiPathController::~NiPathController() {
+    m_spPathData = 0;
+    m_spPctData = 0;
+    _NiFree(m_pfPartialLength);
+}
+
 void NiPathController::SetConstantVelocityData() {
     if ((m_uFlags.QFlags() & 1) != 0) {
         m_fTotalLength = GetTotalPathLength();

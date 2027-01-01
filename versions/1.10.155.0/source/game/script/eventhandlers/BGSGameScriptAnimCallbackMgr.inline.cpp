@@ -32,6 +32,7 @@ namespace GameScript { namespace Internal { class __declspec(dllexport) LatentAn
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypetraits.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstorage.h"
@@ -40,7 +41,10 @@ namespace GameScript { namespace Internal { class __declspec(dllexport) LatentAn
 #include "game/script/eventhandlers/bgsgamescriptanimcallbackmgr.h"
 #include "game/script/eventhandlers/bgsgamescriptanimcallbackmgr.local.h"
 #include "shared/animation/animationsystemmanagerutils.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &)>::BSTThreadScrapFunction(GameScript::AnimationEventArguments &&);
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::AnimationEventArguments, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<void> const &);
 template bool BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -169,7 +173,6 @@ template BSTSmartPointer<GameScript::Internal::AnimationEventCallback, ::BSTSmar
 template BSTSmartPointer<GameScript::Internal::CallbackList, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::AnimationEventArguments, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::~BSTThreadScrapSTLAllocator();
-template std::_Callable_base<GameScript::AnimationEventArguments, 0>::~_Callable_base();
 template std::_Callable_obj<GameScript::AnimationEventArguments, 0>::~_Callable_obj();
 template std::_Func_impl<std::_Callable_obj<GameScript::AnimationEventArguments, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_impl();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();

@@ -38,40 +38,6 @@ char* hkaNpRagdollPenetrationDetector_BonePenetration_ctor(char* record)
 }
 }   // namespace f4m_141e19e20
 
-// @f4 0x141e19e30
-// hkaNpRagdollPenetrationDetector::BonePenetration::~BonePenetration   hkanpragdollpenetrationdetector.cpp:61
-namespace f4m_141e19e40 {
-// Does nothing (an empty override or callback).
-void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
-{
-}
-}   // namespace f4m_141e19e40
-
-// @f4 0x141e1a1f0
-// hkaNpRagdollPenetrationDetector::resetBoneStates   hkanpragdollpenetrationdetector.cpp:50
-namespace f4m_141e1a200 {
-struct IntArrayOwner_141e1a200
-{
-    char unk00[0x28];
-    int* items;          
-    int count;           
-    uint32_t unk34;      
-    uint8_t flag;        
-};
-
-void hkaNpRagdollPenetrationDetector_resetBoneStates(IntArrayOwner_141e1a200* owner)
-{
-    int index = 0;
-    if (owner->count > 0) {
-        do {
-            owner->items[index] = 1;
-            ++index;
-        } while (index < owner->count);
-    }
-    owner->flag = 0;
-}
-}   // namespace f4m_141e1a200
-
 // @f4 0x141e1a420
 // hkaNpRagdollPenetrationDetector::`scalar deleting destructor'
 namespace f4m_141e1a430 {

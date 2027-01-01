@@ -91,32 +91,6 @@ EventOnDeactivateModifier_141f66ff0* EventOnDeactivateModifier_141f66ff0::BSEven
 }
 }   // namespace f4m_141f66ff0
 
-// @f4 0x141f67090
-// BSEventOnDeactivateModifier::cloneNode   bseventondeactivatemodifier.cpp:64
-namespace f4m_141f670a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSEventOnDeactivateModifier_ctor_3(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f670a0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x68);
-    return mem ? BSEventOnDeactivateModifier_ctor_3(mem, arg) : 0;
-}
-}   // namespace f4m_141f670a0
-
 // @f4 0x141f671e0
 // BSEventOnDeactivateModifier::~BSEventOnDeactivateModifier
 namespace f4m_141f671f0 {

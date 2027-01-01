@@ -5,6 +5,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueue
 namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuffer; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) RQPrepareBuffer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueue; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/render/render_primitive.h"

@@ -11,6 +11,7 @@
 #include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
@@ -25,6 +26,7 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
@@ -37,6 +39,7 @@ extern unsigned int iFormsLoaded;
 extern MEM_CONTEXT etMemContextS;
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern TES *tes;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive",
     "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
@@ -141,6 +144,15 @@ void TESDataHandler::CloseAllTES(bool abForceClose) {
     }
 }
 
+void TESDataHandler::EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                                bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) {
+    if (tes->GetInterior())
+        TESObjectCELL::EnumReferencesCloseToPointFromInterior(tes->GetInterior(), aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc,
+            aiEnumData);
+    else if (tes->GetWorldSpace())
+        tes->GetWorldSpace()->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
+}
+
 void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR *apRef, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
     bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) {
     if (!apRef)
@@ -170,6 +182,12 @@ BGSAddonNode *TESDataHandler::GetAddonNode(unsigned int aiIndex) {
     if (aiIndex >= arrayAddonNodes.GetSize())
         return 0;
     return arrayAddonNodes.GetAt(aiIndex);
+}
+
+TESForm *TESDataHandler::GetFormOfTypeAtIndex(unsigned char aeType, unsigned int uiIndex) {
+    if (uiIndex < pFormArrayA[aeType].QSize())
+        return pFormArrayA[aeType][uiIndex];
+    return 0;
 }
 
 bool TESDataHandler::IsIndexValidForType(unsigned char aeType, unsigned int uiIndex) {
@@ -222,6 +240,17 @@ void TESDataHandler::RegenFileListIndexTables() {
         if (entry->IsEmpty())
             break;
         entry->GetItem()->GenIndexTable(pList, false);
+    }
+}
+
+void TESDataHandler::CreateThreadSafeFiles() {
+    AutoMemContext memContext(MC_GAME_MASTERFILE, true, __FILE__, __LINE__);
+    for (BSSimpleList<TESFile *> *pSimpleList = &listFiles; pSimpleList; pSimpleList = pSimpleList->GetNext()) {
+        if (!pSimpleList->GetNext() && !pSimpleList->GetItem())
+            break;
+        TESFile *const pItem = pSimpleList->GetItem();
+        if (pItem->GetChecked())
+            pItem->GetThreadSafeFile(0x4000);
     }
 }
 
@@ -308,6 +337,14 @@ BarterFindFunctor::BarterFindFunctor(TESObjectREFR &arRef) : rRef(arRef), bFound
 
 bool BarterFindFunctor::QFound() const {
     return bFound;
+}
+
+void TESDataHandler::ClearBarterContainer() {
+    AutoMemContext memContext(MC_GAME_INVENTORY, true, __FILE__, __LINE__);
+    if (spBarterContainer) {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(spBarterContainer->GetHandle());
+        spBarterContainer = 0;
+    }
 }
 
 bool TESDataHandler::GetGameSettingsLoaded() const {

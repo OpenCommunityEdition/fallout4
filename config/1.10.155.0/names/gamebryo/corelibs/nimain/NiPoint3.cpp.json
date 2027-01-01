@@ -7,11 +7,6 @@
 "?TransformPoint@NiPoint3@f4m_141b8f880@@QEBAXAEBVNiTransform@2@AEAV12@@Z": "?TransformPoint@NiPoint3@@QEBAXAEBVNiTransform@@AEAV1@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
 },
-"4": {
-"?DEG_1@f4m_141b8f7d0@@3MA": "DEG_1",
-"?DEG_90@f4m_141b8f7d0@@3MA": "DEG_90",
-"?GetUnclampedZAngleFromVector@NiPoint3@f4m_141b8f7d0@@QEBAMXZ": "?GetUnclampedZAngleFromVector@NiPoint3@@QEBAMXZ"
-},
 "5": {
 "?NiPoint3_SaveBinary@f4m_141b8f9f0@@YA_K_K0@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"

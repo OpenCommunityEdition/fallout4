@@ -228,7 +228,6 @@
 "?BSShaderManager_St@f4m_142b4ae80@@3UGlobalObject@1@A": "?St@BSShaderManager@@0UState@1@A",
 "?BSShaderManager_State_ctor@f4m_1427d5ef0@@YAPEAUShaderState@1@PEAU21@@Z": "??0State@BSShaderManager@@QEAA@XZ",
 "?BSShaderManager_State_ctor@f4m_142b4ae80@@YAXPEAUGlobalObject@1@@Z": "??0State@BSShaderManager@@QEAA@XZ",
-"?BSShaderManager_State_dtor@f4m_1427d60b0@@YAX_K@Z": "??1State@BSShaderManager@@QEAA@XZ",
 "?BSShaderManager_bImageSpaceEffects@f4m_1427d7350@@3_NA": "?bImageSpaceEffects@BSShaderManager@@2_NA",
 "?BSShaderManager_bInitialized@f4m_1427d4df0@@3EA": "?bInitialized@BSShaderManager@@1_NA",
 "?BSShaderManager_bInitialized@f4m_1427d5c60@@3_NA": "?bInitialized@BSShaderManager@@1_NA",

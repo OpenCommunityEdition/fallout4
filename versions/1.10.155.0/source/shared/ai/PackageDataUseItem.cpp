@@ -1,4 +1,5 @@
 #include "bscore/memorymanager.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/packagedata.h"
 #include "shared/ai/packagedatauseitem.h"
 #include "shared/ai/packagelocation.h"
@@ -39,4 +40,14 @@ bool TESUseItemPackageData::Compare(TESPackageData *apCompare) {
 }
 
 void TESUseItemPackageData::InitItem(TESForm *) {
+}
+
+void TESUseItemPackageData::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    bool bResult = false;
+    apLoadGameBuffer->LoadDataEndian(&bResult, 1, 1);
+    if (bResult) {
+        PackageLocation *pPackageLocation = new PackageLocation;
+        pSearchLocation = pPackageLocation;
+        pPackageLocation->LoadGame(apLoadGameBuffer);
+    }
 }

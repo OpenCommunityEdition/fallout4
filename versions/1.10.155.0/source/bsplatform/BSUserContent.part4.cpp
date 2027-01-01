@@ -926,25 +926,6 @@ const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t 
 }
 }   // namespace f4m_14256d9c0
 
-// @f4 0x14256d9e0
-// BSPlatform::BSUserContent::GetDetailedImageSize   bsusercontent.cpp:146
-namespace f4m_14256d9f0 {
-struct Entry_14256d9f0 {
-    void* key;
-    void* data;
-    void* value;
-};
-
-// Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0xC8, or null past the count at +0xD8.
-void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t index)
-{
-    if (index < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
-        return (*reinterpret_cast<Entry_14256d9f0**>(object + 0xC8))[index].value;
-    }
-    return 0;
-}
-}   // namespace f4m_14256d9f0
-
 // @f4 0x14256da10
 // BSPlatform::BSUserContent::GetReleaseNoteDescription   bsusercontent.cpp:163
 namespace f4m_14256da20 {
@@ -1604,25 +1585,6 @@ const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t ind
     return name;
 }
 }   // namespace f4m_14256ec00
-
-// @f4 0x14256ec20
-// BSPlatform::BSCreation::GetDetailedImageSize   bsusercontent.cpp:834
-namespace f4m_14256ec30 {
-struct Entry_14256ec30 {
-    void* key;
-    void* data;
-    void* value;
-};
-
-// Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0x60, or null past the count at +0x70.
-void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t index)
-{
-    if (index < *reinterpret_cast<uint32_t*>(object + 0x70)) {
-        return (*reinterpret_cast<Entry_14256ec30**>(object + 0x60))[index].value;
-    }
-    return 0;
-}
-}   // namespace f4m_14256ec30
 
 // @f4 0x14256ec40
 // BSPlatform::BSCreation::AddCategory   bsusercontent.cpp:850
@@ -2296,28 +2258,6 @@ ReleaseNote::ReleaseNote(const bnet::UgcReleaseNote& arReleaseNote) {
 }
 }   // namespace f4m_142570310
 
-// @f4 0x142570640
-// BSPlatform::BNetImage::Clear   bsusercontent.h:71
-namespace f4m_142570650 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-extern char DAT_142c4bb83[];
-unsigned __int64 BSStringT_Set(Object*, void*, unsigned int);
-
-void BSPlatform_BNetImage_Clear(Object* apThis)
-{
-	unsigned __int64 r0 = BSStringT_Set(apThis, DAT_142c4bb83, 0);
-	unsigned __int64 v0 = r0;
-	apThis->u10 = 0;
-}
-}   // namespace f4m_142570650
-
 // @f4 0x1425706a0
 // BSTArray<BSPlatform::BNetImage,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_1425706b0 {
@@ -2347,51 +2287,6 @@ void BSTArray_ConstructDefaultItems(void* ar, unsigned int aiStartIndex, unsigne
     do { ::new (ar) BNetImage(); ar = (void*)((BNetImage*)ar + 1); } while (--n != 0);
 }
 }   // namespace f4m_1425706b0
-
-// @f4 0x142570720
-// BSTArray<BSPlatform::BSUserContent::ReleaseNote,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_142570730 {
-// A pointer with a 32-bit count.
-struct F4PtrCount {
-    void*    ptr;
-    uint32_t count;
-
-    F4PtrCount() : ptr(0), count(0) {}
-};
-
-// A pointer with two 16-bit values.
-struct F4PtrPair {
-    void*    ptr;
-    uint16_t lo;
-    uint16_t hi;
-
-    F4PtrPair() : ptr(0), lo(0), hi(0) {}
-};
-
-struct F4Slot58 {
-    F4PtrCount entry00;
-    F4PtrPair  entry10;
-    F4PtrCount entry20;
-    F4PtrCount entry30;
-    F4PtrCount entry40;
-    uint32_t   value50;
-    uint32_t   value54;
-
-    F4Slot58() : value50(0) {}
-};
-
-struct F4SlotHolder {
-    F4Slot58* slots;
-};
-
-// Default-constructs count slots in place, starting at slot index.
-void BSTArray_ConstructDefaultItems_2(F4SlotHolder* holder, uint32_t index, uint32_t count)
-{
-    F4Slot58* slot = holder->slots + index;
-    for (uint32_t i = 0; i < count; ++i, ++slot)
-        new (slot) F4Slot58;
-}
-}   // namespace f4m_142570730
 
 // @f4 0x1425707a0
 // bnet::VCCS::Price::GetAmount   vccstype.h:138
@@ -2569,35 +2464,6 @@ bnet::VCCS::Currency::Info const* bnet::VCCS::Price::GetCurrencyInfo() const
 }
 }   // namespace f4m_142570820
 #pragma pop_macro("BNET_ASSERT_MSG")
-
-// @f4 0x1425708a0
-// bnet::detail::Optional<bnet::VCCS::Currency::Info>::GetData   optional.h:191
-namespace f4m_1425708b0 {
-extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
-extern "C" char DAT_1430370d0;
-extern "C" char DAT_143037118;
-extern "C" char DAT_143037160;
-
-struct Cls_1425708b0 {
-    uint8_t unk00[0xd8];
-    uint8_t hasData;
-};
-
-extern "C" Cls_1425708b0* detail_Optional_GetData(Cls_1425708b0* self)
-{
-    if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &DAT_143037118, &DAT_1430370d0, 0xc0)) {
-            __debugbreak();
-        }
-    }
-    if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &DAT_143037160, &DAT_1430370d0, 0x147)) {
-            __debugbreak();
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1425708b0
 
 // @f4 0x142570a70
 // bnet::UgcContent::GetPrice   ugccontent.h:316
@@ -2796,29 +2662,6 @@ const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCu
 }
 }
 }   // namespace f4m_142570b40
-
-// @f4 0x142570c50
-// bnet::detail::Optional<bnet::VCCS::Currency::Info>::GetRefData   optional.h:326
-namespace f4m_142570c60 {
-extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
-extern "C" char DAT_1430370d0;
-extern "C" char DAT_143037160;
-
-struct Cls_142570c60 {
-    uint8_t unk00[0xD8];
-    uint8_t hasData;
-};
-
-extern "C" Cls_142570c60* detail_Optional_GetRefData(Cls_142570c60* self)
-{
-    if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &DAT_143037160, &DAT_1430370d0, 0x147)) {
-            __debugbreak();
-        }
-    }
-    return self;
-}
-}   // namespace f4m_142570c60
 
 // @f4 0x142570e70
 // bnet::UgcContent::IsCreationClubContent   ugccontent.h:294

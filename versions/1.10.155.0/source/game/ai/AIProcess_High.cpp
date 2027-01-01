@@ -776,9 +776,23 @@ void AIProcess::SetupNewPackage() {
     }
 }
 
+const BSFixedStringCS &AIProcess::GetSubtitleItem() const {
+    HighProcessData *pHighProcessData = pHigh;
+    if (pHighProcessData)
+        return pHighProcessData->strVoiceSubtitle;
+    return BSFixedStringCS::QEmptyString();
+}
+
 void AIProcess::SetSubtitleItem(const BSFixedStringCS &arSubtitleItem) {
     if (pHigh)
         pHigh->strVoiceSubtitle = arSubtitleItem;
+}
+
+void AIProcess::ClearSubtitleItem() {
+    if (pHigh) {
+        pHigh->strVoiceSubtitle = BSFixedStringCS::QEmptyString();
+        return;
+    }
 }
 
 void AIProcess::SetAvoidWaitTimer(float aftime) {
@@ -1761,6 +1775,10 @@ bool AIProcess::CanSetCombatHeadTrackTarget() const {
     return false;
 }
 
+BSPointerHandle<TESObjectREFR> AIProcess::GetCurrentHeadTrackTarget(AIProcess::HEAD_TRACK_TYPE aType) const {
+    return *(pHigh ? &pHigh->HeadTrackingTargets[aType] : &BSUntypedPointerHandle<>::hNull);
+}
+
 AIProcess::HEAD_TRACK_TYPE AIProcess::GetCurrentHeadTrackType() const {
     AIProcess::HEAD_TRACK_TYPE eValue = HEAD_TRACK_TYPE_DEFAULT;
     if (pHigh) {
@@ -2009,6 +2027,15 @@ void AIProcess::SetStopShoutAudioManually(bool abVal) {
 
 const NiPointer<BGSAttackData> &AIProcess::GetAttackData() {
     return *(pHigh ? &pHigh->spAttackData : &BGSAttackData::QNull());
+}
+
+bool AIProcess::FindAttackData(Actor *apActor, const BSFixedString &arAttackEvent, NiPointer<BGSAttackData> &arspAttackData) {
+    bool bresult = false;
+    if (pHigh) {
+        bresult = apActor->GetAttackDataMap()->FindAttackData(arAttackEvent, pHigh->spAttackData);
+        arspAttackData = pHigh->spAttackData;
+    }
+    return bresult;
 }
 
 bool AIProcess::QAllowForceReadyWeapon() const {

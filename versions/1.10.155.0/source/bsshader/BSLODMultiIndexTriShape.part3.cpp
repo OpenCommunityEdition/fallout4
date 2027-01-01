@@ -98,17 +98,6 @@ Object* BSLODMultiIndexTriShape_ctor_2(Object* apThis)
 }
 }   // namespace f4m_1428dd3b0
 
-// @f4 0x1428dd3f0
-// BSLODMultiIndexTriShape::GetRenderableTris   bslodmultiindextrishape.cpp:174
-namespace f4m_1428dd400 {
-void BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(void*, void*, int);
-
-void BSLODMultiIndexTriShape_GetRenderableTris(void* apArg1, void* apArg2)
-{
-    BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(apArg1, apArg2, 0);
-}
-}   // namespace f4m_1428dd400
-
 // @f4 0x1428dd400
 // BSLODMultiIndexTriShape::GetRenderable   bslodmultiindextrishape.cpp:186
 namespace f4m_1428dd410 {

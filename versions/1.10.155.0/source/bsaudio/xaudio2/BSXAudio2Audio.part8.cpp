@@ -68,47 +68,6 @@ IXAudio2MasteringVoice* BSXAudio2Audio::QMasteringVoice(bool useAlternate) const
 }
 }   // namespace f4m_141af1310
 
-// @f4 0x141af1330
-// BSXAudio2Audio::QChannelMask   bsxaudio2audio.cpp:819
-namespace f4m_141af1340 {
-// src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
-struct Audio_145b0d6c0 {
-    void* unk000;
-    void* device;               // 008
-    char unk010[0x118];
-    unsigned int channelMask;   // 128
-};
-
-extern Audio_145b0d6c0* DAT_145b0d6c0;
-
-// src: reasoned; the global audio object channel mask. Name unknown.
-unsigned int BSXAudio2Audio_QChannelMask()
-{
-    return DAT_145b0d6c0->channelMask;
-}
-}   // namespace f4m_141af1340
-
-// @f4 0x141af1350
-// BSXAudio2Audio::QXAudio2InstancePtr   bsxaudio2audio.cpp:909
-namespace f4m_141af1360 {
-// src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
-struct Audio_145b0d6c0 {
-    void* unk000;
-    void* device;               // 008
-    char unk010[0x118];
-    unsigned int channelMask;   // 128
-};
-
-extern Audio_145b0d6c0* DAT_145b0d6c0;
-
-// src: reasoned; the global audio object device pointer, or null without one. Name unknown.
-void* BSXAudio2Audio_QXAudio2InstancePtr()
-{
-    Audio_145b0d6c0* audio = DAT_145b0d6c0;
-    return audio ? audio->device : 0;
-}
-}   // namespace f4m_141af1360
-
 // @f4 0x141af1370
 // BSXAudio2Audio::GetCompatableSourceVoice   bsxaudio2audio.cpp:922
 namespace f4m_141af1380 {

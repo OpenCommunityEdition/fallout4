@@ -26,6 +26,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void Scaleform::HashSet<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Add<Scaleform::GFx::FontHandle *>(Scaleform::GFx::FontHandle *const &);
 template unsigned __int64 Scaleform::Format<char const *, char const *>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &);
 template unsigned __int64 Scaleform::Format<char const *, char const *, Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &, Scaleform::String const &);
@@ -74,6 +82,7 @@ template struct Emit<bool (Scaleform::GFx::FontManager::NodePtr::*)(const Scalef
 template struct Emit<bool (Scaleform::GFx::FontManager::NodePtr::*)(const Scaleform::GFx::FontManager::FontKey &) const, &Scaleform::GFx::FontManager::NodePtr::operator==>;
 template bool Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::ConstIterator::operator!=(Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::ConstIterator const &) const;
 template bool Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::ConstIterator::operator!=(Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::ConstIterator const &) const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontData>, Scaleform::GFx::FontData *>;
 template Scaleform::GFx::FontProvider * Scaleform::Ptr<Scaleform::GFx::FontProvider>::operator->() const;
 template Scaleform::GFx::FontManager::NodePtr * Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator::operator->() const;
 template Scaleform::GFx::FontHandle & Scaleform::Ptr<Scaleform::GFx::FontHandle>::operator*() const;

@@ -8,6 +8,7 @@
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysModifier::NiPSysModifier(const BSFixedString &kName, unsigned int uiOrder) {
     m_uiOrder = uiOrder;
@@ -52,6 +53,15 @@ bool NiPSysModifier::RegisterStreamables(NiStream &kStream) {
         return false;
     kStream.RegisterFixedString(m_kName);
     return true;
+}
+
+void NiPSysModifier::SaveBinary(NiStream &kStream) {
+    NiObject::SaveBinary(kStream);
+    kStream.SaveFixedString(m_kName);
+    NiStreamSaveBinary(kStream, m_uiOrder);
+    kStream.SaveLinkID(m_pkTarget);
+    bool bActive = m_bActive;
+    NiStreamSaveBinary(kStream, bActive);
 }
 
 bool NiPSysModifier::IsEqual(NiObject *pkObject) {

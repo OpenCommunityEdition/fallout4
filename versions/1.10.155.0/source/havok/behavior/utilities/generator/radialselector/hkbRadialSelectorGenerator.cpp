@@ -2,10 +2,16 @@
 #include "havok/behavior/utilities/generator/radialselector/hkbradialselectorgenerator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+
+hkbNode *hkbRadialSelectorGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbRadialSelectorGenerator(*this);
+}
 
 void hkbRadialSelectorGenerator::activate(const hkbContext &arHkbContext) {
     m_hasSetLocalTime = false;

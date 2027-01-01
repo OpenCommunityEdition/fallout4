@@ -399,26 +399,6 @@ unsigned int RenderTargetManager::QCurrentRenderTargetHeight() const
 }   // namespace BSGraphics
 }   // namespace f4m_141d315e0
 
-// @f4 0x141d31640
-// BSGraphics::RenderTargetManager::QCurrentRenderTarget   bsgraphicsrendertargetmanager.cpp:617
-namespace f4m_141d31650 {
-extern __declspec(thread) uint64_t BSGraphics_pCurContext;
-extern uint64_t BSGraphics_pDefaultContext;
-
-uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
-{
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bf4);
-        return value331;
-    } else {
-        const uint64_t value401 = BSGraphics_pDefaultContext;
-        const uint32_t value471 = *reinterpret_cast<const uint32_t*>(value401 + 0x1bf4);
-        return value471;
-    }
-}
-}   // namespace f4m_141d31650
-
 // @f4 0x141d31680
 // BSGraphics::RenderTargetManager::QCurrentPlatformRenderTarget   bsgraphicsrendertargetmanager.cpp:627
 namespace f4m_141d31690 {
@@ -451,22 +431,6 @@ int RenderTargetManager::QCurrentPlatformRenderTarget() const
 }
 }   // namespace f4m_141d31690
 
-// @f4 0x141d316d0
-// BSGraphics::RenderTargetManager::QCurrentDepthStencilTarget   bsgraphicsrendertargetmanager.cpp:637
-namespace f4m_141d316e0 {
-extern __declspec(thread) void *BSGraphics_pCurContext;
-extern void *BSGraphics_pDefaultContext;
-
-uint32_t BSGraphics_RenderTargetManager_QCurrentDepthStencilTarget() {
-  char *entry = static_cast<char *>(BSGraphics_pCurContext);
-  if (entry) {
-    return *reinterpret_cast<uint32_t *>(entry + 0x1bf8);
-  }
-  return *reinterpret_cast<uint32_t *>(static_cast<char *>(BSGraphics_pDefaultContext) +
-                                       0x1bf8);
-}
-}   // namespace f4m_141d316e0
-
 // @f4 0x141d31710
 // BSGraphics::RenderTargetManager::QCurrentPlatformDepthStencilTarget   bsgraphicsrendertargetmanager.cpp:647
 namespace f4m_141d31720 {
@@ -498,16 +462,6 @@ int RenderTargetManager::QCurrentPlatformDepthStencilTarget() const
     return DepthStencilTargetIdA[index];
 }
 }   // namespace f4m_141d31720
-
-// @f4 0x141d31760
-// BSGraphics::RenderTargetManager::QShadowMapArrayDepthStencil   bsgraphicsrendertargetmanager.cpp:657
-namespace f4m_141d31770 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil()
-{
-    return 0x6;
-}
-}   // namespace f4m_141d31770
 
 // @f4 0x141d31770
 // BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetWidth   bsgraphicsrendertargetmanager.cpp:677
@@ -1110,26 +1064,6 @@ uint32_t BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetHeight() co
     return cubeMapRenderTargetData[state->currentCubeMapRenderTarget].height;
 }
 }   // namespace f4m_141d317d0
-
-// @f4 0x141d31810
-// BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTarget   bsgraphicsrendertargetmanager.cpp:697
-namespace f4m_141d31820 {
-extern __declspec(thread) uint64_t BSGraphics_pCurContext;
-extern uint64_t BSGraphics_pDefaultContext;
-
-uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
-{
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bfc);
-        return value331;
-    } else {
-        const uint64_t value401 = BSGraphics_pDefaultContext;
-        const uint32_t value471 = *reinterpret_cast<const uint32_t*>(value401 + 0x1bfc);
-        return value471;
-    }
-}
-}   // namespace f4m_141d31820
 
 // @f4 0x141d31850
 // BSGraphics::RenderTargetManager::QCurrentPlatformCubeMapRenderTarget   bsgraphicsrendertargetmanager.cpp:707
@@ -2746,17 +2680,6 @@ void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensi
     BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, &s, 0, 0, true);
 }
 }   // namespace f4m_141d31b20
-
-// @f4 0x141d31b70
-// BSGraphics::RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport   bsgraphicsrendertargetmanager.cpp:409
-namespace f4m_141d31b80 {
-struct Obj {
-    char m_pad[0xfa7];
-    unsigned char m_value;
-};
-
-void BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141d31b80
 
 // @f4 0x141d31e10
 // BSGraphics::RenderTargetManager::SetEnableDynamicResolution   bsgraphicsrendertargetmanager.cpp:432
@@ -7580,24 +7503,6 @@ void RenderTargetManager::SetCSUnorderedAccessTarget(unsigned int aIndex, int aT
 }
 }   // namespace f4m_141d327f0
 
-// @f4 0x141d328b0
-// BSGraphics::RenderTargetManager::DecompressDepthStencilTarget   bsgraphicsrendertargetmanager.cpp:1007
-namespace f4m_141d328c0 {
-// Does nothing (an empty override or callback).
-void BSGraphics_RenderTargetManager_DecompressDepthStencilTarget()
-{
-}
-}   // namespace f4m_141d328c0
-
-// @f4 0x141d328c0
-// BSGraphics::RenderTargetManager::ResummarizeHTileDepthStencilTarget   bsgraphicsrendertargetmanager.cpp:1018
-namespace f4m_141d328d0 {
-// Does nothing (an empty override or callback).
-void BSGraphics_RenderTargetManager_ResummarizeHTileDepthStencilTarget()
-{
-}
-}   // namespace f4m_141d328d0
-
 // @f4 0x141d328d0
 // BSGraphics::RenderTargetManager::SaveRenderTargetToFile   bsgraphicsrendertargetmanager.cpp:1032
 namespace f4m_141d328e0 {
@@ -8021,69 +7926,6 @@ void BSGraphics_RenderTargetManager_ReleaseCubemap(void* manager, int aCubemapTa
 #pragma pop_macro("persistencyArray")
 #pragma pop_macro("reservationArray")
 
-// @f4 0x141d32cf0
-// BSGraphics::RenderTargetManager::QIsAcquiredRenderTarget   bsgraphicsrendertargetmanager.cpp:844
-namespace f4m_141d32d00 {
-struct Object_141d32d00 {
-    char unk000[0xdc4];
-    int ids[1];  // dc4
-};
-
-// src: reasoned; true when id i is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(const Object_141d32d00* object, int i)
-{
-    return object->ids[i] != -1;
-}
-}   // namespace f4m_141d32d00
-
-// @f4 0x141d32d10
-// BSGraphics::RenderTargetManager::QIsAcquiredDepthStencil   bsgraphicsrendertargetmanager.cpp:853
-namespace f4m_141d32d20 {
-struct Object_141d32d20 {
-    char unk000[0xf54];
-    int ids[1];  // f54
-};
-
-// src: reasoned; true when id i of the second table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(const Object_141d32d20* object, int i)
-{
-    return object->ids[i] != -1;
-}
-}   // namespace f4m_141d32d20
-
-// @f4 0x141d32d30
-// BSGraphics::RenderTargetManager::QIsAcquiredCubemap   bsgraphicsrendertargetmanager.cpp:862
-namespace f4m_141d32d40 {
-struct Object_141d32d40 {
-    char unk000[0xf84];
-    int ids[1];  // f84
-};
-
-// src: reasoned; true when id i of the third table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredCubemap(const Object_141d32d40* object, int i)
-{
-    return object->ids[i] != -1;
-}
-}   // namespace f4m_141d32d40
-
-// @f4 0x141d32d50
-// BSGraphics::RenderTargetManager::SyncRenderTarget   bsgraphicsrendertargetmanager.cpp:1110
-namespace f4m_141d32d60 {
-// Does nothing (an empty override or callback).
-void BSGraphics_RenderTargetManager_SyncRenderTarget()
-{
-}
-}   // namespace f4m_141d32d60
-
-// @f4 0x141d32d60
-// BSGraphics::RenderTargetManager::SyncDepthTarget   bsgraphicsrendertargetmanager.cpp:1118
-namespace f4m_141d32d70 {
-// Does nothing (an empty override or callback).
-void BSGraphics_RenderTargetManager_SyncDepthTarget()
-{
-}
-}   // namespace f4m_141d32d70
-
 // @f4 0x141d32d70
 // BSGraphics::RenderTargetManager::DestroyRenderTargets   bsgraphicsrendertargetmanager.cpp:1308
 namespace f4m_141d32d80 {
@@ -8348,42 +8190,6 @@ void RenderTargetManager::DestroyRenderTargets()
 }
 }
 }   // namespace f4m_141d32d80
-
-// @f4 0x141d33100
-// BSGraphics::RenderTargetManager::GetPlatformTargetFromRenderTarget   bsgraphicsrendertargetmanager.cpp:1130
-namespace f4m_141d33110 {
-struct Object_141d33110
-{
-    uint32_t BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(int32_t index) const;
-
-    uint8_t unk00[0xDC4];
-    uint32_t values[1]; // 0xDC4
-};
-
-// Returns the value at the index.
-uint32_t Object_141d33110::BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(int32_t index) const
-{
-    return values[index];
-}
-}   // namespace f4m_141d33110
-
-// @f4 0x141d33120
-// BSGraphics::RenderTargetManager::GetPlatformTargetFromDepthStencilTarget   bsgraphicsrendertargetmanager.cpp:1142
-namespace f4m_141d33130 {
-struct Object_141d33130
-{
-    uint32_t BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(int32_t index) const;
-
-    uint8_t unk00[0xF54];
-    uint32_t values[1]; // 0xF54
-};
-
-// Returns the value at the index.
-uint32_t Object_141d33130::BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(int32_t index) const
-{
-    return values[index];
-}
-}   // namespace f4m_141d33130
 
 // @f4 0x141d33140
 // BSGraphics::RenderTargetManager::MustBeKept   bsgraphicsrendertargetmanager.cpp:1302
@@ -9807,47 +9613,6 @@ void init_RenderTargetHandleA()
 }
 }   // namespace f4m_142af6e60
 
-// @f4 0x142af6e90
-// `dynamic initializer for 'bForceAllRenderTarget''   bsgraphicsrendertargetmanager.cpp:31
-namespace f4m_142af6ea0 {
-// src: placeholder name init_bForceAllRenderTarget (dynamic initializer for 'bForceAllRenderTarget', PC_PDB_2019 0x142af6ea0)
-
-extern SettingT<INISettingCollection> bForceAllRenderTarget_f;
-extern void destroy_bForceAllRenderTarget();
-
-struct IniSettingAccess : SettingT<INISettingCollection> {
-    static void AddToCollection(Setting *setting)
-    {
-        InitCollection();
-        pCollection->Add(setting);
-    }
-};
-
-struct ContextScope {
-    uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
-    ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
-
-struct SettingInit : SettingLifetime {
-    __forceinline SettingInit()
-    {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&bForceAllRenderTarget_f);
-    }
-};
-
-int init_bForceAllRenderTarget()
-{
-    reinterpret_cast<SettingInit &>(bForceAllRenderTarget_f).SettingInit::SettingInit();
-    return atexit(destroy_bForceAllRenderTarget);
-}
-}   // namespace f4m_142af6ea0
-
 // @f4 0x142af6f00
 // BSGraphics::`dynamic initializer for 'gRenderTargetManager''   bsgraphicsrendertargetmanager.cpp:139
 namespace f4m_142af6f10 {
@@ -9961,19 +9726,6 @@ void destroy_RenderTargetHandleA()
     BSTArrayHeapAllocator_dtor(&DAT_146542ac8);
 }
 }   // namespace f4m_142bff7a0
-
-// @f4 0x142bff7f0
-// `dynamic atexit destructor for 'bForceAllRenderTarget''
-namespace f4m_142bff800 {
-// src: placeholder name destroy_bForceAllRenderTarget (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff800)
-
-extern SettingT<INISettingCollection> bForceAllRenderTarget_f;
-
-void destroy_bForceAllRenderTarget()
-{
-    bForceAllRenderTarget_f.~SettingT();
-}
-}   // namespace f4m_142bff800
 
 // @f4 0x142bff840
 // BSGraphics::`dynamic atexit destructor for 'gRenderTargetManager''

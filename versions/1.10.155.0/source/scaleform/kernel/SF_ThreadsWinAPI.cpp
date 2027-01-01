@@ -1,5 +1,7 @@
 #include <windows.h>
 #include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_threads.h"
 #include "scaleform/kernel/sf_threadswinapi.local.h"
 
@@ -59,11 +61,28 @@ bool MutexImpl::IsSignaled() const {
     return LockCount == 0;
 }
 
+void Mutex::DoLock() {
+    pImpl->DoLock();
+}
+
+bool Mutex::TryLock() {
+    return pImpl->TryLock();
+}
+
 void Mutex::Unlock() {
     pImpl->Unlock(this);
 }
 
+bool Mutex::IsSignaled() const {
+    return pImpl->IsSignaled();
+}
+
 bool Mutex::TryAcquireCommit() {
+    return true;
+}
+
+bool Mutex::TryAcquireCancel() {
+    pImpl->Unlock(this);
     return true;
 }
 
@@ -102,6 +121,14 @@ void WaitConditionImpl::QueueFindAndRemove(WaitConditionImpl::EventPoolEntry *ap
                 pQueueTail = apEventPoolEntry->pPrev;
             return;
         }
+    }
+}
+
+WaitCondition::~WaitCondition() {
+    WaitConditionImpl *pImpl2 = pImpl;
+    if (pImpl2) {
+        pImpl2->~WaitConditionImpl();
+        Memory::pGlobalHeap->Free(pImpl2);
     }
 }
 

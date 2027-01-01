@@ -1108,27 +1108,6 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
 }
 }   // namespace f4m_140cc7f30
 
-// @f4 0x140cd2200
-// `anonymous namespace'::ReceiverData::GetTunedFreqDist   radiomanager.cpp:311
-namespace f4m_140cd2210 {
-extern float DAT_142c48d68;
-
-struct Object
-{
-    uint8_t unknown000[0x48];
-    float unknown048;
-    float unknown04c;
-};
-
-float ReceiverData_GetTunedFreqDist(Object* object)
-{
-    float value = object->unknown048;
-    if (value == 0.0f)
-        return DAT_142c48d68;
-    return fabsf(object->unknown04c - value);
-}
-}   // namespace f4m_140cd2210
-
 // @f4 0x140cd26c0
 // `anonymous namespace'::RangeInfo::LocationChanged   radiomanager.cpp:262
 namespace f4m_140cd26d0 {

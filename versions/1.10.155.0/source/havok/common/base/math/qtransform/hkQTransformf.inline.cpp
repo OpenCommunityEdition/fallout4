@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkQTransformf;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

@@ -50,6 +50,11 @@ const Filter *FilterSet::GetFilter(unsigned __int64 aiValue) const {
     return Filters[aiValue];
 }
 
+void FilterSet::SetFilter(unsigned __int64 aiValue, Filter *apFilter) {
+    Ptr<Filter> *pPtr = &Filters[0];
+    pPtr[aiValue] = apFilter;
+}
+
 bool FilterSet::GetCacheAsBitmap() const {
     return CacheAsBitmap;
 }

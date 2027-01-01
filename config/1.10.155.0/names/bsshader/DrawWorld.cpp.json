@@ -961,7 +961,6 @@
 "?NiPoint3_ZERO@f4m_142856b70@@3MB": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_1428598a0@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_142b4c410@@3MA": "?ZERO@NiPoint3@@2V1@B",
-"?NiPointer_op_convert@f4m_142858dd0@@YAPEAXPEAUUnkObject@1@@Z": "??B?$NiPointer@VBSShadowFrustumLight@@@@QEBAPEAVBSShadowFrustumLight@@XZ",
 "?NiPointer_vector_deleting_destructor@f4m_142858e30@@YAPEAXPEAUNiPointer@1@I@Z": "??_E?$NiPointer@VBSShadowFrustumLight@@@@QEAAPEAXI@Z",
 "?NiTransform_IDENTITY@f4m_1428598a0@@3UNiTransform@1@A": "?IDENTITY@NiTransform@@2V1@B",
 "?NiTransform_PlayerAdjust@f4m_142858440@@3MA": "?PlayerAdjust@NiTransform@@2VNiPoint3A@@A",

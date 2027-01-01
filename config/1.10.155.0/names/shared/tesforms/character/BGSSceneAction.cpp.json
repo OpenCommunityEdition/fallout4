@@ -29,32 +29,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "__ImageBase": "_sub_140000000"
-},
-"2": {
-"?BGSSceneActionDialogue_dtor@f4m_140597e90@@YAXPEAE@Z": "??1BGSSceneActionDialogue@@UEAA@XZ",
-"?BSCRC32_GenerateCRC@f4m_140597e90@@YAXPEAE_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?BSInputEnableLayer_DecRef@f4m_140597e90@@YAIPEAE@Z": "?DecRef@BSInputEnableLayer@@QEAAIXZ",
-"?BSTArrayBase_dtor@f4m_140597e90@@YAXPEAE@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_Deallocate@f4m_140597e90@@YAXPEAE@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
-"?BSTArrayHeapAllocator_dtor@f4m_140597e90@@YAXPEAE@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?DAT_142c6b658@f4m_140597e90@@3PAEA": "??_7BGSSceneAction@@6B@",
-"?DAT_142cb7488@f4m_140597e90@@3PAEA": "??_7BGSSceneActionDialogue@@6B@",
-"?DAT_143714984@f4m_140597e90@@3IA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0xc",
-"?DAT_143714988@f4m_140597e90@@3IA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0x10",
-"?DAT_143714990@f4m_140597e90@@3_KA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0x18",
-"?DAT_1437149a0@f4m_140597e90@@3_KA": "?PlayerDialogueFOVOverrideMap@BGSSceneActionDialogue@@1V?$BSTHashMap@PEAVBGSSceneActionDialogue@@UFOVDATA@@UBSTDefaultScatterTable@@@@A+0x28",
-"?DAT_1438cc980@f4m_140597e90@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140597e90@@3PAEA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_140597e90@@YAXPEAE0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140597e90@@YAXPEAE0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?imp_memcpy_s@f4m_140597e90@@3PEAEEA": "__imp_memcpy_s",
-"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
-"BSTArrayHeapAllocator_dtor": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"DAT_142c6b658": "??_7BGSSceneAction@@6B@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

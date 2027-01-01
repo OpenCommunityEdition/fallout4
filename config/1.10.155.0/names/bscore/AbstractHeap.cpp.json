@@ -12,7 +12,6 @@
 "?AbstractHeap_AddBlockToFreeList@f4m_141b1efb0@@YAX_J0@Z": "?AddBlockToFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
 "?AbstractHeap_CleanEnd@f4m_141b1efb0@@YAX_J@Z": "?CleanEnd@AbstractHeap@@IEAAXXZ",
 "?AbstractHeap_GetLargeFreeTreeForSize@f4m_141b1f3e0@@YAK_K@Z": "?GetLargeFreeTreeForSize@AbstractHeap@@KA_K_K@Z",
-"?AbstractHeap_GetMemoryStats@f4m_141b1e3b0@@YAXPEBUHeap_141b1e3b0@1@PEAUStats_141b1e3b0@1@@Z": "?GetMemoryStats@AbstractHeap@@UEAAXPEAUMemoryStats@@@Z",
 "?AbstractHeap_InitHeap@f4m_141b1e410@@YAXPEAUAllocationContext@1@@Z": "?InitHeap@AbstractHeap@@IEAAXXZ",
 "?AbstractHeap_MergeFreeBlocks@f4m_141b1efb0@@YA_J_J00@Z": "?MergeFreeBlocks@AbstractHeap@@IEAAXPEAVHeapBlock@@0@Z",
 "?AbstractHeap_RemoveBlockFromFreeList@f4m_141b1efb0@@YAX_J0@Z": "?RemoveBlockFromFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",

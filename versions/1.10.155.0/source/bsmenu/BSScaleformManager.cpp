@@ -1,4 +1,7 @@
+#include <math.h>
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsgraphics/bsgraphicsstate.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/bsscaleformmanager.h"
 #include "bsmenu/bsscaleformmanager.local.h"
@@ -10,6 +13,13 @@
 #include "scaleform/src/kernel/heappt/heappt_sysallocmapper.h"
 
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
+namespace BSGraphics { extern State gState; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneXWide16x10; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneXWide; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneX; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneYWide16x10; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneYWide; }
+namespace { extern SettingT<INISettingCollection> fSafeZoneY; }
 
 SettingT<INISettingCollection> sFontConfigFile("sFontConfigFile:Fonts", "Interface\\FontConfig.txt");
 SettingT<INISettingCollection> fDebugFontSize("fDebugFontSize:Interface", 13.0f);
@@ -65,4 +75,22 @@ void BSScaleformManager::ChangeMovieToDynamicViewport(Scaleform::GFx::Movie &arM
 
 void BSScaleformManager::SetTranslator(BSScaleformTranslator *apTranslator) {
     pLoader->SetState(Scaleform::GFx::State::State_Translator, apTranslator);
+}
+
+float BSScaleformManager::GetScreenSafeX() const {
+    if (static_cast<float>(BSGraphics::gState.uiBackBufferWidth) / static_cast<float>(BSGraphics::gState.uiBackBufferHeight) > 1.3333334f) {
+        if (fabsf(1.6f - static_cast<float>(BSGraphics::gState.uiBackBufferWidth) / static_cast<float>(BSGraphics::gState.uiBackBufferHeight)) <= 0.0001f)
+            return fSafeZoneXWide16x10.Float();
+        return fSafeZoneXWide.Float();
+    }
+    return fSafeZoneX.Float();
+}
+
+float BSScaleformManager::GetScreenSafeY() const {
+    if (static_cast<float>(BSGraphics::gState.uiBackBufferWidth) / static_cast<float>(BSGraphics::gState.uiBackBufferHeight) > 1.3333334f) {
+        if (fabsf(1.6f - static_cast<float>(BSGraphics::gState.uiBackBufferWidth) / static_cast<float>(BSGraphics::gState.uiBackBufferHeight)) <= 0.0001f)
+            return fSafeZoneYWide16x10.Float();
+        return fSafeZoneYWide.Float();
+    }
+    return fSafeZoneY.Float();
 }

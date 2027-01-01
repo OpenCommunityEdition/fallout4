@@ -73,32 +73,6 @@ __fastcall BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier(hkFinishLoad
 }
 }   // namespace f4m_141f6c1d0
 
-// @f4 0x141f6c200
-// BSLookAtCapturePoseModifier::cloneNode   bslookatcaptureposemodifier.cpp:57
-namespace f4m_141f6c210 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSLookAtCapturePoseModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f6c210(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSLookAtCapturePoseModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f6c210
-
 // @f4 0x141f6c260
 // BSLookAtCapturePoseModifier::getActiveEvents   bslookatcaptureposemodifier.cpp:75
 namespace f4m_141f6c270 {
@@ -138,50 +112,6 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
     }
 }
 }   // namespace f4m_141f6c2a0
-
-// @f4 0x141f6c930
-// BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier   bslookatcaptureposemodifier.cpp:48
-namespace f4m_141f6c940 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	unsigned char u50;
-	char pad51[0x7];
-	unsigned int u58;
-	unsigned char u5c;
-	unsigned char u5d;
-};
-
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char u50;
-	char pad51[0x7];
-	unsigned int u58;
-	unsigned char u5c;
-	unsigned char u5d;
-};
-
-extern void* DAT_142def588[];
-extern void* DAT_142ea5698[];
-void hkbNode_ctor_2();
-
-Object* BSLookAtCapturePoseModifier_ctor(Object* apThis, Arg1* apArg1)
-{
-	hkbNode_ctor_2();
-	apThis->pVtable = DAT_142def588;
-	apThis->u50 = (unsigned char)apArg1->u50;
-	apThis->pVtable = DAT_142ea5698;
-	apThis->u58 = apArg1->u58;
-	apThis->u5c = (unsigned char)apArg1->u5c;
-	apThis->u5d = (unsigned char)apArg1->u5d;
-	return apThis;
-}
-}   // namespace f4m_141f6c940
 
 // @f4 0x141f6ca20
 // BSLookAtCapturePoseModifier::`scalar deleting destructor'

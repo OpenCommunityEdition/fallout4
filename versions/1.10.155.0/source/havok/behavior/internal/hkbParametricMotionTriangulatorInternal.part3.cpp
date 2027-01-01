@@ -104,17 +104,3 @@ void quadSinCos_141a67110(__m128 inX, __m128& s, __m128& c) {
 
 }  // namespace hkMath
 }   // namespace f4m_141a67110
-
-// @f4 0x141a68240
-// hkPointerMap<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTrian   hkpointermap.h:123
-namespace f4m_141a68250 {
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkPointerMap_dtor(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_141a68250

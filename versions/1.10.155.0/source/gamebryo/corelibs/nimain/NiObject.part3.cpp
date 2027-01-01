@@ -434,56 +434,6 @@ void* ScalarDeletingDestructor(DeepCopyStream* object, unsigned int flags)
 }
 }   // namespace f4m_141b95610
 
-// @f4 0x141b95b90
-// `anonymous namespace'::DeepCopyStream::LoadHeader   niobject.cpp:194
-namespace f4m_141b95ba0 {
-extern "C" void NiTLargeArray_SetSize(void* self, uint32_t value);
-
-struct Cls_141b95ba0 {
-    uint8_t unk00[0x318];
-    uint8_t field318[0x80];
-    void* field398;
-};
-
-extern "C" bool DeepCopyStream_LoadHeader(Cls_141b95ba0* self)
-{
-    void* obj = self->field398;
-    uint32_t value;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef uint64_t(__fastcall* Fn_141b95ba0)(void*, uint32_t*, uint32_t);
-    uint64_t result = reinterpret_cast<Fn_141b95ba0>(vtable[5])(obj, &value, 4);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
-    NiTLargeArray_SetSize(self->field318, value);
-    return true;
-}
-}   // namespace f4m_141b95ba0
-
-// @f4 0x141b95e00
-// `anonymous namespace'::DeepCopyStream::SaveHeader   niobject.cpp:189
-namespace f4m_141b95e10 {
-class DispatchInterface141b95e10_28 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t DeepCopyStream_SaveHeader(uint64_t arg1)
-{
-    uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x32c);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b95e10_28*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult1);
-    return callResult1;
-}
-}   // namespace f4m_141b95e10
-
 // @f4 0x142aee990
 // `dynamic initializer for 'NiObject::ms_RTTI''   niobject.cpp:93
 namespace f4m_142aee9a0 {

@@ -36,6 +36,12 @@ void BGSDestructibleObjectForm::InitializeDataComponent() {
     pData = 0;
 }
 
+void BGSDestructibleObjectForm::ClearDataComponent() {
+    DestructibleObjectData *pData2 = pData;
+    delete pData2;
+    pData = 0;
+}
+
 bool BGSDestructibleObjectForm::IsDestructible(TESForm *apForm) {
     BGSDestructibleObjectForm *pDestructionForm = GetDestructionForm(apForm);
     if (!pDestructionForm)

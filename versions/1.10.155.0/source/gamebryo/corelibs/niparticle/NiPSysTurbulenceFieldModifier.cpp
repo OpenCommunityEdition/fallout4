@@ -59,6 +59,11 @@ bool NiPSysTurbulenceFieldModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 
+void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream &kStream) {
+    NiPSysFieldModifier::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fFrequency);
+}
+
 bool NiPSysTurbulenceFieldModifier::IsEqual(NiObject *pkObject) {
     if (!NiPSysFieldModifier::IsEqual(pkObject))
         return false;

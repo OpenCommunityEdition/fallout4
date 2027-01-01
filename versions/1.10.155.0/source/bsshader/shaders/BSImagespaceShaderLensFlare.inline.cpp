@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiColor;
 class __declspec(dllexport) BSImagespaceShaderLensFlareVisibility;
+class __declspec(dllexport) BSLensFlareSpriteRenderData;
 class __declspec(dllexport) BSLight;
 
 #include "bscore/bstarray.h"

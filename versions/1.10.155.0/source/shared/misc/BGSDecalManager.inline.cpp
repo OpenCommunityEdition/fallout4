@@ -28,6 +28,7 @@ class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSTriShape;
 class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) NiTransform;
+struct __declspec(dllexport) hknpCollisionResult;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 
 #include <xmmintrin.h>
@@ -98,6 +99,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add<BSTempEffectScreenSpaceDecal *>(BSTempEffectScreenSpaceDecal *);
@@ -186,8 +195,11 @@ template bool NiPointer<NiAVObject>::operator!=(NiAVObject *) const;
 template bool NiPointer<NiTexture>::operator!=(NiTexture *) const;
 template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::operator!=(BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> const *);
 template NiPointer<BGSDecalNode> & BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<BSTempEffectParticle>::operator BSTempEffectParticle *() const;
-template NiPointer<BSSkin::Instance>::operator BSSkin::Instance *() const;
+template struct EmitConversion<NiPointer<BGSDecalNode>, BGSDecalNode *>;
+template struct EmitConversion<NiPointer<BSTempEffect>, BSTempEffect *>;
+template struct EmitConversion<NiPointer<BSTempEffectGeometryDecal>, BSTempEffectGeometryDecal *>;
+template struct EmitConversion<NiPointer<BSTempEffectParticle>, BSTempEffectParticle *>;
+template struct EmitConversion<NiPointer<BSSkin::Instance>, BSSkin::Instance *>;
 template BGSDecalNode * NiPointer<BGSDecalNode>::operator->() const;
 template BSDeferredDecal::BSDFDecal * NiPointer<BSDeferredDecal::BSDFDecal>::operator->() const;
 template BSTempEffect * NiPointer<BSTempEffect>::operator->() const;

@@ -38,6 +38,8 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern NiPointer<PlayerCharacter> pPlayer;
 int BSsprintf(char *, unsigned __int64, const char *, ...);
 
+TESBoundObject::~TESBoundObject() {}
+
 NiPoint3 TESBoundObject::GetBoundMin() const {
     return NiPoint3(static_cast<float>(BoundData.BoundMin.x), static_cast<float>(BoundData.BoundMin.y),
         static_cast<float>(BoundData.BoundMin.z));
@@ -67,6 +69,15 @@ void TESBoundObject::Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &
     CloneLoadedGraphics(apRequester, LoadGraphics(apRequester), arsp3d, aDeepCopy);
 }
 
+bool TESBoundObject::Activate(TESObjectREFR *apREFR, TESObjectREFR *apREFR2, TESBoundObject *apBoundObject, int aiValue) {
+    Actor *pActor = dynamic_cast<Actor *>(apREFR2);
+    if (pActor && apREFR) {
+        pActor->PickUpObject(apREFR, aiValue, true);
+        return true;
+    }
+    return false;
+}
+
 COMMAND_REFUSAL_TYPE TESBoundObject::CalculateDoFavor(Actor *apActor, bool abValue, TESObjectREFR *apREFR, float afValue) const {
     if (abValue && afValue > 2.0f) {
         apActor->GetCurrentAIProcess()->ProcessGreet(apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, false, false, true, false);
@@ -76,6 +87,8 @@ COMMAND_REFUSAL_TYPE TESBoundObject::CalculateDoFavor(Actor *apActor, bool abVal
 }
 
 TESBoundAnimObject::TESBoundAnimObject() {}
+
+TESBoundAnimObject::~TESBoundAnimObject() {}
 
 TESObject::TESObject() {}
 

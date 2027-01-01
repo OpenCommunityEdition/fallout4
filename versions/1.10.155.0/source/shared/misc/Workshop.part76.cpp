@@ -3,26 +3,6 @@
 #include "Setting.h"
 #include "havok_base.h"
 
-// @f4 0x1401ef1c0
-// Workshop::ToggleWorkshopMode   workshop.cpp:15309
-namespace f4m_1401ef1d0 {
-extern uint8_t Workshop_bEnabled;
-extern bool Workshop_ExitSignaled;
-extern bool Workshop_AllowReentryOnExit;
-
-void Workshop_StartWorkshop(void*);
-
-void Workshop_ToggleWorkshopMode(void*, void* object)
-{
-    if (Workshop_bEnabled == 0) {
-        Workshop_StartWorkshop(object);
-        return;
-    }
-    Workshop_ExitSignaled = true;
-    Workshop_AllowReentryOnExit = true;
-}
-}   // namespace f4m_1401ef1d0
-
 // @f4 0x1401ef1f0
 // Workshop::SetWorkshopAdjustInputMode   workshop.cpp:15323
 namespace f4m_1401ef200 {
@@ -38,32 +18,6 @@ void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
     BSInputEnableManager_EnableUserEvent(DAT_1458d0780, *Workshop_spInputLayer, 2, disabled, 2);
 }
 }   // namespace f4m_1401ef200
-
-// @f4 0x1401ef270
-// Workshop::InitSDM   workshop.cpp:16513
-namespace f4m_1401ef280 {
-extern unsigned char kReferenceEventSink[];
-extern unsigned char DAT_1436dc2e0[];
-extern unsigned char DAT_1436dc2e8[];
-extern unsigned char DAT_1436dc2f0[];
-extern unsigned char DAT_1436dc2f8[];
-void TESHarvestEvent_RegisterSink(void*);
-void Workshop_InitItemRecipeMaps();
-void LocationLinked_RegisterSink(void*);
-void TESObjectREFR_Events_RegisterForDestructionStageChanged(void*);
-void TESObjectREFR_Events_RegisterForOpenCloseEvent(void*);
-void Bleedout_RegisterSink(void*);
-
-void Workshop_InitSDM()
-{
-    TESObjectREFR_Events_RegisterForOpenCloseEvent(kReferenceEventSink);
-    TESObjectREFR_Events_RegisterForDestructionStageChanged(DAT_1436dc2e0);
-    TESHarvestEvent_RegisterSink(DAT_1436dc2e8);
-    LocationLinked_RegisterSink(DAT_1436dc2f0);
-    Workshop_InitItemRecipeMaps();
-    Bleedout_RegisterSink(DAT_1436dc2f8);
-}
-}   // namespace f4m_1401ef280
 
 // @f4 0x1401ef2c0
 // Workshop::KillSDM   workshop.cpp:16527

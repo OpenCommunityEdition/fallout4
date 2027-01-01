@@ -1,6 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 namespace Scaleform { class __declspec(dllexport) StringLH; }
 namespace Scaleform { class __declspec(dllexport) String; }
 #endif
@@ -17,6 +17,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template bool Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::String::NoCaseKey>(Scaleform::String::NoCaseKey const &) const;
 template bool Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeRef const &) const;
@@ -50,7 +58,7 @@ template Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scalefo
 template Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor> & Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::operator=(Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor> const &);
 template void Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::operator=(Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeRef const &);
 template struct Emit<Scaleform::GFx::FontMap::MapEntry & (Scaleform::GFx::FontMap::MapEntry::*)(const Scaleform::GFx::FontMap::MapEntry &), &Scaleform::GFx::FontMap::MapEntry::operator=>;
-template Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeRef::operator Scaleform::String const &() const;
+template struct EmitConversion<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeRef, Scaleform::String const &>;
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::FontMap::MapEntry, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::FontMap::MapEntry, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Clear();
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::Clear();
@@ -66,7 +74,7 @@ template void Scaleform::StringHashLH<Scaleform::GFx::FontMap::MapEntry, 2, Scal
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::FontMap::MapEntry, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template struct Emit<unsigned __int64 (Scaleform::String::NoCaseHashFunctor::*)(const Scaleform::String::NoCaseKey &) const, &Scaleform::String::NoCaseHashFunctor::operator()>;
 template struct Emit<unsigned __int64 (Scaleform::String::NoCaseHashFunctor::*)(const Scaleform::String &) const, &Scaleform::String::NoCaseHashFunctor::operator()>;
 #endif

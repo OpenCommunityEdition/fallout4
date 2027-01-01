@@ -529,37 +529,6 @@ void ScriptLocals::CopyActionList(ScriptLocals *pCopy) {
 }
 }   // namespace f4m_1404e0ce0
 
-// @f4 0x1404e0ee0
-// ScriptLocals::InitializeData   tesscript.cpp:247
-namespace f4m_1404e0ef0 {
-// The first base initialiser.  src: traced callee
-extern "C" void ScriptLocals_ClearActionList(void* pObject);
-
-// The second base initialiser.  src: traced callee
-extern "C" void ScriptLocals_ClearVariableList(void* pObject);
-
-// Resolves the argument to a stored object.  src: traced callee
-extern "C" void* Script_CreateLocalList(void* pObject);
-
-// The object being initialised.  src: reasoned name
-struct InitObject {
-    void* m_pField00;   // +0x00
-    uint8_t m_pad008[0x10];
-    void* m_pField18;   // +0x18
-};
-
-// Initialises the object and stores the resolved argument.  src: reasoned name
-void ScriptLocals_InitializeData(InitObject* self, void* pArg)
-{
-    ScriptLocals_ClearActionList(self);
-    ScriptLocals_ClearVariableList(self);
-
-    self->m_pField00 = pArg;
-    if (pArg)
-        self->m_pField18 = Script_CreateLocalList(pArg);
-}
-}   // namespace f4m_1404e0ef0
-
 // @f4 0x1404e0f30
 // ScriptLocals::SetVariable   tesscript.cpp:481
 namespace f4m_1404e0f40 {
@@ -1064,42 +1033,6 @@ Script::Script() : TESForm() {
     cFormType = 22;
 }
 }   // namespace f4m_1404e1670
-
-// @f4 0x1404e16e0
-// Script::~Script   tesscript.cpp:666
-namespace f4m_1404e16f0 {
-struct Member60
-{
-	char data[0x10];
-};
-
-struct Member70
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x58];
-	Member60 k60;
-	Member70 k70;
-};
-extern void* DAT_142c97c48[];
-void Script_ClearData(Object* apThis);
-void BSSimpleList_dtor_3(void* apThis);
-void BSSimpleList_dtor_4(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void Script_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c97c48;
-	Script_ClearData(apThis);
-	BSSimpleList_dtor_3(&apThis->k70);
-	BSSimpleList_dtor_4(&apThis->k60);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1404e16f0
 
 // @f4 0x1404e1720
 // Script::InitializeData   tesscript.cpp:672
@@ -2119,57 +2052,6 @@ bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
 }
 }   // namespace f4m_1404e25e0
 
-// @f4 0x1404e2850
-// Script::RunScriptEffectStart   tesscript.cpp:1786
-namespace f4m_1404e2860 {
-// Script_RunScriptEffectStart: target of this claim (address-derived name, flagged Q9).
-// The two helpers below are existing engine functions, referenced by their
-// address-derived names.
-
-extern "C" void* ScriptRunManager_Instance(void* a, void* b, void* c);
-extern "C" void* ScriptRunManager_Run(void* result, void* a, void* b, void* c,
-                               void* d, bool e, bool f, bool g, float h);
-
-void Script_RunScriptEffectStart(void* a, void* b, void* c)
-{
-    void* result = ScriptRunManager_Instance(a, b, c);
-    ScriptRunManager_Run(result, a, b, c, nullptr, false, true, false, 0.0f);
-}
-}   // namespace f4m_1404e2860
-
-// @f4 0x1404e28c0
-// Script::RunScriptEffectFinish   tesscript.cpp:1794
-namespace f4m_1404e28d0 {
-void* ScriptRunManager_Instance(void*);
-void ScriptRunManager_Run(void*, void*, void*, void*, int64_t, uint8_t, uint8_t, bool, float);
-
-void Script_RunScriptEffectFinish(void* object, void* object2, void* object3)
-{
-    ScriptRunManager_Run(ScriptRunManager_Instance(object), object, object2, object3, 0, 0, 0, true, 0.0f);
-}
-}   // namespace f4m_1404e28d0
-
-// @f4 0x1404e2930
-// Script::RunScriptEffectUpdate   tesscript.cpp:1803
-namespace f4m_1404e2940 {
-class Owner_1404e2940;
-struct Manager_1404e2940;
-
-Manager_1404e2940* ScriptRunManager_Instance(Owner_1404e2940* self);
-void ScriptRunManager_Run(Manager_1404e2940* manager, Owner_1404e2940* self, void* a, void* b, void* c, bool d, bool e, bool f, float g);
-
-class Owner_1404e2940
-{
-public:
-    void Script_RunScriptEffectUpdate(void* a, void* b, float g);
-};
-
-void Owner_1404e2940::Script_RunScriptEffectUpdate(void* a, void* b, float g)
-{
-    ScriptRunManager_Run(ScriptRunManager_Instance(this), this, a, b, 0, false, false, false, g);
-}
-}   // namespace f4m_1404e2940
-
 // @f4 0x1404e2ae0
 // Script::RunPartialScript   tesscript.cpp:1836
 namespace f4m_1404e2af0 {
@@ -2318,17 +2200,6 @@ void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3)
     return;
 }
 }   // namespace f4m_1404e3090
-
-// @f4 0x1404e3310
-// Script::InitItemImpl   tesscript.cpp:1383
-namespace f4m_1404e3320 {
-void Script_InitItem(void*, void*);
-
-void Script_InitItemImpl(void* apArg1)
-{
-    Script_InitItem(apArg1, apArg1);
-}
-}   // namespace f4m_1404e3320
 
 // @f4 0x1404e3600
 // Script::CheckParentQuest   tesscript.cpp:1358
@@ -3985,27 +3856,6 @@ void Script::RunDelayedScriptActionsOnReferences() {
 }
 }   // namespace f4m_1404e4d40
 
-// @f4 0x1404e50f0
-// Script::SetProcessScripts   tesscript.cpp:1942
-namespace f4m_1404e5100 {
-extern unsigned char bProcessScripts;
-void Script_SetProcessScripts(unsigned char value)
-{
-    bProcessScripts = value;
-}
-}   // namespace f4m_1404e5100
-
-// @f4 0x1404e5100
-// Script::GetProcessScripts   tesscript.cpp:1949
-namespace f4m_1404e5110 {
-extern uint8_t bProcessScripts;
-
-uint32_t Script_GetProcessScripts()
-{
-    return bProcessScripts;
-}
-}   // namespace f4m_1404e5110
-
 // @f4 0x1404e5110
 // Script::ClearAllProfilerTimers   tesscript.cpp:1965
 namespace f4m_1404e5120 {
@@ -4449,36 +4299,6 @@ Object* SCRIPT_REFERENCED_OBJECT_scalar_deleting_destructor(Object* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_1404e61e0
-
-// @f4 0x1404e6270
-// Script::`scalar deleting destructor'
-namespace f4m_1404e6280 {
-extern const void* DAT_142c97c48[];
-extern unsigned int DAT_1438cce00;
-extern unsigned char DAT_1438cc980;
-extern void Script_ClearData(void* script);
-extern void BSSimpleList_dtor_3(void* member);
-extern void BSSimpleList_dtor_4(void* member);
-extern void TESForm_dtor(void* script);
-extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
-extern void MemoryManager_Deallocate(void* allocator, void* memory, bool aligned);
-
-// src: RTTI Script; reasoned deleting-destructor name.
-void* DestroyScriptAndOptionallyFree(void* script, unsigned int flags)
-{
-    *static_cast<const void**>(script) = DAT_142c97c48;
-    Script_ClearData(script);
-    BSSimpleList_dtor_3(static_cast<char*>(script) + 0x70);
-    BSSimpleList_dtor_4(static_cast<char*>(script) + 0x60);
-    TESForm_dtor(script);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, script, false);
-    }
-    return script;
-}
-}   // namespace f4m_1404e6280
 
 // @f4 0x1404e62f0
 // ScriptVariable::`scalar deleting destructor'

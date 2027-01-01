@@ -8,6 +8,8 @@
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
+void *_NiMalloc(unsigned __int64);
+
 NiSwitchStringExtraData::NiSwitchStringExtraData(unsigned int uiSize, const char **ppcValue, int iIndex) {
     m_ppcValue = 0;
     SetValue(uiSize, ppcValue, iIndex);
@@ -46,6 +48,19 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiSwitchStringExtraData
+
+void NiSwitchStringExtraData::LoadBinary(NiStream &kStream) {
+    NiExtraData::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uiSize);
+    if (m_uiSize != 0) {
+        m_ppcValue = static_cast<char **>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) << 3));
+        for (unsigned int i = 0; i < m_uiSize; ++i)
+            kStream.LoadCString(m_ppcValue[i]);
+    } else {
+        m_ppcValue = 0;
+    }
+    NiStreamLoadBinary(kStream, m_iIndex);
+}
 
 void NiSwitchStringExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

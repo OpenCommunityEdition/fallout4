@@ -1073,18 +1073,3 @@ void Grid_1424bfc90::BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY
         *outY = y < 0 ? 0 : y;
 }
 }   // namespace f4m_1424bfc90
-
-// @f4 0x1424c0040
-// BSNavmeshGrid::IsValid   bsnavmeshgrid.h:51
-namespace f4m_1424c0050 {
-extern const float DAT_142c48d68;  // a float constant
-
-// Answers true unless the 32-bit mode in the first field is 0 and the float at +0xC equals DAT_142c48d68.
-bool BSNavmeshGrid_IsValid(const char* object)
-{
-    if (*reinterpret_cast<const uint32_t*>(object) == 0 && DAT_142c48d68 == *reinterpret_cast<const float*>(object + 0xC)) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_1424c0050

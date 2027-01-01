@@ -72,7 +72,6 @@
 "?DoLock@Mutex@Scaleform@f4m_1423f6430@@QEAAXXZ": "?DoLock@Mutex@Scaleform@@QEAAXXZ",
 "?ExecuteCommandsAndWait@DICommandQueue@Render@Scaleform@f4m_1423f5ec0@@QEAAXXZ": "?ExecuteCommandsAndWait@DICommandQueue@Render@Scaleform@@QEAAXXZ",
 "?ExecuteRT@DICommand@Render@Scaleform@f4m_1423f5940@@QEBAXAEAUDICommandContext@234@@Z": "?ExecuteRT@DICommand@Render@Scaleform@@QEBAXAEAUDICommandContext@23@@Z",
-"?GetRenderCaps@DICommand@Render@Scaleform@f4m_1423f5c00@@UEBAIXZ": "?GetRenderCaps@DICommand@Render@Scaleform@@UEBAIXZ",
 "?InitIdentityMatrix142b36530@f4m_142b36530@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?OnCapture@DICommandQueue@Render@Scaleform@f4m_1423f5cd0@@QEAAXXZ": "?OnCapture@DICommandQueue@Render@Scaleform@@QEAAXXZ",
 "?Render_DICommandQueue_allocPage@f4m_1423f5f70@@YAPEAXPEAUObject@1@@Z": "?allocPage@DICommandQueue@Render@Scaleform@@IEAAPEAUDIQueuePage@23@XZ",

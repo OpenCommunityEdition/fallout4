@@ -1728,50 +1728,6 @@ extern "C" void TESNPC_ComputeEnterCombatOverrideInteruptPackage(Cls_1405b38f0* 
 }
 }   // namespace f4m_1405b38f0
 
-// @f4 0x1405b3940
-// TESNPC::ComputeFollowerCommandPackage   tesnpc.cpp:5818
-namespace f4m_1405b3950 {
-struct Object_1405b3950;
-
-void TESNPC_ComputePackage(Object_1405b3950* object, void* argument, void* member);
-
-struct Object_1405b3950
-{
-    void TESNPC_ComputeFollowerCommandPackage(void* argument);
-
-    uint8_t unk00[0x1E8];
-    void* member; // 0x1E8
-};
-
-// Forwards with the member.
-void Object_1405b3950::TESNPC_ComputeFollowerCommandPackage(void* argument)
-{
-    TESNPC_ComputePackage(this, argument, member);
-}
-}   // namespace f4m_1405b3950
-
-// @f4 0x1405b3960
-// TESNPC::ComputePlayerOnElevatorOverridePackage   tesnpc.cpp:5826
-namespace f4m_1405b3970 {
-struct Object_1405b3970;
-
-void TESNPC_ComputePackage(Object_1405b3970* object, void* argument, void* member);
-
-struct Object_1405b3970
-{
-    void TESNPC_ComputePlayerOnElevatorOverridePackage(void* argument);
-
-    uint8_t unk00[0x1F0];
-    void* member; // 0x1F0
-};
-
-// Forwards with the member.
-void Object_1405b3970::TESNPC_ComputePlayerOnElevatorOverridePackage(void* argument)
-{
-    TESNPC_ComputePackage(this, argument, member);
-}
-}   // namespace f4m_1405b3970
-
 // @f4 0x1405b3a20
 // TESNPC::RemoveRelationship   tesnpc.cpp:5548
 namespace f4m_1405b3a30 {
@@ -4559,24 +4515,6 @@ BGSTextureSet* TESNPC::GetBodyTextureSet() const
 }
 }   // namespace f4m_1405b5bb0
 
-// @f4 0x1405b5ca0
-// TESNPC::ApplyWeightFaceMorph   tesnpc.cpp:5009
-namespace f4m_1405b5cb0 {
-// Does nothing (an empty override or callback).
-void TESNPC_ApplyWeightFaceMorph()
-{
-}
-}   // namespace f4m_1405b5cb0
-
-// @f4 0x1405b5cb0
-// TESNPC::ApplyWeightFaceMorph   tesnpc.cpp:5019
-namespace f4m_1405b5cc0 {
-// Does nothing (an empty override or callback).
-void TESNPC_ApplyWeightFaceMorph_2()
-{
-}
-}   // namespace f4m_1405b5cc0
-
 // @f4 0x1405b5cc0
 // TESNPC::ApplyAllCustomizationMorphs   tesnpc.cpp:5024
 namespace f4m_1405b5cd0 {
@@ -4895,18 +4833,6 @@ void TESNPC_UpdateAttachPointsFromRace(Target_1405b80d0* target, Source_1405b80d
     }
 }
 }   // namespace f4m_1405b80d0
-
-// @f4 0x1405b8d10
-// TESNPC::UnClone3D   tesnpc.cpp:3277
-namespace f4m_1405b8d20 {
-void TESObject_UnClone3D();
-
-void TESNPC_UnClone3D(void)
-{
-    TESObject_UnClone3D();
-    return;
-}
-}   // namespace f4m_1405b8d20
 
 // @f4 0x1405b8d80
 // TESNPC::InitParts   tesnpc.cpp:3452
@@ -5524,23 +5450,6 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* apFromHeadPartsA, unsigned in
 	auiToNumHeadParts = (unsigned char)(oldCount + auiFromNumHeadParts);
 }
 }   // namespace f4m_1405b98c0
-
-// @f4 0x1405b9a50
-// TESNPC::CopyHeadPartsFrom   tesnpc.cpp:533
-namespace f4m_1405b9a60 {
-uint64_t TESNPC_CopyHeadPartsFrom(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
-
-void TESNPC_CopyHeadPartsFrom_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    TESNPC_CopyHeadPartsFrom(arg1, value2, value1, arg3, arg4);
-    return;
-}
-}   // namespace f4m_1405b9a60
 
 // @f4 0x1405b9a80
 // TESNPC::CopyHeadPartsFrom   tesnpc.cpp:483
@@ -6218,27 +6127,6 @@ float Sub_1405bb060::TESNPC_GetActorValue(Actor_1405bb060* actor)
     return result;
 }
 }   // namespace f4m_1405bb060
-
-// @f4 0x1405bb150
-// TESNPC::SetActorValue   tesnpc.cpp:3677
-namespace f4m_1405bb160 {
-struct Cls_1405bb160 {
-    void* vtable;
-};
-
-extern "C" void TESNPC_SetActorValue(Cls_1405bb160* self, uint8_t* arg)
-{
-    void** vt = *reinterpret_cast<void***>(self);
-    typedef void (*Fn20)(Cls_1405bb160*);
-    reinterpret_cast<Fn20>(vt[4])(self);
-    if (*reinterpret_cast<uint32_t*>(arg + 0x170) != 0) {
-        uint8_t* p = reinterpret_cast<uint8_t*>(self) - 0x130;
-        void** vt2 = *reinterpret_cast<void***>(p);
-        typedef void (*Fn68)(uint8_t*, int);
-        reinterpret_cast<Fn68>(vt2[13])(p, 0x200);
-    }
-}
-}   // namespace f4m_1405bb160
 
 // @f4 0x1405bb1a0
 // TESNPC::GetTextForParsedSubTag   tesnpc.cpp:5452
@@ -7755,29 +7643,6 @@ void TESNPC_InitMorphRegionDefinitions()
 }
 }   // namespace f4m_1405bdf80
 
-// @f4 0x1405bfe80
-// TESNPC::GetBodyMorphRegionValue   tesnpc.cpp:7077
-namespace f4m_1405bfe90 {
-struct TargetObject_1405bfe90 {
-    uint8_t unk00[0x2d8];
-    float** data_array;
-};
-
-extern "C" float TESNPC_GetBodyMorphRegionValue(TargetObject_1405bfe90* self, uint32_t index)
-{
-    if (self->data_array != nullptr)
-    {
-        if (index != 5)
-        {
-            float* array = self->data_array[0];
-            return array[index];
-        }
-    }
-
-    return 0.0f;
-}
-}   // namespace f4m_1405bfe90
-
 // @f4 0x1405c0100
 // TESNPC::QUsingAlternateHeadPartList   tesnpc.cpp:6209
 namespace f4m_1405c0110 {
@@ -8079,65 +7944,6 @@ void TESNPC_BakeChargenMorphs(uint8_t* self, uint8_t* a1, uint64_t a2, uint64_t 
     }
 }
 }   // namespace f4m_1405c0700
-
-// @f4 0x1405c07a0
-// TESNPC::GetDefaultNPC   tesnpc.cpp:2697
-namespace f4m_1405c07b0 {
-struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D(int);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern unsigned char DAT_1438cce00[];
-extern __int64 DAT_1458cf080;
-extern __int64 TESNPC_pDefaultNPC;
-__int64 TESDataHandler_GetFormOfTypeAtIndex(__int64, unsigned char, int);
-void TESForm_SetTemporary(__int64);
-__int64 TESNPC_ctor(__int64);
-__int64 MemoryManager_Allocate(__int64, int, int, int);
-void MemoryManager_UpdateInitState(__int64, __int64);
-
-__int64 TESNPC_GetDefaultNPC(void)
-{
-    __int64 value;
-    __int64 value2;
-    __int64 value3;
-    __int64 ptr;
-    __int64 result = TESNPC_pDefaultNPC;
-    if (result == 0) {
-        if (*(int*)DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState((__int64)DAT_1438cc980, (__int64)DAT_1438cce00);
-        }
-        value = MemoryManager_Allocate((__int64)DAT_1438cc980, 776, 0, 0);
-        if (value != 0) {
-            value = TESNPC_ctor(value);
-        }
-        value2 = value;
-        TESNPC_pDefaultNPC = value;
-        TESForm_SetTemporary(value2);
-        *(__int64*)((char*)TESNPC_pDefaultNPC + 0x1b8) = TESDataHandler_GetFormOfTypeAtIndex(DAT_1458cf080, 17, 0);
-        value3 = TESDataHandler_GetFormOfTypeAtIndex(DAT_1458cf080, 13, 0);
-        ptr = TESNPC_pDefaultNPC;
-        *(__int64*)((char*)ptr + 0x240) = value3;
-        ((VObject*)ptr)->Unk_0D(1024);
-        result = TESNPC_pDefaultNPC;
-    }
-    return result;
-}
-}   // namespace f4m_1405c07b0
 
 // @f4 0x1405c0940
 // TESNPC::IntegrityCheckForPackFormLists   tesnpc.cpp:5380
@@ -13550,71 +13356,6 @@ void BGSTypedKeywordValueArray_ForEachKeyword_2(Source* source, Target* target)
     }
 }
 }   // namespace f4m_1405c77e0
-
-// @f4 0x1405c7f40
-// BGSMod::Container::ForEachPropertyMod<<lambda_fee5c5e4fe4fe3bd9e8ef68caaa590fb> >   bgsmod_container.h:312
-namespace f4m_1405c7f50 {
-struct RecordTable_1405c7f50 {
-    uint8_t* payload;   
-    uint32_t length;    
-    uint32_t unk0c;     
-};
-
-struct TableEntry_1405c7f50 {
-    uint64_t unk00;     
-    uint64_t unk08;     
-};
-
-int lambda_fee5c5e4_op_call(void* context, TableEntry_1405c7f50* entry);
-
-int BGSMod_Container_ForEachPropertyMod(RecordTable_1405c7f50* table, void* context)
-{
-    uint32_t count = 0;
-    TableEntry_1405c7f50* entries = 0;
-    uint32_t index = 0;
-    int result;
-
-    uint8_t* payload = table->payload;
-    if (payload != 0)
-    {
-        uint8_t* trailer = payload + table->length;
-        if (trailer != 0)
-        {
-            uint32_t offset = 0;
-            for (uint32_t scan = 0; scan < 2; ++scan)
-            {
-                uint8_t tag = trailer[3];
-                if (tag == 1)
-                {
-                    count = *(uint32_t*)trailer >> 4;
-                    entries = (TableEntry_1405c7f50*)(payload + offset);
-                    count &= 0xfffff;
-                    goto scanLoop;
-                }
-                if (tag == 0xff)
-                    break;
-                offset += *(uint32_t*)trailer & 0xffffff;
-                trailer += 4;
-            }
-        }
-    }
-
-    entries = 0;
-    count = 0;
-
-scanLoop:
-    result = 1;
-    do
-    {
-        if (index >= count)
-            break;
-        result = lambda_fee5c5e4_op_call(context, &entries[index]);
-        ++index;
-    } while (result == 1);
-
-    return result;
-}
-}   // namespace f4m_1405c7f50
 
 // @f4 0x1405c8850
 // BSTBTreePolicy<BGSCharacterMorph::Group const *,BGSCharacterMorph::Group const *,BSTScrapSet<BGSCharacterMorph::Group const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<BGSCha   bstbtree.h:531

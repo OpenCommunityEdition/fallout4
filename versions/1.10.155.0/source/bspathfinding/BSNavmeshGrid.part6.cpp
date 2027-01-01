@@ -9,18 +9,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x14250c320
-// BSNavmeshGrid::BSNavmeshGrid   bsnavmeshgrid.cpp:29
-namespace f4m_14250c330 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFieldsCAnd0And28(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 12) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    return fields;
-}
-}   // namespace f4m_14250c330
-
 // @f4 0x14250c340
 // BSNavmeshGrid::Clear   bsnavmeshgrid.cpp:36
 namespace f4m_14250c350 {

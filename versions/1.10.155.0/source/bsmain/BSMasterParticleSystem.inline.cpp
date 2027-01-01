@@ -6,6 +6,7 @@ class __declspec(dllexport) BSValueNode;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmasterparticlesystem.h"
 #include "bsmain/bsmasterparticlesystem.local.h"
@@ -44,5 +45,6 @@ template BSTArrayIterator<NiPointer<NiAVObject>> BSTArray<NiPointer<NiAVObject>,
 template void BSTArray<NiParticles *, BSTArrayHeapAllocator>::SetAt(unsigned int, NiParticles *const &);
 template bool BSTArray<NiParticles *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<NiPointer<NiAVObject>, 8>::Swap(NiPointer<NiAVObject> *, NiPointer<NiAVObject> *);
 template BSTArrayConstIterator<NiParticles *> BSTArray<NiParticles *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiParticles *> BSTArray<NiParticles *, BSTArrayHeapAllocator>::end() const;

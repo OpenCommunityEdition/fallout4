@@ -39,19 +39,27 @@ class __declspec(dllexport) CombatController;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/xgamesetting.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>::CombatBehaviorComposite(float const &);
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>> CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>>::operator!=<FLY_STATE>(FLY_STATE const &);
-template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>::operator unsigned int() const;
-template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float, OpGreaterThan>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float, OpGreaterThan>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, OpNot>>::operator unsigned int() const;
-template CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>::operator unsigned int() const;
-template CombatBehaviorUnaryExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>::operator unsigned int() const;
-template CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, OpNot>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>::operator float() const;
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>, unsigned int>;
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float, OpGreaterThan>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float, OpGreaterThan>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, OpNot>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, unsigned int>;
+template struct EmitConversion<CombatBehaviorUnaryExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>, unsigned int>;
+template struct EmitConversion<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, OpNot>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float>;
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>, float, OpGreaterThan>> CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory, float (CombatInventory::*)() const>>::operator><float>(float const &);
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>>, OpOr>> CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>>::operator||<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>>>(CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpNotEquals>> const &);
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>>, OpOr>> CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>::operator||<CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>> const &);

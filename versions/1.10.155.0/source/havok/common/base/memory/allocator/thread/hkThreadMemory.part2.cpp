@@ -705,16 +705,6 @@ void hkThreadMemory::initLookupTables()
 }
 }   // namespace f4m_141e21730
 
-// @f4 0x141e21980
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141e21990 {
-// The smaller of two integers.
-int32_t hkMath_min2(int32_t a, int32_t b)
-{
-    return a < b ? a : b;
-}
-}   // namespace f4m_141e21990
-
 // @f4 0x141e21990
 // hkThreadMemory::FreeList::FreeList   hkthreadmemory.h:40
 namespace f4m_141e219a0 {
@@ -771,73 +761,3 @@ void** hkThreadMemory_FreeList_get(FreeList_141e21a90* list)
     return block;
 }
 }   // namespace f4m_141e21a90
-
-// @f4 0x141e21aa0
-// hkThreadMemory::getRow   hkthreadmemory.inl:10
-namespace f4m_141e21ab0 {
-struct LookupTable_141e21ab0
-{
-    uint8_t unk000[0x16c];
-    int8_t smallTable[0x2c];      
-    uint32_t unk198[0x3a];        
-};
-
-int hkThreadMemory_getRow(LookupTable_141e21ab0* table, int index)
-{
-    if (index <= 0x280)
-    {
-        int shifted = (index + 0xf) >> 4;
-        return table->smallTable[shifted];
-    }
-    else
-    {
-        int shifted = (index - 1) >> 10;
-        return (int)table->unk198[shifted];
-    }
-}
-}   // namespace f4m_141e21ab0
-
-// @f4 0x141e21ae0
-// hkThreadMemory::FreeList::put   hkthreadmemory.h:42
-namespace f4m_141e21af0 {
-// A node of an intrusive singly linked list: the link is its first member.
-struct ListNode_141e21af0
-{
-	ListNode_141e21af0* m_next;  // 00
-};
-
-// The head of an intrusive singly linked list with a count of its nodes.
-struct NodeStack_141e21af0
-{
-	ListNode_141e21af0* m_head;  // 00
-	int m_count;                 // 08
-
-	void hkThreadMemory_FreeList_put(ListNode_141e21af0* a_node);
-};
-
-// Pushes a_node onto the front of the list.
-void NodeStack_141e21af0::hkThreadMemory_FreeList_put(ListNode_141e21af0* a_node)
-{
-	++m_count;
-	a_node->m_next = m_head;
-	m_head = a_node;
-}
-}   // namespace f4m_141e21af0
-
-// @f4 0x141e21af0
-// hkThreadMemory::rowToSize   hkthreadmemory.inl:25
-namespace f4m_141e21b00 {
-struct Object_141e21b00
-{
-    uint32_t hkThreadMemory_rowToSize(int32_t index) const;
-
-    uint8_t unk00[0x128];
-    uint32_t values[1]; // 0x128
-};
-
-// Returns the value at the index.
-uint32_t Object_141e21b00::hkThreadMemory_rowToSize(int32_t index) const
-{
-    return values[index];
-}
-}   // namespace f4m_141e21b00

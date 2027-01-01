@@ -7,6 +7,8 @@ struct __declspec(dllexport) BSMultisoundComponent;
 #include "bsaudio/bsmultisound.local.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.inl"
 
 template BSScrapArray<AttenIndexPair>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<AttenIndexPair, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
@@ -30,5 +32,6 @@ template bool BSTArray<AttenIndexPair, BSScrapArrayAllocator>::InitialReserve(un
 template bool BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 template void BSTArray<AttenIndexPair, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<AttenIndexPair, 8>::Swap(AttenIndexPair *, AttenIndexPair *);
 template BSTArrayIterator<BSMultisoundComponent> BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSMultisoundComponent> BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::end();

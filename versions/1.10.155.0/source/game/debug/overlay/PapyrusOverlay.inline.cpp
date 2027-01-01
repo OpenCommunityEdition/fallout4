@@ -11,6 +11,7 @@ class __declspec(dllexport) GameVM;
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"

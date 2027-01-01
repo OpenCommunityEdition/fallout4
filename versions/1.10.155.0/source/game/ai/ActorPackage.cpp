@@ -1,3 +1,4 @@
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/actorpackage.h"
@@ -9,12 +10,26 @@
 #include "shared/ai/package.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern const char *PackageTypeNames[45];
 void SaveGameWarning(const char *apMessage, ...);
 
 ActorPackage::ActorPackage() : pPackage(0), pData(0), iCurrentProcedureIndex(-1), fPackageStartTime(-1.0f), iModifiedPackageFlag(0),
                            iModifiedInterruptFlag(0), ucActorPackageFlags(0), ucPreferredSpeed(0) {}
+
+ActorPackage::~ActorPackage() {
+    {
+        BSAutoLock<BSSpinLock> l(PackageLock);
+        ActorPackageData *pdelete = pData;
+        if (pdelete) {
+            pData = 0;
+            delete pdelete;
+        }
+    }
+    if (pData)
+        pData->ClearProcedureExecState();
+}
 
 void ActorPackage::StealInstanceData() {
     pData = 0;

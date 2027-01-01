@@ -5,6 +5,8 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/tesnpcdef.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/character/tesqueststage.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/character/testopicinfo.local.h"
@@ -27,6 +29,9 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMale("sDefaultPlayer
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileMale("sDefaultPlayerAddressFileMale", "Sir");
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayFemale("sDefaultPlayerAddressDisplayFemale", "Madam");
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileFemale("sDefaultPlayerAddressFileFemale", "Madam");
+
+TOPIC_INFO_QUESTSTAGEDATA::TOPIC_INFO_QUESTSTAGEDATA() : usBeginStageID(TESQuestStage::usInvalidStageIndexC),
+                                                     usEndStageID(TESQuestStage::usInvalidStageIndexC) {}
 
 TESTopicInfo::TESTopicInfo() {
     TESTopicInfo::InitializeData();
@@ -83,6 +88,12 @@ void TESTopicInfo::ResetSaidOnceFlags() {
 
 void TESTopicInfo::SetInfoIndex(unsigned short iIdx) {
     iInfoIndex = iIdx;
+}
+
+void TESTopicInfo::ValidateQuestStage(unsigned short ausStageIndex, const char *asPhaseName) {
+    TESQuest *pQuest = pParentTopic ? pParentTopic->GetOwnerQuest() : 0;
+    if (ausStageIndex != TESQuestStage::usInvalidStageIndexC && pQuest)
+        pQuest->GetHasStage(ausStageIndex);
 }
 
 namespace {

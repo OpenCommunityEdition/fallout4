@@ -349,19 +349,6 @@ uint32_t BSStaticTriShapeDB_Request(const void* id, void* handle, uint32_t flags
 }
 }   // namespace f4m_141c82220
 
-// @f4 0x141c82340
-// BSStaticTriShapeDB::FlushReleases   bsstatictrishapedb.cpp:1095
-namespace f4m_141c82350 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_FlushReleases(void*, uint32_t);
-
-void BSStaticTriShapeDB_FlushReleases(uint8_t value)
-{
-    BSResource_EntryDB_FlushReleases(DAT_1438ccfd8, value);
-}
-}   // namespace f4m_141c82350
-
 // @f4 0x141c82360
 // BSStaticTriShapeDB::ShapeIDToResourceID   bsstatictrishapedb.cpp:804
 namespace f4m_141c82370 {
@@ -441,71 +428,6 @@ BSStaticTriShapeDB_QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(BSSt
     return handles;
 }
 }   // namespace f4m_141c82490
-
-// @f4 0x141c824f0
-// BSStaticTriShapeDB::QueuedHandles::~QueuedHandles   bsstatictrishapedb.cpp:1103
-namespace f4m_141c82500 {
-// The queue's vtables (primary, then the lock base's).  src: RTTI BSStaticTriShapeDB::QueuedHandles
-extern void* DAT_142e2dba8[];
-extern void* DAT_142e2dc60[];
-
-struct QueueBase;
-struct LockBase;
-struct HandleArray;
-struct ArrayBase;
-void QueuedFile_dtor(QueueBase* base) throw();
-void IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear(HandleArray* array, bool freeMemory) throw();
-void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// src: RTTI QueuedFile
-struct QueueBase {
-    ~QueueBase() { QueuedFile_dtor(this); }
-    void** vtable;
-    char unknown008[0x58];
-};
-
-// src: reasoned name
-struct LockBase {
-    ~LockBase() { IEntryDB_PostFlushNotify_dtor(this); }
-    void** vtable;
-    char unknown008[0x20];
-};
-
-// The count half of an array.  src: BSTArray.h note
-struct ArrayBase {
-    ~ArrayBase() { BSTArrayBase_dtor(this); }
-    uint32_t size;
-    char unknown004[4];
-};
-
-// The inline-storage half.  src: reasoned name
-struct SmallAllocator {
-    char unknown000[0x38];
-};
-
-// A small array of handles.  src: reasoned name
-struct HandleArray {
-    ~HandleArray() { BSTArray_Clear(this, true); }
-    SmallAllocator allocator;
-    ArrayBase base;
-};
-
-// src: RTTI BSStaticTriShapeDB::QueuedHandles
-struct QueuedHandles : QueueBase, LockBase {
-    __forceinline ~QueuedHandles()
-    {
-        QueueBase::vtable = DAT_142e2dba8;
-        LockBase::vtable = DAT_142e2dc60;
-    }
-    HandleArray handles;
-};
-
-void BSStaticTriShapeDB_QueuedHandles_dtor(QueuedHandles* self)
-{
-    self->~QueuedHandles();
-}
-}   // namespace f4m_141c82500
 
 // @f4 0x141c82de0
 // BSStaticTriShapeDB::QueuedHandles::GetDescription   bsstatictrishapedb.cpp:1184
@@ -3704,58 +3626,6 @@ LockedWork* LockedWork::BSStaticTriShapeDB_Writer_ctor()
 }
 }   // namespace f4m_141c872b0
 
-// @f4 0x141c874a0
-// BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::~BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>
-namespace f4m_141c874b0 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_141c874b0
-
 // @f4 0x141c879b0
 // BSStaticTriShapeDB::CsgStream::~CsgStream   bsstatictrishapedb.cpp:510
 namespace f4m_141c879c0 {
@@ -3854,38 +3724,6 @@ void CsgStream::BSStaticTriShapeDB_CsgStream_dtor()
     vtable = DAT_142e134d8;
 }
 }   // namespace f4m_141c879c0
-
-// @f4 0x141c87bb0
-// BSStaticTriShapeDB::Manager::~Manager   bsstatictrishapedb.cpp:403
-namespace f4m_141c87bc0 {
-struct ManagerDispatch;
-struct RegistryIndex;
-struct RegistryStorage;
-
-struct StaticTriShapeManager {
-    const ManagerDispatch* dispatch;
-    uint32_t registrationState;
-    unsigned char registryIndexState[0x2c];
-
-    void BSStaticTriShapeDB_Manager_dtor();
-};
-
-extern StaticTriShapeManager* DAT_145c0c418;
-extern const ManagerDispatch DAT_142e2dca0;
-extern const ManagerDispatch DAT_142c57290;
-
-void BSBTreeFile_MemoryPager_dtor(RegistryIndex* index);
-void BSTEventSource_dtor(RegistryStorage* storage);
-
-void StaticTriShapeManager::BSStaticTriShapeDB_Manager_dtor()
-{
-    dispatch = &DAT_142e2dca0;
-    BSTEventSource_dtor(reinterpret_cast<RegistryStorage*>(this + 1));
-    BSBTreeFile_MemoryPager_dtor(reinterpret_cast<RegistryIndex*>(registryIndexState));
-    DAT_145c0c418 = 0;
-    dispatch = &DAT_142c57290;
-}
-}   // namespace f4m_141c87bc0
 
 // @f4 0x141c87c30
 // BSStaticTriShapeDB::Reader::~Reader   bsstatictrishapedb.cpp:427
@@ -4315,127 +4153,6 @@ Owner* Index_Entry_scalar_deleting_destructor(Owner* self, uint32_t flags)
     return self;                           // +0x007c: mov rax,rbx
 }
 }   // namespace f4m_141c88490
-
-// @f4 0x141c88570
-// BSStaticTriShapeDB::Manager::`scalar deleting destructor'
-namespace f4m_141c88580 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x4];
-    unsigned char mc; // +0xc
-    uint8_t padd[0x2b];
-    unsigned char m38; // +0x38
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c57290[];
-extern unsigned char DAT_142e2dca0[];
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_145c0c418;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSBTreeFile_MemoryPager_dtor(void*);
-void* BSTEventSource_dtor(void*, int);
-
-void* BSStaticTriShapeDB_Manager_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e2dca0;
-    BSTEventSource_dtor(&apArg1->m38, apArg2);
-    BSBTreeFile_MemoryPager_dtor(&apArg1->mc);
-    DAT_145c0c418 = 0;
-    apArg1->m0 = DAT_142c57290;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c88580
-
-// @f4 0x141c88600
-// BSStaticTriShapeDB::QueuedHandles::`scalar deleting destructor'
-namespace f4m_141c88610 {
-// The queue's vtables (primary, then the lock base's).  src: RTTI BSStaticTriShapeDB::QueuedHandles
-extern void* DAT_142e2dba8[];
-extern void* DAT_142e2dc60[];
-
-struct QueueBase;
-struct LockBase;
-struct HandleArray;
-struct ArrayBase;
-void QueuedFile_dtor(QueueBase* base) throw();
-void IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear(HandleArray* array, bool freeMemory) throw();
-void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// The engine's heap.  src: reasoned name
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
-
-// src: RTTI QueuedFile
-struct QueueBase {
-    ~QueueBase() { QueuedFile_dtor(this); }
-    void** vtable;
-    char unknown008[0x58];
-};
-
-// src: reasoned name
-struct LockBase {
-    ~LockBase() { IEntryDB_PostFlushNotify_dtor(this); }
-    void** vtable;
-    char unknown008[0x20];
-};
-
-// The count half of an array.  src: BSTArray.h note
-struct ArrayBase {
-    ~ArrayBase() { BSTArrayBase_dtor(this); }
-    uint32_t size;
-    char unknown004[4];
-};
-
-// The inline-storage half.  src: reasoned name
-struct SmallAllocator {
-    char unknown000[0x38];
-};
-
-// A small array of handles.  src: reasoned name
-struct HandleArray {
-    ~HandleArray() { BSTArray_Clear(this, true); }
-    SmallAllocator allocator;
-    ArrayBase base;
-};
-
-// src: RTTI BSStaticTriShapeDB::QueuedHandles
-struct QueuedHandles : QueueBase, LockBase {
-    __forceinline ~QueuedHandles()
-    {
-        QueueBase::vtable = DAT_142e2dba8;
-        LockBase::vtable = DAT_142e2dc60;
-    }
-    HandleArray handles;
-};
-
-// Destroys the queue and, when asked, frees its memory.
-QueuedHandles* BSStaticTriShapeDB_QueuedHandles_scalar_deleting_destructor(QueuedHandles* self, uint32_t flags)
-{
-    self->~QueuedHandles();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141c88610
 
 // @f4 0x141c887a0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs,B   bsresourceentrycache.h:296

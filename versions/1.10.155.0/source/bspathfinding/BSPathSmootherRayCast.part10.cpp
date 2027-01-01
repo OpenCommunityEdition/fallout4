@@ -56,36 +56,6 @@ PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(Pa
 }
 }   // namespace f4m_14252a100
 
-// @f4 0x14252a130
-// PathSmootherRayCastUsePreferredTris::~PathSmootherRayCastUsePreferredTris   bspathsmootherraycast.cpp:341
-namespace f4m_14252a140 {
-extern "C" void* DAT_1430322b8;
-extern "C" void* DAT_14302df80;
-
-struct RefCounted_14252a140 {
-    virtual void Release(uint32_t flags);
-    volatile long refCount;
-};
-
-struct PathSmootherRayCastUsePreferredTris_14252a140 {
-    void* vtable;
-    uint64_t unk08;
-    RefCounted_14252a140* ref;
-};
-
-extern "C" void PathSmootherRayCastUsePreferredTris_dtor(PathSmootherRayCastUsePreferredTris_14252a140* self)
-{
-    self->vtable = &DAT_1430322b8;
-    RefCounted_14252a140* ref = self->ref;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            ref->Release(1);
-        }
-    }
-    self->vtable = &DAT_14302df80;
-}
-}   // namespace f4m_14252a140
-
 // @f4 0x14252a180
 // PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh   bspathsmootherraycast.cpp:352
 namespace f4m_14252a190 {
@@ -253,41 +223,6 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
   }
 }
 }   // namespace f4m_14252a1e0
-
-// @f4 0x14252a400
-// PathSmootherRayCastUseTrianglePath::~PathSmootherRayCastUseTrianglePath   bspathsmootherraycast.cpp:385
-namespace f4m_14252a410 {
-uint64_t BSTScatterTableBase_dtor(uint64_t);
-class DispatchInterface14252a410_2a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_1430322d0[];
-extern unsigned char DAT_14302df80[];
-
-uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_1430322d0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (value2 == 0) {
-        const uint64_t callResult1 = BSTScatterTableBase_dtor(arg1 + 0x18);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14302df80);
-        return reinterpret_cast<uintptr_t>(DAT_14302df80);
-    }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue3 != 0) {
-        const uint64_t callResult1 = BSTScatterTableBase_dtor(arg1 + 0x18);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14302df80);
-        return reinterpret_cast<uintptr_t>(DAT_14302df80);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14252a410_2a*>(value2)->Invoke(1);
-    BSTScatterTableBase_dtor(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14302df80);
-    return reinterpret_cast<uintptr_t>(DAT_14302df80);
-}
-}   // namespace f4m_14252a410
 
 // @f4 0x14252a450
 // PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh   bspathsmootherraycast.cpp:396
@@ -837,112 +772,6 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
     return allowed;
 }
 }   // namespace f4m_14252d6b0
-
-// @f4 0x14252d810
-// PathSmootherRayCastUsePreferredTris::`scalar deleting destructor'
-namespace f4m_14252d820 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14302df80[];
-extern unsigned char DAT_1430322b8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* PathSmootherRayCastUsePreferredTris_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_1430322b8;
-    if (apArg1->m10 != 0)
-    {
-        Object2* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_14302df80;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14252d820
-
-// @f4 0x14252d890
-// PathSmootherRayCastUseTrianglePath::`scalar deleting destructor'
-namespace f4m_14252d8a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0x2f];
-    Object2* m48; // +0x48
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14302df80[];
-extern unsigned char DAT_1430322d0[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTScatterTableBase_dtor(void*);
-
-void* PathSmootherRayCastUseTrianglePath_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_1430322d0;
-    if (apArg1->m48 != 0)
-    {
-        Object2* value = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    BSTScatterTableBase_dtor(&apArg1->m18);
-    apArg1->m0 = DAT_14302df80;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14252d8a0
 
 // @f4 0x14252dd10
 // `anonymous namespace'::PathTriangleArePreferredFunctor::IsPreferred   bspathsmootherraycast.cpp:73

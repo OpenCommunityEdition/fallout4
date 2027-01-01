@@ -37,6 +37,10 @@ const LineBuffer::Line *LineBuffer::GetLine(unsigned int auiValue) const {
     return Lines[auiValue];
 }
 
+unsigned int LineBuffer::CalcLineSize(unsigned int auiValue, unsigned int auiValue2, LineBuffer::LineType aeLineType) {
+    return (auiValue * 8 + 11 + (aeLineType == Line8 ? 26 : 38) & 0xFFFFFFF8) + static_cast<unsigned __int64>(auiValue2) * 8;
+}
+
 void LineBuffer::ResetCache() {}
 
 void LineBuffer::SetHScrollOffset(unsigned int auiValue) {

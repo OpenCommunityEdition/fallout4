@@ -18,6 +18,14 @@ class __declspec(dllexport) NiCollisionObject;
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 template unsigned int BSCRC32::CRC<NiObject *>(NiObject *const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiObject *>(NiObject *const &, unsigned int, BSIntToType<8>);
@@ -28,6 +36,7 @@ template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>
 template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const &);
 template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
+template struct EmitConversion<NiTFlags<unsigned short, bhkNiCollisionObject>, unsigned short>;
 template bool BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::GetAt(NiObject *const &, NiObject *&) const;
 template BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAtImpl(NiObject *const &, NiObject *&) const;

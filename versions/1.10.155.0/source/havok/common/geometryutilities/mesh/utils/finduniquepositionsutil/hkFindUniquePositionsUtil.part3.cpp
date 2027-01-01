@@ -313,18 +313,3 @@ int hkFindUniquePositionsUtil::findPosition(const hkVector4f& pos) const
     return -1;
 }
 }   // namespace f4m_141ffc770
-
-// @f4 0x141ffc850
-// hkFindUniquePositionsUtil::getSizeInBytesFor   hkfinduniquepositionsutil.cpp:136
-namespace f4m_141ffc860 {
-uint32_t hkMapBase_getSizeInBytesFor();
-
-size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
-{
-    size_t index = (size_t)(int64_t)count;
-    uint32_t base = hkMapBase_getSizeInBytesFor();
-    size_t alignedIndex = (index * 8 + 0xf) & 0xfffffffffffffff0;
-    size_t alignedBase = (base + 0xf) & 0xfffffffffffffff0;
-    return alignedBase + alignedIndex + index * 16;
-}
-}   // namespace f4m_141ffc860

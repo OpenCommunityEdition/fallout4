@@ -780,80 +780,6 @@ __int64 NiPathInterpolator_ctor(__int64 a0, __int64 a1, __int64 a2)
 }
 }   // namespace f4m_141c21a00
 
-// @f4 0x141c21af0
-// NiPathInterpolator::~NiPathInterpolator   nipathinterpolator.cpp:54
-namespace f4m_141c21b00 {
-// A reference-counted payload held by the intrusive pointers below.
-// The second virtual slot frees the object when the count drops to zero.
-// src: reasoned name (count at +0x08, release hook at vtable slot 1).
-struct Counted {
-    virtual void UnusedSlot() = 0;   // vtable slot 0
-    virtual void Destroy() = 0;      // vtable slot 1
-    volatile long count;             // +0x08
-};
-
-// Destroyed object: the vtable lives at +0x00, the intrusive pointers at
-// +0x28 and +0x30, and a raw allocation at +0x38.  src: RTTI.
-struct NiPathInterpolator {
-    void* vtable;            // +0x00
-    uint64_t unk08;          // +0x08
-    uint64_t unk10;          // +0x10
-    uint64_t unk18;          // +0x18
-    uint64_t unk20;          // +0x20
-    Counted* path;           // +0x28
-    Counted* keys;           // +0x30
-    void* buffer;            // +0x38
-};
-
-extern "C" {
-extern unsigned char DAT_142e1d968[];                 // NiPathInterpolator vftable
-void NiFree_f(void* memory);                     // NiFree
-void NiKeyBasedInterpolator_dtor(void* self);                       // base destructor
-}
-
-// Releases the payloads owned by an interpolator and hands it to its base
-// destructor.  src: RTTI (NiPathInterpolator).
-void NiPathInterpolator_Destroy(NiPathInterpolator* self)
-{
-    self->vtable = DAT_142e1d968;
-
-    Counted* old = self->path;
-    if (old)
-    {
-        self->path = nullptr;
-        long remaining = _InterlockedDecrement(&old->count);
-        if (remaining == 0)
-            old->Destroy();
-    }
-    old = self->keys;
-    if (old)
-    {
-        self->keys = nullptr;
-        long remaining = _InterlockedDecrement(&old->count);
-        if (remaining == 0)
-            old->Destroy();
-    }
-    NiFree_f(self->buffer);
-
-    old = self->keys;
-    if (old)
-    {
-        long remaining = _InterlockedDecrement(&old->count);
-        if (remaining == 0)
-            old->Destroy();
-    }
-    old = self->path;
-    if (old)
-    {
-        long remaining = _InterlockedDecrement(&old->count);
-        if (remaining == 0)
-            old->Destroy();
-    }
-
-    NiKeyBasedInterpolator_dtor(self);
-}
-}   // namespace f4m_141c21b00
-
 // @f4 0x141c21f60
 // NiPathInterpolator::ReplacePctKeys   nipathinterpolator.cpp:227
 namespace f4m_141c21f70 {
@@ -1302,30 +1228,6 @@ NiPoint3 NiPathInterpolator::GenPathInterp(int iI1, int iI2, float fNormTime)
     return kResult;
 }
 }   // namespace f4m_141c22390
-
-// @f4 0x141c23780
-// NiPathInterpolator::`scalar deleting destructor'
-namespace f4m_141c23790 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPathInterpolator_dtor(void*, int);
-
-void* NiPathInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPathInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c23790
 
 // @f4 0x142af0b20
 // `dynamic initializer for 'NiPathInterpolator::ms_RTTI''   nipathinterpolator.cpp:21

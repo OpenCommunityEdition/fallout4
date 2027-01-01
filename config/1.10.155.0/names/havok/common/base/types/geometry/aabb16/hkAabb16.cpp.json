@@ -1,9 +1,6 @@
 {
 "2": {
 "?hkAabb16_setExtents@f4m_141915f10@@YAXPEAUBounds16_141915f10@1@PEBU21@H@Z": "?setExtents@hkAabb16@@QEAAXPEBU1@H@Z",
-"?hkIntVector_setAddSaturateU16@f4m_141915fd0@@YAXPEAGPEBG1@Z": "?setAddSaturateU16@hkIntVector@@QEAAXAEBV1@0@Z",
-"?hkIntVector_setPermutation@f4m_141915fb0@@YAXPEAT__m128i@@PEBT2@@Z": "??$setPermutation@$0CDDD@@hkIntVector@@QEAAXAEBV0@@Z",
-"?hkIntVector_setShiftRight16@f4m_141915fc0@@YAXPEAT__m128i@@PEBT2@@Z": "??$setShiftRight16@$00@hkIntVector@@QEAAXAEBV0@@Z",
 "?setExtentsOfCenters@hkAabb16@f4m_141915f50@@QEAAXPEBV12@H@Z": "?setExtentsOfCenters@hkAabb16@@QEAAXPEBU1@H@Z"
 }
 }

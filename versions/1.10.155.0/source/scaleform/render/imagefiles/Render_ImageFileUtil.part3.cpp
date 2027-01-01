@@ -223,65 +223,6 @@ ImageScanlineBufferImpl::ImageScanlineBufferImpl(ImageFormat readFormat, unsigne
 }
 }   // namespace f4m_142423140
 
-// @f4 0x1424233f0
-// Scaleform::Render::FileImageSource::~FileImageSource   render_imagefileutil.cpp:36
-namespace f4m_142423400 {
-struct ScaleformReference;
-extern const void* const DAT_142f1ad10[];
-
-struct ResourceHolder
-{
-    const void* const* dispatch;
-    void* resourceState;
-    void* resourceOwner;
-    void* resourceData;
-    ScaleformReference* retainedResource;
-
-    void Render_FileImageSource_dtor();
-};
-
-void Scaleform_RefCountImpl_Release(ScaleformReference* resource);
-void Scaleform_RefCountImplCore_dtor(ResourceHolder* holder);
-
-void ResourceHolder::Render_FileImageSource_dtor()
-{
-    dispatch = DAT_142f1ad10;
-    if (retainedResource)
-        Scaleform_RefCountImpl_Release(retainedResource);
-    return Scaleform_RefCountImplCore_dtor(this);
-}
-}   // namespace f4m_142423400
-
-// @f4 0x142423450
-// Scaleform::Render::FileImageSource::`scalar deleting destructor'
-namespace f4m_142423460 {
-extern "C" void* DAT_142f1ad10;
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct Cls_142423460 {
-    void* vtable;
-    uint8_t unk08[0x18];
-    void* ptr20;
-};
-
-extern "C" Cls_142423460* Render_FileImageSource_scalar_deleting_destructor(Cls_142423460* self, uint32_t flags)
-{
-    self->vtable = &DAT_142f1ad10;
-    if (self->ptr20 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr20);
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_142423460
-
 // @f4 0x1424234b0
 // Scaleform::Render::MemoryBufferImage::`scalar deleting destructor'
 namespace f4m_1424234c0 {

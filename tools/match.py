@@ -69,13 +69,14 @@ def without_arguments(name):
 
 
 def plain(name):
-    """("plain", function, outermost scope) of a function in a class or namespace: what there is to go by when the original has no public name for it, as
-    for `static` ones. None when the name is of another kind."""
+    """("plain", function, outermost scope) of an ordinary function: what there is to go by when the original has no public name for it, as for `static`
+    ones. None when the name is of another kind."""
     if name.startswith("?"):
-        found = re.match(r"\?(\w+)@(?:\w+@)*?(\w+)@@", name) or re.match(r"\?\?\$(\w+)@.*?(\w+)@@[SY]", name)
-        return ("plain", found[1], found[2]) if found else None
-    found = re.fullmatch(r"(\w+)::(?:\w+::)*(\w+)", without_arguments(name.replace(" __ptr64", "")))
-    return ("plain", found[2], found[1]) if found else None
+        found = (re.match(r"\?(\w+)@@Y()", name) or re.match(r"\?(\w+)@(?:\w+@)*?(\w+)@@", name)
+                 or re.match(r"\?\?\$(\w+)@.*?@(?:(?:\w+@)*?(\w+)@)?@[SY]A", name))
+        return ("plain", found[1], found[2] or "") if found else None
+    found = re.fullmatch(r"(?:(\w+)::(?:\w+::)*)?(\w+)", without_arguments(name.replace(" __ptr64", "")))
+    return ("plain", found[2], found[1] or "") if found else None
 
 
 class Original:
@@ -158,11 +159,12 @@ class Original:
                 left.setdefault(obj.end(section, start) - start, []).append((name, section, start))
             for address in sorted(addresses):
                 size = wanted[address]
-                same = left.get(size, [])
-                for i, (name, section, start) in enumerate(same):
-                    if self.difference(obj, section, start, address, size, dict(unnamed)) is None:
-                        results.append((name, address, size, None))
-                        del same[i]
+                for length in range(size, size + 32):  # functions that share a section are padded up to where the next one starts
+                    same = left.get(length, [])
+                    at = next((i for i, (name, section, start) in enumerate(same)
+                               if self.difference(obj, section, start, address, size, dict(unnamed)) is None), None)
+                    if at is not None:
+                        results.append((same.pop(at)[0], address, size, None))
                         break
         return results
 

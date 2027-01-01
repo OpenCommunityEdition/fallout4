@@ -3,6 +3,10 @@
 #include "havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int hkaInterleavedUncompressedAnimation::getSizeInBytes() const {
+    return (m_floats.getSize() + static_cast<__int64>(m_transforms.getSize()) * 3 * 4) * 4 + 88;
+}
+
 int hkaInterleavedUncompressedAnimation::getNumOriginalFrames() const {
     if (m_numberOfTransformTracks != 0)
         return m_transforms.getSize() / m_numberOfTransformTracks;

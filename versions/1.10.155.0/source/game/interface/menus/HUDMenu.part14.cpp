@@ -475,35 +475,6 @@ uint32_t HUDMenu_ProcessEvent(char* p0, char* p1)
 }
 }   // namespace f4m_141279230
 
-// @f4 0x1412792e0
-// HUDMenu::MapCodeObjectFunctions   hudmenu.cpp:458
-namespace f4m_1412792f0 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void HUDMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "GetButtonFromUserEvent", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 1);
-}
-}   // namespace f4m_1412792f0
-
-// @f4 0x1412796c0
-// HUDMenu::UpdateHUDOpacity   hudmenu.cpp:1008
-namespace f4m_1412796d0 {
-char* Interface3D_Renderer_GetByName(char*);
-extern float DAT_143782628;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDMenu_UpdateHUDOpacity(char* arg0)
-{
-    char* result1 = Interface3D_Renderer_GetByName((arg0 + 0x48));
-    if (result1 != 0) {
-        float value2 = DAT_143782628;
-        *reinterpret_cast<float*>((result1 + 0x48)) = value2;
-    }
-}
-}   // namespace f4m_1412796d0
-
 // @f4 0x1412796f0
 // HUDMenu::CheckHudMode   hudmenu.cpp:939
 namespace f4m_141279700 {
@@ -823,46 +794,6 @@ void HUDMenu::SetHUDColor()
 }
 }   // namespace f4m_1412798b0
 
-// @f4 0x141279970
-// HUDMenu::ProcessEvent   hudmenu.cpp:880
-namespace f4m_141279980 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned char u4;
-	char pad05[0x3];
-	unsigned int u8;
-};
-
-unsigned __int64 HUDMode_QMovementDisabled();
-void SendHUDMessage_PushHudMode(unsigned __int64);
-void SendHUDMessage_PopHudMode(unsigned __int64);
-
-unsigned int HUDMenu_ProcessEvent_2(void*, Arg1* apArg1)
-{
-	if (apArg1->u8 != 2)
-	{
-	if (!(apArg1->u0 & 1))
-	{
-	if ((apArg1->u4 & 1))
-	{
-	unsigned __int64 r0 = HUDMode_QMovementDisabled();
-	SendHUDMessage_PushHudMode(r0);
-	return 0;
-	}
-	}
-	if ((apArg1->u0 & 1))
-	{
-	unsigned __int64 r2 = HUDMode_QMovementDisabled();
-	SendHUDMessage_PopHudMode(r2);
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141279980
-
 // @f4 0x141279c50
 // PowerArmorHUDMenu::~PowerArmorHUDMenu   hudmenu.cpp:1152
 namespace f4m_141279c60 {
@@ -893,44 +824,6 @@ void PowerArmorHUDMenu_dtor(char* arg0)
     GameMenuBase_dtor(arg0);
 }
 }   // namespace f4m_141279c60
-
-// @f4 0x141279d00
-// PowerArmorHUDMenu::AdvanceMovie   hudmenu.cpp:1167
-namespace f4m_141279d10 {
-extern "C" void IMenu_AdvanceMovie(void* self, float time, uint64_t flags);
-
-struct FUN_141279d10_Sub {
-    void* vtable;
-};
-
-struct FUN_141279d10_Self {
-    uint8_t unk00[0xE8];
-    FUN_141279d10_Sub* sub;
-};
-
-extern "C" void PowerArmorHUDMenu_AdvanceMovie(FUN_141279d10_Self* self, float time, uint64_t flags)
-{
-    FUN_141279d10_Sub* sub = self->sub;
-    void** vtable = *reinterpret_cast<void***>(sub);
-    typedef void (*VFunc)(FUN_141279d10_Sub*);
-    reinterpret_cast<VFunc>(vtable[4])(sub);
-    IMenu_AdvanceMovie(self, time, flags);
-}
-}   // namespace f4m_141279d10
-
-// @f4 0x141279d50
-// PowerArmorHUDMenu::ProcessEvent   hudmenu.cpp:1176
-namespace f4m_141279d60 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PowerArmorHUDMenu_ProcessEvent(char* p0, char* p1)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x8));
-    char* v2 = *reinterpret_cast<char**>(p1);
-    char* v3 = *reinterpret_cast<char**>(v1);
-    (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, v2);
-    return 0;
-}
-}   // namespace f4m_141279d60
 
 // @f4 0x141279ff0
 // PowerArmorGeometry::~PowerArmorGeometry   hudmenu.cpp:1206
@@ -1232,190 +1125,6 @@ void PowerArmorGeometry_dtor(__int64 obj)
 }
 }   // namespace f4m_14127a000
 
-// @f4 0x14127aa70
-// PowerArmorGeometry::GetPowerArmorShouldBeVisible   hudmenu.cpp:810
-namespace f4m_14127aa80 {
-class Type_145aa4388;
-struct Object;
-
-class Type_145aa4388
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
-	virtual void V76();
-	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
-	virtual void V112();
-	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
-	virtual void V139();
-	virtual void V140();
-	virtual void V141();
-	virtual void V142();
-	virtual void V143();
-	virtual void V144();
-	virtual unsigned __int64 V145();
-};
-
-struct Object
-{
-	char pad00[0x15c];
-	unsigned char u15c;
-};
-
-extern Type_145aa4388* pPlayer;
-unsigned __int64 PowerArmor_GetPowerArmorRace();
-
-unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(Object* apThis)
-{
-	unsigned __int64 r0 = pPlayer->V145();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = PowerArmor_GetPowerArmorRace();
-	unsigned __int64 v1 = r1;
-	if (v0 == v1)
-	{
-	if (apThis->u15c)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14127aa80
-
 // @f4 0x14127aad0
 // PowerArmorGeometry::ShowPipboyPAGeometry   hudmenu.cpp:1429
 namespace f4m_14127aae0 {
@@ -1666,26 +1375,6 @@ void PowerArmorGeometry_HidePipboyPAGeometry(Object* apThis)
 	}
 }
 }   // namespace f4m_14127abb0
-
-// @f4 0x14127ac60
-// PowerArmorGeometry::GetPipboyPAGeometry   hudmenu.cpp:1419
-namespace f4m_14127ac70 {
-struct Obj { char m_pad[1]; };
-Obj* PowerArmorGeometry_GetPipboyPAGeometry(Obj* self) { return (Obj*)((char*)self + 0xf0); }
-}   // namespace f4m_14127ac70
-
-// @f4 0x14127ac70
-// PowerArmorGeometry::ProcessEvent   hudmenu.cpp:1466
-namespace f4m_14127ac80 {
-void PowerArmorGeometry_RequestPowerArmorGeometry(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PowerArmorGeometry_ProcessEvent(char* p0)
-{
-    PowerArmorGeometry_RequestPowerArmorGeometry((p0 - 0x18));
-    return 0;
-}
-}   // namespace f4m_14127ac80
 
 // @f4 0x14127ac90
 // PowerArmorGeometry::ProcessEvent   hudmenu.cpp:1473
@@ -2028,31 +1717,6 @@ void Menu_14127b480::PowerArmorGeometry_HidePowerArmorGeometry()
 }
 }   // namespace f4m_14127b480
 
-// @f4 0x14127b560
-// PowerArmorGeometry::BackgroundTaskFinishedLoading   hudmenu.cpp:1220
-namespace f4m_14127b570 {
-// IAnimationGraphManagerHolder_SetAnimationGraphTargets: external helper; called with (object, child, updateChildren).
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, void* child, bool updateChildren);
-
-// PowerArmorGeometry, virtual function slot 26.  src: RTTI
-// Only the fields this function reads are modelled; the pointer at +0xe8 is
-// the geometry's child object that gets propagated to the helper.
-class PowerArmorGeometry {
-public:
-    void PowerArmorGeometry_BackgroundTaskFinishedLoading();
-
-private:
-    char reserved[0xe8];
-    void* child;
-};
-
-void PowerArmorGeometry::PowerArmorGeometry_BackgroundTaskFinishedLoading() {
-    void* childObject = child;
-    if (childObject)
-        IAnimationGraphManagerHolder_SetAnimationGraphTargets(this, childObject, true);
-}
-}   // namespace f4m_14127b570
-
 // @f4 0x14127b580
 // PowerArmorGeometry::Update   hudmenu.cpp:1225
 namespace f4m_14127b590 {
@@ -2256,119 +1920,6 @@ void PowerArmorGeometry::UpdateHUDRain() {
   }
 }
 }   // namespace f4m_14127c250
-
-// @f4 0x14127c530
-// HUDPowerArmorLowBatterWarningText::~HUDPowerArmorLowBatterWarningText   hudmenu.cpp:1617
-namespace f4m_14127c540 {
-struct RuntimeVTable;
-extern const RuntimeVTable DAT_142d87c98;
-extern const RuntimeVTable DAT_142d87ce8;
-extern const RuntimeVTable DAT_142d87d00;
-extern const RuntimeVTable DAT_142d87c78;
-
-struct PowerArmorLightSink
-{
-    const RuntimeVTable* dispatch;
-};
-
-struct DisplayObject {};
-struct PowerArmorLightEventSource {};
-
-struct PowerArmorHud
-{
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    PowerArmorLightEventSource powerLightEvents;
-};
-
-struct LowBatteryWarningText
-{
-    const RuntimeVTable* dispatch;
-    std::aligned_storage<0x48, 8>::type textData;
-    const RuntimeVTable* navigationDispatch;
-    std::aligned_storage<0xa0, 8>::type navigationData;
-    PowerArmorLightSink lightSink;
-    DisplayObject warningDisplay;
-};
-
-extern PowerArmorHud* DAT_145adbc50;
-void BSTEventSource_UnregisterSink_11(PowerArmorLightEventSource* source, PowerArmorLightSink* sink);
-void BSGFxDisplayObject_dtor(DisplayObject* display);
-void HUDComponentBase_dtor(LowBatteryWarningText* warning);
-
-void HUDPowerArmorLowBatterWarningText_dtor(LowBatteryWarningText* warning)
-{
-    warning->dispatch = &DAT_142d87c98;
-    warning->navigationDispatch = &DAT_142d87ce8;
-    warning->lightSink.dispatch = &DAT_142d87d00;
-
-    if (DAT_145adbc50)
-        BSTEventSource_UnregisterSink_11(&DAT_145adbc50->powerLightEvents, &warning->lightSink);
-
-    BSGFxDisplayObject_dtor(&warning->warningDisplay);
-    warning->lightSink.dispatch = &DAT_142d87c78;
-    HUDComponentBase_dtor(warning);
-}
-}   // namespace f4m_14127c540
-
-// @f4 0x14127c5b0
-// HUDPowerArmorLowBatterWarningText::UpdateDisplayObject   hudmenu.cpp:1622
-namespace f4m_14127c5c0 {
-extern void* DAT_143730028;
-
-void BSGFxObject_SetMemberString(void* target, const char* name, void* value);
-
-class HUDPowerArmorLowBatterWarningText
-{
-public:
-    void HUDPowerArmorLowBatterWarningText_UpdateDisplayObject();
-    uint8_t HUDComponentBase_IsWidgetDisplayEnabled();
-    void HUDComponentBase_EnableWidgetDisplay();
-    void HUDComponentBase_DisableWidgetDisplay();
-    void HUDComponentBase_UpdateDisplayObject();
-
-    char pad00[0x108];
-    char member108[0x48];
-    uint8_t warningShown;       // 0x150
-};
-
-void HUDPowerArmorLowBatterWarningText::HUDPowerArmorLowBatterWarningText_UpdateDisplayObject()
-{
-    uint8_t wasShown = warningShown;
-    if (wasShown != HUDComponentBase_IsWidgetDisplayEnabled())
-    {
-        if (wasShown)
-        {
-            BSGFxObject_SetMemberString(member108, "warningText", DAT_143730028);
-            HUDComponentBase_EnableWidgetDisplay();
-        }
-        else
-        {
-            HUDComponentBase_DisableWidgetDisplay();
-        }
-    }
-    HUDComponentBase_UpdateDisplayObject();
-}
-}   // namespace f4m_14127c5c0
-
-// @f4 0x14127c630
-// HUDPowerArmorLowBatterWarningText::ProcessEvent   hudmenu.cpp:1638
-namespace f4m_14127c640 {
-struct Object_14127c640
-{
-    uint32_t HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* value);
-
-    uint8_t unk00[0x58];
-    bool    flag; // 0x58
-};
-
-// Sets the flag from the value; always returns 0.
-uint32_t Object_14127c640::HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* value)
-{
-    flag = *value;
-    return 0;
-}
-}   // namespace f4m_14127c640
 
 // @f4 0x14127c680
 // HUDStealthMeter::ProcessHUDMessage   hudmenu.cpp:1028
@@ -3117,30 +2668,6 @@ void *ObjectStub::HUDMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_1412844c0
-
-// @f4 0x1412844f0
-// HUDPowerArmorLowBatterWarningText::`scalar deleting destructor'
-namespace f4m_141284500 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDPowerArmorLowBatterWarningText_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDPowerArmorLowBatterWarningText_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDPowerArmorLowBatterWarningText_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141284500
 
 // @f4 0x141284620
 // PowerArmorGeometry::`scalar deleting destructor'

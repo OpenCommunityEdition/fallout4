@@ -299,37 +299,6 @@ unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
 }
 }   // namespace f4m_14073b3f0
 
-// @f4 0x14073b7f0
-// BSTerrainEffect::GetManagerHandlesSaveLoad   bsterraineffect.cpp:482
-namespace f4m_14073b800 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-};
-
-unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
-    return self->unk24;
-}
-}   // namespace f4m_14073b800
-
-// @f4 0x14073b800
-// BSTerrainEffect::ProcessEvent   bsterraineffect.cpp:522
-namespace f4m_14073b810 {
-uint32_t BSTerrainEffect_ProcessEvent(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    if (value1 != 0) {
-        return 0;
-    }
-    *reinterpret_cast<uint8_t*>(arg1 - 0xc) = static_cast<uint8_t>(0);
-    return 0;
-}
-}   // namespace f4m_14073b810
-
 // @f4 0x14073b820
 // BSTerrainEffect::SampleAdjustments   bsterraineffect.cpp:423
 namespace f4m_14073b830 {

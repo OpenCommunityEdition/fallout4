@@ -1,5 +1,6 @@
 #include "bscore/bstbtree.h"
 #include "bscore/bstobjectarena.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bscloningprocess.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
@@ -8,10 +9,14 @@
 #include "shared/tempeffects/bsdismember.local.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 
+namespace BSGraphics { extern Renderer gRenderer; }
+
 SettingT<INISettingCollection> BGSDismembermentManager::iNumSteps("iNumSteps:Dismemberment", 8);
 SettingT<INISettingCollection> BGSDismembermentManager::bDisplayCutPlanes("bDisplayCutPlanes:Dismemberment", false);
 
 namespace BSDismember {
+
+VertexData::~VertexData() {}
 
 SettingT<INISettingCollection> bDebugDismemberments("bDebugDismemberments:General", false);
 
@@ -61,7 +66,33 @@ NiNode *CloneBoneFunctor::QHitBone() const {
     return pHitBone;
 }
 
+void DismemberCSData::ClearBuffers() {
+    BSGraphics::gRenderer.DecRef(pOutputStructuredBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewVertexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewBodyIndexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewLimbIndexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewStumpIndexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewLimbStumpIndexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewBodyMeatCuffIndexBuffer);
+    BSGraphics::gRenderer.ClearBufferUAVSRV(pNewLimbMeatCuffIndexBuffer);
+}
+
+void DismemberCSData::DeleteBuffers() {
+    BSGraphics::gRenderer.DecRef(pNewVertexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewBodyIndexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewLimbIndexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewStumpIndexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewLimbStumpIndexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewBodyMeatCuffIndexBuffer);
+    BSGraphics::gRenderer.DecRef(pNewLimbMeatCuffIndexBuffer);
+}
+
 }  // namespace BSDismember
+
+BSDismembermentLimbExtraData::BSDismembermentLimbExtraData(int aiValue, BSDismembermentLimbExtraData::GEOMETRY_TYPE aeGeometryType) :
+                                                           iValue(aiValue), eGeometryType(aeGeometryType) {
+    SetName(sTag);
+}
 
 BSDismembermentLimbExtraData::~BSDismembermentLimbExtraData() {}
 
@@ -77,6 +108,20 @@ const BGSDismembermentManager::DismemberState *BGSDismembermentManager::Dismembe
 
 BGSDismembermentManager::DismemberState *BGSDismembermentManager::DismemberStateRing::GetStateAt(unsigned __int64 aAbsolutePosition) {
     return PendingA[static_cast<unsigned char>(aAbsolutePosition)];
+}
+
+void BGSDismembermentManager::DismemberStateRing::AdvanceProcessCursor() {
+    ++ProcessCursor;
+}
+
+void BGSDismembermentManager::DismemberStateRing::DeallocateState(BGSDismembermentManager::DismemberState *apState) {
+    apState->~DismemberState();
+    Free.Add(apState);
+}
+
+void BGSDismembermentManager::QueueDismemberment(const DISMEMBERMENT_CREATION_DATA &arInput) {
+    if (arInput.eLimb <= BGSBodyPartDefs::LIMB_RIGHT_LEG_3 || arInput.bModelSwapDismemberment)
+        StateRing.TryPush(arInput);
 }
 
 void BGSDismembermentManager::AddDismemberment(const DISMEMBERMENT_CREATION_DATA &arInput) {

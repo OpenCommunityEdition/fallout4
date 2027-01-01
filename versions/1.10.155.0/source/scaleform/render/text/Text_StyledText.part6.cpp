@@ -5329,39 +5329,6 @@ size_t StyledText::GetLength() const {
 }
 }   // namespace f4m_14227c8d0
 
-// @f4 0x14227c930
-// Scaleform::Render::Text::Paragraph::TextBuffer::GetLength   text_styledtext.cpp:204
-namespace f4m_14227c940 {
-namespace Scaleform {
-namespace Render {
-namespace Text {
-
-struct Paragraph
-{
-    struct TextBuffer
-    {
-        wchar_t* pText;
-        unsigned __int64 Size;
-        unsigned __int64 Allocated;
-
-        unsigned __int64 GetLength() const;
-    };
-};
-
-// src: PC_PDB_2019 0x14227c940
-unsigned __int64 Paragraph::TextBuffer::GetLength() const
-{
-    int n = (int)Size;
-    if (n > 0 && pText[n - 1] == 0)
-        return Size - 1;
-    return Size;
-}
-
-} // namespace Text
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_14227c940
-
 // @f4 0x14227c960
 // Scaleform::Render::Text::StyledText::GetNearestParagraphByIndex   text_styledtext.cpp:1244
 namespace f4m_14227c970 {
@@ -5733,40 +5700,6 @@ StyledText::ParagraphsIterator StyledText::GetParagraphByIndex(UPInt index, UPIn
 }
 }
 }   // namespace f4m_14227ca50
-
-// @f4 0x14227cbe0
-// Scaleform::Render::Text::Paragraph::CharactersIterator::GetRemainingTextPtr   text_styledtext.cpp:863
-namespace f4m_14227cbf0 {
-// src: reasoned (peek: the slice holds data and length; report the remainder and point past the used run.
-//              lengths are the pack's declared unsigned __int64, which is why the guard is jae, not jge)
-
-struct Slice
-{
-    wchar_t* m_data;     // +0x00
-    uint64_t m_len;      // +0x08
-};
-
-struct Holder
-{
-    uint8_t  pad00[0x30];
-    Slice*   m_slice;    // +0x30
-    uint64_t m_count;    // +0x38
-};
-
-wchar_t const* Paragraph_CharactersIterator_GetRemainingTextPtr(Holder const* self, uint64_t* out)
-{
-    if (self->m_slice == 0 || self->m_count >= self->m_slice->m_len)
-    {
-        *out = 0;
-        return 0;
-    }
-
-    if (out)
-        *out = self->m_slice->m_len - self->m_count;
-
-    return self->m_slice->m_data + self->m_count;
-}
-}   // namespace f4m_14227cbf0
 
 // @f4 0x14227cc90
 // Scaleform::Render::Text::StyledText::GetText   text_styledtext.cpp:1700

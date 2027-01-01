@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkxAttributeHolder;
 class __declspec(dllexport) hkxMesh;
 struct __declspec(dllexport) hkxAttribute;
 struct __declspec(dllexport) hkxAttributeGroup;
-class __declspec(dllexport) hkxAttributeHolder;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"

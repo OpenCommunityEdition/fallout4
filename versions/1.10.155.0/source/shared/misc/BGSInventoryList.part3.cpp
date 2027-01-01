@@ -471,26 +471,3 @@ float fn_1401ac960(const BGSInventoryList* self, InventoryWeightFunctor& arFunc)
     return self->fCachedWeight;
 }
 }   // namespace f4m_1401ac960
-
-// @f4 0x1401ac9d0
-// BGSInventoryList::SetCachedWeightDirty   bgsinventorylist.cpp:865
-namespace f4m_1401ac9e0 {
-extern uint32_t hPlayer;
-extern float DAT_142c4b1f0;
-extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
-
-uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t arg1)
-{
-    const uint32_t value1 = hPlayer;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x74);
-    if (!(value61 != value1)) {
-        const float value111 = *reinterpret_cast<const float*>(arg1 + 0x70);
-        const float value161 = DAT_142c4b1f0;
-        if (!(value111 == value161)) {
-            BGSInventoryList_fPreviousPlayerInventoryWeight = value111;
-        }
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = 0xbf800000u;
-    return value1;
-}
-}   // namespace f4m_1401ac9e0

@@ -296,6 +296,20 @@ BSSimpleList<FORM_GROUP *> *TESFile::GetGroupList() {
     return &m_grouplist;
 }
 
+void TESFile::StartGroup(FORM *apNewGroupData) {
+    if (apNewGroupData) {
+        OpenGroup(apNewGroupData);
+        if (m_pFile) {
+            FORM_GROUP *const pItem = m_grouplist.GetItem();
+            m_pFile->Seek(0, NiFile::ms_iSeekEnd);
+            pItem->iGroupOffset = static_cast<unsigned int>(m_pFile->iAuxTrueFilePos != -1 ? m_pFile->iAuxTrueFilePos :
+                m_pFile->QTrueFilePos());
+            EasyWrite(pItem, 24);
+            ++fileHeaderInfo.iFormCount;
+        }
+    }
+}
+
 void TESFile::EndGroup() {
     FORM_GROUP *pgroup = m_grouplist.GetItem();
     if (pgroup) {
@@ -308,6 +322,13 @@ void TESFile::EndGroup() {
         }
         CloseGroup();
     }
+}
+
+bool TESFile::CurrentGroupMayContainForm(TESForm *apForm) {
+    if (apForm && m_grouplist.GetItem())
+        return apForm->BelongsInGroup(reinterpret_cast<FORM *>(m_grouplist.GetItem()), true, false);
+    else
+        return false;
 }
 
 bool TESFile::NextGroup() {

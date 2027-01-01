@@ -57,7 +57,15 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BGSObjectInstance::operator TESAmmo const *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<BGSObjectInstance, TESAmmo const *>;
 template unsigned int BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::Add<BGSInventoryItem const *, unsigned int>(BGSInventoryItem const *, unsigned int);
 template TESObjectWEAP::InstanceData const * BSBetaDyncast<TESObjectWEAP::InstanceData const *, TBO_InstanceData *>(TBO_InstanceData *);
 template void BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<float, TESForm *> const &>(unsigned int, unsigned int, BSTTuple<float, TESForm *> const &);

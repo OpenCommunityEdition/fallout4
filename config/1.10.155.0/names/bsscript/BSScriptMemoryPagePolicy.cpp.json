@@ -11,7 +11,6 @@
 "??0SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d270@@QEAA@IIII@Z": "??0SimpleAllocMemoryPagePolicy@BSScript@@QEAA@IIII@Z",
 "??_7SimpleAllocMemoryPagePolicy@BSScript@f4m_14271d270@@6B@": "??_7SimpleAllocMemoryPagePolicy@BSScript@@6B@",
 "?BSScript_SimpleAllocMemoryPagePolicy_DisposePage@FUN_14271d5a0_Pool@f4m_14271d5a0@@QEAAXPEAPEAUFUN_14271d5a0_Block@2@@Z": "?DisposePage@SimpleAllocMemoryPagePolicy@BSScript@@UEAAXAEAV?$BSTSmartPointer@VMemoryPage@BSScript@@UBSTSmartPointerAutoPtr@@@@@Z",
-"?BSScript_SimpleAllocMemoryPagePolicy_dtor@f4m_14271d310@@YAXPEAX@Z": "??1SimpleAllocMemoryPagePolicy@BSScript@@UEAA@XZ",
 "?BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_destructor@f4m_14271d820@@YAPEAXPEAPEAXI@Z": "??_ESimpleAllocMemoryPagePolicy@BSScript@@UEAAPEAXI@Z",
 "?BSSpinLock_Lock@f4m_14271d5a0@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
 "?DAT_1438cc980@f4m_14271d5a0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

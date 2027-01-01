@@ -28,6 +28,7 @@ class __declspec(dllexport) BSGrassShaderProperty;
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -57,4 +58,5 @@ template BSLightingShaderPropertyColorController *& BSTArray<BSLightingShaderPro
 template BSLightingShaderPropertyFloatController *& BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyUShortController *& BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSShaderTextureSet & NiPointer<BSShaderTextureSet>::operator*() const;
+template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometry::*)() const, &NiGeometry::GetColors>;
 template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometryData::*)(), &NiGeometryData::GetColors>;

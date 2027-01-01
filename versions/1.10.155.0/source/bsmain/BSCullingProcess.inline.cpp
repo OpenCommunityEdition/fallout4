@@ -30,6 +30,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiAVObject *const &, bool &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (NiAVObject *const &, bool const &)>(void (&)(NiAVObject *const &, bool const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, bool const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
@@ -107,6 +115,7 @@ template bool BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator::
 template CullingJob::BatchCull::BatchParam & BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CullingJob::BatchCull::CullParam & BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSCombinedTriShape::WorldData const & BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<NiAccumulator>, NiAccumulator *>;
 template NiAccumulator * NiPointer<NiAccumulator>::operator->() const;
 template CullingJob::BatchCull::BatchParam & BSTArrayIterator<CullingJob::BatchCull::BatchParam>::operator*() const;
 template CullingJob::SubGroup & BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator::operator*();

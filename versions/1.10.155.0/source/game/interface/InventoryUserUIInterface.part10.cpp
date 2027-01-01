@@ -390,98 +390,6 @@ void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, un
 }
 }   // namespace f4m_140aecd80
 
-// @f4 0x140aecdf0
-// InventoryItemDisplayData::InventoryItemDisplayData   inventoryuseruiinterface.cpp:423
-namespace f4m_140aece00 {
-extern "C" {
-    void BSFixedStringCS_ctor();
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-};
-
-TargetObject* InventoryItemDisplayData_ctor(TargetObject* self) {
-    BSFixedStringCS_ctor();
-
-    self->unk_field_1 = 0;
-    self->unk_field_2 = 0;
-
-    return self;
-}
-}   // namespace f4m_140aece00
-
-// @f4 0x140aece20
-// InventoryItemDisplayData::InventoryItemDisplayData   inventoryuseruiinterface.cpp:430
-namespace f4m_140aece30 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-};
-
-void BSFixedStringCS_ctor_2();
-
-Object* InventoryItemDisplayData_ctor_2(Object* apThis, Arg1* apArg1)
-{
-	BSFixedStringCS_ctor_2();
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = (unsigned char)apArg1->u14;
-	apThis->u15 = (unsigned char)apArg1->u15;
-	apThis->u16 = (unsigned char)apArg1->u16;
-	apThis->u17 = (unsigned char)apArg1->u17;
-	return apThis;
-}
-}   // namespace f4m_140aece30
-
-// @f4 0x140aece80
-// InventoryItemDisplayData::InventoryItemDisplayData   inventoryuseruiinterface.cpp:436
-namespace f4m_140aece90 {
-extern "C" {
-    void BSFixedStringCS_ctor_3();
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-};
-
-TargetObject* InventoryItemDisplayData_ctor_3(TargetObject* self) {
-    BSFixedStringCS_ctor_3();
-
-    self->unk_field_1 = 0;
-    self->unk_field_2 = 0;
-
-    return self;
-}
-}   // namespace f4m_140aece90
-
 // @f4 0x140aeceb0
 // InventoryItemDisplayData::InventoryItemDisplayData   inventoryuseruiinterface.cpp:442
 namespace f4m_140aecec0 {
@@ -659,70 +567,6 @@ InventoryItemDisplayData::InventoryItemDisplayData(BSPointerHandle<TESObjectREFR
 }
 }   // namespace f4m_140aecec0
 
-// @f4 0x140aed0a0
-// InventoryItemDisplayData::operator==   inventoryuseruiinterface.cpp:409
-namespace f4m_140aed0b0 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-};
-
-
-
-unsigned char InventoryItemDisplayData_op_equals(Object* apThis, Arg1* apArg1)
-{
-	if (apThis->u0 == apArg1->u0)
-	{
-	if (apThis->u8 == apArg1->u8)
-	{
-	if (apThis->uc == apArg1->uc)
-	{
-	if (apThis->u10 == apArg1->u10)
-	{
-	if (apThis->u14 == (unsigned char)apArg1->u14)
-	{
-	if (apThis->u15 == (unsigned char)apArg1->u15)
-	{
-	if (apThis->u16 == (unsigned char)apArg1->u16)
-	{
-	unsigned char v0 = apArg1->u17;
-	if (apThis->u17 == (unsigned char)v0)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	}
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140aed0b0
-
 // @f4 0x140aed0f0
 // InventoryItemDisplayData::PopulateFlashObject   inventoryuseruiinterface.cpp:467
 namespace f4m_140aed100 {
@@ -884,110 +728,6 @@ void InventoryUserUIInterface_UpdateInventory_Partial_2(void* context, void* sou
     BSTArrayHeapAllocator_dtor(&array);
 }
 }   // namespace f4m_140aed430
-
-// @f4 0x140aed4b0
-// InventoryUserUIInterface::ClearEntries   inventoryuseruiinterface.cpp:389
-namespace f4m_140aed4c0 {
-// The part at +0x60 of the owner below; BSTArray_Clear is its member taking one flag.
-struct OwnedPart_140aed4c0
-{
-	void BSTArray_Clear(bool a_flag);
-};
-
-// An object with a part at +0x60 (its earlier fields are not known here).
-struct PartOwner_140aed4c0
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	OwnedPart_140aed4c0 m_part;  // 60
-
-	void InventoryUserUIInterface_ClearEntries();
-};
-
-// Forwards to the part at +0x60 with the flag set.
-void PartOwner_140aed4c0::InventoryUserUIInterface_ClearEntries()
-{
-	m_part.BSTArray_Clear(true);
-}
-}   // namespace f4m_140aed4c0
-
-// @f4 0x140aed4d0
-// InventoryUserUIInterface::Reset   inventoryuseruiinterface.cpp:395
-namespace f4m_140aed4e0 {
-// src: reasoned name. The fields this function touches.
-struct Record_140aed4e0 {
-    char unk0[0x58];
-    uint32_t value;  // 58
-    char unk5c[0x4];
-    void* part;  // 60
-    char unk68[0x10];
-    bool flag;  // 78
-};
-
-extern uint32_t BSUntypedPointerHandle_hNull;  // the default value
-
-void BSTArray_Clear(void* part, bool flag);  // works on the part
-
-// src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
-void InventoryUserUIInterface_Reset(Record_140aed4e0* record)
-{
-    record->value = BSUntypedPointerHandle_hNull;
-    BSTArray_Clear(&record->part, true);
-    record->flag = true;
-}
-}   // namespace f4m_140aed4e0
-
-// @f4 0x140aed500
-// InventoryUserUIInterface::QueueListUpdate   inventoryuseruiinterface.cpp:403
-namespace f4m_140aed510 {
-void SendUIMessage_SendInventoryUpdateMessage(void* a_member, int a_value);
-
-// A 32-byte member object.
-struct Member_140aed510
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-};
-
-// An object with a member object at +0x58 and a flag byte at +0x78.
-struct Owner_140aed510
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	Member_140aed510 m_member;  // 58
-	bool m_flag;                // 78
-
-	void InventoryUserUIInterface_QueueListUpdate();
-};
-
-// Sets the flag, then passes the member object and 0 to SendUIMessage_SendInventoryUpdateMessage.
-void Owner_140aed510::InventoryUserUIInterface_QueueListUpdate()
-{
-	m_flag = true;
-	SendUIMessage_SendInventoryUpdateMessage(&m_member, 0);
-}
-}   // namespace f4m_140aed510
 
 // @f4 0x140aed520
 // InventoryUserUIUtils::IsValidItem   inventoryuseruiinterface.cpp:1311
@@ -1565,26 +1305,6 @@ bool InventoryUserUIUtils_FindDroppedItemReference_2(void* arContainer, Entry_14
 }
 }   // namespace f4m_140af0350
 
-// @f4 0x140af03d0
-// InventoryUserUIUtils::GetResistance   inventoryuseruiinterface.cpp:1773
-namespace f4m_140af03e0 {
-// src: reasoned name. One 0x18-byte slot of a fixed table of nine.
-struct TableSlot {
-    char bytes[0x18];
-};
-
-extern TableSlot DAT_145a66bf0[9];  // the table
-
-// src: reasoned name. Returns the slot for index, or null when the index is out of range.
-TableSlot* InventoryUserUIUtils_GetResistance(uint32_t index)
-{
-    if (index < 9) {
-        return &DAT_145a66bf0[index];
-    }
-    return 0;
-}
-}   // namespace f4m_140af03e0
-
 // @f4 0x140af0400
 // InventoryUserUIUtils::ItemChangeComparator::ItemChangeComparator   inventoryuseruiinterface.cpp:1364
 namespace f4m_140af0410 {
@@ -1781,21 +1501,6 @@ ItemChangeComparator::ItemChangeComparator() {
 }
 }
 }   // namespace f4m_140af0410
-
-// @f4 0x140af09f0
-// InventoryUserUIUtils::ItemChangeComparator::SetItemInfoHelper   inventoryuseruiinterface.cpp:1412
-namespace f4m_140af0a00 {
-extern "C" float nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(void* self);
-extern "C" uint32_t BGSInventoryItem_GetInventoryValue(void* self, uint32_t index, uint32_t zero);
-
-extern "C" void InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(void* self, uint32_t index, float* outFloat, uint32_t* outInt)
-{
-    float value = nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(self);
-    *outFloat = value;
-    uint32_t result = BGSInventoryItem_GetInventoryValue(self, index, 0);
-    *outInt = result;
-}
-}   // namespace f4m_140af0a00
 
 // @f4 0x140af0a50
 // InventoryUserUIUtils::ItemSorter::operator()   inventoryuseruiinterface.cpp:1594
@@ -2096,33 +1801,6 @@ int32_t InventoryUserUIUtils_ItemSorter_Sort(uint32_t firstHandle, uint32_t seco
     return result;
 }
 }   // namespace f4m_140af0b00
-
-// @f4 0x140af1110
-// InventoryUserUIUtils::TheBestFunctor::TheBestFunctor   inventoryuseruiinterface.cpp:1487
-namespace f4m_140af1120 {
-extern "C" void InventoryUserUIUtils_ItemChangeComparator_ctor(void* self);
-extern "C" void* memset(void* dest, int value, size_t count);
-
-struct Cls_140af1120 {
-    uint8_t unk00[0x98];
-    uint64_t q98;
-    uint64_t qa0;
-    uint64_t qa8;
-    uint8_t unkb0[0x100];
-    uint64_t q1b0;
-};
-
-extern "C" Cls_140af1120* InventoryUserUIUtils_TheBestFunctor_ctor(Cls_140af1120* self)
-{
-    InventoryUserUIUtils_ItemChangeComparator_ctor(self);
-    self->q98 = 0;
-    self->qa0 = 0;
-    self->qa8 = 0;
-    self->q1b0 = 0;
-    memset(&self->unkb0[0], 0, 0x100);
-    return self;
-}
-}   // namespace f4m_140af1120
 
 // @f4 0x140af1160
 // InventoryUserUIUtils::TheBestFunctor::operator()   inventoryuseruiinterface.cpp:1540

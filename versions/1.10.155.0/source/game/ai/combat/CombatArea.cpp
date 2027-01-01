@@ -10,6 +10,7 @@
 #include "game/ai/combat/combatobject.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/pathfinding/pathing/pathingcell.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
@@ -75,4 +76,11 @@ void CombatAreaShape::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     unsigned int iformID = 0;
     apLoadGameBuffer->LoadFormID(iformID);
     pSpace = TESForm::GetFormByNumericID(iformID);
+}
+
+void CombatAreaStandard::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    const_cast<CombatAreaStandard *>(this)->CombatArea::SaveGame(apSaveGameBuffer);
+    CombatMathUtilities::Save(apSaveGameBuffer, *reinterpret_cast<const CombatMathUtilities::Shape *>(&Shape));
+    apSaveGameBuffer->SaveFormID(pSpace, 0);
+    apSaveGameBuffer->SaveData(&fBaseRadius, 4, 0);
 }

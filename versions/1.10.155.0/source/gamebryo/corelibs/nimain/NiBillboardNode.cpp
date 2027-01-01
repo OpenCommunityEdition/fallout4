@@ -5,6 +5,7 @@
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 void NiBillboardNode::OnVisible(NiCullingProcess &kCuller) {
     if (kCuller.QCameraRelatedUpdates())
@@ -25,10 +26,20 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiBillboardNode
 
+void NiBillboardNode::LoadBinary(NiStream &kStream) {
+    NiNode::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uFlags);
+}
+
 void NiBillboardNode::LinkObject(NiStream &kStream) {
     NiNode::LinkObject(kStream);
 }
 
 bool NiBillboardNode::RegisterStreamables(NiStream &kStream) {
     return NiNode::RegisterStreamables(kStream);
+}
+
+void NiBillboardNode::SaveBinary(NiStream &kStream) {
+    NiNode::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_uFlags);
 }

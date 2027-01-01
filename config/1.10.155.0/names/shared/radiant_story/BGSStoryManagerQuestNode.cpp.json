@@ -62,7 +62,6 @@
 "?BGSStoryManagerQuestNode_AddChild@EntryOwner@f4m_1407f4de0@@QEAAXPEAVEntry@2@H@Z": "?AddChild@BGSStoryManagerQuestNode@@QEAAXPEAVTESQuest@@H@Z",
 "?BGSStoryManagerQuestNode_GetQuestsStarted@f4m_1407f5fa0@@YAH_J@Z": "?GetQuestsStarted@BGSStoryManagerQuestNode@@UEBAIXZ",
 "?BGSStoryManagerQuestNode_RemoveChild@f4m_1407f4ec0@@YAXPEAUBGSStoryManagerQuestNode_1407f4ec0@1@PEAVTESQuest_1407f4ec0@1@@Z": "?RemoveChild@BGSStoryManagerQuestNode@@QEAAXPEAVTESQuest@@@Z",
-"?BGSStoryManagerQuestNode_Revert@BGSStoryManagerQuestNode@f4m_1407f63f0@@QEAAXPEAVBGSLoadFormBuffer@2@@Z": "?Revert@BGSStoryManagerQuestNode@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?BGSStoryManagerQuestNode_dtor@f4m_1407f7630@@YAXPEAX@Z": "??1BGSStoryManagerQuestNode@@UEAA@XZ",
 "?BGSStoryManagerQuestNode_scalar_deleting_destructor@f4m_1407f7630@@YAPEAXPEAXI@Z": "??_EBGSStoryManagerQuestNode@@UEAAPEAXI@Z",
 "?BSCRC32_GenerateCRC@BSCRC32@f4m_1407f4f50@@SAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",

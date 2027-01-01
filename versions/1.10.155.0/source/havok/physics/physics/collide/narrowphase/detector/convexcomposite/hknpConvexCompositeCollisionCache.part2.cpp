@@ -159,27 +159,3 @@ void hknpConvexCompositeCollisionCache_init(Object* object) {
     object->m10 = (uint32_t)zero;
 }
 }   // namespace f4m_1418eaac0
-
-// @f4 0x1418eaaf0
-// hknpCompositeCollisionCache::resetNmpState   hknpcollisioncache.h:189
-namespace f4m_1418eab00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-    unsigned char m14; // +0x14
-    uint8_t pad15[0x1b];
-    unsigned char m30; // +0x30
-};
-
-void hknpQueryAabbNmpUtil_clearNmp(void*);
-
-void hknpCompositeCollisionCache_resetNmpState(Object* apArg1)
-{
-    hknpQueryAabbNmpUtil_clearNmp(&apArg1->m30);
-    apArg1->m14 = 0;
-    apArg1->m10 = 0;
-}
-}   // namespace f4m_1418eab00

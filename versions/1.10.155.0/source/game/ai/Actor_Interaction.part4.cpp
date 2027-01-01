@@ -658,19 +658,6 @@ void InitIdentityMatrix_142aa6fd0()
 }
 }   // namespace f4m_142aa6fd0
 
-// @f4 0x142aa7050
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_142aa7060 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142aa7060
-
 // @f4 0x142aa7060
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142aa7070 {
@@ -683,16 +670,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142aa7070
-
-// @f4 0x142bded50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142bded60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bded60
 
 // @f4 0x142bded60
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

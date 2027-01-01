@@ -268,27 +268,5 @@
 "TESCustomPackageData_GetName": "?GetName@TESCustomPackageData@@QEBAPEBDPEBVIPackageData@@@Z",
 "TESCustomPackageData_IsVersionCurrent": "?IsVersionCurrent@TESCustomPackageData@@QEBA_NI@Z",
 "TESPackage_GetCustomPackageData": "?GetCustomPackageData@TESPackage@@QEBAPEAVTESCustomPackageData@@XZ"
-},
-"5": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CustomUtils_HasForceGreetVisitor_IsDone@f4m_140722650@@YAIPEAUUnkObject@1@@Z": "?IsDone@HasForceGreetVisitor@CustomUtils@@UEAA_NXZ",
-"?CustomUtils_HasForceGreetVisitor_QResult@f4m_140722690@@YAIPEAUUnkObject@1@@Z": "?QResult@HasForceGreetVisitor@CustomUtils@@QEAA_NXZ",
-"?CustomUtils_HasForceGreetVisitor_VisitProcedure@f4m_140722720@@YA_K_K0@Z": "?VisitProcedure@HasForceGreetVisitor@CustomUtils@@UEAAXPEBVIProcedure@@@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"BGSPackageDataList_GetUIDForData": "?GetUIDForData@BGSPackageDataList@@QEBAEPEBVIPackageData@@@Z",
-"BGSPackageDataNameMap_GetName": "?GetName@BGSPackageDataNameMap@@QEBAPEBDE@Z",
-"BGSPackageDataNameMap_SetName": "?SetName@BGSPackageDataNameMap@@QEAAXEPEBD@Z",
-"BGSPackageDataNameMap_dtor": "??1BGSPackageDataNameMap@@QEAA@XZ",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"BSTSmartPointer_op_assign": "??4?$BSTSmartPointer@VBGSPackageDataNameMap@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
-"DAT_142cee020": "??_C@_09EEKGDCPH@?$DMunknown?$DO?$AA@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"TESCustomPackageData_GetName": "?GetName@TESCustomPackageData@@QEBAPEBDPEBVIPackageData@@@Z",
-"TESCustomPackageData_IsVersionCurrent": "?IsVersionCurrent@TESCustomPackageData@@QEBA_NI@Z",
-"TESPackage_GetCustomPackageData": "?GetCustomPackageData@TESPackage@@QEBAPEAVTESCustomPackageData@@XZ"
 }
 }

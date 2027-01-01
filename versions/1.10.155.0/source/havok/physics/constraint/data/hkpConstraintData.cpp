@@ -7,6 +7,8 @@
 
 namespace hkString { void memSet(void *, int, int); }
 
+hkpConstraintData::hkpConstraintData(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hkReferencedObject(aFinishLoadedObjectFlag) {}
+
 void hkpConstraintData::addInstance(hkpConstraintRuntime *apConstraintRuntime, int aiValue) const {
     if (apConstraintRuntime)
         hkString::memSet(apConstraintRuntime, 0, aiValue);

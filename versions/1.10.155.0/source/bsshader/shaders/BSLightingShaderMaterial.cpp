@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -6,12 +7,14 @@
 #include "bsshader/bsmaterialmanager.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshadermaterial.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern const BSTextureSet::PrefetchArgs ctextures[6];
 extern SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_SpecScale;
@@ -78,9 +81,18 @@ void BSLightingShaderMaterial::DestroyDefault() {
     BSLightingShaderMaterialBase::pLightingDefault = 0;
 }
 
+BSShaderMaterial *BSLightingShaderMaterialEnvmap::Create() const {
+    return new BSLightingShaderMaterialEnvmap;
+}
+
 void BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial(const BSShaderData &arRootData) {
     if (!bWetnessControl_UseScreenSpaceReflections)
         bWetnessControl_UseScreenSpaceReflections = arRootData.bWetnessControl_ScreenSpaceReflections;
+}
+
+BSLightingShaderMaterialEnvmap::~BSLightingShaderMaterialEnvmap() {
+    spEnvTexture = 0;
+    spEnvMaskTexture = 0;
 }
 
 void BSLightingShaderMaterialEnvmap::ClearTextures() {
@@ -93,6 +105,45 @@ unsigned int BSLightingShaderMaterialEnvmap::GetFeature() const {
     return 1;
 }
 
+void BSLightingShaderMaterialEnvmap::SaveBinary(NiStream &kStream) {
+    BSLightingShaderMaterialBase::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, fEnvmapScale);
+    NiStreamSaveBinary(kStream, bUseScreenSpaceReflections);
+    NiStreamSaveBinary(kStream, bWetnessControl_UseScreenSpaceReflections);
+}
+
+void BSLightingShaderMaterialEnvmap::LoadBinary(NiStream &kStream) {
+    BSLightingShaderMaterialBase::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, fEnvmapScale);
+    if (kStream.m_BSStreamHeader.uiVersion >= 125) {
+        NiStreamLoadBinary(kStream, bUseScreenSpaceReflections);
+        NiStreamLoadBinary(kStream, bWetnessControl_UseScreenSpaceReflections);
+    }
+}
+
+BSLightingShaderMaterialEye::~BSLightingShaderMaterialEye() {
+    spEnvTexture = 0;
+    spEnvMaskTexture = 0;
+}
+
+BSShaderMaterial *BSLightingShaderMaterialEye::Create() const {
+    return new BSLightingShaderMaterialEye;
+}
+
+void BSLightingShaderMaterialEye::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
+    LoadBaseTextures(apTextureSet);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_ENV, spEnvTexture, true);
+}
+
+void BSLightingShaderMaterialEye::OnLoadTextureSet(const BSTextureSet *apTextureSet,
+                                                   BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                                   BSResource::EntryDBTraits<BSTextureDB::DBTraits,
+                                                   BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
+                                                   BSResource::EntryDB<BSTextureDB::DBTraits> > *apInHandles) {
+    LoadBaseTextures(apTextureSet, apInHandles);
+    apTextureSet->GetTexture(apInHandles[4], BSShaderProperty::TEXTYPE_ENV, spEnvTexture, true);
+}
+
 void BSLightingShaderMaterialEye::ClearTextures() {
     BSLightingShaderMaterialBase::ClearTextures();
     spEnvTexture = 0;
@@ -101,6 +152,24 @@ void BSLightingShaderMaterialEye::ClearTextures() {
 
 unsigned int BSLightingShaderMaterialEye::GetFeature() const {
     return 16;
+}
+
+BSLightingShaderMaterialGlowmap::~BSLightingShaderMaterialGlowmap() {
+    spGlowTexture = 0;
+}
+
+void BSLightingShaderMaterialGlowmap::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
+    LoadBaseTextures(apTextureSet);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_GLOW, spGlowTexture, false);
+}
+
+void BSLightingShaderMaterialGlowmap::OnLoadTextureSet(const BSTextureSet *apTextureSet,
+                                                       BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                                       BSResource::EntryDBTraits<BSTextureDB::DBTraits,
+                                                       BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
+                                                       BSResource::EntryDB<BSTextureDB::DBTraits> > *apInHandles) {
+    LoadBaseTextures(apTextureSet, apInHandles);
+    apTextureSet->GetTexture(apInHandles[2], BSShaderProperty::TEXTYPE_GLOW, spGlowTexture, false);
 }
 
 void BSLightingShaderMaterialGlowmap::ClearTextures() {
@@ -112,6 +181,24 @@ unsigned int BSLightingShaderMaterialGlowmap::GetFeature() const {
     return 2;
 }
 
+BSLightingShaderMaterialParallax::~BSLightingShaderMaterialParallax() {
+    spHeightTexture = 0;
+}
+
+void BSLightingShaderMaterialParallax::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
+    LoadBaseTextures(apTextureSet);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_HEIGHT, spHeightTexture, false);
+}
+
+void BSLightingShaderMaterialParallax::OnLoadTextureSet(const BSTextureSet *apTextureSet,
+                                                        BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                                        BSResource::EntryDBTraits<BSTextureDB::DBTraits,
+                                                        BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
+                                                        BSResource::EntryDB<BSTextureDB::DBTraits> > *apInHandles) {
+    LoadBaseTextures(apTextureSet, apInHandles);
+    apTextureSet->GetTexture(apInHandles[3], BSShaderProperty::TEXTYPE_HEIGHT, spHeightTexture, false);
+}
+
 void BSLightingShaderMaterialParallax::ClearTextures() {
     BSLightingShaderMaterialBase::ClearTextures();
     spHeightTexture = 0;
@@ -121,6 +208,24 @@ unsigned int BSLightingShaderMaterialParallax::GetFeature() const {
     return 3;
 }
 
+BSLightingShaderMaterialParallaxOcc::~BSLightingShaderMaterialParallaxOcc() {
+    spHeightTexture = 0;
+}
+
+void BSLightingShaderMaterialParallaxOcc::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
+    LoadBaseTextures(apTextureSet);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_HEIGHT, spHeightTexture, false);
+}
+
+void BSLightingShaderMaterialParallaxOcc::OnLoadTextureSet(const BSTextureSet *apTextureSet,
+                                                           BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                                           BSResource::EntryDBTraits<BSTextureDB::DBTraits,
+                                                           BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
+                                                           BSResource::EntryDB<BSTextureDB::DBTraits> > *apInHandles) {
+    LoadBaseTextures(apTextureSet, apInHandles);
+    apTextureSet->GetTexture(apInHandles[3], BSShaderProperty::TEXTYPE_HEIGHT, spHeightTexture, false);
+}
+
 void BSLightingShaderMaterialParallaxOcc::ClearTextures() {
     BSLightingShaderMaterialBase::ClearTextures();
     spHeightTexture = 0;
@@ -128,6 +233,22 @@ void BSLightingShaderMaterialParallaxOcc::ClearTextures() {
 
 unsigned int BSLightingShaderMaterialParallaxOcc::GetFeature() const {
     return 7;
+}
+
+void BSLightingShaderMaterialParallaxOcc::SaveBinary(NiStream &kStream) {
+    BSLightingShaderMaterialBase::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, fParallaxOccMaxPasses);
+    NiStreamSaveBinary(kStream, fParallaxOccScale);
+}
+
+void BSLightingShaderMaterialParallaxOcc::LoadBinary(NiStream &kStream) {
+    BSLightingShaderMaterialBase::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, fParallaxOccMaxPasses);
+    NiStreamLoadBinary(kStream, fParallaxOccScale);
+}
+
+BSLightingShaderMaterialDismemberment::~BSLightingShaderMaterialDismemberment() {
+    spDisplacementTexture = 0;
 }
 
 void BSLightingShaderMaterialDismemberment::ClearTextures() {
@@ -145,6 +266,10 @@ void BSLightingShaderMaterialDismemberment::SaveBinary(NiStream &kStream) {
 
 void BSLightingShaderMaterialDismemberment::LoadBinary(NiStream &kStream) {
     BSLightingShaderMaterialBase::LoadBinary(kStream);
+}
+
+BSLightingShaderMaterialFace::~BSLightingShaderMaterialFace() {
+    spWrinklesTexture = 0;
 }
 
 void BSLightingShaderMaterialFace::OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
@@ -200,6 +325,10 @@ void BSLightingShaderMaterialHairTint::LoadBinary(NiStream &kStream) {
         fLookupScale = kTintColor.r;
 }
 
+BSShaderMaterial *BSLightingShaderMaterialLandscape::Create() const {
+    return new BSLightingShaderMaterialLandscape;
+}
+
 unsigned int BSLightingShaderMaterialLandscape::GetFeature() const {
     return 19;
 }
@@ -218,6 +347,10 @@ void BSLightingShaderMaterialLandscape::InitINISettings() {
     float fFloat6 = fDefaultLandscape_WetnessControl_Metalness.Float();
     fCachedDefaultLandscape_WetnessControl_FresnelPower = fFloat5;
     fCachedDefaultLandscape_WetnessControl_Metalness = fFloat6;
+}
+
+BSShaderMaterial *BSLightingShaderMaterialLODLandscape::Create() const {
+    return new BSLightingShaderMaterialLODLandscape;
 }
 
 void BSLightingShaderMaterialLODLandscape::ClearTextures() {
@@ -245,6 +378,26 @@ void BSLightingShaderMaterialSnow::SaveBinary(NiStream &kStream) {
 void BSLightingShaderMaterialSnow::LoadBinary(NiStream &kStream) {
     BSLightingShaderMaterialBase::LoadBinary(kStream);
     kSparkleParams.LoadBinary(kStream);
+}
+
+BSShaderMaterial *BSLightingShaderMaterialMultiLayerParallax::Create() const {
+    return new BSLightingShaderMaterialMultiLayerParallax;
+}
+
+void BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
+    LoadBaseTextures(apTextureSet);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_MULTILAYER, spLayerTexture, true);
+    apTextureSet->GetTexture(BSShaderProperty::TEXTYPE_ENV, spEnvTexture, true);
+}
+
+void BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(const BSTextureSet *apTextureSet,
+                                                                  BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                                                  BSResource::EntryDBTraits<BSTextureDB::DBTraits,
+                                                                  BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
+                                                                  BSResource::EntryDB<BSTextureDB::DBTraits> > *apInHandles) {
+    LoadBaseTextures(apTextureSet, apInHandles);
+    apTextureSet->GetTexture(apInHandles[6], BSShaderProperty::TEXTYPE_MULTILAYER, spLayerTexture, true);
+    apTextureSet->GetTexture(apInHandles[4], BSShaderProperty::TEXTYPE_ENV, spEnvTexture, true);
 }
 
 void BSLightingShaderMaterialMultiLayerParallax::ClearTextures() {

@@ -1,8 +1,14 @@
 #include "havok/behavior/custom/modifier/bsrandomalarm/bsrandomalarmmodifier.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+
+hkbNode *BSRandomAlarmModifier::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new BSRandomAlarmModifier(*this);
+}
 
 void BSRandomAlarmModifier::activate(const hkbContext &arHkbContext) {
     m_secondsRemaining = ChooseNewRandomNumber(arHkbContext);

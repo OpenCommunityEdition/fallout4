@@ -68,42 +68,6 @@ void VATSMenu_dtor(char* arg0)
 }
 }   // namespace f4m_140bd3be0
 
-// @f4 0x140bd3d20
-// VATSMenu::ShouldHandleEvent   vatsmenu.cpp:3850
-namespace f4m_140bd3d30 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_ShouldHandleEvent(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
-    (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[1]((value1 + 0xB0));
-}
-}   // namespace f4m_140bd3d30
-
-// @f4 0x140bd3e50
-// VATSMenu::HandleEvent   vatsmenu.cpp:3889
-namespace f4m_140bd3e60 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_HandleEvent(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
-    (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[5]((value1 + 0xB0));
-}
-}   // namespace f4m_140bd3e60
-
-// @f4 0x140bd3e70
-// VATSMenu::HandleEvent   vatsmenu.cpp:3894
-namespace f4m_140bd3e80 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_HandleEvent_2(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
-    (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[4]((value1 + 0xB0));
-}
-}   // namespace f4m_140bd3e80
-
 // @f4 0x140bd3e90
 // VATSMenu::ProcessEvent   vatsmenu.cpp:3900
 namespace f4m_140bd3ea0 {
@@ -283,76 +247,6 @@ int VATSMenu_ProcessEvent(Context_140bd3ea0* context, Target_140bd3ea0* target)
     return 0;
 }
 }   // namespace f4m_140bd3ea0
-
-// @f4 0x140bd4240
-// VATSMenu::AdvanceMovie   vatsmenu.cpp:3827
-namespace f4m_140bd4250 {
-struct MenuMovieController;
-struct VATSMenu {
-    char base[0xE8];
-    MenuMovieController* movieController;
-};
-
-void IMenu_AdvanceMovie(VATSMenu* menu, float elapsed, unsigned int time);
-void VATSMenuPrivate_VatsMenuObj_Update(MenuMovieController* controller, float elapsed);
-
-void VATSMenu_AdvanceMovie(VATSMenu* menu, float elapsed, unsigned int time) {
-    IMenu_AdvanceMovie(menu, elapsed, time);
-    VATSMenuPrivate_VatsMenuObj_Update(menu->movieController, elapsed);
-}
-}   // namespace f4m_140bd4250
-
-// @f4 0x140bd4280
-// VATSMenu::PreDisplay   vatsmenu.cpp:3960
-namespace f4m_140bd4290 {
-// VATSMenu_PreDisplay: passes the call on to the object held at +0xE8.
-// src: reasoned (name unknown)
-struct Inner_140bd4290 {
-    uint64_t unk00;  // 00
-
-    void VATSMenuPrivate_VatsMenuObj_PreDisplay();
-};
-
-struct Object_140bd4290 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    Inner_140bd4290* inner;  // E8
-
-    void VATSMenu_PreDisplay();
-};
-
-void Object_140bd4290::VATSMenu_PreDisplay()
-{
-    inner->VATSMenuPrivate_VatsMenuObj_PreDisplay();
-}
-}   // namespace f4m_140bd4290
 
 // @f4 0x140bd42a0
 // VATSMenu::OpenMenu   vatsmenu.cpp:3930
@@ -1703,24 +1597,6 @@ void SetVATSCommandValues(VATSCommand& arCommand, const ActionInfo& arAction)
 }
 }   // namespace f4m_140bd5bf0
 
-// @f4 0x140bd5d10
-// VATSMenuPrivate::ASFunctionHandler::MapCodeObjectFunctions   vatsmenu.cpp:3575
-namespace f4m_140bd5d20 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void VATSMenuPrivate_ASFunctionHandler_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "SelectPart", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "QueueAction", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "StartPlayback", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "CycleTarget", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "ExecuteCritical", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "CancelPlayback", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onCancel", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "CycleBodyPart", 4);
-}
-}   // namespace f4m_140bd5d20
-
 // @f4 0x140bd5dd0
 // VATSMenuPrivate::ASFunctionHandler::Call   vatsmenu.cpp:3588
 namespace f4m_140bd5de0 {
@@ -2499,142 +2375,6 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
 }
 }   // namespace f4m_140bd9a20
 
-// @f4 0x140bd9aa0
-// VATSMenuPrivate::VatsMenuObj::ProcessEvent   vatsmenu.cpp:3513
-namespace f4m_140bd9ab0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
-
-template <class T>
-class BSTEventSource;
-
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
-
-class ActorValueInfo;
-class BGSKeyword;
-class TBO_InstanceData;
-
-// A form: the form ID lies at 0x14.  src: PC_PDB_2019 (TESForm)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1b;
-    uint32_t unk1c;
-};
-
-// The keyword interface of a form.  src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase {
-public:
-    virtual void Unk00();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
-};
-
-// The base form component.  src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
-// The keywords of a form.  src: PC_PDB_2019 (BGSKeywordForm)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-};
-
-// The first bases of a reference past the form; not modelled.  src: PC_PDB_2019 (TESObjectREFR)
-class Unknown140bd9ab0RefBase : public TESForm {
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-};
-
-// The actor value interface of a reference.  src: PC_PDB_2019 (ActorValueOwner); order: modding community
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& akInfo);
-    virtual float GetPermanentActorValue(const ActorValueInfo& akInfo);
-    virtual float GetBaseActorValue(const ActorValueInfo& akInfo);
-    virtual void SetBaseActorValue(const ActorValueInfo& akInfo, float afValue);
-    virtual void ModBaseActorValue(const ActorValueInfo& akInfo, float afDelta);
-    virtual void ModActorValue(int aeModifier, const ActorValueInfo& akInfo, float afDelta);
-};
-
-class TESObjectREFR : public Unknown140bd9ab0RefBase, public ActorValueOwner {
-};
-
-class Actor : public TESObjectREFR {
-public:
-    const ActorValueInfo& GetActionCostActorValue() const;  // src: PC_PDB_2019 0x140df7770
-};
-
-// The player.
-extern Actor* pPlayer_f;
-
-// The keyword of the items whose use costs action points in VATS.
-extern BGSKeyword* DAT_1459dcb78;
-
-// src: f4decomp_symbols.json (the setting's real name)
-extern SettingT<GameSettingCollection> fVATSAPCostStimpak;
-
-// Sent when an item moves between containers.  src: PC_PDB_2019 (TESContainerChangedEvent)
-struct TESContainerChangedEvent {
-    uint32_t uiOldContainerFormID;
-    uint32_t uiNewContainerFormID;
-    uint32_t uiBaseObjFormID;
-    int32_t iItemCount;
-    uint32_t uiReferenceFormID;
-    uint16_t usUniqueID;
-};
-
-namespace VATSMenuPrivate {
-
-// The VATS menu's event object.  src: PC_PDB_2019 (VATSMenuPrivate::VatsMenuObj); only this sink is modelled
-class VatsMenuObj : public BSTEventSink<TESContainerChangedEvent> {
-public:
-    virtual BSEventNotifyControl ProcessEvent(const TESContainerChangedEvent& arEvent, BSTEventSource<TESContainerChangedEvent>*);
-};
-
-// Charges the player's action points when an item with the keyword leaves the player's inventory without going to
-// another container.
-// src: PC_PDB_2019 0x140bd9ab0
-BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent& arEvent, BSTEventSource<TESContainerChangedEvent>*)
-{
-    if (arEvent.uiOldContainerFormID == pPlayer_f->iFormID && arEvent.uiNewContainerFormID == 0) {
-        BGSKeywordForm* pKeywords = BGSKeywordForm::GetFormAsKeywordForm(TESForm::GetFormByNumericID(arEvent.uiBaseObjFormID));
-        if (pKeywords && pKeywords->HasKeyword(DAT_1459dcb78, nullptr)) {
-            Actor* pPlayer = pPlayer_f;
-            pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostStimpak.uValue.f);
-        }
-    }
-    return BSEventNotify_Continue;
-}
-
-}
-}   // namespace f4m_140bd9ab0
-
 // @f4 0x140bd9b50
 // VATSMenuPrivate::VatsMenuObj::ShouldHandleEvent   vatsmenu.cpp:3337
 namespace f4m_140bd9b60 {
@@ -2810,109 +2550,6 @@ void VATSMenuPrivate_VatsMenuObj_OnCritAnimationComplete(Obj_140bda190* self) {
     BSTValueEventSource_BroadcastEvent(sub);
 }
 }   // namespace f4m_140bda190
-
-// @f4 0x140bdb790
-// VATSMenuPrivate::VatsMenuObj::GetCurrentTarget   vatsmenu.cpp:2946
-namespace f4m_140bdb7a0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;    // 0x08
-};
-
-class TESObjectREFR
-{
-public:
-    char pad00[0x20];
-    BSHandleRefObject kHandleRefObject;     // 0x20 (BSHandleRefObject base)
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->kHandleRefObject.IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->kHandleRefObject.DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->kHandleRefObject.IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->kHandleRefObject.DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArray_140bdb7a0 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-};
-
-namespace VATSMenuPrivate {
-
-struct TargetHeading
-{
-    uint32_t uiTargetIndex;
-    float fHeading;
-};
-
-class VatsMenuObj
-{
-public:
-    char pad000[0x220];
-    BSTArray_140bdb7a0<NiPointer<TESObjectREFR> > TargetsA;          // 0x220
-    BSTArray_140bdb7a0<TargetHeading> TargetsByHeadingA;             // 0x238
-    char pad250[0x1230 - 0x250];
-    unsigned int uiHeadingTargetIndex;                               // 0x1230
-
-private:
-    bool GetCurrentTarget(NiPointer<TESObjectREFR>& aspTarget);
-};
-
-// src: PC_PDB_2019 0x140bdb7a0
-bool VatsMenuObj::GetCurrentTarget(NiPointer<TESObjectREFR>& aspTarget)
-{
-    if (uiHeadingTargetIndex < TargetsByHeadingA.size)
-        aspTarget = TargetsA[TargetsByHeadingA[uiHeadingTargetIndex].uiTargetIndex];
-    else
-        aspTarget = 0;
-    return aspTarget.m_pObject != 0;
-}
-
-}
-}   // namespace f4m_140bdb7a0
 
 // @f4 0x140bde3b0
 // VATSMenuPrivate::VatsMenuObj::UpdateOcclusionQueries   vatsmenu.cpp:2308
@@ -7057,23 +6694,6 @@ void TargetList::BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_delta)
 }
 }   // namespace f4m_140be28b0
 
-// @f4 0x140be3cb0
-// VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit::PartInfoInit   vatsmenu.cpp:1045
-namespace f4m_140be3cc0 {
-void BSFixedString_ctor_2(char*);
-void BSGFxDisplayObject_DisplayObjectInit_ctor(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FXPartInfo_PartInfoInit_ctor(char* arg0)
-{
-    BSGFxDisplayObject_DisplayObjectInit_ctor(arg0);
-    BSFixedString_ctor_2((arg0 + 0x110));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x118)) = 0x0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x11C)) = 0x0;
-    return arg0;
-}
-}   // namespace f4m_140be3cc0
-
 // @f4 0x140be3e20
 // BSScrapArray<BSTTuple<float,bool> >::~BSScrapArray<BSTTuple<float,bool> >
 namespace f4m_140be3e30 {
@@ -7279,42 +6899,6 @@ void ThreePartRecord::VatsMenuObj_FXPartInfo_dtor()
 }
 }   // namespace f4m_140be45c0
 
-// @f4 0x140be4660
-// VATSMenuPrivate::PartInfo::~PartInfo   vatsmenu.cpp:702
-namespace f4m_140be4670 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-void VatsEffectTarget_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_PartInfo_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
-            VatsEffectTarget_dtor(value1);
-            int value4 = DAT_1438cce00;
-            if (value4 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(value1, false);
-        }
-    }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
-    if (value8 != 0) {
-        long value9 = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
-        if (value9 == 0) {
-            char* value10 = *reinterpret_cast<char**>(value8);
-            (*reinterpret_cast<void (***)(char*)>(value8))[1](value8);
-        }
-    }
-}
-}   // namespace f4m_140be4670
-
 // @f4 0x140be46e0
 // VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit::~PartInfoInit
 namespace f4m_140be46f0 {
@@ -7368,47 +6952,6 @@ void FXPartInfo_PartInfoInit_dtor(Object* apArg1)
     BSFixedStringCS_dtor(&apArg1->me0);
 }
 }   // namespace f4m_140be46f0
-
-// @f4 0x140be5310
-// VATSMenuPrivate::ASFunctionHandler::`scalar deleting destructor'
-namespace f4m_140be5320 {
-extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *VATSMenuPrivate_ASFunctionHandler_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::VATSMenuPrivate_ASFunctionHandler_scalar_deleting_destructor(unsigned int flag)
-{
-    SWFToCodeFunctionHandler_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140be5320
 
 // @f4 0x140be53f0
 // VATSMenuPrivate::VatsMenuObj::FXPartInfo::`scalar deleting destructor'

@@ -1,18 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclSimClothSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclAntiPinchConstraintSet;
 class __declspec(dllexport) hclSimClothData;
 class __declspec(dllexport) hclSimClothPose;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -21,9 +19,7 @@ class __declspec(dllexport) hclSimClothPose;
 #include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothpose.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 float (*phkMath_fabs)(const float) = &hkMath::fabs;
@@ -62,4 +58,3 @@ template void hkArray<hclConstraintSet const *, hkContainerHeapAllocator>::pushB
 template void hkArray<hclSimClothPose const *, hkContainerHeapAllocator>::pushBack(hclSimClothPose const *const &);
 template void hkArray<hclAntiPinchConstraintSet::PerParticle, hkContainerHeapAllocator>::pushBack(hclAntiPinchConstraintSet::PerParticle const &);
 template void hkArray<hkArray<hclAntiPinchConstraintSet::PerParticle, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

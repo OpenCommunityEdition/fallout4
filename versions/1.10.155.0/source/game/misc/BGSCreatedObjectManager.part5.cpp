@@ -1239,40 +1239,6 @@ void MagicItemCreationHelpers_SaveCreatedItem(Object2* apArg1, const Object& apA
 }
 }   // namespace f4m_140d15990
 
-// @f4 0x140d15a50
-// MagicItemCreationHelpers::CreateNewEnchantment   bgscreatedobjectmanager.cpp:203
-namespace f4m_140d15a60 {
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern unsigned __int64 DAT_1458cf080;
-void MemoryManager_UpdateInitState(void*, void*);
-unsigned __int64 EnchantmentItem_ctor(unsigned __int64);
-void BGSCreatedObjectManager_InitEnchantment(unsigned __int64, unsigned __int64, unsigned int);
-void TESDataHandler_AddFormToDataHandler(unsigned __int64, unsigned __int64);
-
-unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 auiArg0, unsigned char auiArg1)
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x100, 0, false);
-	unsigned __int64 v0;
-	if (r1)
-	{
-	unsigned __int64 r2 = EnchantmentItem_ctor(r1);
-	v0 = r2;
-	}
-	else
-	{
-	v0 = 0;
-	}
-	BGSCreatedObjectManager_InitEnchantment(v0, auiArg0, (unsigned char)((unsigned char)auiArg1));
-	TESDataHandler_AddFormToDataHandler(DAT_1458cf080, v0);
-	return v0;
-}
-}   // namespace f4m_140d15a60
-
 // @f4 0x140d15af0
 // MagicItemCreationHelpers::CreateNewPotion   bgscreatedobjectmanager.cpp:219
 namespace f4m_140d15b00 {

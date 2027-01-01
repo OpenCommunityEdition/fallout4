@@ -85,6 +85,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::Add<BSInstanceTriShape *>(BSInstanceTriShape *);
 template void AllocateSufficient<CellGrassData *, BSTArrayHeapAllocator>(BSTArray<CellGrassData *, BSTArrayHeapAllocator> &, unsigned int);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, GrassType *, BSTDefaultScatterTable<unsigned __int64, GrassType *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned __int64, GrassType *>>(BSContainer::HashMapDeleter<unsigned __int64, GrassType *> &, bool);
@@ -108,7 +116,11 @@ template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource
 template BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<48> *);
 template BSTDefaultScatterTable<unsigned __int64, GrassType *>::BSTDefaultScatterTable(unsigned int);
+template BSTHashMap<NiObject *, NiObject *, NiCloningProcess::TableType>::BSTHashMap(unsigned int);
+template BSTHashMap<NiObject *, bool, NiCloningProcess::TableType>::BSTHashMap(unsigned int);
 template BSTHashMap<unsigned __int64, GrassType *, ::BSTDefaultScatterTable>::BSTHashMap(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::BSTHashMapBase(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<NiObject *, bool, NiCloningProcess::TableType<NiObject *, bool>>>::BSTHashMapBase(unsigned int);
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, GrassType *, BSTDefaultScatterTable<unsigned __int64, GrassType *>>>::BSTHashMapBase(unsigned int);
 template BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();
 template BSTScatterTable<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 256>::BSTScatterTable();
@@ -134,6 +146,8 @@ template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelD
 template NiPointer<BSInstanceTriShape>::NiPointer(BSInstanceTriShape *);
 template NiPointer<BSInstanceTriShape>::NiPointer();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::RHandleType(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> &&);
+template NiCloningProcess::TableType<NiObject *, NiObject *>::TableType(unsigned int);
+template NiCloningProcess::TableType<NiObject *, bool>::TableType(unsigned int);
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(GrassType **);
 template BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs::CArgs(BSFixedString &&, BSModelDB::DBTraits::ArgsType const &);
 template BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs::CArgs(BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs const &);
@@ -195,6 +209,7 @@ template bool BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::En
 template CellGrassData *& BSTArray<CellGrassData *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSMultiStreamInstanceTriShape::InstanceGroup *const & BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSInstanceTriShape> & BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSInstanceTriShape>, BSInstanceTriShape *>;
 template BSMultiStreamInstanceTriShape * BSTSmartPointer<BSMultiStreamInstanceTriShape, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
 template BSInstanceTriShape * NiPointer<BSInstanceTriShape>::operator->() const;
 template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *& BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator*();

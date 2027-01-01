@@ -374,33 +374,6 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
 }
 }   // namespace f4m_141b6bd80
 
-// @f4 0x141b6bee0
-// BSWin32TaskletManager::CreateTaskGroupData   bswin32taskletmanager.cpp:117
-namespace f4m_141b6bef0 {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSWin32TaskletManager;
-class BSWin32Tasklet;
-BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's constructor; returns it
-
-// src: RTTI (slot 4 of BSWin32TaskletManager's vtable); the function's name is not known. Makes a new 0x50-byte
-// tasklet on the engine heap, stores it in the result and says whether that worked.
-bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0x50, 0, false);
-    BSWin32Tasklet* tasklet = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
-    *result = tasklet;
-    return tasklet != 0;
-}
-}   // namespace f4m_141b6bef0
-
 // @f4 0x141b6bf50
 // BSWin32TaskletManager::OpenTaskGroupData   bswin32taskletmanager.cpp:129
 namespace f4m_141b6bf60 {

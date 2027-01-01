@@ -3,10 +3,13 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::constructWithArray<char>(char *, int, char const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<char>(char *, int, char const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<char const *>(char const **, int, char const *const &, hkTrait::TraitBool<1>);

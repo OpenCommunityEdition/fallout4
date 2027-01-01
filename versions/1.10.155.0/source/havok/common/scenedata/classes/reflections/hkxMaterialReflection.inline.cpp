@@ -13,8 +13,6 @@ class __declspec(dllexport) hkxMaterial;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/scenedata/attributes/hkxattribute.h"
-#include "havok/source/common/scenedata/attributes/hkxattributegroup.h"
 #include "havok/source/common/scenedata/material/hkxmaterial.h"
 
 template void hkArrayUtil::destruct<hkxMaterial::Property>(hkxMaterial::Property *, int, hkTrait::TraitBool<0>);

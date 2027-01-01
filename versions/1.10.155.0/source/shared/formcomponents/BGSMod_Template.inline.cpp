@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSMod { class __declspec(dllexport) Container; }
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
+namespace BSStreamer { class __declspec(dllexport) ScrapAllocator; }
 namespace BGSMod { namespace Template { class __declspec(dllexport) Items; } }
 class __declspec(dllexport) TESFile;
 class __declspec(dllexport) TESFullName;
@@ -17,6 +18,7 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsmod_container.h"
 #include "shared/formcomponents/bgsmod_template.h"
@@ -29,6 +31,7 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #include "shared/tesforms/objects/tesobject.h"
 #endif
 
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><unsigned short>(unsigned short &) const;
 template void BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::ConstructItems<BGSMod::Template::Item *const &>(unsigned int, unsigned int, BGSMod::Template::Item *const &);
 template bool TESFile::GetChunkData<unsigned int>(unsigned int &);
 template BGSMod::Template::Items * TESForm::GetFormComponentT<BGSMod::Template::Items>();
@@ -38,6 +41,7 @@ template BSTArrayIterator<BGSMod::Template::Item *>::BSTArrayIterator(BGSMod::Te
 template BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSMod::Template::Item *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BGSMod::Template::Item *>::~BSTArrayIterator();
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator>::~BaseT();
 template bool BSTArrayConstIterator<BGSMod::Template::Item *>::operator!=(BSTArrayConstIterator<BGSMod::Template::Item *> const &) const;
 template BGSMod::Template::Item *& BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSKeyword *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
@@ -47,7 +51,9 @@ template unsigned int BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>:
 template unsigned int BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Reset();
 template bool BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template void BSStreamer::BaseT<BSStreamer::ScrapAllocator>::SetVersion(unsigned short);
 template BSTArrayIterator<BGSMod::Template::Item *> BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSMod::Template::Item *> BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::end();
 

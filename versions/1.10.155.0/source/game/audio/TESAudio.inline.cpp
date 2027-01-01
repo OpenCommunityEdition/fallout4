@@ -24,7 +24,9 @@ class __declspec(dllexport) BGSReverbParameters;
 #include "bscore/bscrc32.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstbinaryheap.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstimer.h"
@@ -71,6 +73,13 @@ class __declspec(dllexport) BGSReverbParameters;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<TESAudio::RepeaterData, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<TESAudio::RepeaterData, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<TESAudio::RepeaterData, BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int BSTArray<BSISoundOutputModel *, BSTArrayHeapAllocator>::Add<BGSSoundOutput *>(BGSSoundOutput *);
 template unsigned int BSCRC32::CRC<Setting const *>(Setting const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<Setting const *>(Setting const *const &, unsigned int, BSIntToType<8>);
@@ -700,6 +709,7 @@ template void BSTScatterTableEntry<TESAudio::CategoryDuckingType, TESAudio::Cate
 template void BSTSetKeyValuePolicy<BGSSoundCategory *, BGSSoundCategory *>::SetValue(BGSSoundCategory *const &);
 template void BSTSetKeyValuePolicy<TESAudio::CategoryDuckingType, TESAudio::CategoryDuckingType>::SetValue(TESAudio::CategoryDuckingType const &);
 template void BSTArray<TESAudio::SnapshotEntry, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESAudio::SnapshotEntry, 16>::Swap(TESAudio::SnapshotEntry *, TESAudio::SnapshotEntry *);
 template void BSTEventSource<BGSHotloadCompletedEvent>::UnregisterSink(BSTEventSink<BGSHotloadCompletedEvent> *);
 template void BSTEventSource<MenuModeCounterChangedEvent>::UnregisterSink(BSTEventSink<MenuModeCounterChangedEvent> *);
 template int BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);

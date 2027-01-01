@@ -9,6 +9,7 @@ namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"

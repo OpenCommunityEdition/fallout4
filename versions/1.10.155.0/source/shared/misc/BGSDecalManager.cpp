@@ -1,11 +1,21 @@
+#include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/shadowscenenode.h"
+#include "game/misc/taskqueueinterface.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bgsdecalmanager.local.h"
+#include "shared/misc/bgsdecalnode.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
@@ -74,12 +84,48 @@ DoAddDecal::DoAddDecal(DECAL_CREATION_DATA &arDecalData, bool abForceAdd, unsign
 void BGSDecalManager::Spray(int aiValue, NiPoint3 *apPoint3, NiPoint3 *apPoint32, float afValue, float afValue2, float afValue3,
                             float afValue4) {}
 
+BGSDecalEmitter::~BGSDecalEmitter() {
+    spParticleData = 0;
+}
+
 void BGSDecalEmitter::RemoveDecalEmitterFromParticleEffect() {
     spParticleData->SetDecalEmitter(0);
+}
+
+void BGSDecalManager::RemoveDecal(unsigned int auiEffectID, bool abPermanent) {
+    TaskQueueInterface::GetInstance()->QueueRemoveDecal(auiEffectID, abPermanent);
 }
 
 namespace {
 
 RemoveTempDecalNodeFunctor::RemoveTempDecalNodeFunctor() {}
 
+BSContainer::ForEachResult RemoveTempDecalNodeFunctor::operator()(const NiPointer<BGSDecalNode> &arNodePtr, bool &arbShouldDelete) const {
+    if (arNodePtr) {
+        if (arNodePtr->GetParent()) {
+            arNodePtr->RemoveTempDecals(0);
+            if (arNodePtr->QDecalA().QSize() == 0) {
+                BSFadeNode *pParentFadeNode = BSFadeNode::FindParentFadeNode(arNodePtr);
+                if (pParentFadeNode)
+                    pParentFadeNode->IncRefCount();
+                arNodePtr->GetParent()->DetachChild(arNodePtr);
+                if (pParentFadeNode) {
+                    pParentFadeNode->SetWorldBoundChange(false);
+                    pParentFadeNode->UpdateGeomArray(0xFFFFFFFF);
+                }
+                arbShouldDelete = true;
+                if (pParentFadeNode)
+                    pParentFadeNode->DecRefCount();
+            }
+        } else {
+            arbShouldDelete = true;
+        }
+    }
+    return BSContainer::Continue;
+}
+
 }  // namespace
+
+void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer *apSaveGameBuffer) {}
+
+void BGSDecalGroup::LoadDecalGroup(BGSLoadGameBuffer *apLoadGameBuffer) {}

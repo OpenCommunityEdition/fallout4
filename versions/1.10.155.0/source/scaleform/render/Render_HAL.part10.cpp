@@ -939,48 +939,6 @@ void** Render_HALEndDisplayItem_scalar_deleting_destructor(void** apThis, unsign
 }
 }   // namespace f4m_142331480
 
-// @f4 0x142331690
-// Scaleform::Render::RenderEvent::Begin   render_events.h:73
-namespace f4m_1423316a0 {
-struct FUN_1423316a0_Object
-{
-    uint64_t      unk00;
-    volatile long refCount; // 0x08
-};
-
-class FUN_1423316a0_Heap
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();    virtual void Free(FUN_1423316a0_Object* object); // 0x60
-};
-
-extern FUN_1423316a0_Heap* Scaleform_Memory_pGlobalHeap;
-
-// Reasoned: drops a reference to the object held in a tagged pointer; frees it at zero.
-struct FUN_1423316a0_Owner
-{
-    void Render_RenderEvent_Begin(uintptr_t* handle);
-};
-
-void FUN_1423316a0_Owner::Render_RenderEvent_Begin(uintptr_t* handle)
-{
-    FUN_1423316a0_Object* object = (FUN_1423316a0_Object*)(*handle & ~(uintptr_t)3);
-    if (_InterlockedDecrement(&object->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->Free(object);
-}
-}   // namespace f4m_1423316a0
-
 // @f4 0x1423316b0
 // Scaleform::Render::HAL::BeginDisplay   render_hal.cpp:466
 namespace f4m_1423316c0 {
@@ -1393,17 +1351,6 @@ void MatrixState_142331a10::CalcViewportMatrix_142331a10(unsigned int flags, Mat
 }
 }   // namespace f4m_142331a10
 
-// @f4 0x142331b80
-// Scaleform::Render::HAL::Stats::Clear   render_hal.h:264
-namespace f4m_142331b90 {
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields10And8And0(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-}
-}   // namespace f4m_142331b90
-
 // @f4 0x142331f50
 // Scaleform::Render::MatrixState::Copy   render_hal.cpp:156
 namespace f4m_142331f60 {
@@ -1806,62 +1753,6 @@ uint64_t Render_HAL_CreatePrimitiveFill(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_142332750
 
-// @f4 0x142332830
-// Scaleform::Render::HAL::Draw   render_hal.h:409
-namespace f4m_142332840 {
-class DispatchInterface142332840_16 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void ReservedSlot22() = 0;
-    virtual void ReservedSlot23() = 0;
-    virtual void ReservedSlot24() = 0;
-    virtual void ReservedSlot25() = 0;
-    virtual void ReservedSlot26() = 0;
-    virtual void ReservedSlot27() = 0;
-    virtual void ReservedSlot28() = 0;
-    virtual void ReservedSlot29() = 0;
-    virtual void ReservedSlot30() = 0;
-    virtual void ReservedSlot31() = 0;
-    virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-uint64_t Render_HAL_Draw(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value1 = arg2;
-    localState1.value2 = arg3;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface142332840_16*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
-}
-}   // namespace f4m_142332840
-
 // @f4 0x142332860
 // Scaleform::Render::HAL::Draw   render_hal.cpp:744
 namespace f4m_142332870 {
@@ -2205,69 +2096,6 @@ int Render_HAL_DrawableCommandGetFlags(void*, DICommand* command)
 }
 }   // namespace f4m_142332ad0
 
-// @f4 0x142332b80
-// Scaleform::Render::HAL::DrawableCompare   render_hal.h:587
-namespace f4m_142332b90 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableCompare()
-{
-}
-}   // namespace f4m_142332b90
-
-// @f4 0x142332b90
-// Scaleform::Render::HAL::DrawableCopyChannel   render_hal.h:589
-namespace f4m_142332ba0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableCopyChannel()
-{
-}
-}   // namespace f4m_142332ba0
-
-// @f4 0x142332ba0
-// Scaleform::Render::HAL::DrawableCopyPixels   render_hal.h:594
-namespace f4m_142332bb0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableCopyPixels()
-{
-}
-}   // namespace f4m_142332bb0
-
-// @f4 0x142332bb0
-// Scaleform::Render::HAL::DrawableCopyback   render_hal.h:599
-namespace f4m_142332bc0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableCopyback()
-{
-}
-}   // namespace f4m_142332bc0
-
-// @f4 0x142332bc0
-// Scaleform::Render::HAL::DrawableCxform   render_hal.h:585
-namespace f4m_142332bd0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableCxform()
-{
-}
-}   // namespace f4m_142332bd0
-
-// @f4 0x142332bd0
-// Scaleform::Render::HAL::DrawableMerge   render_hal.h:591
-namespace f4m_142332be0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawableMerge()
-{
-}
-}   // namespace f4m_142332be0
-
-// @f4 0x142332be0
-// Scaleform::Render::HAL::DrawablePaletteMap   render_hal.h:597
-namespace f4m_142332bf0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_DrawablePaletteMap()
-{
-}
-}   // namespace f4m_142332bf0
-
 // @f4 0x142332fc0
 // Scaleform::Render::HAL::GetEvent   render_hal.cpp:1328
 namespace f4m_142332fd0 {
@@ -2294,38 +2122,6 @@ ResourcePolicy* Render_HAL_GetEvent()
     return &defaultEvent_f;
 }
 }   // namespace f4m_142332fd0
-
-// @f4 0x142333050
-// Scaleform::Render::StereoImplBase::GetParams   render_hal.h:110
-namespace f4m_142333060 {
-struct Self142333060 {
-    void* f00;
-    void* f08;
-    char value10;
-};
-
-void* Render_StereoImplBase_GetParams(Self142333060* self) {
-    return &self->value10;
-}
-}   // namespace f4m_142333060
-
-// @f4 0x142333060
-// Scaleform::Render::HAL::GetProfiler   render_hal.h:610
-namespace f4m_142333070 {
-struct Self142333070 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    char value30;
-};
-
-void* Render_HAL_GetProfiler(Self142333070* self) {
-    return &self->value30;
-}
-}   // namespace f4m_142333070
 
 // @f4 0x1423333f0
 // Scaleform::Render::MatrixState::GetUVP   render_hal.cpp:300
@@ -3819,24 +3615,6 @@ void Render_HAL_destroyRenderBuffers(unsigned __int64 auiArg0)
 }
 }   // namespace f4m_142336030
 
-// @f4 0x142336040
-// Scaleform::Render::HAL::drawCachedFilter   render_hal.h:575
-namespace f4m_142336050 {
-// Does nothing (an empty override or callback).
-void Render_HAL_drawCachedFilter()
-{
-}
-}   // namespace f4m_142336050
-
-// @f4 0x1423361a0
-// Scaleform::Render::HAL::drawUncachedFilter   render_hal.h:574
-namespace f4m_1423361b0 {
-// Does nothing (an empty override or callback).
-void Render_HAL_drawUncachedFilter()
-{
-}
-}   // namespace f4m_1423361b0
-
 // @f4 0x142336250
 // Scaleform::Render::HAL::endMaskDisplay   render_hal.cpp:1145
 namespace f4m_142336260 {
@@ -4040,24 +3818,6 @@ void Render_HAL_initMatrices(Object* apThis)
 	apThis->u28 = v1;
 }
 }   // namespace f4m_142336390
-
-// @f4 0x1423363f0
-// Scaleform::Render::HAL::profilerApplyUniform   render_hal.h:779
-namespace f4m_142336400 {
-// Does nothing (an empty override or callback).
-void Render_HAL_profilerApplyUniform()
-{
-}
-}   // namespace f4m_142336400
-
-// @f4 0x142336400
-// Scaleform::Render::HAL::profilerDrawCacheablePrimArea   render_hal.h:780
-namespace f4m_142336410 {
-// Does nothing (an empty override or callback).
-void Render_HAL_profilerDrawCacheablePrimArea()
-{
-}
-}   // namespace f4m_142336410
 
 // @f4 0x142336840
 // Scaleform::Render::HAL::shutdownHAL   render_hal.cpp:371

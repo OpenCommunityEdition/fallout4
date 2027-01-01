@@ -20,8 +20,6 @@
 },
 "4": {
 "?NiQuaternion_FromEulerAnglesXYZ@Quaternion@f4m_141ba9370@@QEAAXMMM@Z": "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z",
-"?NiQuaternion_LoadBinary@f4m_141ba96e0@@YAXPEAUValues_141ba96e0@1@PEAULoader_141ba96e0@1@@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_Slerp@f4m_141ba9200@@YAXPEAXM00@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
-"?NiQuaternion_Squad@f4m_141ba9200@@YAXPEAXM0000@Z": "?Squad@NiQuaternion@@QEAAXMAEBV1@000@Z"
+"?NiQuaternion_LoadBinary@f4m_141ba96e0@@YAXPEAUValues_141ba96e0@1@PEAULoader_141ba96e0@1@@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z"
 }
 }

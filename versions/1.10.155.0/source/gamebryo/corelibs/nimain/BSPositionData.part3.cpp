@@ -11,35 +11,6 @@
 #include <intrin.h>
 #include "Setting.h"
 
-// @f4 0x141baa230
-// BSPositionData::LoadBinary   bspositiondata.cpp:80
-namespace f4m_141baa240 {
-uint64_t NiExtraData_LoadBinary();
-class DispatchInterface141baa240_3a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
-
-uint64_t BSPositionData_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    NiExtraData_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    outputValue1 = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141baa240_3a*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint32_t value7 = outputValue1;
-    const uint64_t callResult3 = BSPositionData_LoadData(arg1, arg2, value7);
-    return callResult3;
-}
-}   // namespace f4m_141baa240
-
 // @f4 0x141baa350
 // BSPositionData::CreateObject   bspositiondata.cpp:143
 namespace f4m_141baa360 {

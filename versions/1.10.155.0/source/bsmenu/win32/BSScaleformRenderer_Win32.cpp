@@ -39,6 +39,13 @@ void BSScaleformTextureManager::unmapTexture(Scaleform::Render::Texture *ptextur
 
 }  // namespace
 
+BSScaleformRenderer::~BSScaleformRenderer() {
+    ClearRenderTargets();
+    spRenderConfig = 0;
+    spRenderer = 0;
+    spTextureManager = 0;
+}
+
 void BSScaleformRenderer::BeginFrame() {
     AutoMemContext memContext(MC_UI_SCALEFORM_RENDERER, true, __FILE__, __LINE__);
     spRenderConfig->BeginFrame();

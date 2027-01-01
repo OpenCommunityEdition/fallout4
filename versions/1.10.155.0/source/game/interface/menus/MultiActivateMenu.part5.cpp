@@ -193,48 +193,6 @@ void Collection140b7b690::MultiActivateManager_CopyOutButtonDataArray(void* argu
 }
 }   // namespace f4m_140b7b690
 
-// @f4 0x140b7b940
-// MultiActivateMenu::~MultiActivateMenu   multiactivatemenu.cpp:290
-namespace f4m_140b7b950 {
-extern uint8_t DAT_142d20fc8;
-extern uint8_t DAT_142d21078;
-extern void* DAT_1459da210;
-extern void* DAT_1459da218;
-
-void ControlMap_PopInputContext(void* object, int index);
-void SendHUDMessage_PopHudMode(void* object);
-void PlayerControls_SetCameraAutoRotation(void* object, float a, float b);
-void GameMenuBase_dtor(void* object);
-
-void* HUDMode_QDialogueMode();
-
-struct Object_140b7b950
-{
-    void* codeFunctionHandlerVtable;
-    uint64_t unk08;
-    void* inputEventUserVtable;
-};
-
-void MultiActivateMenu_dtor(Object_140b7b950* self)
-{
-    self->codeFunctionHandlerVtable = &DAT_142d20fc8;
-    self->inputEventUserVtable = &DAT_142d21078;
-
-    void* global210 = DAT_1459da210;
-    if (global210 != 0)
-        ControlMap_PopInputContext(global210, 0xf);
-
-    void* created = HUDMode_QDialogueMode();
-    SendHUDMessage_PopHudMode(created);
-
-    void* global218 = DAT_1459da218;
-    if (global218 != 0)
-        PlayerControls_SetCameraAutoRotation(global218, 0.0f, 0.0f);
-
-    return GameMenuBase_dtor(self);
-}
-}   // namespace f4m_140b7b950
-
 // @f4 0x140b7b9b0
 // MultiActivateMenu::ProcessMessage   multiactivatemenu.cpp:305
 namespace f4m_140b7b9c0 {
@@ -725,47 +683,6 @@ void* ScalarDeletingDestructor(MultiActivateManager* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140b7d220
-
-// @f4 0x140b7d270
-// MultiActivateMenu::`scalar deleting destructor'
-namespace f4m_140b7d280 {
-extern "C" void MultiActivateMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *MultiActivateMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::MultiActivateMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    MultiActivateMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140b7d280
 
 // @f4 0x140b7d5e0
 // BSTArray<MultiActivateManager::ButtonInfo,BSTSmallArrayHeapAllocator<128> >::ConstructDefaultItems   bstarray.inl:1313

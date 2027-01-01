@@ -550,33 +550,6 @@ void WorkshopMenuNode::AddFormList(BGSListForm& list, uint16_t depth)
 }
 }   // namespace f4m_1401f8970
 
-// @f4 0x1401f89d0
-// Workshop::WorkshopMenuNode::RenumberWorkshopNodes   workshop.cpp:7282
-namespace f4m_1401f89e0 {
-struct Node_1401f89e0
-{
-    char pad00[0x10];
-    Node_1401f89e0** children;      // 0x10
-    char pad18[0x8];
-    uint32_t childCount;            // 0x20
-    char pad24[0x44 - 0x24];
-    uint16_t depth;                 // 0x44
-    uint16_t index;                 // 0x46
-
-    void Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t value);
-};
-
-void Node_1401f89e0::Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t value)
-{
-    for (uint16_t i = 0; i < childCount; ++i)
-    {
-        children[i]->Workshop_WorkshopMenuNode_RenumberWorkshopNodes(value + 1);
-        children[i]->depth = value;
-        children[i]->index = i;
-    }
-}
-}   // namespace f4m_1401f89e0
-
 // @f4 0x1401f8b40
 // Workshop::WorkshopMenuNode::FindAndSetSelectedNode   workshop.cpp:7351
 namespace f4m_1401f8b50 {
@@ -816,39 +789,3 @@ bool Workshop::GetPathTextToWorkshopMenuNode(char* pPath, char const* pDelimiter
     return false;
 }
 }   // namespace f4m_1401f8dc0
-
-// @f4 0x1401f8fa0
-// Workshop::GetSelectedNodeInRowHasChildren   workshop.cpp:15082
-namespace f4m_1401f8fb0 {
-struct Local10;
-struct Result0;
-
-struct Local10
-{
-	unsigned int u0;
-	char pad04[0x4];
-};
-
-struct Result0
-{
-	char pad00[0x20];
-	unsigned int u20;
-};
-
-Result0* Workshop_GetSelectedWorkshopMenuNode(unsigned __int64, void*);
-
-unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiArg0)
-{
-	Local10 kLocal10;
-	kLocal10.u0 = 0;
-	Result0* r0 = Workshop_GetSelectedWorkshopMenuNode(auiArg0, &kLocal10);
-	if (r0)
-	{
-	if (r0->u20 > 0)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1401f8fb0

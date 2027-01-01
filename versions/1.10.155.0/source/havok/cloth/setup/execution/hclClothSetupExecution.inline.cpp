@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclClothSetupExecution.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclClothData;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
@@ -18,9 +15,16 @@ class __declspec(dllexport) hclClothData;
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
+#include "havok/source/common/base/types/hkbasetypes.h"
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkArray<hclBufferDefinition *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hclOperator *, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclBufferDefinition *>::hkArrayBase();
@@ -31,6 +35,7 @@ template hkArrayBase<hclBufferDefinition *>::~hkArrayBase();
 template hkArrayBase<hclOperator *>::~hkArrayBase();
 template hclBufferDefinition *& hkArrayBase<hclBufferDefinition *>::operator[](int);
 template hclOperator *& hkArrayBase<hclOperator *>::operator[](int);
+template struct EmitConversion<hkEnum<hclClothData::Platform, unsigned int>, hclClothData::Platform>;
 template void hkArrayBase<hclBufferDefinition *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclOperator *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclBufferDefinition const *>::_pushBack(hkMemoryAllocator &, hclBufferDefinition const *const &);
@@ -51,4 +56,3 @@ template void hkArray<hclBufferDefinition const *, hkContainerHeapAllocator>::pu
 template void hkArray<hclClothState const *, hkContainerHeapAllocator>::pushBack(hclClothState const *const &);
 template void hkArray<hclSimClothData const *, hkContainerHeapAllocator>::pushBack(hclSimClothData const *const &);
 template void hkArray<hclTransformSetDefinition const *, hkContainerHeapAllocator>::pushBack(hclTransformSetDefinition const *const &);
-#endif

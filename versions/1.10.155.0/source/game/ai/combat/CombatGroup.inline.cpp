@@ -21,6 +21,7 @@ class __declspec(dllexport) BSAutoReadAndWriteLock;
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
@@ -63,6 +64,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSScrapArray<unsigned int>::BSScrapArray(unsigned int, unsigned int, unsigned int);
 template BSTArray<unsigned int, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int, unsigned int);
@@ -228,6 +237,7 @@ template CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHand
 template NiPointer<CombatCluster>::~NiPointer();
 template NiPointer<CombatGroupDetectionListener>::~NiPointer();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
+template BSTSmartPointer<BSPathingLOSGridMap, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingLOSGridMap, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingLOSGridMap *);
 template NiPointer<CombatCluster> & NiPointer<CombatCluster>::operator=(NiPointer<CombatCluster> const &);
 template NiPointer<CombatCluster> & NiPointer<CombatCluster>::operator=(CombatCluster *);
 template NiPointer<CombatGroupDetectionListener> & NiPointer<CombatGroupDetectionListener>::operator=(CombatGroupDetectionListener *);
@@ -259,7 +269,8 @@ template CombatSearchLocation & BSTArray<CombatSearchLocation, BSTArrayHeapAlloc
 template CombatSearchLocation const & BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatTarget & BSTArray<CombatTarget, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatTarget const & BSTArray<CombatTarget, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template NiPointer<CombatCluster>::operator CombatCluster *() const;
+template struct EmitConversion<NiPointer<CombatCluster>, CombatCluster *>;
+template struct EmitConversion<NiPointer<CombatGroupDetectionListener>, CombatGroupDetectionListener *>;
 template CombatCluster * NiPointer<CombatCluster>::operator->() const;
 template CombatGroupDetectionListener * NiPointer<CombatGroupDetectionListener>::operator->() const;
 template CombatSearchDoor const & BSTArrayConstIterator<CombatSearchDoor>::operator*() const;
@@ -425,6 +436,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,
 template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>::SetValue(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTSetKeyValuePolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::SetValue(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<float, BGSWorldLocation>, 32>::Swap(BSTTuple<float, BGSWorldLocation> *, BSTTuple<float, BGSWorldLocation> *);
 template BSTArrayConstIterator<CombatSearchDoor> BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<CombatStrengthActorData> BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<CombatStrengthActorData> BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>::begin() const;

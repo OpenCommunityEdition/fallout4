@@ -61,32 +61,6 @@ void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 }
 }   // namespace f4m_141a94ea0
 
-// @f4 0x141a94f00
-// hkDisplaySerializeIStream::readTriangle   hkdisplayserializeistream.cpp:58
-namespace f4m_141a94f10 {
-struct IntTriple_141a94f10
-{
-    int x;  
-    int y;  
-    int z;  
-};
-void hkIArchive_readArrayGeneric(void*,void**,int,int);
-
-void hkDisplaySerializeIStream_readTriangle(void* stream, IntTriple_141a94f10* out)
-{
-    int value;
-
-    hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->x = value;
-
-    hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->y = value;
-
-    hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->z = value;
-}
-}   // namespace f4m_141a94f10
-
 // @f4 0x141a94f80
 // hkDisplaySerializeIStream::readGeometry   hkdisplayserializeistream.cpp:77
 namespace f4m_141a94f90 {

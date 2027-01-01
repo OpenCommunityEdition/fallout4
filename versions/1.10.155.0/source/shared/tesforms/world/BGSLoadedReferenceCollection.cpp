@@ -1,6 +1,13 @@
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bsthashmap.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+LoadedReferenceMap::LoadedReferenceMap() {}
+
+BGSLoadedReferenceCollection::~BGSLoadedReferenceCollection() {}
 
 namespace {
 

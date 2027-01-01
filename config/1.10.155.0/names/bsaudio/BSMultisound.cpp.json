@@ -34,7 +34,6 @@
 "?ArrayQuickSortRecursive_f@f4m_141af0590@@YAXAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@1@AEAUAttenLess_141af0590@1@II@Z": "??$ArrayQuickSortRecursive@UAttenIndexPair@?A0x8eea8f62@@V<lambda_ee4608bb925a228470d946e3540e9e6a>@@VBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@UAttenIndexPair@?A0x8eea8f62@@VBSScrapArrayAllocator@@@@AEBV<lambda_ee4608bb925a228470d946e3540e9e6a>@@II@Z",
 "?ArrayQuickSortRecursive_f@f4m_141af0990@@YAXPEAUSortList@1@PEAXII@Z": "??$ArrayQuickSortRecursive@UAttenIndexPair@?A0x8eea8f62@@V<lambda_ee4608bb925a228470d946e3540e9e6a>@@VBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@UAttenIndexPair@?A0x8eea8f62@@VBSScrapArrayAllocator@@@@AEBV<lambda_ee4608bb925a228470d946e3540e9e6a>@@II@Z",
 "?AttenIndexArrayInitialSetup@f4m_141af0da0@@YA_NPEAUAttenIndexArray@1@II@Z": "?InitialSetup@?$BSTArray@UAttenIndexPair@?A0x8eea8f62@@VBSScrapArrayAllocator@@@@AEAA_NII@Z",
-"?BSMultisound_QMasterID@f4m_141af0270@@YAIPEBUTable_141af0270@1@@Z": "?QMasterID@BSMultisound@@QEBAIXZ",
 "?BSScrapArrayAllocator_Deallocate@f4m_141af0b60@@YAXPEAUAllocatorArray@1@@Z": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
 "?BSScrapArray_dtor@AllocatorArray@f4m_141af0b60@@QEAAXXZ": "??1?$BSScrapArray@UAttenIndexPair@?A0x8eea8f62@@@@QEAA@XZ",
 "?BSSoundHandle_IsValid@f4m_141af0720@@YA_K_K@Z": "?IsValid@BSSoundHandle@@QEBA_NXZ",

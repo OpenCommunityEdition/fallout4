@@ -4,6 +4,7 @@ class __declspec(dllexport) hkSweptTransformf;
 class __declspec(dllexport) hkMotionState;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/swepttransform/hkswepttransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/types/hkbasetypes.h"

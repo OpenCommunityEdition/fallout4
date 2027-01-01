@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESActorBaseData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESActorBaseData;
+class __declspec(dllexport) TESFaction;
+class __declspec(dllexport) TESForm;
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
@@ -12,6 +16,7 @@
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/tesforms/character/tesfaction.h"

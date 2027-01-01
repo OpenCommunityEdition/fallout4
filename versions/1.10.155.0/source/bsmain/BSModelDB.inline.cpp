@@ -28,6 +28,8 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OutputModelInfoFunctor>(BSModelDB::OutputModelInfoFunctor &);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OnShutdownFunctor>(BSModelDB::OnShutdownFunctor const &);
 template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>::BSTSingletonSDMOpStaticBuffer();
@@ -93,6 +95,5 @@ template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTra
 template unsigned int BSResource::EntryDB<BSModelDB::DBTraits>::UserFlush(BSResource::IEntryDB::NotifyLoadDone *, unsigned int);
 
 #ifdef BETAVERSION
-template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OutputModelInfoFunctor>(BSModelDB::OutputModelInfoFunctor &);
-template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OnShutdownFunctor>(BSModelDB::OnShutdownFunctor const &);
+template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::AcquireFresh(BSResource::ID const &);
 #endif

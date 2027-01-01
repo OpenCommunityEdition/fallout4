@@ -1071,15 +1071,6 @@ void UIUtils_KillScreenEffects()
 }
 }   // namespace f4m_1412c0b80
 
-// @f4 0x1412c1210
-// UIUtils::ShowTrainingMenu   uiutils.cpp:628
-namespace f4m_1412c1220 {
-// Does nothing (an empty override or callback).
-void UIUtils_ShowTrainingMenu()
-{
-}
-}   // namespace f4m_1412c1220
-
 // @f4 0x1412c14b0
 // UIUtils::GetSPECIALActorValueInfoByFormID   uiutils.cpp:851
 namespace f4m_1412c14c0 {
@@ -1323,17 +1314,6 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* a, uint32_t* b) {
     return 0;
 }
 }   // namespace f4m_1412c17d0
-
-// @f4 0x1412c1810
-// UIUtils::SetScreenGeometry   uiutils.cpp:900
-namespace f4m_1412c1820 {
-extern void* UIUtils_pScreenTarget;
-
-void UIUtils_SetScreenGeometry(void* rcx)
-{
-    UIUtils_pScreenTarget = rcx;
-}
-}   // namespace f4m_1412c1820
 
 // @f4 0x1412c1cd0
 // UIUtils::ShouldShowModSlot   uiutils.cpp:399

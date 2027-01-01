@@ -1198,101 +1198,6 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
 }
 }   // namespace f4m_140cddf70
 
-// @f4 0x140cde0d0
-// BGSSaveLoadGame::DeleteForm   bgssaveloadgame.cpp:1795
-namespace f4m_140cde0e0 {
-extern void* DAT_1458cf080;
-
-void TESDataHandler_ReleaseForm(void* context);
-bool TESObjectREFR_GetPersistFlagValue(void* object);
-bool TESObjectREFR_GetTemporarilyPersistent(void* object);
-bool TESForm_IsCreated(void* object);
-void TESObjectREFR_SetRefPersists(void* object, int flags);
-void TESObjectCELL_RemoveReference(void* field, void* object);
-void* TESObjectREFR_GetHandle(void* object, uint32_t* result);
-void* DeferredDeleter_Add(void* value);
-
-struct ArgObject_140cde0e0 {
-    virtual void* unk00(int flags);
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18();
-    virtual void* unk20();
-    virtual void* unk28();
-    virtual void* unk30();
-    virtual void* unk38();
-    virtual void* unk40();
-    virtual void* unk48();
-    virtual void* unk50();
-    virtual void* unk58();
-    virtual void* unk60();
-    virtual void* unk68();
-    virtual void* unk70();
-    virtual void* unk78();
-    virtual void* unk80();
-    virtual void* unk88();
-    virtual void* unk90();
-    virtual void* unk98();
-    virtual void* unka0();
-    virtual void* unka8();
-    virtual void* unkb0();
-    virtual void* unkb8();
-    virtual void* unkc0();
-    virtual void* unkc8();
-    virtual void* unkd0();
-    virtual void* unkd8();
-    virtual void* unke0();
-    virtual void* unke8();
-    virtual void* unkf0();
-    virtual void* unkf8();
-    virtual void* unk100();
-    virtual void* unk108();
-    virtual void* unk110();
-    virtual void* unk118();
-    virtual void* unk120();
-    virtual void* unk128();
-    virtual void* unk130();
-    virtual void* unk138();
-    virtual void* unk140();
-    virtual void* unk148();
-    virtual void* unk150();
-    virtual void* unk158();
-    virtual void* unk160();
-    virtual void* unk168();
-    virtual void* unk170();
-    virtual void* unk178();
-    virtual void* unk180();
-    virtual void* unk188();
-    virtual void* unk190();
-    virtual void* unk198();
-};
-
-struct SubObject_140cde0e0 {
-    uint8_t unk00[0xb8];             
-    void* unkB8;                     
-};
-
-void* BGSSaveLoadGame_DeleteForm(void* unused, ArgObject_140cde0e0* arg)
-{
-    TESDataHandler_ReleaseForm(DAT_1458cf080);
-
-    SubObject_140cde0e0* sub = (SubObject_140cde0e0*)arg->unk198();
-
-    if (sub != 0) {
-        if (TESObjectREFR_GetPersistFlagValue(sub) && (TESObjectREFR_GetTemporarilyPersistent(sub) || TESForm_IsCreated(sub)))
-            TESObjectREFR_SetRefPersists(sub, 0);
-
-        if (sub->unkB8)
-            TESObjectCELL_RemoveReference(sub->unkB8, sub);
-
-        uint32_t result;
-        return DeferredDeleter_Add(TESObjectREFR_GetHandle(sub, &result));
-    }
-
-    return arg->unk00(1);
-}
-}   // namespace f4m_140cde0e0
-
 // @f4 0x140cde180
 // BGSSaveLoadGame::AddChangedFormID   bgssaveloadgame.cpp:1836
 namespace f4m_140cde190 {
@@ -1703,23 +1608,6 @@ bool BGSSaveLoadGame_IsFormUnloaded(char* arg0, uint32_t arg1)
     return value4;
 }
 }   // namespace f4m_140cde3a0
-
-// @f4 0x140cde3e0
-// BGSSaveLoadGame::DisplayReferenceDebugText   bgssaveloadgame.cpp:2269
-namespace f4m_140cde3f0 {
-void BGSSaveLoadGame_DisplayReferenceDebugText(void* self)
-{
-}
-}   // namespace f4m_140cde3f0
-
-// @f4 0x140cde3f0
-// BGSSaveLoadGame::DisplayCellDebugText   bgssaveloadgame.cpp:2370
-namespace f4m_140cde400 {
-// Does nothing (an empty override or callback).
-void BGSSaveLoadGame_DisplayCellDebugText()
-{
-}
-}   // namespace f4m_140cde400
 
 // @f4 0x140cde400
 // BGSSaveLoadGame::GetConvertedFormID   bgssaveloadgame.cpp:196

@@ -1,69 +1,133 @@
+#include "bsaudio/bssoundhandle.h"
+#include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsutilities.h"
 #include "bsmain/bsvaluenode.h"
+#include "bsmain/iomanagerdef.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorvaluestorage.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/hazard.h"
+#include "game/magic/magictarget.h"
+#include "game/magic/magicutilities.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "gamebryo/corelibs/nicollision/nicollisiongroup.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibillboardnode.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/ai/package.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsequiptype.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tescontainer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
+#include "shared/formcomponents/tesmodel.h"
 #include "shared/formcomponents/tesweightform.h"
+#include "shared/havok/bgszonetargetlistener.h"
+#include "shared/havok/testraplistener.h"
+#include "shared/misc/bgsanimationsequencer.h"
+#include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/bipedanim.h"
+#include "shared/misc/bipedanimdef.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
+#include "shared/tesforms/character/bgsbodypartdefs.h"
+#include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsrefalias.h"
+#include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/bgsvoicetype.h"
+#include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
+#include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/teslight.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr.local.h"
+#include "shared/tesforms/world/tesobjectrefrdef.h"
 
 namespace { bool DoAttachedModsHavePhysicsRec(NiAVObject &, bool); }
+namespace FixedStrings { extern BSFixedString strLightOff; }
+namespace FixedStrings { extern BSFixedString strLightOn; }
+namespace DeferTransChange { extern __declspec(thread) BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> > *pCallbackCmdA; }
 extern BGSSaveLoadGame *pSaveLoadGame;
+void CullChildMarkersOn3D(NiAVObject *, bool);
+extern TES *tes;
+extern BGSDefaultObject WNPC_Command_KW;
+extern BGSDefaultObject WNPC_Caravan_KW;
+extern BGSDefaultObject WNPC_Move_KW;
+namespace FixedStrings { extern BSFixedString strLookAtNode; }
+namespace TESAudio { void LockAcousticSpace(bool); }
+namespace TESObjectREFR_Events { void SendContainerChanged(unsigned int, unsigned int, unsigned int, int, unsigned int, unsigned short); }
+namespace PowerArmor { bool QActorInPowerArmor(const Actor &); }
+namespace PowerArmor { void ResetActorInPowerArmor(Actor &, bool); }
+extern BGSDefaultObject FlightAvoidAreaObjDO;
+namespace { ActorValueStorage *CreateActorValueStorage(TESObjectREFR &); }
+namespace AnimationUtils { bool CullBoneHelper(TESObjectREFR &, const BSFixedString &, bool, BSFixedString &); }
 extern TESObjectSTAT *pPlaneMarker;
 extern TESObjectSTAT *pPortalMarker;
 extern TESObjectSTAT *pCollisionMarker;
@@ -442,6 +506,94 @@ void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP *apWeapon, NiAVObject *ap
     }
 }
 
+void TESObjectREFR::InitCollisionObject(NiNode *apNode, bool abValue, NiCollisionGroup *apCollisionGroup) {
+    if (data.pObjectReference->GetFormTypeAsChar() == 34) {
+        TESModel *pTESModel = GetTESModel();
+        if (pTESModel)
+            pTESModel->QModelAsFixedString().QLength();
+    }
+}
+
+void TESObjectREFR::SetOrientation(const NiMatrix3 &arRot) {
+    if (GetFormTypeAsChar() == 65 ? this : 0)
+        arRot.ToEulerAnglesZXY(data.Angle.z, data.Angle.x, data.Angle.y);
+    else
+        arRot.ToEulerAnglesXYZ(data.Angle.x, data.Angle.y, data.Angle.z);
+}
+
+void TESObjectREFR::SetOrientationSlow(const NiMatrix3 &arRot) {
+    if (GetFormTypeAsChar() == 65 ? this : 0)
+        arRot.SlowToEulerAngleZXY(data.Angle);
+    else
+        arRot.SlowToEulerAngleXYZ(data.Angle);
+}
+
+void TESObjectREFR::GetTransform(NiTransform &arOutTransform) const {
+    GetOrientation(arOutTransform.m_Rotate);
+    arOutTransform.m_Translate.x = data.Location.x;
+    arOutTransform.m_Translate.y = data.Location.y;
+    arOutTransform.m_Translate.z = data.Location.z;
+    arOutTransform.m_fScale = GetScale();
+}
+
+void TESObjectREFR::SetWantsDelete(bool abVal) {
+    SetInGameFormFlags(1, abVal);
+    if (abVal && IsCreated())
+        BGSLocation::ClearCreatedRef(*this);
+}
+
+bool TESObjectREFR::ShouldBackgroundClone() const {
+    return tes->IsCellLoaded(pParentCell, false);
+}
+
+bool TESObjectREFR::IsReadyForAttach(const IO_TASK_PRIORITY &arIO_TASK_PRIORITY) const {
+    return true;
+}
+
+unsigned int TESObjectREFR::GetModelLength() const {
+    TESModel *pTESModel = GetTESModel();
+    if (pTESModel)
+        return pTESModel->QModelAsFixedString().QLength();
+    return 0;
+}
+
+float TESObjectREFR::GetModelBoundSize() const {
+    if (data.pObjectReference)
+        return data.pObjectReference->GetBoundSize();
+    return 1.0f;
+}
+
+float TESObjectREFR::GetModelBoundXYSize() const {
+    if (data.pObjectReference)
+        return data.pObjectReference->GetBoundXYSize();
+    return 1.0f;
+}
+
+void TESObjectREFR::RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP> &arObjectInstanceT, BGSEquipIndex aEquipIndex, bool abValue) {}
+
+void TESObjectREFR::MarkAsDeleted() {
+    SetDelete(true);
+    SetAltered(true);
+    Set3D(0, true);
+}
+
+bool TESObjectREFR::Is3DCritical() const {
+    return (!(GetFormTypeAsChar() == 65 ? this : 0)) ? true : false;
+}
+
+bool TESObjectREFR::IsWorkshopNPC() const {
+    return HasKeyword(static_cast<const BGSKeyword *>(WNPC_Command_KW.QForm()), 0) ||
+        HasKeyword(static_cast<const BGSKeyword *>(WNPC_Caravan_KW.QForm()), 0) ||
+        HasKeyword(static_cast<const BGSKeyword *>(WNPC_Move_KW.QForm()), 0);
+}
+
+bool TESObjectREFR::HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const {
+    bool bHasKeywordHelper = HasKeywordHelper(apKeyword, apData);
+    if (apKeyword)
+        return spExtraList->ApplyKeywordOverrides(*apKeyword, bHasKeywordHelper);
+    return bHasKeywordHelper;
+}
+
 void TESObjectREFR::CollectAllKeywords(BSScrapArray<const BGSKeyword *> &arOutKeywordA, const TBO_InstanceData *apData) const {
     auto collectorfunc = [&arOutKeywordA](const BGSKeyword *apKeyword) -> BSContainer::ForEachResult {
         if (apKeyword)
@@ -469,6 +621,13 @@ void TESObjectREFR::CollectAllKeywords(BSScrapArray<const BGSKeyword *> &arOutKe
     QExtra().ApplyKeywordOverrides(arOutKeywordA);
 }
 
+void TESObjectREFR::ModifyKeyword(const BGSKeyword *apKeyword, bool aAddKeyword) {
+    if (aAddKeyword)
+        AddKeyword(apKeyword);
+    else
+        RemoveKeyword(apKeyword);
+}
+
 const BGSKeyword *TESObjectREFR::CheckKeywordAttraction(const TESObjectREFR &arCheckRef) const {
     const BGSKeyword *pattractKeyword = nullptr;
     if (CheckInGameFormFlags(32) && arCheckRef.CheckInGameFormFlags(32)) {
@@ -486,6 +645,181 @@ const BGSKeyword *TESObjectREFR::CheckKeywordAttraction(const TESObjectREFR &arC
     return pattractKeyword;
 }
 
+bool TESObjectREFR::HasEffectKeyword(BGSKeyword *apKeyword) {
+    MagicTarget *pMagicTarget = GetMagicTarget();
+    if (pMagicTarget)
+        return pMagicTarget->HasEffectWithKeyword(apKeyword, 0);
+    return false;
+}
+
+bool TESObjectREFR::DoesFloat() const {
+    return false;
+}
+
+bool TESObjectREFR::GetLight(REFR_LIGHT &arLightOut) const {
+    return spExtraList->GetLight(arLightOut);
+}
+
+bool TESObjectREFR::HasLight() const {
+    return spExtraList->HasExtra(41);
+}
+
+void TESObjectREFR::SetLightState(NiAVObject *apObj, bool abStateOn) {
+    if (apObj) {
+        NiAVObject *pObjectByName = BSUtilities::GetObjectByName(apObj, FixedStrings::strLightOff, true, true);
+        if (pObjectByName)
+            pObjectByName->SetAppCulled(abStateOn);
+        NiAVObject *pObjectByName2 = BSUtilities::GetObjectByName(apObj, FixedStrings::strLightOn, true, true);
+        if (pObjectByName2)
+            pObjectByName2->SetAppCulled(!abStateOn);
+        if (apObj->QTopFadeNode()) {
+            BSFadeNode *pFadeNode = apObj->IsFadeNode();
+            if (pFadeNode)
+                pFadeNode->UpdateGeomArray(0xFFFFFFFF);
+        }
+    }
+}
+
+bool TESObjectREFR::GetSpellEffectLight(REFR_LIGHT &arLightData) const {
+    return spExtraList->GetSpellEffectLight(arLightData);
+}
+
+bool TESObjectREFR::HasSpellEffectLight() const {
+    return spExtraList->HasExtra(63);
+}
+
+NiPoint3 TESObjectREFR::GetStartingAngle() {
+    return spExtraList->GetStartingAngle(this);
+}
+
+NiPoint3 TESObjectREFR::GetStartingLocation() {
+    return spExtraList->GetStartingLocation(this);
+}
+
+unsigned int TESObjectREFR::GetActionFlag() {
+    return spExtraList->GetActionFlag();
+}
+
+bool TESObjectREFR::GetAction(OBJECT_ACTION type) const {
+    return spExtraList->GetAction(type);
+}
+
+void TESObjectREFR::SetActionFlag(OBJECT_ACTION type) {
+    spExtraList->SetActionFlag(type);
+}
+
+void TESObjectREFR::SetActionRef(TESObjectREFR *apRefIn) {
+    spExtraList->SetActionRef(apRefIn);
+}
+
+TESObjectREFR *TESObjectREFR::GetActionRef() {
+    return spExtraList->GetActionRef();
+}
+
+void TESObjectREFR::SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSObjectInstance &arDeathObject,
+                                   BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath, BGSBodyPartDefs::LIMB_ENUM aeLastHitLimb, bool abExplodedLimb,
+                                   const BSFixedString &arSeverRoot, float afOffset) {
+    ExtraDismemberedLimbs *pAddDismembermentExtra = spExtraList->AddDismembermentExtra();
+    if (aeLimb != BGSBodyPartDefs::LIMB_NONE)
+        pAddDismembermentExtra->Dismember(this, aeLimb, abExplodedLimb, arSeverRoot, afOffset);
+    pAddDismembermentExtra->eCauseofDeath = aeDeath;
+    pAddDismembermentExtra->pDeathObject = arDeathObject.QObject();
+    pAddDismembermentExtra->eLastHitLimb = aeLimb == BGSBodyPartDefs::LIMB_NONE ? aeLastHitLimb : aeLimb;
+    AddChange(0x20000);
+}
+
+void TESObjectREFR::SetLimbRemoved(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abRemoved) {
+    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    if (pDismembermentExtra)
+        pDismembermentExtra->RemoveLimb(aeLimb, abRemoved);
+}
+
+void TESObjectREFR::SetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM aeLimb) {
+    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    if (pDismembermentExtra && aeLimb != BGSBodyPartDefs::LIMB_NONE)
+        pDismembermentExtra->AppliedTo3D |= 1 << aeLimb;
+}
+
+BGSBodyPartDefs::CAUSE_OF_DEATH TESObjectREFR::GetCauseofDeath() {
+    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    if (pDismembermentExtra)
+        return pDismembermentExtra->eCauseofDeath;
+    return BGSBodyPartDefs::CAUSE_OF_DEATH_NONE;
+}
+
+TESForm *TESObjectREFR::GetDeathObject() {
+    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    if (pDismembermentExtra)
+        return pDismembermentExtra->pDeathObject;
+    return 0;
+}
+
+BGSBodyPartDefs::LIMB_ENUM TESObjectREFR::GetLastHitLimb() {
+    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    if (pDismembermentExtra)
+        return pDismembermentExtra->eLastHitLimb;
+    return BGSBodyPartDefs::LIMB_NONE;
+}
+
+const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &TESObjectREFR::GetCurrentBiped() const {
+    return GetBiped();
+}
+
+void TESObjectREFR::SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped) {}
+
+void TESObjectREFR::AddWornOutfit(BGSOutfit *apOutfit, bool abQueueItem) {
+    AddWornOutfitImpl(apOutfit, abQueueItem);
+}
+
+void TESObjectREFR::DoTrap(TrapEntry *apTrapEntry, TargetEntry *apTargetEntry) {}
+
+void TESObjectREFR::DoTrap(TrapData &arTrapData) {}
+
+TESBoundObject *TESObjectREFR::GetOriginalObjectReference() const {
+    TESActorBase *pLevCreaOriginalBase = spExtraList->GetLevCreaOriginalBase();
+    if (!pLevCreaOriginalBase)
+        return data.pObjectReference;
+    return pLevCreaOriginalBase;
+}
+
+void TESObjectREFR::SetObjectReference(TESBoundObject *apObject) {
+    data.pObjectReference = apObject;
+    SetDestructible(BGSDestructibleObjectForm::IsDestructible(apObject));
+}
+
+void TESObjectREFR::SetLocationOnReferenceZ(float afZ) {
+    NiPoint3 kPoint3(data.Location.x, data.Location.y, afZ);
+    SetLocationOnReference(kPoint3);
+}
+
+void TESObjectREFR::GetStartingPosition(NiPoint3 &arOutLoc) const {
+    BSExtraData *pExtraData = spExtraList->GetExtraData(14);
+    if (pExtraData)
+        arOutLoc = static_cast<ExtraStartingPosition *>(pExtraData)->startPosition.pos;
+}
+
+void TESObjectREFR::ForceEditorLocation(BGSLocation *apLocation) {
+    spExtraList->SetEditorLocation(apLocation);
+}
+
+void TESObjectREFR::QuickRelease(const MagicUtilities::QuickReleaseParameters &arParams) {
+    TaskQueueInterface::GetInstance()->QueueQuickRelease(this, arParams);
+}
+
+bool TESObjectREFR::ClampToGround() {
+    if (pParentCell) {
+        NiPoint3 kPoint3(data.Location.x, data.Location.y, data.Location.z);
+        float fValue;
+        if (pParentCell->GetLandHeight(kPoint3, fValue)) {
+            kPoint3.z = fValue;
+            SetLocationOnReference(kPoint3);
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
 namespace {
 
 bool DoAttachedModsHavePhysics(NiAVObject &arRoot) {
@@ -496,6 +830,27 @@ bool DoAttachedModsHavePhysics(NiAVObject &arRoot) {
 
 bool TESObjectREFR::CheckAndAddHavokChangeFlag(NiAVObject *) {
     return false;
+}
+
+void TESObjectREFR::SaveRagDollData() {
+    if (Get3D())
+        spExtraList->SetRagDollData(this);
+}
+
+NiAVObject *TESObjectREFR::GetFullyLoaded3D() const {
+    if (pLoadedData)
+        return pLoadedData->m_spData3D;
+    return 0;
+}
+
+void TESObjectREFR::BeginDeferredTransChangeCallback(BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,
+                                                     unsigned int> > &arDeferredCallbacksA) {
+    DeferTransChange::pCallbackCmdA = &arDeferredCallbacksA;
+}
+
+bool TESObjectREFR::HasNonStartsEnabledAlias() const {
+    BSExtraData *pExtraData = spExtraList->GetExtraData(136);
+    return pExtraData && static_cast<ExtraAliasInstanceArray *>(pExtraData)->HasNonStartsEnabledAlias();
 }
 
 bool TESObjectREFR::RemoveAddonNodes(NiNode *apNode) {
@@ -603,6 +958,30 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
     }
 }
 
+void TESObjectREFR::MoveHavok(bool abForceRec) {
+    bhkNPCollisionObject::ResetSim(Get3D(), abForceRec);
+}
+
+void TESObjectREFR::SetLastFinishedSequence(const char *apSequenceName) {
+    if (!pSaveLoadGame->GetSaveGameLoading() || !spExtraList->GetLastFinishedSequence())
+        spExtraList->SetLastFinishedSequence(apSequenceName);
+}
+
+BGSVoiceType *TESObjectREFR::GetVoiceType() const {
+    BGSVoiceType *pForcedVoiceType = spExtraList->GetForcedVoiceType();
+    if (!pForcedVoiceType) {
+        BGSVoiceType *pOverrideVoiceType = spExtraList->GetOverrideVoiceType();
+        if (!pOverrideVoiceType)
+            return data.pObjectReference->GetObjectVoiceType();
+        return pOverrideVoiceType;
+    }
+    return pForcedVoiceType;
+}
+
+void TESObjectREFR::DamageObject(const BGSDamageType &arDamageType, float afDamage, bool abSelfDamage) {
+    DamageObject(arDamageType.QResistance(), afDamage, abSelfDamage);
+}
+
 namespace RefrAudioUtils {
 
 RefrLoopingSoundEntry::RefrLoopingSoundEntry(const BGSSoundDescriptorForm *apSound, float aMaxDistSq, bool aActive) : pSound(apSound),
@@ -612,12 +991,193 @@ RefrLoopingSoundEntry::RefrLoopingSoundEntry(const BGSSoundDescriptorForm *apSou
 
 void TESObjectREFR::ReleasePhantom() {}
 
+void TESObjectREFR::CullChildMarkers(bool abCull) {
+    CullChildMarkersOn3D(Get3D(), abCull);
+}
+
+void TESObjectREFR::SetUnderwater(bool abVal) {
+    if (pLoadedData) {
+        pLoadedData->iUnderwaterCount += abVal ? 1 : -1;
+        if (pLoadedData->iUnderwaterCount < 0)
+            pLoadedData->iUnderwaterCount = 0;
+        if (!(GetFormTypeAsChar() == 65 ? this : 0) && data.pObjectReference->GetFormTypeAsChar() != 32 &&
+            pLoadedData->iUnderwaterCount < 2)
+            SetInPlaceableWater(pLoadedData->iUnderwaterCount != 0);
+    }
+}
+
+bool TESObjectREFR::GetInaccessible() const {
+    bool bResult = false;
+    if (data.pObjectReference->GetFormTypeAsChar() == 32 && (GetFormFlags() & 0x100) != 0)
+        bResult = true;
+    return bResult;
+}
+
+bool TESObjectREFR::GetIsHiddenDoor() {
+    bool bResult = false;
+    if (data.pObjectReference->GetFormTypeAsChar() == 32 && (GetFormFlags() & 0x40) != 0)
+        bResult = true;
+    return bResult;
+}
+
+bool TESObjectREFR::GetIgnoredBySandbox() const {
+    return data.pObjectReference->GetIgnoredBySandbox() || spExtraList->GetIgnoredBySandbox();
+}
+
 void TESObjectREFR::SetIgnoredBySandbox(bool abVal) {
     spExtraList->SetIgnoredBySandbox(abVal);
 }
 
+bool TESObjectREFR::IsChild() const {
+    return false;
+}
+
+bool TESObjectREFR::IsCellLoaded() const {
+    if (!pParentCell)
+        return false;
+    return tes->IsCellLoaded(pParentCell, false);
+}
+
+bool TESObjectREFR::IsCellAttached() const {
+    if (!pParentCell)
+        return false;
+    return tes->IsCellLoaded(pParentCell, true);
+}
+
+bool TESObjectREFR::HasAlias() const {
+    return spExtraList->GetExtraAliasInstanceArray() != 0;
+}
+
+void TESObjectREFR::AddQuestAlias(TESQuest *apQuest, const BGSRefAlias *apAlias,
+                                  const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apPackArrayA) {
+    AddChange(-2147483648);
+    spExtraList->AddAliasToExtraInstanceArray(apQuest, apAlias, apPackArrayA);
+}
+
+void TESObjectREFR::ForEachAlias(TESObjectREFRDef::IAliasFunctor &arkFunctor) const {
+    spExtraList->ForEachAliasInExtraInstanceArray(arkFunctor);
+}
+
+BGSAnimationSequencer *TESObjectREFR::GetSequencer() const {
+    BSExtraData *pExtraData = spExtraList->GetExtraData(141);
+    if (pExtraData)
+        return static_cast<ExtraAnimationSequencer *>(pExtraData)->QSequencer();
+    return 0;
+}
+
 BSPointerHandle<TESObjectREFR> TESObjectREFR::GetHandle() {
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(this);
+}
+
+void TESObjectREFR::SaveGameTest() {
+    if (GetLock())
+        UnLock();
+}
+
+BGSDialogueBranch *TESObjectREFR::GetExclusiveBranch() const {
+    ExtraSayToTopicInfo *pSayToExtra = spExtraList->GetSayToExtra();
+    if (pSayToExtra)
+        return pSayToExtra->pExclusiveBranch;
+    return 0;
+}
+
+void TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch *apExclusiveBranch) {
+    ExtraSayToTopicInfo *pSayToExtra = spExtraList->GetSayToExtra();
+    if (pSayToExtra)
+        pSayToExtra->pExclusiveBranch = apExclusiveBranch;
+}
+
+void TESObjectREFR::Speak(TESTopic *apTopic, BGSSoundOutput *apOutputModel) {
+    BSSoundHandle hSoundHandle;
+    VoiceSoundFunction(hSoundHandle, apTopic, 0, apOutputModel, 0);
+}
+
+void TESObjectREFR::SetCurrentSceneActionComplete(SCENE_ACTION_TYPE aeType) {
+    BGSScene *pCurrentScene = GetCurrentScene();
+    if (pCurrentScene)
+        pCurrentScene->SetCurrentActionComplete(this, aeType);
+}
+
+void TESObjectREFR::SetSceneDialogueActionsComplete() {
+    BGSScene *pCurrentScene = GetCurrentScene();
+    if (pCurrentScene)
+        pCurrentScene->SetCurrentActionComplete(this, SAT_DIALOGUE);
+    BGSScene *pCurrentScene2 = GetCurrentScene();
+    if (pCurrentScene2)
+        pCurrentScene2->SetCurrentActionComplete(this, SAT_NPC_RESPONSE_DIALOGUE);
+    BGSScene *pCurrentScene3 = GetCurrentScene();
+    if (pCurrentScene3)
+        pCurrentScene3->SetCurrentActionComplete(this, SAT_RADIO);
+    BGSScene *pCurrentScene4 = GetCurrentScene();
+    if (pCurrentScene4)
+        pCurrentScene4->SetCurrentActionComplete(this, SAT_PLAYER_DIALOGUE);
+}
+
+BGSScene *TESObjectREFR::GetCurrentScene() const {
+    return spExtraList->GetSceneExtra();
+}
+
+BIPED_OBJECT TESObjectREFR::GetBodyObject() {
+    if (data.pObjectReference && data.pObjectReference->GetFormTypeAsChar() == 45) {
+        TESRace *pVisualsRace = GetVisualsRace();
+        if (pVisualsRace)
+            return pVisualsRace->QBodyObject();
+        return BO_NONE;
+    }
+    return BO_NONE;
+}
+
+void TESObjectREFR::AdvanceDialogueMenu() {}
+
+void TESObjectREFR::UpdateDecal() {
+    BGSDecalGroup *pDecalGroup = GetDecalGroup();
+    if (pDecalGroup) {
+        pDecalGroup->RemoveAllDecals();
+        spExtraList->SetDecalGroup(0);
+    }
+    ApplyDecal();
+}
+
+void TESObjectREFR::RemoveDecal() {
+    BGSDecalGroup *pDecalGroup = GetDecalGroup();
+    if (pDecalGroup) {
+        pDecalGroup->RemoveAllDecals();
+        spExtraList->SetDecalGroup(0);
+    }
+}
+
+BSContainer::ForEachResult TESObjectREFR::CullOrShowReferencesFunctor::operator()(TESObjectREFR *apRef) {
+    if (apRef && apRef->Get3D())
+        apRef->Get3D()->SetAppCulled(!bShow);
+    return BSContainer::Continue;
+}
+
+BGSDecalGroup *TESObjectREFR::GetDecalGroup() const {
+    return spExtraList->GetDecalGroup();
+}
+
+ExtraInteraction *TESObjectREFR::GetInteractionExtra() const {
+    return static_cast<ExtraInteraction *>(spExtraList->GetExtraData(169));
+}
+
+bool TESObjectREFR::ApplyCurrent(float afValue, const hkVector4f &arVector4f, const hkVector4f &arVector4f2) {
+    return false;
+}
+
+bool TESObjectREFR::OnAddCellPerformQueueReference(TESObjectCELL &arCELL) const {
+    return true;
+}
+
+Hazard *TESObjectREFR::IsHazard() {
+    if (data.pObjectReference)
+        return static_cast<Hazard *>(data.pObjectReference->GetFormTypeAsChar() == 52 ? this : 0);
+    return 0;
+}
+
+const Hazard *TESObjectREFR::IsHazard() const {
+    if (data.pObjectReference)
+        return static_cast<const Hazard *>(data.pObjectReference->GetFormTypeAsChar() == 52 ? this : 0);
+    return 0;
 }
 
 NiAVObject *TESObjectREFR::GetActorBone(NiAVObject *apRoot, const char *apSearch) {
@@ -628,8 +1188,56 @@ NiAVObject *TESObjectREFR::GetActorBone(NiAVObject *apRoot, BSFixedString &apSea
     return BSUtilities::GetObjectByName(apRoot, apSearch, true, true);
 }
 
+NiAVObject *TESObjectREFR::GetLookAtNode() const {
+    NiAVObject *pGet3D = Get3D();
+    if (pGet3D)
+        return BSUtilities::GetObjectByName(pGet3D, FixedStrings::strLookAtNode, true, true);
+    return 0;
+}
+
+TESObjectREFR::TESAudioAcousticSpaceAutoLocker::TESAudioAcousticSpaceAutoLocker() {
+    TESAudio::LockAcousticSpace(true);
+}
+
+TESObjectREFR::TESAudioAcousticSpaceAutoLocker::~TESAudioAcousticSpaceAutoLocker() {
+    TESAudio::LockAcousticSpace(false);
+}
+
+void TESObjectREFR::HandleOutfitItemsFunctor::HandleCollectedItems() {
+    OutfitObjectCollectionA.ForEach(*this);
+}
+
+RemoveOutfitItemsFunctor::RemoveOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner) :
+                                                   TESObjectREFR::HandleOutfitItemsFunctor(auiOutfitID, arInventoryOwner) {}
+
 AddCalcedObjectToInventoryFunctor::AddCalcedObjectToInventoryFunctor(TESObjectREFR &arRef, bool abSilent, TESForm *apLevItemSource)
     : rRef(arRef), pLevItemSource(apLevItemSource), bSilent(abSilent) {}
+
+FindOutfitFunctor::FindOutfitFunctor(const BGSOutfit &arOutfit, TESBoundObject *apTargetObj) : rOutfit(arOutfit), pTargetObj(apTargetObj),
+                                     bFound(false) {}
+
+bool FindOutfitFunctor::QFound() const {
+    return bFound;
+}
+
+void TESObjectREFR::UnequipArmorFromSlot(BIPED_OBJECT aeBIPED_OBJECT, bool abValue) {}
+
+void TESObjectREFR::SetItemOwnership(TESBoundObject *apObject, unsigned int auiStackID, TESForm *apOwner) {
+    if (pInventoryList)
+        pInventoryList->SetItemOwnership(apObject, auiStackID, apOwner);
+}
+
+void TESObjectREFR::SetItemOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOriginalRef,
+                                             bool abOverwrite, TESForm *apSpecificForm) {
+    if (pInventoryList)
+        pInventoryList->SetItemOriginalReference(ahOriginalRef, abOverwrite, apSpecificForm);
+}
+
+unsigned int TESObjectREFR::FindInventoryItemIndex(TESBoundObject *apObject) const {
+    if (pInventoryList)
+        return pInventoryList->FindItemIndex(apObject);
+    return 0xFFFFFFFF;
+}
 
 int TESObjectREFR::GetInventoryValue() const {
     int ivalue = 0;
@@ -675,6 +1283,10 @@ BGSEquipIndex TESObjectREFR::GetEquipIndex(const BGSEquipSlot *apEquipSlot) cons
     return equipIndex;
 }
 
+void TESObjectREFR::InitDefaultWorn(bool abWeapon, bool abAllowChanges) {
+    InitDefaultWornImpl(abWeapon, abAllowChanges);
+}
+
 CompletelyRemoveWornFunctor::CompletelyRemoveWornFunctor(TESObjectREFR &arRef) : rRef(arRef) {}
 
 void CompletelyRemoveWornFunctor::operator()(TESBoundObject *apPreviouslyWornObject, const BGSEquipSlot *apEquipSlot) {
@@ -688,6 +1300,10 @@ void TESObjectREFR::RemoveAllObjectsWorn() {
         pInventoryList->UnequipAll(completelyRemoveWorn);
         pInventoryList->SetCachedWeightDirty();
     }
+}
+
+void TESObjectREFR::PostRemoveWornObject(const BGSObjectInstance &arObjectInstance, const BGSEquipSlot *apEquipSlot) {
+    AddChange(32);
 }
 
 GetWornMaskVisitor::GetWornMaskVisitor() : uiMask(0) {}
@@ -709,6 +1325,11 @@ BSContainer::ForEachResult GetWornMaskVisitor::operator()(const BGSInventoryItem
         }
     }
     return BSContainer::Continue;
+}
+
+void TESObjectREFR::SetTorchTimer(float afTime) const {
+    if (pInventoryList)
+        pInventoryList->SetTorchTimer(afTime);
 }
 
 InitWornFunctor::InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim> &arspBipedAnim)
@@ -821,6 +1442,24 @@ BSContainer::ForEachResult CopyToListFunctor::operator()(const BGSInventoryItem 
     return BSContainer::Continue;
 }
 
+void TESObjectREFR::Set3DUpdateFlag(RESET_3D_FLAGS aeRESET_3D_FLAGS) {}
+
+void TESObjectREFR::ClearAll3DUpdateFlags() {}
+
+void TESObjectREFR::FindAndWriteStackDataForInventoryItem(TESBoundObject *apObject,
+                                                          BGSInventoryItem::StackDataCompareFunctor &arCompareFunc,
+                                                          BGSInventoryItem::StackDataWriteFunctor &arWriteFunc,
+                                                          bool (*apfObjCompFn)(TESBoundObject *, TESBoundObject *), bool abAlwaysContinue) {
+    if (pInventoryList)
+        pInventoryList->FindAndWriteStackDataForItem(apObject, arCompareFunc, arWriteFunc, apfObjCompFn, abAlwaysContinue);
+}
+
+void TESObjectREFR::FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor &arCompareFunc,
+                                                          BGSInventoryItem::StackDataWriteFunctor &arWriteFunc, bool abAlwaysContinue) {
+    if (pInventoryList)
+        pInventoryList->FindAndWriteStackDataForItem(arCompareFunc, arWriteFunc, abAlwaysContinue);
+}
+
 unsigned int TESObjectREFR::GetInventoryObjectCount(const TESBoundObject *apObject) const {
     unsigned int uicount = 0;
     if (apObject) {
@@ -835,6 +1474,24 @@ unsigned int TESObjectREFR::GetInventoryObjectCount(const TESBoundObject *apObje
     return uicount;
 }
 
+void TESObjectREFR::SetEquipStateLocked(TESBoundObject *apObject, bool abLock) {
+    if (pInventoryList)
+        pInventoryList->SetEquipStateLocked(apObject, abLock);
+}
+
+void TESObjectREFR::SendContainerChangedEvent(const TESObjectREFR *apOldContainer, const TESObjectREFR *apNewContainer,
+                                              const TESBoundObject *apBaseObject, int aiCount, unsigned int auiReferenceFormID,
+                                              unsigned short ausUniqueID) const {
+    TESObjectREFR_Events::SendContainerChanged(apOldContainer ? apOldContainer->GetFormID() : 0,
+        apNewContainer ? apNewContainer->GetFormID() : 0, apBaseObject ? apBaseObject->GetFormID() : 0, aiCount, auiReferenceFormID,
+        ausUniqueID);
+}
+
+void TESObjectREFR::RemoveTemporaryInventoryItems() {
+    if (pInventoryList)
+        pInventoryList->RemoveTemporaryItems();
+}
+
 void TESObjectREFR::RemoveAllOutfitItems() {
     BSScrapArray<TESBoundObject *> removeItemsA;
     ForEachInventoryItem([&](const BGSInventoryItem aeItem) -> BSContainer::ForEachResult {
@@ -847,6 +1504,15 @@ void TESObjectREFR::RemoveAllOutfitItems() {
         RemoveItem(data);
         return BSContainer::Continue;
     });
+}
+
+void TESObjectREFR::AddWornOutfitImpl(BGSOutfit *apOutfit, bool abValue) {}
+
+void TESObjectREFR::AddAliasInventory(TESContainer *apContainer, TESQuest *apQuest, unsigned int auiAliasID) {
+    AddAliasContainerToInventory(apContainer, apQuest, auiAliasID);
+    InitLeveledItems();
+    InitFromContainerExtra();
+    InitScripts();
 }
 
 FindEquippedObjFunctor::FindEquippedObjFunctor(TESBoundObject *apObj) : pObj(apObj), uiFoundStack(NoStack()), uiCurrentStack(0) {}
@@ -906,6 +1572,10 @@ bool TESObjectREFR::HasObjectId(unsigned int aId, bool abSkipRefHandleCheck) con
     FindFormIDFunctor findFormID(aId, abSkipRefHandleCheck);
     ForEachInventoryItem(findFormID);
     return findFormID.QFound();
+}
+
+const char *TESObjectREFR::GetInventoryDisplayFullName(TESBoundObject *apObject, unsigned int auiStackID) const {
+    return pInventoryList->GetDisplayFullName(apObject, auiStackID);
 }
 
 CountInventoryFunctor::CountInventoryFunctor(bool abOnlyCountPlayable, bool abOnlyCountEquipped)
@@ -970,6 +1640,20 @@ BSContainer::ForEachResult CalcContainerWeight::operator()(const BGSInventoryIte
     return InventoryWeightFunctor::operator()(arItem);
 }
 
+float TESObjectREFR::AdjustItemWeight(TESBoundObject &arBoundObject, const BGSInventoryItem::Stack &arStack, float afValue, bool *apValue) {
+    return afValue;
+}
+
+HasQuestObjectFunctor::HasQuestObjectFunctor() : bFound(false) {}
+
+BSContainer::ForEachResult HasQuestObjectFunctor::operator()(const ExtraDataList &arItem) {
+    if (arItem.HasQuestObjectAlias()) {
+        bFound = true;
+        return BSContainer::Stop;
+    }
+    return BSContainer::Continue;
+}
+
 bool HasQuestObjectFunctor::QFound() const {
     return bFound;
 }
@@ -1005,6 +1689,22 @@ void TESObjectREFR::RemoveQuestAlias(const BGSRefAlias *apRefAlias) {
 
 AddAliasContainerListFunctor::AddAliasContainerListFunctor(TESObjectREFR &arRef, TESQuest *apQuest, unsigned int auiAliasID)
     : rRef(arRef), pQuest(apQuest), uiAliasID(auiAliasID) {}
+
+BSContainer::ForEachResult AddAliasContainerListFunctor::operator()(ContainerObject *apContainerObj) {
+    AddAliasContainerObject(apContainerObj->pObj, apContainerObj->i_count, apContainerObj->pItemExtra, pQuest, uiAliasID, 0);
+    return BSContainer::Continue;
+}
+
+void TESObjectREFR::RemoveNonAliasInventoryItems() {
+    if (pInventoryList) {
+        TESObjectREFR *pREFR = GetFormTypeAsChar() == 65 ? this : 0;
+        if (pREFR && PowerArmor::QActorInPowerArmor(*static_cast<const Actor *>(pREFR)))
+            PowerArmor::ResetActorInPowerArmor(*static_cast<Actor *>(pREFR), true);
+        pInventoryList->RemoveNonAliasItems();
+        if (pInventoryList->QItemCount() == 0)
+            DestroyInventoryList();
+    }
+}
 
 InventoryScoringFunctor::InventoryScoringFunctor(const TESForm *apUser)
     : pUser(apUser), BestCandidate(nullptr, nullptr), uiBestCandidateCount(0), fBestScore(-FLT_MAX) {}
@@ -1042,6 +1742,31 @@ unsigned int InventoryScoringFunctor::QBestCandidateCount() const {
 
 float InventoryScoringFunctor::QBestScore() const {
     return fBestScore;
+}
+
+BSContainer::ForEachResult GetBestWeaponFunctor::EvaluateObject(const BGSInventoryItem &arItem, const BGSObjectInstance &arObject) {
+    if (eBipedObject != BO_NONE && arItem.IsAnyStackFlagged(BGSInventoryItem::Stack::INV_EQUIP_STATE_LOCKED) &&
+        arItem.IsEquipped(eBipedObject)) {
+        BestCandidate = arObject;
+        return BSContainer::Stop;
+    }
+    return InventoryScoringFunctor::EvaluateObject(arItem, arObject);
+}
+
+bool GetBestAmmoFunctor::ItemQualifies(const BGSObjectInstance &arObject) const {
+    return arObject.QObject() && arObject.QObject()->GetFormTypeAsChar() == 44;
+}
+
+BSContainer::ForEachResult GetBestArmorFunctor::EvaluateObject(const BGSInventoryItem &arItem, const BGSObjectInstance &arObject) {
+    if (bUseCannotWear && arItem.IsAnyStackFlagged(BGSInventoryItem::Stack::INV_EQUIP_STATE_LOCKED) && arItem.IsEquipped(eBipedObject)) {
+        BestCandidate = arObject;
+        return BSContainer::Stop;
+    }
+    return InventoryScoringFunctor::EvaluateObject(arItem, arObject);
+}
+
+bool GetBestLightFunctor::ItemQualifies(const BGSObjectInstance &arObject) const {
+    return arObject.QObject() && arObject.QObject()->GetFormTypeAsChar() == 34;
 }
 
 namespace {
@@ -1143,6 +1868,18 @@ unsigned int TESObjectREFR::GetComponentItemCount(BGSComponent *apComponent, boo
     return uicount;
 }
 
+bool TESObjectREFR::WornHasKeyword(BGSKeyword *apKeyword) const {
+    return GetKeywordItemCount(apKeyword, NO_FORM, true, 0) != 0;
+}
+
+void TESObjectREFR::GetPhysicsTransform(NiTransform &arOutTransform) const {
+    GetOrientation(arOutTransform.m_Rotate);
+    arOutTransform.m_Translate.x = data.Location.x;
+    arOutTransform.m_Translate.y = data.Location.y;
+    arOutTransform.m_Translate.z = data.Location.z;
+    arOutTransform.m_fScale = GetScale();
+}
+
 float TESObjectREFR::GetPrimitiveAlpha() const {
     float falpha = 0.0f;
     if (GetObjectReference() == pBoundMarker)
@@ -1179,6 +1916,47 @@ float TESObjectREFR::GetPrimitiveAlpha() const {
 }
 
 SettingT<INISettingCollection> bLeveledCreaturesAreMarkers("bLeveledCreaturesAreMarkers:General", true);
+
+bool TESObjectREFR::IsMarker() const {
+    return data.pObjectReference && data.pObjectReference->IsMarker();
+}
+
+bool TESObjectREFR::IsFlightAvoidanceArea() const {
+    return FlightAvoidAreaObjDO.QForm() == data.pObjectReference;
+}
+
+void TESObjectREFR::SetBaseActorValue(const ActorValueInfo &arInfo, float afValue) {
+    CreateActorValueStorage(*this)->SetBaseActorValue(arInfo, afValue);
+    CheckActorValueStorage(arInfo);
+    AddChange(-2147483648);
+    ActorValueEvents::ActorValueChangedEvent kActorValueChangedEvent(arInfo, this);
+    Notify(kActorValueChangedEvent);
+}
+
+void TESObjectREFR::ModBaseActorValue(const ActorValueInfo &arInfo, float afDelta) {
+    if (afDelta != 0.0f) {
+        ActorValueStorage *pCreateActorValueStorage = CreateActorValueStorage(*this);
+        pCreateActorValueStorage->SetBaseActorValue(arInfo, pCreateActorValueStorage->GetBaseActorValue(arInfo) + afDelta);
+        CheckActorValueStorage(arInfo);
+        AddChange(-2147483648);
+        ActorValueEvents::ActorValueChangedEvent kActorValueChangedEvent(arInfo, this);
+        Notify(kActorValueChangedEvent);
+    }
+}
+
+bool TESObjectREFR::SetBoneCulled(const BSFixedString &arBoneNameC, bool abCull) {
+    BSFixedString kFixedString;
+    bool bCullBoneHelper = AnimationUtils::CullBoneHelper(*this, arBoneNameC, abCull, kFixedString);
+    if (bCullBoneHelper) {
+        if (abCull) {
+            spExtraList->AddCulledBone(arBoneNameC, kFixedString);
+            AddChange(-2147483648);
+        } else {
+            spExtraList->RemoveCulledBone(arBoneNameC);
+        }
+    }
+    return bCullBoneHelper;
+}
 
 namespace {
 
@@ -1255,6 +2033,12 @@ bool TESObjectREFR::CanCollectObject() const {
         break;
     }
     return bcollectable;
+}
+
+bool TESObjectREFR::InvalidatesPreCalcDataForCell(TESObjectCELL *apCell) const {
+    if (apCell && ((apCell->GetFormID() ^ GetFormID()) & ~0xFFFFFF) == 0)
+        return apCell->IsCombinedObjectRef(*this);
+    return false;
 }
 
 unsigned int TESObjectREFR::GetGoldAmount() const {

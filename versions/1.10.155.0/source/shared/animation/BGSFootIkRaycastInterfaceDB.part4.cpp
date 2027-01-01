@@ -1928,54 +1928,6 @@ void BSTArray_ConstructDefaultItems(int64_t *argument1,uint64_t argument2,uint32
 }
 }   // namespace f4m_14080a2f0
 
-// @f4 0x14080a770
-// CachedRaycastData::QRefr   bgsfootikraycastinterfacedb.cpp:90
-namespace f4m_14080a780 {
-class TESObjectREFR;
-class bhkWorld;
-
-// Handle to an object in the handle table: 21 index bits, 5 age bits.
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
-
-template <class T, class HANDLE>
-class BSPointerHandle : public HANDLE
-{
-};
-
-class hkbSpatialQueryInterface
-{
-public:
-    virtual ~hkbSpatialQueryInterface();
-};
-
-class CachedRaycastData : public hkbSpatialQueryInterface
-{
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefr() const;
-
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRefr;
-    bhkWorld*    pWorld;
-    unsigned int uiGroup;
-    bool         bUseWorldRaycast;
-    bool         bFree;
-    bool         bGraphSynced;
-    bool         bGraphCastResults;
-    bool         bGraphFootIKEnable;
-};
-
-// src: PC_PDB_2019 0x14080a780
-// Returns the handle of the reference the raycast data belongs to.
-BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CachedRaycastData::QRefr() const
-{
-    return hRefr;
-}
-}   // namespace f4m_14080a780
-
 // @f4 0x14080ad40
 // `anonymous namespace'::hknpBSFootIKCollector::addHit   bgsfootikraycastinterfacedb.cpp:292
 namespace f4m_14080ad50 {

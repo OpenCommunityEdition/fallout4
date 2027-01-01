@@ -725,98 +725,6 @@ void ParagraphFormatter::TreatBidirectionalTextInLine()
 }
 }   // namespace f4m_142282b90
 
-// @f4 0x142282bb0
-// Scaleform::Render::Text::GFxLineCursor::~GFxLineCursor   text_docview.cpp:890
-namespace f4m_142282bc0 {
-struct Heap_142282bc0
-{
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);   // 0x60
-};
-
-extern Heap_142282bc0* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-
-class RefCountVImpl_FUN_14210ec90
-{
-public:
-    void Scaleform_RefCountImpl_Release() throw();
-};
-
-template <class T>
-class Ptr
-{
-public:
-    ~Ptr() throw()
-    {
-        if (pObject)
-            pObject->Release();
-    }
-    T* pObject;
-};
-
-namespace Render {
-namespace Text {
-
-class TextFormat
-{
-public:
-    ~TextFormat() throw();
-    void Release() throw()
-    {
-        if (--RefCount == 0)
-        {
-            this->~TextFormat();
-            Scaleform_Memory_pGlobalHeap->Free(this);
-        }
-    }
-    uint64_t pad;
-    uint32_t RefCount;
-};
-
-class FontHandle : public RefCountVImpl_FUN_14210ec90
-{
-public:
-    void Release() throw() { Scaleform_RefCountImpl_Release(); }
-};
-
-class CompositionStringBase : public RefCountVImpl_FUN_14210ec90
-{
-public:
-    void Release() throw() { Scaleform_RefCountImpl_Release(); }
-};
-
-class GFxLineCursor
-{
-public:
-    ~GFxLineCursor() throw();
-
-    char pad0[8];
-    Ptr<FontHandle> pLastFont;                  // 0x08
-    char pad1[0x28 - 0x10];
-    Ptr<CompositionStringBase> pComposStr;      // 0x28
-    char pad2[0x70 - 0x30];
-    Ptr<TextFormat> pCharIterFormat;            // 0x70
-    char pad3[0xb0 - 0x78];
-    Ptr<TextFormat> pCharInfoFormat;            // 0xb0
-    char pad4[0x138 - 0xb8];
-    Ptr<TextFormat> pRLFormat;                  // 0x138
-    char pad5[352 - 0x140];
-};
-
-// src: PC_PDB_2019 0x142282bc0
-GFxLineCursor::~GFxLineCursor() throw()
-{
-}
-
-}
-}
-}
-}   // namespace f4m_142282bc0
-
 // @f4 0x142282cf0
 // Scaleform::Render::Text::ParagraphFormatter::~ParagraphFormatter   text_docview.cpp:1151
 namespace f4m_142282d00 {
@@ -901,32 +809,6 @@ void Text_ParagraphFormatter_dtor(Object* apArg1)
     Text_GFxLineCursor_dtor(&apArg1->m20);
 }
 }   // namespace f4m_142282d00
-
-// @f4 0x142282db0
-// Scaleform::Render::Text::RightToLeftIterator::~RightToLeftIterator
-namespace f4m_142282dc0 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern int64_t * Scaleform_Memory_pGlobalHeap;
-extern void Text_TextFormat_dtor(uint64_t);
-
-void Text_RightToLeftIterator_dtor(int64_t argument1)
-{
-  int *value1;
-  int64_t value2;
-
-  value2 = *(int64_t *)(argument1 + 0x30);
-  if (value2 != 0) {
-    value1 = (int *)(value2 + 8);
-    *value1 = *value1 + -1;
-    if (*value1 == 0) {
-      Text_TextFormat_dtor((uint64_t)(value2));
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      return;
-    }
-  }
-  return;
-}
-}   // namespace f4m_142282dc0
 
 // @f4 0x142283100
 // Scaleform::Render::Text::GFxLineCursor::operator=
@@ -1889,33 +1771,6 @@ void DocView::AppendHtml(
 } // namespace Scaleform
 }   // namespace f4m_142284070
 
-// @f4 0x1422840d0
-// Scaleform::Render::Text::DocView::AppendHtml   text_docview.cpp:511
-namespace f4m_1422840e0 {
-struct DispatchObject_1422840e0
-{
-    virtual void unk00();
-    virtual void unk08(int code);
-    uint64_t field08;                  
-    void* target;                    
-    uint8_t unk18[0x130];            
-    uint8_t flags;                   
-};
-
-int64_t Scaleform_SFwcslen(void* source);
-void Text_StyledText_ParseHtml(void* target, void* source, int64_t index, void* arg5, uint8_t bit, uint8_t flag, uint64_t zero1, uint64_t zero2, uint64_t zero3);
-
-void Text_DocView_AppendHtml(DispatchObject_1422840e0* object, void* source, int64_t index, uint8_t flag, void* arg5)
-{
-    if (index == -1)
-        index = Scaleform_SFwcslen(source);
-
-    uint8_t bit = (uint8_t)(object->flags >> 2) & 1;
-    Text_StyledText_ParseHtml(object->target, source, index, arg5, bit, flag, 0, 0, 0);
-    object->unk08(6);
-}
-}   // namespace f4m_1422840e0
-
 // @f4 0x142284160
 // Scaleform::Render::Text::DocView::AppendText   text_docview.cpp:499
 namespace f4m_142284170 {
@@ -2642,30 +2497,6 @@ ImageDesc* ImageSubstitutor::FindImageDesc(const wchar_t* pstr, unsigned __int64
 }
 }   // namespace f4m_142285fd0
 
-// @f4 0x142286160
-// Scaleform::Render::Text::DocView::ForceReformat   text_docview.cpp:2883
-namespace f4m_142286170 {
-struct Object_142289840;
-
-struct FlagsObject_142286170
-{
-    uint8_t unk000[0x14b];   
-    uint8_t flags;           
-};
-void Text_DocView_Format(Object_142289840*);
-
-bool Text_DocView_ForceReformat(FlagsObject_142286170* object)
-{
-    if ((object->flags & 3) != 0)
-    {
-        Text_DocView_Format((Object_142289840*)object);
-        object->flags &= 0xfc;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_142286170
-
 // @f4 0x142288650
 // Scaleform::Render::Text::ParagraphFormatter::GetActualFontSize   text_docview.cpp:1318
 namespace f4m_142288660 {
@@ -2904,49 +2735,6 @@ UPInt DocView::GetCursorPosAtPoint(float x, float y)
 }}}
 }   // namespace f4m_142288e30
 
-// @f4 0x142288f50
-// Scaleform::Render::Text::DocView::GetCursorPosInLine   text_docview.cpp:2936
-namespace f4m_142288f60 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform { namespace Render { namespace Text {
-class DocView;
-} } }
-
-unsigned __int64 Text_DocView_GetCursorPosInLine(Scaleform::Render::Text::DocView* object, unsigned int offset, float scale);
-
-namespace Scaleform { namespace Render { namespace Text {
-
-class DocView
-{
-public:
-    void Format();
-    uint8_t unknown000[0x58];
-    uint32_t unknown058;
-    uint8_t unknown05c[0xef];
-    uint8_t unknown14b;
-
-protected:
-    unsigned __int64 GetCursorPosInLineByOffset(unsigned int offset, float scale);
-
-    friend unsigned __int64 f4m_142288f60::Text_DocView_GetCursorPosInLine(DocView* object, unsigned int offset, float scale);
-};
-
-} } }
-
-unsigned __int64 Text_DocView_GetCursorPosInLine(Scaleform::Render::Text::DocView* object, unsigned int offset, float scale)
-{
-    if (offset >= object->unknown058)
-        return -1;
-    if ((object->unknown14b & 3) != 0)
-    {
-        object->Format();
-        object->unknown14b &= 0xfc;
-    }
-    return object->GetCursorPosInLineByOffset(offset, scale);
-}
-}   // namespace f4m_142288f60
-
 // @f4 0x1422896a0
 // Scaleform::Render::Text::DocView::GetFirstCharInParagraph   text_docview.cpp:3318
 namespace f4m_1422896b0 {
@@ -2984,30 +2772,6 @@ int64_t Text_DocView_GetFirstCharInParagraph(Container_1422896b0* self, void* ke
     return (int64_t)key - offset;
 }
 }   // namespace f4m_1422896b0
-
-// @f4 0x142289830
-// Scaleform::Render::Text::DocView::GetHScrollOffset   text_docview.cpp:2709
-namespace f4m_142289840 {
-struct Object_142289840
-{
-    char unk00[0x90];
-    uint32_t value;          
-    char unk94[0x14b - 0x94];
-    uint8_t flags;           
-};
-
-void Text_DocView_Format(Object_142289840* object);
-
-uint32_t Text_DocView_GetHScrollOffset(Object_142289840* object)
-{
-    if ((object->flags & 3) != 0)
-    {
-        Text_DocView_Format(object);
-        object->flags &= 0xfc;
-    }
-    return object->value;
-}
-}   // namespace f4m_142289840
 
 // @f4 0x142289a30
 // Scaleform::Render::Text::DocView::GetLineIndexAtPoint   text_docview.cpp:3102
@@ -3654,62 +3418,6 @@ const wchar_t* DocView::GetLineText(unsigned lineIndex, UPInt* plen)
 
 }}}
 }   // namespace f4m_142289d90
-
-// @f4 0x142289e90
-// Scaleform::Render::Text::DocView::GetLinesCount   text_docview.cpp:2756
-namespace f4m_142289ea0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-
-class DocView
-{
-public:
-    void Format(void);
-    unsigned int Text_DocView_GetLinesCount(void);
-
-    uint8_t unknown000[0x58];
-    uint32_t linesCount058;
-    uint8_t unknown05c[0x14b - 0x5c];
-    uint8_t flags014b;
-};
-
-}
-}
-}
-
-unsigned int Scaleform::Render::Text::DocView::Text_DocView_GetLinesCount(void)
-{
-    if ((flags014b & 3) != 0)
-    {
-        Format();
-        flags014b &= 0xfc;
-    }
-    return linesCount058;
-}
-}   // namespace f4m_142289ea0
-
-// @f4 0x142289ec0
-// Scaleform::Render::Text::DocView::GetMaxHScroll   text_docview.cpp:2782
-namespace f4m_142289ed0 {
-extern void Text_DocView_Format(void);
-extern void Text_DocView_GetMaxHScrollValue(uint64_t);
-
-void Text_DocView_GetMaxHScroll(int64_t argument1)
-{
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
-    Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
-  }
-  Text_DocView_GetMaxHScrollValue((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_142289ed0
 
 // @f4 0x142289ef0
 // Scaleform::Render::Text::DocView::GetMaxHScrollValue   text_docview.cpp:2767
@@ -4899,107 +4607,6 @@ unsigned long DocView::GetSelectionTextColor() const
 }
 }
 }   // namespace f4m_14228a5c0
-
-// @f4 0x14228a6c0
-// Scaleform::Render::Text::DocView::GetTextHeight   text_docview.cpp:2743
-namespace f4m_14228a6d0 {
-extern void Text_DocView_Format(void);
-
-float Text_DocView_GetTextHeight(int64_t argument1)
-{
-  float value1;
-
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
-    Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
-  }
-  value1 = 0.0;
-  if (*(uint32_t *)(argument1 + 0xc4) != 0) {
-    value1 = (float)*(uint32_t *)(argument1 + 0xc4);
-  }
-  return value1;
-}
-}   // namespace f4m_14228a6d0
-
-// @f4 0x14228a7a0
-// Scaleform::Render::Text::DocView::GetTextWidth   text_docview.cpp:2731
-namespace f4m_14228a7b0 {
-extern void Text_DocView_Format(void);
-
-float Text_DocView_GetTextWidth(int64_t argument1)
-{
-  float value1;
-
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
-    Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
-  }
-  value1 = 0.0;
-  if (*(uint32_t *)(argument1 + 0xc0) != 0) {
-    value1 = (float)*(uint32_t *)(argument1 + 0xc0);
-  }
-  return value1;
-}
-}   // namespace f4m_14228a7b0
-
-// @f4 0x14228a7f0
-// Scaleform::Render::Text::DocView::GetVScrollOffset   text_docview.cpp:2720
-namespace f4m_14228a800 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-struct DocView
-{
-    uint8_t unknown000[0x70];
-    uint32_t unknown070;
-    uint8_t unknown074[0xd7];
-    uint8_t unknown14b;
-
-    void Format();
-    unsigned int Text_DocView_GetVScrollOffset();
-};
-}
-}
-}
-
-unsigned int Scaleform::Render::Text::DocView::Text_DocView_GetVScrollOffset()
-{
-    if (this->unknown14b & 3)
-    {
-        this->Format();
-        this->unknown14b &= 0xfc;
-    }
-    return this->unknown070;
-}
-}   // namespace f4m_14228a800
-
-// @f4 0x14228a830
-// Scaleform::Render::Text::DocView::GetViewRect   text_docview.cpp:2894
-namespace f4m_14228a840 {
-struct Object_142289840;
-
-struct Obj_14228a840 {
-    uint8_t unk00[0xb0];
-    uint8_t data;              
-    uint8_t unk_b1[0x14b - 0xb1];
-    uint8_t flags;             
-};
-void Text_DocView_Format(Object_142289840*);
-
-uint8_t* Text_DocView_GetViewRect(Obj_14228a840* obj)
-{
-    if (obj->flags & 3) {
-        Text_DocView_Format((Object_142289840*)obj);
-        obj->flags &= 0xfc;
-    }
-    return &obj->data;
-}
-}   // namespace f4m_14228a840
 
 // @f4 0x14228b260
 // Scaleform::Render::Text::ParagraphFormatter::InitBidiText   text_docview.cpp:1232
@@ -6221,33 +5828,6 @@ bool WordWrapHelper::IsNonStartingChar(unsigned mode, wchar_t character)
 }}}
 }   // namespace f4m_14228bfe0
 
-// @f4 0x14228c070
-// Scaleform::Render::Text::DocView::IsReadOnly   text_docview.cpp:2842
-namespace f4m_14228c080 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct Interface
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual bool unknown010() = 0;
-};
-
-struct DocView
-{
-    uint8_t unknown000[0xd8];
-    Interface* unknown0d8;
-};
-
-bool Text_DocView_IsReadOnly(const DocView* object)
-{
-    Interface* iface = object->unknown0d8;
-    if (iface != NULL && !iface->unknown010())
-        return false;
-    return true;
-}
-}   // namespace f4m_14228c080
-
 // @f4 0x14228c6a0
 // Scaleform::Render::Text::ImageSubstCmp::Less   text_docview.cpp:107
 namespace f4m_14228c6b0 {
@@ -6282,105 +5862,6 @@ int LessWStr_14228c6b0(const FixedWStr& a, const WStrRef& b) {
     return (-CompareWStr2(b.pStr, b.Len, a.Data, a.Len)) < 0;
 }
 }   // namespace f4m_14228c6b0
-
-// @f4 0x14228c7c0
-// Scaleform::Render::Text::DocView::OnDocumentChanged   text_docview.cpp:619
-namespace f4m_14228c7d0 {
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-
-// Layout per the 2019-10-20 PC development build symbols.
-class DocView
-{
-public:
-    // 0x00: RefCountBase<DocView,74>
-    void *unk00;
-    void *unk08;
-    // 0x10: Ptr<DocView::DocumentText>
-    void *pDocument;
-    // 0x18: Ptr<FontManagerBase>
-    void *pFontManager;
-    // 0x20: Ptr<DocView::DocumentListener>
-    void *pDocumentListener;
-    // 0x28: DocView::HighlightDescLoc *
-    void *pHighlight;
-    // 0x30: DocView::ImageSubstitutor *
-    void *pImageSubstitutor;
-    unsigned __int64 BeginSelection;
-    unsigned __int64 EndSelection;
-    // 0x50: LineBuffer (96 bytes)
-    unsigned __int64 mLineBuffer00;
-    unsigned __int64 mLineBuffer08;
-    unsigned __int64 mLineBuffer10;
-    unsigned __int64 mLineBuffer18;
-    unsigned __int64 mLineBuffer20;
-    unsigned __int64 mLineBuffer28;
-    unsigned __int64 mLineBuffer30;
-    unsigned __int64 mLineBuffer38;
-    unsigned __int64 mLineBuffer40;
-    unsigned __int64 mLineBuffer48;
-    unsigned __int64 mLineBuffer50;
-    unsigned __int64 mLineBuffer58;
-    // 0xA0: Rect<float> ViewRect
-    float ViewRect00;
-    float ViewRect04;
-    float ViewRect08;
-    float ViewRect0C;
-    unsigned int TextWidth;
-    unsigned int TextHeight;
-    unsigned int MaxLength;
-    // 0xCC: CachedPrimValue<unsigned int> MaxVScroll (12 bytes)
-    unsigned int MaxVScroll00;
-    unsigned int MaxVScroll04;
-    unsigned int MaxVScroll08;
-    // 0xD8: Ptr<EditorKitBase>
-    void *pEditorKit;
-    // 0xE0: TextFilter Filter (80 bytes)
-    unsigned __int64 Filter00;
-    unsigned __int64 Filter08;
-    unsigned __int64 Filter10;
-    unsigned __int64 Filter18;
-    unsigned __int64 Filter20;
-    unsigned __int64 Filter28;
-    unsigned __int64 Filter30;
-    unsigned __int64 Filter38;
-    unsigned __int64 Filter40;
-    unsigned __int64 Filter48;
-    // 0x130: Ptr<Scaleform::Log>
-    void *pLog;
-    unsigned long BorderColor;
-    unsigned long BackgroundColor;
-    unsigned short FormatCounter;
-    unsigned short FontScaleFactor;
-    float Outline;
-    unsigned char Flags;
-    unsigned char AlignProps;
-    unsigned char FlagsEx;
-    unsigned char RTFlags;
-
-    virtual void OnDocumentChanged(unsigned int notifyMask);
-};
-
-static_assert(offsetof(DocView, RTFlags) == 0x14b, "");
-static_assert(sizeof(DocView) == 336, "");
-
-// src: PC_PDB_2019 0x14228c7d0
-void DocView::OnDocumentChanged(unsigned int notifyMask)
-{
-    if (notifyMask & (1 << 8))
-        RTFlags |= 2;
-    else
-        RTFlags |= 1;
-}
-
-} // namespace Text
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_14228c7d0
 
 // @f4 0x14228c7e0
 // Scaleform::Render::Text::DocView::OnDocumentParagraphRemoving   text_docview.cpp:627
@@ -7527,99 +7008,6 @@ void DocView::SetDefaultTextAndParaFormat(UPInt cursorPos)
 }}}
 }   // namespace f4m_14228d2c0
 
-// @f4 0x14228d520
-// Scaleform::Render::Text::DocView::SetHScrollOffset   text_docview.cpp:2673
-namespace f4m_14228d530 {
-struct Object_142289840;
-
-struct Listener_14228d530
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18(void* owner, uint32_t value);
-};
-
-struct Object_14228d530
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Listener_14228d530* listener;   
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;                 
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint32_t value;                 
-    uint32_t unk94;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint8_t unk148;
-    uint8_t unk149;
-    uint8_t unk14a;
-    uint8_t flags;                  
-};
-void Text_DocView_Format(Object_142289840*);
-uint32_t Text_DocView_GetMaxHScrollValue(Object_14228d530* object);
-void Text_LineBuffer_SetHScrollOffset(void* target, uint32_t value);
-
-bool Text_DocView_SetHScrollOffset(Object_14228d530* object, uint32_t value)
-{
-    if ((object->flags & 3) != 0)
-    {
-        Text_DocView_Format((Object_142289840*)object);
-        object->flags &= 0xfc;
-    }
-
-    uint32_t maxValue = Text_DocView_GetMaxHScrollValue(object);
-    if (value > maxValue)
-        value = maxValue;
-
-    if (object->value != value)
-    {
-        Text_LineBuffer_SetHScrollOffset(&object->unk50, value);
-
-        Listener_14228d530* listener = object->listener;
-        if (listener != 0)
-            listener->unk18(object, value);
-
-        return true;
-    }
-
-    return false;
-}
-}   // namespace f4m_14228d530
-
 // @f4 0x14228d850
 // Scaleform::Render::Text::DocView::SetSelection   text_docview.cpp:3425
 namespace f4m_14228d860 {
@@ -8112,21 +7500,6 @@ void Scaleform::Render::Text::DocView::SetSelectionTextColor(unsigned long color
     }
 }
 }   // namespace f4m_14228da60
-
-// @f4 0x14228dbe0
-// Scaleform::Render::Text::DocView::SetTextFormat   text_docview.cpp:166
-namespace f4m_14228dbf0 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern void Text_StyledText_SetTextFormat(uint64_t);
-
-void Text_DocView_SetTextFormat(int64_t *argument1)
-{
-  *(uint8_t *)((int64_t)argument1 + 0x14b) = *(uint8_t *)((int64_t)argument1 + 0x14b) & 0xef;
-  Text_StyledText_SetTextFormat((uint64_t)(argument1[2]));
-                     ((Callback2V)(*(uint64_t *)(*argument1 + 8)))((uint64_t)(argument1), (uint64_t)(1));
-  return;
-}
-}   // namespace f4m_14228dbf0
 
 // @f4 0x14228dd50
 // Scaleform::Render::Text::DocView::SetViewRect   text_docview.cpp:564

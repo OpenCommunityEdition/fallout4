@@ -660,55 +660,6 @@ CombatAreaStandard::CombatAreaStandard(CombatController* apCombatController, con
 }
 }   // namespace f4m_140ffc0d0
 
-// @f4 0x140ffc5b0
-// CombatAreaStandard::SaveGame   combatarea.cpp:454
-namespace f4m_140ffc5c0 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct CombatAreaSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(CombatAreaSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
-
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void CombatAreaWrite(CombatAreaSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, size);
-    }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
-
-void CombatMathUtilities_Save(CombatAreaSaveBuffer* buffer, void* value);       // writes the area's shape
-void BGSSaveGameBuffer_SaveFormID(CombatAreaSaveBuffer* buffer, void* form, int unk);  // writes a form reference
-
-// src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
-struct CombatAreaStandardSaveView {
-    uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
-    void* unkD0;          // D0
-    float unkD8;          // D8
-};
-
-void CombatArea_SaveGame(CombatAreaStandardSaveView* area, CombatAreaSaveBuffer* buffer);  // CombatArea's save
-
-// src: RTTI (slot 3 of CombatAreaStandard's vtable); the function's name is not known. Saves the base area, the value
-// at +0x30, the form at +0xD0 and the float at +0xD8.
-void CombatAreaStandard_SaveGame(CombatAreaStandardSaveView* area, CombatAreaSaveBuffer* buffer)
-{
-    CombatArea_SaveGame(area, buffer);
-    CombatMathUtilities_Save(buffer, area->unk30);
-    BGSSaveGameBuffer_SaveFormID(buffer, area->unkD0, 0);
-    CombatAreaWrite(buffer, area->unkD8);
-}
-}   // namespace f4m_140ffc5c0
-
 // @f4 0x140ffc630
 // CombatAreaStandard::LoadGame   combatarea.cpp:463
 namespace f4m_140ffc640 {
@@ -2184,66 +2135,6 @@ bool CombatBlackboard_HasData(EntryHolder* holder, const void* key, const void* 
 }
 }   // namespace f4m_140ffed10
 
-// @f4 0x140fffcb0
-// BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>::BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>   bsttuple.h:35
-namespace f4m_140fffcc0 {
-void CombatAreaHoldPosition_Area_ctor(void* apThis, void* apOther);
-
-char* BSTTuple_ctor(char* apThis, char* apOther)
-{
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(apOther);
-	CombatAreaHoldPosition_Area_ctor(apThis + 8, apOther + 8);
-	return apThis;
-}
-}   // namespace f4m_140fffcc0
-
-// @f4 0x140fffce0
-// BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>::BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>   bsttuple.h:30
-namespace f4m_140fffcf0 {
-// The head of a record: a 32-bit value followed by an embedded container
-// starting at offset 8.
-struct RecordHead
-{
-    int value;
-    int unk04;
-};
-
-void CombatAreaHoldPosition_Area_ctor(void* container, void* other);
-
-// src: reasoned name (stores the incoming value, initialises the embedded
-// container and returns the record).
-RecordHead* BSTTuple_ctor_2(RecordHead* self, const int* value, void* other)
-{
-    self->value = *value;
-    CombatAreaHoldPosition_Area_ctor((unsigned char*)self + 8, other);
-    return self;
-}
-}   // namespace f4m_140fffcf0
-
-// @f4 0x140fffea0
-// CombatAreaHoldPosition::Area::Area
-namespace f4m_140fffeb0 {
-struct AlignedPayload
-{
-    __m128 vectors[10];
-};
-
-struct VectorRecord
-{
-    AlignedPayload payload;
-    const void* metadata;
-    uint32_t flags;
-};
-
-VectorRecord* CombatAreaHoldPosition_Area_ctor(VectorRecord* destination, const VectorRecord* source)
-{
-    destination->payload = source->payload;
-    destination->metadata = source->metadata;
-    destination->flags = source->flags;
-    return destination;
-}
-}   // namespace f4m_140fffeb0
-
 // @f4 0x141000350
 // BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_7ac1b1199dc419   bstset.h:155
 namespace f4m_141000360 {
@@ -2259,66 +2150,6 @@ void BSTSetBase_SetForEachConstShimFunctor_op_call_3(char* arg0, char* arg1)
     lambda_7ac1b119_op_call(value2, &out1);
 }
 }   // namespace f4m_141000360
-
-// @f4 0x141000ab0
-// BSTArray<BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_141000ac0 {
-extern void* DAT_142c4a948;
-extern void* DAT_142c496c8;
-
-struct Functor_141000ac0 {
-    void* vftable;
-    void* m_o08;
-};
-
-struct Elem_141000ac0 {
-    uint32_t m_o00;
-    uint32_t m_o04;
-    uint8_t m_o08[0xb0];
-};
-
-struct Array_141000ac0 {
-    Elem_141000ac0* m_o00;
-    uint32_t m_o08;
-    uint32_t m_o0c;
-    uint8_t m_o10[1];
-};
-
-extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor_141000ac0* a2, uint32_t a3, uint32_t a4);
-extern void CombatAreaHoldPosition_Area_ctor(void* a1, const void* a2);
-
-uint32_t BSTArray_Add(Array_141000ac0* a1, const Elem_141000ac0* a2) {
-    Functor_141000ac0 functor;
-    functor.vftable = &DAT_142c4a948;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o10, &functor, a1->m_o08, 0xb8);
-    functor.vftable = &DAT_142c496c8;
-    Elem_141000ac0* dst = a1->m_o00 + idx;
-    if (dst) {
-        dst->m_o00 = a2->m_o00;
-        CombatAreaHoldPosition_Area_ctor(dst->m_o08, a2->m_o08);
-    }
-    return idx;
-}
-}   // namespace f4m_141000ac0
-
-// @f4 0x141000b30
-// BSTArray<BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141000b40 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 184);
-}
-}   // namespace f4m_141000b40
 
 // @f4 0x141000c50
 // BSTArray<BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313

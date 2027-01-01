@@ -2372,37 +2372,6 @@ ConsoleLogPrinter* ConsoleLogPrinter::ConsoleLogPrinter_scalar_deleting_destruct
 }
 }   // namespace f4m_141261d70
 
-// @f4 0x141261e10
-// IStringForwarder::`scalar deleting destructor'
-namespace f4m_141261e20 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IStringForwarder, vtable slot 0 is its scalar deleting destructor)
-class IStringForwarder
-{
-public:
-	virtual ~IStringForwarder() {}
-
-	void* IStringForwarder_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IStringForwarder::IStringForwarder_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IStringForwarder::~IStringForwarder();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141261e20
-
 // @f4 0x141261f20
 // BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::Add   bstarray.inl:616
 namespace f4m_141261f30 {

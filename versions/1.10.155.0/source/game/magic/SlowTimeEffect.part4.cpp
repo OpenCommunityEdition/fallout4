@@ -280,44 +280,6 @@ void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 }
 }   // namespace f4m_140c83390
 
-// @f4 0x140c833e0
-// SlowTimeEffect::LoadGame   slowtimeeffect.cpp:205
-namespace f4m_140c833f0 {
-extern "C" void ScriptEffect_LoadGame(void* self);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
-
-struct Cls_140c833f0 {
-    uint8_t unk00[0xb8];
-    uint32_t field0b8;
-};
-
-extern "C" void SlowTimeEffect_LoadGame(Cls_140c833f0* self, void* obj)
-{
-    ScriptEffect_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(obj);
-    if (result >= 0xc) {
-        uint32_t out = 0;
-        BGSLoadGameBuffer_LoadDataEndian(obj, &out, 4, 4);
-        self->field0b8 = out;
-    }
-}
-}   // namespace f4m_140c833f0
-
-// @f4 0x140c83440
-// SlowTimeEffect::GetNoRecastString   slowtimeeffect.cpp:69
-namespace f4m_140c83450 {
-// Same code as 0x140043c10 (matched). Original name unknown.
-
-extern void* DAT_14372da90;
-
-void* SlowTimeEffect_GetNoRecastString()
-{
-    return DAT_14372da90;
-}
-}   // namespace f4m_140c83450
-
 // @f4 0x140c83450
 // SlowTimeEffect::Start   slowtimeeffect.cpp:96
 namespace f4m_140c83460 {

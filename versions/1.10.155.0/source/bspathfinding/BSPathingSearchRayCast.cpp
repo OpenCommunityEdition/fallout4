@@ -1,12 +1,23 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshrender.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearchraycast.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+BSPathingSearchRayCast::~BSPathingSearchRayCast() {}
+
+void BSPathingSearchRayCast::UpdateAndAttachDebugGeometry() {
+    NiUpdateData kUpdateData;
+    spRootDrawNode->Update(kUpdateData);
+    BSNavmeshRender::QInstance().QRootDrawNode()->AttachChild(spRootDrawNode, true);
+}
 
 void BSPathingSearchRayCast::AttachChild(NiPointer<NiNode> &spParent, NiPointer<NiAVObject> &spChild) {
     spParent->AttachChild(spChild, true);

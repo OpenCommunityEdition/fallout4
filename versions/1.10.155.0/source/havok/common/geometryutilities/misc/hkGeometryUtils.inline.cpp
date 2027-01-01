@@ -1,9 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkGeometryUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkAabb;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkMatrix4f;
-#endif
 
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
@@ -12,6 +10,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
@@ -25,9 +24,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
-#ifdef BETAVERSION
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -160,7 +157,5 @@ template void hkArrayBase<hk1AxisSweep::AabbInt>::setSizeUnchecked(int);
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::swap(hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> &);
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::swap(hkArray<hkVector4f, hkContainerHeapAllocator> &);
 
-#ifdef BETAVERSION
 template hkSimdFloat32 const hkSimdFloat32::getConstant<22>();
 template hkVector4f & hkArray<hkVector4f, hkContainerTempAllocator>::expandOne();
-#endif

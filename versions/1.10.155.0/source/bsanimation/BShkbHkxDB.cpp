@@ -72,6 +72,8 @@ int StreamAdaptor::sysGetFileSize() {
 
 hkxDBData::hkxDBData() : pContainer(0) {}
 
+hkxDBData::~hkxDBData() {}
+
 void hkxDBData::ReleaseContainer() {
     pContainer = 0;
 }
@@ -99,6 +101,12 @@ const BSFixedString &ProjectDBData::GetDBDataTypeImpl() const {
 bool DBTraits::IsReleasable(const BSResource::ID &arID, const BSAnimationDBData *apAnimationDBData) {
     return true;
 }
+
+void PurgeCache(bool abMemoryPass) {
+    BSResource::EntryDB<DBTraits>::QInstance().FlushReleases(abMemoryPass);
+}
+
+QueuedHandles::~QueuedHandles() {}
 
 void QueuedHandles::SetCallback(void *apArg, void (*apCallback)(void *)) {
     pArg = apArg;

@@ -89,6 +89,10 @@ void WorldCameraMode::UndoImmediateTransition() {
     bInMapMode = false;
 }
 
+bool WorldCameraMode::QCloudsVisible() {
+    return spCloudLayer ? !(*reinterpret_cast<NiPointer<NiAVObject> *>(&spCloudLayer))->GetAppCulled() : false;
+}
+
 void WorldCameraMode::SetCloudsVisible(bool abVisible) {
     if (spCloudLayer)
         spCloudLayer->SetAppCulled(!abVisible);

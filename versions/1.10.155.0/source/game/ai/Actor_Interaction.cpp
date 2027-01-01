@@ -1,12 +1,18 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/passengerinteraction.h"
 #include "game/ai/refrinteraction.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "shared/formcomponents/ikeywordformbase.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
@@ -44,6 +50,17 @@ bool Actor::Mount(Actor *apMount, bool abQuick) {
     return bmounted;
 }
 
+bool Actor::GetControllingActor(NiPointer<Actor> &arspActor) {
+    BSTSmartPointer<RefrInteraction> spinteraction;
+    if (!GetInteraction(spinteraction)) {
+        arspActor = this;
+    } else if (!spinteraction || spinteraction->QInteractMethod() == RefrInteraction::PASSENGER_MOUNT)
+        arspActor = this;
+    else
+        spinteraction->GetTargetAsActor(arspActor);
+    return arspActor ? true : false;
+}
+
 bool Actor::SeatAvailableOnMount(const Actor *apMount) const {
     if (const_cast<Actor *>(apMount)->IsBeingRidden()) {
         const BGSKeyword *subject = InteractionUtils::GetPassengerMountKeyword();
@@ -51,4 +68,14 @@ bool Actor::SeatAvailableOnMount(const Actor *apMount) const {
             return false;
     }
     return true;
+}
+
+bool Actor::IsPassengerOnMount() const {
+    bool result = false;
+    BSTSmartPointer<RefrInteraction> spinteraction;
+    if (GetInteraction(spinteraction)) {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(spinteraction->QActorHandle());
+        result = spactor == this && spinteraction->QInteractMethod() == RefrInteraction::PASSENGER_MOUNT;
+    }
+    return result;
 }

@@ -23,6 +23,7 @@ class __declspec(dllexport) InputEvent;
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstcachedcalculation.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -79,10 +80,18 @@ class __declspec(dllexport) InputEvent;
 #include "shared/tesforms/objects/tesfurniture.h"
 #endif
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount> &);
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(OpenContainerMenuMessage *, std::default_delete<OpenContainerMenuMessage>);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<OpenContainerMenuMessage> const &, void **);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>> &&, void **);
 template void UIMessageQueue::AddMessage<OpenContainerMenuMessage>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>> &);
+template bool UIUtils::ArraysEqual<BSTSmallArray<InventoryItemDisplayData, 5>, BSTSmallArray<InventoryItemDisplayData, 5>>(BSTSmallArray<InventoryItemDisplayData, 5> const &, BSTSmallArray<InventoryItemDisplayData, 5> const &);
 template bool ConditionalClearValue<BSTValueEventSource<QuickContainerStateEvent>>(BSTValueEventSource<QuickContainerStateEvent> &, ClearValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<QuickContainerStateEvent>>(BSTValueEventSource<QuickContainerStateEvent> &, QuickContainerStateData const &, SetValueCondition);
 template void BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::ConstructItems<unsigned short const &>(unsigned int, unsigned int, unsigned short const &);
@@ -127,6 +136,8 @@ template unsigned int Find<BSTEventSink<QuickContainerStateRequiresUpdate> *, Ar
 template unsigned int Find<BSTEventSink<QuickContainerStateRequiresUpdate> *, BSTArrayHeapAllocator, BSTEventSink<QuickContainerStateRequiresUpdate> *>(BSTArray<BSTEventSink<QuickContainerStateRequiresUpdate> *, BSTArrayHeapAllocator> const &, BSTEventSink<QuickContainerStateRequiresUpdate> *const &);
 template unsigned int Find<BSTEventSink<RolloverSuppressedEvent> *, ArrayEqualFunctor<BSTEventSink<RolloverSuppressedEvent> *, BSTEventSink<RolloverSuppressedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<RolloverSuppressedEvent> *>(BSTArray<BSTEventSink<RolloverSuppressedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<RolloverSuppressedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<RolloverSuppressedEvent> *, BSTEventSink<RolloverSuppressedEvent> *> const &);
 template unsigned int Find<BSTEventSink<RolloverSuppressedEvent> *, BSTArrayHeapAllocator, BSTEventSink<RolloverSuppressedEvent> *>(BSTArray<BSTEventSink<RolloverSuppressedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<RolloverSuppressedEvent> *const &);
+template unsigned int FindFirstGreaterEqualSorted<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTSmallArrayHeapAllocator<8>, unsigned short>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned short const &, ArrayQuickSortFunctor<unsigned short> const &);
+template unsigned int FindFirstGreaterEqualSorted<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTSmallArrayHeapAllocator<8>, unsigned short>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned short const &, ArrayQuickSortFunctor<unsigned short> const &, bool &);
 template unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, InventoryUserUIUtils::ItemSorter, BSTArrayHeapAllocator, InventoryUserUIInterfaceEntry>(BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> const &, InventoryUserUIInterfaceEntry const &, InventoryUserUIUtils::ItemSorter const &);
 template unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, InventoryUserUIUtils::ItemSorter, BSTArrayHeapAllocator, InventoryUserUIInterfaceEntry>(BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> const &, InventoryUserUIInterfaceEntry const &, InventoryUserUIUtils::ItemSorter const &, bool &);
 template void BGSInventoryList::ForEach<HealthiestBatteryCollector>(HealthiestBatteryCollector &) const;
@@ -180,7 +191,9 @@ template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<QuickContainerSt
 template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<RolloverSuppressedEvent>>(BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>> *);
 template void BSTGlobalEvent::RegisterSink<IsPipboyActiveEvent>(BSTEventSink<IsPipboyActiveEvent> *);
 template void BSTGlobalEvent::RegisterSink<ViewCasterUpdateEvent>(BSTEventSink<ViewCasterUpdateEvent> *);
+template unsigned int SortedFind<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTSmallArrayHeapAllocator<8>, unsigned short>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned short const &, ArrayQuickSortFunctor<unsigned short> const &);
 template unsigned int SortedFind<unsigned short, BSTSmallArrayHeapAllocator<8>>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned short const &);
+template unsigned int SortedInsert<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTSmallArrayHeapAllocator<8>>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> &, unsigned short const &, ArrayQuickSortFunctor<unsigned short> const &);
 template unsigned int SortedInsert<unsigned short, BSTSmallArrayHeapAllocator<8>>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> &, unsigned short const &);
 template unsigned int SortedInsert<InventoryUserUIInterfaceEntry, InventoryUserUIUtils::ItemSorter, BSTArrayHeapAllocator>(BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> &, InventoryUserUIInterfaceEntry const &, InventoryUserUIUtils::ItemSorter const &);
 template void BSTGlobalEvent::UnregisterSink<ClearQuickContainerEvent>(BSTEventSink<ClearQuickContainerEvent> *);

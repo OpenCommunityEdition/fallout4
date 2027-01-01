@@ -225,36 +225,6 @@ void NodeTable_FUN_140139450::DestructibleObjectData_dtor()
 }
 }   // namespace f4m_140139450
 
-// @f4 0x1401395c0
-// BGSDestructibleObjectForm::ClearDataComponent   bgsdestructibleobjectform.cpp:198
-namespace f4m_1401395d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void DestructibleObjectData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BGSDestructibleObjectForm_ClearDataComponent(void** self) {
-    uint8_t* ptr = static_cast<uint8_t*>(self[1]);
-    if (ptr != nullptr) {
-        DestructibleObjectData_dtor(ptr);
-        HeapFree(ptr);
-        self[1] = nullptr;
-        return;
-    }
-    self[1] = nullptr;
-}
-}   // namespace f4m_1401395d0
-
 // @f4 0x140139940
 // BGSDestructibleObjectForm::CopyComponent   bgsdestructibleobjectform.cpp:2083
 namespace f4m_140139950 {

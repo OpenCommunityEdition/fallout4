@@ -4,79 +4,6 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f5ce20
-// BSAssignVariablesModifier::BSAssignVariablesModifier   bsassignvariablesmodifier.cpp:70
-namespace f4m_141f5ce30 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	unsigned char u50;
-	char pad51[0x7];
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	unsigned __int64 ua8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
-	unsigned __int64 ue0;
-	unsigned __int64 ue8;
-	unsigned __int64 uf0;
-	unsigned __int64 uf8;
-	unsigned __int64 u100;
-	unsigned __int64 u108;
-	unsigned __int64 u110;
-};
-
-extern void* DAT_142ea3c08[];
-void hkbNode_ctor(Object*, unsigned int);
-
-Object* BSAssignVariablesModifier_ctor(Object* apThis)
-{
-	hkbNode_ctor(apThis, 0x7d);
-	apThis->u50 = 1;
-	apThis->pVtable = DAT_142ea3c08;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	apThis->u98 = 0;
-	apThis->ua0 = 0;
-	apThis->ua8 = 0;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	apThis->uc0 = 0;
-	apThis->uc8 = 0;
-	apThis->ud0 = 0;
-	apThis->ud8 = 0;
-	apThis->ue0 = 0;
-	apThis->ue8 = 0;
-	apThis->uf0 = 0;
-	apThis->uf8 = 0;
-	apThis->u100 = 0;
-	apThis->u108 = 0;
-	apThis->u110 = 0;
-	return apThis;
-}
-}   // namespace f4m_141f5ce30
-
 // @f4 0x141f5cef0
 // BSAssignVariablesModifier::BSAssignVariablesModifier   bsassignvariablesmodifier.cpp:77
 namespace f4m_141f5cf00 {
@@ -164,35 +91,6 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
     }
 }
 }   // namespace f4m_141f5cf00
-
-// @f4 0x141f5cf30
-// BSAssignVariablesModifier::cloneNode   bsassignvariablesmodifier.cpp:142
-namespace f4m_141f5cf40 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
-
-struct Allocator_141f5cf40 {
-    virtual void Unused0();
-    virtual void* BlockAlloc(int size);
-};
-
-struct BSAssignVariablesModifier_141f5cf40;
-
-void* BSAssignVariablesModifier_ctor_2(void* memory, const BSAssignVariablesModifier_141f5cf40* source);
-
-// src: RTTI (slot 15 of BSAssignVariablesModifier's vtable); the function's name is not known. Clones the modifier: a
-// 0x118-byte block from the thread's heap, copy-constructed with BSAssignVariablesModifier_ctor_2 (null when out of memory).
-void* BSAssignVariablesModifier_cloneNode(const BSAssignVariablesModifier_141f5cf40* object)
-{
-    char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<Allocator_141f5cf40**>(router + 0x58))->BlockAlloc(0x118);
-    if (memory) {
-        return BSAssignVariablesModifier_ctor_2(memory, object);
-    }
-    return 0;
-}
-}   // namespace f4m_141f5cf40
 
 // @f4 0x141f5cf80
 // BSAssignVariablesModifier::activate   bsassignvariablesmodifier.cpp:148

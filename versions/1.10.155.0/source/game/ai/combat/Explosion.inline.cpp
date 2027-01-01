@@ -8,7 +8,11 @@ struct __declspec(dllexport) hknpClosestPointsQueryResult;
 class __declspec(dllexport) hkVector4f;
 
 #include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -18,12 +22,24 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/explosion.local.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -31,7 +47,10 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/ai/actorcause.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -67,7 +86,7 @@ template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::En
 template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hknpBodyId const &, hknpBodyId const &, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template unsigned int SortedInsert<Explosion::ExplodedLimb, int (Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &), BSTArrayHeapAllocator>(BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> &, Explosion::ExplodedLimb const &, int (&)(Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &));
 template bool TryAtomicUpdate<ActorCause>(BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> &, BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> const &, BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> &);
-template void hkVector4f::setClampedToMaxLength<3, 1>(hkVector4f const &, hkSimdFloat32 const &);
+template void hkVector4f::setClampedToMaxLength<3, (hkMathAccuracyMode)1>(hkVector4f const &, hkSimdFloat32 const &);
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSUntypedPointerHandle<21, 5> const &);
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>::BSPointerHandle();
 template BSSimpleList<Explosion::ExplosionTarget *>::BSSimpleList(Explosion::ExplosionTarget *const &);

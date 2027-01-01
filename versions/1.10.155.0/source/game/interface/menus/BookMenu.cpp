@@ -4,11 +4,15 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/menus/bookmenu.h"
 #include "game/interface/menus/bookmenu.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "scaleform/gfx/gfx_player.h"
+#include "shared/animation/simpleanimationgraphmanagerholder.h"
 
 namespace BGSAnimSoundStateManager { bool IsAnimSoundTag(const BSFixedString &, unsigned int); }
 namespace UIUtils { void PlayMenuSound(const char *); }
+namespace { extern BookMenu *pBookMenu; }
 
 SettingT<INISettingCollection> fBookPosHeightPercentage("fBookPosHeightPercentage:Interface", 0.5f);
 SettingT<INISettingCollection> fBookPosWidthPercentage("fBookPosWidthPercentage:Interface", 0.5f);
@@ -55,4 +59,14 @@ BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent &arAnima
     if (BGSAnimSoundStateManager::IsAnimSoundTag(arAnimationGraphEvent.TagC, arAnimationGraphEvent.PayloadC.QLength()))
         UIUtils::PlayMenuSound(arAnimationGraphEvent.PayloadC.QString());
     return Stop;
+}
+
+void BookMenu::BackgroundTaskFinishedLoading() {
+    if (spBookModel)
+        SetAnimationGraphTargets(*spBookModel, true);
+}
+
+void BookMenu::SetBookVisibility(bool aVisible) {
+    if (pBookMenu && pBookMenu->spBookModel)
+        pBookMenu->spBookModel->SetAppCulled(!aVisible);
 }

@@ -29,6 +29,14 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template TESImageSpaceModifier * BGSDefaultObject::QFormT<TESImageSpaceModifier>() const;
 template ConcreteFormFactory<TESImageSpaceModifier, 93>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESImageSpaceModifier, 93, 60, 6>::ConcreteObjectFormFactory(char const *);
@@ -40,6 +48,8 @@ template NiPointer<NiColorInterpolator>::~NiPointer();
 template NiPointer<NiFloatInterpolator>::~NiPointer();
 template NiPointer<NiColorInterpolator> & NiPointer<NiColorInterpolator>::operator=(NiColorInterpolator *);
 template NiPointer<NiFloatInterpolator> & NiPointer<NiFloatInterpolator>::operator=(NiFloatInterpolator *);
+template struct EmitConversion<NiPointer<NiColorInterpolator>, NiColorInterpolator *>;
+template struct EmitConversion<NiPointer<NiFloatInterpolator>, NiFloatInterpolator *>;
 template NiColorInterpolator * NiPointer<NiColorInterpolator>::operator->() const;
 template NiFloatInterpolator * NiPointer<NiFloatInterpolator>::operator->() const;
 template NiColorInterpolator * NiPointer<NiColorInterpolator>::Acquire(NiColorInterpolator *);

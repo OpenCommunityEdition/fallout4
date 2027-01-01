@@ -1,13 +1,16 @@
 #include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
-#include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/bgsmessageicon.h"
 #include "shared/formcomponents/tesbipedmodelform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesicon.h"
 #include "shared/formcomponents/testexture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 TESTexture::TESTexture() {
     TESTexture::InitializeDataComponent();
@@ -22,10 +25,10 @@ bool TESTexture::IsTextureChunk(CHUNK_ID aChunk) {
 }
 
 void TESTexture::CopyComponent(BaseFormComponent *apCopyFC) {
-    AutoMemContext tempMemContext33(MC_GAME_FORMS, false, __FILE__, __LINE__);
-    TESTexture *pcopy = dynamic_cast<TESTexture *>(apCopyFC);
-    if (pcopy)
-        TextureName = pcopy->TextureName;
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    TESTexture *pTexture = dynamic_cast<TESTexture *>(apCopyFC);
+    if (pTexture)
+        TextureName = pTexture->TextureName;
 }
 
 const char *TESTexture::GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename) const {
@@ -36,11 +39,27 @@ const char *TESTexture::GetDefaultPath() const {
     return "Textures\\";
 }
 
+unsigned int TESTexture::GetTextureNameLength(TESForm *apObj) {
+    TESTexture *pTexture = dynamic_cast<TESTexture *>(apObj);
+    if (pTexture)
+        return pTexture->TextureName.QLength();
+    return 0;
+}
+
 const char *TESTexture::GetTextureName(TESForm *apObj, TESObjectREFR *apRef) {
-    TESTexture *ptexture = dynamic_cast<TESTexture *>(apObj);
-    if (!ptexture) {
-        const char *piconFilename = TESBipedModelForm::GetIcon(apObj, apRef);
-        return piconFilename ? piconFilename : "";
+    TESTexture *pTexture = dynamic_cast<TESTexture *>(apObj);
+    if (!pTexture) {
+        const char *pIcon = TESBipedModelForm::GetIcon(apObj, apRef);
+        return pIcon ? pIcon : "";
     }
-    return ptexture->TextureName.QString();
+    return pTexture->TextureName.QString();
+}
+
+const char *TESTexture::GetMessageIconName(TESForm *apObj, TESObjectREFR *apRef) {
+    BGSMessageIcon *pMessageIcon = dynamic_cast<BGSMessageIcon *>(apObj);
+    if (!pMessageIcon) {
+        const char *pMessageIcon2 = TESBipedModelForm::GetMessageIcon(apObj, apRef);
+        return pMessageIcon2 ? pMessageIcon2 : "";
+    }
+    return pMessageIcon->GetIcon()->TextureName.QString();
 }

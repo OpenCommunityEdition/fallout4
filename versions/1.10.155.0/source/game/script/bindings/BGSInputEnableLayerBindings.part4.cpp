@@ -539,18 +539,6 @@ void GameScript_mem_InputEnableLayer_IsSneakingEnabled(void*, void*, const unsig
 }
 }   // namespace f4m_1413d0660
 
-// @f4 0x1413d1c30
-// `GameScript::BindBSInputEnableLayerToScript'::`2'::mem_InputEnableLayer_Reset::InputEnableLayer_Reset   bgsinputenablelayerbindings.cpp:503
-namespace f4m_1413d1c40 {
-extern void* DAT_1458d0780;
-void BSInputEnableManager_ResetLayer(void*, unsigned);
-
-void f_2_mem_InputEnableLayer_Reset_InputEnableLayer_Reset(void*, void*, const unsigned* id)
-{
-    BSInputEnableManager_ResetLayer(DAT_1458d0780, *id);
-}
-}   // namespace f4m_1413d1c40
-
 // @f4 0x1413d2190
 // BSInputEnableManager::AllocateNewLayer<<lambda_c1a5d136e23c384256600c16035810b3> >   bsinputenablemanager.h:157
 namespace f4m_1413d21a0 {

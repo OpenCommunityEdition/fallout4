@@ -1,5 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSCreationClubManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace bnet { namespace VCCS { namespace Wallet { class __declspec(dllexport) Balance; } } }
+namespace bnet { namespace VCCS { namespace Fulfillment { class __declspec(dllexport) Details; } } }
+namespace BSPlatform { class __declspec(dllexport) BSCreation; }
+namespace bnet { class __declspec(dllexport) UgcCreationInfo; }
+namespace bnet { namespace _detail { class __declspec(dllexport) UgcFilterInfo; } }
+
 #include <functional>
 #include <vector>
 #include <xmemory0>
@@ -19,14 +25,16 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/callback/callbackfactory.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/iterator.h"
-#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/memory.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/stdallocator.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/uniqueptrfactory.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/typetraits/typetraits.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/network/httpresponseinfo.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/optional.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/detail/ugcfilterinfo.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugccontent.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugccreationinfo.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugccreationresult.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugclistcategoriesresult.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugcpagedcontentlistresult.h"
@@ -46,6 +54,8 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template bnet::UniquePtr<bnet::BaseCallback>::UniquePtr(bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::Balance>, bnet::HttpResponseInfo>> &&, void **);
 template bnet::UniquePtr<bnet::BaseCallback>::UniquePtr(bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Catalog::Item>, bnet::HttpResponseInfo>> &&, void **);
 template bnet::UniquePtr<bnet::BaseCallback>::UniquePtr(bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>, bnet::HttpResponseInfo>> &&, void **);
+template bnet::Optional<bool, 1> & bnet::Optional<bool, 1>::operator=<bool &>(bool &);
+template bnet::detail::Optional<bool> & bnet::detail::Optional<bool>::operator=<bool &>(bool &);
 template void * bnet::_impl::Memory::AllocateInstance<bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>>();
 template void * bnet::_impl::Memory::AllocateInstance<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::UgcContent, 25, 1, bnet::_impl::StdAllocator<bnet::UgcContent>>>, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>>();
 template void * bnet::_impl::Memory::AllocateInstance<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::Balance>, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>>();
@@ -334,8 +344,6 @@ template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSTArra
 template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
-template bnet::_impl::FixedString<96, 1, 1, bnet::_impl::StdAllocator<char>> & bnet::_impl::FixedString<96, 1, 1, bnet::_impl::StdAllocator<char>>::operator=(char const *);
-template bnet::_impl::_detail::FixedString<char, 96, 1, 1, bnet::_impl::StdAllocator<char>> & bnet::_impl::_detail::FixedString<char, 96, 1, 1, bnet::_impl::StdAllocator<char>>::operator=(char const *);
 template bnet::UniquePtr<bnet::VCCS::Wallet::Balance> & bnet::UniquePtr<bnet::VCCS::Wallet::Balance>::operator=(bnet::UniquePtr<bnet::VCCS::Wallet::Balance> &&);
 template bnet::UniquePtr<bnet::VCCS::Catalog::Item> & bnet::UniquePtr<bnet::VCCS::Catalog::Item>::operator=(bnet::UniquePtr<bnet::VCCS::Catalog::Item> &&);
 template bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> & bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>::operator=(bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> &&);
@@ -387,6 +395,7 @@ template bnet::HttpResponseInfo & bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wal
 template bnet::HttpResponseInfo & bnet::Callback<bnet::UniquePtr<bnet::VCCS::Catalog::Item>, bnet::HttpResponseInfo>::GetStatus();
 template bnet::HttpResponseInfo & bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>, bnet::HttpResponseInfo>::GetStatus();
 template bool BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool bnet::_impl::_detail::FixedString<char, 16, 1, 0, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
 template bool bnet::_impl::FixedVector<bnet::VCCS::Fulfillment::Item, 1, 1, bnet::_impl::StdAllocator<bnet::VCCS::Fulfillment::Item>>::IsUsingDynamicBuffer() const;
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::Balance>, bnet::HttpResponseInfo>> bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::Balance>, bnet::HttpResponseInfo>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::VCCS::Catalog::Item>, bnet::HttpResponseInfo>> bnet::Callback<bnet::UniquePtr<bnet::VCCS::Catalog::Item>, bnet::HttpResponseInfo>::MakePtr();
@@ -412,6 +421,7 @@ template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, B
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template bnet::VCCS::Fulfillment::Item const * bnet::ArrayView<bnet::VCCS::Fulfillment::Item>::begin() const;
+template char const * bnet::_impl::_detail::FixedString<char, 16, 1, 0, bnet::_impl::StdAllocator<char>>::c_str() const;
 template bnet::VCCS::Fulfillment::Item const * bnet::ArrayView<bnet::VCCS::Fulfillment::Item>::cbegin() const;
 template bnet::VCCS::Fulfillment::Item const * bnet::ArrayView<bnet::VCCS::Fulfillment::Item>::cend() const;
 template bnet::VCCS::Fulfillment::Item const * bnet::_impl::FixedVector<bnet::VCCS::Fulfillment::Item, 1, 1, bnet::_impl::StdAllocator<bnet::VCCS::Fulfillment::Item>>::data() const;

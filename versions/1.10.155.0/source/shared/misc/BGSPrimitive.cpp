@@ -16,6 +16,22 @@ void BGSPrimitive::ClearGeometryData() {}
 
 void BGSPrimitive::Build() {}
 
+BGSPrimitiveLine::BGSPrimitiveLine() {
+    eType = BGSPrimitive::PRIMITIVE_LINE;
+}
+
+BGSPrimitivePlane::BGSPrimitivePlane() {
+    eType = BGSPrimitive::PRIMITIVE_PLANE;
+}
+
+BGSPrimitiveBox::BGSPrimitiveBox() {
+    eType = BGSPrimitive::PRIMITIVE_BOX;
+}
+
+BGSPrimitiveSphere::BGSPrimitiveSphere() {
+    eType = BGSPrimitive::PRIMITIVE_SPHERE;
+}
+
 bool BGSPrimitiveSphere::IsInside(const NiPoint3 &aPoint) const {
     return Radii.x * Radii.x > aPoint.x * aPoint.x + aPoint.y * aPoint.y + aPoint.z * aPoint.z;
 }
@@ -24,4 +40,8 @@ void BGSPrimitiveSphere::SetRadius(float fRadius) {
     Radii.z = fabsf(fRadius);
     Radii.y = Radii.z;
     Radii.x = Radii.z;
+}
+
+BGSPrimitiveEllipsoid::BGSPrimitiveEllipsoid() {
+    eType = BGSPrimitive::PRIMITIVE_ELLIPSOID;
 }

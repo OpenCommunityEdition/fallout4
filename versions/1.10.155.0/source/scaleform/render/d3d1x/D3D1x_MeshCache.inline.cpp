@@ -1,15 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_MeshCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) IndexBuffer; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshBuffer; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBuffer; } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshBufferSet; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheListSet; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshCacheParams; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) VertexBuffer; } } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshCache; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RQCacheInterface; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshCacheItem; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshStagingBuffer; } }
-namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) IndexBuffer; } } }
-namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) VertexBuffer; } } }
-namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) MeshBuffer; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCache; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveBatch; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Primitive; } }
@@ -18,6 +19,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Primitive; 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
+#include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/d3d1x/d3d1x_meshcache.h"
 #include "scaleform/render/render_containers.h"
@@ -38,11 +40,19 @@ template Scaleform::ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer *, Scalef
 template Scaleform::ArrayLH<Scaleform::Render::D3D1x::MeshBuffer *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template Scaleform::List<Scaleform::Render::MeshBuffer, Scaleform::Render::MeshBuffer>::List();
 template Scaleform::List<Scaleform::Render::MeshCacheItem, Scaleform::Render::MeshCacheItem>::List();
+template Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::MeshBufferImpl(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
+template Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::MeshBufferImpl(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
+template Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::IndexBuffer>::MeshBufferSetImpl(Scaleform::MemoryHeap *, unsigned __int64);
+template Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::VertexBuffer>::MeshBufferSetImpl(Scaleform::MemoryHeap *, unsigned __int64);
 template Scaleform::Ptr<ID3D11Buffer>::Ptr();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Render::D3D1x::MeshBuffer *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::~MeshBufferImpl();
+template Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::~MeshBufferImpl();
+template Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::IndexBuffer>::~MeshBufferSetImpl();
+template Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::VertexBuffer>::~MeshBufferSetImpl();
 template Scaleform::Ptr<ID3D11Buffer>::~Ptr();
 template struct Emit<bool (Scaleform::Render::MeshCache::MeshResult::*)(Scaleform::Render::MeshCache::MeshResult::ResultType), &Scaleform::Render::MeshCache::MeshResult::operator==>;
 template Scaleform::Render::D3D1x::MeshBuffer *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
@@ -55,8 +65,14 @@ template void Scaleform::Ptr<ID3D11Buffer>::Clear();
 template void Scaleform::Ptr<ID3D11Device>::Clear();
 template void Scaleform::Ptr<ID3D11DeviceContext>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::D3D1x::MeshBuffer *>::Construct(void *, Scaleform::Render::D3D1x::MeshBuffer *const &);
+template Scaleform::Render::D3D1x::IndexBuffer * Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::Create(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *, Scaleform::Render::D3D1x::MeshBufferSet &);
+template Scaleform::Render::D3D1x::VertexBuffer * Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::Create(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *, Scaleform::Render::D3D1x::MeshBufferSet &);
+template Scaleform::Render::D3D1x::MeshBuffer * Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::IndexBuffer>::CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *);
+template Scaleform::Render::D3D1x::MeshBuffer * Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::VertexBuffer>::CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *);
 template void Scaleform::ConstructorMov<Scaleform::Render::D3D1x::MeshBuffer *>::Destruct(Scaleform::Render::D3D1x::MeshBuffer **);
 template void Scaleform::ConstructorMov<Scaleform::Render::D3D1x::MeshBuffer *>::DestructArray(Scaleform::Render::D3D1x::MeshBuffer **, unsigned __int64);
+template bool Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::DoLock(ID3D11DeviceContext *);
+template bool Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::DoLock(ID3D11DeviceContext *);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template Scaleform::Render::MeshBuffer * Scaleform::List<Scaleform::Render::MeshBuffer, Scaleform::Render::MeshBuffer>::GetFirst();
 template Scaleform::Render::MeshCacheItem * Scaleform::List<Scaleform::Render::MeshCacheItem, Scaleform::Render::MeshCacheItem>::GetFirst();
@@ -79,4 +95,6 @@ template void Scaleform::ListNode<Scaleform::Render::MeshBuffer>::RemoveNode();
 template void Scaleform::ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer *, Scaleform::AllocatorLH<Scaleform::Render::D3D1x::MeshBuffer *, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template struct Emit<bool (Scaleform::Render::MeshCache::MeshResult::*)() const, &Scaleform::Render::MeshCache::MeshResult::Succeded>;
+template void Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::Unlock(ID3D11DeviceContext *);
+template void Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::Unlock(ID3D11DeviceContext *);
 template struct Emit<void (Scaleform::Render::D3D1x::MeshBuffer::LockList::*)(ID3D11DeviceContext *), &Scaleform::Render::D3D1x::MeshBuffer::LockList::UnlockAll>;

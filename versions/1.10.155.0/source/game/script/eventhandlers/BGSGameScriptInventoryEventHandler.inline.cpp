@@ -23,15 +23,21 @@
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypetraits.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptinventoryeventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptinventoryeventhandler.local.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESForm)(const TESForm *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESForm>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESForm)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESForm *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESForm>;
 template std::_Tuple_val<BSScrapArray<BSScript::Variable> &>::_Tuple_val(BSScrapArray<BSScript::Variable> &);
 template std::_Tuple_val<std::_Ph<1>>::_Tuple_val(std::_Ph<1> &);
 template std::tuple<std::_Ph<1>, TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::tuple(std::_Ph<1> &, TESObjectREFR *const &, void **);

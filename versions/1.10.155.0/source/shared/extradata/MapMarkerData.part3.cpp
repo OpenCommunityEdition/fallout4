@@ -4,55 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1400de7f0
-// MapMarkerData::MapMarkerData   mapmarkerdata.cpp:122
-namespace f4m_1400de7f0 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-	unsigned int u10;
-};
-extern void* DAT_142c4c1b8[];
-void BGSLocalizedString_ctor(void* apThis);
-
-Object* MapMarkerData_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c4c1b8;
-	BGSLocalizedString_ctor(&apThis->k8);
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_1400de7f0
-
-// @f4 0x1400de830
-// MapMarkerData::~MapMarkerData   mapmarkerdata.cpp:130
-namespace f4m_1400de830 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-void BSFixedStringCS_dtor(void* apThis);
-extern void* DAT_142c4bf38[];
-
-void MapMarkerData_dtor(Object* apThis)
-{
-	BSFixedStringCS_dtor(&apThis->k8);
-	apThis->pVtable = DAT_142c4bf38;
-}
-}   // namespace f4m_1400de830
-
 // @f4 0x1400de950
 // MapMarkerData::Copy   mapmarkerdata.cpp:199
 namespace f4m_1400de950 {
@@ -118,35 +69,3 @@ void MapMarkerData_GetLocationName(__int64 a0)
     return;
 }
 }   // namespace f4m_1400de9e0
-
-// @f4 0x1400dea70
-// MapMarkerData::GetTravelLoc   mapmarkerdata.cpp:260
-namespace f4m_1400dea70 {
-struct Flags
-{
-	char pad00[0x10];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool MapMarkerData_GetTravelLoc(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1400dea70
-
-// @f4 0x1400deaa0
-// MapMarkerData::GetHidden   mapmarkerdata.cpp:280
-namespace f4m_1400deaa0 {
-struct Flags
-{
-	char pad00[0x10];
-	unsigned char ucLow : 2;
-	unsigned char ucField : 1;
-};
-
-bool MapMarkerData_GetHidden(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1400deaa0

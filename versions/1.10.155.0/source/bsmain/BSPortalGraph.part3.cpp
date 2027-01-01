@@ -1213,26 +1213,6 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren()
 }
 }   // namespace f4m_141cbcc80
 
-// @f4 0x141cbcd20
-// BSPortalGraph::GetAlwaysRenderAt   bsportalgraph.cpp:352
-namespace f4m_141cbcd30 {
-struct ChildObject;
-
-struct ChildTable
-{
-    uint8_t unknown00[0x58];
-    ChildObject** children;  // 0x58
-
-    ChildObject* BSPortalGraph_GetAlwaysRenderAt(uint32_t index);
-};
-
-// Returns the child at index.
-ChildObject* ChildTable::BSPortalGraph_GetAlwaysRenderAt(uint32_t index)
-{
-    return children[index];
-}
-}   // namespace f4m_141cbcd30
-
 // @f4 0x141cbcd50
 // BSPortalGraph::GetAlwaysRenderObjectByName   bsportalgraph.cpp:363
 namespace f4m_141cbcd60 {

@@ -12,7 +12,7 @@ void TESAttackDamageForm::InitializeDataComponent() {
 void TESAttackDamageForm::ClearDataComponent() {}
 
 void TESAttackDamageForm::CopyComponent(BaseFormComponent *apCopyFC) {
-    TESAttackDamageForm *pCopy = dynamic_cast<TESAttackDamageForm *>(apCopyFC);
-    if (pCopy)
-        SetAttackDamage(pCopy->usAttackDamage);
+    TESAttackDamageForm *pAttackDamageForm = dynamic_cast<TESAttackDamageForm *>(apCopyFC);
+    if (pAttackDamageForm)
+        usAttackDamage = pAttackDamageForm->usAttackDamage;
 }

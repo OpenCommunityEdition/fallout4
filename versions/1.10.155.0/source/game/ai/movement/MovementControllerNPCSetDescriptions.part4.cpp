@@ -1564,34 +1564,3 @@ TargetObject* MovementControllerActiveSetDescription_ctor(TargetObject* self) {
     return self;
 }
 }   // namespace f4m_140f36bb0
-
-// @f4 0x140f36ed0
-// BSPathingStreamSimpleBufferWrite::`scalar deleting destructor'
-namespace f4m_140f36ee0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
-class BSPathingStreamWrite
-{
-public:
-	virtual ~BSPathingStreamWrite() {}
-
-	void* BSPathingStreamSimpleBufferWrite_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSPathingStreamWrite::BSPathingStreamSimpleBufferWrite_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSPathingStreamWrite::~BSPathingStreamWrite();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140f36ee0

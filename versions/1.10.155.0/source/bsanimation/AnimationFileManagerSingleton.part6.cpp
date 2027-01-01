@@ -676,41 +676,6 @@ AnimationFileReady AnimationFileManagerView::AnimationFileManagerSingleton_Check
 }
 }   // namespace f4m_1416a7470
 
-// @f4 0x1416a74f0
-// RequestIdleFunctor::RequestIdleFunctor   animationfilemanagersingleton.cpp:541
-namespace f4m_1416a7500 {
-void BSFixedString_ctor(void* dest, const void* source); // copies a name string
-
-// src: modding community (NiRefObject: reference count at 0x08)
-struct NiRefObject_1416a7500
-{
-    void*         vtable;
-    volatile long refCount; // 0x08
-};
-
-// src: reasoned
-struct Entry_1416a7500
-{
-    Entry_1416a7500(const void* a, const void* b, NiRefObject_1416a7500* const* object);
-
-    uint8_t                nameA[8]; // 0x00
-    uint8_t                nameB[8]; // 0x08
-    NiRefObject_1416a7500* object;   // 0x10
-    bool                   done;     // 0x18
-};
-
-// Constructor.
-Entry_1416a7500::Entry_1416a7500(const void* a, const void* b, NiRefObject_1416a7500* const* o)
-{
-    BSFixedString_ctor(nameA, a);
-    BSFixedString_ctor(nameB, b);
-    object = *o;
-    if (*o)
-        _InterlockedIncrement(&(*o)->refCount);
-    done = false;
-}
-}   // namespace f4m_1416a7500
-
 // @f4 0x1416a7550
 // RequestIdleFunctor::operator()   animationfilemanagersingleton.cpp:548
 namespace f4m_1416a7560 {

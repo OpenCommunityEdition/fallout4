@@ -214,28 +214,6 @@ void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace f4m_141eef940
 
-// @f4 0x141eefb50
-// hkbModifierGenerator::cloneNode   hkbmodifiergenerator.cpp:116
-namespace f4m_141eefb60 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbModifierGenerator_ctor_2(uint64_t, uint64_t);
-
-void hkbModifierGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x98));
-  if (value1 == 0) {
-    return;
-  }
-  hkbModifierGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141eefb60
-
 // @f4 0x141eefba0
 // hkbModifierGenerator::generate   hkbmodifiergenerator.cpp:129
 namespace f4m_141eefbb0 {

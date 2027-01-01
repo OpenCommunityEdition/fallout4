@@ -33,6 +33,7 @@ struct __declspec(dllexport) PlayerAmmoCounts;
 #include "game/ai/playercharacter.h"
 #endif
 
+template bool ConditionalClearValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, ClearValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, PlayerAmmoCounts const &, SetValueCondition);
 template void BSTGlobalEvent::Notify<HUDExplosiveAmmoCounterData>(HUDExplosiveAmmoCounterData const &);
 template void BSTGlobalEvent::Notify<PlayerAmmoCountEvent>(PlayerAmmoCountEvent const &);
@@ -69,6 +70,5 @@ template BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *> BSTArray<
 template BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *> BSTArray<BSTEventSink<PlayerAmmoCountEvent> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-template bool ConditionalClearValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, ClearValueCondition);
 template PlayerCharacter & mustDerefHelper::mustDerefT<PlayerCharacter>(PlayerCharacter *, char const *);
 #endif

@@ -1,5 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTerrainNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSDistantObjectBlock;
+class __declspec(dllexport) BGSTerrainManager;
+class __declspec(dllexport) BGSDistantTreeBlock;
+class __declspec(dllexport) BGSTerrainNode;
+class __declspec(dllexport) TESWorldSpace;
+
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -10,7 +16,10 @@
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
 template void BSSwap<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *>(BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *&, BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *&);
 template void BSSwap<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *>(BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *&, BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *&);

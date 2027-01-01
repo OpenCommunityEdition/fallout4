@@ -74,7 +74,6 @@
 "?lambda_bc6a57aa_op_call@PopulateObjectivesVisit@f4m_140b9acc0@@QEBA?AW4ForEachResult@BSContainer@2@AEAVPipboyObject@2@@Z": "<lambda_bc6a57aae46b84ddc292930f65cd7e3e>::operator()"
 },
 "4": {
-"?BSFixedString_ctor@f4m_140b9afc0@@YAXPEAD0@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSReadWriteLock_ctor@f4m_142a889c0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?DAT_142d234c0@f4m_140b99570@@3DA": "??_C@_0L@FKFLLMNO@QuestsList?$AA@",
 "?DAT_1438cc980@f4m_140b99680@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -90,7 +89,6 @@
 "?MemoryManager_UpdateInitState@f4m_140b99680@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140b99880@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "?PipboyArray_GetSize@f4m_140b99570@@YAIPEAX@Z": "?GetSize@PipboyArray@@QEBAIXZ",
-"?PipboyPrimitiveValue_op_convert@f4m_140b9afc0@@YAPEADPEAD0@Z": "??B?$PipboyPrimitiveValue@VBSFixedString@@@@QEBA?AVBSFixedString@@XZ",
 "?PipboyQuestData_ForEachObjective@f4m_140b9ac10@@YAXPEAXHH0@Z": "??$ForEachObjective@V<lambda_bc6a57aae46b84ddc292930f65cd7e3e>@@@PipboyQuestData@@QEBAXIIAEBV<lambda_bc6a57aae46b84ddc292930f65cd7e3e>@@@Z",
 "?PipboyQuestData_ForEachQuest@f4m_140b99680@@YAXPEAX0@Z": "??$ForEachQuest@V<lambda_5156f7501fa7306a7ebfc1f26e59d5f3>@@@PipboyQuestData@@QEBAXAEBV<lambda_5156f7501fa7306a7ebfc1f26e59d5f3>@@@Z",
 "?PipboyQuestData_ForEachQuest@f4m_140b9ac10@@YAXPEAXPEAUArgs_140b9ac10@1@@Z": "??$ForEachQuest@V<lambda_5156f7501fa7306a7ebfc1f26e59d5f3>@@@PipboyQuestData@@QEBAXAEBV<lambda_5156f7501fa7306a7ebfc1f26e59d5f3>@@@Z",

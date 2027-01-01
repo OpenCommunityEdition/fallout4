@@ -1,17 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclMeshBoneDeformSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclMeshBoneDeformOperator;
 class __declspec(dllexport) hclSimpleMeshBoneDeformOperator;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/operator/meshbonedeform/hclmeshbonedeformoperator.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -19,9 +17,7 @@ class __declspec(dllexport) hclSimpleMeshBoneDeformOperator;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/operator/meshbonedeform/hclsimplemeshbonedeformoperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 float (*phkMath_fabs)(const float) = &hkMath::fabs;
@@ -73,4 +69,3 @@ template hkResult hkArray<hclMeshBoneDeformOperator::TriangleBonePair, hkContain
 template hkResult hkArray<hkArray<hclMeshBoneDeformOperator::TriangleBonePair, hkContainerTempAllocator>, hkContainerTempAllocator>::reserve(int);
 template hkResult hkArray<hkMatrix4f, hkContainerTempAllocator>::reserve(int);
 template void hkArray<hclMeshBoneDeformOperator::TriangleBonePair, hkContainerTempAllocator>::setSize(int);
-#endif

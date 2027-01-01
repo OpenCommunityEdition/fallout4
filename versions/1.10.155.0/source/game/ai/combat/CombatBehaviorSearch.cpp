@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathinglockdata.h"
@@ -133,6 +134,16 @@ void CombatPathingGoalPolicySearch::AddIgnoreLocation(const NiPoint3 &arLocation
 }
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestSearch;
+
+void CombatPathingGoalPolicySearch::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadFormID(hActor);
+    unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    IgnoreLocationArray.SetSize(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+        apLoadGameBuffer->LoadData(const_cast<NiPoint3 *>(&IgnoreLocationArray[arrayLoop]), 12);
+    apLoadGameBuffer->LoadData(&SearchLocation, 12);
+    GoalLocation = NiPoint3::ZERO;
+}
 
 CombatSearchLockData::CombatSearchLockData() {
 }

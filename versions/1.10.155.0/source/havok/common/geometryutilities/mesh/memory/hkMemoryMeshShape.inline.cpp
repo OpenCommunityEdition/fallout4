@@ -17,6 +17,14 @@ class __declspec(dllexport) hkMemoryMeshShape;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkMemoryMeshShape::Section>(hkMemoryMeshShape::Section *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMemoryMeshShape::Section>(hkMemoryMeshShape::Section *, int, hkTrait::TraitBool<0>);
 template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -32,6 +40,10 @@ template void hkRefPtr<hkMeshMaterial>::operator=(hkMeshMaterial *);
 template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkMeshVertexBuffer *);
 template hkBool hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::operator!=(hkMeshSection::MeshSectionIndexType) const;
 template hkMemoryMeshShape::Section & hkArrayBase<hkMemoryMeshShape::Section>::operator[](int);
+template struct EmitConversion<hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>, hkMeshSection::MeshSectionIndexType>;
+template struct EmitConversion<hkEnum<hkMeshSection::PrimitiveType, unsigned char>, hkMeshSection::PrimitiveType>;
+template struct EmitConversion<hkRefPtr<hkMeshMaterial>, hkMeshMaterial *>;
+template struct EmitConversion<hkRefPtr<hkMeshVertexBuffer>, hkMeshVertexBuffer *>;
 template void hkArrayBase<hkMemoryMeshShape::Section>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkMemoryMeshShape::Section>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMemoryMeshShape::Section>::_setSize(hkMemoryAllocator &, int);

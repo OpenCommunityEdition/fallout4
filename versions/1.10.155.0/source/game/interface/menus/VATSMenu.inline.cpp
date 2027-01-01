@@ -33,7 +33,9 @@ class __declspec(dllexport) ImageSpaceModifierInstance;
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
@@ -443,6 +445,7 @@ template bool BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::SetSize(unsigned i
 template void BSTValueEventSource<ShowingVATSCritAnim>::SetValue(bool const &);
 template bool BSTValueEventSource<ShowingVATSCritAnim>::SetValueIfDifferent(bool const &);
 template void BSTArray<VATSMenuPrivate::TargetHeading, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<VATSMenuPrivate::TargetHeading, 8>::Swap(VATSMenuPrivate::TargetHeading *, VATSMenuPrivate::TargetHeading *);
 template void BSTEventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>> *);
 template void std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>::_Delete();
 template void std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::_Delete();

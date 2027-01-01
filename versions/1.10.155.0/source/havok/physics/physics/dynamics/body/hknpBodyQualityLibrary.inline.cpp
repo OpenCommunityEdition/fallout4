@@ -3,10 +3,15 @@
 class __declspec(dllexport) hknpBodyQualityLibrary;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hksignalslots.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hksignalslots.hxx"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h"
 
+template hkSignal1<hknpBodyQualityId>::hkSignal1(char const *);
+template hkSignal1<hknpBodyQualityId>::~hkSignal1();
 template void hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::clear(unsigned int);
 template void hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::orWith(unsigned int);
 template void hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::setWithMask(unsigned int, unsigned int);

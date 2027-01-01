@@ -30,6 +30,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkMeshVertexBuffer *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkTrait::TraitBool<1>);
@@ -53,8 +61,8 @@ template hkRefPtr<hkIndexedTransformSet>::~hkRefPtr();
 template void hkRefPtr<hkMeshShape const>::operator=(hkMeshShape const *);
 template void hkRefPtr<hkIndexedTransformSet>::operator=(hkIndexedTransformSet *);
 template hkMeshVertexBuffer *& hkArrayBase<hkMeshVertexBuffer *>::operator[](int);
-template hkRefPtr<hkMeshShape const>::operator hkMeshShape const *() const;
-template hkRefPtr<hkIndexedTransformSet>::operator hkIndexedTransformSet *() const;
+template struct EmitConversion<hkRefPtr<hkMeshShape const>, hkMeshShape const *>;
+template struct EmitConversion<hkRefPtr<hkIndexedTransformSet>, hkIndexedTransformSet *>;
 template hkIndexedTransformSet * hkRefPtr<hkIndexedTransformSet>::operator->() const;
 template void hkArrayBase<hkMeshVertexBuffer *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMeshVertexBuffer *>::_pushBack(hkMemoryAllocator &, hkMeshVertexBuffer *const &);

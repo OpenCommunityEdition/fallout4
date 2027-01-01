@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiBlendFloatInterpolator::NiBlendFloatInterpolator(bool bManagerControlled, float fWeightThreshold,
     unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
@@ -62,10 +63,20 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiBlendFloatInterpolator
 
+void NiBlendFloatInterpolator::LoadBinary(NiStream &kStream) {
+    NiBlendInterpolator::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fFloatValue);
+}
+
 void NiBlendFloatInterpolator::LinkObject(NiStream &kStream) {
     NiBlendInterpolator::LinkObject(kStream);
 }
 
 bool NiBlendFloatInterpolator::RegisterStreamables(NiStream &kStream) {
     return NiBlendInterpolator::RegisterStreamables(kStream);
+}
+
+void NiBlendFloatInterpolator::SaveBinary(NiStream &kStream) {
+    NiBlendInterpolator::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fFloatValue);
 }

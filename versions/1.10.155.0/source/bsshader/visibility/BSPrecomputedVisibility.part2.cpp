@@ -1538,67 +1538,6 @@ void MultiCellVisibilityData::Update(bool abImmediate) {
 } // namespace BSPrecomputedVisibility
 }   // namespace f4m_1427af6c0
 
-// @f4 0x1427b0040
-// BSPrecomputedVisibility::MultiCellVisibilityData::StageTomeBuildJobResult   bsprecomputedvisibility.cpp:2029
-namespace f4m_1427b0050 {
-namespace BSPrecomputedVisibility { class TomeCollection; }
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    const BSTSmartPointer& operator=(const BSTSmartPointer& a_other);
-    T* ptr;
-};
-
-typedef BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> TomePointer_1427b0050;
-
-class Loader_1427b0050 {
-public:
-    virtual ~Loader_1427b0050();
-
-    uint8_t unk08[0x28];
-    volatile long refCount;           // +0x30
-    uint32_t unk34;
-    uint64_t unk38;
-    TomePointer_1427b0050 tomes;      // +0x40
-};
-
-namespace BSPrecomputedVisibility {
-class MultiCellVisibilityData {
-    void StageTomeBuildJobResult();
-
-public:
-    uint8_t unk00[0x30];
-    BSSpinLock lock;                  // +0x30
-    uint8_t unk38[0xd0 - 0x38];
-    Loader_1427b0050* loader;         // +0xd0
-    uint8_t unkd8[0x10];
-    TomePointer_1427b0050 tomes;      // +0xe8
-};
-}
-
-// src: PC_PDB_2019 0x1427b0050
-// Takes the build job's tome collection (under the lock) when it has one, then drops the job.
-void BSPrecomputedVisibility::MultiCellVisibilityData::StageTomeBuildJobResult()
-{
-    if (loader->tomes.ptr) {
-        {
-            BSAutoLock<BSSpinLock> guard(lock);
-            tomes = loader->tomes;
-        }
-    }
-    Loader_1427b0050* old = this->loader;
-    if (old) {
-        this->loader = 0;
-        const long count = _InterlockedDecrement(&old->refCount);
-        if (count == 0) {
-            delete old;
-        }
-    }
-}
-}   // namespace f4m_1427b0050
-
 // @f4 0x1427b00e0
 // BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::Run   bsprecomputedvisibility.cpp:2165
 namespace f4m_1427b00f0 {

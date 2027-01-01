@@ -11,25 +11,5 @@
 "?UpdateInitState@MemoryManager@f4m_140d1d310@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?pMoviePlayer@f4m_140d1d310@@3PEAVBGSMoviePlayer@1@EA": "?pMoviePlayer@@3PEAVMoviePlayer@@EA"
-},
-"4": {
-"?BGSMoviePlayer_GetScreenHeight@f4m_140d1d5b0@@YAHXZ": "?GetScreenHeight@BGSMoviePlayer@@UEAAIXZ",
-"?BGSMoviePlayer_GetScreenWidth@f4m_140d1d5a0@@YAHXZ": "?GetScreenWidth@BGSMoviePlayer@@UEAAIXZ",
-"?BGSMoviePlayer_IsRendererInsideFrame@f4m_140d1d5c0@@YAIXZ": "?IsRendererInsideFrame@BGSMoviePlayer@@UEAA_NXZ",
-"?DAT_146541f90@f4m_140d1d5c0@@3EA": "?gState@BSGraphics@@3VState@1@A+0xa0",
-"BGSMoviePlayer_ctor": "??0BGSMoviePlayer@@QEAA@XZ",
-"BGSMoviePlayer_fChancesToPlayAlternateIntro": "?fChancesToPlayAlternateIntro@BGSMoviePlayer@@2V?$SettingT@VINISettingCollection@@@@A",
-"BGSMoviePlayer_sIntroMovie": "?sIntroMovie@BGSMoviePlayer@@2V?$SettingT@VINISettingCollection@@@@A",
-"BGSMoviePlayer_sIntroSequence": "?sIntroSequence@BGSMoviePlayer@@2V?$SettingT@VINISettingCollection@@@@A",
-"BSAudioManager_QInstance": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
-"DAT_142c4a930": "??_7?$SettingT@VINISettingCollection@@@@6B@",
-"DAT_142d3a488": "??_7BGSMoviePlayer@@6B@",
-"DAT_146541f68": "?gState@BSGraphics@@3VState@1@A+0x78",
-"DAT_146541f6c": "?gState@BSGraphics@@3VState@1@A+0x7c",
-"MoviePlayer_Initialize": "?Initialize@MoviePlayer@@QEAAX_N@Z",
-"MoviePlayer_ctor": "??0MoviePlayer@@QEAA@XZ",
-"SettingT_InitCollection": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
-"SettingT_pCollection": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
-"Setting_dtor": "??1Setting@@UEAA@XZ"
 }
 }

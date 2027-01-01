@@ -20,6 +20,11 @@ FadeCallback::State FadeCallback::QState() const {
     return eState;
 }
 
+void FadeCallback::Disable() {
+    spMenu = 0;
+    eState = STATE_DISABLED;
+}
+
 void FadeCallback::OnFadeComplete() {
     if (bFadeInterrupted) {
         bFadeInterrupted = false;

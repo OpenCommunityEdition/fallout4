@@ -886,16 +886,6 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
 }
 }   // namespace f4m_14188cfa0
 
-// @f4 0x14188d010
-// hkbGeneratorOutputUtils::getSizeOfBoneWeightsBuffer   hkbgeneratoroutpututils.cpp:1595
-namespace f4m_14188d020 {
-uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
-{
-    uint64_t n = (uint64_t)(uint32_t)(count + 1);
-    return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
-}
-}   // namespace f4m_14188d020
-
 // @f4 0x14188d040
 // hkbGeneratorOutputUtils::isBoneWithinRange   hkbgeneratoroutpututils.cpp:1680
 namespace f4m_14188d050 {

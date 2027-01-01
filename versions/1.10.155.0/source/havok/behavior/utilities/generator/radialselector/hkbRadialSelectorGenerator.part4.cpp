@@ -234,28 +234,6 @@ bool hkbRadialSelectorGenerator::isValid(const hkbCharacter*, hkStringPtr& error
 }
 }   // namespace f4m_141f53900
 
-// @f4 0x141f53960
-// hkbRadialSelectorGenerator::cloneNode   hkbradialselectorgenerator.cpp:183
-namespace f4m_141f53970 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbRadialSelectorGenerator_ctor_2(uint64_t, uint64_t);
-
-void hkbRadialSelectorGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xb8));
-  if (value1 == 0) {
-    return;
-  }
-  hkbRadialSelectorGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141f53970
-
 // @f4 0x141f53a20
 // hkbRadialSelectorGenerator::updateSync   hkbradialselectorgenerator.cpp:195
 namespace f4m_141f53a30 {

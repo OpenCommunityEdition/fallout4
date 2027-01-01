@@ -14,6 +14,7 @@
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
@@ -59,6 +60,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Exit(Co
 template CombatBehaviorContextUsePotion * CombatBehaviorContext<CombatBehaviorContextUsePotion>::GetClass(CombatBehaviorThread *);
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::GetClassType();
 template CombatBehaviorContextUsePotion * CombatBehaviorContext<CombatBehaviorContextUsePotion>::GetContext();
+template CombatBehaviorContextUsePotion * CombatBehaviorContextChild<CombatBehaviorContextUsePotion, CombatBehaviorAction>::GetContext() const;
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::GetType() const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
@@ -68,6 +70,7 @@ template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Validate(CombatBehaviorTreeNode const *) const;
 
 #ifdef BETAVERSION
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextUsePotion, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(CombatBehaviorThread *) const;
 #endif

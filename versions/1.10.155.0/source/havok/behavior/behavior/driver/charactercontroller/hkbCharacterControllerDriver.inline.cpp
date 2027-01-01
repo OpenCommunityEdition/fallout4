@@ -11,9 +11,18 @@ class __declspec(dllexport) hkbCharacter;
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkRefPtr<hkbCharacterController>::hkRefPtr();
 template hkRefPtr<hkbCharacterController>::~hkRefPtr();
 template void hkRefPtr<hkbCharacterController>::operator=(hkbCharacterController *);
+template struct EmitConversion<hkRefPtr<hkbCharacterController>, hkbCharacterController *>;
 template hkbCharacterController * hkRefPtr<hkbCharacterController>::operator->() const;
 template void hkRefPtr<hkbCharacterController>::setAndDontIncrementRefCount(hkbCharacterController *);
 template hkbCharacterController * hkRefPtr<hkbCharacterController>::val() const;

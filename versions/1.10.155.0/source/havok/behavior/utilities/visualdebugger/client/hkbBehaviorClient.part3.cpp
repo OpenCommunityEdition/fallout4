@@ -1663,39 +1663,3 @@ hkObj* target_141f48570(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141f48570
-
-// @f4 0x141f485c0
-// hkbClientCharacterState::`scalar deleting destructor'
-namespace f4m_141f485d0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbClientCharacterState_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f485d0(hkObj* self, uint32_t flags) {
-    hkbClientCharacterState_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x120 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f485d0

@@ -186,62 +186,6 @@ uint64_t TESEffectShader_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1403110f0
 
-// @f4 0x140311160
-// TESEffectShader::~TESEffectShader   teseffectshader.cpp:130
-namespace f4m_140311170 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    void* m20; // +0x20
-    uint8_t pad28[0xd0];
-    unsigned char mf8; // +0xf8
-    uint8_t padf9[0xf];
-    unsigned char m108; // +0x108
-    uint8_t pad109[0xf];
-    unsigned char m118; // +0x118
-    uint8_t pad119[0xf];
-    Object2* m128; // +0x128
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern unsigned char DAT_142c759d8[];
-extern unsigned char DAT_142c75c38[];
-void TESForm_dtor(void*);
-void TESModel_dtor(void*);
-void TESTexture_dtor(void*);
-
-void TESEffectShader_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142c759d8;
-    apArg1->m20 = DAT_142c75c38;
-    if (apArg1->m128 != 0)
-    {
-        Object2* value = apArg1->m128;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m128->m8);
-        if (count0 == 0)
-        {
-            value->vf1();
-        }
-    }
-    TESTexture_dtor(&apArg1->m118);
-    TESTexture_dtor(&apArg1->m108);
-    TESTexture_dtor(&apArg1->mf8);
-    TESModel_dtor(&apArg1->m20);
-    TESForm_dtor(apArg1);
-}
-}   // namespace f4m_140311170
-
 // @f4 0x140311200
 // TESEffectShader::Load   teseffectshader.cpp:223
 namespace f4m_140311210 {
@@ -1085,31 +1029,6 @@ extern "C" uint8_t CheckNodeFilter_f(FUN_1403126d0_Object* rcx, void* rdx)
     return 0;
 }
 }   // namespace f4m_1403126d0
-
-// @f4 0x140312fb0
-// TESEffectShader::`scalar deleting destructor'
-namespace f4m_140312fc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESEffectShader_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESEffectShader_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESEffectShader_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140312fc0
 
 // @f4 0x140313280
 // NiMax   nimath.inl:132

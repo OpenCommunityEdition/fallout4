@@ -43,8 +43,23 @@ class __declspec(dllexport) MovementCorrection;
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
 #include "game/ai/movement/movementhandleragentsprintactiontrigger.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
 template BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::BSTArray(BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> const &);
 template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray(BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &);
+template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> &);
 template void BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::ConstructItems<OptWarpToMessage const &>(unsigned int, unsigned int, OptWarpToMessage const &);
 template void BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -144,8 +159,8 @@ template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & 
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTPointerAndFlags<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator MovementAgent *() const;
-template BSTPointerAndFlags<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator MovementArbiter *() const;
+template struct EmitConversion<BSTPointerAndFlags<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, 1>, MovementAgent *>;
+template struct EmitConversion<BSTPointerAndFlags<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>, 1>, MovementArbiter *>;
 template MovementAgent * BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template MovementArbiter * BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template MovementMessagePlayIdle * BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;

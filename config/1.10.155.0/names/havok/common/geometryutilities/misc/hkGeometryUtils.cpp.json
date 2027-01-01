@@ -86,7 +86,6 @@
 "?getGeometryInsideAabb@hkGeometryUtils@f4m_141834030@@SA?AUhkResult@@AEBUhkGeometry@2@AEAU42@AEBVhkAabb@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@W4GetGeometryInsideAabbMode@12@@Z": "?getGeometryInsideAabb@hkGeometryUtils@@SA?AUhkResult@@AEBUhkGeometry@@AEAU3@AEBVhkAabb@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@W4GetGeometryInsideAabbMode@1@@Z",
 "?hasTriangleIgnoreWinding@Edge@Node@hkGeometryUtils@f4m_141834ed0@@QEAA_NAEBUTriangle@234@AEAH@Z": "?hasTriangleIgnoreWinding@Edge@Node@hkGeometryUtils@@QEAA_NAEBUTriangle@23@AEAH@Z",
 "?hasTriangleSameWinding@Edge@Node@hkGeometryUtils@f4m_141834e50@@QEAA_NAEBUTriangle@234@AEAH@Z": "?hasTriangleSameWinding@Edge@Node@hkGeometryUtils@@QEAA_NAEBUTriangle@23@AEAH@Z",
-"?hashTriangle@f4m_1418355f0@@YA_KAEBUTriangle@hkGeometry@1@@Z": "?hashTriangle@@YA_KAEBUTriangle@hkGeometry@@@Z",
 "?hkArrayUtil_reserveMore@f4m_141834940@@YAXPEADPEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141833ec0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141833fb0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

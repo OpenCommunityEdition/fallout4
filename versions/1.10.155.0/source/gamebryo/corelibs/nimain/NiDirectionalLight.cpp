@@ -1,4 +1,5 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -11,6 +12,11 @@
 void NiDirectionalLight::UpdateWorldData(NiUpdateData *apData) {
     NiAVObject::UpdateWorldData(apData);
     m_kWorld.m_Rotate.GetCol(0, m_kWorldDir);
+}
+
+void NiDirectionalLight::CopyMembers(NiDirectionalLight *pDest, NiCloningProcess &kCloning) {
+    NiLight::CopyMembers(pDest, kCloning);
+    pDest->m_kWorldDir = m_kWorldDir;
 }
 
 namespace CreateNS_NiDirectionalLight {

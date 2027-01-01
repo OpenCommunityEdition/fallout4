@@ -1844,58 +1844,6 @@ void* Render_TextureManager_GetImageSwizzler()
 }
 }   // namespace f4m_14213a550
 
-// @f4 0x14213a5b0
-// Scaleform::Render::Image::GetMatrix   render_image.cpp:966
-namespace f4m_14213a5c0 {
-struct Quat_14213a5c0
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct Transform_14213a5c0
-{
-    Quat_14213a5c0 rotate;
-    float translateX;
-    float translateY;
-    float translateZ;
-    float scale;
-};
-
-struct Node_14213a5c0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Transform_14213a5c0* transform;   
-};
-
-void Render_Matrix2x4_Invert(Transform_14213a5c0* out);
-
-void Render_Image_GetMatrix(Node_14213a5c0* node, Transform_14213a5c0* out)
-{
-    Transform_14213a5c0* transform = node->transform;
-    if (transform != 0)
-    {
-        *out = *transform;
-        Render_Matrix2x4_Invert(out);
-        return;
-    }
-
-    out->rotate.x = 1.0f;
-    out->rotate.y = 0.0f;
-    out->rotate.z = 0.0f;
-    out->rotate.w = 0.0f;
-    out->translateX = 0.0f;
-    out->translateY = 1.0f;
-    out->translateZ = 0.0f;
-    out->scale = 0.0f;
-}
-}   // namespace f4m_14213a5c0
-
 // @f4 0x14213a670
 // Scaleform::Render::SubImage::GetMatrixInverse   render_image.cpp:1429
 namespace f4m_14213a680 {

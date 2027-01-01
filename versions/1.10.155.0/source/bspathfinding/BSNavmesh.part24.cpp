@@ -162,24 +162,6 @@ BSNavmesh::BSNavmesh()
 }
 }   // namespace f4m_1424ac7e0
 
-// @f4 0x1424acdd0
-// BSNavmesh::QParentCell   bsnavmesh.cpp:173
-namespace f4m_1424acde0 {
-struct Obj { char m_pad[1]; };
-Obj* BSNavmesh_QParentCell(Obj* self) { return (Obj*)((char*)self + 0x1e0); }
-}   // namespace f4m_1424acde0
-
-// @f4 0x1424acde0
-// BSNavmesh::QNavmeshInfo   bsnavmesh.cpp:163
-namespace f4m_1424acdf0 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    void* m_value;
-};
-
-void* BSNavmesh_QNavmeshInfo(Obj* self) { return self->m_value; }
-}   // namespace f4m_1424acdf0
-
 // @f4 0x1424ad080
 // BSNavmesh::GetTriangle   bsnavmesh.cpp:364
 namespace f4m_1424ad090 {
@@ -223,30 +205,6 @@ Entry_1424ad090* BSNavmesh_GetTriangle(Handle_1424ad090* handle)
     return result;
 }
 }   // namespace f4m_1424ad090
-
-// @f4 0x1424ad530
-// BSNavmesh::AddVertex   bsnavmesh.cpp:705
-namespace f4m_1424ad540 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct Part1424ad540;
-
-struct Object1424ad540 {
-    uint8_t unk00[0x10];
-    uint8_t part[0x8];
-};
-
-void BSTArray_Add(void* part, void* argument);
-
-// Runs the part's update under memory context 0x48.
-void BSNavmesh_AddVertex(Object1424ad540* object, void* argument)
-{
-    uint32_t savedContext = etMemContextS;
-    etMemContextS = 0x48;
-    BSTArray_Add(object->part, argument);
-    etMemContextS = savedContext;
-}
-}   // namespace f4m_1424ad540
 
 // @f4 0x1424ae3f0
 // BSNavmesh::ClearDisabledTriangleLinks   bsnavmesh.cpp:3753
@@ -835,96 +793,6 @@ uint32_t BSNavmesh_QCoverEdgeCount(const void* self)
 }
 }   // namespace f4m_1424aec40
 
-// @f4 0x1424aec40
-// BSNavmesh::QCoverEdge   bsnavmesh.cpp:900
-namespace f4m_1424aec50 {
-struct FUN_1424aec50_Entry
-{
-    uint64_t data;
-};
-
-// Reasoned: the entry at a 16-bit index (entries at 0x88).
-struct FUN_1424aec50_Table
-{
-    FUN_1424aec50_Entry* BSNavmesh_QCoverEdge(uint16_t index);
-
-    uint8_t              unk00[0x88];
-    FUN_1424aec50_Entry* entries; // 0x88
-};
-
-FUN_1424aec50_Entry* FUN_1424aec50_Table::BSNavmesh_QCoverEdge(uint16_t index)
-{
-    return &entries[index];
-}
-}   // namespace f4m_1424aec50
-
-// @f4 0x1424aec60
-// BSNavmesh::IsCoverEdgeDynamic   bsnavmesh.cpp:908
-namespace f4m_1424aec70 {
-struct Holder_1424aec70
-{
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    void** unk100;
-    uint32_t unk108;
-    uint32_t unk10c;
-    uint32_t unk110;
-};
-
-struct Inner_1424aec70
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-};
-
-bool BSNavmesh_IsCoverEdgeDynamic(Holder_1424aec70* holder, uint16_t value)
-{
-    bool result = false;
-    if (holder->unk110 != 0)
-    {
-        Inner_1424aec70* inner = (Inner_1424aec70*)*holder->unk100;
-        if ((int)inner->unk30 <= (int)value)
-            result = true;
-    }
-    return result;
-}
-}   // namespace f4m_1424aec70
-
 // @f4 0x1424aeca0
 // BSNavmesh::GetEdgeVertices   bsnavmesh.cpp:210
 namespace f4m_1424aecb0 {
@@ -1481,37 +1349,6 @@ bool BSNavmesh::GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex
 }
 }   // namespace f4m_1424af190
 
-// @f4 0x1424af440
-// BSNavmesh::GetMatchingEdge   bsnavmesh.cpp:513
-namespace f4m_1424af450 {
-// Keyed source record: a pointer, a 16-bit kind, and a 32-bit count.
-struct KeyedSource {
-    void* data;
-    uint16_t kind;
-    uint16_t field_0a;
-    uint32_t field_0c;
-    uint32_t count;
-};
-
-// Target record whose first field is passed through as the address of the record itself.
-struct KeyedTarget {
-    void* field00;
-    uint64_t field08;
-    uint64_t field10;
-};
-
-int32_t BSNavmesh_GetMatchingEdge(void* data, uint16_t kind, uint32_t count, KeyedTarget* target, uint64_t* field08,
-                      uint64_t* field10);
-
-// Forwards the source's data, kind and count to BSNavmesh_GetMatchingEdge together with the target and the addresses of its
-// two trailing fields. Returns the callee's result.
-int32_t BSNavmesh_GetMatchingEdge_3(KeyedSource* source, KeyedTarget* target) {
-    int32_t result = BSNavmesh_GetMatchingEdge(source->data, source->kind, source->count, target, &target->field08,
-                                   &target->field10);
-    return result;
-}
-}   // namespace f4m_1424af450
-
 // @f4 0x1424af480
 // BSNavmesh::GetConnectingEdge   bsnavmesh.cpp:523
 namespace f4m_1424af490 {
@@ -1721,30 +1558,6 @@ Entry* BSNavmesh_GetDoorPortalForTriangle(Container* object, uint16_t value)
 }
 }   // namespace f4m_1424af6f0
 
-// @f4 0x1424af730
-// BSNavmesh::GetDoorPortalFromArray   bsnavmesh.cpp:575
-namespace f4m_1424af740 {
-struct Rec1424af740_1424af740 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t base;
-};
-
-uint64_t BSNavmesh_GetDoorPortalFromArray(Rec1424af740_1424af740* self, uint16_t index)
-{
-    return (uint64_t)index * 16 + self->base;
-}
-}   // namespace f4m_1424af740
-
 // @f4 0x1424af750
 // BSNavmesh::GetDoorPortalForTriangle   bsnavmesh.cpp:586
 namespace f4m_1424af760 {
@@ -1782,30 +1595,6 @@ Entry* BSNavmesh_GetDoorPortalForTriangle_2(Container* object, uint16_t value)
     return result;
 }
 }   // namespace f4m_1424af760
-
-// @f4 0x1424af7a0
-// BSNavmesh::GetDoorPortalFromArray   bsnavmesh.cpp:603
-namespace f4m_1424af7b0 {
-struct Rec1424af7b0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t base;
-};
-
-uint64_t BSNavmesh_GetDoorPortalFromArray_2(Rec1424af7b0* self, uint16_t index)
-{
-    return (uint64_t)index * 16 + self->base;
-}
-}   // namespace f4m_1424af7b0
 
 // @f4 0x1424af7c0
 // BSNavmesh::GetDoorPortalArrayIndex   bsnavmesh.cpp:612
@@ -2757,18 +2546,6 @@ uint16_t BSNavmesh_FindTriangleForLocation_2(void* a, void* b)
 }
 }   // namespace f4m_1424b26b0
 
-// @f4 0x1424b26d0
-// BSNavmesh::FindTriangleForLocation   bsnavmesh.cpp:1657
-namespace f4m_1424b26e0 {
-void BSNavmesh_FindTriangleForLocation(void* apA, void* apB, void* apC, void* apOut);
-
-void BSNavmesh_FindTriangleForLocation_3(void* apA, void* apB, void* apC)
-{
-	char acBuffer[8];
-	BSNavmesh_FindTriangleForLocation(apA, apB, apC, acBuffer);
-}
-}   // namespace f4m_1424b26e0
-
 // @f4 0x1424b2880
 // BSNavmesh::FindClosestTriangleForLocation   bsnavmesh.cpp:1670
 namespace f4m_1424b2890 {
@@ -2799,18 +2576,6 @@ bool BSNavmesh_IsPointInsideNavmesh(void* a1, void* a2)
     return id != 0xFFFF;
 }
 }   // namespace f4m_1424b3120
-
-// @f4 0x1424b3140
-// BSNavmesh::IsPointInsideNavmesh   bsnavmesh.cpp:2169
-namespace f4m_1424b3150 {
-uint16_t BSNavmesh_FindTriangleForLocation(void* a, void* b, void* c, void* out);
-
-bool BSNavmesh_IsPointInsideNavmesh_2(void* a, void* b, void* c)
-{
-    uint64_t out;
-    return BSNavmesh_FindTriangleForLocation(a, b, c, &out) != 0xffff;
-}
-}   // namespace f4m_1424b3150
 
 // @f4 0x1424b3170
 // BSNavmesh::IsPointInsideTriangle   bsnavmesh.cpp:2270
@@ -3547,49 +3312,6 @@ void BSNavmesh_GetOverlappedTriangleList(void)
 }
 }   // namespace f4m_1424b6280
 
-// @f4 0x1424b6410
-// BSNavmesh::GetUndoDataIndexForObstacle   bsnavmesh.cpp:3407
-namespace f4m_1424b6420 {
-struct Entry
-{
-    uint8_t unknown000[0x18];
-    void* value;
-};
-
-struct SearchList
-{
-    uint8_t unknown000[0x100];
-    Entry** entries;
-    uint8_t unknown108[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
-};
-
-int BSNavmesh_GetUndoDataIndexForObstacle(SearchList* list, SearchValue* target)
-{
-    uint32_t count = list->count;
-    uint32_t index = 0;
-    if (count != 0)
-    {
-        void* wanted = target->value;
-        Entry** entries = list->entries;
-        do
-        {
-            Entry* entry = *entries;
-            if (entry->value == wanted)
-                return (int)index;
-            ++index;
-            ++entries;
-        } while (index < count);
-    }
-    return -1;
-}
-}   // namespace f4m_1424b6420
-
 // @f4 0x1424b6450
 // BSNavmesh::GetUndoDataForObstacle   bsnavmesh.cpp:3424
 namespace f4m_1424b6460 {
@@ -3748,22 +3470,6 @@ void BSNavmesh_GetObstacleForTriangle(Object* apThis, unsigned short auiArg1, un
 }
 }   // namespace f4m_1424b6590
 
-// @f4 0x1424b6f90
-// BSNavmesh::GetGridCellCount   bsnavmesh.cpp:921
-namespace f4m_1424b6fa0 {
-struct Record_1424b6fa0
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8;
-    unsigned int value;
-};
-
-// src: reasoned - squares the record's 32-bit value with unsigned wrapping.
-unsigned int GetSquaredValue(const Record_1424b6fa0* record)
-{
-    return record->value * record->value;
-}
-}   // namespace f4m_1424b6fa0
-
 // @f4 0x1424b6fa0
 // BSNavmesh::GetTrianglesForGridCell   bsnavmesh.cpp:927
 namespace f4m_1424b6fb0 {
@@ -3824,44 +3530,6 @@ const BSTArray<unsigned short, BSTArrayHeapAllocator>* BSNavmesh::GetTrianglesFo
     return triangleGrid.GetTriangles(row, column);
 }
 }   // namespace f4m_1424b6fe0
-
-// @f4 0x1424b6ff0
-// BSNavmesh::GetGridIndex   bsnavmesh.cpp:941
-namespace f4m_1424b7000 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-void BSNavmeshGrid_GetGridIndex(void*);
-
-void BSNavmesh_GetGridIndex(Object* apArg1)
-{
-    BSNavmeshGrid_GetGridIndex(&apArg1->md0);
-}
-}   // namespace f4m_1424b7000
-
-// @f4 0x1424b7270
-// BSNavmesh::GetTrianglesForAABB   bsnavmesh.cpp:4018
-namespace f4m_1424b7280 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-void BSNavmeshGrid_GetTriangleDataForAABB(void*);
-
-void BSNavmesh_GetTrianglesForAABB(Object* apArg1)
-{
-    BSNavmeshGrid_GetTriangleDataForAABB(&apArg1->md0);
-}
-}   // namespace f4m_1424b7280
 
 // @f4 0x1424b76d0
 // BSNavmesh::ClipByPlane   bsnavmesh.cpp:3863
@@ -4989,17 +4657,6 @@ void Object_1424b8960::BSNavmesh_ClearPortalSwap(uint16_t index, int32_t value)
     BSTScatterTableBase_ConditionalRemoveImpl(table, &key);
 }
 }   // namespace f4m_1424b8960
-
-// @f4 0x1424b89a0
-// BSNavmesh::DisablePortal   bsnavmesh.cpp:4323
-namespace f4m_1424b89b0 {
-void BSNavmesh_SetPortalSwap(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void BSNavmesh_DisablePortal(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	BSNavmesh_SetPortalSwap(auiArg0, auiArg1, auiArg2, 0xffff, 0);
-}
-}   // namespace f4m_1424b89b0
 
 // @f4 0x1424b89d0
 // BSNavmesh::ReenablePortal   bsnavmesh.cpp:4405

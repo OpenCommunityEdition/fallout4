@@ -9,65 +9,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141ce1f10
-// BSGeometryConstructor::BSGeometryConstructor   bsgeometryconstructor.cpp:23
-namespace f4m_141ce1f20 {
-uint64_t BSNiTriShapeConstructor_ctor();
-uint64_t BSNiLinesConstructor_ctor(uint64_t, uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-
-uint64_t BSGeometryConstructor_ctor(uint64_t arg1, uint64_t arg2)
-{
-    BSNiTriShapeConstructor_ctor();
-    BSNiLinesConstructor_ctor(arg1 + 0x28, arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = arg2;
-    if (arg2 == 0) {
-        return arg1;
-    }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
-    return arg1;
-}
-}   // namespace f4m_141ce1f20
-
-// @f4 0x141ce1f60
-// BSGeometryConstructor::~BSGeometryConstructor   bsgeometryconstructor.cpp:28
-namespace f4m_141ce1f70 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-struct Member28
-{
-	char data[0x28];
-};
-
-struct Object
-{
-	char pad00[0x28];
-	Member28 k28;
-	NiRefObject* p50;
-};
-void BSNiLinesConstructor_dtor(void* apThis);
-void BSNiTriShapeConstructor_dtor(Object* apThis);
-
-void BSGeometryConstructor_dtor(Object* apThis)
-{
-	if (NiRefObject* p50 = apThis->p50)
-	{
-		if (_InterlockedDecrement(&p50->m_uiRefCount) == 0)
-			p50->DeleteThis();
-	}
-	BSNiLinesConstructor_dtor(&apThis->k28);
-	BSNiTriShapeConstructor_dtor(apThis);
-}
-}   // namespace f4m_141ce1f70
-
 // @f4 0x141ce1fa0
 // BSGeometryConstructor::AddSphere   bsgeometryconstructor.cpp:38
 namespace f4m_141ce1fb0 {
@@ -1083,36 +1024,6 @@ extern "C" void BSGeometryConstructor_SetParentNode(Cls_141ce3e30* self, RefCoun
     }
 }
 }   // namespace f4m_141ce3e30
-
-// @f4 0x141ce4560
-// BSGeometryConstructor::FillColorArray   bsgeometryconstructor.cpp:553
-namespace f4m_141ce4570 {
-void BSTArray_SetSize(uint64_t, uint32_t);
-
-void BSGeometryConstructor_FillColorArray(uint64_t argument1,int64_t argument2,uint32_t argument3,uint32_t *argument4)
-
-{
-  uint32_t *destination1;
-  uint64_t value2;
-  int64_t value3;
-  
-  BSTArray_SetSize((uint64_t)(argument2),(uint32_t)(argument3));
-  if (argument3 != 0) {
-    value3 = 0;
-    value2 = (uint64_t)argument3;
-    do {
-      destination1 = (uint32_t *)(*(int64_t *)(argument2 + 8) + value3);
-      value3 = value3 + 0x10;
-      *destination1 = *argument4;
-      destination1[1] = argument4[1];
-      destination1[2] = argument4[2];
-      destination1[3] = argument4[3];
-      value2 = value2 - 1;
-    } while (value2 != 0);
-  }
-  return;
-}
-}   // namespace f4m_141ce4570
 
 // @f4 0x141ce4840
 // BSScrapArray<NiColorA>::~BSScrapArray<NiColorA>

@@ -45,40 +45,6 @@ bool TESRegionPointList_ScaleResult_Matches(FloatRangeNode* self, void* other, f
 }
 }   // namespace f4m_140296fa0
 
-// @f4 0x140296ff0
-// TESRegionPointList::TESRegionPointList   tesregionpointlist.cpp:51
-namespace f4m_140297000 {
-struct S {
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint8_t flag;
-    char pad19[3];
-    uint32_t f1c;
-    uint32_t f20;
-    uint32_t f24;
-    uint32_t f28;
-    uint32_t f2c;
-    uint32_t f30;
-};
-
-S* TESRegionPointList_ctor(S* self, uint8_t v)
-{
-    self->flag = v;
-    self->f2c = 0x400;
-    self->f30 = 0;
-    self->a = 0;
-    self->b = 0;
-    self->c = 0;
-    S* result = self;
-    self->f20 = 0x7f7fffff;
-    self->f1c = 0x7f7fffff;
-    self->f28 = 0xff7fffff;
-    self->f24 = 0xff7fffff;
-    return result;
-}
-}   // namespace f4m_140297000
-
 // @f4 0x140297030
 // TESRegionPointList::~TESRegionPointList   tesregionpointlist.cpp:63
 namespace f4m_140297040 {
@@ -290,26 +256,6 @@ extern "C" void TESRegionPointList_Clear(Cls_1402977f0* self)
     self->unk24 = -3.402823466e+38f;
 }
 }   // namespace f4m_1402977f0
-
-// @f4 0x140297ad0
-// TESRegionPointList::RecalculateExtents   tesregionpointlist.cpp:552
-namespace f4m_140297ae0 {
-struct S {
-    char pad00[0x1c];
-    uint32_t f1c;
-    uint32_t f20;
-    uint32_t f24;
-    uint32_t f28;
-};
-
-void TESRegionPointList_RecalculateExtents(S* self)
-{
-    self->f20 = 0x7f7fffff;
-    self->f1c = 0x7f7fffff;
-    self->f28 = 0xff7fffff;
-    self->f24 = 0xff7fffff;
-}
-}   // namespace f4m_140297ae0
 
 // @f4 0x140297b00
 // TESRegionPointList::GetMinX   tesregionpointlist.cpp:467
@@ -800,36 +746,6 @@ void* TESRegionPointList_ScaleResult_ctor(void* apThis)
 }
 }   // namespace f4m_140298c40
 
-// @f4 0x140298cf0
-// BSSimpleList<TESRegionPoint *>::`scalar deleting destructor'
-namespace f4m_140298d00 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140298d00 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls140298d00* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls140298d00* Cls140298d00::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140298d00
-
 // @f4 0x140298e80
 // BSSimpleList<TESRegionPoint *>::Remove   bssimplelist.inl:125
 namespace f4m_140298e90 {
@@ -901,50 +817,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
     }
 }
 }   // namespace f4m_140298e90
-
-// @f4 0x140298fb0
-// BSSimpleList<TESRegionPoint *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140298fc0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct ListNode
-{
-    void* value;
-    ListNode* next;
-};
-
-typedef void (*ReleaseNode)(ListNode* node, void* context);
-
-void BSSimpleList_RemoveAll(ListNode* head, ReleaseNode releaseNode, void* context)
-{
-    while (head->next)
-    {
-        ListNode* following = head->next->next;
-        head->next->next = 0;
-        if (releaseNode)
-        {
-            releaseNode(head->next, context);
-        }
-        else
-        {
-            ListNode* node = head->next;
-            if (node)
-            {
-                BSSimpleList_RemoveAll(node, 0, 0);
-                if (DAT_1438cce00 != 2)
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-            }
-        }
-        head->next = following;
-    }
-    head->value = 0;
-}
-}   // namespace f4m_140298fc0
 
 // @f4 0x140299080
 // BSSimpleList<TESRegionPoint *>::RemoveHead   bssimplelist.inl:190

@@ -16,6 +16,13 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include "bsscript/bsscriptstack.h"
 #include "bssystem/bstsmartpointer.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &);
 template void * BSAtomicCompareExchange<void *>(void *volatile *, void *, void *);
 template void * BSAtomicCompareExchange<void *>(void *volatile *, void *, void *, BSIntToType<8>);
 template BSScript::Object const & std::forward<BSScript::Object const &>(BSScript::Object const &);

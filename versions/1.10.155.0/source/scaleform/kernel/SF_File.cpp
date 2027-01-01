@@ -1,6 +1,15 @@
 #include "scaleform/kernel/sf_file.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_memoryheap.h"
 
 namespace Scaleform {
+
+BufferedFile::~BufferedFile() {
+    if (pFile)
+        FlushBuffer();
+    if (pBuffer)
+        Memory::pGlobalHeap->Free(pBuffer);
+}
 
 bool BufferedFile::SetBufferMode(BufferedFile::BufferModeType aeBufferModeType) {
     if (!pBuffer)

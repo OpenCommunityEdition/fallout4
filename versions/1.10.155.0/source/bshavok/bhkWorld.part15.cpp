@@ -408,6 +408,778 @@ void hkAlignedDeallocate_f(void* p) {
 }
 }   // namespace f4m_141d76060
 
+// @f4 0x141d76100
+// hkSignal2<hknpWorld *,hknpBodyManager *>::subscribe<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>   hksignalslots.hxx:77
+namespace f4m_141d76110 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern const void* DAT_142c86ac8[];
+extern const void* DAT_142e3dcf0[];
+
+class hknpWorld;
+class hknpBodyManager;
+
+class HeapAllocator
+{
+public:
+    virtual void V00();
+    virtual void* BlockAlloc(int numBytes);
+};
+
+struct MemoryRouter
+{
+    uint8_t unk00[0x58];
+    HeapAllocator* heap;
+};
+
+typedef void (*BodyManagerCallback)(hknpWorld* world, hknpBodyManager* manager);
+
+struct SignalSlot
+{
+    const void* const* vtable;
+    SignalSlot* next;
+    void* object;
+    BodyManagerCallback function;
+
+    void Init(SignalSlot* nextSlot, void* owner)
+    {
+        next = nextSlot;
+        object = owner;
+    }
+};
+
+struct BodyManagerSignal
+{
+    SignalSlot* slots;
+
+    SignalSlot* GetFirst() const { return reinterpret_cast<SignalSlot*>(reinterpret_cast<uintptr_t>(slots) & ~static_cast<uintptr_t>(3)); }
+    uint32_t GetFlags() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(slots)) & 3; }
+
+    SignalSlot* hkSignal2_subscribe_4(BodyManagerCallback function);
+};
+
+SignalSlot* BodyManagerSignal::hkSignal2_subscribe_4(BodyManagerCallback function)
+{
+    MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    SignalSlot* slot = static_cast<SignalSlot*>(router->heap->BlockAlloc(sizeof(SignalSlot)));
+    if (slot)
+    {
+        slot->vtable = DAT_142c86ac8;
+        slot->next = GetFirst();
+        void** owner = &slot->object;
+        *owner = 0;
+        slots = reinterpret_cast<SignalSlot*>(reinterpret_cast<uintptr_t>(slot) | GetFlags());
+        slot->function = function;
+        slot->vtable = DAT_142e3dcf0;
+        return slot;
+    }
+    return 0;
+}
+}   // namespace f4m_141d76110
+
+// @f4 0x141d76180
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::subscribe<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>   hksignalslots.hxx:77
+namespace f4m_141d76190 {
+// src: PDB 1.10.155 - hkSignal2<hknpWorld*,hknpConstraintManager*>::subscribe<void (*)(hknpWorld*,hknpConstraintManager*)>
+
+extern const unsigned char DAT_142c86ac8[]; // hkSlot::`vftable'
+extern const unsigned char DAT_142e3dd70[]; // GlobalSlot vftable
+
+struct SignalSlot
+{
+    const unsigned char* vftable;
+    unsigned __int64 next;
+    unsigned __int64 owner;
+    const void* method;
+};
+
+struct Signal
+{
+    unsigned __int64 slots;
+};
+
+void* hkSignal2_subscribe_6(Signal* signal, const void* method)
+{
+    void* memory = hkMemoryRouter::getInstance().heap().blockAlloc(32);
+    SignalSlot* slot = (SignalSlot*)memory;
+    if (slot != nullptr)
+    {
+        slot->vftable = DAT_142c86ac8;
+        slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
+        slot->owner = 0;
+        SignalSlot*& slotRef = slot;
+        unsigned int flags = (unsigned int)signal->slots & 3;
+        signal->slots = flags | (unsigned __int64)slotRef;
+        slot->method = method;
+        slot->vftable = DAT_142e3dd70;
+        return slot;
+    }
+    return nullptr;
+}
+}   // namespace f4m_141d76190
+
+// @f4 0x141d76200
+// hkSignal2<hknpWorld *,hknpMotionManager *>::subscribe<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>   hksignalslots.hxx:77
+namespace f4m_141d76210 {
+// src: PDB 1.10.155 - hkSignal2<hknpWorld*,hknpMotionManager*>::subscribe<void (*)(hknpWorld*,hknpMotionManager*)>
+
+extern const unsigned char DAT_142c86ac8[]; // hkSlot::`vftable'
+extern const unsigned char DAT_142e3dd30[]; // GlobalSlot vftable
+
+struct SignalSlot
+{
+    const unsigned char* vftable;
+    unsigned __int64 next;
+    unsigned __int64 owner;
+    const void* method;
+};
+
+struct Signal
+{
+    unsigned __int64 slots;
+};
+
+void* hkSignal2_subscribe_5(Signal* signal, const void* method)
+{
+    void* memory = hkMemoryRouter::getInstance().heap().blockAlloc(32);
+    SignalSlot* slot = (SignalSlot*)memory;
+    if (slot != nullptr)
+    {
+        slot->vftable = DAT_142c86ac8;
+        slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
+        slot->owner = 0;
+        SignalSlot*& slotRef = slot;
+        unsigned int flags = (unsigned int)signal->slots & 3;
+        signal->slots = flags | (unsigned __int64)slotRef;
+        slot->method = method;
+        slot->vftable = DAT_142e3dd30;
+        return slot;
+    }
+    return nullptr;
+}
+}   // namespace f4m_141d76210
+
+// @f4 0x141d76280
+// hkSignal2<hknpWorld *,hknpBodyId>::subscribe<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>   hksignalslots.hxx:97
+namespace f4m_141d76290 {
+// hkSignal2_subscribe_8: subscribes a member function of a bhkTrapListener to a Havok two-argument signal: a new member
+// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
+// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
+// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
+template <typename T>
+class hkThreadLocalData
+{
+public:
+    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
+
+    unsigned long m_slotID;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+class hkMemoryRouter
+{
+public:
+    static inline hkMemoryRouter& getInstance();
+    inline hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
+    hkMemoryAllocator* m_heap;
+};
+
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *hkMemoryRouter_s_memoryRouter.getData();
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
+    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
+    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
+    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
+
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
+    {
+        // Replaces the head of the list with this slot, keeping the list's flag bits.
+        slots.setPtr(this);
+    }
+    __forceinline virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        template <typename TYPE>
+        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
+        virtual ~Slot() {}
+        virtual void call(P0 p0, P1 p1) = 0;
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
+
+        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
+
+        virtual void call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
+        {
+            const bool sizeMatch = methodLength == sizeof(METHOD);
+            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
+            return sizeMatch && addrMatch;
+        }
+
+        METHOD m_method;
+    };
+
+    // Connects a member method to this signal (the SDK's subscribe).
+    template <typename TYPE, typename METHOD>
+    Slot* hkSignal2_subscribe_8(TYPE* object, METHOD method, const char* name)
+    {
+        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
+    }
+};
+
+class hknpWorld;
+// src: RTTI (type name); a private stand-in, its contents are not used here
+struct hknpBodyId
+{
+    uint32_t unknown000;
+};
+
+// src: RTTI (class name)
+class __single_inheritance bhkTrapListener;
+
+typedef hkSignal2<hknpWorld*, hknpBodyId> SignalType;
+typedef void (bhkTrapListener::*SlotMethod)(hknpWorld*, hknpBodyId);
+
+template SignalType::Slot* SignalType::hkSignal2_subscribe_8<bhkTrapListener, SlotMethod>(bhkTrapListener* object, SlotMethod method, const char* name);
+}   // namespace f4m_141d76290
+
+// @f4 0x141d76310
+// hkSignal2<hknpWorld *,hknpSolverData *>::subscribe<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>   hksignalslots.hxx:97
+namespace f4m_141d76320 {
+// hkSignal2_subscribe: subscribes a member function of a hknpBSWorld to a Havok two-argument signal: a new member
+// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
+// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
+// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
+template <typename T>
+class hkThreadLocalData
+{
+public:
+    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
+
+    unsigned long m_slotID;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+class hkMemoryRouter
+{
+public:
+    static inline hkMemoryRouter& getInstance();
+    inline hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
+    hkMemoryAllocator* m_heap;
+};
+
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *hkMemoryRouter_s_memoryRouter.getData();
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
+    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
+    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
+    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
+
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
+    {
+        // Replaces the head of the list with this slot, keeping the list's flag bits.
+        slots.setPtr(this);
+    }
+    __forceinline virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        template <typename TYPE>
+        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
+        virtual ~Slot() {}
+        virtual void call(P0 p0, P1 p1) = 0;
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
+
+        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
+
+        virtual void call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
+        {
+            const bool sizeMatch = methodLength == sizeof(METHOD);
+            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
+            return sizeMatch && addrMatch;
+        }
+
+        METHOD m_method;
+    };
+
+    // Connects a member method to this signal (the SDK's subscribe).
+    template <typename TYPE, typename METHOD>
+    Slot* hkSignal2_subscribe(TYPE* object, METHOD method, const char* name)
+    {
+        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
+    }
+};
+
+class hknpWorld;
+class hknpSolverData;
+
+// src: RTTI (class name)
+class __single_inheritance hknpBSWorld;
+
+typedef hkSignal2<hknpWorld*, hknpSolverData*> SignalType;
+typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, hknpSolverData*);
+
+template SignalType::Slot* SignalType::hkSignal2_subscribe<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
+}   // namespace f4m_141d76320
+
+// @f4 0x141d763a0
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::subscribe<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo    hksignalslots.hxx:97
+namespace f4m_141d763b0 {
+// hkSignal3_subscribe: subscribes a member function of a hknpBSWorld to a Havok three-argument signal: a new member
+// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
+// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
+// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
+template <typename T>
+class hkThreadLocalData
+{
+public:
+    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
+
+    unsigned long m_slotID;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+class hkMemoryRouter
+{
+public:
+    static inline hkMemoryRouter& getInstance();
+    inline hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
+    hkMemoryAllocator* m_heap;
+};
+
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *hkMemoryRouter_s_memoryRouter.getData();
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
+    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
+    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
+    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
+
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
+    {
+        // Replaces the head of the list with this slot, keeping the list's flag bits.
+        slots.setPtr(this);
+    }
+    __forceinline virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the three-argument signal)
+template <typename P0, typename P1, typename P2>
+struct hkSignal3 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        template <typename TYPE>
+        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
+        virtual ~Slot() {}
+        virtual void call(P0 p0, P1 p1, P2 p2) = 0;
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
+
+        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
+
+        virtual void call(P0 p0, P1 p1, P2 p2) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1, p2); }
+
+        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
+        {
+            const bool sizeMatch = methodLength == sizeof(METHOD);
+            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
+            return sizeMatch && addrMatch;
+        }
+
+        METHOD m_method;
+    };
+
+    // Connects a member method to this signal (the SDK's subscribe).
+    template <typename TYPE, typename METHOD>
+    Slot* hkSignal3_subscribe(TYPE* object, METHOD method, const char* name)
+    {
+        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
+    }
+};
+
+class hknpWorld;
+class hknpConstraintCinfo;
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkHandle.h
+template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
+struct hkHandle
+{
+    TYPE m_value;
+};
+
+struct hknpConstraintIdDiscriminant;
+typedef hkHandle<unsigned int, 0x7FFFFFFF, hknpConstraintIdDiscriminant> hknpConstraintId;
+
+// src: RTTI (class name)
+class __single_inheritance hknpBSWorld;
+
+typedef hkSignal3<hknpWorld*, const hknpConstraintCinfo*, hknpConstraintId> SignalType;
+typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, const hknpConstraintCinfo*, hknpConstraintId);
+
+template SignalType::Slot* SignalType::hkSignal3_subscribe<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
+}   // namespace f4m_141d763b0
+
+// @f4 0x141d76430
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::subscribe<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintI   hksignalslots.hxx:97
+namespace f4m_141d76440 {
+// src: PDB 1.10.155 - hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::subscribe<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>)>
+// Registers: rcx = signal, rdx = observer, r8 = method, r9 = debug name (unused).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
+
+extern const unsigned char DAT_142c86ac8[]; // hkSlot::`vftable'
+extern const unsigned char DAT_142e3de10[]; // member slot `vftable'
+extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s_memoryRouter.m_slotID
+
+struct AllocatorVtable
+{
+    void* reserved;
+    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+};
+
+struct Allocator
+{
+    AllocatorVtable* vtable;
+};
+
+struct SignalSlot
+{
+    const unsigned char* vftable;
+    unsigned __int64 next;
+    void* observer;
+    const void* method;
+};
+
+struct Signal
+{
+    unsigned __int64 slots;
+};
+
+void* hkSignal2_subscribe_3(Signal* signal, void* observer, const void* method, const char* name)
+{
+    (void)name;
+    void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Allocator* allocator = (Allocator*)router[11];
+    void* memory = allocator->vtable->allocate(allocator, 32);
+    SignalSlot* slot = (SignalSlot*)memory;
+    if (slot != nullptr)
+    {
+        slot->vftable = DAT_142c86ac8;
+        slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
+        slot->observer = observer;
+        SignalSlot*& slotRef = slot;
+        unsigned int flags = (unsigned int)signal->slots & 3;
+        signal->slots = flags | (unsigned __int64)slotRef;
+        slot->method = method;
+        slot->vftable = DAT_142e3de10;
+        return slot;
+    }
+    return nullptr;
+}
+}   // namespace f4m_141d76440
+
+// @f4 0x141d764c0
+// hkSignal2<hknpWorld *,hknpBodyId>::subscribe<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>   hksignalslots.hxx:97
+namespace f4m_141d764d0 {
+// hkSignal2_subscribe_2: subscribes a member function of a hknpBSWorld to a Havok two-argument signal: a new member
+// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
+// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
+// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
+template <typename T>
+class hkThreadLocalData
+{
+public:
+    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
+
+    unsigned long m_slotID;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+class hkMemoryRouter
+{
+public:
+    static inline hkMemoryRouter& getInstance();
+    inline hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
+    hkMemoryAllocator* m_heap;
+};
+
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *hkMemoryRouter_s_memoryRouter.getData();
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
+    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
+    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
+    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
+
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
+    {
+        // Replaces the head of the list with this slot, keeping the list's flag bits.
+        slots.setPtr(this);
+    }
+    __forceinline virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        template <typename TYPE>
+        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
+        virtual ~Slot() {}
+        virtual void call(P0 p0, P1 p1) = 0;
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
+
+        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
+
+        virtual void call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
+        {
+            const bool sizeMatch = methodLength == sizeof(METHOD);
+            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
+            return sizeMatch && addrMatch;
+        }
+
+        METHOD m_method;
+    };
+
+    // Connects a member method to this signal (the SDK's subscribe).
+    template <typename TYPE, typename METHOD>
+    Slot* hkSignal2_subscribe_2(TYPE* object, METHOD method, const char* name)
+    {
+        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
+    }
+};
+
+class hknpWorld;
+// src: RTTI (type name); a private stand-in, its contents are not used here
+struct hknpBodyId
+{
+    uint32_t unknown000;
+};
+
+// src: RTTI (class name)
+class __single_inheritance hknpBSWorld;
+
+typedef hkSignal2<hknpWorld*, hknpBodyId> SignalType;
+typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, hknpBodyId);
+
+template SignalType::Slot* SignalType::hkSignal2_subscribe_2<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
+}   // namespace f4m_141d764d0
+
 // @f4 0x141d76550
 // BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>::BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>   bsautolock.h:104
 namespace f4m_141d76560 {
@@ -783,6 +1555,383 @@ FUN_141d76da0_Data* DeferredPhysicsWorld_Command_ctor_6(FUN_141d76da0_Data* obje
     return object;
 }
 }   // namespace f4m_141d76da0
+
+// @f4 0x141d76df0
+// hkSignal2<hknpWorld *,hknpBodyManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>   hksignalslots.hxx:39
+namespace f4m_141d76e00 {
+// src: PC_PDB_2019 0x141d76e00 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t DAT_142c86ac8[];
+extern uint8_t DAT_142e3dcf0[];
+
+uint64_t hkSignal2_GlobalSlot_ctor(uint8_t* a0, uint8_t* a1, uint64_t a2)
+{
+    *(uint64_t*)(a0) = (uint64_t)DAT_142c86ac8;
+    *(uint64_t*)(a0 + 0x8) = (*(uint64_t*)(a1) & 0xfffffffffffffffcull);
+    ((uint64_t*)(a0 + 0x10))[0] = (uint64_t)0;
+    *(uint64_t*)(a1) = ((uint64_t)(*(uint32_t*)(a1) & 3) | (uint64_t)a0);
+    *(uint64_t*)(a0 + 0x18) = a2;
+    *(uint64_t*)(a0) = (uint64_t)DAT_142e3dcf0;
+    return (uint64_t)a0;
+}
+}   // namespace f4m_141d76e00
+
+// @f4 0x141d76e30
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>   hksignalslots.hxx:39
+namespace f4m_141d76e40 {
+// src: PC_PDB_2019 0x141d76e40 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t DAT_142c86ac8[];
+extern uint8_t DAT_142e3dd70[];
+
+uint64_t hkSignal2_GlobalSlot_ctor_2(uint8_t* a0, uint8_t* a1, uint64_t a2)
+{
+    *(uint64_t*)(a0) = (uint64_t)DAT_142c86ac8;
+    *(uint64_t*)(a0 + 0x8) = (*(uint64_t*)(a1) & 0xfffffffffffffffcull);
+    ((uint64_t*)(a0 + 0x10))[0] = (uint64_t)0;
+    *(uint64_t*)(a1) = ((uint64_t)(*(uint32_t*)(a1) & 3) | (uint64_t)a0);
+    *(uint64_t*)(a0 + 0x18) = a2;
+    *(uint64_t*)(a0) = (uint64_t)DAT_142e3dd70;
+    return (uint64_t)a0;
+}
+}   // namespace f4m_141d76e40
+
+// @f4 0x141d76e70
+// hkSignal2<hknpWorld *,hknpMotionManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>   hksignalslots.hxx:39
+namespace f4m_141d76e80 {
+class hknpWorld;
+class hknpMotionManager;
+
+// A signal keeps a singly linked list of slots; the low two bits of the head pointer are flags.
+struct hkSlot;
+struct hkSignal {
+    hkSlot* slots;
+    uint32_t GetFlags() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(slots)) & 3; }
+    hkSlot* GetFirst() const { return reinterpret_cast<hkSlot*>(reinterpret_cast<uintptr_t>(slots) & ~static_cast<uintptr_t>(3)); }
+};
+
+// src: RTTI
+struct hkSlot {
+    hkSlot(hkSignal* signal) : next(signal->GetFirst()) {
+        void** slot = &object;
+        *slot = 0;
+        signal->slots = reinterpret_cast<hkSlot*>(reinterpret_cast<uintptr_t>(this) | signal->GetFlags());
+    }
+
+    virtual void Unk00();
+    virtual void Unk01() = 0;
+
+    hkSlot* next;  // +0x08
+    void* object;  // +0x10
+};
+
+// src: RTTI
+template <class P1, class P2>
+struct hkSignal2 : hkSignal {
+    template <class F>
+    struct GlobalSlot : hkSlot {
+        GlobalSlot(hkSignal2* signal, F function);
+
+        virtual void Unk00();
+        virtual void Unk01();
+        virtual void Unk02();
+
+        F function;  // +0x18
+    };
+};
+
+// src: RTTI (hkSignal2<hknpWorld*, hknpMotionManager*>::GlobalSlot vtable)
+template <>
+template <>
+hkSignal2<hknpWorld*, hknpMotionManager*>::GlobalSlot<void (*)(hknpWorld*, hknpMotionManager*)>::GlobalSlot(
+    hkSignal2* signal, void (*callback)(hknpWorld*, hknpMotionManager*))
+    : hkSlot(signal), function(callback) {}
+}   // namespace f4m_141d76e80
+
+// @f4 0x141d76eb0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpB   hksignalslots.hxx:55
+namespace f4m_141d76ec0 {
+// src: RTTI (??_7hkSlot@@6B@ at DAT_142c86ac8, and the MemberSlot vtable at DAT_142e3de30: MemberSlot of bhkTrapListener).
+extern const void* const DAT_142c86ac8;
+extern const void* const DAT_142e3de30;
+
+// hkSignal: the head of its slot list; the pointer's two low bits are flags kept by the signal.
+struct HavokSignalHead
+{
+	uintptr_t m_slots;  // 00
+};
+
+// The subscribed object pointer, assigned as a value.
+struct SlotObject
+{
+	void* m_pointer;
+
+	SlotObject& operator=(void* a_pointer) { m_pointer = a_pointer; return *this; }
+};
+
+// hkSlot: a link in a signal's slot list (vtable, next slot with the list's flag bits cleared, the subscribed object).
+struct HavokSlot
+{
+	const void* const* m_vtable;  // 00
+	uintptr_t m_next;             // 08
+	SlotObject m_object;          // 10
+};
+
+// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
+class bhkTrapListener
+{
+};
+
+// MemberSlot<bhkTrapListener, method, signal>: the slot with the subscriber's method.
+struct MemberSlot_141d76ec0 : HavokSlot
+{
+	typedef void (bhkTrapListener::*Method)();
+	Method m_method;              // 18
+
+	MemberSlot_141d76ec0* hkSignal2_MemberSlot_ctor(HavokSignalHead* a_signal, void* a_object, Method a_method);
+};
+
+// The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
+// object and its method, then installs the MemberSlot vtable.
+MemberSlot_141d76ec0* MemberSlot_141d76ec0::hkSignal2_MemberSlot_ctor(HavokSignalHead* a_signal, void* a_object, Method a_method)
+{
+	m_vtable = &DAT_142c86ac8;
+	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = a_object;
+	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
+	m_method = a_method;
+	m_vtable = &DAT_142e3de30;
+	return this;
+}
+}   // namespace f4m_141d76ec0
+
+// @f4 0x141d76ef0
+// hkSignal2<hknpWorld *,hknpSolverData *>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolve   hksignalslots.hxx:55
+namespace f4m_141d76f00 {
+// src: RTTI (??_7hkSlot@@6B@ at DAT_142c86ac8, and the MemberSlot vtable at DAT_142e3dd90: MemberSlot of hknpBSWorld).
+extern const void* const DAT_142c86ac8;
+extern const void* const DAT_142e3dd90;
+
+// hkSignal: the head of its slot list; the pointer's two low bits are flags kept by the signal.
+struct HavokSignalHead
+{
+	uintptr_t m_slots;  // 00
+};
+
+// The subscribed object pointer, assigned as a value.
+struct SlotObject
+{
+	void* m_pointer;
+
+	SlotObject& operator=(void* a_pointer) { m_pointer = a_pointer; return *this; }
+};
+
+// hkSlot: a link in a signal's slot list (vtable, next slot with the list's flag bits cleared, the subscribed object).
+struct HavokSlot
+{
+	const void* const* m_vtable;  // 00
+	uintptr_t m_next;             // 08
+	SlotObject m_object;          // 10
+};
+
+// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
+class hknpBSWorld
+{
+};
+
+// MemberSlot<hknpBSWorld, method, signal>: the slot with the subscriber's method.
+struct MemberSlot_141d76f00 : HavokSlot
+{
+	typedef void (hknpBSWorld::*Method)();
+	Method m_method;              // 18
+
+	MemberSlot_141d76f00* hkSignal2_MemberSlot_ctor_2(HavokSignalHead* a_signal, void* a_object, Method a_method);
+};
+
+// The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
+// object and its method, then installs the MemberSlot vtable.
+MemberSlot_141d76f00* MemberSlot_141d76f00::hkSignal2_MemberSlot_ctor_2(HavokSignalHead* a_signal, void* a_object, Method a_method)
+{
+	m_vtable = &DAT_142c86ac8;
+	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = a_object;
+	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
+	m_method = a_method;
+	m_vtable = &DAT_142e3dd90;
+	return this;
+}
+}   // namespace f4m_141d76f00
+
+// @f4 0x141d76f30
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo   hksignalslots.hxx:55
+namespace f4m_141d76f40 {
+// src: RTTI (??_7hkSlot@@6B@ at DAT_142c86ac8, and the MemberSlot vtable at DAT_142e3ddf0: MemberSlot of hknpBSWorld).
+extern const void* const DAT_142c86ac8;
+extern const void* const DAT_142e3ddf0;
+
+// hkSignal: the head of its slot list; the pointer's two low bits are flags kept by the signal.
+struct HavokSignalHead
+{
+	uintptr_t m_slots;  // 00
+};
+
+// The subscribed object pointer, assigned as a value.
+struct SlotObject
+{
+	void* m_pointer;
+
+	SlotObject& operator=(void* a_pointer) { m_pointer = a_pointer; return *this; }
+};
+
+// hkSlot: a link in a signal's slot list (vtable, next slot with the list's flag bits cleared, the subscribed object).
+struct HavokSlot
+{
+	const void* const* m_vtable;  // 00
+	uintptr_t m_next;             // 08
+	SlotObject m_object;          // 10
+};
+
+// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
+class hknpBSWorld
+{
+};
+
+// MemberSlot<hknpBSWorld, method, signal>: the slot with the subscriber's method.
+struct MemberSlot_141d76f40 : HavokSlot
+{
+	typedef void (hknpBSWorld::*Method)();
+	Method m_method;              // 18
+
+	MemberSlot_141d76f40* hkSignal3_MemberSlot_ctor(HavokSignalHead* a_signal, void* a_object, Method a_method);
+};
+
+// The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
+// object and its method, then installs the MemberSlot vtable.
+MemberSlot_141d76f40* MemberSlot_141d76f40::hkSignal3_MemberSlot_ctor(HavokSignalHead* a_signal, void* a_object, Method a_method)
+{
+	m_vtable = &DAT_142c86ac8;
+	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = a_object;
+	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
+	m_method = a_method;
+	m_vtable = &DAT_142e3ddf0;
+	return this;
+}
+}   // namespace f4m_141d76f40
+
+// @f4 0x141d76f70
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraint   hksignalslots.hxx:55
+namespace f4m_141d76f80 {
+// src: RTTI (??_7hkSlot@@6B@ at DAT_142c86ac8, and the MemberSlot vtable at DAT_142e3de10: MemberSlot of hknpBSWorld).
+extern const void* const DAT_142c86ac8;
+extern const void* const DAT_142e3de10;
+
+// hkSignal: the head of its slot list; the pointer's two low bits are flags kept by the signal.
+struct HavokSignalHead
+{
+	uintptr_t m_slots;  // 00
+};
+
+// The subscribed object pointer, assigned as a value.
+struct SlotObject
+{
+	void* m_pointer;
+
+	SlotObject& operator=(void* a_pointer) { m_pointer = a_pointer; return *this; }
+};
+
+// hkSlot: a link in a signal's slot list (vtable, next slot with the list's flag bits cleared, the subscribed object).
+struct HavokSlot
+{
+	const void* const* m_vtable;  // 00
+	uintptr_t m_next;             // 08
+	SlotObject m_object;          // 10
+};
+
+// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
+class hknpBSWorld
+{
+};
+
+// MemberSlot<hknpBSWorld, method, signal>: the slot with the subscriber's method.
+struct MemberSlot_141d76f80 : HavokSlot
+{
+	typedef void (hknpBSWorld::*Method)();
+	Method m_method;              // 18
+
+	MemberSlot_141d76f80* hkSignal2_MemberSlot_ctor_3(HavokSignalHead* a_signal, void* a_object, Method a_method);
+};
+
+// The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
+// object and its method, then installs the MemberSlot vtable.
+MemberSlot_141d76f80* MemberSlot_141d76f80::hkSignal2_MemberSlot_ctor_3(HavokSignalHead* a_signal, void* a_object, Method a_method)
+{
+	m_vtable = &DAT_142c86ac8;
+	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = a_object;
+	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
+	m_method = a_method;
+	m_vtable = &DAT_142e3de10;
+	return this;
+}
+}   // namespace f4m_141d76f80
+
+// @f4 0x141d76fb0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>   hksignalslots.hxx:55
+namespace f4m_141d76fc0 {
+// src: RTTI (??_7hkSlot@@6B@ at DAT_142c86ac8, and the MemberSlot vtable at DAT_142e3ddb0: MemberSlot of hknpBSWorld).
+extern const void* const DAT_142c86ac8;
+extern const void* const DAT_142e3ddb0;
+
+// hkSignal: the head of its slot list; the pointer's two low bits are flags kept by the signal.
+struct HavokSignalHead
+{
+	uintptr_t m_slots;  // 00
+};
+
+// The subscribed object pointer, assigned as a value.
+struct SlotObject
+{
+	void* m_pointer;
+
+	SlotObject& operator=(void* a_pointer) { m_pointer = a_pointer; return *this; }
+};
+
+// hkSlot: a link in a signal's slot list (vtable, next slot with the list's flag bits cleared, the subscribed object).
+struct HavokSlot
+{
+	const void* const* m_vtable;  // 00
+	uintptr_t m_next;             // 08
+	SlotObject m_object;          // 10
+};
+
+// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
+class hknpBSWorld
+{
+};
+
+// MemberSlot<hknpBSWorld, method, signal>: the slot with the subscriber's method.
+struct MemberSlot_141d76fc0 : HavokSlot
+{
+	typedef void (hknpBSWorld::*Method)();
+	Method m_method;              // 18
+
+	MemberSlot_141d76fc0* hkSignal2_MemberSlot_ctor_4(HavokSignalHead* a_signal, void* a_object, Method a_method);
+};
+
+// The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
+// object and its method, then installs the MemberSlot vtable.
+MemberSlot_141d76fc0* MemberSlot_141d76fc0::hkSignal2_MemberSlot_ctor_4(HavokSignalHead* a_signal, void* a_object, Method a_method)
+{
+	m_vtable = &DAT_142c86ac8;
+	m_next = a_signal->m_slots & ~static_cast<uintptr_t>(3);
+	m_object = a_object;
+	a_signal->m_slots = reinterpret_cast<uintptr_t>(this) | (static_cast<uint32_t>(a_signal->m_slots) & 3);
+	m_method = a_method;
+	m_vtable = &DAT_142e3ddb0;
+	return this;
+}
+}   // namespace f4m_141d76fc0
 
 // @f4 0x141d76ff0
 // BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block,4096,0>::PtrMultiProdCons<hkBlockStreamBase::Block,4096,0>   bstlocklessqueue.h:193
@@ -1658,6 +2807,702 @@ void hkRefPtr_dtor_3(SharedObject** slot)
 }
 }   // namespace f4m_141d786a0
 
+// @f4 0x141d78b50
+// hkSignal2<hknpWorld *,hknpBodyManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>::operator new   hksignalslots.hxx:37
+namespace f4m_141d78b60 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_GlobalSlot_op_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78b60
+
+// @f4 0x141d78b80
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>::operator new   hksignalslots.hxx:37
+namespace f4m_141d78b90 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_GlobalSlot_op_new_2()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78b90
+
+// @f4 0x141d78bb0
+// hkSignal2<hknpWorld *,hknpMotionManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>::operator new   hksignalslots.hxx:37
+namespace f4m_141d78bc0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_GlobalSlot_op_new_3()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78bc0
+
+// @f4 0x141d78be0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>::operator new   hksignalslots.hxx:51
+namespace f4m_141d78bf0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_MemberSlot_op_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78bf0
+
+// @f4 0x141d78c10
+// hkSignal2<hknpWorld *,hknpSolverData *>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>::operator new   hksignalslots.hxx:51
+namespace f4m_141d78c20 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_MemberSlot_op_new_2()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78c20
+
+// @f4 0x141d78c40
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo   hksignalslots.hxx:51
+namespace f4m_141d78c50 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal3_MemberSlot_op_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78c50
+
+// @f4 0x141d78c70
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraint   hksignalslots.hxx:51
+namespace f4m_141d78c80 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_MemberSlot_op_new_3()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78c80
+
+// @f4 0x141d78ca0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>::operator new   hksignalslots.hxx:51
+namespace f4m_141d78cb0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal2_MemberSlot_op_new_4()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace f4m_141d78cb0
+
 // @f4 0x141d78ce0
 // hclSimpleWindAction::operator new   hclsimplewindaction.h:24
 namespace f4m_141d78cf0 {
@@ -2373,6 +4218,1086 @@ void DeferredPhysicsWorld_Command_op_delete(void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, true);
 }
 }   // namespace f4m_141d78eb0
+
+// @f4 0x141d78ee0
+// hkSignal2<hknpWorld *,hknpBodyManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>::operator delete   hksignalslots.hxx:37
+namespace f4m_141d78ef0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_GlobalSlot_op_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d78ef0
+
+// @f4 0x141d78f20
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>::operator delete   hksignalslots.hxx:37
+namespace f4m_141d78f30 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_GlobalSlot_op_delete_2(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d78f30
+
+// @f4 0x141d78f60
+// hkSignal2<hknpWorld *,hknpMotionManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>::operator delete   hksignalslots.hxx:37
+namespace f4m_141d78f70 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_GlobalSlot_op_delete_3(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d78f70
+
+// @f4 0x141d78fa0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>::operator delete   hksignalslots.hxx:51
+namespace f4m_141d78fb0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_MemberSlot_op_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d78fb0
+
+// @f4 0x141d78fe0
+// hkSignal2<hknpWorld *,hknpSolverData *>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>::operator delete   hksignalslots.hxx:51
+namespace f4m_141d78ff0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_MemberSlot_op_delete_2(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d78ff0
+
+// @f4 0x141d79020
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo   hksignalslots.hxx:51
+namespace f4m_141d79030 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal3_MemberSlot_op_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d79030
+
+// @f4 0x141d79060
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraint   hksignalslots.hxx:51
+namespace f4m_141d79070 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_MemberSlot_op_delete_3(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d79070
+
+// @f4 0x141d790a0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>::operator delete   hksignalslots.hxx:51
+namespace f4m_141d790b0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_MemberSlot_op_delete_4(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x20);
+    }
+}
+}   // namespace f4m_141d790b0
+
+// @f4 0x141d790f0
+// hkSignal2<hknpWorld *,hknpBodyManager *>::Slot::operator delete   hksignalslots.hxx:19
+namespace f4m_141d79100 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_Slot_op_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace f4m_141d79100
+
+// @f4 0x141d79130
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::Slot::operator delete   hksignalslots.hxx:19
+namespace f4m_141d79140 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_Slot_op_delete_2(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace f4m_141d79140
+
+// @f4 0x141d79170
+// hkSignal2<hknpWorld *,hknpMotionManager *>::Slot::operator delete   hksignalslots.hxx:19
+namespace f4m_141d79180 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal2_Slot_op_delete_3(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace f4m_141d79180
+
+// @f4 0x141d791b0
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::Slot::operator delete   hksignalslots.hxx:19
+namespace f4m_141d791c0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkSignal3_Slot_op_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace f4m_141d791c0
 
 // @f4 0x141d791f0
 // bhkWorld::operator delete   bhkworld.h:334
@@ -4958,6 +7883,380 @@ void Array::hkArrayBase_clearAndDeallocate(Allocator& allocator)
 }
 }   // namespace f4m_141d7ca90
 
+// @f4 0x141d7cb30
+// hkSignal1<hknpBodyQualityId>::_fire   hksignalslots.hxx:124
+namespace f4m_141d7cb40 {
+struct Arg_141d7cb40 { uint8_t v; };
+
+struct SignalSlot_141d7cb40 {
+    union {
+        uintptr_t next;
+        uint8_t flags;
+    };
+
+    virtual ~SignalSlot_141d7cb40() {}
+    virtual void pad1() = 0;
+    virtual void Call(Arg_141d7cb40 arg) = 0;
+};
+
+struct Signal_141d7cb40 {
+    uintptr_t slots;
+
+    void Fire(Arg_141d7cb40 arg);
+};
+
+// Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
+// src: PC_PDB_2019 0x141d7cb40
+void Signal_141d7cb40::Fire(Arg_141d7cb40 arg) {
+    slots &= ~2ull;
+    slots |= 1ull;
+    uintptr_t* prev = &slots;
+    SignalSlot_141d7cb40* cur = reinterpret_cast<SignalSlot_141d7cb40*>(slots & ~3ull);
+    while (cur) {
+        SignalSlot_141d7cb40* next = reinterpret_cast<SignalSlot_141d7cb40*>(cur->next & ~3ull);
+        if (cur->flags & 3) {
+            delete cur;
+            *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
+        } else {
+            cur->Call(arg);
+            if (cur->flags & 3) {
+                delete cur;
+                *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
+            } else {
+                prev = &cur->next;
+            }
+        }
+        cur = next;
+    }
+    slots &= ~3ull;
+}
+}   // namespace f4m_141d7cb40
+
+// @f4 0x141d7d150
+// hkSignal2<hknpWorld *,hknpBodyManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>::call   hksignalslots.hxx:40
+namespace f4m_141d7d160 {
+struct Callback_141d7d160 {
+    void* unk00;   // 00
+    void* unk08;   // 08
+    void* unk10;   // 10
+    void* (*function)(void* a, void* b);  // 18
+};
+
+// src: reasoned; calls the stored function with the two arguments. Name unknown.
+void* hkSignal2_GlobalSlot_call(const Callback_141d7d160* callback, void* a, void* b)
+{
+    return callback->function(a, b);
+}
+}   // namespace f4m_141d7d160
+
+// @f4 0x141d7d160
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>::call   hksignalslots.hxx:40
+namespace f4m_141d7d170 {
+struct Callback_141d7d170 {
+    void* unk00;   // 00
+    void* unk08;   // 08
+    void* unk10;   // 10
+    void* (*function)(void* a, void* b);  // 18
+};
+
+// src: reasoned; calls the stored function with the two arguments (a second callback type). Name unknown.
+void* hkSignal2_GlobalSlot_call_2(const Callback_141d7d170* callback, void* a, void* b)
+{
+    return callback->function(a, b);
+}
+}   // namespace f4m_141d7d170
+
+// @f4 0x141d7d170
+// hkSignal2<hknpWorld *,hknpMotionManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>::call   hksignalslots.hxx:40
+namespace f4m_141d7d180 {
+// Reasoned: a stored callback (function pointer at 0x18).
+struct FUN_141d7d180_Callback
+{
+    uint8_t unk00[0x18];
+    void* (*function)(void* a, void* b); // 0x18
+
+    void* hkSignal2_GlobalSlot_call_3(void* a, void* b) const;
+};
+
+void* FUN_141d7d180_Callback::hkSignal2_GlobalSlot_call_3(void* a, void* b) const
+{
+    return function(a, b);
+}
+}   // namespace f4m_141d7d180
+
+// @f4 0x141d7d180
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>::call   hksignalslots.hxx:58
+namespace f4m_141d7d190 {
+// hkSignal2_MemberSlot_call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
+// method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h); private stand-ins of
+// those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
+// this slot's vtable.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        virtual ~Slot() {}
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        // call: calls the subscribed method on the subscribed object.
+        void hkSignal2_MemberSlot_call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        METHOD m_method;
+    };
+};
+
+// src: RTTI (type names, from the slot vtable of this signal)
+class hknpWorld;  // src: RTTI
+
+// src: RTTI (type name); a private stand-in, its contents are not used here
+struct hknpBodyId
+{
+    uint32_t unknown000;
+};
+
+class __single_inheritance bhkTrapListener;  // src: RTTI
+
+template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<bhkTrapListener, void (bhkTrapListener::*)(hknpWorld*, hknpBodyId)>::hkSignal2_MemberSlot_call(hknpWorld* p0, hknpBodyId p1);
+}   // namespace f4m_141d7d190
+
+// @f4 0x141d7d1a0
+// hkSignal2<hknpWorld *,hknpSolverData *>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>::call   hksignalslots.hxx:58
+namespace f4m_141d7d1b0 {
+struct Object_141d7d1b0
+{
+    void hkSignal2_MemberSlot_call_2();
+
+    uint8_t unk00[0x10];
+    void* context; // 0x10
+    void (*callback)(void* context); // 0x18
+};
+
+// Calls the callback with the context.
+void Object_141d7d1b0::hkSignal2_MemberSlot_call_2()
+{
+    callback(context);
+}
+}   // namespace f4m_141d7d1b0
+
+// @f4 0x141d7d1b0
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo   hksignalslots.hxx:58
+namespace f4m_141d7d1c0 {
+class hknpWorld;
+class hknpConstraintCinfo;
+struct hknpConstraintIdDiscriminant;
+
+// Typed integer handle (hkHandle<hkUint32, 0x7fffffff, Discriminant>).
+template <class T, T InvalidValue, class Discriminant>
+struct hkHandle
+{
+    T m_value;
+};
+
+typedef hkHandle<uint32_t, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
+
+// The Bethesda physics world that listens to constraint signals.
+class hknpBSWorld
+{
+public:
+    uint8_t data[8];
+};
+
+// A signal slot that calls a member function on an object (hkSignal3::MemberSlot).
+struct ConstraintMemberSlot
+{
+    typedef void (hknpBSWorld::*Method)(hknpWorld*, const hknpConstraintCinfo*, hknpConstraintId);
+
+    void* vtable;
+    void* next;           // 0x08
+    hknpBSWorld* object;  // 0x10
+    Method method;        // 0x18
+
+    void hkSignal3_MemberSlot_call(hknpWorld* world, const hknpConstraintCinfo* cinfo, hknpConstraintId id);
+};
+
+// Forwards the signal to the bound member function.
+void ConstraintMemberSlot::hkSignal3_MemberSlot_call(hknpWorld* world, const hknpConstraintCinfo* cinfo, hknpConstraintId id)
+{
+    (object->*method)(world, cinfo, id);
+}
+}   // namespace f4m_141d7d1c0
+
+// @f4 0x141d7d1d0
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraint   hksignalslots.hxx:58
+namespace f4m_141d7d1e0 {
+// hkSignal2_MemberSlot_call_3: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
+// method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h); private stand-ins of
+// those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
+// this slot's vtable.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        virtual ~Slot() {}
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        // call: calls the subscribed method on the subscribed object.
+        void hkSignal2_MemberSlot_call_3(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        METHOD m_method;
+    };
+};
+
+// src: RTTI (type names, from the slot vtable of this signal)
+class hknpWorld;  // src: RTTI
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkHandle.h
+template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
+struct hkHandle
+{
+    TYPE m_value;
+};
+
+struct hknpConstraintIdDiscriminant;  // src: RTTI
+typedef hkHandle<unsigned int, 0x7FFFFFFF, hknpConstraintIdDiscriminant> hknpConstraintId;
+
+class __single_inheritance hknpBSWorld;  // src: RTTI
+
+template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld*, hknpConstraintId)>::hkSignal2_MemberSlot_call_3(hknpWorld* p0, hknpConstraintId p1);
+}   // namespace f4m_141d7d1e0
+
+// @f4 0x141d7d1f0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>::call   hksignalslots.hxx:58
+namespace f4m_141d7d200 {
+// hkSignal2_MemberSlot_call_4: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
+// method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h); private stand-ins of
+// those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
+// this slot's vtable.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        virtual ~Slot() {}
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        // call: calls the subscribed method on the subscribed object.
+        void hkSignal2_MemberSlot_call_4(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        METHOD m_method;
+    };
+};
+
+// src: RTTI (type names, from the slot vtable of this signal)
+class hknpWorld;  // src: RTTI
+
+// src: RTTI (type name); a private stand-in, its contents are not used here
+struct hknpBodyId
+{
+    uint32_t unknown000;
+};
+
+class __single_inheritance hknpBSWorld;  // src: RTTI
+
+template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld*, hknpBodyId)>::hkSignal2_MemberSlot_call_4(hknpWorld* p0, hknpBodyId p1);
+}   // namespace f4m_141d7d200
+
 // @f4 0x141d7d260
 // hkTaskGraph::clear   hktaskgraph.inl:48
 namespace f4m_141d7d270 {
@@ -5160,6 +8459,142 @@ int hclClothInstance_getCurrentState(const UnknownRecord* record)
     return record->unk18;
 }
 }   // namespace f4m_141d7d870
+
+// @f4 0x141d7dae0
+// hkSignal2<hknpWorld *,hknpBodyManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpBodyManager *)>::matchMethod   hksignalslots.hxx:41
+namespace f4m_141d7daf0 {
+int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7daf0
+
+// @f4 0x141d7db00
+// hkSignal2<hknpWorld *,hknpConstraintManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpConstraintManager *)>::matchMethod   hksignalslots.hxx:41
+namespace f4m_141d7db10 {
+int hkSignal2_GlobalSlot_matchMethod_2(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7db10
+
+// @f4 0x141d7db20
+// hkSignal2<hknpWorld *,hknpMotionManager *>::GlobalSlot<void (__cdecl*)(hknpWorld *,hknpMotionManager *)>::matchMethod   hksignalslots.hxx:41
+namespace f4m_141d7db30 {
+int hkSignal2_GlobalSlot_matchMethod_3(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7db30
+
+// @f4 0x141d7db40
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<bhkTrapListener,void (__cdecl bhkTrapListener::*)(hknpWorld *,hknpBodyId)>::matchMethod   hksignalslots.hxx:61
+namespace f4m_141d7db50 {
+int hkSignal2_MemberSlot_matchMethod(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7db50
+
+// @f4 0x141d7db60
+// hkSignal2<hknpWorld *,hknpSolverData *>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpSolverData *)>::matchMethod   hksignalslots.hxx:61
+namespace f4m_141d7db70 {
+int hkSignal2_MemberSlot_matchMethod_2(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7db70
+
+// @f4 0x141d7db80
+// hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpConstraintCinfo   hksignalslots.hxx:61
+namespace f4m_141d7db90 {
+int hkSignal3_MemberSlot_matchMethod(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7db90
+
+// @f4 0x141d7dba0
+// hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraint   hksignalslots.hxx:61
+namespace f4m_141d7dbb0 {
+int hkSignal2_MemberSlot_matchMethod_3(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7dbb0
+
+// @f4 0x141d7dbc0
+// hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpBSWorld,void (__cdecl hknpBSWorld::*)(hknpWorld *,hknpBodyId)>::matchMethod   hksignalslots.hxx:61
+namespace f4m_141d7dbd0 {
+int hkSignal2_MemberSlot_matchMethod_4(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace f4m_141d7dbd0
 
 // @f4 0x141d7dbe0
 // bhkTrapListener::onBodyAddedSignal   bhkworld.h:872

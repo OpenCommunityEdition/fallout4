@@ -1,6 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkVisualDebugger.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpAllShapeViewer;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkbCharacterControlCommand;
+class __declspec(dllexport) hclClothContext;
+class __declspec(dllexport) hkVisualDebugger;
+class __declspec(dllexport) hkbWorld;
+class __declspec(dllexport) hknpProcessContext;
+class __declspec(dllexport) hkProcessContext;
+#endif
 
 #include "bshavok/bhkconvert.h"
 #include "bshavok/hknpallshapeviewer.h"
@@ -39,6 +47,14 @@ class __declspec(dllexport) hknpAllShapeViewer;
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
 template unsigned int BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::Add<BSGeometry *>(BSGeometry *);
@@ -141,6 +157,12 @@ template bool NiPointer<BSFrameLocalGeometry>::operator!=(BSFrameLocalGeometry *
 template bool BSTScatterTableBase<BSTScatterTableTraits<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkMonitorStream *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkMonitorStream *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template BSTTuple<hknpBodyId, unsigned int> & BSTArray<BSTTuple<hknpBodyId, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hclWorld *& hkArrayBase<hclWorld *>::operator[](int);
+template struct EmitConversion<NiPointer<BSFrameLocalGeometry>, BSFrameLocalGeometry *>;
+template struct EmitConversion<hkRefPtr<hclClothContext>, hclClothContext *>;
+template struct EmitConversion<hkRefPtr<hkVisualDebugger>, hkVisualDebugger *>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorContext>, hkbBehaviorContext *>;
+template struct EmitConversion<hkRefPtr<hkbWorld>, hkbWorld *>;
+template struct EmitConversion<hkRefPtr<hknpProcessContext>, hknpProcessContext *>;
 template BSFrameLocalGeometry * NiPointer<BSFrameLocalGeometry>::operator->() const;
 template hclClothContext * hkRefPtr<hclClothContext>::operator->() const;
 template hkVisualDebugger * hkRefPtr<hkVisualDebugger>::operator->() const;

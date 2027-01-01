@@ -634,35 +634,6 @@ uint64_t Pathing_MakePathingLocation_2(uint64_t arg1, uint64_t arg2, uint64_t ar
 }
 }   // namespace f4m_140768620
 
-// @f4 0x140768680
-// Pathing::MakePathingLocation   pathfind.cpp:1757
-namespace f4m_140768690 {
-uint64_t Pathing_GetPathingCell_2(uint64_t, uint64_t, uint64_t);
-uint64_t BSPathingLocation_ctor_2(uint64_t, uint64_t, uint64_t);
-class DispatchInterface140768690_4e {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t Pathing_MakePathingLocation_3(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    uint64_t outputValue1;
-    outputValue1 = 0;
-    Pathing_GetPathingCell_2(arg1, arg4, reinterpret_cast<uintptr_t>(&outputValue1));
-    BSPathingLocation_ctor_2(arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value541 = outputValue1;
-    if (!(value541 == 0)) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue641 != 0)) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value541);
-            reinterpret_cast<DispatchInterface140768690_4e*>(value541)->Invoke(1);
-        }
-    }
-    return arg2;
-}
-}   // namespace f4m_140768690
-
 // @f4 0x1407686f0
 // Pathing::MakePathingLocation   pathfind.cpp:1769
 namespace f4m_140768700 {
@@ -763,35 +734,6 @@ void* Lookup_AndAssign(void* lookupOwner, void* target, void* source, KeySource*
 }
 }   // namespace f4m_1407687a0
 
-// @f4 0x140768850
-// Pathing::MakePathingLocation   pathfind.cpp:1794
-namespace f4m_140768860 {
-uint64_t Pathing_GetPathingCell_3(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t BSPathingLocation_ctor_2(uint64_t, uint64_t, uint64_t);
-class DispatchInterface140768860_5e {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t Pathing_MakePathingLocation_5(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
-{
-    uint64_t outputValue1;
-    outputValue1 = 0;
-    Pathing_GetPathingCell_3(arg1, arg3, arg4, arg5, reinterpret_cast<uintptr_t>(&outputValue1));
-    BSPathingLocation_ctor_2(arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value701 = outputValue1;
-    if (!(value701 == 0)) {
-        const uint32_t atomicValue801 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value701 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue801 != 0)) {
-            const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
-            reinterpret_cast<DispatchInterface140768860_5e*>(value701)->Invoke(1);
-        }
-    }
-    return arg2;
-}
-}   // namespace f4m_140768860
-
 // @f4 0x140768940
 // Pathing::GetPotentialNavMeshInfoForLocation   pathfind.cpp:878
 namespace f4m_140768950 {
@@ -828,49 +770,6 @@ void Pathing_GetPotentialNavMeshInfoForLocation(void*, Arg1* apArg1)
 	NavMeshInfoMap_FindNavMeshInfoForCellKey(r5, v2, v1);
 }
 }   // namespace f4m_140768950
-
-// @f4 0x1407689c0
-// Pathing::GetPotentialNavMeshInfoForLocation   pathfind.cpp:892
-namespace f4m_1407689d0 {
-extern void* tes_f;
-
-void* TES_GetNavMeshInfoMap(void*);
-void NavMeshInfoMap_FindNavMeshInfoForCell(void*, void*);
-
-void Pathing_GetPotentialNavMeshInfoForLocation_2(void*, void* object)
-{
-    NavMeshInfoMap_FindNavMeshInfoForCell(TES_GetNavMeshInfoMap(tes_f), object);
-}
-}   // namespace f4m_1407689d0
-
-// @f4 0x1407689f0
-// Pathing::GetPotentialNavMeshInfoForLocation   pathfind.cpp:917
-namespace f4m_140768a00 {
-extern unsigned __int64 tes_f;
-unsigned __int64 TES_GetNavMeshInfoMap(unsigned __int64);
-void NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned __int64, unsigned __int64, unsigned int);
-
-void Pathing_GetPotentialNavMeshInfoForLocation_3(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	unsigned __int64 r0 = TES_GetNavMeshInfoMap(tes_f);
-	NavMeshInfoMap_FindNavMeshInfoForCellKey(r0, auiArg1, (unsigned int)auiArg2);
-}
-}   // namespace f4m_140768a00
-
-// @f4 0x140768a30
-// Pathing::GetPotentialNavMeshInfoForLocation   pathfind.cpp:904
-namespace f4m_140768a40 {
-extern void* tes_f;
-
-void* TES_GetNavMeshInfoMap(void*);
-uint32_t TESWorldSpace_GetKeyForWorldCoord(void*);
-void NavMeshInfoMap_FindNavMeshInfoForCellKey(void*, void*, uint32_t);
-
-void Pathing_GetPotentialNavMeshInfoForLocation_4(void*, void* object, void* object2)
-{
-    NavMeshInfoMap_FindNavMeshInfoForCellKey(TES_GetNavMeshInfoMap(tes_f), object, TESWorldSpace_GetKeyForWorldCoord(object2));
-}
-}   // namespace f4m_140768a40
 
 // @f4 0x140768a80
 // Pathing::GetPotentialNavMeshInfoForActorLocation   pathfind.cpp:927
@@ -1252,35 +1151,6 @@ bool Pathing_BuildLowStraightLinePath(void* unused, const AD80Point* from, const
     return true;
 }
 }   // namespace f4m_14076ad80
-
-// @f4 0x14076b7a0
-// Pathing::FindTeleportDoorsForLocation   pathfind.cpp:1532
-namespace f4m_14076b7b0 {
-void* TESWorldSpace_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
-void* TESObjectCELL_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
-
-class Obj2 {
-public:
-    uint8_t pad0[0x1a];
-    uint8_t type;
-};
-
-class Handler {
-public:
-    void* Dispatch(Obj2* obj, void* a, float f, uint64_t e);
-};
-
-void* Handler::Dispatch(Obj2* obj, void* a, float f, uint64_t e)
-{
-    if (obj) {
-        if (obj->type == 0x4a) {
-            return TESWorldSpace_FindTeleportDoorsForLocation(obj, a, f, e);
-        }
-        return TESObjectCELL_FindTeleportDoorsForLocation(obj, a, f, e);
-    }
-    return 0;
-}
-}   // namespace f4m_14076b7b0
 
 // @f4 0x14076b880
 // Pathing::GetNavMeshZForLocation   pathfind.cpp:1554
@@ -2215,62 +2085,6 @@ void* ResolveOptionalTaggedFormReferenceAt0(const void*, void* const* fields) {
     return nullptr;
 }
 }   // namespace f4m_14076c860
-
-// @f4 0x14076c870
-// Pathing::MakePathingDoor   pathfind.cpp:2245
-namespace f4m_14076c880 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-struct CreatedObject;
-CreatedObject* PathingDoor_ctor(void* memory, uint32_t id);
-
-struct CreationSource {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t id;
-};
-
-// Creates a 0x78-byte object for source's id; null when out of memory.
-CreatedObject* Pathing_MakePathingDoor(void* unused, const CreationSource* source) {
-    void* memory = GetMemoryManager().Allocate(0x78, 0, false);
-    if (memory) {
-        return PathingDoor_ctor(memory, source->id);
-    }
-    return 0;
-}
-}   // namespace f4m_14076c880
-
-// @f4 0x14076c8d0
-// Pathing::MakePathingDoor   pathfind.cpp:2255
-namespace f4m_14076c8e0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
-extern "C" void PathingDoor_ctor(void* self, uint32_t flags);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-extern "C" void Pathing_MakePathingDoor_2(void* self, uint32_t flags)
-{
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* p = MemoryManager_Allocate(&DAT_1438cc980, 0x78, 0, 0);
-    if (p != nullptr) {
-        PathingDoor_ctor(p, flags);
-    }
-}
-}   // namespace f4m_14076c8e0
 
 // @f4 0x14076c940
 // Pathing::GetPathingDoorFromCollision   pathfind.cpp:2302

@@ -143,26 +143,3 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
   return bChanged;
 }
 }   // namespace f4m_140667e50
-
-// @f4 0x140669830
-// `anonymous namespace'::BlendOutLipFile   bsfacegenanimationdata.cpp:443
-namespace f4m_140669840 {
-// src: PC_PDB_2019 0x140669840
-namespace
-{
-    bool BlendOutLipFile(float afBlendOutTime, float afCurrentTimeAfterBlendOutStarts, float* apModify, unsigned int auiNumValues)
-    {
-        if (afCurrentTimeAfterBlendOutStarts < afBlendOutTime)
-        {
-            float scale = 1.0f - afCurrentTimeAfterBlendOutStarts / afBlendOutTime;
-            for (unsigned int i = 0; i < auiNumValues; i++)
-                apModify[i] *= scale;
-        }
-        else
-        {
-            memset(apModify, 0, auiNumValues * sizeof(float));
-        }
-        return true;
-    }
-}
-}   // namespace f4m_140669840

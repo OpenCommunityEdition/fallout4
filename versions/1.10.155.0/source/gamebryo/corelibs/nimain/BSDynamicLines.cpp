@@ -37,6 +37,10 @@ void *BSDynamicLines::LockDynamicData() {
     return pDynamicData;
 }
 
+void BSDynamicLines::UnlockDynamicData() {
+    DynamicDataAccessSpinLock.Unlock();
+}
+
 void BSDynamicLines::SetDynamicDataSize(unsigned int auiDynamicDataSize) {
     if (auiDynamicDataSize != uiDynamicDataSize) {
         _NiFree(pDynamicData);

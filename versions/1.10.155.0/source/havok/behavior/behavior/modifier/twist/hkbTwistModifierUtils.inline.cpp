@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/modifier/twist/hkbtwistmodifier.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

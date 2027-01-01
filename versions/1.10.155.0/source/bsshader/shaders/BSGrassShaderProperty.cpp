@@ -48,6 +48,8 @@ void BSGrassShaderProperty::PostLinkObject(NiStream &kStream) {
     NiObjectNET::PostLinkObject(kStream);
 }
 
+BSGrassShaderProperty::~BSGrassShaderProperty() {}
+
 int BSGrassShaderProperty::QShader() const {
     return 4;
 }

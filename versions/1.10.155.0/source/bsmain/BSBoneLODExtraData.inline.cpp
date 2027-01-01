@@ -5,9 +5,13 @@ class __declspec(dllexport) BSBoneLODExtraData;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bsmain/bsbonelodextradata.h"
 
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructItems<BSBoneLODTuple const &>(unsigned int, unsigned int, BSBoneLODTuple const &);
+template unsigned int FindFirstGreaterEqualSorted<BSBoneLODTuple, ArrayQuickSortFunctor<BSBoneLODTuple>, BSTArrayHeapAllocator, BSBoneLODTuple>(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> const &, BSBoneLODTuple const &, ArrayQuickSortFunctor<BSBoneLODTuple> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSBoneLODTuple, ArrayQuickSortFunctor<BSBoneLODTuple>, BSTArrayHeapAllocator, BSBoneLODTuple>(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> const &, BSBoneLODTuple const &, ArrayQuickSortFunctor<BSBoneLODTuple> const &, bool &);
+template unsigned int SortedInsert<BSBoneLODTuple, ArrayQuickSortFunctor<BSBoneLODTuple>, BSTArrayHeapAllocator>(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> &, BSBoneLODTuple const &, ArrayQuickSortFunctor<BSBoneLODTuple> const &);
 template unsigned int SortedInsert<BSBoneLODTuple, BSTArrayHeapAllocator>(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> &, BSBoneLODTuple const &);
 template BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSBoneLODTuple>::BSTArrayConstIterator(BSBoneLODTuple const *);
@@ -19,6 +23,7 @@ template bool BSTArrayConstIterator<BSBoneLODTuple>::operator!=(BSTArrayConstIte
 template BSBoneLODTuple & BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSBoneLODTuple & BSTArrayIterator<BSBoneLODTuple>::operator*() const;
 template BSTArrayIterator<BSBoneLODTuple> & BSTArrayIterator<BSBoneLODTuple>::operator++();
+template int ArrayQuickSortFunctor<BSBoneLODTuple>::operator()(BSBoneLODTuple const &, BSBoneLODTuple const &) const;
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

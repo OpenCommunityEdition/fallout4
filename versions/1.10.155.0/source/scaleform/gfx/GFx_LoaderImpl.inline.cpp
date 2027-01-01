@@ -56,6 +56,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::Ptr(Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib> &);
 template Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -114,7 +122,13 @@ template Scaleform::Ptr<Scaleform::GFx::Resource> const & Scaleform::Ptr<Scalefo
 template bool Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator::operator==(Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator const &) const;
 template bool Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator::operator!=(Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator const &) const;
 template unsigned long const & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::GFx::MovieBindProcess>::operator Scaleform::GFx::MovieBindProcess *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::Clipboard>, Scaleform::GFx::Clipboard *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ImagePackParamsBase>, Scaleform::GFx::ImagePackParamsBase *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ImageSource>, Scaleform::Render::ImageSource *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::LoadProcess>, Scaleform::GFx::LoadProcess *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieBindProcess>, Scaleform::GFx::MovieBindProcess *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieImageLoadTask>, Scaleform::GFx::MovieImageLoadTask *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::TextKeyMap>, Scaleform::GFx::TextKeyMap *>;
 template Scaleform::File * Scaleform::Ptr<Scaleform::File>::operator->() const;
 template Scaleform::GFx::ImageFileHandlerRegistry * Scaleform::Ptr<Scaleform::GFx::ImageFileHandlerRegistry>::operator->() const;
 template Scaleform::GFx::LoadProcess * Scaleform::Ptr<Scaleform::GFx::LoadProcess>::operator->() const;
@@ -172,7 +186,7 @@ template void Scaleform::ArrayDataBase<unsigned long, Scaleform::AllocatorGH<uns
 template struct Emit<void (Scaleform::GFx::ResourceLib::BindHandle::*)(Scaleform::GFx::Resource *), &Scaleform::GFx::ResourceLib::BindHandle::ResolveResource>;
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::SetCapacity(void *, unsigned __int64);
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template Scaleform::RefCountBase<Scaleform::Log, 2>::RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Log, 2>::~RefCountBase();
 #endif

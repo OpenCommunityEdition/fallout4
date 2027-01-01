@@ -6,11 +6,9 @@
 "PackageLocation_Compare": "?Compare@PackageLocation@@QEAA_NPEAV1@@Z"
 },
 "4": {
-"??_7TESFollowPackageData@f4m_140723520@@6B@": "??_7TESFollowPackageData@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_1407236f0@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?SaveGame@PackageLocation@f4m_1407236f0@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@PackageLocation@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?SaveGame@TESFollowPackageData@f4m_1407236f0@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESFollowPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESFollowPackageData_ctor_2@f4m_140723520@@YAPEAVTESFollowPackageData@1@PEAV21@H@Z": "??0TESFollowPackageData@@QEAA@UPACK_FOLLOW_DATA@@@Z"
+"?SaveGame@TESFollowPackageData@f4m_1407236f0@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESFollowPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z"
 }
 }

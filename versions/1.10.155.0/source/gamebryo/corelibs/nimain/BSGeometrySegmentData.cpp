@@ -1,4 +1,5 @@
 #include <string.h>
+#include "bscore/bsthashmap.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -87,6 +88,12 @@ void BSGeometrySegmentData::AddSegmentToDrawDataIfEnabled(unsigned int auiArrayI
         for (unsigned int uichildArrayIndex = uistartChildArrayIndex; uichildArrayIndex < uiendChildArrayIndex; ++uichildArrayIndex)
             AddSegmentToDrawDataIfEnabled(uichildArrayIndex);
     }
+}
+
+BSGeometrySegmentFlagData &BSGeometrySegmentFlagData::operator=(const BSGeometrySegmentFlagData &arOther) {
+    BaseBoneName = arOther.BaseBoneName;
+    arOther.SegmentDeltas.CopyTo(SegmentDeltas);
+    return *this;
 }
 
 bool BSGeometrySegmentSharedData::IsValid() const {

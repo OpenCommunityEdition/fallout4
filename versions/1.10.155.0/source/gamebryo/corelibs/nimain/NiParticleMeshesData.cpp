@@ -6,6 +6,10 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+NiParticleMeshesData::~NiParticleMeshesData() {
+    m_spParticleMeshes = 0;
+}
+
 void NiParticleMeshesData::SetMeshAt(unsigned short usIndex, NiAVObject *pkMesh) {
     m_spParticleMeshes->SetAt(usIndex, pkMesh);
 }

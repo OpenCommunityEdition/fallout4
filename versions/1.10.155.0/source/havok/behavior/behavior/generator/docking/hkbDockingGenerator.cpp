@@ -1,5 +1,7 @@
 #include "havok/behavior/behavior/generator/docking/hkbdockinggenerator.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 namespace { extern float HK_INTERVAL_UNINITALIZED; }
@@ -21,6 +23,10 @@ void hkbDockingGenerator::update(const hkbContext &arHkbContext, float afValue) 
 
 int hkbDockingGenerator::getMaxNumChildren(int aiValue) {
     return 1;
+}
+
+hkbNode *hkbDockingGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbDockingGenerator(*this);
 }
 
 bool hkbDockingGenerator::canRecycleOutput() const {

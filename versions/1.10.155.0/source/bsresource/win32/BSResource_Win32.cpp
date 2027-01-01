@@ -20,6 +20,10 @@ CacheDrive *DefaultLocationData::QCacheDrive() const {
 
 namespace BSResource {
 
+void GetCacheDrive(CacheDrive *&arpCacheDrive) {
+    arpCacheDrive = DefaultLocationData::QInstance().QCacheDrive();
+}
+
 unsigned int QPathSeparator() {
     return 92;
 }

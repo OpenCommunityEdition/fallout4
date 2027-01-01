@@ -4,23 +4,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141a85b80
-// hkAlgorithm::quickSort<int,hkVector2Util::`anonymous namespace'::IndexedLess>   hksort.inl:143
-namespace f4m_141a85b90 {
-struct CmpLess
-{
-    void* m_pContext;
-};
-
-void hkAlgorithm_quickSortRecursive(void* pArr, int iLow, int iHigh, CmpLess cmpLess);
-
-void hkAlgorithm_quickSort(void* pArr, int iSize, CmpLess cmpLess)
-{
-    if (iSize > 1)
-        hkAlgorithm_quickSortRecursive(pArr, 0, iSize - 1, cmpLess);
-}
-}   // namespace f4m_141a85b90
-
 // @f4 0x141a85cc0
 // hkVector2Util::`anonymous namespace'::Deque<int>::Deque<int>   hkvector2futil.cpp:39
 namespace f4m_141a85cd0 {

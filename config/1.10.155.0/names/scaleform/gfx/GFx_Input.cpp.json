@@ -25,8 +25,6 @@
 "?GFx_InputEventsQueue_AddMouseButtonEvent@f4m_14220aea0@@YAPEAUObject_14220aea0@1@PEAUOwner_14220aea0@1@HPEAMHE@Z": "?AddMouseButtonEvent@InputEventsQueue@GFx@Scaleform@@QEAAXIAEBV?$Point@M@Render@3@II@Z",
 "?GFx_InputEventsQueue_AddMouseMove@f4m_14220af20@@YAXPEAUContainer_14220af20@1@IPEBUSlot_14220af20@1@@Z": "?AddMouseMove@InputEventsQueue@GFx@Scaleform@@QEAAXIAEBV?$Point@M@Render@3@@Z",
 "?GFx_InputEventsQueue_AddMouseWheel@f4m_14220af60@@YAPEAUObject_14220af60@1@PEAUOwner_14220af60@1@HPEBMH@Z": "?AddMouseWheel@InputEventsQueue@GFx@Scaleform@@QEAAXIAEBV?$Point@M@Render@3@H@Z",
-"?GFx_InputEventsQueue_ctor@f4m_14220ac20@@YAPEAUObject@1@PEAU21@@Z": "??0InputEventsQueue@GFx@Scaleform@@QEAA@XZ",
-"?GFx_MouseState_ResetState@f4m_14220b520@@YAX_J@Z": "?ResetState@MouseState@GFx@Scaleform@@QEAAXXZ",
 "?GFx_MouseState_ctor@f4m_14220ac40@@YAPEAUObject_14220ac40@1@PEAU21@@Z": "??0MouseState@GFx@Scaleform@@QEAA@XZ",
 "?GetEntry@InputEventsQueue@GFx@Scaleform@f4m_14220b260@@QEAAPEBVInputEventsQueueEntry@234@XZ": "?GetEntry@InputEventsQueue@GFx@Scaleform@@QEAAPEBVInputEventsQueueEntry@23@XZ",
 "?Render_Matrix3x4_Identity@f4m_142b1b100@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",

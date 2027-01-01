@@ -1496,37 +1496,6 @@ void Actor_WardPowerModifiedCallback(uint8_t *a1,uint8_t *a2,float a3,float a4,u
 }
 }   // namespace f4m_140df8010
 
-// @f4 0x140df82a0
-// Actor::TelekinesisModifiedCallback   actor_actorvalueowner.cpp:1980
-namespace f4m_140df82b0 {
-class ActorValueInfo;
-class Actor;
-class TESObjectREFR
-{
-private:
-    friend void Actor_TelekinesisModifiedCallback(Actor* actor, const ActorValueInfo& info, float oldValue, float change);
-    static TESObjectREFR* pPlayerRefr;      // the player reference
-};
-class Actor : public TESObjectREFR
-{
-};
-class PlayerCharacter : public Actor
-{
-public:
-    void IncRefCount();
-    void DecRefCount();
-};
-extern NiPointer<PlayerCharacter> pPlayer;
-void PlayerCharacter_SetTelekinesis(PlayerCharacter* player, float newValue);
-
-// Actor value callback: gives the new value to the player character, for the player only.
-void Actor_TelekinesisModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
-{
-    if (actor && actor == TESObjectREFR::pPlayerRefr)
-        PlayerCharacter_SetTelekinesis(pPlayer, oldValue + change);
-}
-}   // namespace f4m_140df82b0
-
 // @f4 0x140df82d0
 // Actor::CombatHealthRegenMultModifiedCallback   actor_actorvalueowner.cpp:1936
 namespace f4m_140df82e0 {

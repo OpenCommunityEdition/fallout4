@@ -1,5 +1,12 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -10,6 +17,7 @@
 
 namespace LocationCleared { namespace { BSTEventSource<Event> &QEventSource(); } }
 namespace LocationLinked { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace LocationCleared {
 
@@ -41,9 +49,40 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace LocationLinked
 
+void BGSLocation::InitializeData() {
+    pParentLoc = 0;
+    pMusicType = 0;
+    pZone = 0;
+    pUnreportedCrimeFaction = 0;
+    hWorldLocMarker = BSUntypedPointerHandle<21, 5>::hNull;
+    hHorseLocMarker = BSUntypedPointerHandle<21, 5>::hNull;
+    fWorldLocRadius = 0.0f;
+    fActorFadeMult = 1.0f;
+    bCleared = false;
+    bEverCleared = false;
+    uiLastChecked = 0;
+}
+
+bool BGSLocation::LoadPartial(TESFile *apFile) {
+    unsigned int uiFormFlags = GetFormFlags();
+    bool bLoad = Load(apFile);
+    SetFormFlagsExact(uiFormFlags);
+    return bLoad;
+}
+
 void QueuedPromoteLocationReferencesTask::Finish() {
     QueuedPromoteReferencesTask::Finish();
     pLocation->FinishLoadingLocation();
+}
+
+void BGSLocation::LoadLocation() {
+    AutoMemContext memContext(MC_GAME_WORLD, true, __FILE__, __LINE__);
+    BSAutoLock<BSSpinLock> autoLock(LocLoadedLock);
+    ++iLoadedCount;
+    if (iLoadedCount == 1)
+        HandleLocationLoad();
+    if (pParentLoc)
+        pParentLoc->LoadLocation();
 }
 
 RefTypeFlagCheckCounter::RefTypeFlagCheckCounter(BGSLocation *apLoc, BGSListForm *apTypeList, BGSLocationRefType *apType,
@@ -78,3 +117,7 @@ void MakeLocPair(const BGSLocation &arLoc1, const BGSLocation &arLoc2, BSTTuple<
 }
 
 }  // namespace
+
+void BGSLocation::RevertStaticData(BGSLoadGameBuffer *apLoadGameBuffer) {
+    KillSDM();
+}

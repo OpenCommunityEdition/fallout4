@@ -18,10 +18,19 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) InteractiveObj
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>::Ptr(Scaleform::AmpMovieObjectDesc &);
 template Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>::Ptr(Scaleform::Ptr<Scaleform::AmpMovieObjectDesc> const &);
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 74>::operator new(unsigned __int64, Scaleform::MemoryHeap *);
 template Scaleform::Ptr<Scaleform::GFx::FontManager> const & Scaleform::Ptr<Scaleform::GFx::FontManager>::operator=(Scaleform::GFx::FontManager &);
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontManagerStates>, Scaleform::GFx::FontManagerStates *>;
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>>::Construct(void *, Scaleform::Ptr<Scaleform::AmpMovieObjectDesc> const &);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>>::Destruct(Scaleform::Ptr<Scaleform::AmpMovieObjectDesc> *);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;

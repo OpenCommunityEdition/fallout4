@@ -1,16 +1,43 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/bstscraphashmap.h"
+#include "bsscript/bsscriptenums.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptutilities.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
 
 extern BSFixedString sNativeFileNameC;
+namespace BSScript { bool TypeAsString(const TypeInfo &, BSFixedString &); }
+
+namespace BSScript { namespace Internal { namespace {
+
+void AddVarToStringTable(WritableStringTable &arStringTable, const BSFixedString &asName, const TypeInfo &akType) {
+    arStringTable.AddToStringTable(asName);
+    BSFixedString kFixedString;
+    TypeAsString(akType, kFixedString);
+    arStringTable.AddToStringTable(kFixedString);
+}
+
+bool WriteVarType(BSStorage &arOutput, const BSFixedString &asName, const TypeInfo &aType, const WritableStringTable &aStringTable) {
+    bool bWriteString = aStringTable.WriteString(arOutput, asName);
+    BSFixedString kFixedString;
+    TypeAsString(aType, kFixedString);
+    return bWriteString && aStringTable.WriteString(arOutput, kFixedString);
+}
+
+}}}  // namespace BSScript::Internal
 
 namespace BSScript { namespace Internal {
 
 ReadableStringTable::StringEntry::StringEntry() : pOriginalData(0) {}
+
+ReadableStringTable::ReadableStringTable() : IndexSize(Small) {}
+
+WritableStringTable::WritableStringTable(StringIndexSize aIndexSize) : IndexSize(aIndexSize) {}
 
 ReadableTypeTable::SaveTypeInfo::SaveTypeInfo() {}
 

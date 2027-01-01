@@ -61,8 +61,16 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-template BGSObjectInstance::operator TESShout *() const;
+template struct EmitConversion<BGSObjectInstance, TESShout *>;
 template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, float>(BSFastNavmeshEdgeHandle, float);
 template unsigned int BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::Add<CombatMathUtilities::LineSegment, float>(CombatMathUtilities::LineSegment, float);
 template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle, float>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle, float);

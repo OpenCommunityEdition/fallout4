@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkMeshBoneIndexMapping;
+class __declspec(dllexport) hkxVertexBuffer;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -20,6 +21,14 @@ struct __declspec(dllexport) hkMeshBoneIndexMapping;
 #include "havok/source/common/scenedata/mesh/hkxvertexanimation.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void hkArrayUtil::construct<hkMeshBoneIndexMapping>(hkMeshBoneIndexMapping *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkxIndexBuffer>>(hkRefPtr<hkxIndexBuffer> *, int, hkRefPtr<hkxIndexBuffer> const &, hkTrait::TraitBool<0>);
@@ -41,6 +50,9 @@ template hkMeshBoneIndexMapping & hkArrayBase<hkMeshBoneIndexMapping>::operator[
 template hkMeshBoneIndexMapping const & hkArrayBase<hkMeshBoneIndexMapping>::operator[](int) const;
 template hkRefPtr<hkxIndexBuffer> & hkArrayBase<hkRefPtr<hkxIndexBuffer>>::operator[](int);
 template hkRefPtr<hkxIndexBuffer> const & hkArrayBase<hkRefPtr<hkxIndexBuffer>>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkxIndexBuffer::IndexType, signed char>, hkxIndexBuffer::IndexType>;
+template struct EmitConversion<hkRefPtr<hkxIndexBuffer>, hkxIndexBuffer *>;
+template struct EmitConversion<hkRefPtr<hkxVertexBuffer>, hkxVertexBuffer *>;
 template void hkArrayBase<hkRefPtr<hkxIndexBuffer>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkxIndexBuffer> const &);
 template hkResult hkArrayBase<hkMeshBoneIndexMapping>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMeshBoneIndexMapping>::_setSize(hkMemoryAllocator &, int);

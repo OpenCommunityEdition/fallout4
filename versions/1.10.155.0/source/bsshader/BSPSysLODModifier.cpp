@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSPSysLODModifier::BSPSysLODModifier() : fBeginLODDist(1.0f), fEndLODDist(1.0f), fEndEmitScale(1.0f), fEndSizeScale(1.0f) {}
 
@@ -22,10 +23,27 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSPSysLODModifier
 
+void BSPSysLODModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, fBeginLODDist);
+    NiStreamLoadBinary(kStream, fEndLODDist);
+    NiStreamLoadBinary(kStream, fEndEmitScale);
+    NiStreamLoadBinary(kStream, fEndSizeScale);
+    m_uiOrder = 1;
+}
+
 void BSPSysLODModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
 }
 
 bool BSPSysLODModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
+}
+
+void BSPSysLODModifier::SaveBinary(NiStream &kStream) {
+    NiPSysModifier::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, fBeginLODDist);
+    NiStreamSaveBinary(kStream, fEndLODDist);
+    NiStreamSaveBinary(kStream, fEndEmitScale);
+    NiStreamSaveBinary(kStream, fEndSizeScale);
 }

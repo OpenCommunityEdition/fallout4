@@ -4,6 +4,15 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
+BSScaleformExternalTexture::BSScaleformExternalTexture() : uiRenderTarget(0) {}
+
+BSScaleformExternalTexture::~BSScaleformExternalTexture() {
+    if (spGamebryoTexture || TexturePath.QLength() != 0)
+        BSScaleformManager::QInstance().QImageLoader()->RemoveTexture(*this);
+    spGamebryoTexture = 0;
+    TexturePath << 0;
+}
+
 void BSScaleformExternalTexture::ReleaseTexture() {
     if (spGamebryoTexture || TexturePath.QLength() != 0)
         BSScaleformManager::QInstance().QImageLoader()->RemoveTexture(*this);

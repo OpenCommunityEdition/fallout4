@@ -1,52 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141f49280
-// hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier   hkbcomputeworldfrommodelmodifier.cpp:29
-namespace f4m_141f49290 {
-enum hkbNodeType { HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER = 0x67 };
-class hkBool {
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    char m_bool;
-};
-class hkbNode {
-public:
-    hkbNode(hkbNodeType type);
-    virtual ~hkbNode();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-};
-class __declspec(novtable) hkbModifier : public hkbNode {
-public:
-    hkbModifier(hkbNodeType type) : hkbNode(type), m_enable(true) {}
-    hkBool m_enable;   // 50
-    uint8_t unk51;
-    uint16_t unk52;
-    uint32_t unk54;
-};
-class hkbComputeWorldFromModelModifier : public hkbModifier {
-public:
-    hkbComputeWorldFromModelModifier();
-    virtual ~hkbComputeWorldFromModelModifier();
-    short m_poseMatchingRootBoneIndex;      // 58
-    short m_poseMatchingOtherBoneIndex;     // 5a
-    short m_poseMatchingAnotherBoneIndex;   // 5c
-};
-
-// src: PC_PDB_2019 0x141f49290
-hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier()
-    : hkbModifier(HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1), m_poseMatchingAnotherBoneIndex(-1) {}
-}   // namespace f4m_141f49290
-
 // @f4 0x141f49810
 // hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier   hkbcomputeworldfrommodelmodifier.cpp:34
 namespace f4m_141f49820 {

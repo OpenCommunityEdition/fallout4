@@ -1,23 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclStretchLinkSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclStretchLinkConstraintSet;
 class __declspec(dllexport) hclStretchLinkConstraintSetMx;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintsetmx.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hclStretchLinkConstraintSet::Link const * hkAddByteOffsetConst<hclStretchLinkConstraintSet::Link>(hclStretchLinkConstraintSet::Link const *, __int64);
 template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
@@ -47,4 +43,3 @@ template void hkArray<hclStretchLinkConstraintSet::Link, hkContainerHeapAllocato
 template void hkArray<hclStretchLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclStretchLinkConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

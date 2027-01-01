@@ -1,4 +1,5 @@
 #include "bscore/bsstring.h"
+#include "bscore/memorymanager.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/testexture.h"
@@ -27,6 +28,10 @@ void TESRegionDataLandscape::GetCanopyShadowTexture(BSStringT<char, -1, DynamicM
         aDest.Set("", 0);
     else
         aDest.Set(pCanopyShadowTexture->GetTextureNameFS().QString(), 0);
+}
+
+TESRegionData *TESRegionDataLandscape::Copy() const {
+    return new TESRegionDataLandscape(*this);
 }
 
 TESRegionData *TESRegionDataLandscape::Blend(const TESRegionData *apRegionData) const {

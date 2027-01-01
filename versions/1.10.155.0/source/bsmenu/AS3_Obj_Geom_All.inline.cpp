@@ -491,6 +491,6 @@ template void Scaleform::Render::Matrix4x4<double>::ViewRH(Scaleform::Render::Po
 template double Scaleform::Render::Matrix2x4<double>::_cos(double);
 template double Scaleform::Render::Matrix2x4<double>::_sin(double);
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template Scaleform::Render::Matrix4x4<float>::Matrix4x4(Scaleform::Render::Matrix3x4<float> const &);
 #endif

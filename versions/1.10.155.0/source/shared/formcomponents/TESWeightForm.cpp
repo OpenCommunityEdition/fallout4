@@ -12,7 +12,7 @@ void TESWeightForm::InitializeDataComponent() {
 void TESWeightForm::ClearDataComponent() {}
 
 void TESWeightForm::CopyComponent(BaseFormComponent *apCopyFC) {
-    TESWeightForm *pCopy = dynamic_cast<TESWeightForm *>(apCopyFC);
-    if (pCopy)
-        SetFormWeight(pCopy->fWeight);
+    TESWeightForm *pWeightForm = dynamic_cast<TESWeightForm *>(apCopyFC);
+    if (pWeightForm)
+        fWeight = pWeightForm->fWeight;
 }

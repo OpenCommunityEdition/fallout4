@@ -1,8 +1,12 @@
+#include "scaleform/gfx/gfx_shapeswf.h"
 #include "scaleform/gfx/gfx_shapeswf.local.h"
 #include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_shapedatadefs.h"
+
+extern const unsigned char emptyShp[6];
 
 namespace Scaleform { namespace GFx {
 
@@ -47,6 +51,16 @@ const Render::FillStyleType *ShapeSwfReader::GetFillStyle(unsigned __int64 aiVal
 
 const Render::StrokeStyleType *ShapeSwfReader::GetStrokeStyle(unsigned __int64 aiValue) const {
     return &StrokeStyles[aiValue];
+}
+
+ShapeDataBase::ShapeDataBase(ShapeDataBase::EmptyShape aeEmptyShape) : Paths(&emptyShp[0]), Flags(0) {}
+
+unsigned long ShapeDataBase::ComputeGeometryHash() const {
+    return 0;
+}
+
+bool ShapeDataBase::IsEqualGeometry(const ShapeBaseCharacterDef &arShapeBaseCharacterDef) const {
+    return false;
 }
 
 }}  // namespace Scaleform::GFx

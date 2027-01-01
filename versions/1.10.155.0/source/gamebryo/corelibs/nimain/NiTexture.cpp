@@ -4,9 +4,23 @@
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
+namespace NiTextureThreadData { extern __declspec(thread) unsigned int iLoadLevel; }
+namespace NiTextureThreadData { extern __declspec(thread) bool AllowDegrade; }
 
 BSTextureArray::Texture *NiTexture::IsBSTextureArray() {
     return 0;
+}
+
+void NiTexture::SetLoadLevel(unsigned int aiLoadLevel) {
+    NiTextureThreadData::iLoadLevel = aiLoadLevel;
+}
+
+unsigned int NiTexture::QLoadLevel() {
+    return NiTextureThreadData::iLoadLevel;
+}
+
+void NiTexture::SetAllowDegrade(bool aAllowDegrade) {
+    NiTextureThreadData::AllowDegrade = aAllowDegrade;
 }
 
 unsigned int NiTexture::GetMemorySize() const {

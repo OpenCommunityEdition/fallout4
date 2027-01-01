@@ -22,36 +22,6 @@
 #include <string.h>
 #include <utility>
 
-// @f4 0x1409e7940
-// BuildABot::SetBuildRobot   buildabot.cpp:547
-namespace f4m_1409e7950 {
-extern uint32_t BuildABot_hBuildRobot;  // the stored value
-
-// src: reasoned name. Stores the value in BuildABot_hBuildRobot.
-void BuildABot_SetBuildRobot(const uint32_t* value)
-{
-    BuildABot_hBuildRobot = *value;
-}
-}   // namespace f4m_1409e7950
-
-// @f4 0x1409e7970
-// BuildABot::QBuildRobot   buildabot.cpp:548
-namespace f4m_1409e7980 {
-// src: reasoned name. The fields this function touches.
-struct Record_1409e7980 {
-    uint32_t value;  // 0
-};
-
-extern uint32_t BuildABot_hBuildRobot;  // the default value
-
-// src: reasoned name. Takes the default value from BuildABot_hBuildRobot and returns the record (a constructor, written out).
-Record_1409e7980* BuildABot_QBuildRobot(Record_1409e7980* record)
-{
-    record->value = BuildABot_hBuildRobot;
-    return record;
-}
-}   // namespace f4m_1409e7980
-
 // @f4 0x1409e7ea0
 // BuildABot::HandleActorCastPermanentMagicEvent   buildabot.cpp:2596
 namespace f4m_1409e7eb0 {

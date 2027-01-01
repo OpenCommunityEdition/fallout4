@@ -7,55 +7,6 @@
 #include <float.h>
 #include <xmmintrin.h>
 
-// @f4 0x140007d40
-// BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius   bgsaiworldlocationpointradius.cpp:51
-namespace f4m_140007d40 {
-// src: PC_PDB_2019 0x140007d40 (class layout from the same build)
-class TESObjectCELL;
-class TESWorldSpace;
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x, y, z;
-};
-
-extern NiPoint3 NiPoint3_INFINITY_POINT3;
-
-class BGSAIWorldLocation
-{
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
-class BGSAIWorldLocationPointRadius : public BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>
-{
-public:
-    BGSAIWorldLocationPointRadius();
-
-    NiPoint3 Point;                // 08
-    TESObjectCELL* pParentCell;    // 18
-    TESWorldSpace* pWorldSpace;    // 20
-    float fRadius;                 // 28
-    float fOrientation;            // 2C
-    bool bShouldOrient;            // 30
-    bool bPreferSoftPathing;       // 31
-};
-
-BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius()
-    : Point(NiPoint3_INFINITY_POINT3), pParentCell(0), pWorldSpace(0), fRadius(0.0f), fOrientation(0.0f), bShouldOrient(false),
-      bPreferSoftPathing(true)
-{
-}
-}   // namespace f4m_140007d40
-
 // @f4 0x140007f90
 // BGSAIWorldLocationPointRadius::GetWorldLocation   bgsaiworldlocationpointradius.cpp:230
 namespace f4m_140007f90 {
@@ -388,31 +339,6 @@ void BGSAIWorldLocationPointRadius_LoadGame(CellLoadData* data, Reader* reader)
     return BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk31, 1, 1);
 }
 }   // namespace f4m_1400082d0
-
-// @f4 0x1400087e0
-// BGSAIWorldLocationPointRadius::`scalar deleting destructor'
-namespace f4m_1400087e0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSAIWorldLocation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSAIWorldLocationPointRadius_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSAIWorldLocation_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1400087e0
 
 // @f4 0x14299fe80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162

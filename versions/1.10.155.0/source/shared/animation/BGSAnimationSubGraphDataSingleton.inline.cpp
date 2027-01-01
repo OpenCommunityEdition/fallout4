@@ -14,7 +14,9 @@ class __declspec(dllexport) BSReadWriteLock;
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
@@ -239,6 +241,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned
 template void BSTScatterTableDefaultKVStorage<unsigned int, unsigned int>::SetValue(unsigned int const &);
 template void BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
 template void BSTArray<SubGraphData, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<SubGraphData, 112>::Swap(SubGraphData *, SubGraphData *);
 template BSTArrayConstIterator<BGSKeyword const *> BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>::begin() const;
 template BSTArrayIterator<BGSKeyword const *> BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<BGSKeyword const *> BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::begin() const;

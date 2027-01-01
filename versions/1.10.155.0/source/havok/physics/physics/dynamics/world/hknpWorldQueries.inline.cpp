@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/shape/hknpshapequeryinterface.h"
 #include "havok/source/common/base/types/hkrefptr.h"

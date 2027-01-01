@@ -7,6 +7,7 @@
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgspackagedata.h"
+#include "shared/ai/iaitarget.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/packagelocation.h"
@@ -21,6 +22,11 @@ extern BSFixedString kPackageDataLocationWrapperTypeName;
 
 BGSPackageDataValidationContext::BGSPackageDataValidationContext(TESObjectREFR &arUser, const TESQuest *apQuest) : rUser(arUser),
     pQuest(apQuest) {
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,
+    5> > BGSPackageDataRefOLD::GetRefOrContainer(AITargetContext &arAITargetContext) const {
+    return Data;
 }
 
 unsigned int BGSPackageDataRefOLD::GetAcquireType() const {
@@ -105,6 +111,10 @@ void BGSPackageDataLocationWrapper::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer
 void BGSPackageDataLocationWrapper::InitLoadGame(BGSLoadFormBuffer *) {
 }
 
+void BGSPackageDataLocationWrapper::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arStringT, TESForm *apForm) const {
+    arStringT.SPrintF("Wrapped location: %s", pLocation->QType().QString());
+}
+
 const BSFixedString &BGSPackageDataLocationWrapper::QType() const {
     return kPackageDataLocationWrapperTypeName;
 }
@@ -139,6 +149,10 @@ void BGSPackageDataInt::GetDescription(BSStringT<char, -1, DynamicMemoryManageme
 }
 
 void BGSPackageDataInt::InitLoadGame(BGSLoadFormBuffer *) {
+}
+
+void BGSPackageDataBool::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arStringT, TESForm *apForm) const {
+    arStringT.Set(QData() ? "True" : "False", 0);
 }
 
 bool BGSPackageDataBool::Validate(BGSPackageDataValidationContext &) const {

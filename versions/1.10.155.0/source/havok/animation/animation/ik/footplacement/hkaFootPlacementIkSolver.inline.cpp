@@ -7,6 +7,7 @@ class __declspec(dllexport) hkQsTransformf;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/source/animation/animation/ik/footplacement/hkafootplacementiksolver.h"

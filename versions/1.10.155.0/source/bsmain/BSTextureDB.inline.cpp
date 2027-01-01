@@ -37,6 +37,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::CachedForEach<BSTextureDB::OnShutdownFunctor>(BSTextureDB::OnShutdownFunctor const &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry && std::move<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry &>(BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::BSQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *, bool);
 template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::BSTArray();
@@ -49,6 +50,7 @@ template BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiTexture>, BS
 template BSResource::EntryDB<BSTextureDB::DBTraits>::EntryDB();
 template BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::EntryDBBase();
 template BSResource::EntryQueue<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>>::EntryQueue();
+template BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::NativeDesc();
 template BSTLocklessQueue::ObjMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 1024, 0>::ObjMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 2048, 0>::PtrMultiProdCons();
 template BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::REntryCache();
@@ -67,6 +69,7 @@ template BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiTexture>, BS
 template BSResource::EntryDB<BSTextureDB::DBTraits>::~EntryDB();
 template BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::~EntryDBBase();
 template BSResource::EntryQueue<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>>::~EntryQueue();
+template BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::~NativeDesc();
 template BSTLocklessQueue::ObjMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 1024, 0>::~ObjMultiProdCons();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 2048, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 1024, 0>::~ObjQueueBase();
 template BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::~REntryCache();
@@ -149,5 +152,5 @@ template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiP
 template BSResource::ErrorCode BSResource::EntryDB<BSTextureDB::DBTraits>::WaitFor(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> const &, bool, unsigned int);
 
 #ifdef BETAVERSION
-template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::CachedForEach<BSTextureDB::OnShutdownFunctor>(BSTextureDB::OnShutdownFunctor const &);
+template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::AcquireFresh(BSResource::ID const &);
 #endif

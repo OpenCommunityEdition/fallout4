@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSProceduralGeometry { class __declspec(dllexport) Geometry; }
 namespace BSProceduralGeometry { namespace Lightning { class __declspec(dllexport) Instance; } }
+class __declspec(dllexport) BSShaderProperty;
 
 #include <memory>
 #include <xmemory0>
@@ -12,6 +13,7 @@ namespace BSProceduralGeometry { namespace Lightning { class __declspec(dllexpor
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"

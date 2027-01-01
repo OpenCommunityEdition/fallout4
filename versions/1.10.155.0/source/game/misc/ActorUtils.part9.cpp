@@ -160,38 +160,6 @@ uint8_t ActorUtils_IsRobot(int64_t argument1)
 }
 }   // namespace f4m_140ca5450
 
-// @f4 0x140ca54a0
-// ActorUtils::HasStimpaks   actorutils.cpp:102
-namespace f4m_140ca54b0 {
-struct TrackedForm140ca54b0;
-
-// Virtual table of the tracked form; only the slot used here is named.
-struct TrackedFormVtbl140ca54b0 {
-    void* earlierSlots[46];
-    bool (*IsActive)(TrackedForm140ca54b0* form); // 170
-};
-
-// The globally tracked form.
-struct TrackedForm140ca54b0 {
-    TrackedFormVtbl140ca54b0* vtable; // 00
-    uint8_t unk08[0xc];               // 08
-    uint32_t formID;                  // 14
-};
-
-extern TrackedForm140ca54b0* DAT_1459dcbb0;
-bool TESObjectREFR_HasObjectId(void* owner, uint32_t formID, void* extra);
-
-// src: reasoned name (the tracked form is active and known to the owner)
-bool IsTrackedFormActiveForOwner(void* owner)
-{
-    TrackedForm140ca54b0* form = DAT_1459dcbb0;
-    if (form && form->vtable->IsActive(form) && TESObjectREFR_HasObjectId(owner, form->formID, 0)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140ca54b0
-
 // @f4 0x140ca5500
 // ActorUtils::PlayerHasHealObjectForTargetActor   actorutils.cpp:111
 namespace f4m_140ca5510 {
@@ -447,84 +415,6 @@ bool Owner_140ca56f0::ActorUtils_PlayerCanRepairKit()
 }
 }   // namespace f4m_140ca56f0
 
-// @f4 0x140ca5750
-// ActorUtils::HasRepairKits   actorutils.cpp:167
-namespace f4m_140ca5760 {
-// src: reasoned (the current quest object: slot 46 says whether it is running, form id at 0x14)
-class Quest_140ca5760
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual bool IsRunning(); // slot 46
-
-    uint8_t  unk08[0xC];
-    uint32_t formID; // 0x14
-};
-
-extern Quest_140ca5760* DAT_1459dcde0;
-
-// src: reasoned
-struct Reference_140ca5760
-{
-    bool ActorUtils_HasRepairKits();
-    bool TESObjectREFR_HasObjectId(uint32_t formID, void* unused);
-};
-
-// Whether the reference belongs to the running current quest.
-bool Reference_140ca5760::ActorUtils_HasRepairKits()
-{
-    Quest_140ca5760* quest = DAT_1459dcde0;
-    if (quest && quest->IsRunning() && TESObjectREFR_HasObjectId(quest->formID, NULL))
-        return true;
-    return false;
-}
-}   // namespace f4m_140ca5760
-
 // @f4 0x140ca57b0
 // ActorUtils::HasHealObject   actorutils.cpp:173
 namespace f4m_140ca57c0 {
@@ -755,37 +645,6 @@ bool ActorUtils::IsIncorrectHealObject(const TESBoundObject& arItemToEquip, cons
     return false;
 }
 }   // namespace f4m_140ca5a10
-
-// @f4 0x140ca5ab0
-// ActorUtils::GetBodyPart3D   actorutils.cpp:228
-namespace f4m_140ca5ac0 {
-char* Actor_GetBodyPartData(char*);
-void ActorUtils_GetBodyPart3D(char*, char*, char*, uint8_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActorUtils_GetBodyPart3D_2(char* arg0, char* arg1, uint8_t arg2, uint8_t arg3)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*, uint8_t)>(arg0))[139](arg0, arg2);
-    if (result2 != 0) {
-        char* result3 = Actor_GetBodyPartData(arg0);
-        ActorUtils_GetBodyPart3D(result3, result2, arg1, arg3);
-    }
-}
-}   // namespace f4m_140ca5ac0
-
-// @f4 0x140ca5b20
-// ActorUtils::GetBodyPart3D   actorutils.cpp:239
-namespace f4m_140ca5b30 {
-extern "C" void* Actor_GetBodyPartData(void* self);
-extern "C" void ActorUtils_GetBodyPart3D(void* a, void* b, void* c, uint8_t d);
-
-extern "C" void ActorUtils_GetBodyPart3D_3(void* self, void* a2, void* a3, uint8_t a4)
-{
-    void* r = Actor_GetBodyPartData(self);
-    ActorUtils_GetBodyPart3D(r, a2, a3, a4);
-}
-}   // namespace f4m_140ca5b30
 
 // @f4 0x140ca5b70
 // ActorUtils::GetAttackAction   actorutils.cpp:256
@@ -3081,24 +2940,6 @@ void BGSTypedFormValuePair_ForEachPair_2(Lambda const& arFunc, BSTArray<PairVal,
     }
 }
 }   // namespace f4m_140ca8e90
-
-// @f4 0x140ca95f0
-// `anonymous namespace'::DamageResistanceCollector::DamageResistanceCollector   actorutils.cpp:525
-namespace f4m_140ca9600 {
-void TESObjectREFR_ForEachEquippedItem_2(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* DamageResistanceCollector_ctor(char* arg0, char* arg1, char* arg2)
-{
-    *reinterpret_cast<char**>(arg0) = arg2;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0;
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x300));
-    if (value1 != 0) {
-        TESObjectREFR_ForEachEquippedItem_2(arg1, arg0);
-    }
-    return arg0;
-}
-}   // namespace f4m_140ca9600
 
 // @f4 0x140ca9a50
 // `anonymous namespace'::DamageResistanceCollector::operator()   actorutils.cpp:537

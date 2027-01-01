@@ -786,19 +786,6 @@ BSResource::ErrorCode BShkbHkxDB::Request(const BSResource::ID& arID, BSResource
 }
 }   // namespace f4m_1414a6c70
 
-// @f4 0x1414a6ef0
-// BShkbHkxDB::PurgeCache   bshkbhkxdb.cpp:663
-namespace f4m_1414a6f00 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDB_FlushReleases(void*, uint32_t);
-
-void BShkbHkxDB_PurgeCache(uint8_t value)
-{
-    BSResource_EntryDB_FlushReleases(DAT_1438ccfd0, value);
-}
-}   // namespace f4m_1414a6f00
-
 // @f4 0x1414a6f10
 // BShkbHkxDB::QueuedHandles::QueuedHandles   bshkbhkxdb.cpp:672
 namespace f4m_1414a6f20 {

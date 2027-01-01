@@ -335,33 +335,6 @@ void BGSTerrainManager_Hide()
 }
 }   // namespace f4m_1407c26d0
 
-// @f4 0x1407c2760
-// BGSTerrainManager::GetCurrentWorldHasLOD   bgsterrainmanager.cpp:659
-namespace f4m_1407c2770 {
-extern uint64_t tes_f;
-uint64_t TES_GetWorldSpace(uint64_t);
-uint64_t TESWorldSpace_GetTerrainManager(uint64_t, uint64_t);
-
-uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
-
-{
-  int64_t value1;
-  int64_t value2;
-  
-  value2 = TES_GetWorldSpace((uint64_t)(tes_f));
-  if (value2 != 0) {
-    value1 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-    if (value1 != 0) {
-      value2 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-      if (*(char *)(value2 + 0x3d) != '\0') {
-        return 1;
-      }
-    }
-  }
-  return 0;
-}
-}   // namespace f4m_1407c2770
-
 // @f4 0x1407c2960
 // BGSTerrainManager::SetMapMode   bgsterrainmanager.cpp:876
 namespace f4m_1407c2970 {
@@ -389,35 +362,6 @@ void BGSTerrainManager_SetMapMode(uint64_t arg1, uint64_t arg2)
     return;
 }
 }   // namespace f4m_1407c2970
-
-// @f4 0x1407c29a0
-// BGSTerrainManager::LoadMap   bgsterrainmanager.cpp:904
-namespace f4m_1407c29b0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-void BGSTerrainNode_RefreshSettings();
-unsigned __int64 BGSTerrainChunk_AllocateStaticData();
-void BGSTerrainNode_LoadMapData(unsigned __int64);
-
-void BGSTerrainManager_LoadMap(Object* apThis)
-{
-	BGSTerrainNode_RefreshSettings();
-	unsigned __int64 r1 = BGSTerrainChunk_AllocateStaticData();
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
-	{
-	unsigned __int64 v1 = r1;
-	BGSTerrainNode_LoadMapData(v0);
-	return;
-	}
-}
-}   // namespace f4m_1407c29b0
 
 // @f4 0x1407c2a50
 // BGSTerrainManager::RemoveFadeNode   bgsterrainmanager.cpp:1134
@@ -598,36 +542,6 @@ uint32_t BGSTerrainManager_SetCullState(uint64_t arg1, uint64_t arg2)
     return static_cast<uint32_t>(value8);
 }
 }   // namespace f4m_1407c2d50
-
-// @f4 0x1407c2d70
-// BGSTerrainManager::RestoreCullState   bgsterrainmanager.cpp:925
-namespace f4m_1407c2d80 {
-struct Object;
-
-#pragma pack(push, 1)
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned char u34;
-	unsigned int u35;
-	unsigned char u39;
-	unsigned char u3a;
-};
-#pragma pack(pop)
-
-unsigned __int64 BGSTerrainManager_SetupActiveCullState();
-
-void BGSTerrainManager_RestoreCullState(Object* apThis)
-{
-	apThis->u35 = apThis->u30;
-	apThis->u39 = (unsigned char)apThis->u34;
-	unsigned char v0 = apThis->u34;
-	unsigned __int64 r0 = BGSTerrainManager_SetupActiveCullState();
-	unsigned __int64 v1 = r0;
-	apThis->u3a = 0;
-}
-}   // namespace f4m_1407c2d80
 
 // @f4 0x1407c2df0
 // BGSTerrainManager::GetLODWorld   bgsterrainmanager.cpp:1004

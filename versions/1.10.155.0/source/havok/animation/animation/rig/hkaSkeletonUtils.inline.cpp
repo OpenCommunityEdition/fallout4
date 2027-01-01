@@ -7,6 +7,7 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -31,7 +32,7 @@ template void hkArrayUtil::destruct<hkBool>(hkBool *, int, hkTrait::TraitBool<1>
 template hkBool * hkAllocateStack<hkBool>(int, char const *);
 template void hkDeallocateStack<hkBool>(hkBool *, int);
 template void hkBitFieldBase<hkBitFieldInplaceStorage<8>>::orWith<hkBitFieldInplaceStorage<8>>(hkBitFieldBase<hkBitFieldInplaceStorage<8>> const &);
-template void hkVector4f::setSqrtInverse<1, 0>(hkVector4f const &);
+template void hkVector4f::setSqrtInverse<(hkMathAccuracyMode)1, (hkMathNegSqrtMode)0>(hkVector4f const &);
 template hkArray<hkBool, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkBool>::hkArrayBase();
 template hkBitFieldBase<hkBitFieldInplaceStorage<8>>::hkBitFieldBase(int, hkBitFieldValue::Initialized);

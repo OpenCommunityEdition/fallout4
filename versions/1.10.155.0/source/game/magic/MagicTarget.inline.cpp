@@ -17,6 +17,7 @@ class __declspec(dllexport) Actor;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"

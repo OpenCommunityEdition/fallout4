@@ -281,32 +281,6 @@ float BSDirectAtModifier_activate(uint64_t arg1)
 }
 }   // namespace f4m_141f65ad0
 
-// @f4 0x141f65b50
-// BSDirectAtModifier::cloneNode   bsdirectatmodifier.cpp:188
-namespace f4m_141f65b60 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDirectAtModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f65b60(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x1b0);
-    return mem ? BSDirectAtModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f65b60
-
 // @f4 0x141f65ba0
 // BSDirectAtModifier::getActiveEvents   bsdirectatmodifier.cpp:195
 namespace f4m_141f65bb0 {

@@ -1,8 +1,10 @@
+#include "bsmain/bspointerhandle.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/ai/packagetarget.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 PackageTarget::PackageTarget() : eTargType(2), iRefHandle(0), iValue(0) {}
 
@@ -10,6 +12,12 @@ PackageTarget::~PackageTarget() {}
 
 PACK_TARG_TYPE PackageTarget::GetTargType() const {
     return static_cast<PACK_TARG_TYPE>(eTargType);
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PackageTarget::GetTargReference() const {
+    if (eTargType == 0)
+        return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(iRefHandle);
+    return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle<21, 5>::hNull);
 }
 
 TESForm *PackageTarget::GetTargObject() const {
@@ -56,6 +64,11 @@ BGSKeyword *PackageTarget::GetTargKeyword() const {
     if (eTargType == 7)
         return static_cast<BGSKeyword *>(pObject);
     return 0;
+}
+
+void PackageTarget::SetTargReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef) {
+    if (eTargType == 0)
+        iRefHandle = apRef;
 }
 
 void PackageTarget::SetTargObject(TESForm *apObj) {

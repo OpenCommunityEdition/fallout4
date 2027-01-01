@@ -1959,18 +1959,6 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const LoadingStatusChanged::
 }
 }   // namespace f4m_140c45950
 
-// @f4 0x140c459f0
-// PipboyStatusData::ProcessEvent   pipboystatusdata.cpp:284
-namespace f4m_140c45a00 {
-void PipboyStatusData_UpdateInVatsPlayback(void* p);
-
-int PipboyStatusData_ProcessEvent_2(char* thisPtr)
-{
-    PipboyStatusData_UpdateInVatsPlayback(thisPtr - 0xc0);
-    return 0;
-}
-}   // namespace f4m_140c45a00
-
 // @f4 0x140c45a10
 // PipboyStatusData::ProcessEvent   pipboystatusdata.cpp:241
 namespace f4m_140c45a20 {

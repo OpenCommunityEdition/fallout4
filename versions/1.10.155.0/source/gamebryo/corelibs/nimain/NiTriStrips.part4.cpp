@@ -245,82 +245,6 @@ ConstructedObject_141bd77e0* NiTriStrips_ctor_3(ConstructedObject_141bd77e0* sel
 }
 }   // namespace f4m_141bd77e0
 
-// @f4 0x141bd78b0
-// NiTriStrips::NiTriStrips   nitristrips.cpp:63
-namespace f4m_141bd78c0 {
-struct NiGeometryData_TptrAllocation_NiPoint3 { // src: reasoned
-    void* ptr;
-};
-
-struct NiGeometryData_TptrAllocation_NiPoint2 { // src: reasoned
-    void* ptr;
-};
-
-extern const unsigned char DAT_142e1b088[];
-extern unsigned char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-
-void* MemoryManager_UpdateInitState(void* cbuffer, void* pInitFence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, unsigned int size, unsigned __int64 alignment, int unknown); // MemoryManager::Allocate // src: PDB 1.10.155
-void* NiTriStripsData_ctor_4( // NiTriStripsData::NiTriStripsData // src: PDB 1.10.155
-    void* pData,
-    unsigned short usVertices,
-    NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
-    NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
-    unsigned short usTriangles,
-    unsigned short usStrips,
-    unsigned short* pusStripLengths,
-    unsigned short* pusStripLists);
-void* NiTriBasedGeom_ctor_2(void* pThis, void* pData); // NiTriBasedGeom::NiTriBasedGeom // src: PDB 1.10.155
-
-// NiTriBasedGeom // src: PDB 1.10.155
-struct NiTriBasedGeom {
-    void** __vftable; // 0x00
-};
-
-// NiTriStrips // src: PDB 1.10.155
-struct NiTriStrips : NiTriBasedGeom {
-    NiTriStrips* NiTriStrips_ctor_4(
-        unsigned short usVertices,
-        NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
-        NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
-        unsigned short usTriangles,
-        unsigned short usStrips,
-        unsigned short* pusStripLengths,
-        unsigned short* pusStripLists);
-};
-
-// NiTriStrips constructor // src: PDB 1.10.155
-NiTriStrips* NiTriStrips::NiTriStrips_ctor_4(
-    unsigned short usVertices,
-    NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
-    NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
-    unsigned short usTriangles,
-    unsigned short usStrips,
-    unsigned short* pusStripLengths,
-    unsigned short* pusStripLists)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState((void*)&DAT_1438cc980, (void*)&DAT_1438cce00);
-    }
-    void* pData = MemoryManager_Allocate((void*)&DAT_1438cc980, 0xa0, 0, 0);
-    if (pData != nullptr) {
-        pData = NiTriStripsData_ctor_4(
-            pData,
-            usVertices,
-            pkVertex,
-            pkTexture,
-            usTriangles,
-            usStrips,
-            pusStripLengths,
-            pusStripLists);
-    }
-    NiTriBasedGeom_ctor_2(this, pData);
-    this->__vftable = (void**)&DAT_142e1b088;
-    return this;
-}
-}   // namespace f4m_141bd78c0
-
 // @f4 0x141bd7970
 // NiTriStrips::NiTriStrips   nitristrips.cpp:74
 namespace f4m_141bd7980 {
@@ -435,38 +359,6 @@ NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocati
     vftable = DAT_142e1b088;
 }
 }   // namespace f4m_141bd7b20
-
-// @f4 0x141bd7be0
-// NiTriStrips::NiTriStrips   nitristrips.cpp:99
-namespace f4m_141bd7bf0 {
-struct Ptr {
-    void* p;
-};
-
-extern int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern char DAT_142e1b088[];
-
-void MemoryManager_UpdateInitState(void*, void*) throw();
-void* NiTriStripsData_ctor_6(void*, uint16_t, Ptr, uint16_t, uint16_t, void*, void*);
-void NiTriBasedGeom_ctor_2(void*, void*) throw();
-
-void* NiTriStrips_ctor_5(void* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* data = DAT_1438cc980.Allocate(0xa0, 0, false);
-    if (data)
-    {
-        data = NiTriStripsData_ctor_6(data, usVertices, pkVertex, usTriangles, usStrips, pusStripLengths, pusStripLists);
-    }
-    NiTriBasedGeom_ctor_2(self, data);
-    ((void**)self)[0] = DAT_142e1b088;
-    return self;
-}
-}   // namespace f4m_141bd7bf0
 
 // @f4 0x142af01a0
 // `dynamic initializer for 'NiTriStrips::ms_RTTI''   nitristrips.cpp:22

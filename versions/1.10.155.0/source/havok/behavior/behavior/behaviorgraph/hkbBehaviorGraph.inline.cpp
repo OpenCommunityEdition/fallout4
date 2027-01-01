@@ -18,13 +18,11 @@ class __declspec(dllexport) hkbGenerator;
 class __declspec(dllexport) hkbSequence;
 class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) hkbStateMachine;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkbEventBase;
 struct __declspec(dllexport) hkbNodeChildInfo;
 class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkaAnimationControl;
 class __declspec(dllexport) hkbBehaviorReferenceGenerator;
-#endif
 
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
@@ -42,6 +40,7 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/common/base/container/stringmap/hkcachedhashmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/error/hkerror.h"
@@ -74,7 +73,6 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -82,7 +80,6 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/generator/behaviorreference/hkbbehaviorreferencegenerator.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -90,6 +87,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
@@ -265,7 +270,9 @@ template hkbUtils::NodeBehaviorPair & hkArrayBase<hkbUtils::NodeBehaviorPair>::o
 template hkbNodeChildInfo const & hkArrayBase<hkbNodeChildInfo>::operator[](int) const;
 template hkRefPtr<hkbNodeInternalStateInfo> const & hkArrayBase<hkRefPtr<hkbNodeInternalStateInfo>>::operator[](int) const;
 template hkbGeneratorOutput const *& hkFixedArray<hkbGeneratorOutput const *>::operator[](int);
-template hkPadSpu<hkbGeneratorOutput const **>::operator hkbGeneratorOutput const **() const;
+template struct EmitConversion<hkPadSpu<hkbGeneratorOutput const **>, hkbGeneratorOutput const **>;
+template struct EmitConversion<hkRefPtr<hkbNodeInternalStateInfo>, hkbNodeInternalStateInfo *>;
+template struct EmitConversion<hkRefPtr<hkbVariableValueSet>, hkbVariableValueSet *>;
 template hkbBehaviorGraphData * hkRefPtr<hkbBehaviorGraphData>::operator->() const;
 template hkbReferencedGeneratorSyncInfo * hkRefPtr<hkbReferencedGeneratorSyncInfo>::operator->() const;
 template hkbBehaviorGraph * hkPointerMapCast<hkbBehaviorGraph *, unsigned __int64>::LoadCast(unsigned __int64);
@@ -412,7 +419,6 @@ template hkBool hkLocalArray<hkbGeneratorOutput *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbNode *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbStateListener *>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<hkArray<int, hkContainerHeapAllocator> *>(hkArray<int, hkContainerHeapAllocator> *);
@@ -457,9 +463,9 @@ template void hkPadSpu<float *>::operator=(float *);
 template hkBool hkEnum<hkbStateMachine::StartStateMode, signed char>::operator!=(hkbStateMachine::StartStateMode) const;
 template hkbBehaviorGraph::StateMachineInfo & hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::operator[](int);
 template float & hkFixedArray<float>::operator[](int);
-template hkPadSpu<float *>::operator float *() const;
-template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
-template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator hkbBehaviorGraph::GlobalTransitionData *() const;
+template struct EmitConversion<hkPadSpu<float *>, float *>;
+template struct EmitConversion<hkRefPtr<hkaAnimationBinding const>, hkaAnimationBinding const *>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, hkbBehaviorGraph::GlobalTransitionData *>;
 template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned short, unsigned __int64>::StoreCast(unsigned short);
 template unsigned __int64 hkPointerMapCast<hkArray<int, hkContainerHeapAllocator> *, unsigned __int64>::StoreCast(hkArray<int, hkContainerHeapAllocator> *);
@@ -493,4 +499,3 @@ template void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int);
 template float * hkPadSpu<float *>::val() const;
 template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::val() const;
 template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::val() const;
-#endif

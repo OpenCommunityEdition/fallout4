@@ -17,6 +17,13 @@ int hkMemoryTrackStreamWriter::write(const void *apBuffer, int aiValue) {
     return aiValue;
 }
 
+hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader() {
+    if (m_memType == MEMORY_TAKE) {
+        const hkMemoryTrack *pTrack = m_track;
+        delete pTrack;
+    }
+}
+
 int hkMemoryTrackStreamReader::skip(int aiValue) {
     return 0;
 }

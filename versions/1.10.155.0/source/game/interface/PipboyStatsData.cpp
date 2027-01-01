@@ -1,3 +1,4 @@
+#include "bscore/bstevent.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/pipboyinventorydata.h"
 #include "game/interface/pipboystatsdata.h"
@@ -5,6 +6,7 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace nsPipboyStatsData {
 
@@ -21,3 +23,11 @@ PipboyInventoryData::ITEM_ICON_ID GetEffectIconID(const BSTSmartPointer<ActiveEf
 }  // namespace nsPipboyStatsData
 
 PipboyStatsData::PopulateActiveEffectsFunctor::PopulateActiveEffectsFunctor(PipboyStatsData &arStatsData) : rStatsData(arStatsData) {}
+
+BSEventNotifyControl PipboyStatsData::ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &arActorValueChangedEvent,
+                                                   BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *apTEventSource) {
+    LockDataGroup();
+    UpdateEntry(arActorValueChangedEvent.rActorValue);
+    UnlockDataGroup();
+    return Continue;
+}

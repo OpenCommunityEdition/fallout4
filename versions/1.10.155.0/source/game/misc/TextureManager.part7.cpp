@@ -128,31 +128,6 @@ bool ProcessObjectsCheck::CheckFinished() {
 }
 }   // namespace f4m_140d698e0
 
-// @f4 0x140d69930
-// ProcessObjectsCheck::Set   texturemanager.cpp:1571
-namespace f4m_140d69940 {
-// The node a wrapper forwards a value to.  src: reasoned name
-struct InnerNode {
-    unsigned char unknown00[0x30];
-    void* value;  // +0x30
-};
-
-// A wrapper holding a node and an "active" flag.  src: reasoned name
-struct NodeWrapper {
-    InnerNode* node;  // +0x00
-    bool active;      // +0x08
-};
-
-// Publishes a value to the node (when there is one) and clears the flag.
-// src: reasoned name
-void NodeWrapper_SetValue(NodeWrapper* self, void* value)
-{
-    if (self->node)
-        self->node->value = value;
-    self->active = false;
-}
-}   // namespace f4m_140d69940
-
 // @f4 0x140d69980
 // Main::EnableTextureUpdate   texturemanager.cpp:1326
 namespace f4m_140d69990 {
@@ -845,24 +820,6 @@ extern "C" void ResetAllToggles_f()
     TextureUpdateStage_bRoundToggleS = 1;
 }
 }   // namespace f4m_140d6a4b0
-
-// @f4 0x140d6a620
-// <lambda_5c1e66f347a12cace4af13a51a8c249e>::<lambda_5c1e66f347a12cace4af13a51a8c249e>   texturemanager.cpp:705
-namespace f4m_140d6a630 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140d6a630
 
 // @f4 0x140d6a640
 // <lambda_5c1e66f347a12cace4af13a51a8c249e>::operator()   texturemanager.cpp:705
@@ -1764,38 +1721,6 @@ void* BSTEventSink<CellAttachDetachEvent>::CellDetachWatcher_scalar_deleting_des
 }
 }   // namespace f4m_140d6b7e0
 
-// @f4 0x140d6b820
-// BSShaderProperty::ForEachVisitor::`scalar deleting destructor'
-namespace f4m_140d6b830 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVForEachVisitor@BSShaderProperty@@)
-class BSShaderProperty {
-public:
-    class ForEachVisitor {
-    public:
-        virtual ~ForEachVisitor() {}
-    };
-};
-
-// src: RTTI (slot 0 of BSShaderProperty::ForEachVisitor's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSShaderProperty::ForEachVisitor* object, unsigned int flags)
-{
-    object->BSShaderProperty::ForEachVisitor::~ForEachVisitor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d6b830
-
 // @f4 0x140d6b870
 // ProcessObjects1::`scalar deleting destructor'
 namespace f4m_140d6b880 {
@@ -2412,185 +2337,6 @@ int CellDetachWatcher140d6c100::ProcessEvent(const CellDetachEvent140d6c100& eve
     return 0;
 }
 }   // namespace f4m_140d6c100
-
-// @f4 0x140d6c4d0
-// ProcessObjects::ResetFrame   texturemanager.cpp:750
-namespace f4m_140d6c4e0 {
-class FUN_140d6c4e0_Player {
-public:
-    virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot00A();
-    virtual void Slot00B();
-    virtual void Slot00C();
-    virtual void Slot00D();
-    virtual void Slot00E();
-    virtual void Slot00F();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot01A();
-    virtual void Slot01B();
-    virtual void Slot01C();
-    virtual void Slot01D();
-    virtual void Slot01E();
-    virtual void Slot01F();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot02A();
-    virtual void Slot02B();
-    virtual void Slot02C();
-    virtual void Slot02D();
-    virtual void Slot02E();
-    virtual void Slot02F();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot03A();
-    virtual void Slot03B();
-    virtual void Slot03C();
-    virtual void Slot03D();
-    virtual void Slot03E();
-    virtual void Slot03F();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
-    virtual void Slot04A();
-    virtual void Slot04B();
-    virtual void Slot04C();
-    virtual void Slot04D();
-    virtual void Slot04E();
-    virtual void Slot04F();
-    virtual void Slot050();
-    virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot05A();
-    virtual void Slot05B();
-    virtual void Slot05C();
-    virtual void Slot05D();
-    virtual void Slot05E();
-    virtual void Slot05F();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot06A();
-    virtual void Slot06B();
-    virtual void Slot06C();
-    virtual void Slot06D();
-    virtual void Slot06E();
-    virtual void Slot06F();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
-    virtual void Slot076();
-    virtual void Slot077();
-    virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot07A();
-    virtual void Slot07B();
-    virtual void Slot07C();
-    virtual void Slot07D();
-    virtual void Slot07E();
-    virtual void Slot07F();
-    virtual void Slot080();
-    virtual void Slot081();
-    virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot08A();
-    virtual void* GetHand(bool left);
-};
-
-struct FUN_140d6c4e0_Object {
-    char unknown0[0x10];
-    void* first;
-    void* second;
-    uint32_t state;
-
-    void ProcessObjects_ResetFrame();
-};
-
-extern FUN_140d6c4e0_Player* pPlayer;
-
-// Resets the state and caches both hand objects from the player.
-void FUN_140d6c4e0_Object::ProcessObjects_ResetFrame()
-{
-    state = 0;
-    first = pPlayer->GetHand(false);
-    second = pPlayer->GetHand(true);
-}
-}   // namespace f4m_140d6c4e0
-
-// @f4 0x140d6c530
-// ProcessObjects1::Run   texturemanager.cpp:866
-namespace f4m_140d6c540 {
-extern void* Main_pObjectLOD;
-void ProcessObjects_UpdateRec(void*, void*);
-
-void ProcessObjects1_Run(void* apArg1)
-{
-    ProcessObjects_UpdateRec(apArg1, Main_pObjectLOD);
-}
-}   // namespace f4m_140d6c540
 
 // @f4 0x140d6c540
 // ProcessObjects2::Run   texturemanager.cpp:887
@@ -3339,39 +3085,6 @@ bool TextureUpdateStart::Update()
 }
 }   // namespace f4m_140d6d3c0
 
-// @f4 0x142aa4510
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142aa4520 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142aa4520
-
-// @f4 0x142aa4540
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142aa4550 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142aa4550
-
 // @f4 0x142aa4580
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142aa4590 {
@@ -3606,36 +3319,6 @@ int RegisterExitDestructor_ProcessObjectsLOD()
     return atexit_f(destroy_UDObjectsLOD);
 }
 }   // namespace f4m_142aa47a0
-
-// @f4 0x142bdcb10
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bdcb20 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bdcb20() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bdcb20
 
 // @f4 0x142bdcba0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

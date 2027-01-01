@@ -187,17 +187,6 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 }
 }   // namespace f4m_141779030
 
-// @f4 0x1417790a0
-// hknpMultithreadedSimulation::checkConsistency   hknpmultithreadedsimulation.cpp:89
-namespace f4m_1417790b0 {
-void hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(void*, int, int);
-
-void hknpMultithreadedSimulation_checkConsistency(void* apArg1, void* apArg2, int apArg3)
-{
-    hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(apArg2, apArg3, 0);
-}
-}   // namespace f4m_1417790b0
-
 // @f4 0x141779f60
 // hknpMultithreadedSimulation::collideStage2   hknpmultithreadedsimulation.cpp:561
 namespace f4m_141779f70 {

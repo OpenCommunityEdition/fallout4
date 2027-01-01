@@ -1175,49 +1175,6 @@ void CombatBehaviorAcquireResource_Abort(Owner* owner)
 }
 }   // namespace f4m_1410c6620
 
-// @f4 0x1410c6690
-// CombatBehaviorAcquireResource::SaveGame   combatbehaviorresource.cpp:335
-namespace f4m_1410c66a0 {
-extern "C" void* BSFixedString_QString(void* self);
-extern "C" void BGSSaveGameBuffer_SaveString(void* self, void* a, uint32_t b);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" void CombatFlagsT_SaveGame(void* self, void* dst);
-extern "C" void CombatBehaviorThread_Save(void* self, void* src);
-
-struct Src_1410c66a0 {
-    void* ptr00;
-    uint32_t unk08;
-    uint32_t flags0c;
-    void* unk10;
-};
-
-struct Dst_1410c66a0 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void CombatBehaviorAcquireResource_SaveGame(Src_1410c66a0* self, Dst_1410c66a0* dst)
-{
-    void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(self->ptr00) + 0x18);
-    BGSSaveGameBuffer_SaveString(dst, r, 0);
-
-    uint32_t idx = dst->size + 4;
-    uint32_t v = self->unk08;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v;
-    dst->size = idx;
-
-    CombatFlagsT_SaveGame(&self->flags0c, dst);
-    if (self->flags0c & 0x80000000U) {
-        CombatBehaviorThread_Save(dst, self->unk10);
-    }
-}
-}   // namespace f4m_1410c66a0
-
 // @f4 0x1410c68a0
 // CombatBehaviorResetResource::Enter   combatbehaviorresource.cpp:380
 namespace f4m_1410c68b0 {
@@ -1270,54 +1227,6 @@ void Cls1410c6a60::CombatBehaviorChangeResourcePriority_Enter()
     }
 }
 }   // namespace f4m_1410c6a60
-
-// @f4 0x1410c6b10
-// CombatBehaviorChangeResourcePriority::SaveGame   combatbehaviorresource.cpp:452
-namespace f4m_1410c6b20 {
-struct ByteWriter_1410c6b20
-{
-    char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
-};
-
-const char* BSFixedString_QString(void* str);
-void BGSSaveGameBuffer_SaveString(ByteWriter_1410c6b20* writer, const char* str, int flags);
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter_1410c6b20* writer, uint32_t newCapacity);
-
-struct Owner_1410c6b20
-{
-    char pad00[0x18];
-    char name[8];               // 0x18
-};
-
-struct Record_1410c6b20
-{
-    Owner_1410c6b20* owner;     // 0x00
-    uint32_t value08;           // 0x08
-    uint32_t value0c;           // 0x0c
-    
-    void CombatBehaviorChangeResourcePriority_SaveGame(ByteWriter_1410c6b20* writer);
-};
-
-void Record_1410c6b20::CombatBehaviorChangeResourcePriority_SaveGame(ByteWriter_1410c6b20* writer)
-{
-    BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(owner->name), 0);
-    uint32_t a = value08;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = a;
-    writer->size = newSize;
-    uint32_t b = value0c;
-    newSize += 4;
-    if (newSize > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = b;
-    writer->size = newSize;
-}
-}   // namespace f4m_1410c6b20
 
 // @f4 0x142abbce0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

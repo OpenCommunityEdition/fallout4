@@ -87,48 +87,6 @@ void Workshop::ToggleEditMode(const ContextData& arContext)
 }
 }   // namespace f4m_14020b0a0
 
-// @f4 0x14020b300
-// Workshop::UpdateItemPanDistance   workshop.cpp:13887
-namespace f4m_14020b310 {
-// Workshop::UpdateItemPanDistance  // src: PDB 1.10.155
-struct ContextData;
-
-extern float DAT_1436dbeb8;              // Workshop::fItemHoldDistantSpeed  // src: PDB 1.10.155
-extern float Workshop_PlacementItemTranslLS;              // Workshop::PlacementItemTranslLS.x  // src: PDB 1.10.155
-
-bool Workshop_CheckFreeMovePosition(const ContextData* arContext);  // Workshop::CheckFreeMovePosition  // src: PDB 1.10.155
-
-void __fastcall Workshop_UpdateItemPanDistance(const ContextData* arContext, bool abLeft, float afGain) // Workshop::UpdateItemPanDistance  // src: PDB 1.10.155
-{
-    float oldX = Workshop_PlacementItemTranslLS;
-    float delta = DAT_1436dbeb8;
-    delta = delta * afGain;
-    if (!abLeft)
-        delta = -delta;
-    Workshop_PlacementItemTranslLS = delta + oldX;
-    if (!Workshop_CheckFreeMovePosition(arContext))
-        Workshop_PlacementItemTranslLS = oldX;
-}
-}   // namespace f4m_14020b310
-
-// @f4 0x14020b360
-// Workshop::UpdateItemVerticalDistance   workshop.cpp:13901
-namespace f4m_14020b370 {
-extern float DAT_1436dbeb8;
-extern float DAT_1458dfe48;
-bool Workshop_CheckFreeMovePosition();
-
-void Workshop_UpdateItemVerticalDistance(void* self, bool increase, float delta) {
-    float previous = DAT_1458dfe48;
-    float step = DAT_1436dbeb8 * delta;
-    if (!increase)
-        step = -step;
-    DAT_1458dfe48 = previous + step;
-    if (!Workshop_CheckFreeMovePosition())
-        DAT_1458dfe48 = previous;
-}
-}   // namespace f4m_14020b370
-
 // @f4 0x14020b400
 // Workshop::SetAdjustmentMode   workshop.cpp:13921
 namespace f4m_14020b410 {
@@ -221,86 +179,6 @@ bool Workshop_CanGoDown()
 }
 }   // namespace f4m_14020b490
 
-// @f4 0x14020b4a0
-// Workshop::CanGoUp   workshop.cpp:14012
-namespace f4m_14020b4b0 {
-uint64_t Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
-
-extern uint16_t Workshop_uiCurrentRow;
-
-bool Workshop_CanGoUp()
-{
-    uint32_t outputValue1;
-    const uint16_t value1 = Workshop_uiCurrentRow;
-    outputValue1 = 0;
-    const uint64_t callResult1 = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1 != 0;
-}
-}   // namespace f4m_14020b4b0
-
-// @f4 0x14020b4e0
-// Workshop::CanGoLeft   workshop.cpp:14013
-namespace f4m_14020b4f0 {
-extern "C" uint16_t Workshop_uiCurrentRow;
-extern "C" void* Workshop_GetSelectedWorkshopMenuNode(uint32_t id, uint32_t* out);
-
-extern "C" bool Workshop_CanGoLeft()
-{
-    uint32_t value = 0;
-    void* result = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &value);
-    if (result != nullptr && value > 0) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14020b4f0
-
-// @f4 0x14020b520
-// Workshop::CanGoRight   workshop.cpp:14014
-namespace f4m_14020b530 {
-struct Local8;
-struct Result0;
-struct Type2_8;
-
-struct Local8
-{
-	unsigned int u0;
-	char pad04[0x4];
-};
-
-struct Result0
-{
-	char pad00[0x8];
-	Type2_8* p8;
-};
-
-struct Type2_8
-{
-	char pad00[0x20];
-	unsigned int u20;
-};
-
-extern unsigned short Workshop_uiCurrentRow;
-Result0* Workshop_GetSelectedWorkshopMenuNode(unsigned int, void*);
-
-unsigned char Workshop_CanGoRight()
-{
-	Local8 kLocal8;
-	unsigned int v0 = Workshop_uiCurrentRow;
-	kLocal8.u0 = 0;
-	Result0* r0 = Workshop_GetSelectedWorkshopMenuNode(v0, &kLocal8);
-	if (r0)
-	{
-	Type2_8* v1 = r0->p8;
-	if (kLocal8.u0 < (r0->p8->u20 - 1))
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14020b530
-
 // @f4 0x14020b570
 // Workshop::ChangeFocusedRowSelection   workshop.cpp:14024
 namespace f4m_14020b580 {
@@ -380,37 +258,3 @@ bool ChangeFocusedRowSelection(bool abLeft, const ContextData& arContext)
 
 } // namespace Workshop
 }   // namespace f4m_14020b580
-
-// @f4 0x14020b680
-// Workshop::HasActiveEditItem   workshop.cpp:14060
-namespace f4m_14020b690 {
-extern uint32_t BSUntypedPointerHandle_hNull;
-extern uint8_t Workshop_bActiveEdit;
-extern uint32_t Workshop_hPlacementItem;
-
-bool Workshop_HasActiveEditItem()
-{
-    if (Workshop_hPlacementItem != BSUntypedPointerHandle_hNull) {
-        if (Workshop_bActiveEdit != 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_14020b690
-
-// @f4 0x14020b6b0
-// Workshop::HasPlacementItem   workshop.cpp:14076
-namespace f4m_14020b6c0 {
-// Compares two global counters for inequality. // src: reasoned name
-
-extern "C" {
-    extern int BSUntypedPointerHandle_hNull;
-    extern int Workshop_hPlacementItem;
-}
-
-bool CountersDiffer()
-{
-    return Workshop_hPlacementItem != BSUntypedPointerHandle_hNull;
-}
-}   // namespace f4m_14020b6c0

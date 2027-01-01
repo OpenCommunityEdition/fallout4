@@ -19,8 +19,10 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/monitor/hkmonitorstream.h"
 #include "havok/common/base/thread/task/hktaskgraph.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
@@ -39,13 +41,13 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/thread/task/hktaskgraph.h"
 #include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
@@ -64,9 +66,15 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
-#ifdef BETAVERSION
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_min2_int_unsigned_int)(int, unsigned int) = &hkMath::min2<int, unsigned int>;
 template void hkArrayUtil::construct<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int, hkTrait::TraitBool<0>);
@@ -113,6 +121,7 @@ template hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::hkRefPtr();
 template hkRefPtr<hknpPrepareConstraintsTask>::hkRefPtr();
 template hkRefPtr<hknpPrepareNarrowPhaseTask>::hkRefPtr();
 template hkRefPtr<hknpSolverTask>::hkRefPtr();
+template hknpGridEntries<hkBlockStreamBase::Range>::hknpGridEntries();
 template hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpConstraintAtomSolverSetup::ConstraintGroup, hkContainerHeapAllocator>::~hkArray();
@@ -144,6 +153,11 @@ template void hkRefPtr<hknpSolverTask>::operator=(hknpSolverTask *);
 template hknpNarrowPhaseTask::ExistingPairsSubTask & hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::operator[](int);
 template hknpNarrowPhaseTask::NewPairSubTask & hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::operator[](int);
 template hknpNarrowPhaseTask::ThreadOutput & hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::operator[](int);
+template struct EmitConversion<hkRefPtr<hknpBuildConstraintJacobiansTask>, hknpBuildConstraintJacobiansTask *>;
+template struct EmitConversion<hkRefPtr<hknpNarrowPhaseTask>, hknpNarrowPhaseTask *>;
+template struct EmitConversion<hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>, hknpPrepare2ndRoundNarrowPhaseTask *>;
+template struct EmitConversion<hkRefPtr<hknpPrepareConstraintsTask>, hknpPrepareConstraintsTask *>;
+template struct EmitConversion<hkRefPtr<hknpPrepareNarrowPhaseTask>, hknpPrepareNarrowPhaseTask *>;
 template hknpNarrowPhaseTask * hkRefPtr<hknpNarrowPhaseTask>::operator->() const;
 template hknpPrepare2ndRoundNarrowPhaseTask * hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::operator->() const;
 template hknpSolverTask * hkRefPtr<hknpSolverTask>::operator->() const;
@@ -198,6 +212,4 @@ template hknpPrepareNarrowPhaseTask * hkRefPtr<hknpPrepareNarrowPhaseTask>::val(
 template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated() const;
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
-#endif

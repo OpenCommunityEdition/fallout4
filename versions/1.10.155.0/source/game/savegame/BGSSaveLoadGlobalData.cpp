@@ -1,3 +1,4 @@
+#include "bscore/bscoretypes.h"
 #include "bscore/bstscraphashmap.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "game/savegame/bgsreconstructformsinallfilesmap.h"
@@ -8,6 +9,7 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "game/savegame/buffers/bgssaveloadstoragewrappers.h"
 #include "game/script/bgsgamevm.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
 void SaveGameWarning(const char *, ...);
@@ -38,5 +40,10 @@ SaveGlobalsFunctor::SaveGlobalsFunctor(BGSSaveGameBuffer *apSave) : apSaveGameBu
 AddToGlobalsMapFunctor::AddToGlobalsMapFunctor(BSTScrapHashMap<TESGlobal *, bool> &arGlobalsMap) : rGlobalsMap(arGlobalsMap) {}
 
 RevertGlobalsFunctor::RevertGlobalsFunctor(BGSReconstructFormsInAllFilesMap &arReconstructForms) : rReconstructForms(arReconstructForms) {}
+
+BSContainer::ForEachResult RevertGlobalsFunctor::operator()(TESForm *apForm) {
+    rReconstructForms.AddForm(apForm, 0);
+    return BSContainer::Continue;
+}
 
 }  // namespace

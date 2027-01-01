@@ -7,6 +7,10 @@
 
 hkMemoryResourceHandle::hkMemoryResourceHandle() {}
 
+hkMemoryResourceHandle::hkMemoryResourceHandle(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                               hkResourceHandle(aFinishLoadedObjectFlag), m_variant(aFinishLoadedObjectFlag),
+                                               m_name(aFinishLoadedObjectFlag), m_references(aFinishLoadedObjectFlag) {}
+
 void hkMemoryResourceHandle::setName(const char *apString) {
     m_name = apString;
 }

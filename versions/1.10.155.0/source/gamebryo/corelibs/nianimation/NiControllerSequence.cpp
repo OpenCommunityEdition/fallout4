@@ -10,6 +10,7 @@
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nistringpalette.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -125,6 +126,13 @@ bool NiControllerSequence::CanSyncTo(NiControllerSequence *pkTargetSequence) {
     return false;
 }
 
+NiObject *NiControllerSequence::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiControllerSequence *pControllerSequence = new NiControllerSequence;
+    CopyMembers(pControllerSequence, kCloning);
+    return pControllerSequence;
+}
+
 void NiControllerSequence::InterpArrayItem::RegisterStreamables(NiStream &kStream) {
     if (m_spInterpolator)
         m_spInterpolator->RegisterStreamables(kStream);
@@ -137,6 +145,14 @@ void NiControllerSequence::InterpArrayItem::SaveBinary(NiStream &kStream) {
     kStream.SaveLinkID(m_spInterpCtlr);
     NiBinaryStream *pBinaryStream = &kStream.Ostr();
     pBinaryStream->Write(&m_ucPriority, 1);
+}
+
+void NiControllerSequence::InterpArrayItem::LoadBinary(NiStream &kStream) {
+    NiObject *pResolveLinkID = kStream.ResolveLinkID();
+    m_spInterpolator = static_cast<NiInterpolator *>(pResolveLinkID);
+    NiObject *pResolveLinkID2 = kStream.ResolveLinkID();
+    m_spInterpCtlr = static_cast<NiInterpController *>(pResolveLinkID2);
+    NiStreamLoadBinary(kStream, m_ucPriority);
 }
 
 void NiControllerSequence::IDTag::RegisterStreamables(NiStream &kStream) {

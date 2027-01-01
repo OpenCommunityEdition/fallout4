@@ -383,18 +383,6 @@ unsigned int BGSCharacterMorph::FacialBoneRegion::GetEffectiveAxes() const
 }
 }   // namespace f4m_1402a35e0
 
-// @f4 0x1402a3680
-// BGSCharacterMorph::GetWeightComponentName   bgscharactermorph.cpp:31
-namespace f4m_1402a3690 {
-extern const char* const ppWeightComponentNamesA[];
-
-// src: Thin, Muscular and Fat entries used in character bone-scale filenames.
-const char* GetBodyMorphName(int morphIndex)
-{
-    return ppWeightComponentNamesA[morphIndex];
-}
-}   // namespace f4m_1402a3690
-
 // @f4 0x1402a36a0
 // BGSCharacterMorph::QBodyMorphRegionName   bgscharactermorph.cpp:21
 namespace f4m_1402a36b0 {

@@ -4,47 +4,6 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ef7c70
-// hkMemoryResourceHandle::hkMemoryResourceHandle   hkresourcehandle.cpp:21
-namespace f4m_141ef7c80 {
-// src: PC_PDB_2019 0x141ef7c80 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkResourceHandle
-{
-public:
-    virtual ~hkResourceHandle();
-
-    uint8_t pad08[0x8];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-class hkMemoryResourceHandle : public hkResourceHandle
-{
-public:
-    hkMemoryResourceHandle(hkFinishLoadedObjectFlag);
-
-    uint8_t m_variant[0x8];   // 10 hkRefVariant
-    hkStringPtr m_name;   // 18
-    uint8_t m_references[0x10];   // 20 hkArray<hkMemoryResourceHandle::ExternalLink,hkContainerHeapAllocator>
-};
-
-hkMemoryResourceHandle::hkMemoryResourceHandle(hkFinishLoadedObjectFlag flag)
-    : m_name(flag)
-{
-}
-}   // namespace f4m_141ef7c80
-
 // @f4 0x141ef7ca0
 // hkMemoryResourceHandle::~hkMemoryResourceHandle   hkresourcehandle.cpp:26
 #pragma push_macro("HK_FORCE_INLINE")

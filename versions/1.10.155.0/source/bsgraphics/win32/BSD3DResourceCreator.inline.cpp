@@ -82,3 +82,12 @@ template void BSGraphics::ResourceCache<BSGraphics::StructuredBuffer>::Shutdown(
 template void BSGraphics::ResourceCache<BSGraphics::Texture>::Shutdown();
 template void BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>::Sync(BSIntToType<1>);
 template void BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>::Sync(BSIntToType<1>);
+
+#ifdef BETAVERSION
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<80, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<80, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+#endif

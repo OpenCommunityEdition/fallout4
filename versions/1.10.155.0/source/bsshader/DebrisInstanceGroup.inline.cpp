@@ -26,6 +26,14 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroupPass; }
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>::Add<NVFlex::DebrisInstanceNode *>(NVFlex::DebrisInstanceNode *);
 template void BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<NVFlex::DebrisData const &>(unsigned int, unsigned int, NVFlex::DebrisData const &);
 template void BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>::ConstructItems<NVFlex::DebrisInstanceNode *>(unsigned int, unsigned int, NVFlex::DebrisInstanceNode *);
@@ -76,6 +84,8 @@ template bool NiPointer<NVFlex::DebrisInstanceNode>::operator==(NVFlex::DebrisIn
 template bool BSTArrayConstIterator<NiPointer<NVFlex::DebrisInstanceNode>>::operator!=(BSTArrayConstIterator<NiPointer<NVFlex::DebrisInstanceNode>> const &) const;
 template NVFlex::DebrisData const & BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int) const;
 template NiPointer<NVFlex::DebrisInstanceNode> const & BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<NVFlex::DebrisInstanceData>, NVFlex::DebrisInstanceData *>;
+template struct EmitConversion<NiPointer<NVFlex::DebrisInstanceGroupPass>, NVFlex::DebrisInstanceGroupPass *>;
 template NVFlex::DebrisInstanceData * NiPointer<NVFlex::DebrisInstanceData>::operator->() const;
 template NVFlex::DebrisInstanceGroupPass * NiPointer<NVFlex::DebrisInstanceGroupPass>::operator->() const;
 template NiPointer<NVFlex::DebrisInstanceNode> & BSTArrayIterator<NiPointer<NVFlex::DebrisInstanceNode>>::operator*() const;

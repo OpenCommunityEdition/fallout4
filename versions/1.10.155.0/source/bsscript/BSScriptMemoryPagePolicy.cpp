@@ -4,6 +4,8 @@ namespace BSScript {
 
 IMemoryPagePolicy::~IMemoryPagePolicy() {}
 
+SimpleAllocMemoryPagePolicy::~SimpleAllocMemoryPagePolicy() {}
+
 unsigned int SimpleAllocMemoryPagePolicy::MaximumPageSize() const {
     return uiMaxPageSizeC;
 }

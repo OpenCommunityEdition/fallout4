@@ -77,41 +77,6 @@ void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
 }
 }   // namespace f4m_1428430a0
 
-// @f4 0x1428431c0
-// BSPackedCombinedGeomDataExtra::CreateObject   bspackedcombinedgeomdataextra.cpp:1361
-namespace f4m_1428431d0 {
-extern "C" {
-    extern int DAT_1438cce00;
-    extern int DAT_1438cc980;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void* MemoryManager_Allocate(void* a, unsigned long b, unsigned long c, unsigned long d);
-    void* BSPackedCombinedGeomDataExtra_ctor(void* a);
-}
-
-// Thread-local guard slot (TLS template offset 0x9c0).
-// src: reasoned name - guards a resource-manager lookup with a thread-local value.
-extern "C" __declspec(thread) int etMemContextS;
-
-struct Guard {
-    int value;
-    __forceinline Guard(int v) : value(etMemContextS) { etMemContextS = v; }
-    __forceinline ~Guard() { etMemContextS = value; }
-};
-
-void* BSPackedCombinedGeomDataExtra_CreateObject()
-{
-    Guard oldGuard(0x3b);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* block = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, 0);
-    if (block) {
-        void* r = BSPackedCombinedGeomDataExtra_ctor(block);
-        return r;
-    }
-    return 0;
-}
-}   // namespace f4m_1428431d0
-
 // @f4 0x142843250
 // BSPackedCombinedGeomDataExtra::~BSPackedCombinedGeomDataExtra   bspackedcombinedgeomdataextra.cpp:40
 namespace f4m_142843260 {

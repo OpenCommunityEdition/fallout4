@@ -128,23 +128,6 @@ ForEachResult SplineCollector::lambda_9656ec23_op_call(const GridConnection& arG
 }
 }   // namespace f4m_14021c1e0
 
-// @f4 0x14021c2f0
-// <lambda_bc3de99deb5a7f3d36d833421ef4a336>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14021c300 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bc3de99d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14021c300
-
 // @f4 0x14021c370
 // <lambda_7eb145eafecf92ee5a8d091de99b0139>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14021c380 {
@@ -195,34 +178,6 @@ bool lambda_cb12c6b5_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14021c500
-
-// @f4 0x14021c560
-// <lambda_3f23b66fc23b9e1d8388cf719c26a03a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14021c570 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3f23b66f_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14021c570
 
 // @f4 0x14021c630
 // <lambda_c65fb5ce85b4250d0e774f9116fb2b86>::operator()   bsqueuedresourcecollection.h:251
@@ -348,94 +303,6 @@ int lambda_18a48d49_op_call(void* apArg1)
     return 1;
 }
 }   // namespace f4m_14021c8c0
-
-// @f4 0x14021c930
-// <lambda_6406f82ae349fd31392c9e2817c490c9>::operator()   workshop.cpp:1062
-namespace f4m_14021c940 {
-// Object reached through the second argument: a two-qword engine header
-// followed by the payload the predicate reads.
-struct InspectedObject {
-    void* vtable;
-    const void* signature;
-    uint32_t payload;
-};
-
-// Second argument: one reference to the inspected object.
-struct ObjectReference {
-    InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
-};
-
-// First argument: the handle under test and the context the fallback call needs.
-struct EvaluationState {
-    TargetHandle* handle;
-    void* context;
-};
-
-extern bool ConnectPointNamesMatch(void* instance, void* payload);
-extern int lambda_5a6045c1_op_call(void* context, ObjectReference* reference);
-extern const void* DAT_1458e0af0;
-
-int lambda_6406f82a_op_call(EvaluationState* state, ObjectReference* reference)
-{
-    if (!(state->handle->instance != 0 &&
-          reference->object->signature == DAT_1458e0af0 &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
-        if (state->handle->instance == 0)
-            return lambda_5a6045c1_op_call(state->context, reference);
-        return 1;
-    }
-    return lambda_5a6045c1_op_call(state->context, reference);
-}
-}   // namespace f4m_14021c940
-
-// @f4 0x14021cb00
-// <lambda_a3ebd9f70314a547167d74a7bfd74781>::operator()   workshop.cpp:1062
-namespace f4m_14021cb10 {
-// Object reached through the second argument: a two-qword engine header
-// followed by the payload the predicate reads.
-struct InspectedObject {
-    void* vtable;
-    const void* signature;
-    uint32_t payload;
-};
-
-// Second argument: one reference to the inspected object.
-struct ObjectReference {
-    InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
-};
-
-// First argument: the handle under test and the context the fallback call needs.
-struct EvaluationState {
-    TargetHandle* handle;
-    void* context;
-};
-
-extern bool ConnectPointNamesMatch(void* instance, void* payload);
-extern int lambda_9dace970_op_call(void* context, ObjectReference* reference);
-extern const void* DAT_1458e0b10;
-
-int lambda_a3ebd9f7_op_call(EvaluationState* state, ObjectReference* reference)
-{
-    if (!(state->handle->instance != 0 &&
-          reference->object->signature == DAT_1458e0b10 &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
-        if (state->handle->instance == 0)
-            return lambda_9dace970_op_call(state->context, reference);
-        return 1;
-    }
-    return lambda_9dace970_op_call(state->context, reference);
-}
-}   // namespace f4m_14021cb10
 
 // @f4 0x14021cbd0
 // <lambda_aad38bcc42d4a94f1e646ae7313a281e>::operator()   workshop.cpp:1062

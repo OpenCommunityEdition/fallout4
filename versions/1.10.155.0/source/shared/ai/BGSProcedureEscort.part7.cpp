@@ -1863,16 +1863,6 @@ void BSPathingRequest_SetPathAsLargeCreature(void *object, bool value) {
 }
 }   // namespace f4m_1406d1980
 
-// @f4 0x1406d19d0
-// BSPathingActorAttributes::SetTraversalFlag   bspathingactorattributes.h:172
-namespace f4m_1406d19e0 {
-// Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
-void BSPathingActorAttributes_SetTraversalFlag(uint8_t* object, uint8_t bits)
-{
-    object[0x1c] |= bits;
-}
-}   // namespace f4m_1406d19e0
-
 // @f4 0x1406d19e0
 // BSPathingActorAttributes::SetTraversalFlags   bspathingactorattributes.h:170
 namespace f4m_1406d19f0 {

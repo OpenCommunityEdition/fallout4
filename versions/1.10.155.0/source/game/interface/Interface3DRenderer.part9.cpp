@@ -726,44 +726,6 @@ void Interface3D_Renderer_MainScreen_ClearLights(Object* apArg1)
 }
 }   // namespace f4m_140ae6290
 
-// @f4 0x140ae63d0
-// Interface3D::Renderer::Offscreen_GetRenderTargetWidth   interface3drenderer.cpp:133
-namespace f4m_140ae63e0 {
-// src: reasoned name. An object with a 32-bit selector at +0x68.
-struct SelectorAt68 {
-    char unk00[0x68];
-    uint32_t selector;  // 68
-};
-
-extern uint32_t DAT_146541f70;  // the value used when the selector is set
-extern uint32_t DAT_1438ca508;  // the value used when it is clear
-
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
-uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetWidth(const SelectorAt68* object)
-{
-    return object->selector == 0 ? DAT_1438ca508 : DAT_146541f70;
-}
-}   // namespace f4m_140ae63e0
-
-// @f4 0x140ae63f0
-// Interface3D::Renderer::Offscreen_GetRenderTargetHeight   interface3drenderer.cpp:135
-namespace f4m_140ae6400 {
-// src: reasoned name. An object with a 32-bit selector at +0x68.
-struct SelectorAt68 {
-    char unk00[0x68];
-    uint32_t selector;  // 68
-};
-
-extern uint32_t DAT_146541f74;  // the value used when the selector is set
-extern uint32_t DAT_1438ca520;  // the value used when it is clear
-
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
-uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetHeight(const SelectorAt68* object)
-{
-    return object->selector == 0 ? DAT_1438ca520 : DAT_146541f74;
-}
-}   // namespace f4m_140ae6400
-
 // @f4 0x140ae6470
 // Interface3D::Renderer::Offscreen_Set3D   interface3drenderer.cpp:448
 namespace f4m_140ae6480 {

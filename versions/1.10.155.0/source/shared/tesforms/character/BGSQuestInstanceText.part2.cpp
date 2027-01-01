@@ -5,41 +5,6 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x140574800
-// BGSQuestInstanceText::~BGSQuestInstanceText   bgsquestinstancetext.cpp:49
-namespace f4m_140574810 {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct HeapArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ~HeapArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-
-struct ArrayPair {
-    uint64_t unk00;
-    HeapArray first;
-    HeapArray second;
-
-    ~ArrayPair();
-};
-
-// src: reasoned name (destructor of an unidentified class that holds two heap arrays)
-ArrayPair::~ArrayPair()
-{
-}
-}   // namespace f4m_140574810
-
 // @f4 0x140574ed0
 // BGSQuestInstanceText::AddAlias   bgsquestinstancetext.cpp:152
 namespace f4m_140574ee0 {

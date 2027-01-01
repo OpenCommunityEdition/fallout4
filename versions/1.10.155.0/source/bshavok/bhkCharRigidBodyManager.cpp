@@ -21,3 +21,5 @@ void CharRigidBodyBetweenCollideAndSolveTask::getName(hkStringBuf &arStringBuf, 
 }
 
 }  // namespace
+
+bhkCharRigidBodyManager::~bhkCharRigidBodyManager() {}

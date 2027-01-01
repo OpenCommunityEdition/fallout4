@@ -12,6 +12,8 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nivisiblearray.h"
 
+BSParabolicCullingProcess::~BSParabolicCullingProcess() {}
+
 void BSParabolicCullingProcess::SetBackAccumulator(NiAccumulator *apBackAccumulator) {
     spBackAccumulator = apBackAccumulator;
 }

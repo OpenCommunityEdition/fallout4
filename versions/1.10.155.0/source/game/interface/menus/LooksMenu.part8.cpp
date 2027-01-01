@@ -1221,22 +1221,6 @@ Object* IDEvent_ctor(Object* apArg1)
 }
 }   // namespace f4m_140b43fd0
 
-// @f4 0x140b44430
-// LooksMenuUtils::ChangePresetConfirmCallback::operator()   looksmenu.cpp:1398
-namespace f4m_140b44440 {
-void LooksMenu_CommitCharacterPresetChange(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LooksMenuUtils_ChangePresetConfirmCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-        LooksMenu_CommitCharacterPresetChange(value2, value1);
-    }
-}
-}   // namespace f4m_140b44440
-
 // @f4 0x140b445d0
 // BGSChargenUtils::`scalar deleting destructor'
 namespace f4m_140b445e0 {

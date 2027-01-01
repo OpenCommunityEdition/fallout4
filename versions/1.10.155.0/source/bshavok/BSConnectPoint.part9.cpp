@@ -781,66 +781,6 @@ void NamedEntryData::BSConnectPoint_Parents_SaveBinary(NiStream& stream) {
 }
 }   // namespace f4m_141d676a0
 
-// @f4 0x141d67860
-// BSConnectPoint::Parents::Parents   bsconnectpoint.cpp:945
-namespace f4m_141d67870 {
-namespace BSStringPool { struct Entry; }
-class BSFixedString { const BSStringPool::Entry* entry; };
-
-class NiExtraData : public NiObject {
-public:
-    explicit NiExtraData(const BSFixedString& name);
-    ~NiExtraData() override;
-
-private:
-    BSFixedString name;
-};
-
-extern "C" const BSFixedString BSConnectPoint_Parents_TagS; // CPA
-extern "C" BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern "C" BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* storage);
-
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefCountPolicy> class BSTSmartPointer;
-
-template <class T, class Allocator>
-class BSTArray {
-public:
-    BSTArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&storage);
-    }
-
-    ~BSTArray();
-
-private:
-    Allocator allocator;
-    BSTArrayBase storage;
-};
-
-namespace BSConnectPoint {
-class Parent;
-
-class Parents : public NiExtraData {
-public:
-    Parents();
-    ~Parents() override;
-
-private:
-    BSTArray<BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> parents;
-};
-}
-
-static_assert(sizeof(NiExtraData) == 0x18, "Named extra data layout");
-static_assert(sizeof(BSConnectPoint::Parents) == 0x30, "Connect point parents layout");
-
-// src: PC_PDB_2019 0x141d67870
-BSConnectPoint::Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS)
-{
-}
-}   // namespace f4m_141d67870
-
 // @f4 0x141d67d20
 // BSConnectPoint::ChildOrigin::ClearAllOriginData   bsconnectpoint.cpp:1172
 namespace f4m_141d67d30 {
@@ -3825,46 +3765,6 @@ bool BSConnectPoint_ConnectPointName_op_equals(const Rec_141d6b1c0* a, const Rec
     return false;
 }
 }   // namespace f4m_141d6b1c0
-
-// @f4 0x141d6b3a0
-// BSConnectPoint::Parents::`scalar deleting destructor'
-namespace f4m_141d6b3b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0xf];
-    unsigned char m28; // +0x28
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void* BSTArray_Clear(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTArrayBase_dtor(void*);
-void* BSTArrayHeapAllocator_dtor(void*);
-void* NiExtraData_dtor(void*);
-
-void* BSConnectPoint_Parents_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    BSTArray_Clear(&apArg1->m18, 1);
-    BSTArrayBase_dtor(&apArg1->m28);
-    BSTArrayHeapAllocator_dtor(&apArg1->m18);
-    NiExtraData_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141d6b3b0
 
 // @f4 0x141d6b670
 // BSConnectPoint::ConnectPointName::GetFullName   bsconnectpoint.cpp:163

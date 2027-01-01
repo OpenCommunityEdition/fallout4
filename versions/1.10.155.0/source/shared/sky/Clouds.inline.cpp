@@ -6,6 +6,7 @@ class __declspec(dllexport) BSSkyShaderProperty;
 class __declspec(dllexport) TESWeather;
 class __declspec(dllexport) Sky;
 class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) BSSkyShader;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -18,6 +19,7 @@ class __declspec(dllexport) BSShaderProperty;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/shaders/bsskyshader.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
 #include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"

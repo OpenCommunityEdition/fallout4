@@ -12,10 +12,13 @@
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combattargetselector.h"
 #include "game/ai/combat/combattargetselector.local.h"
+#include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fCombatTargetSelectorScorePreferredTarget;
 
@@ -40,6 +43,13 @@ BSPointerHandle<Actor> CombatTargetSelectorFixed::SelectTarget() {
 CombatTargetSelector::CombatTargetSelector(CombatController *apCombatController,
     CombatTargetSelector::PRIORITY aePriority) : pCombatController(apCombatController), ePriority(aePriority), Flags(1) {
     pCombatController->AddTargetSelector(this);
+}
+
+void CombatTargetSelector::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(hTarget, 0);
+    apSaveGameBuffer->SaveDataEndian(&ePriority, sizeof(ePriority), sizeof(ePriority), 0);
+    Flags.SaveGame(apSaveGameBuffer);
 }
 
 void CombatTargetSelector::FinishLoadGame(BGSLoadGameBuffer *) {

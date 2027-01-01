@@ -6,6 +6,7 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/tree/hksortedtree.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -25,6 +26,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -75,6 +84,7 @@ template hkgpCgoInternal::TriangleInfo & hkArrayBase<hkgpCgoInternal::TriangleIn
 template hkgpCgoInternal::TriangleInfo const & hkArrayBase<hkgpCgoInternal::TriangleInfo>::operator[](int) const;
 template hkgpCgoInternal::VertexInfo & hkArrayBase<hkgpCgoInternal::VertexInfo>::operator[](int);
 template hkgpCgoInternal::VertexInfo const & hkArrayBase<hkgpCgoInternal::VertexInfo>::operator[](int) const;
+template struct EmitConversion<hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator, hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator const *>;
 template hkgpCgoInternal::UpdateJob * hkgpJobQueue::ReferenceWrapper<hkgpCgoInternal::UpdateJob>::operator->();
 template struct Emit<hkgpIndexedMeshDefinitions::Triangle * (hkgpCgoInternal::HTriangle::*)() const, &hkgpCgoInternal::HTriangle::operator->>;
 template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator & hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::VertexIterator::operator++();

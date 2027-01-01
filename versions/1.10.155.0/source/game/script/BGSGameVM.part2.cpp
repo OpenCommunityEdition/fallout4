@@ -3287,49 +3287,6 @@ bool GameVM::LoadUserLogs(const BSStorage& arStream, bool* apbSuccess)
 }
 }   // namespace f4m_1413771f0
 
-// @f4 0x141377550
-// GameVM::HandleIDRemap   bgsgamevm.cpp:2936
-namespace f4m_141377560 {
-// src: PC_PDB_2019 0x141377560
-// GameVM::HandleIDRemap: a form ID was remapped; tells the VM the old handle became the new one (allocations made
-// meanwhile are tagged with memory context 0x12).
-
-extern __declspec(thread) uint32_t etMemContextS;  // the thread's current memory context
-
-class BSAutoMemContext
-{
-public:
-    explicit BSAutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
-    ~BSAutoMemContext() { etMemContextS = uiOldContext; }
-
-    uint32_t uiOldContext;
-};
-
-namespace GameScript
-{
-class HandlePolicy
-{
-public:
-    static uint64_t GetHandleForFormID(unsigned int aFormID);
-};
-}
-
-class GameVM
-{
-private:
-    void HandleIDRemap(unsigned int aOldID, unsigned int aNewID);
-    void HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle);
-};
-
-void GameVM::HandleIDRemap(unsigned int aOldID, unsigned int aNewID)
-{
-    BSAutoMemContext kContext(0x12);
-    const uint64_t oldHandle = GameScript::HandlePolicy::GetHandleForFormID(aOldID);
-    const uint64_t newHandle = GameScript::HandlePolicy::GetHandleForFormID(aNewID);
-    HandleChanged(oldHandle, newHandle);
-}
-}   // namespace f4m_141377560
-
 // @f4 0x141378640
 // <lambda_070e0ad789e821c749ce9775d354103d>::operator()   bgsgamevm.cpp:733
 namespace f4m_141378650 {

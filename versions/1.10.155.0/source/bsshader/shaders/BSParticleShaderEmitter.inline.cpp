@@ -13,7 +13,6 @@ class __declspec(dllexport) BSFlattenedBoneRef;
 #include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "bsshader/shaders/bsparticleshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
-#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"

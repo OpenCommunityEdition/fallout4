@@ -7,8 +7,11 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraintmx.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.inl"
+#include "havok/common/base/math/vector/mx/hkmxvectorutil.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -28,6 +31,18 @@ template hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::hkArrayBase();
 template hkArrayBase<hclVolumeConstraintMx::ApplySingleData>::hkArrayBase();
 template hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::hkArrayBase();
 template hkArrayBase<hclVolumeConstraintMx::FrameSingleData>::hkArrayBase();
+template void hkMxVectorf_Implementation::setScalarBroadcastH<1, 1>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<1, 2>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<1, 0>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<2, 1>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<2, 2>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<2, 0>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<3, 1>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<3, 2>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<3, 0>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<4, 1>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<4, 2>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<4, 0>::apply(hkVector4f *, hkVector4f const *);
 template hclVolumeConstraintMx::ApplyBatchData const * hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::begin() const;
 template hclVolumeConstraintMx::FrameBatchData const * hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::begin() const;
 template int hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::getSize() const;
@@ -35,7 +50,5 @@ template int hkArrayBase<hclVolumeConstraintMx::ApplySingleData>::getSize() cons
 template int hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::getSize() const;
 template int hkArrayBase<hclVolumeConstraintMx::FrameSingleData>::getSize() const;
 
-#ifdef BETAVERSION
 template void hkMxVectorf_Implementation::setMulH<4>(hkVector4f *, hkVector4f const *, hkVector4f const *);
 template void hkMxVectorf<4>::setMul(hkMxVectorf<4> const &, hkMxVectorf<4> const &);
-#endif

@@ -128,3 +128,11 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Crimson7077](https://github.com/Crimson7077) | 1 | 50 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
+
+## Libraries whose source is public
+
+Fallout4Beta.exe contains these. Their files are the official releases, with their copyright notices; what was changed is said at the top of each file.
+
+- [curl](https://curl.se) 7.37.0, from https://curl.se/download/curl-7.37.0.tar.gz: curl licence, see `versions/1.10.155.0/source/external/tools/curl/7.37.0/COPYING`.
+- [Lua](https://www.lua.org) 5.3.0, from https://www.lua.org/ftp/lua-5.3.0.tar.gz: MIT licence, see the end of `versions/1.10.155.0/source/bslua/lua.h`.
+- [mongoose](https://github.com/cesanta/mongoose) 3.0 (commit d7cba57e of 2011): MIT licence, at the top of `versions/1.10.155.0/source/bsdiag/mongoose/mongoose.c`.

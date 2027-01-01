@@ -18,67 +18,6 @@
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1400b71e0
-// ExtraAnimGraphManager::~ExtraAnimGraphManager   extradataobjects.cpp:164
-namespace f4m_1400b71e0 {
-struct RC { virtual ~RC(); long rc; };
-struct Ptr { RC* p;
-  void Reset() { RC* o = p; if (o) { p = 0; if (_InterlockedDecrement(&o->rc) == 0) delete o; } }
-  ~Ptr() { RC* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; } };
-// src: RTTI
-struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
-// src: RTTI
-struct ExtraAnimGraphManager : BSExtraData { Ptr ptr; virtual ~ExtraAnimGraphManager(); };
-// src: RTTI
-ExtraAnimGraphManager::~ExtraAnimGraphManager() { ptr.Reset(); }
-}   // namespace f4m_1400b71e0
-
-// @f4 0x1400b72e0
-// ExtraDismemberedLimbs::ExtraDismemberedLimbs   extradataobjects.cpp:203
-namespace f4m_1400b72e0 {
-// One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSExtraData {
-public:
-    BSExtraData(uint8_t type) : next(0), flags(0), type(type) {}
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The limbs cut off an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ExtraDismemberedLimbs : public BSExtraData {
-public:
-    ExtraDismemberedLimbs();
-    ~ExtraDismemberedLimbs();
-
-    uint32_t limbs;
-    bool processed;
-    BSTArray data;
-    void* weapon;
-    int64_t formID;
-};
-
-// src: modding community (Buffout 4 PDB)
-ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), processed(false), weapon(0), formID(-1)
-{
-}
-}   // namespace f4m_1400b72e0
-
 // @f4 0x1400b7350
 // ExtraDismemberedLimbs::~ExtraDismemberedLimbs   extradataobjects.cpp:207
 namespace f4m_1400b7350 {
@@ -339,20 +278,6 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
 }
 }   // namespace f4m_1400b7490
 
-// @f4 0x1400b9110
-// ExtraUsedMarkers::ExtraUsedMarkers   extradataobjects.cpp:1463
-namespace f4m_1400b9110 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraUsedMarkers : BSExtraData { Arr arr; ExtraUsedMarkers(); virtual ~ExtraUsedMarkers(); };
-ExtraUsedMarkers::ExtraUsedMarkers() : BSExtraData(0x12) {}
-}   // namespace f4m_1400b9110
-
 // @f4 0x1400b91c0
 // ExtraUsedMarkers::SetMarkerUsed   extradataobjects.cpp:1520
 namespace f4m_1400b91c0 {
@@ -471,20 +396,6 @@ void ExtraUsedMarkers::SetMarkerUsed(unsigned int auiMarkerIndex, Actor& arActor
     }
 }
 }   // namespace f4m_1400b91c0
-
-// @f4 0x1400b93b0
-// ExtraReservedMarkers::ExtraReservedMarkers   extradataobjects.cpp:1546
-namespace f4m_1400b93b0 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraReservedMarkers : BSExtraData { Arr arr; ExtraReservedMarkers(); virtual ~ExtraReservedMarkers(); };
-ExtraReservedMarkers::ExtraReservedMarkers() : BSExtraData(0x7e) {}
-}   // namespace f4m_1400b93b0
 
 // @f4 0x1400b9450
 // ExtraReservedMarkers::SetMarkerReserved   extradataobjects.cpp:1596
@@ -826,113 +737,6 @@ void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKeyword, TESObjectREFR* apRef, b
     pLink->pRef = apRef;
 }
 }   // namespace f4m_1400ba060
-
-// @f4 0x1400ba510
-// ExtraLinkedRefChildren::ExtraLinkedRefChildren   extradataobjects.cpp:1753
-namespace f4m_1400ba510 {
-// One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSExtraData {
-public:
-    BSExtraData(uint8_t type) : next(0), flags(0), type(type) {}
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
-// The block of a small array that starts in the object itself.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTSmallArrayHeapAllocator {
-    BSTSmallArrayHeapAllocator() : capacity(0x80000000) {}
-
-    uint32_t capacity;
-    uint8_t local[0x14];
-};
-
-// The references linked to this one.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ExtraLinkedRefChildren : public BSExtraData {
-public:
-    ExtraLinkedRefChildren();
-    ~ExtraLinkedRefChildren();
-
-    // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-    static void BSTArrayBase_ctor(void* array);
-
-    BSTSmallArrayHeapAllocator allocator;
-    uint32_t size;
-};
-
-// src: modding community (Buffout 4 PDB)
-ExtraLinkedRefChildren::ExtraLinkedRefChildren() : BSExtraData(0x51)
-{
-    BSTArrayBase_ctor(&size);
-}
-}   // namespace f4m_1400ba510
-
-// @f4 0x1400ba550
-// ExtraLinkedRefChildren::~ExtraLinkedRefChildren   extradataobjects.cpp:1759
-namespace f4m_1400ba550 {
-// The block of a BSTSmallArray while its elements are stored in the object itself.
-const uint32_t kBlockIsInline = 0x80000000;
-
-// The destructor of BSTArrayBase is not declared in the image, so it is called by placeholder
-// as a free function taking the object pointer.
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// The heap block of a BSTSmallArray.  The elements live in the object while uiFlags has the
-// inline bit, and on the heap otherwise.
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    void Deallocate();
-
-    uint32_t uiFlags;
-    union {
-        void* data;
-        uint64_t inlineBlock[2];
-    };
-};
-
-template <class T, uint32_t N>
-struct BSTSmallArray {
-    BSTSmallArrayHeapAllocatorCore allocator;
-    BSTArrayBase base;
-
-    ~BSTSmallArray()
-    {
-        void* block = (allocator.uiFlags & kBlockIsInline) ? (void*)allocator.inlineBlock : allocator.data;
-        if (block) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint32_t type;
-};
-
-class ExtraLinkedRefChildren : public BSExtraData {
-public:
-    struct LinkedRefChild {
-        void* object;
-        void* reference;
-    };
-
-    virtual ~ExtraLinkedRefChildren();
-
-    BSTSmallArray<LinkedRefChild, 1> LinkedChildrenA;
-};
-
-// src: PC_PDB_2019 0x1400ba550
-ExtraLinkedRefChildren::~ExtraLinkedRefChildren()
-{
-}
-}   // namespace f4m_1400ba550
 
 // @f4 0x1400ba710
 // ExtraPowerLinks::LoadGame   extradataobjects.cpp:7283
@@ -1498,20 +1302,6 @@ struct ExtraSavedHavokData : BSExtraData { Holder data; virtual ~ExtraSavedHavok
 ExtraSavedHavokData::~ExtraSavedHavokData() {}
 }   // namespace f4m_1400bcbe0
 
-// @f4 0x1400bccb0
-// ExtraFriendHits::ExtraFriendHits   extradataobjects.cpp:2937
-namespace f4m_1400bccb0 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraFriendHits : BSExtraData { Arr arr; ExtraFriendHits(); virtual ~ExtraFriendHits(); };
-ExtraFriendHits::ExtraFriendHits() : BSExtraData(0x44) {}
-}   // namespace f4m_1400bccb0
-
 // @f4 0x1400bcd00
 // ExtraFriendHits::AddHit   extradataobjects.cpp:2941
 namespace f4m_1400bcd00 {
@@ -1772,20 +1562,6 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESActorBase* apActorBase)
         rank.cRank = -1;
 }
 }   // namespace f4m_1400bd740
-
-// @f4 0x1400be100
-// ExtraGuardedRefData::ExtraGuardedRefData   extradataobjects.cpp:687
-namespace f4m_1400be100 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraGuardedRefData : BSExtraData { Arr arr; ExtraGuardedRefData(); virtual ~ExtraGuardedRefData(); };
-ExtraGuardedRefData::ExtraGuardedRefData() : BSExtraData(0x78) {}
-}   // namespace f4m_1400be100
 
 // @f4 0x1400be7d0
 // ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay   extradataobjects.cpp:3355
@@ -2156,42 +1932,6 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_1400beef0
-
-// @f4 0x1400bf040
-// ExtraAliasInstanceArray::ExtraAliasInstanceArray   extradataobjects.cpp:3591
-namespace f4m_1400bf040 {
-class BSExtraData
-{
-public:
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    BSExtraData(unsigned char type) : pNext(0), usFlags(0), cEtype(type) {}
-    virtual ~BSExtraData();
-};
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-struct ConstructedHeapAllocator : BSTArrayHeapAllocator { ConstructedHeapAllocator() { BSTArrayHeapAllocator_ctor(this); } };
-struct ConstructedArrayBase : BSTArrayBase { ConstructedArrayBase() { BSTArrayBase_ctor(this); } };
-struct AliasInstanceArray : ConstructedHeapAllocator, ConstructedArrayBase {};
-class BSReadWriteLock
-{
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-public:
-    BSReadWriteLock();
-};
-class ExtraAliasInstanceArray : public BSExtraData
-{
-    AliasInstanceArray pAliasArrayA;
-    BSReadWriteLock AliasArrayLock;
-public:
-    ExtraAliasInstanceArray();
-    virtual ~ExtraAliasInstanceArray();
-};
-// src: PC_PDB_2019 0x1400bf040
-ExtraAliasInstanceArray::ExtraAliasInstanceArray() : BSExtraData(0x88), AliasArrayLock(BSReadWriteLock()) {}
-}   // namespace f4m_1400bf040
 
 // @f4 0x1400bf120
 // ExtraAliasInstanceArray::AddAlias   extradataobjects.cpp:3621
@@ -3366,20 +3106,6 @@ bool ExtraAliasInstanceArray::HasKeyWord(const BGSKeyword* apKeyword) const
 }
 }   // namespace f4m_1400c0050
 
-// @f4 0x1400c0470
-// ExtraPromotedRef::ExtraPromotedRef   extradataobjects.cpp:3966
-namespace f4m_1400c0470 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraPromotedRef : BSExtraData { Arr arr; ExtraPromotedRef(); virtual ~ExtraPromotedRef(); };
-ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(0x8c) {}
-}   // namespace f4m_1400c0470
-
 // @f4 0x1400c04c0
 // ExtraPromotedRef::IsOwner   extradataobjects.cpp:3982
 namespace f4m_1400c04c0 {
@@ -3777,61 +3503,6 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_1400c0e80
-
-// @f4 0x1400c3b10
-// ExtraDecalGroup::~ExtraDecalGroup   extradataobjects.cpp:4881
-namespace f4m_1400c3b10 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-struct DoorTeleportData;
-void BGSDecalGroup_dtor(DoorTeleportData* a_data);
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    unsigned char type;
-};
-
-class ExtraDecalGroup : public BSExtraData
-{
-public:
-    virtual ~ExtraDecalGroup();
-
-    DoorTeleportData* teleportData;
-};
-
-ExtraDecalGroup::~ExtraDecalGroup()
-{
-    DoorTeleportData* data = teleportData;
-    if (data) {
-        BGSDecalGroup_dtor(data);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(data, false);
-    }
-}
-}   // namespace f4m_1400c3b10
-
-// @f4 0x1400c3bc0
-// ExtraCellGrassData::ExtraCellGrassData   extradataobjects.cpp:5458
-namespace f4m_1400c3bc0 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraCellGrassData : BSExtraData { Arr arr; void* extra; ExtraCellGrassData(); virtual ~ExtraCellGrassData(); };
-ExtraCellGrassData::ExtraCellGrassData() : BSExtraData(0xa7), extra(0) {}
-}   // namespace f4m_1400c3bc0
 
 // @f4 0x1400c4640
 // ExtraScriptedAnimDependence::SaveGame   extradataobjects.cpp:5492
@@ -8213,92 +7884,6 @@ void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, A
 }
 }   // namespace f4m_1400cd040
 
-// @f4 0x1400d3dc0
-// ExtraLinkedRef::~ExtraLinkedRef
-namespace f4m_1400d3dc0 {
-// addr: 0x1400d3dc0
-// src: RTTI
-
-
-extern void* DAT_142c4bdf0[];
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-class BSTSmallArrayHeapAllocatorCore_1400d3dc0
-{
-public:
-    void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-    uint32_t uiCapacity : 31;
-    uint32_t bLocal : 1;
-};
-
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator_1400d3dc0 : public BSTSmallArrayHeapAllocatorCore_1400d3dc0
-{
-public:
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };
-};
-
-template <class T, class Allocator>
-class BSTArray_1400d3dc0 : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray_1400d3dc0()
-    {
-        void* buffer = this->bLocal ? (void*)this->Local : this->pHeap;
-        if (buffer)
-        {
-            uint32_t count = this->size;
-            T* items = (T*)buffer;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->BSTSmallArrayHeapAllocatorCore_Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-template <class T, uint32_t N>
-class BSTSmallArray_1400d3dc0 : public BSTArray_1400d3dc0<T, BSTSmallArrayHeapAllocator_1400d3dc0<sizeof(T) * N> >
-{
-};
-
-struct BSExtraData_1400d3dc0
-{
-    void* vftable;
-    BSExtraData_1400d3dc0* pNext;
-    uint16_t flags;
-    uint8_t type;
-
-    ~BSExtraData_1400d3dc0()
-    {
-        vftable = DAT_142c4bdf0;
-    }
-};
-
-struct LinkedRef_1400d3dc0
-{
-    void* pKeyword;
-    void* pRef;
-};
-
-struct ExtraLinkedRef_1400d3dc0 : BSExtraData_1400d3dc0
-{
-    BSTSmallArray_1400d3dc0<LinkedRef_1400d3dc0, 1> LinkedRefsA;
-    bool bTransientRefs;
-};
-
-void ExtraLinkedRef_dtor(ExtraLinkedRef_1400d3dc0* self)
-{
-    self->~ExtraLinkedRef_1400d3dc0();
-}
-}   // namespace f4m_1400d3dc0
-
 // @f4 0x1400d51f0
 // `anonymous namespace'::TextPairParserFunc::operator()   extradataobjects.cpp:4558
 namespace f4m_1400d51f0 {
@@ -8393,109 +7978,6 @@ const char* TextPairParserFunc::TextPairParserFunc_op_call(const char* apTag, co
     return result;
 }
 }   // namespace f4m_1400d51f0
-
-// @f4 0x1400d6aa0
-// ExtraLinkedRefChildren::`scalar deleting destructor'
-namespace f4m_1400d6aa0 {
-// src: PC_PDB_2019 0x1400d6aa0
-// Shared/ExtraData/ExtraDataObjects.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-// BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
-void BSTArrayBase_dtor(BSTArrayBase* pBase);
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacityAndLocalFlag;
-};
-
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? static_cast<void*>(acLocal) : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char acLocal[N];
-    };
-};
-
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase
-{
-public:
-    ~BSTSmallArray()
-    {
-        if (this->GetBuffer())
-        {
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-class TESObjectREFR;
-class BGSKeyword;
-
-// src: modding community (CommonLibF4 field names)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cType;
-};
-
-class ExtraLinkedRefChildren : public BSExtraData
-{
-public:
-    struct LinkedRefChild
-    {
-        unsigned int hChild;     // ObjectRefHandle
-        BGSKeyword* pKeyword;
-    };
-
-    virtual ~ExtraLinkedRefChildren() {}
-
-    BSTSmallArray<LinkedRefChild, 1> LinkedChildrenA;
-};
-
-// ExtraLinkedRefChildren::`scalar deleting destructor'
-void* ExtraLinkedRefChildren_scalar_deleting_destructor(ExtraLinkedRefChildren* p, unsigned int uiFlags)
-{
-    p->ExtraLinkedRefChildren::~ExtraLinkedRefChildren();
-    if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
-    return p;
-}
-}   // namespace f4m_1400d6aa0
 
 // @f4 0x1400dc560
 // ExtraAttachedArrows3D::DataItem::ReplaceWithNULL   extradataobjects.h:3063

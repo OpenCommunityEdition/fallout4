@@ -25,6 +25,14 @@ class __declspec(dllexport) AnimationObjects;
 #include "shared/fileio/modelloader.h"
 #include "shared/tesforms/objects/tesobjectanio.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<AnimationObject *>(AnimationObject *);
 template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<AnimationObject *>(unsigned int, unsigned int, AnimationObject *);
 template bool BGSLoadGameBuffer::LoadFormID<TESObjectANIO>(TESObjectANIO *&);
@@ -55,6 +63,7 @@ template bool BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartP
 template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator!=(AnimationObject const *) const;
 template bool NiPointer<QueuedAnimationObject>::operator!=(QueuedAnimationObject *) const;
 template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<QueuedAnimationObject>, QueuedAnimationObject *>;
 template AnimationObject * BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template QueuedAnimationObject * NiPointer<QueuedAnimationObject>::operator->() const;
 template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;

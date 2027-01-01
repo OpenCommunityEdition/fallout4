@@ -8,6 +8,7 @@
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
 namespace TESObjectREFR_Events { void RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent> *); }
+namespace TESObjectREFR_Events { void UnregisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent> *); }
 
 unsigned int BGSProcedureUseIdleMarker::GetNumParamsExpected() const {
     return 1;
@@ -34,6 +35,10 @@ void BGSProcedureUseIdleMarkerExecState::Init(BSPointerHandle<TESObjectREFR, BSU
     spPathRequest = 0;
     PathingFailedCounter = 0;
     bSkipMovement = abSkipMovement;
+}
+
+BGSProcedureUseIdleMarkerExecState::~BGSProcedureUseIdleMarkerExecState() {
+    TESObjectREFR_Events::UnregisterForPickNewIdleEvent(this);
 }
 
 void BGSProcedureUseIdleMarkerExecState::RecycleChildren() {

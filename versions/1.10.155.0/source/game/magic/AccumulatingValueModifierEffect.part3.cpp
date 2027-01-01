@@ -53,66 +53,6 @@ void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect
 }
 }   // namespace f4m_140c4d240
 
-// @f4 0x140c4d2f0
-// AccumulatingValueModifierEffect::LoadGame   accumulatingvaluemodifiereffect.cpp:83
-namespace f4m_140c4d300 {
-class AccumulatingSaveBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
-
-// src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
-struct AccumulatingValueModifierEffectView {
-    void* vtable;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
-    void* unk098;
-    void* unk0A0;
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
-};
-
-void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
-
-// src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
-// effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer)
-{
-    ActiveEffect_LoadGame(effect, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkA8, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkAC, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkB0, 4, 4);
-}
-}   // namespace f4m_140c4d300
-
-// @f4 0x140c4d360
-// AccumulatingValueModifierEffect::BeginHold   accumulatingvaluemodifiereffect.cpp:294
-namespace f4m_140c4d370 {
-extern float DAT_14372e198;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AccumulatingValueModifierEffect_BeginHold(char* arg0)
-{
-    float value1 = DAT_14372e198;
-    *reinterpret_cast<float*>((arg0 + 0xB0)) = value1;
-}
-}   // namespace f4m_140c4d370
-
 // @f4 0x140c4d380
 // AccumulatingValueModifierEffect::Start   accumulatingvaluemodifiereffect.cpp:136
 namespace f4m_140c4d390 {
@@ -438,52 +378,6 @@ void AccumulatingValueModifierEffect::AccumulatingValueModifierEffect_ModifyOnUp
     accumulated += amount;
 }
 }   // namespace f4m_140c4d750
-
-// @f4 0x140c4d860
-// AccumulatingValueModifierEffect::ModifyOnFinish   accumulatingvaluemodifiereffect.cpp:281
-namespace f4m_140c4d870 {
-// Finishes modifying: the value at +0x80 takes the accumulated value at +0xA8, then the value modifier finishes with the effect's magnitude.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class Actor;
-
-// src: RTTI (ActiveEffect); the fields are named by their offset
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    float ActiveEffect_GetMagnitude() const;   // the effect's magnitude
-
-    unsigned char unknown008[0x78];
-    float unknown080;   // 080
-};
-
-// src: RTTI (ValueModifierEffect)
-class ValueModifierEffect : public ActiveEffect
-{
-public:
-    void ValueModifierEffect_ModifyOnFinish(Actor* caster, Actor* target, float value);   // the value modifier's own finish
-};
-
-// src: RTTI (AccumulatingValueModifierEffect)
-class AccumulatingValueModifierEffect : public ValueModifierEffect
-{
-public:
-    void AccumulatingValueModifierEffect_ModifyOnFinish(Actor* caster, Actor* target, float value);
-
-    unsigned char unknown088[0x20];
-    float unknown0A8;   // 0A8
-};
-
-void AccumulatingValueModifierEffect::AccumulatingValueModifierEffect_ModifyOnFinish(Actor* caster, Actor* target, float value)
-{
-    unknown080 = unknown0A8;
-    ValueModifierEffect::ValueModifierEffect_ModifyOnFinish(caster, target, ActiveEffect_GetMagnitude());
-}
-}   // namespace f4m_140c4d870
 
 // @f4 0x140c4d9c0
 // <lambda_9c5f314c1d660fcbb5480061e80fafe1>::operator()   bsqueuedresourcecollection.h:216

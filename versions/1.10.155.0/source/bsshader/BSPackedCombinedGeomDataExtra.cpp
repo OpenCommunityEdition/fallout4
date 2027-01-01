@@ -1,7 +1,12 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsshader/bspackedcombinedgeomdataextra.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
 
@@ -10,6 +15,11 @@ unsigned int CalcNumberOfAlignedPrimitivePerShape(unsigned int aNbPrimitives, un
 }
 
 }  // namespace
+
+NiObject *BSPackedCombinedGeomDataExtra::CreateObject() {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    return new BSPackedCombinedGeomDataExtra;
+}
 
 namespace CreateNS_BSPackedCombinedGeomDataExtra {
 

@@ -160,46 +160,6 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
 }
 }   // namespace f4m_141b1e230
 
-// @f4 0x141b1e3a0
-// AbstractHeap::GetMemoryStats   abstractheap.cpp:1130
-namespace f4m_141b1e3b0 {
-struct Heap_141b1e3b0 {
-    char unk00[0x30];
-    void* base;            // 30
-    char unk38[0x10];
-    unsigned int blocks;   // 48
-    char unk4c[0xc];
-    unsigned int capacity; // 58
-    char unk5c[0xc];
-    unsigned int used;     // 68
-    char unk6c[0xc];
-    unsigned int freeSize; // 78
-    char unk7c[0xc];
-    unsigned int pages;    // 88
-};
-
-struct Stats_141b1e3b0 {
-    void* base;                 // 00
-    unsigned long long used;    // 08
-    unsigned long long capacity;// 10
-    unsigned long long blocks;  // 18
-    unsigned int overhead;      // 20
-    unsigned int unk24;         // 24
-    unsigned long long inUse;   // 28
-};
-
-// src: reasoned; fills the heap statistics. Name unknown.
-void AbstractHeap_GetMemoryStats(const Heap_141b1e3b0* heap, Stats_141b1e3b0* stats)
-{
-    stats->base = heap->base;
-    stats->used = heap->used;
-    stats->capacity = heap->capacity;
-    stats->blocks = heap->blocks;
-    stats->overhead = heap->pages * 32 + 0x2a8;
-    stats->inUse = heap->capacity - heap->freeSize;
-}
-}   // namespace f4m_141b1e3b0
-
 // @f4 0x141b1e400
 // AbstractHeap::InitHeap   abstractheap.cpp:96
 namespace f4m_141b1e410 {

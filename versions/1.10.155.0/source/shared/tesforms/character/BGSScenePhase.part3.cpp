@@ -165,29 +165,6 @@ void Registration::BGSScenePhase_InitItem(Owner* owner) {
 }
 }   // namespace f4m_14059eec0
 
-// @f4 0x14059ef40
-// BGSScenePhase::ClearData   bgsscenephase.cpp:219
-namespace f4m_14059ef50 {
-extern "C" void TESCondition_ClearAllConditionItems(void* self);
-extern "C" void BGSScenePhase_SetQuestStages(void* self, uint16_t a, uint16_t b);
-extern "C" uint16_t TESQuestStage_usInvalidStageIndexC;
-
-struct Cls_14059ef50 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-};
-
-extern "C" void BGSScenePhase_ClearData(Cls_14059ef50* self)
-{
-    TESCondition_ClearAllConditionItems(self);
-    TESCondition_ClearAllConditionItems(&self->unk08);
-    self->unk10 = 0;
-    uint16_t v = TESQuestStage_usInvalidStageIndexC;
-    BGSScenePhase_SetQuestStages(self, v, v);
-}
-}   // namespace f4m_14059ef50
-
 // @f4 0x14059ef80
 // BGSScenePhase::Copy   bgsscenephase.cpp:272
 namespace f4m_14059ef90 {

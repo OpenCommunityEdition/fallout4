@@ -379,30 +379,6 @@ int MenuTopicManager_ProcessEvent(MenuTopicManager* manager, MenuTopicTarget* ta
 }
 }   // namespace f4m_140ca2720
 
-// @f4 0x140ca2820
-// MenuTopicManager::ProcessEvent   menutopic.cpp:385
-namespace f4m_140ca2830 {
-extern "C" void* pPlayer;
-extern "C" void MenuTopicManager_SpeakerShutMenu(void* self, int edx, void* r8, bool r9);
-
-struct Cls_140ca2830 {
-    uint8_t unk00[0x45];
-    uint8_t b45;
-};
-
-extern "C" int MenuTopicManager_ProcessEvent_2(Cls_140ca2830* self, int* arg)
-{
-    if (self->b45 == 0 && *arg == 0) {
-        void* p = pPlayer;
-        void** vtbl = *reinterpret_cast<void***>(p);
-        typedef void* (*Fn)(void*);
-        void* result = reinterpret_cast<Fn>(vtbl[0x2e0 / 8])(p);
-        MenuTopicManager_SpeakerShutMenu(reinterpret_cast<uint8_t*>(self) - 8, 0, result, true);
-    }
-    return 0;
-}
-}   // namespace f4m_140ca2830
-
 // @f4 0x140ca2870
 // MenuTopicManager::ClearData   menutopic.cpp:76
 namespace f4m_140ca2880 {
@@ -814,27 +790,6 @@ extern "C" void* MenuTopicManager_GetActorIsInDialogue(Cls_140ca3110* self)
     return result;
 }
 }   // namespace f4m_140ca3110
-
-// @f4 0x140ca3e80
-// MenuTopicManager::SetLastSpeaker   menutopic.cpp:233
-namespace f4m_140ca3e90 {
-char* TESObjectREFR_GetHandle(char*, uint64_t*);
-extern uint32_t BSUntypedPointerHandle_hNull;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MenuTopicManager_SetLastSpeaker(char* arg0, char* arg1)
-{
-    uint64_t out1;
-    if (arg1 != 0) {
-        char* result2 = TESObjectREFR_GetHandle(arg1, &out1);
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value3;
-        return;
-    }
-    uint32_t value1 = BSUntypedPointerHandle_hNull;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value1;
-}
-}   // namespace f4m_140ca3e90
 
 // @f4 0x140ca3ec0
 // MenuTopicManager::GetSpeakerAsActor   menutopic.cpp:399

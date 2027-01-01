@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMaterialPaletteShapeTagCodec.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/material/hknpmaterialpalette.h"
@@ -15,9 +15,7 @@
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialpalette.h"
-#endif
 
-#ifdef BETAVERSION
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hknpMaterialPalette const * hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::LoadCast<hknpMaterialPalette const *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::StoreCast<hknpCompositeShape const *>(hknpCompositeShape const *);
@@ -60,4 +58,3 @@ template hkBool hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette con
 template void hkPointerMap<hknpCompositeShape const *, hknpMaterialPalette const *, hkContainerHeapAllocator>::remove(Dummy *);
 template void hkMapBase<hknpMaterialPalette const *, hknpMaterialPaletteShapeTagCodec::PaletteInfo, hkMapOperations<hknpMaterialPalette const *>>::setValue(Dummy *, hknpMaterialPaletteShapeTagCodec::PaletteInfo);
 template hkBool hkMapBase<hknpMaterialPalette const *, hknpMaterialPaletteShapeTagCodec::PaletteInfo, hkMapOperations<hknpMaterialPalette const *>>::wasReallocated() const;
-#endif

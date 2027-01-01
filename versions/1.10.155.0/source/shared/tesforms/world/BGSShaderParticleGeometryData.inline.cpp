@@ -9,6 +9,7 @@ class __declspec(dllexport) BSEffectShaderProperty;
 
 #include "bscore/bstarray.h"
 #include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 #include "bsshader/bseffectshaderpropertycolorcontroller.h"
 #include "bsshader/bseffectshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertycolorcontroller.h"

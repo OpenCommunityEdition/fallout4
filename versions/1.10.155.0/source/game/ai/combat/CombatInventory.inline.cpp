@@ -16,6 +16,7 @@ class __declspec(dllexport) CombatInventoryItemMagic;
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -307,6 +308,7 @@ template void BSTScatterTableEntry<BGSObjectInstance, unsigned int, ::BSTScatter
 template void BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, ::BSTSetKeyValuePolicy>::SetValue(BGSObjectInstance const &);
 template void BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>::SetValue(BGSObjectInstance const &);
 template void BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<NiPointer<CombatInventoryItem>, 8>::Swap(NiPointer<CombatInventoryItem> *, NiPointer<CombatInventoryItem> *);
 template BSTArrayIterator<NiPointer<CombatInventoryItem>> BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<NiPointer<CombatInventoryItem>> BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BGSObjectInstance> BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::begin();

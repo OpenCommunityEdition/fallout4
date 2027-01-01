@@ -28,11 +28,7 @@
 "?etMemContextS@f4m_141c252f0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"?NiBlendFloatInterpolator_LoadBinary@NiBlendFloatInterpolator@f4m_141c251e0@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiBlendFloatInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiBlendFloatInterpolator_SaveBinary@NiBlendFloatInterpolator@f4m_141c25250@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBlendFloatInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiBlendFloatInterpolator_ms_RTTI@f4m_142af0c10@@3UTypeRegistration@1@A": "?ms_RTTI@NiBlendFloatInterpolator@@2VNiRTTI@@B",
-"?NiBlendInterpolator_LoadBinary@NiBlendInterpolator@f4m_141c251e0@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiBlendInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiBlendInterpolator_SaveBinary@NiBlendInterpolator@f4m_141c25250@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBlendInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiBlendInterpolator_ms_RTTI@f4m_142af0c10@@3UTypeInfo@1@A": "?ms_RTTI@NiBlendInterpolator@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af0c10@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af0c10@@YAXXZ": "`dynamic initializer for 'NiBlendFloatInterpolator::ms_RTTI''",

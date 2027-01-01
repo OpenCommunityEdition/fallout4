@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSTweenerModifier;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/behavior/custom/modifier/bstweener/bstweenermodifier.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

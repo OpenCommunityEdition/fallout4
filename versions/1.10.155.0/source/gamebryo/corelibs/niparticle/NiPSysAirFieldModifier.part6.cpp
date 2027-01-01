@@ -7,66 +7,6 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x141c68220
-// NiPSysAirFieldModifier::CreateClone   nipsysairfieldmodifier.cpp:310
-namespace f4m_141c68230 {
-// NiPSysAirFieldModifier::CreateClone (vtable slot 26): makes a new modifier
-// on the game heap (memory context 0x3E), copies the base field-modifier
-// members, then sets the clone's direction from the original's.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct Point3_FUN_141c68230
-{
-	float x;
-	float y;
-	float z;
-};
-
-struct NiCloningProcess;
-
-struct NiPSysAirFieldModifier
-{
-	void* vtbl;
-	char pad08[0x58];
-	Point3_FUN_141c68230 direction;  // +0x60
-	char pad6C[0x1C];
-};
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-NiPSysAirFieldModifier* NiPSysAirFieldModifier_ctor(void* memory);
-void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
-void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const Point3_FUN_141c68230* direction);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-struct ContextSave_FUN_141c68230
-{
-	explicit ContextSave_FUN_141c68230(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c68230 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysAirFieldModifier), 0, false);
-	NiPSysAirFieldModifier* clone;
-	if (memory)
-		clone = NiPSysAirFieldModifier_ctor(memory);
-	else
-		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
-	NiPSysAirFieldModifier_SetDirection(clone, &self->direction);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c68230
-
 // @f4 0x141c68330
 // NiPSysAirFieldModifier::LoadBinary   nipsysairfieldmodifier.cpp:351
 namespace f4m_141c68340 {

@@ -2,6 +2,9 @@
 #include "bscore/memorymanager.h"
 #include "game/ai/actor.h"
 #include "game/ai/custompackages/guardpackage.h"
+#include "game/ai/processlists.h"
+#include "game/savegame/bgssaveloadgame.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/package.h"
 #include "shared/ai/package.local.h"
 #include "shared/ai/packagedata.h"
@@ -28,9 +31,11 @@
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern const char *PackageTypeNames[45];
+extern BGSSaveLoadGame *pSaveLoadGame;
 
 SettingT<GameSettingCollection> fTargetSearchRadius("fTargetSearchRadius", 20000.0f);
 
@@ -60,6 +65,28 @@ OBJECT_CATEGORY_TYPE PackageCreator::GetObjectCategory() const {
 
 const char *PackageCreator::GetObjectName() const {
     return "Package";
+}
+
+TESPackage::~TESPackage() {
+    if (!TESDataHandler::QInstance().GetClearingData()) {
+        ++uiRefCount;
+        if (pSaveLoadGame->GetSaveGameLoading() || PackData.cPackType != 26)
+            ProcessLists::QInstance().NullOutActorsPackage(this);
+        --uiRefCount;
+    }
+    if (TESDataHandler::QInstance().IsFormIDCreated(GetFormID()))
+        PackData.iPackFlags &= ~0x800;
+    TESPackage::ClearData();
+}
+
+void TESPackage::ClearData() {
+    delete pPackLoc;
+    PackageTarget *pPackTarg2 = pPackTarg;
+    delete pPackTarg2;
+    delete pIdleCollection;
+    delete pPackData;
+    packConditions.ClearAllConditionItems();
+    TESForm::ClearData();
 }
 
 void TESPackage::SetUnlockDoorsAtStart(bool abVal) {
@@ -144,6 +171,18 @@ TESEscortPackageData *TESPackage::GetOrCreateEscortPackageData() {
     return static_cast<TESEscortPackageData *>(pPackageData);
 }
 
+void TESPackage::SetPackageTarget(PackageTarget *apPackTarg) {
+    if (apPackTarg) {
+        if (!pPackTarg)
+            pPackTarg = new PackageTarget;
+        pPackTarg->Copy(apPackTarg);
+    } else {
+        PackageTarget *pPackTarg2 = pPackTarg;
+        delete pPackTarg2;
+        pPackTarg = 0;
+    }
+}
+
 void TESPackage::SetPackageIdles(BGSIdleCollection *apIdles) {
     if (apIdles) {
         if (!pIdleCollection)
@@ -222,6 +261,16 @@ void TESPackage::SetWaiting(bool abVal) {
     }
 }
 
+TESObjectCELL *TESPackage::GetSearchLocationCell(Actor *apActor) {
+    if (GetPackageSearchLocation() == pPackLoc)
+        return GetLocationCell(apActor);
+    return GetSecondLocationCell(apActor);
+}
+
+const NiPoint3 TESPackage::GetSearchLocationCoord(Actor *apActor) {
+    return *(GetPackageSearchLocation() == pPackLoc ? &GetLocationCoord(apActor) : &GetSecondLocationCoord(apActor));
+}
+
 const TESUseWeaponPackageData *TESPackage::GetUseWeaponPackageData() const {
     return static_cast<const TESUseWeaponPackageData *>(PackData.cPackType == 16 ? pPackData : 0);
 }
@@ -240,6 +289,12 @@ const GuardPackageData *TESPackage::GetGuardPackageData() const {
 
 const TESEscortPackageData *TESPackage::GetEscortPackageData() const {
     return static_cast<const TESEscortPackageData *>(PackData.cPackType == 2 ? pPackData : 0);
+}
+
+int TESPackage::GetEscortFollowDistance() {
+    if (PackData.cPackType != 2)
+        return 256;
+    return static_cast<TESEscortPackageData *>(pPackData)->iFollowPackRadius;
 }
 
 bool TESPackage::IsInterruptPackage() {

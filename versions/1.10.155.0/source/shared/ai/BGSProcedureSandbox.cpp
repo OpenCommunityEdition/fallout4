@@ -30,6 +30,8 @@ SandBoxTarget::SandBoxTarget() {
     iFurnitureIndex = 0xFFFFFFFF;
 }
 
+SandboxFurnitureInfo::SandboxFurnitureInfo() : uiCurrentPathToEntryIndex(0), uiCurrentPathToMarkerID(0xFFFFFFFF), bHasWalkingEnter(false) {}
+
 void SandboxFurnitureInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
@@ -94,6 +96,18 @@ SandBoxRefEvalFilter::SandBoxRefEvalFilter(Actor &arActor, TESQuest *apQuest, BG
 
 Actor &SandBoxRefEvalFilter::GetActor() {
     return rActor;
+}
+
+TESQuest *SandBoxRefEvalFilter::GetQuest() {
+    return pQuest;
+}
+
+BGSProcedureSandboxExecState *SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
+    return pPackData;
+}
+
+float SandBoxRefEvalFilter::GetRadius() {
+    return fRadius;
 }
 
 const IAIWorldLocation *SandBoxRefEvalFilter::GetLocation() const {

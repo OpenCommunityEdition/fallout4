@@ -24,6 +24,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void Scaleform::HashSetBase<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::ParagraphFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor>>::Add<Scaleform::Render::Text::ParagraphFormat *>(void *, Scaleform::Render::Text::ParagraphFormat *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Add<Scaleform::Render::Text::TextFormat *>(void *, Scaleform::Render::Text::TextFormat *const &);
 template short Scaleform::Render::Text::FixpToPixels<short>(short);
@@ -62,7 +70,7 @@ template Scaleform::Ptr<Scaleform::Render::Text::FontHandle> const & Scaleform::
 template bool Scaleform::Ptr<Scaleform::Render::Text::FontHandle>::operator==(Scaleform::Ptr<Scaleform::Render::Text::FontHandle> const &) const;
 template bool Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator::operator==(Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator const &) const;
 template bool Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator::operator!=(Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator const &) const;
-template Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator Scaleform::Render::Text::HTMLImageTagDesc *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>, Scaleform::Render::Text::HTMLImageTagDesc *>;
 template Scaleform::Render::Text::HTMLImageTagDesc * Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator->() const;
 template Scaleform::Render::Text::TextFormat *& Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Iterator::operator*() const;
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator::operator++();

@@ -1258,57 +1258,6 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 }
 }   // namespace f4m_14009b080
 
-// @f4 0x1400ad0e0
-// NiPoint3::operator==   nipoint3.h:415
-namespace f4m_1400ad0e0 {
-struct Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-bool NiPoint3_op_equals(const Vec3* a, const Vec3* b)
-{
-    return a->x == b->x && a->y == b->y && a->z == b->z;
-}
-}   // namespace f4m_1400ad0e0
-
-// @f4 0x1400ad200
-// NiPoint3::operator!=   nipoint3.h:66
-namespace f4m_1400ad200 {
-struct Vec3Cmp {
-    float x;
-    float y;
-    float z;
-};
-
-static bool equal3(const Vec3Cmp& a, const Vec3Cmp& b)
-{
-    return a.x == b.x && a.y == b.y && a.z == b.z;
-}
-
-bool NiPoint3_op_differs(const Vec3Cmp* a, const Vec3Cmp* b)
-{
-    return !equal3(*a, *b);
-}
-}   // namespace f4m_1400ad200
-
-// @f4 0x1400b32e0
-// BGSAwakeSoundData::IsDefault   extradataobjects.h:1926
-namespace f4m_1400b32e0 {
-struct Record32e0 {
-    int32_t tag;
-    uint32_t unk004;
-    uint32_t unk008;
-    float value;
-    int32_t zero;
-};
-
-extern float DAT_142c48d60;
-
-bool BGSAwakeSoundData_IsDefault(Record32e0* s) { return s->tag == -1 && DAT_142c48d60 == s->value && s->zero == 0; }
-}   // namespace f4m_1400b32e0
-
 // @f4 0x1400b3300
 // ExtraLightData::IsDefault   extradataobjects.h:2796
 namespace f4m_1400b3300 {
@@ -1350,29 +1299,3 @@ bool ExtraLightData_IsDefault(ExtraLightData* p)
 	    && ExtraLightDataStruct_fDefaultVolumetricLightIntensity == p->Data.fVolumetricLightIntensity;
 }
 }   // namespace f4m_1400b3300
-
-// @f4 0x1400b3360
-// ExtraLightDataStruct::IsDefault   extradataobjects.h:2754
-namespace f4m_1400b3360 {
-struct FloatParameters
-{
-    float values[6];
-};
-
-extern float ExtraLightDataStruct_fDefaultFOV;
-extern float ExtraLightDataStruct_fDefaultFade;
-extern float ExtraLightDataStruct_fDefaultEndDistanceCap;
-extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
-extern float ExtraLightDataStruct_fDefaultSpotNearClip;
-extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
-
-bool ExtraLightDataStruct_IsDefault(const FloatParameters& parameters)
-{
-    return ExtraLightDataStruct_fDefaultFOV == parameters.values[0] &&
-           ExtraLightDataStruct_fDefaultFade == parameters.values[1] &&
-           ExtraLightDataStruct_fDefaultEndDistanceCap == parameters.values[2] &&
-           ExtraLightDataStruct_fDefaultShadowDepthBias == parameters.values[3] &&
-           ExtraLightDataStruct_fDefaultSpotNearClip == parameters.values[4] &&
-           ExtraLightDataStruct_fDefaultVolumetricLightIntensity == parameters.values[5];
-}
-}   // namespace f4m_1400b3360

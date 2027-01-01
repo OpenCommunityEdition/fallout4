@@ -51,6 +51,15 @@ void hkaQuantizedAnimationBuilder::appendData(const unsigned short &arValue) {
     appendData(&arValue, 2);
 }
 
+void hkaQuantizedAnimationBuilder::appendData(const float &arValue) {
+    float fValue = arValue;
+    appendData(&fValue, 4);
+}
+
 void hkaQuantizedAnimationBuilder::quantizeQuaternion(unsigned short *apValue, const hkQuaternionf &arQuaternionf) {
     hkaSignedQuaternion::packSignedQuaternion48(&arQuaternionf, reinterpret_cast<unsigned char *>(apValue));
+}
+
+int hkaQuantizedAnimation::getSizeInBytes() const {
+    return static_cast<__int64>(m_data.getSize()) + 88;
 }

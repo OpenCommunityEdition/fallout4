@@ -6,6 +6,7 @@ class __declspec(dllexport) hkpVehicleFrictionDescription;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -24,8 +25,6 @@ template hkResult hkArrayBase<signed char>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<signed char>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<signed char, hkContainerHeapAllocator>::setSize(int);
 
-#ifdef BETAVERSION
 template hkArray<signed char, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<signed char>::hkArrayBase();
 template int hkArrayBase<signed char>::getSize() const;
-#endif

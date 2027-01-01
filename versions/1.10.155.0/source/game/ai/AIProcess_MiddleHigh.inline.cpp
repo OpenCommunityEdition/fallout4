@@ -99,7 +99,23 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
+template BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator==<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!=<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::Add<SubgraphIdentifier const &, BSFixedString const &, bool>(SubgraphIdentifier const &, BSFixedString const &, bool);
@@ -220,6 +236,11 @@ template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> & BST
 template CommandedActorData const & BSTArray<CommandedActorData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template SubGraphIdleRootData & BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template SubGraphIdleRootData const & BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BSCloneReserver>, BSCloneReserver *>;
+template struct EmitConversion<NiPointer<BSLightingShaderProperty>, BSLightingShaderProperty *>;
+template struct EmitConversion<NiPointer<EquippedWeaponData>, EquippedWeaponData *>;
+template struct EmitConversion<NiPointer<bhkCharacterController>, bhkCharacterController *>;
+template struct EmitConversion<hkRefPtr<hknpConvexShape const>, hknpConvexShape const *>;
 template EquippedItemData * NiPointer<EquippedItemData>::operator->() const;
 template EquippedWeaponData * NiPointer<EquippedWeaponData>::operator->() const;
 template bhkCharacterController * NiPointer<bhkCharacterController>::operator->() const;

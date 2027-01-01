@@ -38,104 +38,6 @@ Object* PathingRequestFly_ctor(Object* apThis)
 }
 }   // namespace f4m_140792510
 
-// @f4 0x140792560
-// PathingRequestFly::PathingRequestFly   pathingrequestfly.cpp:49
-namespace f4m_140792570 {
-// Base pathing request: vtable pointer followed by reserved storage through 0x140.
-struct PathingRequest {
-    const unsigned char* vftable;  // 0x000
-    char reserved[0x138];          // 0x008
-};
-
-// Fly request fields appended by the derived class.
-struct PathingRequestFly : PathingRequest {
-    unsigned int hRef;              // 0x140
-    const void* pIdle;              // 0x148
-    float fIdleTargetSpeed;         // 0x150
-    float fHeightOffsetMin;         // 0x154
-    float fHeightOffsetMax;         // 0x158
-    bool bUseHeightOffset;          // 0x15c
-};
-
-extern const unsigned char DAT_142d00958[];
-extern void PathingRequest_ctor_2(PathingRequestFly* dest, const PathingRequestFly* source);
-
-// PathingRequestFly copy constructor  // src: PDB 1.10.155
-PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const PathingRequestFly* source)
-{
-    PathingRequest_ctor_2(dest, source);
-    dest->vftable = DAT_142d00958;
-    dest->hRef = source->hRef;
-    dest->pIdle = source->pIdle;
-    dest->fIdleTargetSpeed = source->fIdleTargetSpeed;
-    dest->fHeightOffsetMin = source->fHeightOffsetMin;
-    dest->fHeightOffsetMax = source->fHeightOffsetMax;
-    dest->bUseHeightOffset = source->bUseHeightOffset;
-    return dest;
-}
-}   // namespace f4m_140792570
-
-// @f4 0x1407925e0
-// PathingRequestFly::operator=   pathingrequestfly.cpp:54
-namespace f4m_1407925f0 {
-struct Virtual3
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apOut);
-};
-
-void* PathingRequestFly_op_assign(void* apOut, Virtual3* apObject)
-{
-	apObject->F2(apOut);
-	return apOut;
-}
-}   // namespace f4m_1407925f0
-
-// @f4 0x140792610
-// PathingRequestFly::CopyTo   pathingrequestfly.cpp:63
-namespace f4m_140792620 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x140];
-	unsigned int u140;
-	char pad144[0x4];
-	unsigned __int64 u148;
-	unsigned int u150;
-	unsigned int u154;
-	unsigned int u158;
-	unsigned char u15c;
-};
-
-struct Arg1
-{
-	char pad00[0x140];
-	unsigned int u140;
-	char pad144[0x4];
-	unsigned __int64 u148;
-	unsigned int u150;
-	unsigned int u154;
-	unsigned int u158;
-	unsigned char u15c;
-};
-
-void BSPathingRequest_CopyTo();
-
-void PathingRequestFly_CopyTo(Object* apThis, Arg1* apArg1)
-{
-	apArg1->u140 = apThis->u140;
-	apArg1->u148 = apThis->u148;
-	apArg1->u150 = apThis->u150;
-	apArg1->u15c = (unsigned char)apThis->u15c;
-	apArg1->u154 = apThis->u154;
-	apArg1->u158 = apThis->u158;
-	BSPathingRequest_CopyTo();
-}
-}   // namespace f4m_140792620
-
 // @f4 0x140792670
 // PathingRequestFly::GetType   pathingrequestfly.cpp:76
 namespace f4m_140792680 {
@@ -250,30 +152,6 @@ void PathingRequestFly_Read(PathingRequestFly* request, PathingFlyStream* stream
     stream->Read4(self + 0x158);
 }
 }   // namespace f4m_140792820
-
-// @f4 0x140792e70
-// PathingRequestFly::`scalar deleting destructor'
-namespace f4m_140792e80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PathingRequestFly_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PathingRequest_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140792e80
 
 // @f4 0x140792ed0
 // BSTDerivedCreator<PathingRequestFly,BSPathingRequest>::Create   bstcreatefactory.h:110

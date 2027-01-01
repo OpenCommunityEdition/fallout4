@@ -2767,39 +2767,6 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
 }
 }   // namespace f4m_141b5ff80
 
-// @f4 0x141b609f0
-// BSHash::WildCardCompare   bsarchive.h:126
-namespace f4m_141b60a00 {
-struct SortKey_141b60a00
-{
-    uint8_t b0;
-    uint8_t b1;
-    uint8_t group;           // byte 2
-    uint8_t b3;              // type in low 7 bits
-    uint32_t order;          // +4
-
-    uint8_t Priority() const
-    {
-        uint8_t key = ((b3 >> 5) & 4) + ((b0 >> 6) & 2) + (b1 >> 7);
-        return key;
-    }
-    int BSHash_WildCardCompare(const SortKey_141b60a00* other) const;
-};
-
-int SortKey_141b60a00::BSHash_WildCardCompare(const SortKey_141b60a00* other) const
-{
-    if ((b3 & 0x7f) == 0x2a)
-        return Priority() != other->Priority();
-    if (order < other->order)
-        return -1;
-    if (order > other->order)
-        return 1;
-    if (group != other->group)
-        return 1;
-    return Priority() != other->Priority();
-}
-}   // namespace f4m_141b60a00
-
 // @f4 0x142aee350
 // `dynamic initializer for 'ArchiveManager::spLastArchive''   archive.cpp:242
 namespace f4m_142aede00 {

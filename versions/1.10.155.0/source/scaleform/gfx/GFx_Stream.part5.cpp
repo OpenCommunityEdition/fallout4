@@ -7,40 +7,6 @@
 #include <math.h>
 #include <stdarg.h>
 
-// @f4 0x1422f9d70
-// Scaleform::GFx::Stream::Stream   gfx_stream.cpp:38
-namespace f4m_1422f9d80 {
-struct Stream;
-
-struct Stream
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    void* m20; // +0x20
-    uint8_t pad28[0x8];
-    unsigned char m30; // +0x30
-    uint8_t pad31[0x2f];
-    void* m60; // +0x60
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
-};
-
-extern unsigned char DAT_142ee9098[];
-void Scaleform_StringDH_ctor(void*, void*);
-void GFx_Stream_Initialize(void*, void*, void*, void*);
-
-void* GFx_Stream_ctor(Stream* apThis, void* pinput, void* pheap, void* plog, void* pparseControl)
-{
-    apThis->m0 = DAT_142ee9098;
-    (&apThis->m20)[0] = 0;
-    Scaleform_StringDH_ctor(&apThis->m30, pheap);
-    apThis->m60 = &apThis->m6c;
-    apThis->m68 = 0x200;
-    GFx_Stream_Initialize(apThis, pinput, plog, pparseControl);
-    return apThis;
-}
-}   // namespace f4m_1422f9d80
-
 // @f4 0x1422f9de0
 // Scaleform::GFx::Stream::Stream   gfx_stream.cpp:48
 namespace f4m_1422f9df0 {
@@ -94,68 +60,6 @@ uint8_t* GFx_Stream_ctor_2(uint8_t* a0, uint64_t a1, uint32_t a2, uint64_t a3, u
     return a0;
 }
 }   // namespace f4m_1422f9df0
-
-// @f4 0x1422f9f70
-// Scaleform::GFx::Stream::~Stream   gfx_stream.cpp:62
-namespace f4m_1422f9f80 {
-extern const void* const DAT_142ee9098[];
-extern const void* const DAT_142ee9088[];
-extern void* Scaleform_Memory_pGlobalHeap;
-
-struct ResourceHolder_1422f9f80
-{
-    const void* const* vtable; 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* owner;               
-    uint64_t unk28;
-    void* refCounted;          
-    uint64_t unk38;
-};
-
-struct RefCounted_1422f9f80
-{
-    uint64_t unk00;
-    long refCount;             
-};
-
-struct Manager_1422f9f80
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-};
-
-extern "C" void Scaleform_RefCountImpl_Release(void* owner);
-
-void GFx_Stream_dtor(ResourceHolder_1422f9f80* holder)
-{
-    RefCounted_1422f9f80* counted = (RefCounted_1422f9f80*)((uintptr_t)holder->refCounted & 0xfffffffffffffffc);
-    holder->vtable = DAT_142ee9098;
-
-    if (_InterlockedDecrement(&counted->refCount) == 0)
-    {
-        Manager_1422f9f80* manager = (Manager_1422f9f80*)Scaleform_Memory_pGlobalHeap;
-        manager->unk68();
-    }
-
-    if (holder->owner != 0)
-        Scaleform_RefCountImpl_Release(holder->owner);
-
-    holder->vtable = DAT_142ee9088;
-}
-}   // namespace f4m_1422f9f80
 
 // @f4 0x1422fa010
 // Scaleform::GFx::Stream::`scalar deleting destructor'
@@ -2759,39 +2663,6 @@ void Stream::GFx_Stream_SetPosition(int position)
     field04c = field050 - field054 + position;
 }
 }   // namespace f4m_1422fc120
-
-// @f4 0x1422fc190
-// Scaleform::GFx::Stream::ShutDown   gfx_stream.cpp:91
-namespace f4m_1422fc1a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    uint8_t pad18[0x8];
-    void* m20; // +0x20
-    uint8_t pad28[0x8];
-    unsigned char m30; // +0x30
-};
-
-void Scaleform_RefCountImpl_Release(void*);
-void Scaleform_String_Clear(void*);
-
-int GFx_Stream_ShutDown(Object* apArg1)
-{
-    Scaleform_String_Clear(&apArg1->m30);
-    if (apArg1->m20 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
-    }
-    apArg1->m20 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return 0;
-}
-}   // namespace f4m_1422fc1a0
 
 // @f4 0x1422fc1d0
 // Scaleform::GFx::Stream::SyncFileStream   gfx_stream.cpp:274

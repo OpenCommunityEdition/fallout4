@@ -656,47 +656,6 @@ void* UISaveLoadManager_GetContinueCharacter()
 }
 }   // namespace f4m_1412bca50
 
-// @f4 0x1412bcaa0
-// UISaveLoadManager::OverwriteSave   uisaveloadmanager.cpp:352
-namespace f4m_1412bcab0 {
-struct StackEntry;
-
-// Stack of entries; index 0 is the most recent.
-struct EntryStack
-{
-    void* allocator;
-    StackEntry** data;  // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t pad14;
-    uint32_t size;      // 0x18
-};
-
-extern EntryStack* pSaveLoadManager;
-
-void BGSSaveLoadFileEntry_SaveGame(StackEntry* entry);
-
-struct EntryStackView
-{
-    void UISaveLoadManager_OverwriteSave(int depth);
-};
-
-// Activates the entry depth places below the top of the global stack, if there is one.
-void EntryStackView::UISaveLoadManager_OverwriteSave(int depth)
-{
-    if (depth >= 0)
-    {
-        EntryStack* stack = pSaveLoadManager;
-        int size = (int)stack->size;
-        if (depth < size)
-        {
-            StackEntry* entry = stack->data[stack->size - depth - 1];
-            if (entry)
-                BGSSaveLoadFileEntry_SaveGame(entry);
-        }
-    }
-}
-}   // namespace f4m_1412bcab0
-
 // @f4 0x1412bcae0
 // UISaveLoadManager::LoadSavedGame   uisaveloadmanager.cpp:362
 namespace f4m_1412bcaf0 {
@@ -848,63 +807,6 @@ bool UISaveLoadManager::ContinueLastSavedGame()
     return bResult;
 }
 }   // namespace f4m_1412bcb90
-
-// @f4 0x1412bcc50
-// UISaveLoadManager::DeleteSave   uisaveloadmanager.cpp:436
-namespace f4m_1412bcc60 {
-struct ItemListHolder_1412bcc60 {
-    uint64_t unk00;                  
-    uint64_t unk08;                  
-    uint64_t unk10;                  
-    int32_t count;                   
-};
-
-struct GlobalItemList_1412bcc60 {
-    uint64_t unk00;                  
-    void** items;                    
-};
-
-struct ActiveItem_1412bcc60 {
-    uint64_t unk00;                  
-    uint64_t unk08;                  
-    uint64_t unk10;                  
-    uint64_t unk18;                  
-    uint64_t unk20;                  
-    uint64_t unk28;                  
-    uint64_t unk30;                  
-    uint64_t unk38;                  
-    uint64_t unk40;                  
-    int32_t refCount;                
-    uint64_t unk50;                  
-    uint8_t unk58;                   
-    uint8_t flagged;                 
-};
-
-extern GlobalItemList_1412bcc60* pSaveLoadManager;
-
-void BGSSaveLoadFileEntry_DeleteGame(void* item);
-
-void UISaveLoadManager_DeleteSave(ActiveItem_1412bcc60* owner, int32_t index)
-{
-    if (index < 0)
-        return;
-
-    ItemListHolder_1412bcc60* list = (ItemListHolder_1412bcc60*)pSaveLoadManager;
-    int32_t count = list->count;
-    if (index >= count)
-        return;
-
-    uint32_t slot = (uint32_t)(count - index - 1);
-    void* item = ((GlobalItemList_1412bcc60*)list)->items[slot];
-    if (item == 0)
-        return;
-
-    BGSSaveLoadFileEntry_DeleteGame(item);
-
-    if (owner->flagged != 0)
-        owner->refCount--;
-}
-}   // namespace f4m_1412bcc60
 
 // @f4 0x1412bd000
 // UISaveLoadManager::ParseDateString   uisaveloadmanager.cpp:519

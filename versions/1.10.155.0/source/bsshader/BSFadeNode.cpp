@@ -1,8 +1,18 @@
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/nibslodnodeenums.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderpropertylightdata.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern SettingT<INISettingCollection> fMeshLODFadeTimeDefault;
 
 SettingT<INISettingCollection> BSFadeNode::iMinNearDistance("iFadeNodeMinNearDistance:LOD", 500);
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeDist("fMeshLODLevel1FadeDist:Display", 3500.0f);
@@ -19,12 +29,55 @@ SettingT<INIPrefSettingCollection> fSkyCellRefFadeDistance("fSkyCellRefFadeDista
 SettingT<INISettingCollection> bMeshLODRenderAllLevels("bMeshLODRenderAllLevels:LOD", false);
 SettingT<INISettingCollection> BSFadeNode::fLODMultTrees("fLODMultTrees:LOD", 0.5f);
 
+BSFadeNode::BSFadeNode() : NiNode(0) {
+    Init();
+}
+
+void BSFadeNode::AddMovingSoundCallback(NiAVObject *apObj) {
+    if (apObj && apObj->QTopFadeNode()) {
+        BSFadeNode *pFadeNode = apObj->IsFadeNode();
+        if (pFadeNode)
+            pFadeNode->SetHasMovingSound(true);
+    }
+}
+
+void BSFadeNode::CopyMembers(BSFadeNode *pDest, NiCloningProcess &arCloneData) {
+    NiNode::CopyMembers(pDest, arCloneData);
+    pDest->m_uFlags.SetBit(false, 0x2002000008000);
+    pDest->fNearDistSqr = fNearDistSqr;
+    pDest->fFarDistSqr = fFarDistSqr;
+    pDest->eMultType = eMultType;
+    pDest->m_uFlags.SetBit(true, 0x20004000);
+}
+
+void BSFadeNode::OnVisibleFrameOnly() {
+    iFrameCounter = iFadeCounter;
+}
+
+void BSFadeNode::SetLODMultType(ENUM_LOD_MULT aeMultType) {
+    eMultType = static_cast<unsigned char>(aeMultType);
+}
+
+void BSFadeNode::UpdateUpwardPass(NiUpdateData &arUpdateData) {
+    if (QTopFadeNode())
+        UpdateWorldBound();
+    else
+        NiNode::UpdateUpwardPass(arUpdateData);
+}
+
 void RegisterBSFadeNode() {
     NiStream::RegisterLoader("BSFadeNode", NiNode::CreateObject);
 }
 
 void UnregisterBSFadeNode() {
     NiStream::UnregisterLoader("BSFadeNode");
+}
+
+void BSFadeNode::SetMeshLODFadeTime(float afTime) {
+    float fValue = afTime == -1.0f ? fMeshLODFadeTimeDefault.Float() : afTime;
+    fMeshLODFadeTime = fValue;
+    if (fValue <= 0.0f)
+        fMeshLODFadeTime = 0.001f;
 }
 
 void BSFadeNode::SetFadeDistanceOverride(float afDistance) {
@@ -42,4 +95,16 @@ unsigned int SetFlag(unsigned int aFlag, unsigned int aSet, bool abTF) {
     if (abTF)
         return aFlag | aSet;
     return ~aSet & aFlag;
+}
+
+bool BSFadeNode::UpdateGeomArray(unsigned int aRenderObjects) {
+    if (aRenderObjects == kGeomArray.QSize() && !QScenegraphChange())
+        return false;
+    if (aRenderObjects != 0) {
+        ComputeGeomArray();
+    } else {
+        ClearGeomArray();
+        MergeWorldBounds();
+    }
+    return true;
 }

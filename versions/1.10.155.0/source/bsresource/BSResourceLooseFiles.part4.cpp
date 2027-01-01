@@ -584,29 +584,6 @@ void BSResource_BuildLooseFilePath(Object* apThis, unsigned int auiArg1, unsigne
 }
 }   // namespace f4m_141b84930
 
-// @f4 0x141b84990
-// BSResource::`anonymous namespace'::PrefetchFromSystemFile   bsresourceloosefiles.cpp:179
-namespace f4m_141b849a0 {
-uint64_t BSSystemFileStreamer_RequestAt(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
-uint64_t BSSystemFileStreamer_Signal();
-
-extern __declspec(thread) uint8_t BSResource_bEnableSignalOnPrefetch;
-extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
-
-void BSResource_PrefetchFromSystemFile(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
-{
-    const uint64_t callResult211 = BSSystemFileStreamer_RequestAt(arg1, arg2, arg3, arg4, static_cast<uint32_t>(arg5), 0);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
-        const uint8_t value541 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value541 == 0)) {
-            BSSystemFileStreamer_Signal();
-        } else {
-            BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
-        }
-    }
-}
-}   // namespace f4m_141b849a0
-
 // @f4 0x141b849f0
 // BSResource::`anonymous namespace'::LooseFileAsyncChild::LooseFileAsyncChild   bsresourceloosefiles.cpp:678
 namespace f4m_141b84a00 {
@@ -1708,175 +1685,6 @@ void BSResource_StreamBuffer_dtor(void* apArg1)
 }
 }   // namespace f4m_141b85680
 
-// @f4 0x141b856a0
-// BSResource::`anonymous namespace'::LooseFileAsyncBase::~LooseFileAsyncBase
-namespace f4m_141b856b0 {
-struct Member38
-{
-	char data[0x20];
-};
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x30];
-	Member38 k38;
-	Member58 k58;
-};
-void BSSystemFileStreamer_ID_dtor(void* apThis);
-void BSSystemFileStreamer_AsyncParams_dtor(void* apThis);
-extern void* DAT_142e13b00[];
-void BSSystemFileAsyncFunctor_dtor(Object* apThis);
-
-void BSResource_LooseFileAsyncBase_dtor(Object* apThis)
-{
-	BSSystemFileStreamer_ID_dtor(&apThis->k58);
-	BSSystemFileStreamer_AsyncParams_dtor(&apThis->k38);
-	apThis->pVtable = DAT_142e13b00;
-	BSSystemFileAsyncFunctor_dtor(apThis);
-}
-}   // namespace f4m_141b856b0
-
-// @f4 0x141b856e0
-// BSResource::`anonymous namespace'::LooseFileAsyncChild::~LooseFileAsyncChild   bsresourceloosefiles.cpp:517
-namespace f4m_141b856f0 {
-// src: PC_PDB_2019
-class BSSystemFileAsyncFunctor
-{
-public:
-    virtual ~BSSystemFileAsyncFunctor() throw();
-
-private:
-    void* operation;
-    void* completionEvent;
-    void* buffer;
-    uint64_t offset;
-    uint64_t size;
-    uint64_t bytesTransferred;
-};
-
-// src: PC_PDB_2019
-namespace BSSystemFileStreamer
-{
-struct AsyncParams
-{
-    void Wait() const volatile throw();
-
-    ~AsyncParams() throw()
-    {
-        Wait();
-    }
-
-    void* request;
-    void* eventFlag;
-    uint64_t offset;
-    uint64_t size;
-};
-
-struct ID
-{
-    ~ID() throw();
-
-    uint64_t fileKey;
-    uint64_t directoryKey;
-    const char* path;
-};
-}
-
-// src: RTTI
-namespace BSResource
-{
-class StreamBase
-{
-public:
-    virtual ~StreamBase() throw() {}
-
-    // src: reference count occupies the upper bits of the stream flags
-    void DecRef() throw()
-    {
-        const long refCountStep = 0x1000;
-        const unsigned long refCountMask = 0xfffff000;
-        long previous = flags;
-        long expected;
-        long remaining;
-        do {
-            expected = previous;
-            remaining = previous - refCountStep;
-            previous = _InterlockedCompareExchange(&flags, remaining, expected);
-        } while (previous != expected);
-
-        if ((remaining & refCountMask) == 0)
-            delete this;
-    }
-
-private:
-    uint32_t totalSize;
-    long flags;
-};
-
-class AsyncStream : public StreamBase
-{
-public:
-    virtual ~AsyncStream() throw() {}
-
-private:
-    void* location;
-};
-
-namespace
-{
-// src: the leading dispatch slot in a polymorphic object
-struct VirtualDispatch
-{
-    const void* const* vtable;
-};
-
-extern "C" const void* const DAT_142e13b18; // src: RTTI, LooseFileAsyncChild
-extern "C" const void* const DAT_142e13b00; // src: RTTI, FunctorType
-
-struct LooseFileAsyncBase
-{
-    ~LooseFileAsyncBase() throw() {}
-
-    class FunctorType : public BSSystemFileAsyncFunctor
-    {
-    public:
-        virtual ~FunctorType() throw()
-        {
-            reinterpret_cast<VirtualDispatch*>(this)->vtable = &DAT_142e13b00;
-        }
-    };
-
-    FunctorType functor;
-    BSSystemFileStreamer::AsyncParams asyncParams;
-    BSSystemFileStreamer::ID fileID;
-};
-
-class LooseFileAsyncChild : public LooseFileAsyncBase, public AsyncStream
-{
-public:
-    virtual ~LooseFileAsyncChild() throw();
-
-private:
-    AsyncStream* parentStream;
-};
-
-// src: PC_PDB_2019 0x141b856f0
-LooseFileAsyncChild::~LooseFileAsyncChild() throw()
-{
-    reinterpret_cast<VirtualDispatch*>(this)->vtable = &DAT_142e13b18;
-    if (parentStream)
-        parentStream->DecRef();
-}
-}
-}
-}   // namespace f4m_141b856f0
-
 // @f4 0x141b85770
 // BSResource::`anonymous namespace'::LooseFileAsyncStream::~LooseFileAsyncStream   bsresourceloosefiles.cpp:573
 namespace f4m_141b85780 {
@@ -2023,30 +1831,6 @@ void* BSResource_StreamBuffer_scalar_deleting_destructor(void* apArg1, int apArg
     return apArg1;
 }
 }   // namespace f4m_141b85970
-
-// @f4 0x141b85a20
-// BSResource::`anonymous namespace'::LooseFileAsyncChild::`scalar deleting destructor'
-namespace f4m_141b85a30 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSResource_LooseFileAsyncChild_dtor(void*, int);
-
-void* BSResource_LooseFileAsyncChild_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSResource_LooseFileAsyncChild_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b85a30
 
 // @f4 0x141b85a80
 // BSResource::`anonymous namespace'::LooseFileAsyncStream::`scalar deleting destructor'
@@ -2336,39 +2120,6 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
 }
 }   // namespace f4m_141b85f80
 
-// @f4 0x141b86000
-// BSResource::`anonymous namespace'::LooseFileStream::DoGetKey   bsresourceloosefiles.cpp:1187
-namespace f4m_141b86010 {
-namespace BSResource {
-
-// Loose-file backed resource stream.  // src: RTTI
-class LooseFileStream {
-public:
-    virtual ~LooseFileStream();
-
-    uint64_t BSResource_LooseFileStream_DoGetKey();
-
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint64_t unk30;
-    uint32_t unk38;
-};
-
-// Virtual function slot 3: promotes the cached dword into the high half of a
-// 64-bit result.
-uint64_t LooseFileStream::BSResource_LooseFileStream_DoGetKey()
-{
-    return (uint64_t)unk38 << 32;
-}
-
-}
-}   // namespace f4m_141b86010
-
 // @f4 0x141b86010
 // BSResource::`anonymous namespace'::LooseFileStream::DoGetName   bsresourceloosefiles.cpp:1167
 namespace f4m_141b86020 {
@@ -2526,30 +2277,6 @@ int32_t ReadAsync(LooseFileAsyncStream* self, void* argument1, void* argument2,
     return 0;
 }
 }   // namespace f4m_141b86250
-
-// @f4 0x141b862b0
-// BSResource::`anonymous namespace'::LooseFileStream::DoPrefetchAt   bsresourceloosefiles.cpp:1112
-namespace f4m_141b862c0 {
-uint64_t BSSystemFileStreamer_RequestAt(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
-uint64_t BSSystemFileStreamer_Signal();
-
-extern __declspec(thread) uint8_t BSResource_bEnableSignalOnPrefetch;
-extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
-
-uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t callResult351 = BSSystemFileStreamer_RequestAt((arg1 + 0x28), arg1 + 0x38, arg2, arg3, static_cast<uint32_t>(arg4), 0);
-    if (!(static_cast<uint8_t>(callResult351) == 0)) {
-        const uint8_t value681 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value681 == 0)) {
-            BSSystemFileStreamer_Signal();
-        } else {
-            BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_141b862c0
 
 // @f4 0x141b86320
 // BSResource::`anonymous namespace'::LooseFileStream::DoQTaggedPrioritizedReadSupported   bsresourceloosefiles.cpp:1190
@@ -3752,48 +3479,6 @@ uint32_t BSResource_LooseFileSBTraits_MovePosition(Object* object, void* source,
     }
 }
 }   // namespace f4m_141b87220
-
-// @f4 0x141b87400
-// BSResource::`anonymous namespace'::LooseFileAsyncBase::PrefetchAt   bsresourceloosefiles.cpp:434
-namespace f4m_141b87410 {
-struct RequestQueue;
-struct RequestContext;
-struct RequestSource;
-struct RequestTarget;
-struct RequestOptions;
-
-bool BSSystemFileStreamer_RequestAt(RequestContext* context, RequestQueue* queue, RequestSource* source,
-                   RequestTarget* target, uint32_t flags, const RequestOptions* options);
-void BSSystemFileStreamer_Signal();
-
-extern __declspec(thread) bool BSResource_bEnableSignalOnPrefetch;
-extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
-
-struct RequestOwner
-{
-    unsigned char ownerState[0x58];
-    RequestQueue* queueStorage;
-
-    uint32_t BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* source, RequestTarget* target, uint32_t flags,
-                           RequestContext* context);
-};
-
-uint32_t RequestOwner::BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* source, RequestTarget* target, uint32_t flags,
-                                    RequestContext* context)
-{
-    RequestQueue* queue = reinterpret_cast<RequestQueue*>(&queueStorage);
-    if (BSSystemFileStreamer_RequestAt(context, queue, source, target, flags, 0))
-    {
-        if (BSResource_bEnableSignalOnPrefetch)
-        {
-            BSSystemFileStreamer_Signal();
-            return 0;
-        }
-        ++BSResource_PrefetchedWhileDisabled;
-    }
-    return 0;
-}
-}   // namespace f4m_141b87410
 
 // @f4 0x141b874e0
 // BSResource::`anonymous namespace'::LooseFileStream::QUsingFileStreamer   bsresourceloosefiles.cpp:755

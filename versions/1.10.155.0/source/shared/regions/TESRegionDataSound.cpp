@@ -12,6 +12,13 @@ unsigned int TESRegionSound::QWeatherFlags() const {
     return uiFlags & 0xF;
 }
 
+TESRegionDataSound::TESRegionDataSound() : pMusicType(0) {}
+
+TESRegionDataSound::TESRegionDataSound(const TESRegionDataSound &arData) : TESRegionData(arData) {
+    if (arData.pMusicType != pMusicType)
+        pMusicType = arData.pMusicType;
+}
+
 REGION_DATA_ID TESRegionDataSound::GetID() const {
     return REGION_DATA_SOUND_ID;
 }

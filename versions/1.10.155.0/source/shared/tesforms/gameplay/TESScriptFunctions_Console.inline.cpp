@@ -67,21 +67,65 @@ class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) ImageSpaceEffectScalableAmbientObscuranceCS;
 class __declspec(dllexport) BSFaceGenManager;
 class __declspec(dllexport) TESQuest;
+class __declspec(dllexport) ShadowSceneNode;
+class __declspec(dllexport) BSInputEnableLayer;
 class __declspec(dllexport) BSPerformanceTimerManager;
 class __declspec(dllexport) BSSystemFile;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSFogProperty;
 class __declspec(dllexport) TESImageSpaceModifier;
+class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 class __declspec(dllexport) BSFaceGenAnimationData;
-class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) NiPSysEmitterCtlr;
 class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) MenuTopicManager;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) Atmosphere;
+#ifdef BETAVERSION
+class __declspec(dllexport) ActorStance;
+struct __declspec(dllexport) BSFastNavmeshEdgeHandle;
+struct __declspec(dllexport) BSFastNavmeshTriLocation;
+class __declspec(dllexport) BSPrecisionTimeStamp;
+class __declspec(dllexport) IPathBuilderTracker;
+namespace BSStringPool { class __declspec(dllexport) IterationCallback; }
+namespace hkSerializeUtil { struct __declspec(dllexport) SaveOptions; }
+class __declspec(dllexport) hkaPose;
+struct __declspec(dllexport) BSFastNavmeshTriHandle;
+struct __declspec(dllexport) hkResult;
+class __declspec(dllexport) BSPathingRequest;
+class __declspec(dllexport) ScreenSplatter;
+class __declspec(dllexport) Inventory3DManager;
+class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) ActorState;
+class __declspec(dllexport) BGSDistantObjectBlock;
+class __declspec(dllexport) BSPathingAvoidNode;
+class __declspec(dllexport) DebugTextManager;
+namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
+class __declspec(dllexport) PipboyManager;
+class __declspec(dllexport) EquippedWeaponData;
+namespace BSPlatform { class __declspec(dllexport) BSUserContent; }
+class __declspec(dllexport) BShkbAnimationGraph;
+class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BGSBodyPart;
+class __declspec(dllexport) EquippedItem;
+class __declspec(dllexport) EquippedWeapon;
+class __declspec(dllexport) BGSStoryManagerEventNode;
+namespace BSPlatform { class __declspec(dllexport) BSLegalDocument; }
+class __declspec(dllexport) DebugText;
+class __declspec(dllexport) BSPathingActorAttributes;
+class __declspec(dllexport) BGSLocation;
+class __declspec(dllexport) BSMeshLODTriShape;
+class __declspec(dllexport) BSDFLightShader;
+class __declspec(dllexport) BSSubIndexTriShape;
+class __declspec(dllexport) BSPathingLocation;
+class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) TESObjectWEAP;
+namespace BSPlatform { class __declspec(dllexport) BSBNetAccountInfo; }
+class __declspec(dllexport) Actor;
+#endif
 
 #include <functional>
 #include <iosfwd>
@@ -104,6 +148,7 @@ class __declspec(dllexport) Atmosphere;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
@@ -160,11 +205,13 @@ class __declspec(dllexport) Atmosphere;
 #include "bsresource/bsresourceutil.h"
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptifunction.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bsshader/bsfogproperty.h"
 #include "bsshader/bsmeshcombinercomputeshader.h"
@@ -173,6 +220,7 @@ class __declspec(dllexport) Atmosphere;
 #include "bsshader/imagespaceeffectambientocclusion.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
@@ -279,43 +327,63 @@ class __declspec(dllexport) Atmosphere;
 #ifdef BETAVERSION
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoremessage.h"
+#include "bscore/bsprecisiontimer.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bsmain/bssubindextrishape.h"
 #include "bsmain/bstarrayptr.h"
 #include "bsmenu/bsguioverlay.h"
 #include "bsmenu/bsoverlaymanager.h"
+#include "bsmenu/debugtext.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingdebugmanager.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/ipathbuilder.h"
 #include "bsplatform/bsbethesdaplatform.h"
+#include "bsplatform/bsbnetaccountinfo.h"
 #include "bsplatform/bslegaldocument.h"
 #include "bsplatform/bsplatformenums.h"
 #include "bsplatform/bsusercontent.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsmeshlodtrishape.h"
 #include "bsshader/bsshadertextureset.h"
+#include "bsshader/shaders/bsdflightshader.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/animation/bslookatmodifierinterface.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
+#include "game/debug/debugtextmanager.h"
 #include "game/interface/inventory3dmanager.h"
+#include "game/interface/pipboymanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/rig/hkapose.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
+#include "shared/ai/actordefshared.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/screensplatter.h"
+#include "shared/radiant_story/bgsstorymanagereventnode.h"
+#include "shared/tesforms/character/bgsbodypart.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -324,6 +392,20 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
 
 template BSTThreadScrapFunction<void ()>::BSTThreadScrapFunction(std::nullptr_t &&);
 template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
@@ -341,6 +423,7 @@ template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadS
 template std::function<void ()>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, std::nullptr_t);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<ConsoleData> const &, void **);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> &&, void **);
+template BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> &);
 template std::_Callable_base<SetPapyrusVarFunctor, 0>::_Callable_base(SetPapyrusVarFunctor &&);
 template std::function<BSContainer::ForEachResult (BSScript::Object *)>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, SetPapyrusVarFunctor);
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<void> const &);
@@ -649,6 +732,8 @@ template BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSScript::Variable & BSTArray<BSScript::Variable, BSScrapArrayAllocator>::operator[](unsigned int);
+template struct EmitConversion<BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<NiPointer<BSFaceGenModelMap::Entry>, BSFaceGenModelMap::Entry *>;
 template ActiveEffect * BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSScript::IFunction * BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template MovementControllerNPC * BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
@@ -735,6 +820,11 @@ template void BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::CopyFrom(
 template BGSLOSGenerator * BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::Create();
 template CombatDebugManager * BSTSingletonSDMOpStaticBuffer<CombatDebugManager>::Create();
 template NavMeshCoverGenerator * BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>::Create();
+template struct Emit<BSScript::Variable (*)(const BSFixedString &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<const BSFixedString &>::CreateVarFromValue>;
+template struct Emit<BSScript::Variable (*)(int, BSScript::IVirtualMachine &), &BSScript::TypeTraits<int>::CreateVarFromValue>;
+template struct Emit<BSScript::Variable (*)(float, BSScript::IVirtualMachine &), &BSScript::TypeTraits<float>::CreateVarFromValue>;
+template struct Emit<BSScript::Variable (*)(const BSFixedString &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<BSFixedString>::CreateVarFromValue>;
+template struct Emit<BSScript::Variable (*)(bool, BSScript::IVirtualMachine &), &BSScript::TypeTraits<bool>::CreateVarFromValue>;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>::Deallocate(BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *) const;
 template void FixedLengthMemoryManagementPol<char, 512>::Deallocate(char *&);
@@ -854,6 +944,11 @@ template char const * BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::QS
 template char const * BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::QString() const;
 template BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::QTerminatorAddr();
 template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<const BSFixedString &>::QTypeInfo>;
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<int>::QTypeInfo>;
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<float>::QTypeInfo>;
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<BSFixedString>::QTypeInfo>;
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<bool>::QTypeInfo>;
 template QuestTargetArray *const & BSTScatterTableDefaultKVStorage<TESQuest *, QuestTargetArray *>::QValue() const;
 template NiPointer<BSFaceGenModelMap::Entry> const & BSTScatterTableDefaultKVStorage<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>>::QValue() const;
 template BSFixedString const & BSTScatterTableDefaultKVStorage<unsigned __int64, BSFixedString>::QValue() const;
@@ -897,6 +992,8 @@ template void BSTSetKeyValuePolicy<BSFixedString, BSFixedString>::SetValue(BSFix
 template char const * SettingCollection<Setting>::SettingFile();
 template void BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFixedString, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, 8>::Swap(BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> *, BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> *);
+template void BSTArrayInternal::SwapItems<BSFixedString, 8>::Swap(BSFixedString *, BSFixedString *);
 template unsigned int BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, 64>::UpdateStep();
 template int BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template int BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
@@ -970,6 +1067,7 @@ template UIMessage * std::unique_ptr<UIMessage, std::default_delete<UIMessage>>:
 #ifdef BETAVERSION
 template unsigned int BSTArray<NiColorA, BSScrapArrayAllocator>::Add<float, float, float, float>(float, float, float, float);
 template unsigned int BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator>::Add<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation);
+template void UIMessageQueue::AddMessage<UIMessage>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<UIMessage, std::default_delete<UIMessage>> &);
 template void BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<MenuOpenCloseEvent> *const &>(unsigned int, unsigned int, BSTEventSink<MenuOpenCloseEvent> *const &);
 template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::ConstructItems<BSTriShape *const &>(unsigned int, unsigned int, BSTriShape *const &);
 template void BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle const &>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle const &);
@@ -1068,6 +1166,7 @@ template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInte
 template BSTArrayIterator<BSPlatform::BSLegalDocument>::~BSTArrayIterator();
 template BSTArrayIterator<BSPlatform::BSUserContent>::~BSTArrayIterator();
 template BSTArrayIterator<unsigned __int64>::~BSTArrayIterator();
+template BSTSet<BSFixedString, ::BSTScatterTableDefaultHashPolicy>::~BSTSet();
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template FixedLengthMemoryManagementPol<char, 128>::~FixedLengthMemoryManagementPol();
@@ -1100,6 +1199,9 @@ template NiColorA & BSTArray<NiColorA, BSScrapArrayAllocator>::operator[](unsign
 template unsigned __int64 & BSTArray<unsigned __int64, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int & hkArrayBase<unsigned int>::operator[](int);
 template hkQsTransformf & hkArrayBase<hkQsTransformf>::operator[](int);
+template struct EmitConversion<BSStringT<char, 128, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<NiPointer<BSPathingAvoidNodeArray>, BSPathingAvoidNodeArray *>;
+template struct EmitConversion<NiPointer<EquippedItemData>, EquippedItemData *>;
 template BSPlatform::BSLegalDocument * BSTArrayIterator<BSPlatform::BSLegalDocument>::operator->() const;
 template BSPlatform::BSUserContent * BSTArrayIterator<BSPlatform::BSUserContent>::operator->() const;
 template BSGUIOverlay * BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;

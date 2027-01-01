@@ -794,48 +794,6 @@ uint32_t lambda_ea6bc415_op_call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140b837c0
 
-// @f4 0x140b83940
-// <lambda_0a2d529af0efe555d6929433eaeda347>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b83950 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_0a2d529a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b83950
-
-// @f4 0x140b83c10
-// <lambda_a70a734542a69f50f11cfae19a2d4800>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b83c20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a70a7345_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b83c20
-
 // @f4 0x140b83e20
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_ea6bc415b72ed76184c974e4708e51b1> >   bstarray.h:712
 namespace f4m_140b83e30 {
@@ -1255,57 +1213,6 @@ Object_140b84280* Object_140b84280::HolotapeSaveData_ctor_2()
     return this;
 }
 }   // namespace f4m_140b84280
-
-// @f4 0x140b84290
-// PipboyHolotapeMenu::PipboyHolotapeMenu   holotapemenu.cpp:536
-namespace f4m_140b842a0 {
-// PipboyHolotapeMenu construction.  // src: PDB 1.10.155
-extern const unsigned char DAT_142d21c88[];
-extern const unsigned char DAT_142d21d48[];
-extern const unsigned char DAT_142d21d98[];
-extern unsigned char nsHolotapeMenu_RenderArea[];
-extern unsigned char nsHolotapeMenu_RenderAreaPowerArmor[];
-extern void* DAT_1458d0898;
-extern void* DAT_1459d9dd0;
-
-struct PipboyHolotapeMenu {  // src: PDB 1.10.155
-    const unsigned char* primaryVftable;     // 0x000
-    unsigned char pad0[8];                   // 0x008
-    const unsigned char* inputEventVftable;  // 0x010
-    unsigned char pad1[0xc8];                // 0x018
-    const unsigned char* eventSinkVftable;   // 0x0e0
-    unsigned char pad2[0x20];                // 0x0e8
-    bool bWasPipboyActive;                   // 0x108
-
-    PipboyHolotapeMenu(const void* arMessage);  // src: PDB 1.10.155
-};
-
-void HolotapeMenu_ctor(PipboyHolotapeMenu* p, const void* arMessage);
-const void* InterfaceStrings_QPipboyMenu();
-bool UI_GetMenuOpen(void* ui, const void* menuName);
-const void* HUDMode_QHolotape();
-void SendHUDMessage_PushHudMode(const void* mode);
-void TESAudio_ActivateCategoryDucking(int category);
-void PipboyManager_AddMenuToPipboy(void* manager, PipboyHolotapeMenu* menu, const void* renderArea, const void* powerArmorArea);
-
-PipboyHolotapeMenu::PipboyHolotapeMenu(const void* arMessage)
-{
-    HolotapeMenu_ctor(this, arMessage);
-    primaryVftable = DAT_142d21c88;
-    bWasPipboyActive = false;
-    inputEventVftable = DAT_142d21d48;
-    eventSinkVftable = DAT_142d21d98;
-
-    void* uiInstance = DAT_1458d0898;
-    const void* menuName = InterfaceStrings_QPipboyMenu();
-    if (UI_GetMenuOpen(uiInstance, menuName))
-        bWasPipboyActive = true;
-
-    SendHUDMessage_PushHudMode(HUDMode_QHolotape());
-    TESAudio_ActivateCategoryDucking(0);
-    PipboyManager_AddMenuToPipboy(DAT_1459d9dd0, this, nsHolotapeMenu_RenderArea, nsHolotapeMenu_RenderAreaPowerArmor);
-}
-}   // namespace f4m_140b842a0
 
 // @f4 0x140b845c0
 // HolotapeMenu::`scalar deleting destructor'

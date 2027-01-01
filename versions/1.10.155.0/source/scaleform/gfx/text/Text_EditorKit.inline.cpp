@@ -32,6 +32,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::Ptr(Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> &);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
@@ -66,6 +74,7 @@ template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> const & Scalefo
 template Scaleform::RangeData<void *> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::RangeData<void *> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::RangeData<void *> & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
+template struct EmitConversion<Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>, bool>;
 template Scaleform::GFx::Text::EditorKit::RestrictParams * Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::operator->() const;
 template Scaleform::Render::Rect<float> * Scaleform::Render::Text::CachedValue<Scaleform::Render::Rect<float>>::operator->() const;
 template Scaleform::GFx::Clipboard * Scaleform::Ptr<Scaleform::GFx::Clipboard>::operator->() const;

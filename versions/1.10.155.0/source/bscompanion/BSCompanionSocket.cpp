@@ -2,6 +2,11 @@
 #include "bscompanion/bscompanionsocket.h"
 #include "bscore/bstevent.h"
 
+BSCompanionSocket::~BSCompanionSocket() {
+    if (bisConnected)
+        Disconnect();
+}
+
 void BSCompanionSocket::RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> *apSink) {
     onDisconnectedEventSource.RegisterSink(apSink);
 }

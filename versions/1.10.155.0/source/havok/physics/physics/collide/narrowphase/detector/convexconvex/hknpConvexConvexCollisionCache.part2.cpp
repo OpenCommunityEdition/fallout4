@@ -629,28 +629,6 @@ hkSimdFloat32 hknpMaterial::getCombinedRestitution(const hknpMaterial& matA, con
 }
 }   // namespace f4m_1418eb890
 
-// @f4 0x1418eb930
-// hknpManifoldCollisionCache::getModifierPropertiesOffset   hknpconvexconvexcollisioncache.inl:280
-namespace f4m_1418eb940 {
-// src: PC_PDB_2019 (hknpManifoldCollisionCache, 0x50 bytes; byte 0xb counts the 16-byte blocks in front of the
-// modifier properties)
-class hknpManifoldCollisionCache {
-public:
-    int getModifierPropertiesOffset() const;
-
-    uint8_t unk00[0xb];
-    uint8_t m_propertyBufferOffsetDiv16;   // 0b
-    uint8_t unk0c[0x44];
-};
-
-// Byte offset of the modifier properties: the stored count of 16-byte blocks times 16.
-// src: PC_PDB_2019 0x1418eb940
-int hknpManifoldCollisionCache::getModifierPropertiesOffset() const
-{
-    return m_propertyBufferOffsetDiv16 << 4;
-}
-}   // namespace f4m_1418eb940
-
 // @f4 0x1418eb970
 // hkString_memCpy16Backwards   hknpconvexconvexcollisioncache.cpp:137
 namespace f4m_1418eb980 {
@@ -665,21 +643,3 @@ void hkString_memCpy16Backwards_f(Entry_1418eb980* dest, Entry_1418eb980* src, i
         dest[index] = src[index];
 }
 }   // namespace f4m_1418eb980
-
-// @f4 0x1418eb9b0
-// hknpManifoldCollisionCache::setPropertyOffset   hknpconvexconvexcollisioncache.inl:292
-namespace f4m_1418eb9c0 {
-struct Field_1418eb9c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t value;   
-};
-
-void hknpManifoldCollisionCache_setPropertyOffset(Field_1418eb9c0* self, uint8_t index, uint32_t data)
-{
-    uint32_t shift = (uint32_t)index * 4;
-    uint32_t mask = ~(0xFu << shift);
-    self->value = (self->value & mask) | ((data >> 2) << shift);
-}
-}   // namespace f4m_1418eb9c0

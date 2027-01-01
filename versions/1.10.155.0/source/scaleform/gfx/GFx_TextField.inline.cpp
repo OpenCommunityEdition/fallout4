@@ -66,6 +66,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::Text::EditorKit>::Ptr(Scaleform::Ptr<Scaleform::GFx::Text::EditorKit> &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef>::Ptr(Scaleform::Ptr<Scaleform::GFx::MovieDef> &);
 template Scaleform::Ptr<Scaleform::Render::TreeNode>::Ptr(Scaleform::Ptr<Scaleform::Render::TreeText> &);
@@ -166,12 +174,14 @@ template Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>
 template Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, Scaleform::AllocatorGH<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::Render::Text::StyledText::HTMLImageTagInfo & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, Scaleform::AllocatorDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone> & Scaleform::RangeDataArray<Scaleform::GFx::TextField::CSSHolderBase::UrlZone, Scaleform::Array<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::operator Scaleform::GFx::Text::CompositionString *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::DocView>::operator Scaleform::Render::Text::DocView *() const;
-template Scaleform::Ptr<Scaleform::GFx::Text::EditorKit>::operator Scaleform::GFx::Text::EditorKit *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::StyledText>::operator Scaleform::Render::Text::StyledText *() const;
-template Scaleform::Ptr<Scaleform::Render::TreeText>::operator Scaleform::Render::TreeText *() const;
-template Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeRef::operator Scaleform::String const &() const;
+template struct EmitConversion<Scaleform::AutoPtr<Scaleform::GFx::TextField::CSSHolderBase>, bool>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>, Scaleform::GFx::Text::CompositionString *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::DocView>, Scaleform::Render::Text::DocView *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::Text::EditorKit>, Scaleform::GFx::Text::EditorKit *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::StyledText>, Scaleform::Render::Text::StyledText *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::TreeText>, Scaleform::Render::TreeText *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::VirtualKeyboardInterface>, Scaleform::GFx::VirtualKeyboardInterface *>;
+template struct EmitConversion<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeRef, Scaleform::String const &>;
 template Scaleform::GFx::TextField::CSSHolderBase * Scaleform::AutoPtr<Scaleform::GFx::TextField::CSSHolderBase>::operator->() const;
 template Scaleform::GFx::ASIMEManager * Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::operator->() const;
 template Scaleform::Render::BlurFilter * Scaleform::Ptr<Scaleform::Render::BlurFilter>::operator->() const;

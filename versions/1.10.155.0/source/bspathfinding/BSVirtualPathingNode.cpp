@@ -8,6 +8,9 @@
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+BSVirtualPathingNode::BSVirtualPathingNode(const BSVirtualPathingNode &arNode) : Location(arNode.Location),
+                                           spActionAtNode(arNode.spActionAtNode) {}
+
 BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation &arLocation, unsigned char aspDoor) : Location(arLocation) {
     spActionAtNode = 0;
     Location.SetClientByte(aspDoor);

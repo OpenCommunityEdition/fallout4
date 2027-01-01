@@ -13,6 +13,8 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
 
@@ -87,9 +89,19 @@ float CombatBehaviorContextMagic::CalcMagicHoldTime() const {
     return spCaster->CalcMagicHoldTime(CombatBehaviorController::QCurrentThread()->QController()->QCombatController());
 }
 
+void CombatBehaviorCastImmediateSpell::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    HoldTimer.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&bDualCast, 1, 0);
+}
+
 void CombatBehaviorCastImmediateSpell::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     HoldTimer.LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&bDualCast, 1);
+}
+
+void CombatBehaviorCastConcentrationSpell::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CheckCastTimer.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&bDualCast, 1, 0);
 }
 
 void CombatBehaviorCastConcentrationSpell::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

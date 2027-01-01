@@ -10,48 +10,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141cc0a20
-// BSAttachTechniques::AttachTechniqueInput::~AttachTechniqueInput   bsattachtechniques.cpp:27
-namespace f4m_141cc0a30 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141cc0a30_3e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface141cc0a30_29 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_142d2d620[];
-
-void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d2d620);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(value231 == 0)) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue321 != 0)) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface141cc0a30_29*>(value231)->Invoke();
-        }
-    }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value441 == 0)) {
-        const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value441)->value));
-        if (!(atomicValue531 != 0)) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value441);
-            reinterpret_cast<DispatchInterface141cc0a30_3e*>(value441)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_141cc0a30
-
 // @f4 0x141cc0b20
 // BSAttachTechniques::Register   bsattachtechniques.cpp:49
 namespace f4m_141cc0b30 {

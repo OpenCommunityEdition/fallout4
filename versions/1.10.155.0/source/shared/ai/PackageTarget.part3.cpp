@@ -399,26 +399,6 @@ extern "C" void PackageTarget_SetTargReference(uint8_t* self, Param_1407296a0* p
 }
 }   // namespace f4m_1407296a0
 
-// @f4 0x1407296e0
-// PackageTarget::SetTargReference   packagetarget.cpp:479
-namespace f4m_1407296f0 {
-// Reasoned: a typed value; stores the 32-bit payload only for type 0.
-struct FUN_1407296f0_Value
-{
-    void PackageTarget_SetTargReference_2(const uint32_t& v);
-
-    uint8_t  type;  // 0x00
-    uint8_t  unk01[7];
-    uint32_t value; // 0x08
-};
-
-void FUN_1407296f0_Value::PackageTarget_SetTargReference_2(const uint32_t& v)
-{
-    if (type == 0)
-        value = v;
-}
-}   // namespace f4m_1407296f0
-
 // @f4 0x1407297c0
 // PackageTarget::Copy   packagetarget.cpp:579
 namespace f4m_1407297d0 {
@@ -1142,29 +1122,6 @@ void PackageTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_14072a110
-
-// @f4 0x14072a200
-// PackageTarget::GetTargReference   packagetarget.cpp:340
-namespace f4m_14072a210 {
-// Value supplied when a flagged entry does not carry its own value.
-extern int32_t BSUntypedPointerHandle_hNull;
-
-struct FlagValue {
-    bool useDefault;
-    uint8_t reserved[7];
-    int32_t value;
-};
-
-// Copies the entry's value (or the shared default) into out and returns out.
-int32_t* PackageTarget_GetTargReference(FlagValue* entry, int32_t* out) {
-    if (!entry->useDefault) {
-        *out = entry->value;
-    } else {
-        *out = BSUntypedPointerHandle_hNull;
-    }
-    return out;
-}
-}   // namespace f4m_14072a210
 
 // @f4 0x142a63470
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

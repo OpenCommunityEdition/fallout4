@@ -42,6 +42,12 @@ unsigned int BSGameDataSystemUtility::GetCCFileCount() {
     return CCFileNamesA.QSize();
 }
 
+const char *BSGameDataSystemUtility::GetCCFile(unsigned int aIndex) {
+    if (aIndex < CCFileNamesA.QSize())
+        return CCFileNamesA[aIndex].QString();
+    return 0;
+}
+
 bool BSGameDataSystemUtility::IsDLCMasterOrCCFile(const char *apFilename) {
     return IsDLCMasterFile(apFilename) || IsCCFile(apFilename);
 }

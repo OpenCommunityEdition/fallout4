@@ -43,9 +43,18 @@ class __declspec(dllexport) Projectile;
 #include "game/ai/actor.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void ProcessLists::ForHighProcessArray<PlayerMagnetismUtil::ActorTargetFinder>(PlayerMagnetismUtil::ActorTargetFinder &) const;
 template NiPointer<ImageSpaceModifierInstanceDOF> & NiPointer<ImageSpaceModifierInstanceDOF>::operator=(ImageSpaceModifierInstanceDOF *);
+template struct EmitConversion<NiPointer<ImageSpaceModifierInstanceDOF>, ImageSpaceModifierInstanceDOF *>;
 template ImageSpaceModifierInstanceDOF * NiPointer<ImageSpaceModifierInstanceDOF>::operator->() const;
 template ImageSpaceModifierInstanceDOF * NiPointer<ImageSpaceModifierInstanceDOF>::Acquire(ImageSpaceModifierInstanceDOF *);
 template unsigned int BSTArray<EquippedItem, BSTArrayHeapAllocator>::Add(EquippedItem const &);

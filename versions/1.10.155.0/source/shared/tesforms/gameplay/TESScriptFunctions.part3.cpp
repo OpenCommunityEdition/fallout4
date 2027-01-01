@@ -1123,32 +1123,6 @@ bool Cmd_Log_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
 }
 }   // namespace f4m_14050fce0
 
-// @f4 0x14050fdb0
-// Script::AbsFunction   tesscriptfunctions.cpp:17017
-namespace f4m_14050fdc0 {
-struct SCRIPT_PARAMETER; // src: PDB 1.10.155
-struct TESObjectREFR; // src: PDB 1.10.155
-struct Script; // src: PDB 1.10.155
-struct ScriptLocals; // src: PDB 1.10.155
-
-bool __fastcall Script_ParseParameters(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
-    unsigned int *auiOffset, TESObjectREFR *apRefObject, TESObjectREFR *apContainer,
-    Script *apScript, ScriptLocals *apScriptLocals, float *afValue);
-
-// Script::AbsFunction  // src: PDB 1.10.155
-bool __fastcall Script_AbsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
-    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
-    ScriptLocals *apScriptLocals, float *afReturnValue, unsigned int *auiOffset)
-{
-    float farg = 0.0f;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer,
-                       apScript, apScriptLocals, &farg))
-        return false;
-    *afReturnValue = (float)fabs((double)farg);
-    return true;
-}
-}   // namespace f4m_14050fdc0
-
 // @f4 0x140514ab0
 // BGSListForm::ForEachInList<`anonymous namespace'::CheckFlagFunctor>   bgslistform.h:64
 namespace f4m_140514ac0 {

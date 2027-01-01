@@ -6,6 +6,7 @@ struct __declspec(dllexport) hkpLinSoftConstraintAtom;
 class __declspec(dllexport) hkpWheelConstraintData;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"

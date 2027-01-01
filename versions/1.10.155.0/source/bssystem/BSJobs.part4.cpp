@@ -50,30 +50,6 @@ Object** BSJobs_JobList_ctor(Object** out, void* a2, bool a3, int32_t a4,
 }
 }   // namespace f4m_141b50290
 
-// @f4 0x141b50480
-// BSJobs::JobList::SetConcurrencyParameters   bsjobs.cpp:1990
-namespace f4m_141b50490 {
-// src: reasoned layout of the shared state
-struct State_141b50490 {
-    char unk00[0xc4];
-    unsigned int count;  // c4
-    char unkc8[4];
-    unsigned char mode;  // cc
-};
-
-struct Handle_141b50490 {
-    State_141b50490* state;  // 00
-};
-
-// src: reasoned; sets the mode and the count (capped at 32). Name unknown.
-void BSJobs_JobList_SetConcurrencyParameters(const Handle_141b50490* handle, unsigned char mode, unsigned int count)
-{
-    State_141b50490* state = handle->state;
-    state->mode = mode;
-    state->count = count < 0x20 ? count : 0x20;
-}
-}   // namespace f4m_141b50490
-
 // @f4 0x141b504b0
 // BSJobs::JobList::GetSingleThreaded   bsjobs.cpp:1995
 namespace f4m_141b504c0 {
@@ -93,58 +69,6 @@ int BSJobs_JobList_GetSingleThreaded(const Handle_141b504c0* handle)
     return handle->state->count == 0;
 }
 }   // namespace f4m_141b504c0
-
-// @f4 0x141b504d0
-// BSJobs::JobList::GetNumPendingJobsInList   bsjobs.cpp:2002
-namespace f4m_141b504e0 {
-// A base object whose value field sits at 0x10.
-struct Base
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int value;
-};
-
-// An owner that holds the base object by pointer.
-struct Owner
-{
-    Base* base;
-};
-
-// src: reasoned name (single-pointer field read).
-int BSJobs_JobList_GetNumPendingJobsInList(Owner* self)
-{
-    return self->base->value;
-}
-}   // namespace f4m_141b504e0
-
-// @f4 0x141b504e0
-// BSJobs::JobList::GetNumUsedThreads   bsjobs.cpp:2011
-namespace f4m_141b504f0 {
-struct Object;
-struct Type1_0;
-
-struct Object
-{
-	Type1_0* p0;
-};
-
-struct Type1_0
-{
-	char pad00[0xc4];
-	unsigned int uc4;
-};
-
-
-
-unsigned int BSJobs_JobList_GetNumUsedThreads(Object* apThis)
-{
-
-	return apThis->p0->uc4;
-}
-}   // namespace f4m_141b504f0
 
 // @f4 0x141b50570
 // BSJobs::JobList::IsSubmitted   bsjobs.cpp:2043
@@ -279,19 +203,6 @@ void JobSystem::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
     BSJobs_JobThread_InitThreads(a_arg, workers);
 }
 }   // namespace f4m_141b50690
-
-// @f4 0x141b50730
-// BSJobs::GetNumJobThreads   bsjobs.cpp:2161
-namespace f4m_141b50740 {
-// mov eax, dword ptr [rip -> BSJobs_JobThread_uiNumJobThreads]. // src: reasoned name
-
-extern "C" { extern int BSJobs_JobThread_uiNumJobThreads; }
-
-int BSJobs_GetNumJobThreads(void)
-{
-    return BSJobs_JobThread_uiNumJobThreads;
-}
-}   // namespace f4m_141b50740
 
 // @f4 0x141b50740
 // BSJobs::GetJobThread   bsjobs.cpp:2166
@@ -1107,60 +1018,6 @@ void BSJobs_JobThread_ForEachThread(SetupBlock_141b51cb0* block)
 }
 }   // namespace f4m_141b51cb0
 
-// @f4 0x141b51eb0
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141b51ec0 {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry_141b51ec0
-{
-    void* value;
-};
-
-// BSTArray<PointerEntry_141b51ec0, BSTArrayHeapAllocator>
-struct PointerEntryArray_141b51ec0 : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray_141b51ec0* BSTArray_ctor_3(PointerEntryArray_141b51ec0* array, uint32_t capacity)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry_141b51ec0));
-    return array;
-}
-}   // namespace f4m_141b51ec0
-
-// @f4 0x141b51f10
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141b51f20 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_4(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_141b51f20
-
 // @f4 0x141b52040
 // BSJobs::JobListLocal::JobListLocal   bsjobs.cpp:607
 namespace f4m_141b52050 {
@@ -1324,110 +1181,6 @@ JobThread::JobThread()
 }
 }   // namespace f4m_141b52230
 
-// @f4 0x141b523d0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::~BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141b523e0 {
-struct BSJobs_JobList;  // BSJobs::JobList
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator>
-struct BSJobs_JobListPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSJobs_JobListPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141b523e0
-
-// @f4 0x141b52410
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::~BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141b52420 {
-struct BSJobs_JobListLocal_JobInstance;  // BSJobs::JobListLocal::JobInstance
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>
-struct BSJobs_JobListLocal_JobInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSJobs_JobListLocal_JobInstanceArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141b52420
-
-// @f4 0x141b52450
-// BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::~BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141b52460 {
-struct BSTAtomicValueUint;  // BSTAtomicValue<uint>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTAtomicValue<uint>, BSTArrayHeapAllocator>
-struct BSTAtomicValueUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTAtomicValueUintArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141b52460
-
-// @f4 0x141b52490
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::~BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141b524a0 {
-struct BSTAtomicValueInt64;  // BSTAtomicValue<__int64>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>
-struct BSTAtomicValueInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTAtomicValueInt64Array::BSTArray_dtor_4()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141b524a0
-
 // @f4 0x141b52530
 // BSJobs::JobListLocal::~JobListLocal   bsjobs.cpp:626
 namespace f4m_141b52540 {
@@ -1547,92 +1300,6 @@ void* ScalarDeletingDestructor(BSJobs::JobThread* object, unsigned int flags)
 }
 }   // namespace f4m_141b528b0
 
-// @f4 0x141b52970
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141b52980 {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_3(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_3(BSTEventSinkAnimationDataCleanupEvent* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
-    }
-    return index;
-}
-}   // namespace f4m_141b52980
-
-// @f4 0x141b529d0
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_141b529e0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add_4();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Add_4()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 24);
-}
-}   // namespace f4m_141b529e0
-
-// @f4 0x141b52a10
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141b52a20 {
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-
-extern const unsigned char DAT_142c4a948[]; // allocator functor vftable
-
-// BSTAtomicValue<__int64>  // src: PDB 1.10.155
-struct AtomicValue {
-    int64_t Value;
-};
-
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct AtomicValueArray {
-    AtomicValue* buffer;      // +0x00 pBuffer
-    unsigned int allocSize;   // +0x08 iAllocSize
-    unsigned int pad;         // +0x0c
-    BSTArrayBase base;        // +0x10
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct HeapAllocatorFunctor {
-    const void* vftable;
-    AtomicValueArray* owner;
-};
-
-unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, unsigned int allocSize, unsigned int elemSize); // src: PDB 1.10.155
-
-unsigned int BSTArray_Add_5(AtomicValueArray* array, const AtomicValue* value) // src: PDB 1.10.155
-{
-    HeapAllocatorFunctor functor;
-    functor.vftable = &DAT_142c4a948;
-    functor.owner = array;
-    unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->allocSize, 8u);
-    if (index != 0xFFFFFFFFu)
-    {
-        AtomicValue* dest = &array->buffer[index];
-        if (dest != nullptr)
-            dest->Value = value->Value;
-    }
-    return index;
-}
-}   // namespace f4m_141b52a20
-
 // @f4 0x141b52a70
 // BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::Add   bstarray.inl:616
 namespace f4m_141b52a80 {
@@ -1655,44 +1322,6 @@ uint32_t BSTArray_Add_6(PairArray* array) {
     return index;
 }
 }   // namespace f4m_141b52a80
-
-// @f4 0x141b52ae0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141b52af0 {
-struct BSJobs_JobList;  // BSJobs::JobList
-
-// BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator>
-struct BSJobs_JobListPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSJobs_JobListPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSJobs_JobList*));
-}
-}   // namespace f4m_141b52af0
-
-// @f4 0x141b52b20
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141b52b30 {
-struct BSJobs_JobListLocal_JobInstance;  // BSJobs::JobListLocal::JobInstance
-
-// BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>
-struct BSJobs_JobListLocal_JobInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSJobs_JobListLocal_JobInstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSJobs::JobListLocal::JobInstance) */);
-}
-}   // namespace f4m_141b52b30
 
 // @f4 0x141b52be0
 // BSJobs::JobThread::SubmitRingBuffer::AdvanceCursor   bsjobs.cpp:1346
@@ -1771,45 +1400,6 @@ namespace BSJobs
 }
 }   // namespace f4m_141b52bf0
 
-// @f4 0x141b52c60
-// BSAtomicAdd   bscoremath_win32.inl:282
-namespace f4m_141b52c70 {
-int64_t BSAtomicAdd_f(int64_t* target, int64_t addend)
-{
-    return _InterlockedExchangeAdd64(target, addend);
-}
-}   // namespace f4m_141b52c70
-
-// @f4 0x141b52c70
-// BSAtomicCompareExchange   bscoremath_win32.inl:269
-namespace f4m_141b52c80 {
-// Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSAtomicCompareExchange_f(volatile int64_t* value, int64_t expected, int64_t replacement)
-{
-    return _InterlockedCompareExchange64(value, replacement, expected);
-}
-}   // namespace f4m_141b52c80
-
-// @f4 0x141b52c80
-// BSAtomicDecrement   bscoremath_win32.inl:251
-namespace f4m_141b52c90 {
-// src: reasoned; atomically decrements the 64-bit counter and returns the new value. Name unknown.
-long long BSAtomicDecrement_f(volatile long long* counter)
-{
-    return _InterlockedDecrement64(counter);
-}
-}   // namespace f4m_141b52c90
-
-// @f4 0x141b52c90
-// BSAtomicIncrement   bscoremath_win32.inl:247
-namespace f4m_141b52ca0 {
-// src: reasoned; atomically increments the 64-bit counter and returns the new value (a second copy). Name unknown.
-long long BSAtomicIncrement_f(volatile long long* counter)
-{
-    return _InterlockedIncrement64(counter);
-}
-}   // namespace f4m_141b52ca0
-
 // @f4 0x141b52ca0
 // BSYield   bscoreutils_win32.inl:48
 namespace f4m_141b52cb0 {
@@ -1836,154 +1426,6 @@ Entry_141b52cc0* JobThread_SubmitRingBuffer_BufferAt(Entry_141b52cc0* table, uns
     return &table[i];
 }
 }   // namespace f4m_141b52cc0
-
-// @f4 0x141b52cc0
-// BSTAtomicValue<unsigned __int64 volatile >::CAS   bscoremath.h:166
-namespace f4m_141b52cd0 {
-__int64 BSTAtomicValue_CAS(volatile __int64* d, volatile __int64 cmp, volatile __int64 x) { return _InterlockedCompareExchange64(d, x, cmp); }
-}   // namespace f4m_141b52cd0
-
-// @f4 0x141b52ce0
-// BSTAtomicValue<__int64>::CAS   bscoremath.h:166
-namespace f4m_141b52cf0 {
-// Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSTAtomicValue_CAS_2(volatile int64_t* value, int64_t expected, int64_t replacement)
-{
-    return _InterlockedCompareExchange64(value, replacement, expected);
-}
-}   // namespace f4m_141b52cf0
-
-// @f4 0x141b52cf0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141b52d00 {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-};
-
-struct EntryArray
-{
-    ArrayStorage storage;
-    uint32_t count;
-
-    void BSTArray_Clear(bool releaseStorage);
-};
-
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-
-void EntryArray::BSTArray_Clear(bool releaseStorage)
-{
-    if (storage.entries)
-    {
-        if (releaseStorage)
-            BSTArrayHeapAllocator_Deallocate(&storage);
-        count = 0;
-    }
-}
-}   // namespace f4m_141b52d00
-
-// @f4 0x141b52d20
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141b52d30 {
-struct BSJobs_JobListLocal_JobInstance;  // BSJobs::JobListLocal::JobInstance
-
-// BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>
-struct BSJobs_JobListLocal_JobInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSJobs_JobListLocal_JobInstanceArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141b52d30
-
-// @f4 0x141b52d50
-// BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141b52d60 {
-struct BSTAtomicValueUint;  // BSTAtomicValue<uint>
-
-// BSTArray<BSTAtomicValue<uint>, BSTArrayHeapAllocator>
-struct BSTAtomicValueUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTAtomicValueUintArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141b52d60
-
-// @f4 0x141b52d80
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141b52d90 {
-struct BSTAtomicValueInt64;  // BSTAtomicValue<__int64>
-
-// BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>
-struct BSTAtomicValueInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTAtomicValueInt64Array::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141b52d90
-
-// @f4 0x141b52ea0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141b52eb0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_141b52eb0
-
-// @f4 0x141b52eb0
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141b52ec0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_2()
-{
-}
-}   // namespace f4m_141b52ec0
-
-// @f4 0x141b52ec0
-// BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141b52ed0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_3()
-{
-}
-}   // namespace f4m_141b52ed0
-
-// @f4 0x141b52ed0
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141b52ee0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_4()
-{
-}
-}   // namespace f4m_141b52ee0
 
 // @f4 0x141b52ee0
 // BSJobs::JobListLocal::Free   bsjobs.cpp:828
@@ -2110,44 +1552,6 @@ void BSJobs_JobThread_InitThreads(Triple* entries, uint32_t count, uint32_t tota
     }
 }
 }   // namespace f4m_141b53120
-
-// @f4 0x141b53270
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141b53280 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_4(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_4(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
-}
-}   // namespace f4m_141b53280
-
-// @f4 0x141b532d0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141b532e0 {
-struct BSJobs_JobList;  // BSJobs::JobList
-
-// BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator>
-struct BSJobs_JobListPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSJobs_JobListPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSJobs_JobList*));
-}
-}   // namespace f4m_141b532e0
 
 // @f4 0x141b53300
 // BSJobs::JobThread::SubmitRingBuffer::Next   bsjobs.cpp:1410
@@ -2502,132 +1906,6 @@ void BSJobs_JobListLocal_Register(Record_141b53750* record)
 }
 }   // namespace f4m_141b53750
 
-// @f4 0x141b53870
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_141b53880 {
-void BSTArray_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_141b53880
-
-// @f4 0x141b538d0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_141b538e0 {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
-
-    void** ptr;
-};
-
-struct PointerArray {
-    Iterator BSTArray_RemoveAt(Iterator pos);
-
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
-    void** Data() { return static_cast<void**>(allocator.data); }
-
-    void Clear()
-    {
-        if (allocator.data) {
-            base.size = 0;
-        }
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        if (base.size == 1) {
-            Clear();
-        } else {
-            base.MoveItems(allocator.data, index, index + 1, base.size - index - 1, sizeof(void*));
-            --base.size;
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-Iterator PointerArray::BSTArray_RemoveAt(Iterator pos)
-{
-    uint32_t index = IndexOf(pos);
-    RemoveAt(index);
-    if (base.size == 0) {
-        return Iterator(0);
-    }
-    return Iterator(Data() + index);
-}
-}   // namespace f4m_141b538e0
-
-// @f4 0x141b53970
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1121
-namespace f4m_141b53980 {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
-
-    void** ptr;
-};
-
-struct PointerArray {
-    Iterator BSTArray_RemoveFast(Iterator pos);
-
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
-    void** Data() { return static_cast<void**>(allocator.data); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-Iterator PointerArray::BSTArray_RemoveFast(Iterator pos)
-{
-    uint32_t index = IndexOf(pos);
-    uint32_t count = base.size - index - 1;
-    uint32_t moved = 1;
-    if (count < moved) {
-        moved = count;
-    }
-    base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
-    if (--base.size == 0) {
-        return Iterator(0);
-    }
-    return Iterator(Data() + index);
-}
-}   // namespace f4m_141b53980
-
-// @f4 0x141b53a00
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_141b53a10 {
-void BSTArray_RemoveFast_2(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
-}   // namespace f4m_141b53a10
-
 // @f4 0x141b53aa0
 // BSJobs::JobListLocal::Reset   bsjobs.cpp:648
 namespace f4m_141b53ab0 {
@@ -2717,26 +1995,6 @@ void BSJobs::JobListLocal::Reset()
     uiFlags = (uiFlags & ~4u) | 3;
 }
 }   // namespace f4m_141b53ab0
-
-// @f4 0x141b53b80
-// BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_141b53b90 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_141b53b90
 
 // @f4 0x141b53c50
 // BSTArray<BSTAtomicValue<__int64>,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380

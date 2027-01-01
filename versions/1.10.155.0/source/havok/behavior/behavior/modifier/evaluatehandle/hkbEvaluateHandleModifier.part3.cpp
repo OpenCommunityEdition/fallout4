@@ -488,28 +488,6 @@ void target_141ed2dc0(hkbClipTrigger_141ed2dc0* self) {
 }
 }   // namespace f4m_141ed2dc0
 
-// @f4 0x141ed2e20
-// hkbEvaluateHandleModifier::cloneNode   hkbevaluatehandlemodifier.cpp:69
-namespace f4m_141ed2e30 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbEvaluateHandleModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbEvaluateHandleModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xf0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbEvaluateHandleModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ed2e30
-
 // @f4 0x141ed3420
 // hkbEvaluateHandleModifier::hkbEvaluateHandleModifier   hkbevaluatehandlemodifier.cpp:39
 namespace f4m_141ed3430 {

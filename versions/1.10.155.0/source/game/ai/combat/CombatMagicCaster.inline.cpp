@@ -78,6 +78,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatMagicEffectData *>(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, CombatMagicEffectData *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned __int64 const &, CombatMagicEffectData *const &)>(void (&)(unsigned __int64 const &, CombatMagicEffectData *const &), bool);
 template void CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Load<CombatInventoryItemMagic>(BGSLoadFormBuffer *, NiPointer<CombatInventoryItemMagic> &);
@@ -1008,6 +1016,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWa
 template NiPointer<CombatInventoryItemMagic>::~NiPointer();
 template NiPointer<CombatInventoryItemMagic> & NiPointer<CombatInventoryItemMagic>::operator=(CombatInventoryItemMagic *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(CombatMagicEffectData *const &);
+template struct EmitConversion<NiPointer<CombatInventoryItemMagic>, CombatInventoryItemMagic *>;
 template CombatInventoryItemMagic * NiPointer<CombatInventoryItemMagic>::operator->() const;
 template CombatThreat * NiPointer<CombatThreat>::operator->() const;
 template CombatInventoryItemMagic * NiPointer<CombatInventoryItemMagic>::Acquire(CombatInventoryItemMagic *);

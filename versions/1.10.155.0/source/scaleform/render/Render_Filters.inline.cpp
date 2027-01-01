@@ -10,6 +10,14 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_filters.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::Filter>::Ptr(Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter> &);
 template Scaleform::Array<Scaleform::Ptr<Scaleform::Render::Filter>, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -28,7 +36,7 @@ template bool Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>::operator==
 template bool Scaleform::Ptr<Scaleform::Render::Filter>::operator==(Scaleform::Render::Filter *) const;
 template Scaleform::Ptr<Scaleform::Render::Filter> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::Filter> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>::operator Scaleform::Render::CacheAsBitmapFilter *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>, Scaleform::Render::CacheAsBitmapFilter *>;
 template Scaleform::Render::CacheAsBitmapFilter * Scaleform::Ptr<Scaleform::Render::CacheAsBitmapFilter>::operator->() const;
 template Scaleform::Render::Filter * Scaleform::Ptr<Scaleform::Render::Filter>::operator->() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();

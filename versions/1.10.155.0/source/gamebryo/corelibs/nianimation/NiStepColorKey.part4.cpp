@@ -4,57 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c507a0
-// NiStepColorKey::SaveToStream   nistepcolorkey.cpp:128
-namespace f4m_141c507b0 {
-// NiStream, declared as an opaque stream object.
-struct NiStream;
-
-// src: PDB 1.10.155
-struct NiAnimationKey
-{
-    float m_fTime;
-};
-
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-// src: PDB 1.10.155
-struct NiColorKey : NiAnimationKey
-{
-    NiColorA m_Color;
-};
-
-// src: PDB 1.10.155
-struct NiStepColorKey : NiColorKey
-{
-    // Saves a run of step colour keys; every key of the run is written one after the other.
-    static void SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
-};
-
-// Saves one colour key (a time plus a colour) to the stream.
-void NiColorKey_SaveBinary(NiStream* stream, NiColorKey* pkKey);
-
-void NiStepColorKey::SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
-{
-    if (uiNumKeys != 0)
-    {
-        __int64 uiRemaining = uiNumKeys;
-        do
-        {
-            NiColorKey_SaveBinary(stream, (NiColorKey*)pkKeys);
-            pkKeys += 5;
-        } while (--uiRemaining != 0);
-    }
-}
-}   // namespace f4m_141c507b0
-
 // @f4 0x141c50800
 // NiStepColorKey::Copy   nistepcolorkey.cpp:37
 namespace f4m_141c50810 {

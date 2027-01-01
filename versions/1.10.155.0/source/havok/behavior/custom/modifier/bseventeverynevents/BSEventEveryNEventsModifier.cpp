@@ -1,9 +1,11 @@
 #include "havok/behavior/custom/modifier/bseventeverynevents/bseventeveryneventsmodifier.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 
 void BSEventEveryNEventsModifier::activate(const hkbContext &arHkbContext) {
     if (m_calculatedNumberOfEventsBeforeSend <= 0)
@@ -11,6 +13,10 @@ void BSEventEveryNEventsModifier::activate(const hkbContext &arHkbContext) {
     m_numberOfEventsSeen = 0;
     if (m_randomizeNumberOfEvents)
         ChooseNewRandomNumber(arHkbContext);
+}
+
+hkbNode *BSEventEveryNEventsModifier::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new BSEventEveryNEventsModifier(*this);
 }
 
 bool BSEventEveryNEventsModifier::isValid(const hkbCharacter *apHkbCharacter, hkStringPtr &arStringPtr) const {

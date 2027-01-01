@@ -27,6 +27,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Add<Archive *>(Archive *);
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::ConstructItems<Archive *>(unsigned int, unsigned int, Archive *);
 template unsigned int Find<NiPointer<Archive>, ArrayEqualFunctor<NiPointer<Archive>, Archive *>, BSTArrayHeapAllocator, Archive *>(BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator> const &, Archive *const &, unsigned int, ArrayEqualFunctor<NiPointer<Archive>, Archive *> const &);
@@ -55,7 +63,7 @@ template bool BSTArrayConstIterator<NiPointer<Archive>>::operator!=(BSTArrayCons
 template bool NiPointer<Archive>::operator!=(NiPointer<Archive> const &) const;
 template bool NiPointer<Archive>::operator!=(Archive *) const;
 template NiPointer<Archive> const & BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template NiPointer<Archive>::operator Archive *() const;
+template struct EmitConversion<NiPointer<Archive>, Archive *>;
 template Archive * NiPointer<Archive>::operator->() const;
 template NiPointer<Archive> & BSTArrayIterator<NiPointer<Archive>>::operator*() const;
 template BSTArrayIterator<NiPointer<Archive>> & BSTArrayIterator<NiPointer<Archive>>::operator++();

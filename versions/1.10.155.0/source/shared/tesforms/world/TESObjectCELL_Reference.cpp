@@ -1,4 +1,7 @@
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/memorycontexttracker.h"
@@ -9,6 +12,8 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectcell_priv.h"
 #include "shared/tesforms/world/tesobjectcell_reference.local.h"
@@ -16,6 +21,7 @@
 
 extern MEM_CONTEXT etMemContextS;
 extern BSFixedString NodeChildLockTag;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
 
@@ -37,6 +43,11 @@ BSChildLockExtra::BSChildLockExtra() {
 
 BSChildLockExtra::~BSChildLockExtra() {}
 
+BSChildLockExtra::AutoLock::~AutoLock() {
+    if (pLock)
+        pLock->Lock.Unlock();
+}
+
 bool QueuedAttachData::QRefMatches(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahTargetRef) const {
     return hChildRef == ahTargetRef;
 }
@@ -53,9 +64,31 @@ void QueuedNodeAttaches::SetAttachFunc(void (*apFunc)(TESObjectREFR &, NiNode *,
     pAttachFunc = apFunc;
 }
 
+}  // namespace
+
+TESObjectREFR *TESObjectCELL::GetFirstRefr() {
+    if (ReferencesA.QSize() > 0)
+        return ReferencesA[0];
+    return 0;
+}
+
+TESObjectREFR *TESObjectCELL::GetFirstRefr(char *apObjectID, bool abSkipDeleted) {
+    TESObject *pFormByEditorID = dynamic_cast<TESObject *>(TESForm::GetFormByEditorID(apObjectID));
+    if (!pFormByEditorID)
+        return 0;
+    return GetFirstRefr(pFormByEditorID, abSkipDeleted);
+}
+
+namespace {
+
 FindUserControlledClipGenerator::FindUserControlledClipGenerator() : bHasUserControlledGenerator(false) {}
 
 }  // namespace
+
+void TESObjectCELL::PerformCellNodeAttachHelper(TESObjectREFR &aRef, NiNode *apParent, bool aMultiboundTest) {
+    if (aRef.GetParentCell())
+        aRef.GetParentCell()->PerformCellNodeAttach(&aRef, apParent, aMultiboundTest);
+}
 
 void TESObjectCELL::QueueAttachChild(TESObjectREFR *apRef, NiNode *apParent, bool aMultiboundTest) {
     AutoMemContext memContext(MC_GAME_CELL, true, __FILE__, __LINE__);
@@ -97,6 +130,20 @@ bool IsValidAnimRef(LOADED_CELL_DATA *apData, const TESObjectREFR *apRef) {
 unsigned int TESObjectCELL::GetNumAnimatedRefs() const {
     if (pLoadedData)
         return pLoadedData->AnimatedRefA.QSize();
+    return 0;
+}
+
+void TESObjectCELL::RemoveWaterRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
+    AutoMemContext memContext(MC_GAME_CELL, true, __FILE__, __LINE__);
+    if (pLoadedData) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoLock(pLoadedData->kWaterLock);
+        pLoadedData->WaterRefs.Remove(ahRef, 0, 0);
+    }
+}
+
+BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *TESObjectCELL::GetWaterRefList() {
+    if (pLoadedData)
+        return &pLoadedData->WaterRefs;
     return 0;
 }
 

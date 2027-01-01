@@ -39,6 +39,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<BSMultiBoundShape> & NiPointer<BSMultiBoundShape>::operator=(BSMultiBoundShape *);
 template BSMultiBoundShape * NiPointer<BSMultiBoundShape>::Acquire(BSMultiBoundShape *);
 template struct Emit<bool (TESObjectREFR::*)(), &TESObjectREFR::IsMultiBoundRef>;
@@ -49,7 +57,7 @@ template NiPointer<NiAlphaProperty>::NiPointer(NiAlphaProperty *);
 template NiTFlags<unsigned short, NiProperty>::NiTFlags();
 template NiPointer<NiAlphaProperty>::~NiPointer();
 template NiTFlags<unsigned short, NiProperty> & NiTFlags<unsigned short, NiProperty>::operator=(unsigned short const &);
-template NiPointer<NiAlphaProperty>::operator NiAlphaProperty *() const;
+template struct EmitConversion<NiPointer<NiAlphaProperty>, NiAlphaProperty *>;
 template NiAlphaProperty * NiPointer<NiAlphaProperty>::operator->() const;
 template NiAlphaProperty * NiPointer<NiAlphaProperty>::Acquire(NiAlphaProperty *);
 template void NiPointer<NiAlphaProperty>::Release(NiAlphaProperty *);

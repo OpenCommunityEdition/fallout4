@@ -6,57 +6,6 @@
 #include <emmintrin.h>
 #include "hknpSolverInfo.h"
 
-// @f4 0x141f95a60
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f95a70 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_141f95a70
-
-// @f4 0x141f95a90
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141f95aa0 {
-// Quad of four floats the engine's math helpers work on.
-typedef __m128 hkQuad;
-
-namespace hkMath
-{
-hkQuad hkMath_quadFabs(const hkQuad& q);
-}
-
-// src: PC_PDB_2019 0x141f95aa0
-hkQuad hkMath::hkMath_quadFabs(const hkQuad& q)
-{
-    __m128i i = _mm_castps_si128(q);
-    i = _mm_slli_epi32(i, 1);
-    i = _mm_srli_epi32(i, 1);
-    return _mm_castsi128_ps(i);
-}
-}   // namespace f4m_141f95aa0
-
-// @f4 0x141f95ab0
-// hkMath::fabs   hkssemathfuncs.inl:702
-namespace f4m_141f95ac0 {
-float hkMath_fabs(float value)
-{
-    float stored = value;
-    __m128 bits = _mm_load_ss(&stored);
-    bits = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(bits), 1), 1));
-    return _mm_cvtss_f32(bits);
-}
-}   // namespace f4m_141f95ac0
-
 // @f4 0x141f95ad0
 // hknpVehicleDriverInputAnalogStatus::clone   hknpvehicledefaultanalogdriverinput.cpp:23
 namespace f4m_141f95ae0 {

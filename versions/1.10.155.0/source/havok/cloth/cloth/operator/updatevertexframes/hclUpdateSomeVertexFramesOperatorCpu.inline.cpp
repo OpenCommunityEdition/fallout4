@@ -7,6 +7,7 @@ class __declspec(dllexport) hclBufferUtils;
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdatesomevertexframesoperator.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

@@ -195,37 +195,6 @@ bool OutputStream_14271be00::BSScript_Struct_SaveEmptyStruct()
 }
 }   // namespace f4m_14271be00
 
-// @f4 0x14271c430
-// BSScript::Struct::Struct   bsscriptstruct.cpp:32
-namespace f4m_14271c440 {
-struct StructTypeInfo_14271c440 {
-    void* vptr;
-    volatile long refCount;
-};
-
-struct TypePtr { StructTypeInfo_14271c440* ptr; };
-struct S { unsigned int refCount; BSSpinLock lock; TypePtr pType; bool bConstructed; bool bValid; };
-
-#pragma pack(push, 4)
-struct LockView { unsigned int refCount; volatile uint64_t lockWord; };
-#pragma pack(pop)
-
-// BSScript::Struct::Struct — src: PC_PDB_2019 0x14271c440
-S* BSScript_Struct_ctor(S* self, const TypePtr* apType)
-{
-    self->refCount = 0;
-    self->lock.owningThread = 0;
-    self->lock.lockCount = 0;
-    (void)((LockView*)self)->lockWord;
-    self->pType.ptr = apType->ptr;
-    if (apType->ptr != nullptr)
-        _InterlockedIncrement(&apType->ptr->refCount);
-    self->bConstructed = false;
-    self->bValid = true;
-    return self;
-}
-}   // namespace f4m_14271c440
-
 // @f4 0x14271c460
 // BSScript::Struct::Construct   bsscriptstruct.cpp:308
 namespace f4m_14271c470 {

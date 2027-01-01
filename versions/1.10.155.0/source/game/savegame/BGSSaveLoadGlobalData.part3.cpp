@@ -1972,20 +1972,6 @@ uint32_t AddToGlobalsMapFunctor_op_call(PointerTableHandle* handle, void* value)
 }
 }   // namespace f4m_140ce7b50
 
-// @f4 0x140ce7c10
-// `anonymous namespace'::RevertGlobalsFunctor::operator()   bgssaveloadglobaldata.cpp:898
-namespace f4m_140ce7c20 {
-void BGSConstructFormsInAllFilesMap_AddForm(char*, void*, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t RevertGlobalsFunctor_op_call(char* arg0, void* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    BGSConstructFormsInAllFilesMap_AddForm(value1, arg1, 0);
-    return 1;
-}
-}   // namespace f4m_140ce7c20
-
 // @f4 0x140ce7c30
 // `anonymous namespace'::SaveGlobalsFunctor::operator()   bgssaveloadglobaldata.cpp:796
 namespace f4m_140ce7c40 {

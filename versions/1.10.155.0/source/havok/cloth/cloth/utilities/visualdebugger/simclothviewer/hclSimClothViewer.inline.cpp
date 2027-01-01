@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclSimClothViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclSimBendLinksViewer;
 class __declspec(dllexport) hclSimBendStiffnessViewer;
 class __declspec(dllexport) hclSimNormalsViewer;
@@ -9,9 +8,7 @@ class __declspec(dllexport) hclSimStandardLinksViewer;
 class __declspec(dllexport) hclSimStretchLinksViewer;
 class __declspec(dllexport) hclSimVolumeTransformsViewer;
 class __declspec(dllexport) hclSimClothViewerBase;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintsetmx.h"
@@ -24,11 +21,10 @@ class __declspec(dllexport) hclSimClothViewerBase;
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintsetmx.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/simclothviewer/hclsimclothviewer.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hclBendLinkConstraintSetMx::Batch const & hkArrayBase<hclBendLinkConstraintSetMx::Batch>::operator[](int) const;
 template hclBendStiffnessConstraintSetMx::Batch const & hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::operator[](int) const;
@@ -60,4 +56,3 @@ template int hkArrayBase<hclBendStiffnessConstraintSetMx::Single>::getSize() con
 template int hkArrayBase<hclCompressibleLinkConstraintSetMx::Single>::getSize() const;
 template int hkArrayBase<hclStandardLinkConstraintSetMx::Single>::getSize() const;
 template int hkArrayBase<hclStretchLinkConstraintSetMx::Single>::getSize() const;
-#endif

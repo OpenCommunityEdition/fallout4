@@ -18,12 +18,21 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet;
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template __m128 Scaleform::SIMD::SSE::InstructionSet::Constant<2147483647, 2147483647, 2147483647, 2147483647>();
 template Scaleform::Render::MeshKey * Scaleform::Construct<Scaleform::Render::MeshKey>(void *);
 template Scaleform::List<Scaleform::Render::MeshKey, Scaleform::Render::MeshKey>::List();
 template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::Ptr(Scaleform::Render::MeshKeyManager *);
 template void * Scaleform::NewOverrideBase<65>::operator new(unsigned __int64, Scaleform::MemoryHeap *);
 template Scaleform::Render::MeshKeyManager * Scaleform::AtomicPtr<Scaleform::Render::MeshKeyManager>::operator=(Scaleform::Render::MeshKeyManager *);
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::Render::MeshKeyManager>, Scaleform::Render::MeshKeyManager *>;
 template void Scaleform::List<Scaleform::Render::MeshKey, Scaleform::Render::MeshKey>::Clear();
 template void Scaleform::List<Scaleform::Render::MeshKeySet, Scaleform::Render::MeshKeySet>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::MeshBase>::Clear();

@@ -99,25 +99,3 @@ bool TESRegionDataLandscape_14028cfd0::TESRegionDataLandscape_SetCanopyShadowTex
     return true;
 }
 }   // namespace f4m_14028cfd0
-
-// @f4 0x14028d090
-// TESRegionDataLandscape::Copy   tesregiondatalandscape.cpp:123
-namespace f4m_14028d0a0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void TESRegionDataLandscape_ctor_2(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void TESRegionDataLandscape_Copy(void* object)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 24, 0, 0);
-    if (result != 0) {
-        TESRegionDataLandscape_ctor_2(result, object);
-    }
-}
-}   // namespace f4m_14028d0a0

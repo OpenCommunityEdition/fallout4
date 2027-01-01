@@ -766,59 +766,6 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
 }
 }   // namespace f4m_140711460
 
-// @f4 0x1407115b0
-// BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState   bgsprocedureuseweapon.cpp:1415
-namespace f4m_1407115c0 {
-class WeaponFiredEvent;
-
-// src: RTTI (vtable ??_7?$BSTEventSink@VWeaponFiredEvent@@@@6B@)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source) = 0;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState() throw() {}
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
-extern uint32_t BSUntypedPointerHandle_hNull;
-
-void TESObjectWEAP_RegisterWeaponFiredEvent(void* sink) throw();
-
-class BGSProcedureUseWeaponExecState : public BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>, public BSTEventSink<WeaponFiredEvent>
-{
-public:
-    BGSProcedureUseWeaponExecState() throw();
-    virtual ~BGSProcedureUseWeaponExecState() throw();
-    virtual int ProcessEvent(const WeaponFiredEvent* event, void* source);
-    void* ptr10;
-    void* ptr18;
-    void* ptr20;
-    void* ptr28;
-    uint32_t value30;
-    uint32_t value34;
-    uint32_t value38;
-    float pair3c[2];
-    float pair44[2];
-};
-BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState() throw() : ptr10(0), ptr18(0), ptr20(0), ptr28(0), value30(0), value34(BSUntypedPointerHandle_hNull), value38(BSUntypedPointerHandle_hNull)
-{
-    pair3c[0] = pair3c[1] = 0.0f;
-    pair44[0] = pair44[1] = 0.0f;
-    TESObjectWEAP_RegisterWeaponFiredEvent(static_cast<BSTEventSink<WeaponFiredEvent>*>(this));
-}
-}   // namespace f4m_1407115c0
-
 // @f4 0x140711680
 // BGSProcedureUseWeaponExecState::ProcessEvent   bgsprocedureuseweapon.cpp:1433
 namespace f4m_140711690 {
@@ -2364,40 +2311,6 @@ EquippedWeapon& EquippedWeapon::operator=(const EquippedWeapon& rhs)
     return *this;
 }
 }   // namespace f4m_140713620
-
-// @f4 0x1407137b0
-// BGSTypedItem<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1407137c0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1407137c0
 
 // @f4 0x140713be0
 // AIProcess::GetEquippedWeapon   aiprocess.h:1386

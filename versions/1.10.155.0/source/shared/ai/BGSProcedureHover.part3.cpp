@@ -450,35 +450,6 @@ void RegisterProcedureHoverFactory() // src: RTTI
 }
 }   // namespace f4m_1406e5520
 
-// @f4 0x1406e5f80
-// BGSProcedureHoverExecState::~BGSProcedureHoverExecState   bgsprocedurehover.cpp:596
-namespace f4m_1406e5f90 {
-struct RefObj_1406e5f90 {
-    virtual void* Destroy(uint32_t flags) throw();
-    volatile long refCount;
-    int pad;
-};
-
-struct IProcedureTreeExecState {
-    virtual ~IProcedureTreeExecState() throw() {}
-};
-
-struct BGSProcedureHoverExecState : IProcedureTreeExecState {
-    char pad[8];
-    RefObj_1406e5f90* ref;
-
-    void BGSProcedureHoverExecState_RecycleChildren() throw();
-    virtual ~BGSProcedureHoverExecState() throw();
-};
-
-BGSProcedureHoverExecState::~BGSProcedureHoverExecState() throw() {
-    BGSProcedureHoverExecState_RecycleChildren();
-    RefObj_1406e5f90* r = ref;
-    if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
-        r->Destroy(1);
-}
-}   // namespace f4m_1406e5f90
-
 // @f4 0x1406e5fe0
 // BGSProcedureHoverExecState::RecycleChildren   bgsprocedurehover.cpp:602
 namespace f4m_1406e5ff0 {
@@ -848,59 +819,6 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, C
     spPathRequest.reset();
 }
 }   // namespace f4m_1406e6140
-
-// @f4 0x1406e6c10
-// BGSProcedureHoverExecState::`scalar deleting destructor'
-namespace f4m_1406e6c20 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49808[];
-extern unsigned char DAT_142cf64b8[];
-extern unsigned char DAT_1438cc980[];
-void* BGSProcedureHoverExecState_RecycleChildren(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureHoverExecState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cf64b8;
-    BGSProcedureHoverExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m10 != 0)
-    {
-        Object2* value2 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
-        {
-            value2->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_142c49808;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406e6c20
 
 // @f4 0x142a5cc20
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57

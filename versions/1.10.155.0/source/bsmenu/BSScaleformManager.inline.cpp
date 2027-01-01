@@ -44,6 +44,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedStringWCS const &, BSFixedStringWCS const &)>(void (&)(BSFixedStringWCS const &, BSFixedStringWCS const &), bool);
 template BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>::BSTDefaultScatterTable();
 template BSTHashMap<BSFixedStringWCS, BSFixedStringWCS, ::BSTDefaultScatterTable>::BSTHashMap();
@@ -98,8 +106,11 @@ template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform:
 template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform::GFx::Movie>::operator=(Scaleform::Ptr<Scaleform::GFx::Movie> const &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::GFx::MovieDef &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::Ptr<Scaleform::GFx::MovieDef> const &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator Scaleform::GFx::DrawTextManager *() const;
-template Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator Scaleform::GFx::MovieDef *() const;
+template struct EmitConversion<Scaleform::Ptr<BSScaleformImageLoader>, BSScaleformImageLoader *>;
+template struct EmitConversion<Scaleform::Ptr<BSScaleformTranslator>, BSScaleformTranslator *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::DrawTextManager>, Scaleform::GFx::DrawTextManager *>;
+template struct EmitConversion<Scaleform::Ptr<LoggingDisabler>, LoggingDisabler *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieDef>, Scaleform::GFx::MovieDef *>;
 template BSScaleformTranslator * Scaleform::Ptr<BSScaleformTranslator>::operator->() const;
 template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
 template Scaleform::GFx::FontLib * Scaleform::Ptr<Scaleform::GFx::FontLib>::operator->() const;
@@ -142,4 +153,7 @@ template Scaleform::Ptr<Scaleform::GFx::FontLib>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::FontMap>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::MovieDef>::~Ptr();
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 2>::operator delete(void *);
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ASSupport>, Scaleform::GFx::ASSupport *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontLib>, Scaleform::GFx::FontLib *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontMap>, Scaleform::GFx::FontMap *>;
 #endif

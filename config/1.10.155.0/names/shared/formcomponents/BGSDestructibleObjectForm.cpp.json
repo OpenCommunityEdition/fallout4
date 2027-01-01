@@ -142,7 +142,6 @@
 "?BGSDestructibleObjectForm_AllocateStages@PrioritizedEntryOwner@f4m_14013a090@@QEAAPEAPEAUPrioritizedEntry@2@E@Z": "?AllocateStages@BGSDestructibleObjectForm@@QEAAPEAPEAVDestructibleObjectStage@@E@Z",
 "?BGSDestructibleObjectForm_AllocateStages@f4m_140139950@@YAPEAPEAXPEAXE@Z": "?AllocateStages@BGSDestructibleObjectForm@@QEAAPEAPEAVDestructibleObjectStage@@E@Z",
 "?BGSDestructibleObjectForm_AllocateStages@f4m_140139e60@@YAPEAPEAUDestructibleObjectStage@1@PEAUBGSDestructibleObjectForm@1@E@Z": "?AllocateStages@BGSDestructibleObjectForm@@QEAAPEAPEAVDestructibleObjectStage@@E@Z",
-"?BGSDestructibleObjectForm_ClearDataComponent@f4m_1401395d0@@YAXPEAPEAX@Z": "?ClearDataComponent@BGSDestructibleObjectForm@@UEAAXXZ",
 "?BGSDestructibleObjectForm_FindBlastNodes@Walker@f4m_14013bb60@@QEAAXPEAUObject@2@IPEAUResult@2@@Z": "?FindBlastNodes@BGSDestructibleObjectForm@@QEAAXPEAVNiAVObject@@IAEAV?$BSTArray@PEAVNiNode@@VBSTArrayHeapAllocator@@@@@Z",
 "?BGSDestructibleObjectForm_FindDamageStageNodes@Walker@f4m_14013bf40@@QEAAXPEAUObject@2@IPEAUResult@2@@Z": "?FindDamageStageNodes@BGSDestructibleObjectForm@@QEAAXPEAVNiAVObject@@IAEAV?$BSTArray@PEAVNiNode@@VBSTArrayHeapAllocator@@@@@Z",
 "?BGSDestructibleObjectForm_FindDebrisNodes@Visitor@f4m_14013bd90@@QEAAXPEAUNode@2@IPEAUContext@2@@Z": "?FindDebrisNodes@BGSDestructibleObjectForm@@QEAAXPEAVNiAVObject@@IAEAV?$BSTArray@PEAVNiNode@@VBSTArrayHeapAllocator@@@@@Z",

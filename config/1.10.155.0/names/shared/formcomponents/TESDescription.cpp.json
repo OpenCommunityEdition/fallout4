@@ -1,10 +1,4 @@
 {
-"2": {
-"??_R0?AVBaseFormComponent@f4m_14014fa60@@@8": "??_R0?AVBaseFormComponent@@@8",
-"??_R0?AVTESDescription@f4m_14014fa60@@@8": "??_R0?AVTESDescription@@@8",
-"?CopyComponent@TESDescription@f4m_14014fa60@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESDescription@@UEAAXPEAVBaseFormComponent@@@Z",
-"?etMemContextS@f4m_14014fa60@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
 },

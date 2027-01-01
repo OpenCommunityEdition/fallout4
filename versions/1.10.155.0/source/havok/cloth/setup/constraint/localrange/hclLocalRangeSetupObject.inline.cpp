@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclLocalRangeSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclLocalRangeConstraintSet;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/constraint/localrange/hcllocalrangeconstraintset.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -15,9 +12,7 @@ class __declspec(dllexport) hclLocalRangeConstraintSet;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>(hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclLocalRangeConstraintSet::LocalConstraint>(hclLocalRangeConstraintSet::LocalConstraint *, int, hclLocalRangeConstraintSet::LocalConstraint const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclLocalRangeConstraintSet::LocalConstraint>(hclLocalRangeConstraintSet::LocalConstraint *, int, hclLocalRangeConstraintSet::LocalConstraint const &, hkTrait::TraitBool<0>);
@@ -44,4 +39,3 @@ template hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint> & hkArrayBase<
 template int hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>::pushBack(hclLocalRangeConstraintSet::LocalConstraint const &);
 template void hkArray<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

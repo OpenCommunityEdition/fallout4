@@ -24,6 +24,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::Ptr(Scaleform::GFx::AS3::IMEManager *);
 template Scaleform::Ptr<Scaleform::GFx::AS3::NotifyLoadInitC>::Ptr(Scaleform::GFx::AS3::NotifyLoadInitC &);
@@ -39,7 +47,8 @@ template Scaleform::RefCountBase<Scaleform::GFx::AS3::NotifyLoadInitC, 2>::~RefC
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 513>::~RefCountBaseStatImpl();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::~SPtr();
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 513>::operator delete(void *);
-template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::operator Scaleform::GFx::ASIMEManager::IMEFuncHandler *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>, Scaleform::GFx::ASIMEManager::IMEFuncHandler *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>, Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx *>;
 template Scaleform::GFx::AS3::IMEManager * Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::operator->() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::AddRef() const;

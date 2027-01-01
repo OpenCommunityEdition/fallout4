@@ -1,9 +1,11 @@
 #include "havok/behavior/behavior/character/hkbboneweightarray.h"
 #include "havok/behavior/utilities/generator/customtest/hkbcustomtestgenerator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/generator/referencepose/hkbreferenceposegenerator.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 
 namespace hkString { void memCpy(void *, const void *, int); }
 
@@ -21,6 +23,26 @@ hkbCustomTestGeneratorSimpleTypes::hkbCustomTestGeneratorSimpleTypes(const hkbCu
 hkbCustomTestGeneratorSimpleTypes::hkbCustomTestGeneratorSimpleTypes(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
                                                                      hkbCustomTestGeneratorHiddenTypes(aFinishLoadedObjectFlag),
                                                                      m_simpleTypeHkStringPtr(aFinishLoadedObjectFlag) {}
+
+hkbCustomTestGeneratorComplexTypes::hkbCustomTestGeneratorComplexTypes(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                                       hkbCustomTestGeneratorSimpleTypes(aFinishLoadedObjectFlag),
+                                                                       m_complexTypeHkObjectPtr(aFinishLoadedObjectFlag) {}
+
+hkbCustomTestGeneratorNestedTypesBase::hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                                             hkbCustomTestGeneratorComplexTypes(aFinishLoadedObjectFlag),
+                                                                             m_nestedTypeHkbGeneratorRefPtr(aFinishLoadedObjectFlag),
+                                                                             m_nestedTypeHkbModifierRefPtr(aFinishLoadedObjectFlag),
+                                                                             m_nestedTypeHkbCustomIdSelectorRefPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayBool(aFinishLoadedObjectFlag), m_nestedTypeArrayHkBool(aFinishLoadedObjectFlag), m_nestedTypeArrayCString(aFinishLoadedObjectFlag), m_nestedTypeArrayHkStringPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkInt8(aFinishLoadedObjectFlag), m_nestedTypeArrayHkInt16(aFinishLoadedObjectFlag), m_nestedTypeArrayHkInt32(aFinishLoadedObjectFlag), m_nestedTypeArrayHkUint8(aFinishLoadedObjectFlag), m_nestedTypeArrayHkUint16(aFinishLoadedObjectFlag), m_nestedTypeArrayHkUint32(aFinishLoadedObjectFlag), m_nestedTypeArrayHkReal(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbGeneratorPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbGeneratorRefPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbModifierPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbModifierRefPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbCustomIdSelectorPtr(aFinishLoadedObjectFlag), m_nestedTypeArrayHkbCustomIdSelectorRefPtr(aFinishLoadedObjectFlag) {}
+
+hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                                     hkbCustomTestGeneratorNestedTypesBase(aFinishLoadedObjectFlag),
+                                                                     m_nestedTypeStruct(aFinishLoadedObjectFlag),
+                                                                     m_nestedTypeArrayStruct(aFinishLoadedObjectFlag) {}
+
+hkbCustomTestGeneratorBoneTypes::hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                                 hkbCustomTestGeneratorNestedTypes(aFinishLoadedObjectFlag),
+                                                                 m_boneWeightArray(aFinishLoadedObjectFlag),
+                                                                 m_boneIndexArray(aFinishLoadedObjectFlag) {}
 
 hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
                                                                            hkbCustomTestGeneratorBoneTypes(aFinishLoadedObjectFlag),
@@ -40,4 +62,8 @@ void hkbCustomTestGenerator::collectBindables(hkbBindableCollector &arHkbBindabl
         m_boneIndexArray->collectBindables(arHkbBindableCollector);
     if (m_boneWeightArray)
         m_boneWeightArray->collectBindables(arHkbBindableCollector);
+}
+
+hkbNode *hkbCustomTestGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbCustomTestGenerator(*this);
 }

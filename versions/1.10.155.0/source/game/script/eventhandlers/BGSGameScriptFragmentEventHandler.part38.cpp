@@ -322,18 +322,6 @@ void* std_Func_impl_scalar_deleting_destructor_11(void** self, uint32_t flags) {
 }
 }   // namespace f4m_14130fe00
 
-// @f4 0x141310140
-// BSScript::TypeTraits<BGSRefAlias const *>::CreateVarFromValue   bsscripttypetraitsobject.inl:433
-namespace f4m_141310150 {
-void BSScript_Internal_CreateVarFromValue_2(void* apThis);
-
-void* BSScript_TypeTraits_CreateVarFromValue_2(void* apThis)
-{
-	BSScript_Internal_CreateVarFromValue_2(apThis);
-	return apThis;
-}
-}   // namespace f4m_141310150
-
 // @f4 0x141310740
 // std::_Func_impl<std::_Callable_obj<<lambda_837b3483dbbb15d73d817d68e2c44104>,0>,BSTThreadScrapSTLAllocator<void>,void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Cop   functional:239
 namespace f4m_141310750 {

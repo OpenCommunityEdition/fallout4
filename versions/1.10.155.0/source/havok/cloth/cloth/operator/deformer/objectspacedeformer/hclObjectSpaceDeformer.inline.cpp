@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformer.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;

@@ -7,42 +7,6 @@
 #include <algorithm>
 #include <intrin.h>
 
-// @f4 0x141fdd940
-// hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase   hkcdvertexgeometry.cpp:36
-namespace f4m_141fdd950 {
-extern uint8_t DAT_142eabd58[];
-extern void hkcdPlanarGeometryPrimitives_Collection_clear(void);
-
-uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142eabd58);
-  hkcdPlanarGeometryPrimitives_Collection_clear();
-  return argument1;
-}
-}   // namespace f4m_141fdd950
-
-// @f4 0x141fdd980
-// hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase   hkcdvertexgeometry.cpp:45
-namespace f4m_141fdd990 {
-extern uint8_t DAT_142eabd58[];
-extern void hkcdPlanarGeometryPrimitives_Collection_copy(void);
-
-uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142eabd58);
-  hkcdPlanarGeometryPrimitives_Collection_copy();
-  return argument1;
-}
-}   // namespace f4m_141fdd990
-
 // @f4 0x141fde190
 // hkcdVertexGeometry::createFromPlanarGeometry   hkcdvertexgeometry.cpp:1027
 namespace f4m_141fde1a0 {
@@ -713,48 +677,6 @@ void hkcdVertexGeometry_VPolygonCollection_dtor(IntBuffer1415d86a0* buffer)
 }
 }   // namespace f4m_141fe6a50
 
-// @f4 0x141fe6aa0
-// hkcdVertexGeometry::VPolygonCollectionBase::~VPolygonCollectionBase
-namespace f4m_141fe6ab0 {
-// addr: 0x1415d86a0
-// src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
-
-class Allocator1415d86a0 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
-};
-
-extern Allocator1415d86a0 hkContainerHeapAllocator_s_alloc;
-extern const void* const DAT_142c4a7c0[];
-
-struct IntBuffer1415d86a0 {
-    const void* const* vtable;
-    uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
-};
-
-void hkcdVertexGeometry_VPolygonCollectionBase_dtor(IntBuffer1415d86a0* buffer)
-{
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator1415d86a0* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
-    }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
-    buffer->vtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141fe6ab0
-
 // @f4 0x141fe6b30
 // hkcdVertexGeometry::VPolygonCollection::operator delete   hkcdvertexgeometry.h:191
 namespace f4m_141fe6b40 {
@@ -793,57 +715,6 @@ void hkcdVertexGeometry_VPolygonCollection_op_delete(GameObject* object, uint64_
     handler->unknown010(object, (unsigned int)index);
 }
 }   // namespace f4m_141fe6b40
-
-// @f4 0x141fe6b80
-// hkcdVertexGeometry::VPolygonCollectionBase::operator delete   hkcdvertexgeometry.h:133
-namespace f4m_141fe6b90 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
-namespace hkcdPlanarGeometryPrimitives { template <int N> class Collection : public hkReferencedObject {}; }
-namespace hkcdVertexGeometry {
-class VPolygonCollectionBase : public hkcdPlanarGeometryPrimitives::Collection<28> {
-public:
-    static void operator delete(void* p, size_t nbytes);
-};
-}
-
-// src: PC_PDB_2019 0x141fe6b90 (HK_DECLARE_CLASS_ALLOCATOR sized delete)
-void hkcdVertexGeometry::VPolygonCollectionBase::operator delete(void* p, size_t nbytes) {
-    hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-    hkMemoryRouter::getInstance().heap().blockFree(p, (b->m_memSizeAndFlags == 0xffff) ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);
-}
-}   // namespace f4m_141fe6b90
 
 // @f4 0x141fe6d70
 // hkcdVertexGeometryImpl::VertexPlanePairLess::operator()   hkcdvertexgeometry.cpp:315
@@ -948,41 +819,6 @@ void *hkcdVertexGeometry_VPolygonCollection_scalar_deleting_destructor(hkDerived
     return self;
 }
 }   // namespace f4m_141fe71c0
-
-// @f4 0x141fe7250
-// hkcdVertexGeometry::VPolygonCollectionBase::`scalar deleting destructor'
-namespace f4m_141fe7260 {
-// src: placeholder name hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_destructor (scalar deleting destructor of an hkReferencedObject-derived class; shape from local disassembly)
-extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
-extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void bufFree(void *p, int numBytes);
-};
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
-extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
-struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
-struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub_141fe7260 {
-    void *vtable; short pad8; unsigned short memSizeAndFlags;
-    char *m_data; int m_size; int m_capacityAndFlags;
-};
-void *hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_destructor(hkDerivedStub_141fe7260 *self, unsigned int flags)
-{
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
-    ::new (static_cast<void *>(self)) hkBaseObject();
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-    if (flags & 1) {
-        int size = self->memSizeAndFlags == 0xffff ? 0xd90 : self->memSizeAndFlags;
-        ((hkRouterStub *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockFree(self, size);
-    }
-    return self;
-}
-}   // namespace f4m_141fe7260
 
 // @f4 0x141fe72f0
 // hkcdVertexGeometry::`scalar deleting destructor'

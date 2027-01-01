@@ -6,36 +6,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x140737200
-// BSTempEffectSPG::BSTempEffectSPG   bstempeffectspg.cpp:59
-namespace f4m_140737210 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned char u48;
-};
-
-extern void* DAT_142cfdc18[];
-void BSTempEffect_ctor(Object*, unsigned int, float);
-
-Object* BSTempEffectSPG_ctor(Object* apThis)
-{
-	BSTempEffect_ctor(apThis, 0, 0.0f);
-	apThis->pVtable = DAT_142cfdc18;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	return apThis;
-}
-}   // namespace f4m_140737210
-
 // @f4 0x140737240
 // BSTempEffectSPG::~BSTempEffectSPG   bstempeffectspg.cpp:64
 namespace f4m_140737250 {
@@ -92,102 +62,6 @@ BSTempEffectSPG::~BSTempEffectSPG() throw()
     }
 }
 }   // namespace f4m_140737250
-
-// @f4 0x1407372c0
-// BSTempEffectSPG::Detach   bstempeffectspg.cpp:70
-namespace f4m_1407372d0 {
-class FUN_1407372d0_Handler
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk03A();
-    virtual void Unk03B();
-    virtual void Unk03C();    virtual void Handle(void* data); // 0x1e8
-};
-
-struct FUN_1407372d0_Data
-{
-    uint8_t                unk00[0x28];
-    FUN_1407372d0_Handler* handler; // 0x28
-};
-
-// Reasoned: passes the data at 0x38 to its handler when both exist.
-struct FUN_1407372d0_Object
-{
-    void BSTempEffectSPG_Detach();
-
-    uint8_t             unk00[0x38];
-    FUN_1407372d0_Data* data; // 0x38
-};
-
-void FUN_1407372d0_Object::BSTempEffectSPG_Detach()
-{
-    FUN_1407372d0_Data* d = data;
-    if (d)
-    {
-        FUN_1407372d0_Handler* handler = d->handler;
-        if (handler)
-            handler->Handle(d);
-    }
-}
-}   // namespace f4m_1407372d0
 
 // @f4 0x140737610
 // BSTempEffectSPG::FadeOutSPG   bstempeffectspg.cpp:183
@@ -801,30 +675,6 @@ void BSTempEffectSPG::KeepVisible()
     pGeom->Update(updatedata);
 }
 }   // namespace f4m_1407379b0
-
-// @f4 0x140738520
-// BSTempEffectSPG::`scalar deleting destructor'
-namespace f4m_140738530 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSTempEffectSPG_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSTempEffectSPG_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTempEffectSPG_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140738530
 
 // @f4 0x1407385f0
 // ConcreteTempEffectFactory<BSTempEffectSPG,6>::Create   bstempeffect.h:104

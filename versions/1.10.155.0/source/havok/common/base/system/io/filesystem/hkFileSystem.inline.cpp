@@ -26,6 +26,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::constructWithCopy<hkFileSystem::Entry>(hkFileSystem::Entry *, int, hkFileSystem::Entry const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkStringPtr>(hkStringPtr *, int, hkStringPtr const &, hkTrait::TraitBool<0>);
 template hkFileSystem::Entry const * hkAddByteOffsetConst<hkFileSystem::Entry>(hkFileSystem::Entry const *, __int64);
@@ -36,6 +44,7 @@ template hkRefPtr<hkFileSystem::Iterator::Impl>::~hkRefPtr();
 template hkRefPtr<hkFileSystem>::~hkRefPtr();
 template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkFileSystem::Iterator::Impl *);
 template void hkRefPtr<hkFileSystem::Iterator::Impl>::operator=(hkRefNew<hkFileSystem::Iterator::Impl>);
+template struct EmitConversion<hkRefPtr<hkFileSystem::Iterator::Impl>, hkFileSystem::Iterator::Impl *>;
 template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::operator->() const;
 template hkFileSystem * hkRefPtr<hkFileSystem>::operator->() const;
 template void hkArrayBase<hkFileSystem::Entry>::_pushBack(hkMemoryAllocator &, hkFileSystem::Entry const &);

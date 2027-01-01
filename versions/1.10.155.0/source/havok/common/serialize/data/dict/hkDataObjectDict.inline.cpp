@@ -42,6 +42,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> * hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::LoadCast<hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *>(unsigned __int64);
 template hkDataArrayImpl * hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::LoadCast<hkDataArrayImpl *>(unsigned __int64);
@@ -177,6 +185,8 @@ template hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap
 template hkDataClass_MemberInfo & hkArrayBase<hkDataClass_MemberInfo>::operator[](int);
 template __int64 & hkArrayBase<__int64>::operator[](int);
 template __int64 const & hkArrayBase<__int64>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkDataClassDict const>, hkDataClassDict const *>;
+template struct EmitConversion<hkRefPtr<hkDataClassDict>, hkDataClassDict *>;
 template hkDataClassDict const * hkRefPtr<hkDataClassDict const>::operator->() const;
 template InternedStringRefCounted * hkRefPtr<InternedStringRefCounted>::operator->() const;
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> * hkPointerMapCast<hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, unsigned __int64>::LoadCast(unsigned __int64);

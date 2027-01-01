@@ -8,6 +8,7 @@ class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) BGSPrimitiveSphere;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) BSEffectShaderProperty;
 #endif
 
 #include "bsmain/bsmultiboundsphere.h"
@@ -22,6 +23,7 @@ class __declspec(dllexport) NiColorA;
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"

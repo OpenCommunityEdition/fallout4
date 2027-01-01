@@ -7,6 +7,7 @@
 #include "shared/tesforms/character/bgssceneaction.h"
 #include "shared/tesforms/character/bgssceneactiontimer.h"
 #include "shared/tesforms/character/bgssceneactiontimer.local.h"
+#include "shared/tesforms/character/tesqueststage.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
 namespace {
@@ -23,6 +24,11 @@ const BSFixedString &SceneActionResultsCallBack::GetType() const {
 }  // namespace
 
 BGSSceneActionTimer::~BGSSceneActionTimer() {}
+
+void BGSSceneActionTimer::ClearData() {
+    BGSSceneAction::ClearData();
+    SetQuestStage(TESQuestStage::usInvalidStageIndexC);
+}
 
 void BGSSceneActionTimer::ResetActionData(BGSScene *apParentScene) {
     fTimer = 0.0f;

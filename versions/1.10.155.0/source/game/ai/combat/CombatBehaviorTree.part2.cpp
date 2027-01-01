@@ -2,58 +2,6 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x1410c95e0
-// CombatBehaviorTree::CreateLink   combatbehaviortree.cpp:77
-namespace f4m_1410c95f0 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
-
-// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
-class CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900
-{
-public:
-    CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900();
-    virtual ~CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* memory);
-
-    char pad08[0x28 - 0x8];
-};
-
-class CombatBehaviorTreeLinkNode : public CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900
-{
-public:
-    CombatBehaviorTreeLinkNode(const BSFixedString& linkName) : name(linkName) {}
-    virtual ~CombatBehaviorTreeLinkNode();
-
-    BSFixedString name;     // 0x28
-};
-
-CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900* CombatBehaviorTree_CreateLink(const char* name)
-{
-    return new CombatBehaviorTreeLinkNode(BSFixedString(name));
-}
-}   // namespace f4m_1410c95f0
-
 // @f4 0x1410c9790
 // CombatBehaviorTree::CombatBehaviorAttacker::operator Actor *   combatbehaviortree.cpp:145
 namespace f4m_1410c97a0 {

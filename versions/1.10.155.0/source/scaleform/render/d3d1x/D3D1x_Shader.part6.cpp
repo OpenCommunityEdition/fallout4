@@ -709,51 +709,6 @@ void D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, unsigned int auiArg
 }
 }   // namespace f4m_14233c7e0
 
-// @f4 0x14233c800
-// Scaleform::Render::D3D1x::FragShader::Shutdown   d3d1x_shader.cpp:113
-namespace f4m_14233c810 {
-struct Allocator_14233c810 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-};
-
-struct Array_14233c810 {
-    uint32_t size;
-    Allocator_14233c810* allocator;
-};
-
-void D3D1x_FragShader_Shutdown(Array_14233c810* array)
-{
-    if (array->allocator != 0)
-        array->allocator->unk10();
-    array->allocator = 0;
-}
-}   // namespace f4m_14233c810
-
-// @f4 0x14233c830
-// Scaleform::Render::D3D1x::VertexShader::Shutdown   d3d1x_shader.cpp:66
-namespace f4m_14233c840 {
-class DispatchInterface14233c840_15 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void D3D1x_VertexShader_Shutdown(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-        return;
-    }
-    reinterpret_cast<DispatchInterface14233c840_15*>(value1)->Invoke();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-    return;
-}
-}   // namespace f4m_14233c840
-
 // @f4 0x14233c880
 // Scaleform::Render::D3D1x::ShaderConstantRange::Update   d3d1x_shader.cpp:196
 namespace f4m_14233c890 {

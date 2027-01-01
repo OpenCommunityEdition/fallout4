@@ -32,6 +32,14 @@ class __declspec(dllexport) BSFadeNode;
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void AllocateSufficient<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> &, unsigned int);
 template TESObjectCELL * BSBetaDyncast<TESObjectCELL *, TESForm *>(TESForm *);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *> &, bool);
@@ -105,6 +113,7 @@ template NiPointer<QueuedPromoteLargeReferencesTask> & NiPointer<QueuedPromoteLa
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<QueuedPromoteLargeReferencesTask> const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
+template struct EmitConversion<NiPointer<QueuedPromoteLargeReferencesTask>, QueuedPromoteLargeReferencesTask *>;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSContainer::ForEachResult BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, OverlapRefDataRemoverFunc>::operator()(unsigned int const &, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *const &);
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>::operator()(unsigned int const &, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *);

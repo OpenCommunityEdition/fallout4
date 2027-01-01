@@ -1,3 +1,5 @@
+#include "bshavok/bhknpcollisionobject.h"
+#include "bsmain/bscurrent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -27,6 +29,63 @@ const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &RefInWater
 
 bool RefInWater::HasValidCameraBody() const {
     return CameraBodyId.value() != 0x7FFFFFFF;
+}
+
+bool FindByHandle(const RefInWater *apObject1, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHandle) {
+    return apObject1->QRefHandle() == aHandle;
+}
+
+void BGSWaterUpdateI::SetDisabled(bool abDisabled) {
+    if (abDisabled) {
+        uiFlags |= 1;
+        ResetAllWaterRefData();
+    } else {
+        uiFlags &= ~0x1;
+    }
+}
+
+void BGSWaterUpdateI::SetCurrent(BSCurrent::ActionArray *apCurrents) {
+    pCurrents = apCurrents;
+}
+
+void BGSWaterUpdateI::SetAllEnabled(bool abEnabled) {
+    for (BGSWaterUpdateI *pHead2 = pHead; pHead2; pHead2 = pHead2->pNext) {
+        if (!abEnabled) {
+            pHead2->uiFlags |= 1;
+            pHead2->ResetAllWaterRefData();
+        } else {
+            pHead2->uiFlags &= ~0x1;
+        }
+    }
+}
+
+void BGSWaterUpdateI::RefreshCameraInWater() {}
+
+bool BGSWaterUpdateI::GetIsSwimmable() const {
+    return true;
+}
+
+void BGSWaterUpdateI::UpdateCameraInWater() {
+    for (BGSWaterUpdateI *pHead2 = pHead; pHead2; pHead2 = pHead2->pNext) {
+        if (pHead2->IsEnabled())
+            pHead2->RefreshCameraInWater();
+    }
+}
+
+void bhkPlaceableWater::RefreshCameraInWater() {}
+
+void bhkWaterfall::ResetAllWaterRefData() const {}
+
+bool bhkWaterfall::GetIsSwimmable() const {
+    return false;
+}
+
+float bhkWaterfall::GetWaterHeight() const {
+    return 0.0f;
+}
+
+bool AutoWater::IsEnabled() const {
+    return (uiFlags & 1) == 0 && spColObj;
 }
 
 }  // namespace BGSWaterCollisionManager

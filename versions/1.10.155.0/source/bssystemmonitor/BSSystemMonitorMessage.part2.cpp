@@ -30,25 +30,6 @@ NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* source
 }
 }   // namespace f4m_14292a150
 
-// @f4 0x14292a200
-// BSSystemMonitorMessageNewSession::BSSystemMonitorMessageNewSession   bssystemmonitormessage.cpp:271
-namespace f4m_14292a210 {
-struct Version_14292a210 {
-    uint32_t major;  // 00
-    uint32_t minor;  // 04
-    uint32_t patch;  // 08
-};
-
-// Initializes to 1.12.2.
-Version_14292a210* BSSystemMonitorMessageNewSession_ctor(Version_14292a210* version)
-{
-    version->minor = 12;
-    version->patch = 2;
-    version->major = 1;
-    return version;
-}
-}   // namespace f4m_14292a210
-
 // @f4 0x14292a220
 // BSSystemMonitorMessageNewSession::DoEndianConvert   bssystemmonitormessage.cpp:278
 namespace f4m_14292a230 {
@@ -840,34 +821,6 @@ void ReverseByteOrderOf3Dwords_14292b570(uint8_t* bytes) {
     std::swap(bytes[9], bytes[10]);
 }
 }   // namespace f4m_14292b570
-
-// @f4 0x14292b5d0
-// BSSystemMonitorMessagePageFault::BSSystemMonitorMessagePageFault   bssystemmonitormessage.cpp:535
-namespace f4m_14292b5e0 {
-struct Request_14292b5e0 {
-    uint32_t kind;   // 00
-    uint32_t a;      // 04
-    uint32_t b;      // 08
-    char pad0c[4];
-    void* x;         // 10
-    void* y;         // 18
-    void* z;         // 20
-    uint32_t c;      // 28
-};
-
-// Initializes a kind-1 request (240, 29) with the three pointers.
-Request_14292b5e0* BSSystemMonitorMessagePageFault_ctor(Request_14292b5e0* request, void* x, void* y, void* z)
-{
-    request->a = 0xF0;
-    request->b = 0x1D;
-    request->kind = 1;
-    request->x = x;
-    request->y = y;
-    request->z = z;
-    request->c = 0;
-    return request;
-}
-}   // namespace f4m_14292b5e0
 
 // @f4 0x14292b610
 // BSSystemMonitorMessagePageFault::DoEndianConvert   bssystemmonitormessage.cpp:543

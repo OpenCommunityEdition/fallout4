@@ -8,25 +8,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141f93840
-// hknpPhysicsSceneData::hknpPhysicsSceneData   hknpphysicsscenedata.cpp:22
-namespace f4m_141f93850 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ea99c8[];
-
-Object* hknpPhysicsSceneData_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ea99c8;
-    return apArg1;
-}
-}   // namespace f4m_141f93850
-
 // @f4 0x141f93ae0
 // hknpPhysicsSceneData::getSystemByName   hknpphysicsscenedata.cpp:51
 namespace f4m_141f93af0 {
@@ -363,39 +344,3 @@ Segment_141f93e60* hknpPhysicsSceneData_getBodySystem(SegmentList_141f93e60* lis
     return 0;
 }
 }   // namespace f4m_141f93e60
-
-// @f4 0x141f94210
-// hknpPhysicsSceneData::`scalar deleting destructor'
-namespace f4m_141f94220 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpPhysicsSceneData_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f94220(hkObj* self, uint32_t flags) {
-    hknpPhysicsSceneData_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f94220

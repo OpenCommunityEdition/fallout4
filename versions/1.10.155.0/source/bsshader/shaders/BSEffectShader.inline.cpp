@@ -6,6 +6,7 @@ class __declspec(dllexport) NiParticlesData;
 class __declspec(dllexport) BSEffectShaderData;
 class __declspec(dllexport) BSParticleShaderCubeEmitter;
 class __declspec(dllexport) BSEffectShaderMaterial;
+class __declspec(dllexport) BSEyeCenterExtraData;
 class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSMultiIndexTriShape;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
@@ -15,6 +16,7 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bseyecenterextradata.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/shaders/bseffectshaderdata.h"
 #include "bsshader/shaders/bseffectshadermaterial.h"

@@ -9,6 +9,11 @@ bool NiCapsule::operator==(const NiCapsule &kCapsule) const {
     return false;
 }
 
+void NiCapsule::LoadBinary(NiStream &kStream) {
+    m_kSegment.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fRadius);
+}
+
 void NiCapsule::SaveBinary(NiStream &kStream) {
     m_kSegment.SaveBinary(kStream);
     NiBinaryStream *s = &kStream.Ostr();

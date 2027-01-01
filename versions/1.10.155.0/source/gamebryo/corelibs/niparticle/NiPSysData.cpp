@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
+void _NiFree(void *);
+
 NiPSysData::NiPSysData() {
     m_pkParticleInfo = 0;
     m_pfRotationSpeeds = 0;
@@ -26,6 +28,11 @@ void NiPSysData::Replace(NiParticleInfo *pkParticleInfo) {
     NiParticleInfo *pParticleInfo = m_pkParticleInfo;
     MemoryManager::Instance().Deallocate(pParticleInfo);
     m_pkParticleInfo = pkParticleInfo;
+}
+
+void NiPSysData::ReplaceRotationSpeeds(float *pfRotationSpeeds) {
+    _NiFree(m_pfRotationSpeeds);
+    m_pfRotationSpeeds = pfRotationSpeeds;
 }
 
 NiObject *NiPSysData::CreateClone(NiCloningProcess &kCloning) {

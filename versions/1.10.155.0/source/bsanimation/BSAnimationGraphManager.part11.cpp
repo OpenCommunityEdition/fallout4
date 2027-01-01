@@ -456,20 +456,6 @@ bool BSAnimationGraphManager_RemoveDependentManager(Record_141608ce0* context, v
 }
 }   // namespace f4m_141608ce0
 
-// @f4 0x141609260
-// BSAnimationGraphManager::ProcessEvent   bsanimationgraphmanager.cpp:469
-namespace f4m_141609270 {
-struct BSAnimationGraphManager;
-
-void BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* self, void* data);
-
-int BSAnimationGraphManager_ProcessEvent(BSAnimationGraphManager* self, char* data)
-{
-    BSAnimationGraphManager_SendEventToSubManagers(self, data + 8);
-    return false;
-}
-}   // namespace f4m_141609270
-
 // @f4 0x141609280
 // BSAnimationGraphManager::SendEventToSubManagers   bsanimationgraphmanager.cpp:477
 namespace f4m_141609290 {
@@ -861,26 +847,6 @@ void BSAnimationGraphManager::UpdateChannels()
     }
 }
 }   // namespace f4m_141609550
-
-// @f4 0x141609660
-// IPostAnimationChannelUpdateFunctor::~IPostAnimationChannelUpdateFunctor   bsanimationgraphmanager.cpp:687
-namespace f4m_141609670 {
-// src: RTTI
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    IPostAnimationChannelUpdateFunctor() {}
-    virtual ~IPostAnimationChannelUpdateFunctor();
-
-    void IPostAnimationChannelUpdateFunctor_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void IPostAnimationChannelUpdateFunctor::IPostAnimationChannelUpdateFunctor_dtor()
-{
-    this->IPostAnimationChannelUpdateFunctor::IPostAnimationChannelUpdateFunctor();
-}
-}   // namespace f4m_141609670
 
 // @f4 0x141609680
 // `anonymous namespace'::ChannelFindFunctor   bsanimationgraphmanager.cpp:249

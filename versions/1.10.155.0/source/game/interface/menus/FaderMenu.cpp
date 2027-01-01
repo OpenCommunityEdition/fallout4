@@ -23,6 +23,8 @@ void FaderMenu::FadeCallbackAccessor::Process() {
         spFadeDoneCallback->OnFadeComplete();
 }
 
+FaderMenu::~FaderMenu() {}
+
 void FaderMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("onFadeDone", 0);
 }

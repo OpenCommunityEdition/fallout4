@@ -142,58 +142,6 @@ void ClearArray_3(OwnedEntryArray* self, bool freeBlock)
 }
 }   // namespace f4m_14021f650
 
-// @f4 0x14021f8d0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned   bstscattertable.h:606
-namespace f4m_14021f8e0 {
-struct ScatterTableEntry14021f8e0
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry14021f8e0* next;
-};
-
-struct ScatterTable14021f8e0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry14021f8e0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove_14021f8e0(ScatterTable14021f8e0* table, ScatterTableEntry14021f8e0* entries, uint32_t hash, const uint32_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry14021f8e0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry14021f8e0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry14021f8e0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_14021f8e0
-
 // @f4 0x14021f9a0
 // BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection,PowerUtils::GridConnection,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>,BSTScatterTableHeapA   bstscattertable.h:606
 namespace f4m_14021f9b0 {

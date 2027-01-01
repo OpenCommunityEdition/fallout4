@@ -12,11 +12,18 @@ class __declspec(dllexport) FindObjectIterator;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehavioracquire.h"
@@ -31,6 +38,7 @@ class __declspec(dllexport) FindObjectIterator;
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatblackboard.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatutilities.h"
@@ -39,13 +47,12 @@ class __declspec(dllexport) FindObjectIterator;
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsinteractionutils.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bsttuple.h"
-#include "bsmain/bspointerhandle.h"
-#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdebugmanager.h"
 #include "game/gameenums.h"
@@ -58,16 +65,25 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>> CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>>::operator==<bool>(bool const &);
-template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, CombatAcquireObject const & (CombatBehaviorContextAcquireObject::*)() const>>::operator CombatAcquireObject() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, CombatAcquireObject const & (CombatBehaviorContextAcquireObject::*)() const>::operator CombatAcquireObject() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>>::operator bool() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>>::operator bool() const;
-template CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>::operator bool() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>::operator bool() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>::operator bool() const;
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, CombatAcquireObject const & (CombatBehaviorContextAcquireObject::*)() const>>, CombatAcquireObject>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, CombatAcquireObject const & (CombatBehaviorContextAcquireObject::*)() const>, CombatAcquireObject>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>>, bool>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>>, bool>;
+template struct EmitConversion<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>, bool>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>, bool>;
+template unsigned int BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::Add<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float);
 template unsigned int BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::Add<CombatAcquireObject, CombatAcquireObject, float>(CombatAcquireObject, CombatAcquireObject, float);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSequenceNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSequenceNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>> const &, CombatBehaviorTreeNode *);
@@ -85,7 +101,11 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepeat, float>(float const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorUseTurret>();
 template bool OpEquals::Apply<unsigned int, CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool>(CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()> const &, bool const &);
+template void ArrayQuickSortRecursive<CombatBehaviorFindObject::ObjectData, ArrayQuickSortFunctor<CombatBehaviorFindObject::ObjectData>, BSTArrayHeapAllocator>(BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<CombatBehaviorFindObject::ObjectData> const &, unsigned int, unsigned int);
+template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, CombatHandlePtrProxy<Actor>>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &, CombatHandlePtrProxy<Actor> const &);
+template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<CombatHandlePtr<Actor>, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(CombatHandlePtr<Actor> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
 template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<BGSWorldLocation, BGSWorldLocation>(BGSWorldLocation const &, BGSWorldLocation const &);
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float);
 template void BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::ConstructItems<CombatAcquireObject, CombatAcquireObject, float>(unsigned int, unsigned int, CombatAcquireObject, CombatAcquireObject, float);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>> const &, bool);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)() const>> const &, bool);
@@ -130,10 +150,13 @@ template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorFollowPat
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorFollowPath>();
 template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorUseTurret>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorUseTurret>();
+template void QuickSort<CombatBehaviorFindObject::ObjectData, ArrayQuickSortFunctor<CombatBehaviorFindObject::ObjectData>, BSTArrayHeapAllocator>(BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<CombatBehaviorFindObject::ObjectData> const &);
 template void QuickSort<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>(BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator> &);
 template AutoRegisterCombatObject<CombatAcquireSearchDebugData>::AutoRegisterCombatObject();
 template AutoRegisterCreator<CombatAcquireSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>>::BSScrapArray(unsigned int);
+template BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::BSTArray();
 template BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::BSTDerivedCreator();
@@ -173,6 +196,7 @@ template NiPointer<CombatPath>::NiPointer(NiPointer<CombatPath> const &);
 template AutoRegisterCombatObject<CombatAcquireSearchDebugData>::~AutoRegisterCombatObject();
 template AutoRegisterCreator<CombatAcquireSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+template BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::~BSTDerivedCreator();
@@ -209,13 +233,16 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::Abort(
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::Abort(CombatBehaviorThread *) const;
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(float const &);
+template unsigned int BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::AddUninitialized();
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>::AllocateBuffer(unsigned int);
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>::DeallocateBuffer(unsigned int);
 template void BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const>>>::Enter(CombatBehaviorThread *) const;
@@ -261,6 +288,7 @@ template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::GetType() const;
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::GetType() const;
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>>>::GetValue() const;
+template bool BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void CombatBehaviorContext<CombatBehaviorContextAcquireObject>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
@@ -268,6 +296,7 @@ template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<Co
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>>::QMember(unsigned int) const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>>::QMemberCount() const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>>::QMemberSize() const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (CombatAcquireObject::*)() const, &CombatAcquireObject::QRef>;
 template struct Emit<NiPointer<CombatPath> (CombatBehaviorContextAcquireObject::*)(), &CombatBehaviorContextAcquireObject::RetrievePath>;
 template void CombatBehaviorContext<CombatBehaviorContextAcquireObject>::SaveGame(BGSSaveFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
@@ -276,6 +305,7 @@ template void CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBe
 template bool BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<CombatBehaviorFindObject::ObjectData, 104>::Swap(CombatBehaviorFindObject::ObjectData *, CombatBehaviorFindObject::ObjectData *);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>::Update(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::Update(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::Update(CombatBehaviorThread *) const;

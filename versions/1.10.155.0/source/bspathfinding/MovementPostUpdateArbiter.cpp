@@ -1,5 +1,6 @@
 #include "bspathfinding/imovementquerydeltas.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementpostupdatearbiter.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -10,6 +11,14 @@ IMovementDeltaStore::~IMovementDeltaStore() {}
 
 MovementPostUpdateArbiter::MovementPostUpdateArbiter() : LastDeltaRequested(NiPoint3::ZERO), bLastDeltaRequestedStored(false),
                                                      pRegisterInterface(0) {}
+
+MovementPostUpdateArbiter::~MovementPostUpdateArbiter() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(IMovementQueryDeltas::TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementDeltaStore::TypeString);
+        pRegisterInterface = 0;
+    }
+}
 
 const BSFixedString &MovementPostUpdateArbiter::GetPipelineStage() const {
     static BSFixedString typeString("Post Update Arbiter");
@@ -40,4 +49,21 @@ void MovementPostUpdateArbiter::UnregisterWithController() {
         pRegisterInterface->UnregisterInterface(IMovementDeltaStore::TypeString);
         pRegisterInterface = 0;
     }
+}
+
+float MovementPostUpdateArbiter::GetMovementSpeed() const {
+    return State.LastOutputData.fMovementSpeed;
+}
+
+const NiPoint3 &MovementPostUpdateArbiter::GetMovementDirection() const {
+    return State.LastOutputData.MovementRotation;
+}
+
+const NiPoint3 &MovementPostUpdateArbiter::GetRotationSpeed() const {
+    return State.LastOutputData.RotationSpeed;
+}
+
+void MovementPostUpdateArbiter::StoreLastRequestedDelta(const NiPoint3 &arRequestedDeltaC) {
+    LastDeltaRequested = arRequestedDeltaC;
+    bLastDeltaRequestedStored = true;
 }

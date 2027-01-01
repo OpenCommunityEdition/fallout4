@@ -1188,25 +1188,3 @@ void Render_FilterSet_SetCacheAsBitmap(Handler* self, bool enable) {
     return Scaleform_ArrayBase_RemoveAt(&self->holder, 0);
 }
 }   // namespace f4m_142329400
-
-// @f4 0x1423294c0
-// Scaleform::Render::FilterSet::SetFilter   render_filters.cpp:207
-namespace f4m_1423294d0 {
-extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-
-extern "C" void Render_FilterSet_SetFilter(void* self, uint64_t index, void* value)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void** table = *reinterpret_cast<void***>(p + 0x10);
-    void** slot = &table[index];
-    if (value != nullptr) {
-        Scaleform_RefCountImpl_AddRef(value);
-    }
-    void* old = *slot;
-    if (old != nullptr) {
-        Scaleform_RefCountImpl_Release(old);
-    }
-    *slot = value;
-}
-}   // namespace f4m_1423294d0

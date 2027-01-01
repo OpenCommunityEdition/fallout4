@@ -36,6 +36,14 @@ class __declspec(dllexport) BSSafeSleep;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkptrandint.h"
+#include "havok/source/common/base/types/hksignalslots.h"
+#include "havok/source/common/base/types/hksignalslots.hxx"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.h"
@@ -45,6 +53,16 @@ class __declspec(dllexport) BSSafeSleep;
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, NavMeshObstacleManager *, char const *);
+template hkSignal2<hknpWorld *, hknpBodyId>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, NavMeshObstacleManager *, char const *);
 template unsigned int AddUnique<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> &, NiPointer<BSNavmeshObstacleData> const &);
 template unsigned int BSCRC32::CRC<bhkNPCollisionObject const *>(bhkNPCollisionObject const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<bhkNPCollisionObject const *>(bhkNPCollisionObject const *const &, unsigned int, BSIntToType<8>);
@@ -102,6 +120,9 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTa
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, NiPointer<BSNavmeshReferenceObstacleArray> const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(bhkNPCollisionObject const *const &, bhkNPCollisionObject const *const &, BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(bhkNPCollisionObject const *const &, NiPointer<BSNavmeshObstacleData> const &, BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot * hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::subscribe<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>(NavMeshObstacleManager *, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &), char const *);
+template hkSignal2<hknpWorld *, hknpBodyId>::Slot * hkSignal2<hknpWorld *, hknpBodyId>::subscribe<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>(NavMeshObstacleManager *, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId), char const *);
+template hkBool hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::unsubscribe<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>(NavMeshObstacleManager *, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &));
 template BSScrapArray<TESObjectCELL *>::BSScrapArray();
 template BSScrapArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>::BSScrapArray();
 template BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>::BSTArray();
@@ -153,6 +174,8 @@ template BSTSingletonSDM<NavMeshObstacleManager, ::BSTSingletonSDMOpStaticBuffer
 template BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::BSTSingletonSDMOpStaticBuffer();
 template BSContainer::ForEachKeyFunctor<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, BSContainer::ForEachResult (bhkNPCollisionObject const *)>::ForEachKeyFunctor(BSContainer::ForEachResult (&)(bhkNPCollisionObject const *));
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>::MemberSlot(hkPtrAndInt<hkSlot, unsigned int, 3> &, NavMeshObstacleManager *, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &), char const *);
+template hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>::MemberSlot(hkPtrAndInt<hkSlot, unsigned int, 3> &, NavMeshObstacleManager *, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId), char const *);
 template NiPointer<BSNavmeshObstacleData>::NiPointer(BSNavmeshObstacleData *);
 template NiPointer<BSNavmeshObstacleData>::NiPointer();
 template NiPointer<BSNavmeshReferenceObstacleArray>::NiPointer(NiPointer<BSNavmeshReferenceObstacleArray> const &);
@@ -220,6 +243,8 @@ template BSTSingletonSDM<NavMeshObstacleManager, ::BSTSingletonSDMOpStaticBuffer
 template BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSContainer::ForEachKeyFunctor<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, BSContainer::ForEachResult (bhkNPCollisionObject const *)>::~ForEachKeyFunctor();
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>::~MemberSlot();
+template hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>::~MemberSlot();
 template NiPointer<BSNavmeshReferenceObstacleArray>::~NiPointer();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
@@ -227,6 +252,10 @@ template BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *,
 template BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
+template void * hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>::operator new(unsigned __int64);
+template void * hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>::operator new(unsigned __int64);
+template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>::operator delete(void *, unsigned __int64);
+template void hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>::operator delete(void *, unsigned __int64);
 template BSTArrayIterator<TESObjectREFR *> const & BSTArrayIterator<TESObjectREFR *>::operator=(BSTArrayIterator<TESObjectREFR *> const &);
 template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSNavmesh *);
 template NiPointer<BSNavmeshObstacleCoverData> & NiPointer<BSNavmeshObstacleCoverData>::operator=(BSNavmeshObstacleCoverData *);
@@ -248,6 +277,8 @@ template bhkNPCollisionObject const *& BSTArray<bhkNPCollisionObject const *, BS
 template NiPointer<BSNavmeshObstacleData> & BSTArray<NiPointer<BSNavmeshObstacleData>, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<BSNavmeshObstacleData> & BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSNavmeshObstacleData> const & BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BSNavmeshObstacleData>, BSNavmeshObstacleData *>;
+template struct EmitConversion<NiPointer<BSNavmeshReferenceObstacleArray>, BSNavmeshReferenceObstacleArray *>;
 template BSNavmeshObstacleData * NiPointer<BSNavmeshObstacleData>::operator->() const;
 template BSNavmeshObstacleUndoData * NiPointer<BSNavmeshObstacleUndoData>::operator->() const;
 template BSNavmeshReferenceObstacleArray * NiPointer<BSNavmeshReferenceObstacleArray>::operator->() const;
@@ -461,6 +492,8 @@ template void BSTSetKeyValuePolicy<bhkNPCollisionObject const *, bhkNPCollisionO
 template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<NiPointer<BSNavmeshObstacleData>> BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::begin();
+template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpEventHandlerInput const &, hknpEvent const &)>::call(hknpEventHandlerInput const &, hknpEvent const &);
+template void hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<NavMeshObstacleManager, void (NavMeshObstacleManager::*)(hknpWorld *, hknpBodyId)>::call(hknpWorld *, hknpBodyId);
 template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<NiPointer<BSNavmeshObstacleData>> BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::end();
@@ -479,6 +512,7 @@ template BSTArrayConstIterator<ObstacleTaskData *>::~BSTArrayConstIterator();
 template BSTArrayIterator<ObstacleTaskData *>::~BSTArrayIterator();
 template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(BSDynamicTriShape *);
 template bool BSTArrayConstIterator<ObstacleTaskData *>::operator!=(BSTArrayConstIterator<ObstacleTaskData *> const &) const;
+template struct EmitConversion<NiPointer<BSDynamicTriShape>, BSDynamicTriShape *>;
 template ObstacleTaskData *& BSTArrayIterator<ObstacleTaskData *>::operator*() const;
 template BSTArrayIterator<ObstacleTaskData *> & BSTArrayIterator<ObstacleTaskData *>::operator++();
 template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::Acquire(BSDynamicTriShape *);

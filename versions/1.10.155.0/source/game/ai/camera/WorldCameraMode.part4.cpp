@@ -554,44 +554,6 @@ void WorldCameraMode_KillSDM()
 }
 }   // namespace f4m_1408411a0
 
-// @f4 0x1408411c0
-// WorldCameraMode::QCloudsVisible   worldcameramode.cpp:439
-namespace f4m_1408411d0 {
-// src: CommonLibF4, RE/N/NiAVObject.h
-class NiAVObject
-{
-public:
-    bool GetAppCulled() const { return (flags & 1) != 0; }
-
-private:
-    unsigned char unk00[0x108];
-    uint64_t flags;
-};
-
-template<class T> class NiPointer
-{
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-private:
-    T* ptr;
-};
-
-extern NiPointer<NiAVObject> WorldCameraMode_spCloudLayer;
-
-class WorldCameraMode
-{
-public:
-    static bool QCloudsVisible();
-};
-
-// src: PC_PDB_2019 0x1408411d0
-bool WorldCameraMode::QCloudsVisible()
-{
-    return WorldCameraMode_spCloudLayer ? !WorldCameraMode_spCloudLayer->GetAppCulled() : false;
-}
-}   // namespace f4m_1408411d0
-
 // @f4 0x1408412c0
 // WorldCameraMode::SwitchWorldToLOD   worldcameramode.cpp:126
 namespace f4m_1408412d0 {

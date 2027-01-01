@@ -1161,17 +1161,6 @@ int Vec4d_141aaf730::getIndexOfMaxComponent3() const
 }
 }   // namespace f4m_141aaf730
 
-// @f4 0x141aafca0
-// hkVector4d::_setRotatedDir   hkvector4d.inl:10
-namespace f4m_141aafcb0 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkVector4d::*force_emit)(hkQuaterniondParameter, hkVector4dParameter) = &hkVector4d::_setRotatedDir;
-}   // namespace f4m_141aafcb0
-
 // @f4 0x141aafdd0
 // hkVector4UtilImpl<double>::aCos   hkssevector4util_d.inl:113
 namespace f4m_141aafde0 {

@@ -32,18 +32,3 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_140049b90
-
-// @f4 0x140049c00
-// BGSFeaturedItemMessage::GetFeaturedItemMessage   bgsfeatureditemmessage.cpp:73
-namespace f4m_140049c00 {
-extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int flags);
-extern "C" char DAT_1436ce008;
-extern "C" char DAT_1436cb140;
-
-void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
-{
-    void* r = __RTDynamicCast(p, 0, &DAT_1436cb140, &DAT_1436ce008, 0);
-    if (r) return *(void**)((char*)r + 8);
-    return nullptr;
-}
-}   // namespace f4m_140049c00

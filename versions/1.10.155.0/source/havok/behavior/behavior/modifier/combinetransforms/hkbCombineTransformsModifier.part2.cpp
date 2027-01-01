@@ -95,69 +95,6 @@ hkbCombineTransformsModifier::hkbCombineTransformsModifier() :
 }
 }   // namespace f4m_141ecde70
 
-// @f4 0x141ecdef0
-// hkbCombineTransformsModifier::hkbCombineTransformsModifier   hkbcombinetransformsmodifier.cpp:38
-namespace f4m_141ecdf00 {
-struct hkbCombineTransformsModifier;
-struct Object2;
-
-struct hkbCombineTransformsModifier
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-    unsigned char mc1; // +0xc1
-    unsigned char mc2; // +0xc2
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-    unsigned char mc1; // +0xc1
-    unsigned char mc2; // +0xc2
-};
-
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142e9dd68[];
-void hkbNode_ctor(void*, void*);
-
-void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Object2* mod)
-{
-    hkbNode_ctor(apThis, mod);
-    apThis->m0 = DAT_142def588;
-    apThis->m50 = mod->m50;
-    apThis->m0 = DAT_142e9dd68;
-    apThis->m60 = mod->m60;
-    apThis->m70 = mod->m70;
-    apThis->m80 = mod->m80;
-    apThis->m90 = mod->m90;
-    apThis->ma0 = mod->ma0;
-    apThis->mb0 = mod->mb0;
-    apThis->mc0 = mod->mc0;
-    apThis->mc1 = mod->mc1;
-    apThis->mc2 = mod->mc2;
-    return apThis;
-}
-}   // namespace f4m_141ecdf00
-
 // @f4 0x141ecdfb0
 // hkbCombineTransformsModifier::activate   hkbcombinetransformsmodifier.cpp:51
 namespace f4m_141ecdfc0 {
@@ -180,28 +117,6 @@ void hkbCombineTransformsModifier_activate(hkbCombineTransformsModifier* object,
     object->unknown070 = DAT_143828650;
 }
 }   // namespace f4m_141ecdfc0
-
-// @f4 0x141ecdfd0
-// hkbCombineTransformsModifier::cloneNode   hkbcombinetransformsmodifier.cpp:58
-namespace f4m_141ecdfe0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbCombineTransformsModifier_ctor(uint64_t, uint64_t);
-
-void hkbCombineTransformsModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbCombineTransformsModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ecdfe0
 
 // @f4 0x141ece030
 // hkbCombineTransformsModifier::hkbCombineTransformsModifier   hkbcombinetransformsmodifier.cpp:43

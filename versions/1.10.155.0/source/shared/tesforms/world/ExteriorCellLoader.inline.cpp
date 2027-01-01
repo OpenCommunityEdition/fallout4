@@ -27,6 +27,14 @@ class __declspec(dllexport) IOTask;
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/exteriorcellloader.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSSwap<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage> *&);
 template void BSSwap<BSReadWriteLock *>(BSReadWriteLock *&, BSReadWriteLock *&);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
@@ -90,6 +98,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointe
 template bool BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator::operator==(BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator::operator!=(BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator const &) const;
+template struct EmitConversion<NiPointer<CellLoaderTask>, CellLoaderTask *>;
 template CellLoaderTask * NiPointer<CellLoaderTask>::operator->() const;
 template NiPointer<CellLoaderTask> & BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator::operator*();
 template BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator & BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator::operator++();

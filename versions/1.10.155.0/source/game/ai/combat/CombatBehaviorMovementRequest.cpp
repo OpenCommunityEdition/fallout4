@@ -1,17 +1,46 @@
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
+#include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviormovementrequest.h"
 #include "game/ai/combat/combatbehaviormovementrequest.local.h"
+#include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatblackboard.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 
+extern BSFixedString CombatMovementResource;
+
+CombatBlackboardFlag CombatBlackboardDisableMovementRequestFlag("Disable Movement Request", 3);
+AutoRegisterCombatObject<CombatMovementRequestFollowActor> registerCombatMovementRequestFollowActor;
+
 CombatBehaviorTreeMovementRequest::CombatBehaviorTreeMovementRequest() : CombatBehaviorTree("MovementRequest") {}
+
+void CombatBehaviorTreeMovementRequest::Initialize() {
+    CreateTree(
+        AddNode("Movement Request Context", CreateContext<CombatBehaviorContextMovementRequest>())[
+            AddNode("Wait For Movement Request", CreateObject<CombatBehaviorWaitForMovementRequest>())[
+                AddNode("Acquire Movement Resource Sequence", CreateObject<CombatBehaviorSequence>())[
+                    AddConditionalSequenceNode("Check Movement Request Disabled",
+                        CreateExpression<CombatBlackboard>(&CombatBlackboard::CheckFlag, &CombatBlackboardDisableMovementRequestFlag),
+                        EvaluateFunction(CreateExpression<CombatBehaviorContextMovementRequest>(&CombatBehaviorContextMovementRequest::ClearRequest))),
+                    AddNode("Acquire Movement Resource",
+                        CreateObject<CombatBehaviorAcquireResource>(CombatMovementResource, CombatBehaviorResource::CRITICAL))[
+                        AddNode("Movement Request", CreateObject<CombatBehaviorMovementRequest>())
+                    ]
+                ]
+            ]
+        ]);
+}
+
+CombatBehaviorTreeMovementRequest MovementRequestTree;
 
 void CombatBehaviorContextMovementRequest::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMovementRequest,

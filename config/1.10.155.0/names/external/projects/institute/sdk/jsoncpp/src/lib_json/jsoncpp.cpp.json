@@ -53,10 +53,6 @@
 "?Json_RuntimeError_scalar_deleting_destructor@Exception@Json@f4m_14148cb80@@QEAAPEAV123@I@Z": "??_ERuntimeError@Json@@UEAAPEAXI@Z",
 "?Json_StyledWriter_dtor@f4m_14148cd20@@YAXPEAXH@Z": "??1StyledWriter@Json@@UEAA@XZ",
 "?Json_StyledWriter_scalar_deleting_destructor@f4m_14148cd20@@YAPEAXPEAXH@Z": "??_EStyledWriter@Json@@UEAAPEAXI@Z",
-"?Json_Value_op_at_least@f4m_14148c580@@YA_NXZ": "??PValue@Json@@QEBA_NAEBV01@@Z",
-"?Json_Value_op_at_most@f4m_14148c550@@YA_NPEAX0@Z": "??NValue@Json@@QEBA_NAEBV01@@Z",
-"?Json_Value_op_less@f4m_14148c550@@YAEPEAX0@Z": "??MValue@Json@@QEBA_NAEBV01@@Z",
-"?Json_Value_op_less@f4m_14148c580@@YAEXZ": "??MValue@Json@@QEBA_NAEBV01@@Z",
 "?Value_CZString_op_less@f4m_14148c2e0@@YA_NPEBUStringKey2_14148c2e0@1@0@Z": "??MCZString@Value@Json@@QEBA_NAEBV012@@Z",
 "?Value_CommentInfo_dtor@f4m_14148c6e0@@YAXPEAUAlignedBuffer@1@@Z": "??1CommentInfo@Value@Json@@QEAA@XZ",
 "?dtor$0@?0??std_pair_scalar_deleting_destructor@f4m_14148c840@@YAPEAXPEAUPairObject@1@I@Z@4HA": "??_G?$pair@$$CBVCZString@Value@Json@@V23@@std@@QEAAPEAXI@Z",
@@ -102,11 +98,8 @@
 "?Json_PathArgument_ctor@f4m_141489410@@YAPEAUEntry_141489410@1@PEAU21@PEBUStrRep_141489410@1@@Z": "??0PathArgument@Json@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "?Json_StyledWriter_ctor@f4m_1414899c0@@YAPEAUObject@1@PEAU21@@Z": "??0StyledWriter@Json@@QEAA@XZ",
 "?Json_ValueConstIterator_ctor@f4m_141489ec0@@YAPEAUInlineString@1@PEAU21@PEBU21@@Z": "??0ValueConstIterator@Json@@AEAA@AEBV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVCZString@Value@Json@@V23@@std@@@std@@@std@@@std@@@Z",
-"?Json_ValueConstIterator_ctor_2@f4m_141489ed0@@YAPEAUObject@1@PEAU21@@Z": "??0ValueConstIterator@Json@@QEAA@XZ",
 "?Json_ValueIteratorBase_ctor@f4m_141489f40@@YA?AUSlot_141489f40@1@AEBQEAX@Z": "??0ValueIteratorBase@Json@@QEAA@AEBV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVCZString@Value@Json@@V23@@std@@@std@@@std@@@std@@@Z",
-"?Json_ValueIteratorBase_ctor_2@f4m_141489f50@@YAPEAUObject@1@PEAU21@@Z": "??0ValueIteratorBase@Json@@QEAA@XZ",
 "?Json_ValueIterator_ctor@f4m_141489ee0@@YA?AUSlot_141489ee0@1@AEBQEAX@Z": "??0ValueIterator@Json@@AEAA@AEBV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVCZString@Value@Json@@V23@@std@@@std@@@std@@@std@@@Z",
-"?Json_ValueIterator_ctor_4@f4m_141489f30@@YAPEAUObject@1@PEAU21@@Z": "??0ValueIterator@Json@@QEAA@XZ",
 "?Json_Value_ctor@f4m_141489be0@@YAPEAUSelf@1@PEAU21@PEAUStr@1@@Z": "??0Value@Json@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "?Json_Value_ctor_2@f4m_141489c30@@YAPEAUValue_141489c30@1@PEAU21@PEBQEAX@Z": "??0Value@Json@@QEAA@AEBVStaticString@1@@Z",
 "?Json_Value_ctor_3@f4m_141489c60@@YAPEAUValue_141489c60@1@PEAU21@H@Z": "??0Value@Json@@QEAA@H@Z",
@@ -781,9 +774,6 @@
 },
 "101": {
 "?JsonLogicError_ScalarDeletingDtor@@YAPEAXPEAVLogicError@Json@@I@Z": "??_ELogicError@Json@@UEAAPEAXI@Z"
-},
-"102": {
-"?JsonStreamWriterBuilder_ScalarDeletingDtor@@YAPEAXPEAVStreamWriterBuilder@Json@@I@Z": "??_EStreamWriterBuilder@Json@@UEAAPEAXI@Z"
 },
 "122": {
 "?addErrorAndRecover@OurReader@Json@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVToken@12@W4TokenType@12@@Z": "?addErrorAndRecover@OurReader@Json@@AEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVToken@12@W4TokenType@12@@Z"

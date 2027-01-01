@@ -437,65 +437,6 @@ PipboyManager::~PipboyManager() throw() {
 }
 }   // namespace f4m_140c1eef0
 
-// @f4 0x140c1f000
-// PipboyManager::PlayPipboyOpenAnim   pipboymanager.cpp:226
-namespace f4m_140c1f010 {
-void BSFixedString_ctor(char*, const char*);
-void atexit_f(char*);
-void BSFixedString_op_assign(char*, char*);
-void PlayerCamera_StartPipboyMode(char*, uint32_t);
-void PipboyManager_StartAnimationGraphListening(char*);
-void TaskQueueInterface_QueueShowPipboy(char*, uint32_t);
-extern char PlayPipboyOpenAnim_2_destroy_strpipboyOpened[];
-extern char strpipboyOpened_f[];
-extern char* DAT_1458ceb28;
-extern char* TaskQueueInterface_pInstance;
-extern uint32_t DAT_145a69618;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_PlayPipboyOpenAnim(char* arg0, char* arg1)
-{
-    uint32_t value1 = DAT_145a69618;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        DAT_145a69618 = value2;
-        BSFixedString_ctor(strpipboyOpened_f, "pipboyOpened");
-        atexit_f(PlayPipboyOpenAnim_2_destroy_strpipboyOpened);
-    }
-    uint8_t value6 = *reinterpret_cast<uint8_t*>((arg0 + 0x1C6));
-    if (value6 == 0) {
-        *reinterpret_cast<uint8_t*>((arg0 + 0x1C6)) = 1;
-        BSFixedString_op_assign((arg0 + 0x190), arg1);
-        char* value8 = DAT_1458ceb28;
-        PlayerCamera_StartPipboyMode(value8, 0);
-        BSFixedString_op_assign((arg0 + 0x198), strpipboyOpened_f);
-        PipboyManager_StartAnimationGraphListening(arg0);
-        char* value12 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueShowPipboy(value12, 0x7B);
-    }
-}
-}   // namespace f4m_140c1f010
-
-// @f4 0x140c1f0b0
-// PipboyManager::PlayPipboyOpenTerminalAnim   pipboymanager.cpp:247
-namespace f4m_140c1f0c0 {
-// Stand-in for the object that owns the stored slot at offset 0x188.
-struct OwnerType {
-    void* unused;
-};
-
-// Helpers bound by address in the shared symbol map.
-void* InterfaceStrings_QTerminalMenu(OwnerType* owner, void* arg);
-void* PipboyManager_PlayPipboyOpenAnim(OwnerType* owner, void* value);
-
-// Store the argument in the owner's slot, then chain through the two helpers.
-void* PipboyManager_PlayPipboyOpenTerminalAnim(OwnerType* owner, void* arg) {
-    *(void**)((char*)owner + 0x188) = arg;
-    void* value = InterfaceStrings_QTerminalMenu(owner, arg);
-    return PipboyManager_PlayPipboyOpenAnim(owner, value);
-}
-}   // namespace f4m_140c1f0c0
-
 // @f4 0x140c1f0e0
 // PipboyManager::PlayPipboyLoadHolotapeAnim   pipboymanager.cpp:256
 namespace f4m_140c1f0f0 {
@@ -1700,34 +1641,6 @@ void PipboyManager_OnPipboyCloseAnimFailed(Object* apArg1)
 }
 }   // namespace f4m_140c1fed0
 
-// @f4 0x140c1ffc0
-// PipboyManager::QPipboyActive   pipboymanager.cpp:607
-namespace f4m_140c1ffd0 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_140c1ffd0 {
-    uint8_t unk00[0x1d0];
-    bool flag1d0;
-    uint8_t unk1d1[3];
-    BSSpinLock lock;
-};
-
-bool PipboyManager_QPipboyActive(Obj_140c1ffd0* self) {
-    LockGuard guard(&self->lock);
-    return self->flag1d0;
-}
-}   // namespace f4m_140c1ffd0
-
 // @f4 0x140c20030
 // PipboyManager::PlayItemAnimOnClose   pipboymanager.cpp:677
 namespace f4m_140c20040 {
@@ -1773,18 +1686,6 @@ void PipboyManager_PlayItemAnimOnClose(char* arg0)
     }
 }
 }   // namespace f4m_140c20040
-
-// @f4 0x140c20110
-// PipboyManager::Get3DRendererName   pipboymanager.cpp:218
-namespace f4m_140c20120 {
-void InterfaceStrings_QPipboyMenu();
-
-void PipboyManager_Get3DRendererName(void)
-{
-    InterfaceStrings_QPipboyMenu();
-    return;
-}
-}   // namespace f4m_140c20120
 
 // @f4 0x140c20120
 // PipboyManager::ShouldHandleEvent   pipboymanager.cpp:1043
@@ -1937,27 +1838,6 @@ uint64_t PipboyManager_HandleEvent(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_140c203b0
-
-// @f4 0x140c205d0
-// PipboyManager::EnableRenderer   pipboymanager.cpp:880
-namespace f4m_140c205e0 {
-void Interface3D_Renderer_Enable(void*, int);
-void Interface3D_Renderer_Disable(void*);
-void* Interface3D_Renderer_GetByName(void*);
-void* InterfaceStrings_QPipboyMenu();
-
-void PipboyManager_EnableRenderer(void*, uint8_t value2)
-{
-    void* result = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (result != 0) {
-        if (value2 != 0) {
-            Interface3D_Renderer_Enable(result, 0);
-            return;
-        }
-        Interface3D_Renderer_Disable(result);
-    }
-}
-}   // namespace f4m_140c205e0
 
 // @f4 0x140c20620
 // PipboyManager::GetRendererEnabled   pipboymanager.cpp:896
@@ -2124,107 +2004,6 @@ void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int mode)
 }
 }   // namespace f4m_140c20720
 
-// @f4 0x140c20830
-// PipboyManager::TriggerLargeBurst   pipboymanager.cpp:940
-namespace f4m_140c20840 {
-extern "C" void* InterfaceStrings_QPipboyMenu();
-extern "C" void* Interface3D_Renderer_GetByName(void* self);
-extern "C" void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(void* self);
-
-extern "C" float DAT_1437848f8;
-extern "C" float DAT_143784910;
-
-extern "C" void PipboyManager_TriggerLargeBurst()
-{
-    void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (obj != nullptr) {
-        float one = DAT_1437848f8;
-        float four = DAT_143784910;
-        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(obj);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
-    }
-}
-}   // namespace f4m_140c20840
-
-// @f4 0x140c20890
-// PipboyManager::TriggerSmallBurst   pipboymanager.cpp:945
-namespace f4m_140c208a0 {
-extern "C" void* InterfaceStrings_QPipboyMenu();
-extern "C" void* Interface3D_Renderer_GetByName(void* self);
-extern "C" void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(void* self);
-
-extern "C" float DAT_143784928;
-extern "C" float DAT_143784940;
-
-extern "C" void PipboyManager_TriggerSmallBurst()
-{
-    void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (obj != nullptr) {
-        float one = DAT_143784928;
-        float four = DAT_143784940;
-        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(obj);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
-    }
-}
-}   // namespace f4m_140c208a0
-
-// @f4 0x140c208f0
-// PipboyManager::TriggerShudder   pipboymanager.cpp:950
-namespace f4m_140c20900 {
-extern "C" void* InterfaceStrings_QPipboyMenu();
-extern "C" void* Interface3D_Renderer_GetByName(void* self);
-extern "C" void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(void* self);
-extern "C" float DAT_143784a60;
-extern "C" float DAT_143784a78;
-
-struct Cls_140c20900 {
-    uint8_t unk00[0x4c];
-    uint32_t u4c;
-    uint8_t unk50[0xc];
-    float f5c;
-    float f60;
-};
-
-extern "C" void PipboyManager_TriggerShudder()
-{
-    void* a = InterfaceStrings_QPipboyMenu();
-    void* b = Interface3D_Renderer_GetByName(a);
-    if (b != nullptr) {
-        float f6 = DAT_143784a60;
-        float f7 = DAT_143784a78;
-        Cls_140c20900* c = static_cast<Cls_140c20900*>(Interface3D_Renderer_Offscreen_QPipboyEffectControl(b));
-        c->f5c = f6;
-        c->f60 = f7;
-        c->u4c = 0;
-    }
-}
-}   // namespace f4m_140c20900
-
-// @f4 0x140c20950
-// PipboyManager::TriggerVHold   pipboymanager.cpp:955
-namespace f4m_140c20960 {
-extern "C" void* InterfaceStrings_QPipboyMenu();
-extern "C" void* Interface3D_Renderer_GetByName(void* self);
-extern "C" void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(void* self);
-extern "C" float DAT_143784aa8;
-extern "C" float DAT_143784a90;
-
-extern "C" void PipboyManager_TriggerVHold()
-{
-    void* a = InterfaceStrings_QPipboyMenu();
-    void* b = Interface3D_Renderer_GetByName(a);
-    if (b != nullptr) {
-        float f6 = DAT_143784aa8;
-        float f7 = DAT_143784a90;
-        void* c = Interface3D_Renderer_Offscreen_QPipboyEffectControl(b);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x58) = f6;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x64) = f7;
-    }
-}
-}   // namespace f4m_140c20960
-
 // @f4 0x140c209b0
 // PipboyManager::TriggerVScan   pipboymanager.cpp:960
 namespace f4m_140c209c0 {
@@ -2262,35 +2041,6 @@ void PipboyManager_TriggerFlicker()
     }
 }
 }   // namespace f4m_140c209f0
-
-// @f4 0x140c211e0
-// PipboyManager::GetLoadMenuImmediate   pipboymanager.cpp:331
-namespace f4m_140c211f0 {
-char* InterfaceStrings_QPipboyMenu();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool PipboyManager_GetLoadMenuImmediate(char* arg0, char* arg1)
-{
-    char* result1 = InterfaceStrings_QPipboyMenu();
-    char* value2 = *reinterpret_cast<char**>(result1);
-    char* value3 = *reinterpret_cast<char**>(arg1);
-    bool value4 = value3 == value2;
-    return value4;
-}
-}   // namespace f4m_140c211f0
-
-// @f4 0x140c21210
-// PipboyManager::GetAnimationsAllowed   pipboymanager.cpp:338
-namespace f4m_140c21220 {
-extern void* pPlayer;
-
-uint8_t PowerArmor_QActorInPowerArmor(void*);
-
-bool PipboyManager_GetAnimationsAllowed()
-{
-    return PowerArmor_QActorInPowerArmor(pPlayer) == 0;
-}
-}   // namespace f4m_140c21220
 
 // @f4 0x140c21230
 // PipboyManager::EnablePipboyShader   pipboymanager.cpp:1120
@@ -2525,79 +2275,6 @@ void PipboyManager_ProcessLoweringReason(State_140c214c0* obj)
     }
 }
 }   // namespace f4m_140c214c0
-
-// @f4 0x140c21620
-// PipboyManager::UpdateCursorConstraint   pipboymanager.cpp:1235
-namespace f4m_140c21630 {
-extern unsigned __int64 DAT_145a5f668;
-extern unsigned __int64 pPlayer;
-extern unsigned __int64 DAT_145a67210;
-extern unsigned int DAT_143784bf8;
-extern unsigned int DAT_143784be0;
-extern unsigned int DAT_143784bc8;
-extern unsigned int DAT_143784bb0;
-extern unsigned int DAT_143784b98;
-extern unsigned int DAT_143784b80;
-extern unsigned int DAT_143784b68;
-extern unsigned int DAT_143784b50;
-unsigned char BSInputDeviceManager_QUsingGamepad(unsigned __int64);
-unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
-void MenuCursor_SetCursorConstraintsRaw(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
-void MenuCursor_ClearConstraints(unsigned __int64);
-
-void PipboyManager_UpdateCursorConstraint(void*, unsigned char auiArg1)
-{
-	if ((unsigned char)auiArg1)
-	{
-	unsigned char r0 = BSInputDeviceManager_QUsingGamepad(DAT_145a5f668);
-	if ((unsigned char)r0)
-	{
-	unsigned __int64 v0 = r0;
-	unsigned char r1 = PowerArmor_QActorInPowerArmor(pPlayer);
-	unsigned __int64 v1 = DAT_145a67210;
-	if ((unsigned char)r1)
-	{
-	unsigned int v2 = DAT_143784bf8;
-	MenuCursor_SetCursorConstraintsRaw(v1, DAT_143784bb0, DAT_143784bc8, DAT_143784be0, DAT_143784bf8);
-	return;
-	}
-	unsigned int v3 = DAT_143784b98;
-	MenuCursor_SetCursorConstraintsRaw(v1, DAT_143784b50, DAT_143784b68, DAT_143784b80, DAT_143784b98);
-	return;
-	}
-	}
-	MenuCursor_ClearConstraints(DAT_145a67210);
-}
-}   // namespace f4m_140c21630
-
-// @f4 0x140c216c0
-// PipboyManager::ShouldAnimateLowering   pipboymanager.cpp:1251
-namespace f4m_140c216d0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x1a8];
-	unsigned int u1a8;
-};
-
-extern unsigned __int64 pPlayer;
-unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
-
-unsigned char PipboyManager_ShouldAnimateLowering(Object* apThis)
-{
-	if (apThis->u1a8 != 2)
-	{
-	unsigned char r0 = PowerArmor_QActorInPowerArmor(pPlayer);
-	unsigned __int64 v0 = r0;
-	if (!(unsigned char)v0)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140c216d0
 
 // @f4 0x140c21700
 // PipboyManager::StartAnimationGraphListening   pipboymanager.cpp:832
@@ -3564,14 +3241,3 @@ void BSFixedString_dtor(void *object);
 
 void PlayPipboyCloseAnim_2_destroy_strpipboyClosed() { BSFixedString_dtor(&strpipboyClosed_f); }
 }   // namespace f4m_142bd3610
-
-// @f4 0x142bd3610
-// `PipboyManager::PlayPipboyOpenAnim'::`2'::`dynamic atexit destructor for 'strpipboyOpened''
-namespace f4m_142bd3620 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strpipboyOpened_f;
-void BSFixedString_dtor(void *object);
-
-void PlayPipboyOpenAnim_2_destroy_strpipboyOpened_2() { BSFixedString_dtor(&strpipboyOpened_f); }
-}   // namespace f4m_142bd3620

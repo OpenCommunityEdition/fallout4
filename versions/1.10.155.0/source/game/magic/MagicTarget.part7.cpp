@@ -96,46 +96,6 @@ void ActiveEffectList_Remove(PointerArray_140c6ad80* array, void* value)
 }
 }   // namespace f4m_140c6ad80
 
-// @f4 0x140c6adc0
-// ActiveEffectList::Save   magictarget.cpp:1901
-namespace f4m_140c6add0 {
-class ActiveEffect;
-class BGSSaveGameBuffer;
-
-// BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-// src: PDB 1.10.155
-struct ActiveEffectArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Active effect array plus the iteration guard.  src: PDB 1.10.155
-struct __declspec(align(8)) ActiveEffectList
-{
-    ActiveEffectArray DataA;
-    unsigned __int8 ucIterating;
-
-    void ActiveEffectList_Save(BGSSaveGameBuffer* apSaveGameBuffer);
-};
-
-extern "C" void ActiveEffect_SaveActiveEffect(ActiveEffect* apEffect, BGSSaveGameBuffer* apSaveGameBuffer);
-extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* apSaveGameBuffer, uint32_t auiValue);
-
-// ActiveEffectList::Save  // src: PDB 1.10.155
-void ActiveEffectList::ActiveEffectList_Save(BGSSaveGameBuffer* apSaveGameBuffer)
-{
-    uint32_t count;
-    if (this != nullptr)
-        count = DataA.size;
-    else
-        count = 0;
-
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
-
-    for (uint32_t i = 0; i < count; ++i)
-        ActiveEffect_SaveActiveEffect(static_cast<ActiveEffect**>(DataA.data)[i], apSaveGameBuffer);
-}
-}   // namespace f4m_140c6add0
-
 // @f4 0x140c6ae40
 // ActiveEffectList::Load   magictarget.cpp:1909
 namespace f4m_140c6ae50 {
@@ -301,82 +261,6 @@ extern "C" void ActiveEffectList_Revert(Cls_140c6afb0* self, void* arg)
     } while (--self->size != 0);
 }
 }   // namespace f4m_140c6afb0
-
-// @f4 0x140c6b070
-// ActiveEffectFactory::AutoAERegistrar::AutoAERegistrar   magictarget.cpp:83
-namespace f4m_140c6b080 {
-class ActiveEffect;
-class Actor;
-class MagicItem;
-
-namespace EffectArchetypes {
-// src: modding community (Buffout 4 PDB)
-enum ArchetypeID {
-};
-}
-
-typedef void* ActiveEffectFunction;
-
-// The functions registered for each effect archetype.  src: reasoned (.data)
-extern ActiveEffectFunction DAT_145a6a550[];
-extern ActiveEffectFunction DAT_145a6a6e0[];
-extern ActiveEffectFunction DAT_145a6a870[];
-
-namespace ActiveEffectFactory {
-// Registers one archetype's create and load functions at start-up.  src: modding community (Buffout 4 PDB)
-struct AutoAERegistrar {
-    AutoAERegistrar(EffectArchetypes::ArchetypeID archetype, ActiveEffectFunction create, ActiveEffectFunction load,
-        ActiveEffectFunction check);
-};
-
-// src: modding community (Buffout 4 PDB, name); body src: reasoned
-AutoAERegistrar::AutoAERegistrar(EffectArchetypes::ArchetypeID archetype, ActiveEffectFunction create,
-    ActiveEffectFunction load, ActiveEffectFunction check)
-{
-    DAT_145a6a870[archetype] = check;
-    DAT_145a6a550[archetype] = create;
-    DAT_145a6a6e0[archetype] = load;
-}
-}
-}   // namespace f4m_140c6b080
-
-// @f4 0x140c6b0b0
-// ActiveEffectFactory::CheckCast   magictarget.cpp:120
-namespace f4m_140c6b0c0 {
-class EffectSetting
-{
-public:
-    int GetArchetype() const
-    {
-        return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0xD0);
-    }
-};
-
-class EffectItem
-{
-public:
-    float magnitude;
-    int area;
-    int duration;
-    EffectSetting* baseEffect;
-};
-
-class MagicCaster;
-class MagicItem;
-
-namespace ActiveEffectFactory
-{
-typedef bool (*CheckCastFunction)(MagicCaster*, MagicItem*, EffectItem*, unsigned int&);
-extern "C" CheckCastFunction DAT_145a6a6e0[];
-
-// src: PC_PDB_2019 0x140c6b0c0
-bool CheckCast(MagicCaster* caster, MagicItem* item, EffectItem* effect, unsigned int& reason)
-{
-    return effect && (!DAT_145a6a6e0[effect->baseEffect->GetArchetype()] ||
-                      DAT_145a6a6e0[effect->baseEffect->GetArchetype()](caster, item, effect, reason));
-}
-}
-}   // namespace f4m_140c6b0c0
 
 // @f4 0x140c6b100
 // ActiveEffectFactory::Activate   magictarget.cpp:89
@@ -2614,24 +2498,6 @@ extern "C" void MagicTarget_HandleTransferEffect(Cls_140c6c290* self, Cls_140c6c
 }
 }   // namespace f4m_140c6c290
 
-// @f4 0x140c6c300
-// MagicTarget::IPostCreationModification::~IPostCreationModification   magictarget.cpp:545
-namespace f4m_140c6c310 {
-// The destructor of MagicTarget::IPostCreationModification: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace MagicTarget {
-// src: RTTI
-class IPostCreationModification {
-public:
-    virtual ~IPostCreationModification();
-};
-}
-
-MagicTarget::IPostCreationModification::~IPostCreationModification()
-{
-}
-}   // namespace f4m_140c6c310
-
 // @f4 0x140c6c320
 // MagicTarget::ResultsCollector::ReportResults   magictarget.cpp:173
 namespace f4m_140c6c330 {
@@ -3837,23 +3703,6 @@ bool MagicTarget::IsAddicted(AlchemyItem* apAddictedToPotion)
 }
 }   // namespace f4m_140c6d090
 
-// @f4 0x140c6d120
-// MagicTarget::TransferEffect   magictarget.cpp:1622
-namespace f4m_140c6d130 {
-// Reasoned: runs the operation only with both arguments present.
-struct FUN_140c6d130_Owner
-{
-    void MagicTarget_QueueTransferEffect(void* a, void* b);
-    void MagicTarget_TransferEffect(void* a, void* b);
-};
-
-void FUN_140c6d130_Owner::MagicTarget_TransferEffect(void* a, void* b)
-{
-    if (a && b)
-        MagicTarget_QueueTransferEffect(a, b);
-}
-}   // namespace f4m_140c6d130
-
 // @f4 0x140c6d140
 // MagicTarget::FindEffect   magictarget.cpp:469
 namespace f4m_140c6d150 {
@@ -4014,72 +3863,6 @@ uint32_t MagicTarget_GetMagicTargetFormID(char* arg0)
 }
 }   // namespace f4m_140c6d260
 
-// @f4 0x140c6d290
-// MagicTarget::GetMagicTargetByNumericID   magictarget.cpp:1574
-namespace f4m_140c6d2a0 {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
-uint64_t TESForm_GetFormByNumericID();
-
-uint64_t MagicTarget_GetMagicTargetByNumericID(void)
-
-
-
-{
-
-  int64_t *value1;
-
-  uint64_t value2;
-
-  
-
-  value1 = (int64_t *)TESForm_GetFormByNumericID();
-
-  if (value1 != (int64_t *)0x0) {
-
-    value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*value1 + 0x198)))((uint64_t)(value1));
-
-    if (value1 != (int64_t *)0x0) {
-
-                    
-
-                    
-
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 1000)))((uint64_t)(value1));
-
-      return value2;
-
-    }
-
-  }
-
-  return 0;
-
-}
-}   // namespace f4m_140c6d2a0
-
-// @f4 0x140c6d2d0
-// MagicTarget::InvalidateCommandedActorEffect   magictarget.cpp:1712
-namespace f4m_140c6d2e0 {
-class MagicTarget;
-
-// src: RTTI (slot 5 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MagicTarget_InvalidateCommandedActorEffect(MagicTarget* object)
-{
-}
-}   // namespace f4m_140c6d2e0
-
-// @f4 0x140c6d360
-// MagicTarget::CheckResistance   magictarget.cpp:1638
-namespace f4m_140c6d370 {
-extern float DAT_142c48d60;
-
-float MagicTarget_CheckResistance()
-{
-    return DAT_142c48d60;
-}
-}   // namespace f4m_140c6d370
-
 // @f4 0x140c6d370
 // MagicTarget::AdjustResistedEffects   magictarget.cpp:1868
 namespace f4m_140c6d380 {
@@ -4099,50 +3882,6 @@ void MagicTarget_AdjustResistedEffects(char* arg0, uint64_t arg1)
     }
 }
 }   // namespace f4m_140c6d380
-
-// @f4 0x140c6d3b0
-// MagicTarget::EffectAdded   magictarget.cpp:1647
-namespace f4m_140c6d3c0 {
-class MagicTarget;
-
-// src: RTTI (slot 9 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MagicTarget_EffectAdded(MagicTarget* object)
-{
-}
-}   // namespace f4m_140c6d3c0
-
-// @f4 0x140c6d3c0
-// MagicTarget::EffectRemoved   magictarget.cpp:1653
-namespace f4m_140c6d3d0 {
-class MagicTarget;
-
-// src: RTTI (slot 10 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MagicTarget_EffectRemoved(MagicTarget* object)
-{
-}
-}   // namespace f4m_140c6d3d0
-
-// @f4 0x140c6d3d0
-// MagicTarget::EffectActiveStatusChanged   magictarget.cpp:1661
-namespace f4m_140c6d3e0 {
-class MagicTarget;
-
-// src: RTTI (slot 11 of MagicTarget's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MagicTarget_EffectActiveStatusChanged(MagicTarget* object)
-{
-}
-}   // namespace f4m_140c6d3e0
-
-// @f4 0x140c6d3e0
-// MagicTarget::CheckAbsorb   magictarget.cpp:1670
-namespace f4m_140c6d3f0 {
-class MagicTarget;
-
-bool MagicTarget_CheckAbsorb(const MagicTarget*)
-{
-    return false;
-}
-}   // namespace f4m_140c6d3f0
 
 // @f4 0x140c6d3f0
 // MagicTarget::ResetEffectElapsedTime   magictarget.cpp:1384
@@ -10812,57 +10551,6 @@ int32_t SortedInsert_f(SortedArray* entries, SortedObject* const& entry)
 }
 }   // namespace f4m_140c71fc0
 
-// @f4 0x140c72180
-// StartSpellHelpers::DoneEffectGatherFunctor::DoneEffectGatherFunctor   magictarget.cpp:998
-namespace f4m_140c72190 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* StartSpellHelpers_DoneEffectGatherFunctor_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140c72190
-
-// @f4 0x140c721a0
-// StartSpellHelpers::EffectGatherFunctor::EffectGatherFunctor   magictarget.cpp:975
-namespace f4m_140c721b0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* StartSpellHelpers_EffectGatherFunctor_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140c721b0
-
-// @f4 0x140c72280
-// StartSpellHelpers::SpellEffectGatherFunctor::SpellEffectGatherFunctor   magictarget.cpp:983
-namespace f4m_140c72290 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    uint8_t unknown14[4];
-    void* f18;
-};
-// Constructs the array and stores the associated pointer.
-Obj* StartSpellHelpers_SpellEffectGatherFunctor_ctor(Obj* self, void* a)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    self->f18 = a;
-    return self;
-}
-}   // namespace f4m_140c72290
-
 // @f4 0x140c722b0
 // BSScrapArray<ActiveEffect *>::~BSScrapArray<ActiveEffect *>
 namespace f4m_140c722c0 {
@@ -10894,65 +10582,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_140c722c0
-
-// @f4 0x140c72570
-// `anonymous namespace'::DispelEffectFunctor::operator()   magictarget.cpp:1359
-namespace f4m_140c72580 {
-struct Object;
-struct Object2;
-struct DispelEffectFunctor;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x48];
-    void* m48; // +0x48
-
-    void* QEffectSetting() const { return m48; }
-};
-
-struct DispelEffectFunctor
-{
-    unsigned char m0; // +0x0
-};
-
-void ActiveEffect_Dispel(void*, int);
-unsigned char GetEffectsDispel_f(void*, Object*);
-
-int DispelEffectFunctor_op_call(DispelEffectFunctor* apThis, Object* arspEffect)
-{
-    void* value = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
-    if (value != 0 && (GetEffectsDispel_f(value, arspEffect)) != 0)
-    {
-        ActiveEffect_Dispel(arspEffect->m0, apThis->m0);
-    }
-    return 1;
-}
-}   // namespace f4m_140c72580
-
-// @f4 0x140c725c0
-// StartSpellHelpers::DoneEffectGatherFunctor::operator()   magictarget.cpp:1000
-namespace f4m_140c725d0 {
-uint64_t BSTArray_Add();
-
-uint32_t StartSpellHelpers_DoneEffectGatherFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value1 == 0) {
-        return 1;
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) == 0) {
-        return 1;
-    }
-    BSTArray_Add();
-    return 1;
-}
-}   // namespace f4m_140c725d0
 
 // @f4 0x140c725f0
 // FindEffectKeywordOnTargetFunctor::operator()   magictarget.cpp:430
@@ -11270,42 +10899,6 @@ BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(const BSTSmartPo
 }
 }   // namespace f4m_140c72710
 
-// @f4 0x140c72770
-// KeywordDispelFunctor::operator()   magictarget.cpp:219
-namespace f4m_140c72780 {
-extern "C" void* ActiveEffect_QEffectSetting(void* self);
-extern "C" void ActiveEffect_Dispel(void* self, bool flag);
-
-struct Cls_140c72780 {
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" int KeywordDispelFunctor_op_call(Cls_140c72780* self, void** other)
-{
-    void* rcx = *other;
-    if (rcx != nullptr) {
-        void* rax = self->unk00;
-        void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x48);
-        if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 0x48) != r8) {
-            void* rax2 = ActiveEffect_QEffectSetting(rcx);
-            if (rax2 != nullptr) {
-                void* rcx2 = *other;
-                void* rax3 = ActiveEffect_QEffectSetting(rcx2);
-                void* rdx = self->unk08;
-                void* rax4 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax3) + 0x48);
-                bool al = reinterpret_cast<bool(*)(void*, void*, int)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax4) + 8))(reinterpret_cast<uint8_t*>(rax3) + 0x48, rdx, 0);
-                if (al) {
-                    void* rcx3 = *other;
-                    ActiveEffect_Dispel(rcx3, true);
-                }
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140c72780
-
 // @f4 0x140c727e0
 // KeywordDispelFunctor::operator()   magictarget.cpp:239
 namespace f4m_140c727f0 {
@@ -11445,29 +11038,6 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_op_call(con
     return 1;
 }
 }   // namespace f4m_140c72860
-
-// @f4 0x140c72930
-// StartSpellHelpers::SpellEffectGatherFunctor::operator()   magictarget.cpp:985
-namespace f4m_140c72940 {
-void BSTArray_Add(char*, char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t StartSpellHelpers_SpellEffectGatherFunctor_op_call(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x48));
-        if (value3 == value2) {
-            uint8_t value4 = *reinterpret_cast<uint8_t*>((value1 + 0x86));
-            if ((value4 & 1) == 0) {
-                BSTArray_Add(arg0, arg1, value1);
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140c72940
 
 // @f4 0x140c72a80
 // MagicTarget::SpellDispelData::`scalar deleting destructor'

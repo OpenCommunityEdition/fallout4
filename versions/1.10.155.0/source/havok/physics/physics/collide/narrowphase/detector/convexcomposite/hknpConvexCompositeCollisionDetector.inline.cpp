@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConvexCompositeCollisionDetector.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
+struct __declspec(dllexport) hknpCompositeCollisionCache;
 struct __declspec(dllexport) hknpAngularTimType;
 
 #include <xmmintrin.h>
@@ -9,6 +10,7 @@ struct __declspec(dllexport) hknpAngularTimType;
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
@@ -26,7 +28,16 @@ struct __declspec(dllexport) hknpAngularTimType;
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/hknptypes.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
@@ -39,6 +50,7 @@ template unsigned int const * hkAddByteOffsetConst<unsigned int>(unsigned int co
 template hknpCollisionCache const * hkAddByteOffsetConst<hknpCollisionCache>(hknpCollisionCache const *, __int64);
 template hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::hkFlags(unsigned int);
 template hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::hkFlags();
+template struct EmitConversion<hkPadSpu<hknpMotionProperties const *>, hknpMotionProperties const *>;
 template hkIntSpaceUtil * hkPadSpu<hkIntSpaceUtil *>::operator->() const;
 template hknpCollisionCache * hkBlockStream<hknpCollisionCache>::Writer::advanceAndReserveNext(int, int);
 template hknpShapeTagPathEntry const * hkFixedInplaceArray<hknpShapeTagPathEntry, 8>::begin() const;

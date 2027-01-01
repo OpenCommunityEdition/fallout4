@@ -671,40 +671,6 @@ void BSCompressedNavmeshBounds_CopyTo(CopyData_1425113c0* source, CopyData_14251
 }
 }   // namespace f4m_1425113c0
 
-// @f4 0x1425114f0
-// EditorNavMeshBounds::EditorNavMeshBounds   bsnavmeshbounds.cpp:440
-namespace f4m_142511500 {
-extern "C" void BSTArrayBase_ctor(void* self);
-
-struct FUN_142498a70_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-};
-
-extern "C" FUN_142498a70_Struct* EditorNavMeshBounds_ctor(FUN_142498a70_Struct* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x18);
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x38);
-    return self;
-}
-}   // namespace f4m_142511500
-
 // @f4 0x1425115b0
 // EditorNavMeshBounds::Clear   bsnavmeshbounds.cpp:452
 namespace f4m_1425115c0 {
@@ -1876,70 +1842,6 @@ char* EditorNavMeshBoundsVertex_ctor(char* object)
     return object;
 }
 }   // namespace f4m_142513880
-
-// @f4 0x1425138a0
-// BSScrapArray<EditorNavMeshBoundsTriangle *>::~BSScrapArray<EditorNavMeshBoundsTriangle *>
-namespace f4m_1425138b0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1425138b0
-
-// @f4 0x1425138d0
-// BSScrapArray<EditorNavMeshBoundsVertex *>::~BSScrapArray<EditorNavMeshBoundsVertex *>
-namespace f4m_1425138e0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor_2();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor_2()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1425138e0
 
 // @f4 0x142513970
 // EditorNavMeshBoundsVertex::~EditorNavMeshBoundsVertex

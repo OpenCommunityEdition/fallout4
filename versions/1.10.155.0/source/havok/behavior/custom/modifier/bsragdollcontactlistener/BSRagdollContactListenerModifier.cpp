@@ -1,8 +1,14 @@
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/custom/modifier/bsragdollcontactlistener/bsiragdollcontactlistenermodifiersingleton.h"
 #include "havok/source/behavior/custom/modifier/bsragdollcontactlistener/bsragdollcontactlistenermodifier.h"
+
+hkbNode *BSRagdollContactListenerModifier::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new BSRagdollContactListenerModifier(*this);
+}
 
 void BSRagdollContactListenerModifier::collectBindables(hkbBindableCollector &arHkbBindableCollector) {
     arHkbBindableCollector.collectBindable(this);

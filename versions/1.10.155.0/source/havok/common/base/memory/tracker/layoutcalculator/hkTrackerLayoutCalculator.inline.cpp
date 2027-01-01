@@ -45,6 +45,14 @@ class __declspec(dllexport) hkTrackerLayoutHandler;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkTrackerTypeLayout const * hkPointerMap<hkTrackerTypeTreeNode const *, hkTrackerTypeLayout const *, hkContainerHeapAllocator>::LoadCast<hkTrackerTypeLayout const *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkTrackerTypeTreeNode const *, unsigned __int64, hkContainerHeapAllocator>::LoadCast<unsigned __int64>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkTrackerTypeTreeNode const *, hkTrackerTypeLayout const *, hkContainerHeapAllocator>::StoreCast<hkTrackerTypeLayout const *>(hkTrackerTypeLayout const *);
@@ -83,6 +91,7 @@ template hkStringMap<hkTrackerLayoutHandler *, hkContainerHeapAllocator>::~hkStr
 template hkMemoryTracker::TypeDefinition const *& hkArrayBase<hkMemoryTracker::TypeDefinition const *>::operator[](int);
 template hkTrackerTypeLayout::Member & hkArrayBase<hkTrackerTypeLayout::Member>::operator[](int);
 template hkTrackerTypeLayout::Member const & hkArrayBase<hkTrackerTypeLayout::Member>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkTrackerTypeTreeCache>, hkTrackerTypeTreeCache *>;
 template hkTrackerTypeLayout const * hkPointerMapCast<hkTrackerTypeLayout const *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkTrackerTypeLayout const *, unsigned __int64>::StoreCast(hkTrackerTypeLayout const *);
 template void hkArrayBase<hkTrackerLayoutBlock const *>::_append(hkMemoryAllocator &, hkTrackerLayoutBlock const *const *, int);

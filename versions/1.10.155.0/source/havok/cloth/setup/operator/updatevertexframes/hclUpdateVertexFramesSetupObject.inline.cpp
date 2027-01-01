@@ -1,11 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclUpdateVertexFramesSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclUpdateAllVertexFramesOperator;
 class __declspec(dllexport) hclUpdateSomeVertexFramesOperator;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdateallvertexframesoperator.h"
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdatesomevertexframesoperator.h"
@@ -14,14 +11,13 @@ class __declspec(dllexport) hclUpdateSomeVertexFramesOperator;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/queue/hkqueue.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/queue/hkqueue.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 float (*phkMath_fabs)(const float) = &hkMath::fabs;
@@ -66,4 +62,3 @@ template void hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHe
 template void hkQueue<unsigned int>::releaseMemory();
 template void hkQueue<unsigned int>::setCapacity(int);
 template void hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

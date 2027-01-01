@@ -2,11 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbRadialSelectorGenerator;
 
+#include <xmmintrin.h>
 #include "havok/behavior/utilities/generator/radialselector/hkbradialselectorgenerator.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -14,6 +16,16 @@ class __declspec(dllexport) hkbRadialSelectorGenerator;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::constructWithArray<hkbRadialSelectorGenerator::GeneratorPair>(hkbRadialSelectorGenerator::GeneratorPair *, int, hkbRadialSelectorGenerator::GeneratorPair const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbRadialSelectorGenerator::GeneratorPair>(hkbRadialSelectorGenerator::GeneratorPair *, int, hkTrait::TraitBool<0>);
 template hkArray<hkbRadialSelectorGenerator::GeneratorPair, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -31,7 +43,7 @@ template void hkPadSpu<hkbGeneratorSyncInfo **>::operator=(hkbGeneratorSyncInfo 
 template hkbRadialSelectorGenerator::GeneratorPair & hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::operator[](int);
 template hkbRadialSelectorGenerator::GeneratorPair const & hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::operator[](int) const;
 template hkbGeneratorSyncInfo *& hkFixedArray<hkbGeneratorSyncInfo *>::operator[](int);
-template hkPadSpu<hkbGeneratorSyncInfo **>::operator hkbGeneratorSyncInfo **() const;
+template struct EmitConversion<hkPadSpu<hkbGeneratorSyncInfo **>, hkbGeneratorSyncInfo **>;
 template void hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::_reserve(hkMemoryAllocator &, int);
 template hkbGeneratorSyncInfo ** hkFixedArray<hkbGeneratorSyncInfo *>::begin();

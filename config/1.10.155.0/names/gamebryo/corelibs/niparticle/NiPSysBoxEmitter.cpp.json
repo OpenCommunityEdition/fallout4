@@ -36,10 +36,8 @@
 "??0NiPSysVolumeEmitter@f4m_141c6cd10@@IEAA@PEBDPEAVNiAVObject@1@MMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysVolumeEmitter@@IEAA@PEBDPEAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z",
 "??_7NiPSysBoxEmitter@f4m_141c6cd10@@6B@": "??_7NiPSysBoxEmitter@@6B@",
 "?NiPSysBoxEmitter_ms_RTTI@f4m_142af3060@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysBoxEmitter@@2VNiRTTI@@B",
-"?NiPSysVolumeEmitter_SaveBinary@f4m_141c6cb70@@YAXPEAUNiPSysBoxEmitterStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_142af3060@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3060@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?SaveBinary@f4m_141c6cb70@@YAXPEAUNiPSysBoxEmitterStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysBoxEmitter@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af3060@@YAXXZ": "`dynamic initializer for 'NiPSysBoxEmitter::ms_RTTI''"
 },
 "6": {

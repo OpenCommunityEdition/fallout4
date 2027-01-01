@@ -1,16 +1,11 @@
 {
 "2": {
-"?DAT_142cc0228@f4m_140658ba0@@3PAEA": "??_7SkyObject@@6B@",
 "?DAT_1438cc980@f4m_140658c10@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140658c10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@f4m_140658c10@@YAPEAXPEAXHHE@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Deallocate@f4m_140658d00@@YAXPEA_KPEAXH@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140658c10@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140658d00@@YAXPEA_KPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiNode_ctor@f4m_140658c10@@YAPEAUObject2@1@PEAXH@Z": "??0NiNode@@QEAA@I@Z",
 "?SkyObject_InitSkyObj@f4m_140658c10@@YAXPEAUObject@1@PEAUObject4@1@@Z": "?InitSkyObj@SkyObject@@QEAAXPEAVNiNode@@@Z",
-"?SkyObject_dtor@f4m_140658ba0@@YAX_K@Z": "??1SkyObject@@UEAA@XZ",
-"?SkyObject_scalar_deleting_destructor@SkyObject@f4m_140658d00@@QEAAPEAXI@Z": "??_ESkyObject@@UEAAPEAXI@Z",
 "DAT_142cc0228": "??_7SkyObject@@6B@",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

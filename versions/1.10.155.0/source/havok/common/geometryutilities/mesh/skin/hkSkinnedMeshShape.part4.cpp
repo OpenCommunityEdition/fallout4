@@ -741,24 +741,6 @@ hkObj* target_141f58ff0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141f58ff0
 
-// @f4 0x141f593f0
-// hkSkinnedMeshShape::addBoneSection   hkskinnedmeshshape.h:140
-namespace f4m_141f59400 {
-// Empty stub: returns immediately without touching any state.
-void hkSkinnedMeshShape_addBoneSection() {
-}
-}   // namespace f4m_141f59400
-
-// @f4 0x141f59400
-// hkSkinnedMeshShape::addBoneSet   hkskinnedmeshshape.h:149
-namespace f4m_141f59410 {
-uint16_t& hkSkinnedMeshShape_addBoneSet(void* location, uint16_t& value)
-{
-    value = 0xffff;
-    return value;
-}
-}   // namespace f4m_141f59410
-
 // @f4 0x141f59840
 // hkSkinnedMeshShape::Part::less   hkskinnedmeshshape.h:72
 namespace f4m_141f59850 {

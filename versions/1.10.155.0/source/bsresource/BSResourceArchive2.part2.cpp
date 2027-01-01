@@ -13,36 +13,6 @@
 #include <cstring>
 #include "BSSpinLock.h"
 
-// @f4 0x141b6f380
-// BSResource::RegisterArchiveRegisteredEventSink   bsresourcearchive2.cpp:2394
-namespace f4m_141b6f390 {
-// src: PC_PDB_2019 0x141b6f390
-extern __declspec(thread) int32_t etMemContextS;
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    int32_t saved;
-};
-namespace BSResource { struct ArchiveRegisteredEvent; }
-template <class T> class BSTEventSink;
-template <class T> class BSTEventSource {
-public:
-    void RegisterSink(BSTEventSink<T>* apSink);
-};
-struct ArchiveManager_141b6f390 {
-    uint8_t pad[0x1cc0];
-    BSTEventSource<BSResource::ArchiveRegisteredEvent> source;
-};
-extern ArchiveManager_141b6f390* DAT_145c05fe8;
-namespace BSResource {
-void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* apSink)
-{
-    MemoryContextScope scope(9);
-    DAT_145c05fe8->source.RegisterSink(apSink);
-}
-}
-}   // namespace f4m_141b6f390
-
 // @f4 0x141b6f6b0
 // BSResource::Archive2::Register   bsresourcearchive2.cpp:1113
 namespace f4m_141b6f6c0 {
@@ -3684,85 +3654,6 @@ Cursor *ThreadCursor::GetCursor() {
 } // namespace SDirectory2
 } // namespace BSResource
 }   // namespace f4m_141b78800
-
-// @f4 0x141b78e70
-// BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::InsertSplit   bstbtreefile.h:1857
-namespace f4m_141b78e80 {
-namespace BSResource {
-struct FileID {
-    uint32_t uiFile, uiExt;
-    uint64_t GetFileID() const { return (uint64_t(uiExt) << 32) | uiFile; }
-    void SetFileID(uint64_t value) { uiFile = uint32_t(value); uiExt = uint32_t(value >> 32); }
-};
-struct ID : FileID {
-    uint32_t uiDir;
-    void Set(const ID& id) { uiDir = id.uiDir; SetFileID(id.GetFileID()); }
-};
-}
-
-namespace BSResource { namespace Archive2 { namespace Index {
-struct EntryHeader { ID id; uint32_t flags; };
-class Entry : public EntryHeader {
-public:
-    char Buffer[16];
-    BSFixedString StringName;
-    Entry(const Entry&);
-};
-} } }
-
-namespace BSBTreeFile {
-template<class Entry, class Key, unsigned PageBytes>
-struct PGFSEDL {
-    enum { Half = (PageBytes - sizeof(uint32_t)) / sizeof(Entry) / 2 };
-    struct LeafNode {
-        Entry EntryA[2 * Half];
-        void SetCount(unsigned count) {
-            reinterpret_cast<uint32_t*>(this)[PageBytes / sizeof(uint32_t) - 1] = 0x80000000u | count;
-        }
-    };
-    static void CopyEntries(Entry* dest, const Entry* src, unsigned count) {
-        if (count) {
-            unsigned bytes = count * unsigned(sizeof(Entry));
-            memcpy_s(dest, bytes, src, bytes);
-        }
-    }
-    static void InsertSplit(LeafNode* __restrict dest, LeafNode* __restrict src, const Entry& entry, unsigned pos, Key& split);
-};
-
-typedef BSResource::Archive2::Index::Entry ArchiveEntry;
-// src: PC_PDB_2019 0x141b78e80
-template<>
-void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restrict dest, LeafNode* __restrict src, const ArchiveEntry& entry, unsigned pos, BSResource::ID& split)
-{
-    if (pos < Half) {
-        CopyEntries(dest->EntryA, src->EntryA + Half, Half);
-        const unsigned count = Half - pos;
-        if (count) {
-            size_t bytes = count * unsigned(sizeof(ArchiveEntry));
-            ArchiveEntry* first = src->EntryA + pos;
-            memmove_s(first + 1, bytes, first, bytes);
-        }
-        new (src->EntryA + pos) ArchiveEntry(entry);
-        src->SetCount(Half + 1);
-        dest->SetCount(Half);
-        split.Set(src->EntryA[Half].id);
-    } else {
-        pos -= Half;
-        CopyEntries(dest->EntryA, src->EntryA + Half, pos);
-        new (dest->EntryA + pos) ArchiveEntry(entry);
-        const unsigned count = Half - pos;
-        if (count) {
-            size_t bytes = count * unsigned(sizeof(ArchiveEntry));
-            const ArchiveEntry* first = src->EntryA + (pos + Half);
-            memcpy_s(dest->EntryA + (pos + 1), bytes, first, bytes);
-        }
-        src->SetCount(Half);
-        dest->SetCount(Half + 1);
-        split.Set(src->EntryA[Half - 1].id);
-    }
-}
-}
-}   // namespace f4m_141b78e80
 
 // @f4 0x141b7a0b0
 // BSResource::Archive2::Index::ProcessEvent   bsresourcearchive2.cpp:912

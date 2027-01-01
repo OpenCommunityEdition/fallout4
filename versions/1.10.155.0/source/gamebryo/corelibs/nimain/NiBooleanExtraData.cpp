@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 void NiBooleanExtraData::CopyMembers(NiBooleanExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
@@ -23,6 +24,12 @@ void NiBooleanExtraData::LinkObject(NiStream &kStream) {
 
 bool NiBooleanExtraData::RegisterStreamables(NiStream &kStream) {
     return NiExtraData::RegisterStreamables(kStream);
+}
+
+void NiBooleanExtraData::SaveBinary(NiStream &kStream) {
+    NiExtraData::SaveBinary(kStream);
+    bool bValue = m_bValue;
+    NiStreamSaveBinary(kStream, bValue);
 }
 
 bool NiBooleanExtraData::IsEqual(NiObject *pObject) {

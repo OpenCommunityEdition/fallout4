@@ -4,20 +4,6 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x141d4b930
-// `anonymous namespace'::WaitPresentBarrier   bsd3dresourcecreator.cpp:42
-namespace f4m_141d4b940 {
-extern "C" volatile uint32_t BSGraphics_PresentBarrier;
-extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
-
-// src: reasoned name — waits for the global flag to clear.
-void WaitPresentBarrier_f()
-{
-    while (BSGraphics_PresentBarrier)
-        Sleep(1);
-}
-}   // namespace f4m_141d4b940
-
 // @f4 0x141d4b960
 // EscalateRequest   bsd3dresourcecreator.cpp:1217
 namespace f4m_141d4b970 {

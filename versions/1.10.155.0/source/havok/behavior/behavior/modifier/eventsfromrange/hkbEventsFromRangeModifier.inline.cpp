@@ -14,6 +14,14 @@ class __declspec(dllexport) hkbEventsFromRangeModifier;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkBool>(hkBool *, int, hkTrait::TraitBool<1>);
 template hkArray<hkbEventRangeData, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkbEventRangeData>::hkArrayBase();
@@ -23,6 +31,7 @@ template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr();
 template hkRefPtr<hkbEventRangeDataArray>::~hkRefPtr();
 template hkBool hkEnum<hkbEventRangeData::EventRangeMode, signed char>::operator==(hkbEventRangeData::EventRangeMode) const;
 template hkbEventRangeData & hkArrayBase<hkbEventRangeData>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkbEventRangeDataArray>, hkbEventRangeDataArray *>;
 template hkbEventRangeDataArray * hkRefPtr<hkbEventRangeDataArray>::operator->() const;
 template hkResult hkArrayBase<hkbEventRangeData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBool>::_reserveExactly(hkMemoryAllocator &, int);

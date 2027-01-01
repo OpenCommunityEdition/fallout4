@@ -20,6 +20,8 @@ CELL_LOAD_DATA::CELL_LOAD_DATA(int aiX, int aiY, TESWorldSpace *apWorld, bool ab
 CELL_LOAD_DATA::CELL_LOAD_DATA(TESObjectCELL *apInterior, bool abFull3D) : pWorld(0), pCell(apInterior), iX(0), iY(0), uiState(0),
                                bFull3D(abFull3D), bInterior(true), bPreload(false) {}
 
+CellLoaderTask::~CellLoaderTask() {}
+
 void CellLoaderTask::CancelAuxLoad() {
     if (spAuxLoadTask)
         pIOManager->TryCancelTask(spAuxLoadTask, 0);

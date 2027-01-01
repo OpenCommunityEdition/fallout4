@@ -10,58 +10,6 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
-// @f4 0x14204d5a0
-// BSScaleformRenderer::~BSScaleformRenderer   bsscaleformrenderer_win32.cpp:60
-namespace f4m_14204d5b0 {
-// Forward declarations for callees
-void BSScaleformRenderer_ClearRenderTargets(void* thisptr);  // BSScaleformRenderer::ClearRenderTargets // src: PDB 1.10.155
-void Scaleform_RefCountImpl_Release(void* pObject);  // Scaleform::RefCountImpl::Release // src: PDB 1.10.155
-void BSTEventSource_dtor(void* thisptr);  // BSTEventSource<SFRendererInitializedEvent>::~BSTEventSource // src: PDB 1.10.155
-
-// Scaleform::Ptr<T> is a thin wrapper around T* with a single pointer-sized member pObject
-struct Scaleform_Ptr {
-    void* pObject;
-};
-
-// BSScaleformRenderer layout from PDB 1.10.155
-// Base: BSTEventSource<SFRendererInitializedEvent> (size unknown, ends before 0x58)
-struct BSScaleformRenderer {
-    char _pad[0x58];           // base class BSTEventSource<SFRendererInitializedEvent>
-    Scaleform_Ptr spRenderer;  // offset 0x58 // src: PDB 1.10.155
-    Scaleform_Ptr spRenderConfig; // offset 0x60 // src: PDB 1.10.155
-    Scaleform_Ptr spTextureManager; // offset 0x68 // src: PDB 1.10.155
-};
-
-// BSScaleformRenderer::~BSScaleformRenderer // src: PDB 1.10.155
-void __fastcall BSScaleformRenderer_dtor(BSScaleformRenderer* thisptr) {
-    BSScaleformRenderer_ClearRenderTargets(thisptr);
-
-    void** pRenderConfig = &thisptr->spRenderConfig.pObject;
-    if (*pRenderConfig != nullptr) {
-        Scaleform_RefCountImpl_Release(*pRenderConfig);
-    }
-    *pRenderConfig = nullptr;
-    void** pRenderer = &thisptr->spRenderer.pObject;
-    if (*pRenderer != nullptr) {
-        Scaleform_RefCountImpl_Release(*pRenderer);
-    }
-    *pRenderer = nullptr;
-    void** pTextureManager = &thisptr->spTextureManager.pObject;
-    if (*pTextureManager != nullptr) {
-        Scaleform_RefCountImpl_Release(*pTextureManager);
-    }
-    *pTextureManager = nullptr;
-    if (*pRenderConfig != nullptr) {
-        Scaleform_RefCountImpl_Release(*pRenderConfig);
-    }
-    if (*pRenderer != nullptr) {
-        Scaleform_RefCountImpl_Release(*pRenderer);
-    }
-
-    BSTEventSource_dtor(thisptr);
-}
-}   // namespace f4m_14204d5b0
-
 // @f4 0x14204d900
 // BSScaleformRenderer::BeginScene   bsscaleformrenderer_win32.cpp:114
 namespace f4m_14204d910 {
@@ -832,58 +780,6 @@ RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthSten
 }
 }
 }   // namespace f4m_14204e340
-
-// @f4 0x14204e3f0
-// BSTEventSource<SFRendererInitializedEvent>::~BSTEventSource<SFRendererInitializedEvent>
-namespace f4m_14204e400 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_14204e400
 
 // @f4 0x14204e520
 // Scaleform::Render::D3D1x::HALInitParams::~HALInitParams

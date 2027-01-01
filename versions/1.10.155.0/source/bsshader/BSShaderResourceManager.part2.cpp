@@ -586,37 +586,6 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t arg1, uint64_
 }
 }   // namespace f4m_1428e1510
 
-// @f4 0x1428e1570
-// BSShaderResourceManager::CreateDefaultEffectShaderProperty   bsshaderresourcemanager.cpp:456
-namespace f4m_1428e1580 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
-extern "C" void* BSEffectShaderProperty_ctor(void* self);
-extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, uint8_t value);
-
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(void* self, uint8_t a, uint8_t b)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* mem = MemoryManager_Allocate(&DAT_1438cc980, 0x88, false, false);
-    void* obj;
-    if (mem != nullptr) {
-        obj = BSEffectShaderProperty_ctor(mem);
-    } else {
-        obj = nullptr;
-    }
-    BSShaderProperty_SetFlag(obj, 0x1f, 1);
-    BSShaderProperty_SetFlag(obj, 0x20, 1);
-    BSShaderProperty_SetFlag(obj, 0x25, a);
-    BSShaderProperty_SetFlag(obj, 1, b);
-    return obj;
-}
-}   // namespace f4m_1428e1580
-
 // @f4 0x1428e1630
 // BSShaderResourceManager::CreateMeshLODTriShape   bsshaderresourcemanager.cpp:466
 namespace f4m_1428e1640 {

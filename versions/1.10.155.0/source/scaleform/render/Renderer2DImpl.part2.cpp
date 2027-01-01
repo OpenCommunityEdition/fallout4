@@ -634,65 +634,6 @@ namespace Scaleform
 }   // namespace f4m_1423240c0
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142324290
-// Scaleform::Render::TreeCacheRoot::~TreeCacheRoot   render_treecachenode.h:503
-namespace f4m_1423242a0 {
-struct Heap;
-struct HeapMethods { void* operations[12]; void (*free)(Heap*, void*); };
-struct Heap { HeapMethods* methods; };
-extern Heap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform { namespace Render {
-
-class TreeCacheNode;
-template<class T> struct ListNode {
-    T* previous;
-    T* next;
-    void Unlink() {
-        previous->next = next;
-        next->previous = previous;
-        next = previous = reinterpret_cast<T*>(-1);
-    }
-};
-struct CacheDispatch {};
-extern const CacheDispatch DAT_142eead70;
-struct CacheObject { const CacheDispatch* dispatch; };
-class TreeCacheNode : public CacheObject, public ListNode<TreeCacheNode> {};
-namespace Render_TreeCacheContainer_dtor {
-class TreeCacheContainer : public TreeCacheNode {
-public:
-    ~TreeCacheContainer();
-    char containerState[0xb0];
-};
-}
-using Render_TreeCacheContainer_dtor::TreeCacheContainer;
-struct UpdateArray {
-    void* data;
-    size_t size;
-    char arrayState[0x10];
-    void* local[8];
-    ~UpdateArray() {
-        if (data != local)
-            Scaleform_Memory_pGlobalHeap->methods->free(Scaleform_Memory_pGlobalHeap, data);
-    }
-};
-class TreeCacheRoot : public TreeCacheContainer {
-public:
-    ~TreeCacheRoot();
-    UpdateArray updates;
-};
-
-// src: PC_PDB_2019 0x1423242a0
-TreeCacheRoot::~TreeCacheRoot() {
-    dispatch = &DAT_142eead70;
-    if (previous) {
-        Unlink();
-        previous = next = 0;
-    }
-}
-}}
-}   // namespace f4m_1423242a0
-
 // @f4 0x142324bc0
 // Scaleform::Render::Renderer2DImpl::EntryChanges   renderer2dimpl.cpp:239
 namespace f4m_142324bd0 {

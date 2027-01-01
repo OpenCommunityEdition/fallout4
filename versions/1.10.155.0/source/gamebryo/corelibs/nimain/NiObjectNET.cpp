@@ -8,10 +8,15 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiObjectNET::NiObjectNET() {
     m_spControllers = 0;
     pExtra = 0;
+}
+
+NiObjectNET::~NiObjectNET() {
+    RemoveAllExtraData();
 }
 
 void NiObjectNET::ProcessClone(NiCloningProcess &kCloning) {
@@ -99,6 +104,28 @@ void NiObjectNET::LinkObject(NiStream &kStream) {
     }
     NiObject *pObjectFromLinkID = kStream.GetObjectFromLinkID();
     m_spControllers = static_cast<NiTimeController *>(pObjectFromLinkID);
+}
+
+void NiObjectNET::SaveBinary(NiStream &kStream) {
+    NiObject::SaveBinary(kStream);
+    kStream.SaveFixedString(m_kName);
+    if (pExtra) {
+        pExtra->SaveBinary(kStream);
+    } else {
+        int iValue = 0;
+        NiStreamSaveBinary(kStream, iValue);
+    }
+    NiTimeController *pControllers = m_spControllers;
+    if (m_spControllers) {
+        NiTimeController *pControllers2 = m_spControllers;
+        do {
+            if (pControllers2->IsStreamable())
+                break;
+            pControllers2 = pControllers2->GetNext();
+        } while (pControllers2);
+        pControllers = pControllers2;
+    }
+    kStream.SaveLinkID(pControllers);
 }
 
 void NiObjectNET::PostLinkObject(NiStream &kStream) {

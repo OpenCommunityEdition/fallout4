@@ -285,47 +285,6 @@ int ReadU30(const T* data, TCodeOffset& cp)
 template int Scaleform::GFx::AS3::Abc::ReadU30<unsigned char>(const unsigned char*, TCodeOffset&);
 }   // namespace f4m_1421a88e0
 
-// @f4 0x1421a8a20
-// Scaleform::GFx::AS3::Abc::MethodBodyInfo::MethodBodyInfo   as3_abc.cpp:598
-namespace f4m_1421a8a30 {
-struct Object;
-
-struct Object
-{
-    void* m0;
-    void* m8;
-    void* m10;
-    __int64 m18;
-    __int64 m20;
-    unsigned int m28;
-    uint8_t pad2c[0x4];
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
-    void* m50;
-};
-
-extern unsigned char DAT_142ec3d20[];
-extern unsigned char Abc_StringView_Empty[];
-
-Object* Abc_MethodBodyInfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    (&apArg1->m18)[0] = -1;
-    apArg1->m20 = -1;
-    apArg1->m28 = 0xffffffff;
-    (&apArg1->m30)[0] = DAT_142ec3d20;
-    (&apArg1->m38)[0] = Abc_StringView_Empty;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421a8a30
-
 // @f4 0x1421a8ba0
 // Scaleform::GFx::AS3::Abc::MethodBodyTable::~MethodBodyTable   as3_abc.cpp:660
 namespace f4m_1421a8bb0 {

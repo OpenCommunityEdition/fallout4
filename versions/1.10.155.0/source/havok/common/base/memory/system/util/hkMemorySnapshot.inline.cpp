@@ -11,6 +11,14 @@
 #include "havok/source/common/base/memory/system/util/hkmemorysnapshot.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkMemorySnapshot::Allocation>(hkMemorySnapshot::Allocation *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMemorySnapshot::Provider>(hkMemorySnapshot::Provider *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkMemorySnapshot::Allocation>(hkMemorySnapshot::Allocation *, int, hkMemorySnapshot::Allocation const *, hkTrait::TraitBool<0>);
@@ -28,6 +36,7 @@ template hkArrayBase<hkMemorySnapshot::Provider>::~hkArrayBase();
 template hkMemorySnapshot::Allocation & hkArrayBase<hkMemorySnapshot::Allocation>::operator[](int);
 template hkMemorySnapshot::Provider & hkArrayBase<hkMemorySnapshot::Provider>::operator[](int);
 template hkMemorySnapshot::Provider const & hkArrayBase<hkMemorySnapshot::Provider>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkMemorySnapshot::StatusBits, signed char>, hkMemorySnapshot::StatusBits>;
 template void hkArrayBase<hkMemorySnapshot::Allocation>::_append(hkMemoryAllocator &, hkMemorySnapshot::Allocation const *, int);
 template void hkArrayBase<hkMemorySnapshot::Allocation>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMemorySnapshot::Provider>::_clearAndDeallocate(hkMemoryAllocator &);

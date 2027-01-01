@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace bnet { class __declspec(dllexport) BNetErrorResult; }
 namespace BSPlatform { class __declspec(dllexport) BSBizIntEventManager; }
+namespace BSPlatform { struct __declspec(dllexport) BSErrorLogInfo; }
 namespace bnet { class __declspec(dllexport) BaseCallback; }
 namespace bnet { class __declspec(dllexport) HttpResponseInfo; }
 namespace bnet { class __declspec(dllexport) Product; }
@@ -34,6 +35,7 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include "bsplatform/bsbethesdaplatform.local.h"
 #include "bsplatform/bsbizinthelpers.h"
 #include "bsplatform/bsbnetenvironment.h"
+#include "bsplatform/bsbnetlogger.h"
 #include "bsplatform/bsentitlement.h"
 #include "bsplatform/bslegaldocument.h"
 #include "bsplatform/bsplatformdefs.h"

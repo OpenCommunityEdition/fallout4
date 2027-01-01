@@ -93,7 +93,6 @@
 "7": {
 "??1MovementPathManagerAgentAvoidBox@f4m_14254b2c0@@QEAA@XZ": "??1MovementPathManagerAgentAvoidBox@@UEAA@XZ",
 "??RIsTeleportDoorOnPath@?A0x@f4m_14254cc90@@UEAA?AW4ForEachResult@BSContainer@2@AEBVBSPathingNode@2@MM@Z": "??RIsTeleportDoorOnPath@?A0x1119ddff@@UEAA?AW4ForEachResult@BSContainer@@AEBVBSPathingNode@@MM@Z",
-"?BSPathingLocation_ctor@f4m_14254c940@@YAXPEAX@Z": "??0BSPathingLocation@@QEAA@XZ",
 "?BSPathingLocation_dtor@f4m_14254b2c0@@YAPEAXPEAX@Z": "??1BSPathingLocation@@QEAA@XZ",
 "?BSPathingSolution_dtor@f4m_14254b2c0@@YAPEAXPEAX@Z": "??1BSPathingSolution@@QEAA@XZ",
 "?BSPathingStreamWrite_Write@f4m_14254c700@@YA_NAEAVSaveStream@1@AEBQEAVSavedObject@1@@Z": "??$Write@V?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@BSPathingStreamWrite@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
@@ -133,7 +132,6 @@
 "?MemoryManager_UpdateInitState@f4m_14254cf00@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14254cfc0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MovementAvoidBoxQuery_Read@f4m_14254b900@@YAXPEAXPEAVAvoidBoxLoadStream@1@@Z": "?Read@MovementAvoidBoxQuery@@QEAAXAEAVBSPathingStreamRead@@@Z",
-"?MovementAvoidBoxQuery_ctor@f4m_14254c940@@YAPEAUAxisBounds@1@PEAU21@@Z": "??0MovementAvoidBoxQuery@@QEAA@XZ",
 "?MovementAvoidBoxResultSignal_TryGet@f4m_14254d460@@YA_NPEAUSourceSlot@1@PEAUSlot@1@@Z": "?TryGet@MovementAvoidBoxResultSignal@@QEAA_NAEAVResult@1@@Z",
 "?MovementMessageActivateDoor_ctor@f4m_14254c400@@YAPEAUMovementMessageActivateDoor@1@PEAXPEAU?$BSTSmartPointer@UBSPathingDoor@f4m_14254c400@@@1@@Z": "??0MovementMessageActivateDoor@@QEAA@AEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?MovementPathManagerAgentAvoidBox_Activate@f4m_14254b3f0@@YAXPEAUObject_14254b3f0@1@@Z": "?Activate@MovementPathManagerAgentAvoidBox@@UEAAXXZ",

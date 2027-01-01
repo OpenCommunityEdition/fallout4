@@ -3,6 +3,7 @@
 #include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -13,6 +14,7 @@
 #include "shared/tesforms/gameplay/tesglobal.h"
 
 extern MEM_CONTEXT etMemContextS;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelBase", 0.0f);
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelMult("fEpicLootMinPCLevelMult", 0.5f);
@@ -31,6 +33,11 @@ namespace {
 SettingT<INISettingCollection> bShowLLRandomRolls("bShowLLRandomRolls:Debug", false);
 
 }  // namespace
+
+LEVELED_OBJECT::~LEVELED_OBJECT() {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    delete pItemExtra;
+}
 
 TESLeveledList::TESLeveledList() : pLeveledListA(0), ucScriptListCount(0), ucBaseListCount(0), cChanceNone(0), cLLFlags(0),
     cMaxUseAllCount(0) {
@@ -112,6 +119,12 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm *apOwner, unsigned shor
 void TESLeveledList::MultiplyCounts(BSScrapArray<CALCED_OBJECT> &arCont, int aiCount) {
     for (unsigned int i = 0; i < arCont.QSize(); ++i)
         arCont[i].iCount *= aiCount;
+}
+
+void TESLeveledList::CombineCalcedObjects(BSScrapArray<CALCED_OBJECT> &arCont, const BSScrapArray<CALCED_OBJECT> &arInCont) {
+    for (unsigned int i = 0; i < arInCont.QSize(); ++i)
+        AddCalcedObject(arCont, arInCont[i].pObject, arInCont[i].iCount, &arInCont[i].ItemExtra, &arInCont[i].InstanceFilter,
+            arInCont[i].pOverrideName);
 }
 
 void TESLeveledList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {

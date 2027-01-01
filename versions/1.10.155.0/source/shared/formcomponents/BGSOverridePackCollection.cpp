@@ -21,14 +21,14 @@ void BGSOverridePackCollection::InitializeDataComponent() {
 void BGSOverridePackCollection::ClearDataComponent() {}
 
 void BGSOverridePackCollection::CopyComponent(BaseFormComponent *apCopyFC) {
-    BGSOverridePackCollection *pcopy = dynamic_cast<BGSOverridePackCollection *>(apCopyFC);
-    if (pcopy) {
-        pSpectatorOverRidePackList = pcopy->pSpectatorOverRidePackList;
-        pObserveCorpseOverRidePackList = pcopy->pObserveCorpseOverRidePackList;
-        pGuardWarnOverRidePackList = pcopy->pGuardWarnOverRidePackList;
-        pEnterCombatOverRidePackList = pcopy->pEnterCombatOverRidePackList;
-        pFollowerCommandPackList = pcopy->pFollowerCommandPackList;
-        pElevatorOverRidePackList = pcopy->pElevatorOverRidePackList;
+    BGSOverridePackCollection *pOverridePackCollection = dynamic_cast<BGSOverridePackCollection *>(apCopyFC);
+    if (pOverridePackCollection) {
+        pSpectatorOverRidePackList = pOverridePackCollection->pSpectatorOverRidePackList;
+        pObserveCorpseOverRidePackList = pOverridePackCollection->pObserveCorpseOverRidePackList;
+        pGuardWarnOverRidePackList = pOverridePackCollection->pGuardWarnOverRidePackList;
+        pEnterCombatOverRidePackList = pOverridePackCollection->pEnterCombatOverRidePackList;
+        pFollowerCommandPackList = pOverridePackCollection->pFollowerCommandPackList;
+        pElevatorOverRidePackList = pOverridePackCollection->pElevatorOverRidePackList;
     }
 }
 

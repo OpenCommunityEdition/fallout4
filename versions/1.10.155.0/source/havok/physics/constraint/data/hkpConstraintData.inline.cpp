@@ -31,8 +31,18 @@ struct __declspec(dllexport) hkpSetupStabilizationAtom;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath__max2_int)(int, int) = &hkMath::_max2<int>;
 template hkpConstraintAtom const * hkAddByteOffsetConst<hkpConstraintAtom const>(hkpConstraintAtom const *, __int64);
+template struct EmitConversion<hkEnum<hkpConstraintAtom::AtomType, unsigned short>, hkpConstraintAtom::AtomType>;

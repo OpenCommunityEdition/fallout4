@@ -1,12 +1,15 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/teseffectshader.h"
 
 extern const float NI_TWO_PI;
 
 SettingT<GameSettingCollection> fEffectShaderFillEdgeMinFadeRate("fEffectShaderFillEdgeMinFadeRate", 0.05f);
+
+TESEffectShader::~TESEffectShader() {}
 
 EffectShaderData *TESEffectShader::GetData() {
     return &Data;

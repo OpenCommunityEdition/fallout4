@@ -12,51 +12,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141c0c080
-// NiControllerManager::CreateClone   nicontrollermanager.cpp:874
-namespace f4m_141c0c090 {
-// The per-thread scratch flag at TLS offset 0x9c0.  src: reasoned name (TLS family)
-extern "C" __declspec(thread) int32_t etMemContextS;
-
-extern "C" char DAT_1438cc980[];
-extern "C" int32_t DAT_1438cce00;
-
-// Finishes the manager's one-time initialisation.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
-// Constructs the controller manager in the given storage and returns it.  src: RTTI
-// (the constructor stores ??_7NiControllerManager@@6B@)
-extern "C" void* NiControllerManager_ctor(void* memory);
-
-// Binds the new manager to the owner.  src: traced callee
-extern "C" void NiControllerManager_CopyMembers(void* self, void* manager, void* arg);
-
-// Holds the thread flag while the manager is built.  src: reasoned name
-struct ThreadFlagGuard {
-    int32_t saved;
-};
-
-// Creates a controller manager under the thread's busy flag and hands it to the
-// owner.  src: reasoned name
-void* NiControllerManager_CreateClone(void* self, void* arg)
-{
-    ThreadFlagGuard guard;
-    guard.saved = etMemContextS;
-    etMemContextS = 0x74;
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-    void* memory = reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Allocate(0xc8, 0, false);
-    void* manager = memory ? NiControllerManager_ctor(memory) : NULL;
-
-    NiControllerManager_CopyMembers(self, manager, arg);
-
-    etMemContextS = guard.saved;
-    return manager;
-}
-}   // namespace f4m_141c0c090
-
 // @f4 0x141c0c140
 // NiControllerManager::CopyMembers   nicontrollermanager.cpp:878
 namespace f4m_141c0c150 {
@@ -412,52 +367,6 @@ void NiControllerManager::NiControllerManager_SaveBinary(NiStream& stream)
     stream.SaveLinkID(objectPalette);
 }
 }   // namespace f4m_141c0c590
-
-// @f4 0x141c0c850
-// NiControllerManager::CreateObject   nicontrollermanager.cpp:1003
-namespace f4m_141c0c860 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* NiControllerManager_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_141c0c860 {
-    uint32_t prev;
-
-    AutoTag_141c0c860(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_141c0c860()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_141c0c860()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0xc8-byte object under TLS tag 0x74.
-// src: reasoned name
-void* AllocWithTag_141c0c860()
-{
-    AutoTag_141c0c860 guard(0x74);
-    void* obj = MemoryManager_Allocate(GetMemMgr_141c0c860(), 0xc8, 0, false);
-    if (obj) {
-        return NiControllerManager_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_141c0c860
 
 // @f4 0x141c0cc30
 // NiControllerManager::Update   nicontrollermanager.cpp:71

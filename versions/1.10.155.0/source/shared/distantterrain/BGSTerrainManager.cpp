@@ -16,6 +16,9 @@
 #include "shared/fileio/tes.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
+
+extern TES *tes;
 
 SettingT<INISettingCollection> bUseNewTerrainSystem("bUseNewTerrainSystem:TerrainManager", true);
 SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainManager", false);
@@ -86,6 +89,11 @@ BGSTerrainNode *BGSTerrainManager::GetNodeForPoint(const NiPoint3 &aPoint, const
     return 0;
 }
 
+bool BGSTerrainManager::GetCurrentWorldHasLOD() {
+    TESWorldSpace *pWorldSpace = tes->GetWorldSpace();
+    return pWorldSpace && pWorldSpace->GetTerrainManager(false) && pWorldSpace->GetTerrainManager(false)->bHasLOD;
+}
+
 BGSDistantTreeBlock *BGSTerrainManager::GetTreeBlockForPoint(const NiPoint3 &aPoint) {
     BGSTerrainNode *pTerrainNode = pRootNode;
     if (pTerrainNode)
@@ -115,6 +123,19 @@ void BGSTerrainManager::RunUpdate_CellGridShift(BGSTerrainNode *apNode, const Ni
 
 void BGSTerrainManager::UpdateTreeLOD(TESObjectREFR *apTreeRef) {
     UpdateTreeLOD(apTreeRef->GetParentCell());
+}
+
+void BGSTerrainManager::LoadMap() {
+    BGSTerrainNode::RefreshSettings();
+    BGSTerrainChunk::AllocateStaticData();
+    if (pRootNode)
+        pRootNode->LoadMapData();
+}
+
+void BGSTerrainManager::RestoreCullState() {
+    ActiveCullState = SavedCullState;
+    SetupActiveCullState();
+    bCullActive = false;
 }
 
 unsigned char *BGSTerrainManager::AllotChildNodes() {

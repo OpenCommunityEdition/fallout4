@@ -4,64 +4,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x140254000
-// hknpWorld::getCollisionFilter   hknpworld.inl:189
-namespace f4m_140254010 {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_pad_0000[8];
-};
-
-namespace
-{
-class ReadAccess
-{
-public:
-    ReadAccess(hknpThreadSafetyCheck& rCheck) : m_rCheck(rCheck) { m_rCheck.acquireReadAccess(); }
-    ~ReadAccess() { m_rCheck.releaseReadAccess(); }
-
-private:
-    hknpThreadSafetyCheck& m_rCheck;
-};
-}
-
-class hknpCollisionFilter
-{
-public:
-    unsigned char m_pad_0000[24];
-};
-
-class hknpModifierManager
-{
-public:
-    unsigned char m_pad_0000[0x5E8];                        // +0x000
-    hknpCollisionFilter* m_collisionFilter;                 // +0x5E8
-};
-
-class hknpWorld
-{
-public:
-    hknpCollisionFilter const* getCollisionFilter() const;
-
-    unsigned char m_pad_0000[0x150];                        // +0x000
-    hknpModifierManager* m_modifierManager;                 // +0x150
-    unsigned char m_pad_0158[0x690 - 0x158];                // +0x158
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;      // +0x690
-};
-
-// src: PC_PDB_2019 0x140254010
-hknpCollisionFilter const* hknpWorld::getCollisionFilter() const
-{
-    ReadAccess kAccess(m_threadSafetyCheck);
-
-    return m_modifierManager->m_collisionFilter;
-}
-}   // namespace f4m_140254010
-
 // @f4 0x1402541f0
 // hknpConvexPolytopeShape::getFaceInfo   hknpconvexpolytopeshape.inl:69
 namespace f4m_140254200 {
@@ -149,48 +91,6 @@ void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_2(void** table,
 }
 }   // namespace f4m_140254250
 
-// @f4 0x140254260
-// hknpClosestPointsQueryResult::getHitBodyId   hknpcollisionresult.inl:268
-namespace f4m_140254270 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    int m40; // +0x40
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-
-Object2* hknpClosestPointsQueryResult_getHitBodyId(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = apArg1->m40;
-    return apArg2;
-}
-}   // namespace f4m_140254270
-
-// @f4 0x140254270
-// hknpShapeCastQueryResult::getHitShapeKey   hknpcollisionresult.inl:198
-namespace f4m_140254280 {
-// src: PC_PDB_2019 0x140254280  hknpShapeCastQueryResult::getHitShapeKey
-struct hknpShapeCastQueryResult
-{
-    uint8_t pad0[0x48];      // 0x00
-    unsigned int hitShapeKey; // 0x48
-    unsigned int getHitShapeKey() const;
-};
-
-unsigned int hknpShapeCastQueryResult::getHitShapeKey() const
-{
-    return hitShapeKey;
-}
-}   // namespace f4m_140254280
-
 // @f4 0x140254280
 // hknpFlippedShapeCastQueryCollector::getHits   hknpflippedshapecastquerycollector.inl:34
 namespace f4m_140254290 {
@@ -220,51 +120,6 @@ void hknpFlippedShapeCastQueryCollector_getHits(Object* apArg1)
     apArg1->m30->vf6();
 }
 }   // namespace f4m_140254290
-
-// @f4 0x140254290
-// hkTransformf::getIdentity   hktransformf.inl:118
-namespace f4m_1402542a0 {
-extern unsigned char DAT_143828620[];
-
-void* hkTransformf_getIdentity()
-{
-    return DAT_143828620;
-}
-}   // namespace f4m_1402542a0
-
-// @f4 0x1402542a0
-// hkMonitorStream::getInstancePtr   hkmonitorstream.h:60
-namespace f4m_1402542b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-extern unsigned long hkMonitorStream_m_instance;  // TLS slot of the per-thread monitor stream
-
-class hkMonitorStream
-{
-public:
-	static hkMonitorStream* getInstancePtr();
-};
-
-// src: PC_PDB_2019 0x1402542b0
-hkMonitorStream* hkMonitorStream::getInstancePtr()
-{
-	return static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
-}
-}   // namespace f4m_1402542b0
-
-// @f4 0x1402542b0
-// hknpLodShape::getLodSubShape   hknplodshape.inl:54
-namespace f4m_1402542c0 {
-struct Table_1402542c0
-{
-    uint8_t unk00[0xa8];       
-    void* entries[1];          
-};
-
-void* hknpLodShape_getLodSubShape(Table_1402542c0* table, int index)
-{
-    return table->entries[index];
-}
-}   // namespace f4m_1402542c0
 
 // @f4 0x1402542c0
 // hknpMaskedShape::getMask   hknpmaskedshape.h:37
@@ -309,23 +164,6 @@ void hknpFlippedShapeCastQueryCollector_getNumHits(Object* apArg1)
 }
 }   // namespace f4m_1402542e0
 
-// @f4 0x1402542e0
-// hknpConvexPolytopeShape::getNumberOfFaces   hknpconvexpolytopeshape.h:77
-namespace f4m_1402542f0 {
-// hknpConvexPolytopeShape, virtual function slot 12.
-// Stand-in declaration: only the word field this accessor reads is needed.
-struct hknpConvexPolytopeShape
-{
-    uint8_t  m_reserved[0x44]; // bytes preceding the queried field
-    uint16_t m_index;          // word at offset 0x44
-};
-
-uint16_t hknpConvexPolytopeShape_getNumberOfFaces(const hknpConvexPolytopeShape *shape)
-{
-    return shape->m_index;
-}
-}   // namespace f4m_1402542f0
-
 // @f4 0x1402542f0
 // hknpScaledConvexShapeBase::getScale   hknpscaledconvexshape.inl:51
 namespace f4m_140254300 {
@@ -341,25 +179,6 @@ class hkVector4f const & hknpScaledConvexShapeBase::getScale() const
     return *reinterpret_cast<class hkVector4f const*>(reinterpret_cast<const char*>(this) + 0x40);
 }
 }   // namespace f4m_140254300
-
-// @f4 0x140254300
-// hkVector4f::getSimdAt   hkvector4f.inl:893
-namespace f4m_140254310 {
-extern const float hkVector4fComparison_maskToComparison_f[];
-
-__m128* hkVector4f_getSimdAt(const __m128* values, __m128* dest, uint32_t index)
-{
-    int bit = 1 << index;
-    __m128 mask = _mm_load_ps(&hkVector4fComparison_maskToComparison_f[bit * 4]);
-    __m128 result = _mm_and_ps(mask, *values);
-    __m128 shifted = _mm_shuffle_ps(result, result, 0x4e);
-    result = _mm_or_ps(shifted, result);
-    shifted = _mm_shuffle_ps(result, result, 0xb1);
-    result = _mm_or_ps(shifted, result);
-    *dest = result;
-    return dest;
-}
-}   // namespace f4m_140254310
 
 // @f4 0x140254410
 // hknpFlippedShapeCastQueryCollector::hasHit   hknpflippedshapecastquerycollector.inl:24
@@ -668,130 +487,3 @@ int Workshop_hknpWorkshopCastCollector_reset(Object* apArg1)
     return 0xffff;
 }
 }   // namespace f4m_140254790
-
-// @f4 0x1402547f0
-// hknpLodShape::resolveLod   hknplodshape.inl:43
-namespace f4m_140254800 {
-class hknpShape;
-
-extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];
-
-namespace hkMath
-{
-template <typename T>
-inline T min2(T a, T b)
-{
-    return a < b ? a : b;
-}
-}
-
-struct hknpShapeKeyPath
-{
-    uint32_t m_key;
-    int m_size;
-
-    void appendSubKey(uint32_t subKey, int subKeySize)
-    {
-        int oldSize = m_size;
-        int newSize = subKeySize + oldSize;
-        uint32_t keyBits = ((subKey + 1) << (uint8_t)(32 - newSize)) - 1;
-        m_key = keyBits | (hknpShapeKeyPath_usedBitsMaskTable[oldSize] & m_key);
-        m_size = newSize;
-    }
-};
-
-struct hknpShapeQueryInfo
-{
-    const void* m_body;
-    const hknpShape* m_rootShape;
-    const hknpShape* m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-};
-
-class hknpShape
-{
-public:
-    void* m_vtable;
-    uint32_t m_memSizeAndRefCount;
-    uint32_t m_padding0C;
-    uint16_t m_flags;
-    uint8_t m_numShapeKeyBits;
-    uint8_t m_dispatchType;
-};
-
-class hknpCompositeShape : public hknpShape
-{
-public:
-    uint8_t m_compositeData[0x48];
-};
-
-class hknpLodShape : public hknpCompositeShape
-{
-public:
-    struct LevelOfDetailInfo
-    {
-        float m_maxDistance;
-        float m_maxShrink;
-    };
-
-    int m_numLevelsOfDetail;
-    LevelOfDetailInfo m_infos[8];
-    uint32_t m_padding0A4;
-    const hknpShape* m_shapes[8];
-
-    const hknpShape* resolveLod(int levelOfDetail, hknpShapeQueryInfo* queryInfo) const;
-};
-
-// src: PC_PDB_2019 0x140254800
-const hknpShape* hknpLodShape::resolveLod(int levelOfDetail, hknpShapeQueryInfo* queryInfo) const
-{
-    int numLods = m_numLevelsOfDetail;
-    int numBits = m_numShapeKeyBits;
-    int lod = hkMath::min2(levelOfDetail, numLods - 1);
-    queryInfo->m_shapeKeyPath.appendSubKey(lod, numBits);
-    return m_shapes[lod];
-}
-}   // namespace f4m_140254800
-
-// @f4 0x1402548a0
-// hkRefPtr<hknpPhysicsSystemData>::setAndDontIncrementRefCount   hkrefptr.inl:139
-namespace f4m_1402548b0 {
-// Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
-// while the object is counted.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void DeleteThis();
-
-    union
-    {
-        long refCountAndFlags;  // 08
-        struct
-        {
-            uint16_t refCount;  // 08
-            uint16_t flags;     // 0A
-        };
-    };
-};
-
-void hkRefPtr_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
-{
-    RefCountedObject* old = *slot;
-    if (old && old != object && old->flags != 0)
-    {
-        long expected;
-        long desired;
-        do
-        {
-            expected = old->refCountAndFlags;
-            desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
-        if ((uint16_t)desired == 0)
-            old->DeleteThis();
-    }
-    *slot = object;
-}
-}   // namespace f4m_1402548b0

@@ -116,40 +116,6 @@ bool MeshCache::Initialize(ID3D11Device* pdevice,
 } } }
 }   // namespace f4m_142338910
 
-// @f4 0x142338ab0
-// Scaleform::Render::D3D1x::MeshBuffer::Lock   d3d1x_meshcache.h:145
-namespace f4m_142338ac0 {
-struct ChainHandler_142338ac0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual bool unk10(void* ctx);
-};
-
-struct ChainNode_142338ac0 {
-    char unk00[0x28];
-    void* target;
-    char unk30[0x08];
-    ChainNode_142338ac0* next;
-};
-
-struct ChainHead_142338ac0 {
-    ChainNode_142338ac0* head;
-};
-
-void* D3D1x_MeshBuffer_Lock(ChainNode_142338ac0* owner, ChainHead_142338ac0* list, void* ctx)
-{
-    if (owner->target == 0) {
-        ChainHandler_142338ac0* handler = (ChainHandler_142338ac0*)owner;
-        if (!handler->unk10(ctx)) {
-            return 0;
-        }
-        owner->next = list->head;
-        list->head = owner;
-    }
-    return owner->target;
-}
-}   // namespace f4m_142338ac0
-
 // @f4 0x142338b00
 // Scaleform::Render::D3D1x::MeshCache::LockBuffers   d3d1x_meshcache.cpp:353
 namespace f4m_142338b10 {

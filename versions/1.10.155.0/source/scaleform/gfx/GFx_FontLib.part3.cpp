@@ -156,26 +156,6 @@ void GFx_FontLibImpl_dtor(Object* apArg1)
 }
 }   // namespace f4m_1422e87e0
 
-// @f4 0x1422e8850
-// Scaleform::GFx::FontLib::FontResult::~FontResult   gfx_fontlib.cpp:108
-namespace f4m_1422e8860 {
-void GFx_Resource_Release(void* ptr);
-
-struct Object_1422e8860
-{
-    void* first;   
-    void* second;  
-};
-
-void FontLib_FontResult_dtor(Object_1422e8860* self)
-{
-    if (self->first)
-        GFx_Resource_Release(self->first);
-    if (self->second)
-        GFx_Resource_Release(self->second);
-}
-}   // namespace f4m_1422e8860
-
 // @f4 0x1422e8a10
 // Scaleform::GFx::FontLib::`scalar deleting destructor'
 namespace f4m_1422e8a20 {
@@ -417,52 +397,6 @@ void GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* a1)
     }
 }
 }   // namespace f4m_1422e97d0
-
-// @f4 0x1422e9880
-// Scaleform::GFx::FontLib::FontResult::SetResult   gfx_fontlib.cpp:92
-namespace f4m_1422e9890 {
-namespace Scaleform { namespace GFx {
-
-class Resource
-{
-public:
-    void AddRef() throw();
-    void Release() throw();
-};
-
-class MovieDef : public Resource {};
-class FontResource : public Resource {};
-
-class FontLib
-{
-public:
-    class FontResult
-    {
-    public:
-        void SetResult(MovieDef* pmovieDef, FontResource* pfont);
-
-        MovieDef* pMovieDef;            // 0x00
-        FontResource* pFontResource;    // 0x08
-    };
-};
-
-// src: PC_PDB_2019 0x1422e9890
-void FontLib::FontResult::SetResult(MovieDef* pmovieDef, FontResource* pfont)
-{
-    if (pmovieDef)
-        pmovieDef->AddRef();
-    if (pfont)
-        pfont->AddRef();
-    if (pMovieDef)
-        pMovieDef->Release();
-    if (pFontResource)
-        pFontResource->Release();
-    pMovieDef = pmovieDef;
-    pFontResource = pfont;
-}
-
-} }
-}   // namespace f4m_1422e9890
 
 // @f4 0x142b24390
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_hash.h:518

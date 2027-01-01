@@ -36,20 +36,6 @@ bool BSGameSound_OpenResult(Object* object, bool enable)
 }
 }   // namespace f4m_141aeeaf0
 
-// @f4 0x141aeeb20
-// BSGameSound::CalcEffectiveVolumeAmplitude   bsgamesound.cpp:290
-namespace f4m_141aeeb30 {
-extern "C" float __cdecl powf(float base, float exponent);
-
-short BSGameSound_CalcEffectiveVolumeMillibels(void* object);
-
-// src: reasoned; 10 to the power of BSGameSound_CalcEffectiveVolumeMillibels's millibel value / 2000 (a linear gain). Name unknown.
-float BSGameSound_CalcEffectiveVolumeAmplitude(void* object)
-{
-    return powf(10.0f, (float)BSGameSound_CalcEffectiveVolumeMillibels(object) * 0.0005f);
-}
-}   // namespace f4m_141aeeb30
-
 // @f4 0x141aeeb60
 // BSGameSound::CalcEffectiveVolumeMillibels   bsgamesound.cpp:297
 namespace f4m_141aeeb70 {
@@ -268,16 +254,6 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     return result;
 }
 }   // namespace f4m_141aeefa0
-
-// @f4 0x141aef020
-// BSGameSound::OutputModelChangedImpl   bsgamesound.cpp:413
-namespace f4m_141aef030 {
-class BSGameSound;
-
-void BSGameSound_OutputModelChangedImpl(BSGameSound*)
-{
-}
-}   // namespace f4m_141aef030
 
 // @f4 0x141aef090
 // BSGameSound::BSGameSound   bsgamesound.cpp:48
@@ -558,41 +534,6 @@ void BSGameSound::BSGameSound_Copy(BSGameSound& source)
 }
 }   // namespace f4m_141aef350
 
-// @f4 0x141aef430
-// BSGameSound::Play   bsgamesound.cpp:121
-namespace f4m_141aef440 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-};
-
-
-void BSGameSound_Play(Object* apArg1)
-{
-    apArg1->vf18();
-}
-}   // namespace f4m_141aef440
-
 // @f4 0x141aef440
 // BSGameSound::Pause   bsgamesound.cpp:131
 namespace f4m_141aef450 {
@@ -719,121 +660,6 @@ void BSGameSound_UnPause(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141aef480
 
-// @f4 0x141aef4e0
-// BSGameSound::Stop   bsgamesound.cpp:165
-namespace f4m_141aef4f0 {
-class Sound_141aef4f0 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    char unk08[0x90];
-    unsigned int flags;  // 98
-};
-
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
-void BSGameSound_Stop(Sound_141aef4f0* sound)
-{
-    sound->flags &= ~0x2000u;
-    sound->Slot20();
-}
-}   // namespace f4m_141aef4f0
-
-// @f4 0x141aef500
-// BSGameSound::StartSyncedPlayback   bsgamesound.cpp:450
-namespace f4m_141aef510 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-};
-
-
-void BSGameSound_StartSyncedPlayback(Object* apArg1)
-{
-    apArg1->vf21();
-}
-}   // namespace f4m_141aef510
-
-// @f4 0x141aef510
-// BSGameSound::StopSyncedPlayback   bsgamesound.cpp:457
-namespace f4m_141aef520 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-};
-
-
-void BSGameSound_StopSyncedPlayback(Object* apArg1)
-{
-    apArg1->vf22();
-}
-}   // namespace f4m_141aef520
-
 // @f4 0x141aef560
 // BSGameSound::Update   bsgamesound.cpp:173
 namespace f4m_141aef570 {
@@ -950,103 +776,6 @@ altBlock:
 }
 }   // namespace f4m_141aef570
 
-// @f4 0x141aef6e0
-// BSGameSound::SetEmitterPosition   bsgamesound.cpp:199
-namespace f4m_141aef6f0 {
-// src: reasoned; three floats copied as one value
-struct Point_141aef6f0 {
-    float x;
-    float y;
-    float z;
-};
-
-class Sound_141aef6f0 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    char unk08[0x34];
-    Point_141aef6f0 position;  // 3c
-};
-
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
-void BSGameSound_SetEmitterPosition(Sound_141aef6f0* sound, const Point_141aef6f0* position)
-{
-    sound->position = *position;
-    sound->Slot27();
-}
-}   // namespace f4m_141aef6f0
-
-// @f4 0x141aef710
-// BSGameSound::GetEmitterPosition   bsgamesound.cpp:207
-namespace f4m_141aef720 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-};
-
-
-void BSGameSound_GetEmitterPosition(Object* apArg1)
-{
-    apArg1->vf28();
-}
-}   // namespace f4m_141aef720
-
 // @f4 0x141aef720
 // BSGameSound::GetMaxDistance   bsgamesound.cpp:235
 namespace f4m_141aef730 {
@@ -1127,30 +856,6 @@ void BSGameSound::CalcInitialFrequency()
     fInitialFrequencyMult = fBase;
 }
 }   // namespace f4m_141aef780
-
-// @f4 0x141aef810
-// BSGameSound::IsInCategory   bsgamesound.cpp:274
-namespace f4m_141aef820 {
-// Answers a yes/no question.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual bool Check() = 0;  // vtable +0x8
-};
-
-// An object with an optional part at +0x70.  src: reasoned name
-struct Owner {
-    char unknown000[0x70];
-    Part* part;
-
-    bool BSGameSound_IsInCategory() const;
-};
-
-// True when there is a part and it says yes.
-bool Owner::BSGameSound_IsInCategory() const
-{
-    return part && part->Check();
-}
-}   // namespace f4m_141aef820
 
 // @f4 0x141aef840
 // BSGameSound::SetOutputModel   bsgamesound.cpp:419

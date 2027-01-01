@@ -8,9 +8,7 @@ class __declspec(dllexport) hkResourceMap;
 class __declspec(dllexport) hkMemoryResourceContainer;
 class __declspec(dllexport) hkMemoryResourceHandle;
 class __declspec(dllexport) hkContainerResourceMap;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkClassMember;
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -24,9 +22,15 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/common/serialize/resourcedatabase/hkresourcehandle.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/common/base/reflection/hkclassmember.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void hkArrayUtil::construct<hkMemoryResourceHandle::ExternalLink>(hkMemoryResourceHandle::ExternalLink *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkResourceHandle::Link>(hkResourceHandle::Link *, int, hkTrait::TraitBool<0>);
@@ -83,8 +87,8 @@ template hkResourceHandle::Link & hkArrayBase<hkResourceHandle::Link>::operator[
 template hkRefPtr<hkMemoryResourceContainer> & hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::operator[](int);
 template hkRefPtr<hkMemoryResourceContainer> const & hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::operator[](int) const;
 template hkRefPtr<hkMemoryResourceHandle> const & hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>::operator[](int) const;
-template hkRefPtr<hkMemoryResourceContainer>::operator hkMemoryResourceContainer *() const;
-template hkRefPtr<hkMemoryResourceHandle>::operator hkMemoryResourceHandle *() const;
+template struct EmitConversion<hkRefPtr<hkMemoryResourceContainer>, hkMemoryResourceContainer *>;
+template struct EmitConversion<hkRefPtr<hkMemoryResourceHandle>, hkMemoryResourceHandle *>;
 template hkMemoryResourceContainer * hkRefPtr<hkMemoryResourceContainer>::operator->() const;
 template void hkArrayBase<hkResourceHandle *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMemoryResourceHandle::ExternalLink>::_clearAndDeallocate(hkMemoryAllocator &);

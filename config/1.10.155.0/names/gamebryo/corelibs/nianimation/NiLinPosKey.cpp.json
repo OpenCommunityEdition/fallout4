@@ -36,7 +36,6 @@
 "?MemoryManager_UpdateInitState@f4m_141c4f6c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiLinPosKey_Copy@f4m_141c4f2b0@@YAXPEAUFourU32@1@PEBU21@@Z": "?Copy@NiLinPosKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiLinPosKey_RegisterLoader@f4m_142af20a0@@YAIXZ": "?RegisterLoader@NiLinPosKey@@SAHXZ",
-"?NiLinPosKey_SaveToStream@f4m_141c4f250@@YAXPEAXPEAUElement@1@I@Z": "?SaveToStream@NiLinPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?NiLinPosKey_vector_deleting_destructor@f4m_141c4f6c0@@YAPEAXPEAXE@Z": "??_ENiLinPosKey@@QEAAPEAXI@Z",
 "?NiLinPosKeyautoloaderresult@f4m_142af20a0@@3IA": "?NiLinPosKeyautoloaderresult@@3HA",
 "?init_theNiLinPosKeyautoloader@f4m_142af20a0@@YAXXZ": "`dynamic initializer for 'theNiLinPosKeyautoloader''",

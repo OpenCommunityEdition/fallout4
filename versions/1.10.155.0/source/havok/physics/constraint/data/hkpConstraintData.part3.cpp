@@ -2,25 +2,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x1419c8280
-// hkpConstraintData::hkpConstraintData   hkpconstraintdata.cpp:16
-namespace f4m_1419c8290 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd5478[];
-
-Object* hkpConstraintData_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd5478;
-    return apArg1;
-}
-}   // namespace f4m_1419c8290
-
 // @f4 0x1419c8600
 // hkpConstraintInfo::add<hkpJacobianSchemaInfo::AngularLimits1D>   hkpconstraintinfo.h:326
 namespace f4m_1419c8610 {
@@ -369,22 +350,6 @@ void hkpConstraintInfo_addMultiple_2(hkpConstraintInfo* object, int n)
     object->m_numSolverElemTemps += n + n;
 }
 }   // namespace f4m_1419c86f0
-
-// @f4 0x1419c8710
-// hkEnum<enum hkpConstraintAtom::AtomType,unsigned short>::operator enum hkpConstraintAtom::AtomType   hkbasetypes.h:759
-namespace f4m_1419c8720 {
-// src: PC_PDB_2019 0x1419c8720  hkEnum<hkpConstraintAtom::AtomType,unsigned short>::operator hkpConstraintAtom::AtomType() const
-struct hkEnum_operator_enum_hkpConstraintAtom_AtomType
-{
-    uint16_t value;           // 0x00
-    unsigned int get() const;
-};
-
-unsigned int hkEnum_operator_enum_hkpConstraintAtom_AtomType::get() const
-{
-    return value;
-}
-}   // namespace f4m_1419c8720
 
 // @f4 0x1419c8760
 // hkpAngFrictionConstraintAtom::addToConstraintInfo   hkpconstraintatom.h:899

@@ -13,6 +13,7 @@
 #include "bsdevices/bsinputdevicemanager.h"
 #include "bsdevices/xprefsettings.h"
 #include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -57,6 +58,7 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -993,6 +995,17 @@ void PlayerCharacter::UpdateAlpha() {
     }
 }
 
+void PlayerCharacter::SetLastKnownGoodPosition() {
+    NiPointer<Actor> spactorToMove;
+    if (!GetMount(spactorToMove))
+        spactorToMove = this;
+    LastKnownGoodPosition = spactorToMove->GetLocationOnReference();
+    if (spactorToMove->GetParentCell() && spactorToMove->GetParentCell()->GetWorldSpace())
+        pLastKnownGoodLocation = spactorToMove->GetParentCell()->GetWorldSpace();
+    else
+        pLastKnownGoodLocation = spactorToMove->GetParentCell();
+}
+
 void PlayerCharacter::UpdateLastKnownGoodNavmeshPosition() {
     NiPointer<Actor> spactorToMove;
     if (!GetMount(spactorToMove))
@@ -1102,6 +1115,12 @@ void PlayerCharacter::UpdatePlayer3d() {
 
 void PlayerCharacter::UpdateMainThread() {
     PerkUtilities::UpdateGrenadeTrajectory();
+}
+
+const BSTSmartPointer<BipedAnim> &PlayerCharacter::GetBiped() const {
+    if (!Is3rdPersonVisible() && sp1stPersonBipedAnim.GetPtr())
+        return sp1stPersonBipedAnim;
+    return Actor::GetBiped();
 }
 
 const BSTSmartPointer<BipedAnim> &PlayerCharacter::GetCurrentBiped() const {
@@ -1415,6 +1434,25 @@ bool PlayerCharacter::QIsBusyActivatingTeleportDoor() const {
 
 void PlayerCharacter::SetBusyActivatingTeleportDoor() {
     UsingTeleportDoorTimeStamp.SetRemainingTime(fTeleportDoorActivatePlayerBusyTimer.uValue.f);
+}
+
+TESObjectREFR *PlayerCharacter::GetBumpedRef() {
+    TESObjectREFR *pObjectREFR = 0;
+    bhkCharacterController *pcon = GetCharController();
+    if (pcon) {
+        if (pcon->GetSupportBody() != pcon->GetBumpedBody()) {
+            bhkNPCollisionObject *pcol = pcon->GetBumpedBody();
+            NiAVObject *pav = pcol ? pcol->GetSceneGraphObject() : 0;
+            if (pav) {
+                TESObjectREFR *found = FindReferenceFor3D(pav);
+                if (found) {
+                    NiPointer<TESObjectREFR> spref(found);
+                    pObjectREFR = found;
+                }
+            }
+        }
+    }
+    return pObjectREFR;
 }
 
 SettingT<INISettingCollection> fDialogueCameraCollisionCheckDist("fDialogueCameraCollisionCheckDist:Interface", 128.0f);

@@ -31,27 +31,6 @@ void* target_14179a1b0(void* self, uint32_t flags) {
 }
 }   // namespace f4m_14179a1b0
 
-// @f4 0x14179a1f0
-// hknpBroadPhase::`scalar deleting destructor'
-namespace f4m_14179a200 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dc5e58[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpBroadPhase_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dc5e58);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_14179a200
-
 // @f4 0x14179a230
 // hknpHybridBroadPhase::`scalar deleting destructor'
 namespace f4m_14179a240 {

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Interface3DRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
+class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSRenderPass;
 struct __declspec(dllexport) UIShaderColors;
 class __declspec(dllexport) ImageSpaceEffectScalableAmbientObscuranceCS;
@@ -21,7 +22,9 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include <xtr1common>
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstscattertable.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
@@ -36,6 +39,7 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bsshader/imagespaceeffecthudglass.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
 #include "bsshader/uishaderfxinfo.h"
 #include "game/interface/interface3drenderer.h"
@@ -59,6 +63,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int AddUnique<NiPointer<BSGeometry>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> &, NiPointer<BSGeometry> const &);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::ConstructItems<Interface3D::Renderer *const &>(unsigned int, unsigned int, Interface3D::Renderer *const &);
@@ -89,6 +101,7 @@ template Interface3D::Renderer *const & BSTArray<Interface3D::Renderer *, BSTArr
 template Interface3D::Renderer::LightParams & BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSGeometry> & BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSGeometry> const & BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<ShadowSceneNode>, ShadowSceneNode *>;
 template ShadowSceneNode * NiPointer<ShadowSceneNode>::operator->() const;
 template UIShaderFXInfo const & BSTArrayConstIterator<UIShaderFXInfo>::operator*() const;
 template UIShaderFXInfo & BSTArrayIterator<UIShaderFXInfo>::operator*() const;
@@ -115,6 +128,7 @@ template struct Emit<BSRenderPass * (BSShaderProperty::RenderPassArray::*)() con
 template void NiPointer<ShadowSceneNode>::Release(ShadowSceneNode *);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<Interface3D::Renderer *, 8>::Swap(Interface3D::Renderer **, Interface3D::Renderer **);
 template BSTArrayIterator<UIShaderFXInfo> BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin();
 template BSTArrayConstIterator<UIShaderFXInfo> BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin() const;
 template BSTArrayIterator<NiPointer<BSGeometry>> BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::begin();

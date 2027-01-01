@@ -18,69 +18,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x1401bd6a0
-// BIPOBJECT::BIPOBJECT   bipedanim.cpp:204
-namespace f4m_1401bd6b0 {
-extern "C" void BGSObjectInstance_ctor(void* self, uint32_t a, uint32_t b);
-
-struct Cls_1401bd6b0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50;
-};
-
-extern "C" Cls_1401bd6b0* BIPOBJECT_ctor(Cls_1401bd6b0* self)
-{
-    BGSObjectInstance_ctor(self, 0, 0);
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    return self;
-}
-}   // namespace f4m_1401bd6b0
-
-// @f4 0x1401bd8a0
-// BIPOBJECT::SetModExtra   bipedanim.cpp:224
-namespace f4m_1401bd8b0 {
-extern "C" void* BGSObjectInstanceExtra_MakeCopy(void* param);
-
-struct FUN_1401bd8b0_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-extern "C" void BIPOBJECT_SetModExtra(FUN_1401bd8b0_Struct* self, void* param)
-{
-    void* obj = self->unk10;
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*ReleaseFunc)(void*, int);
-        ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0]);
-        release(obj, 1);
-        self->unk10 = nullptr;
-    }
-    if (param != nullptr) {
-        void* result = BGSObjectInstanceExtra_MakeCopy(param);
-        self->unk10 = result;
-    }
-}
-}   // namespace f4m_1401bd8b0
-
 // @f4 0x1401bd8f0
 // BIPOBJECT::operator=   bipedanim.cpp:237
 namespace f4m_1401bd900 {
@@ -181,32 +118,6 @@ uint8_t* BIPOBJECT_op_assign(uint8_t* self, uint8_t* a1)
     return self;
 }
 }   // namespace f4m_1401bd900
-
-// @f4 0x1401bda10
-// UpdateAnimationBIPObjectVisitor::UpdateAnimationBIPObjectVisitor   bipedanim.cpp:273
-namespace f4m_1401bda20 {
-void* UpdateAnimationBIPObjectVisitor_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1401bda20
-
-// @f4 0x1401bda20
-// UpdateAnimationBIPObjectVisitor::operator()   bipedanim.cpp:280
-namespace f4m_1401bda30 {
-void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void* target, void* value);
-
-struct FUN_1401bda30_Context
-{
-    uint8_t unk00[0x40];
-    void*   target; // 0x40
-};
-
-// Reasoned: a visitor callback; hands the value to the context's target when there is one.
-bool UpdateAnimationBIPObjectVisitor_op_call(void* const* value, void* unused, FUN_1401bda30_Context* context)
-{
-    if (context->target)
-        WeaponAnimationGraphManagerHolder_UpdateWeaponManager(context->target, *value);
-    return true;
-}
-}   // namespace f4m_1401bda30
 
 // @f4 0x1401bda50
 // BipedAnim::BipedAnim   bipedanim.cpp:318
@@ -368,71 +279,6 @@ extern "C" void BipedAnim_dtor(Cls_1401bdc10* self)
 }
 }   // namespace f4m_1401bdc10
 
-// @f4 0x1401bdc80
-// BipedAnim::InitRoot   bipedanim.cpp:335
-namespace f4m_1401bdc90 {
-extern unsigned char NiNode_ms_RTTI[];  // NiNode::ms_RTTI  // src: PDB 1.10.155
-
-struct NiRTTI
-{
-    const char* m_pcName;
-    NiRTTI* m_pkBaseRTTI;
-};
-
-struct NiNode;
-
-struct NiAVObject
-{
-    virtual void Destroy();
-    virtual void DeleteThis();
-    virtual NiRTTI* GetRTTI();
-};
-
-enum LIMB_ENUM : int
-{
-    LIMB_BODY = 18
-};
-
-NiAVObject* ActorUtils_GetBodyPart3D(const Actor* apActor, NiAVObject* apRoot, const LIMB_ENUM* apLimb, bool abSkip);
-
-struct BipedAnim
-{
-    unsigned int uiRefCount;
-    unsigned char pad[4];
-    NiNode* pRoot;  // src: PDB 1.10.155
-
-    void InitRoot(const Actor* apRefr, NiAVObject* apRoot);  // src: PDB 1.10.155
-};
-
-// src: PDB 1.10.155
-void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject* apRoot)
-{
-    const Actor* actor = (apRefr->cFormType == 65) ? apRefr : nullptr;
-    if (actor == nullptr)
-        return;
-
-    LIMB_ENUM limb = LIMB_BODY;
-    NiAVObject* bodyPart = ActorUtils_GetBodyPart3D(actor, apRoot, &limb, false);
-    if (bodyPart == nullptr)
-        return;
-
-    NiRTTI* rtti = bodyPart->GetRTTI();
-    if (rtti != nullptr)
-    {
-        NiRTTI* nodeRTTI = reinterpret_cast<NiRTTI*>(NiNode_ms_RTTI);
-        do
-        {
-            if (rtti == nodeRTTI)
-            {
-                pRoot = reinterpret_cast<NiNode*>(bodyPart);
-                break;
-            }
-            rtti = rtti->m_pkBaseRTTI;
-        } while (rtti != nullptr);
-    }
-}
-}   // namespace f4m_1401bdc90
-
 // @f4 0x1401bdd10
 // BipedAnim::RemoveClothingAndArmor   bipedanim.cpp:373
 namespace f4m_1401bdd20 {
@@ -545,21 +391,6 @@ void BipedAnim_RemoveAllParts(EquipmentModel* model)
 }
 }   // namespace f4m_1401bdd80
 
-// @f4 0x1401be4e0
-// BipedAnim::RemovePart   bipedanim.cpp:444
-namespace f4m_1401be4f0 {
-extern bool bSkipRemovePart_f;
-extern void BipedAnim_RemovePart(void *owner, void *record);
-// src: reasoned — processes an indexed record unless the global bypass is
-// enabled.
-void ProcessIndexedRecordUnlessBypassed(void *owner, int32_t index) {
-  if (!bSkipRemovePart_f) {
-    BipedAnim_RemovePart(owner, static_cast<uint8_t *>(owner) + 0x10 +
-                             static_cast<int64_t>(index) * 0x58);
-  }
-}
-}   // namespace f4m_1401be4f0
-
 // @f4 0x1401be510
 // BipedAnim::RemovePart   bipedanim.cpp:427
 namespace f4m_1401be520 {
@@ -594,67 +425,6 @@ void Owner_1401be520::BipedAnim_RemovePart_2(void* target, bool flag)
     }
 }
 }   // namespace f4m_1401be520
-
-// @f4 0x1401be5a0
-// BipedAnim::Revert   bipedanim.cpp:3652
-namespace f4m_1401be5b0 {
-extern void* DAT_1458cee98;
-
-class BSTempEffect;
-
-void ProcessLists_RemoveTempEffect(void* apProcessLists, BSTempEffect* apEffect);
-
-class BSTempEffect {
-public:
-    virtual ~BSTempEffect() {}
-    virtual void DeleteThis() {}
-
-    volatile long m_uiRefCount;
-};
-
-struct BIPOBJECT {
-    uint64_t m_unk00;
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-    uint64_t m_unk20;
-    uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
-    uint64_t m_unk40;
-    BSTempEffect* m_pTempEffect;
-    uint64_t m_unk50;
-};
-
-class BipedAnim {
-public:
-    uint64_t m_refCount;
-    void* pRoot;
-    BIPOBJECT object[44];
-
-    void Revert();
-};
-
-// src: PC_PDB_2019 0x1401be5b0
-void BipedAnim::Revert()
-{
-    for (int i = 0; i < 44; ++i) {
-        BIPOBJECT* pEntry = &object[i];
-        BSTempEffect* pEffect = pEntry->m_pTempEffect;
-        if (pEffect) {
-            ProcessLists_RemoveTempEffect(DAT_1458cee98, pEffect);
-            pEffect = pEntry->m_pTempEffect;
-            if (pEffect) {
-                pEntry->m_pTempEffect = 0;
-                long refCount = _InterlockedDecrement(&pEffect->m_uiRefCount);
-                if (refCount == 0) {
-                    pEffect->DeleteThis();
-                }
-            }
-        }
-    }
-}
-}   // namespace f4m_1401be5b0
 
 // @f4 0x1401bfe40
 // BipedAnim::FadeNodeOrParentCulled   bipedanim.cpp:3670
@@ -784,24 +554,6 @@ uint8_t BipedAnim_GetGearedUpWeaponCount(SlotHolder_1401c08e0* holder)
     return count;
 }
 }   // namespace f4m_1401c08e0
-
-// @f4 0x1401c0cd0
-// BipedAnim::RemoveBipedAmmo   bipedanim.cpp:992
-namespace f4m_1401c0ce0 {
-extern "C" {
-    extern uint8_t bSkipRemovePart_f;
-    extern void BipedAnim_RemovePart(void* rcx, void* rdx, uint8_t r8);
-}
-
-extern "C" void BipedAnim_RemoveBipedAmmo(void* rcx)
-{
-    if (bSkipRemovePart_f == 0)
-    {
-        uint8_t* arg_rdx = (uint8_t*)rcx + 0xdd0;
-        BipedAnim_RemovePart(rcx, arg_rdx, 1);
-    }
-}
-}   // namespace f4m_1401c0ce0
 
 // @f4 0x1401c15a0
 // BipedAnim::GetShieldObject   bipedanim.cpp:1196
@@ -2139,21 +1891,6 @@ int32_t BipedAnim_GetBipedObject(void* ctx, const TESNPC* npc, ArgTag flag) {  /
     return 0x20;
 }
 }   // namespace f4m_1401c2dd0
-
-// @f4 0x1401c2e10
-// BipedAnim::GetBipedObjectEquipIndex   bipedanim.cpp:3271
-namespace f4m_1401c2e20 {
-extern uint32_t TESObjectREFR_GetShieldObject(void *object);
-struct ObjectEqualityResult {
-  ObjectEqualityResult(void *object, void *, uint32_t expected);
-  uint32_t equal;
-};
-
-// src: reasoned construction of an object-property equality result.
-ObjectEqualityResult::ObjectEqualityResult(void *object, void *,
-                                           uint32_t expected)
-    : equal(expected == TESObjectREFR_GetShieldObject(object)) {}
-}   // namespace f4m_1401c2e20
 
 // @f4 0x1401c3190
 // BipedAnim::BuildObjectArray   bipedanim.cpp:3238
@@ -4533,19 +4270,6 @@ char BuildObjectArrayFunctor_op_call(BuildObjectArrayFunctor* self, const BIPED_
     return 1;
 }
 }   // namespace f4m_1401c7bc0
-
-// @f4 0x1401c7e20
-// `anonymous namespace'::RemoveDecalsFunctor::operator()   bipedanim.cpp:634
-namespace f4m_1401c7e30 {
-extern void* DAT_1458d4660;
-void BGSDecalManager_RemoveAllDecalsFrom3D(void*);
-
-int RemoveDecalsFunctor_op_call()
-{
-    BGSDecalManager_RemoveAllDecalsFrom3D(DAT_1458d4660);
-    return 0;
-}
-}   // namespace f4m_1401c7e30
 
 // @f4 0x1401c7e40
 // `anonymous namespace'::Unculler::operator()   bipedanim.cpp:3299

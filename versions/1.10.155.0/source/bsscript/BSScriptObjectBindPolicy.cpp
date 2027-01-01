@@ -4,6 +4,7 @@
 #include "bscore/bstsmallsharedarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bsscript/bsscriptboundscript.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjectbindpolicy.h"
 #include "bsscript/bsscriptobjectbindpolicy.local.h"
@@ -12,6 +13,7 @@
 #include "bssystem/bstsmartpointer.h"
 
 extern MEM_CONTEXT etMemContextS;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript { namespace {
 
@@ -24,6 +26,14 @@ BSContainer::ForEachResult ClearDiskLoadedBoundInfoFunctor::operator()(unsigned 
 
 ConvertScriptMapToList::ConvertScriptMapToList(BSScrapArray<MergedBoundScript> &arkTargetList, bool abIncludeDeleted) :
                                                rkTargetList(arkTargetList), bIncludeDeleted(abIncludeDeleted) {}
+
+BSContainer::ForEachResult ConvertScriptMapToList::operator()(const BSFixedString &arFixedString,
+                                                            const MergedBoundScript &arMergedBoundScript) {
+    AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+    if (arMergedBoundScript.GetDiffType() != BoundScript::DIFF_DELETE || bIncludeDeleted)
+        rkTargetList.Add(arMergedBoundScript);
+    return BSContainer::Continue;
+}
 
 ScriptIsDeletedFunctor::ScriptIsDeletedFunctor(const BSFixedString &asScriptName) : sScriptName(asScriptName), bDeleted(false) {}
 

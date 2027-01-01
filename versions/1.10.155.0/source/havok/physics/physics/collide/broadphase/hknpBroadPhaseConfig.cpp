@@ -1,6 +1,9 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
 
+hknpBroadPhaseConfig::hknpBroadPhaseConfig(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                           hkReferencedObject(aFinishLoadedObjectFlag) {}
+
 hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
                                                          hknpBroadPhaseConfig(aFinishLoadedObjectFlag) {}
 

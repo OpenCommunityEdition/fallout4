@@ -13,9 +13,7 @@ class __declspec(dllexport) hclSimClothData;
 #include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothpose.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
 #include "havok/source/cloth/cloth/action/hclaction.h"
-#endif
 
 template void hkArrayUtil::destruct<hclConstraintSet const *>(hclConstraintSet const **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hclSimClothPose const *>(hclSimClothPose const **, int, hkTrait::TraitBool<1>);
@@ -56,7 +54,5 @@ template int hkArrayBase<hclSimClothPose const *>::getCapacity() const;
 template int hkArrayBase<hclSimClothData::CollidablePinchingData>::getCapacity() const;
 template int hkArrayBase<hclSimClothData::ParticleData>::getCapacity() const;
 
-#ifdef BETAVERSION
 template hkArray<hclAction const *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hclAction const *>::hkArrayBase(hkFinishLoadedObjectFlag);
-#endif

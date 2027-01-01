@@ -1,7 +1,4 @@
-#include <intrin.h>
 #include "bscore/memorymanager.h"
-#include "gamebryo/corelibs/nimain/nirefobject.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsattackdataform.h"
@@ -11,8 +8,7 @@ BGSAttackDataForm::BGSAttackDataForm() {
     spAttackDataMap = 0;
 }
 
-BGSAttackDataForm::~BGSAttackDataForm() {
-}
+BGSAttackDataForm::~BGSAttackDataForm() {}
 
 void BGSAttackDataForm::InitializeDataComponent() {}
 

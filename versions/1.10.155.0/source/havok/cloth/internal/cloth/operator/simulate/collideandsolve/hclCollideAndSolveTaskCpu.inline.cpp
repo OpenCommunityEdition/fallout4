@@ -8,6 +8,7 @@ class __declspec(dllexport) hclRegularContactHandler;
 #include "havok/cloth/cloth/collide/shape/taperedcapsule/hcltaperedcapsuleshape.h"
 #include "havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcontacthandler.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"

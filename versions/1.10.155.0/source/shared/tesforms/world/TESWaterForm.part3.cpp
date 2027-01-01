@@ -12,18 +12,6 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 
-// @f4 0x140488440
-// WaterShaderData::WaterShaderData   teswaterform.cpp:108
-namespace f4m_140488450 {
-void WaterShaderData_Initialize(void* apThis);
-
-void* WaterShaderData_ctor(void* apThis)
-{
-	WaterShaderData_Initialize(apThis);
-	return apThis;
-}
-}   // namespace f4m_140488450
-
 // @f4 0x140488460
 // WaterShaderData::Initialize   teswaterform.cpp:113
 namespace f4m_140488470 {
@@ -473,120 +461,6 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     TESForm_dtor(apThis);
 }
 }   // namespace f4m_140489cd0
-
-// @f4 0x140489e20
-// TESWaterForm::InitializeData   teswaterform.cpp:225
-namespace f4m_140489e30 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Sub_140489e30;
-
-void WaterShaderData_Initialize(Sub_140489e30* sub);
-
-struct Sub_140489e30
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint32_t rawX;
-    uint32_t rawY;
-    uint32_t rawZ;
-    float posX;
-    float posY;
-    float posZ;
-};
-
-struct Object_140489e30
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint8_t unk98;
-    uint8_t unk98_hi;
-    uint16_t unk9a;
-    uint32_t unk9c;
-    uint64_t unka0;
-    uint64_t unka8;
-    Sub_140489e30 sub;
-};
-
-void TESWaterForm_InitializeData(Object_140489e30* object)
-{
-    object->unk98 = 0x4b; object->unk98_hi = 0x0;
-    object->unka8 = 0;
-    object->unka0 = 0;
-    object->sub.unk158 = 0;
-    object->sub.posX = NiPoint3_ZERO;
-    object->sub.posY = DAT_145c08da4;
-    object->sub.posZ = DAT_145c08da8;
-    (&object->sub.rawX)[0] = *(uint32_t*)&object->sub.posX;
-    object->sub.rawY = *(uint32_t*)&object->sub.posY;
-    object->sub.rawZ = *(uint32_t*)&object->sub.posZ;
-    WaterShaderData_Initialize(&object->sub);
-    object->sub.unkd0 = 0;
-    object->sub.unkd8 = 0;
-    object->sub.unke0 = 0;
-}
-}   // namespace f4m_140489e30
 
 // @f4 0x140489ee0
 // TESWaterForm::Load   teswaterform.cpp:245
@@ -1099,28 +973,6 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 }
 }   // namespace f4m_14048a470
 
-// @f4 0x14048a6b0
-// TESWaterForm::GetDangerous   teswaterform.cpp:445
-namespace f4m_14048a6c0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt99By1(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[153]) & 0x1;
-}
-}   // namespace f4m_14048a6c0
-
-// @f4 0x14048a6d0
-// TESWaterForm::SetDangerous   teswaterform.cpp:452
-namespace f4m_14048a6e0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[153] |= 0x1;
-    } else {
-        fields[153] &= ~0x1;
-    }
-}
-}   // namespace f4m_14048a6e0
-
 // @f4 0x14048a6f0
 // TESWaterForm::GetSoundDirectional   teswaterform.cpp:462
 namespace f4m_14048a700 {
@@ -1138,19 +990,6 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
     return (bits >> 2) & 1;
 }
 }   // namespace f4m_14048a700
-
-// @f4 0x14048a710
-// TESWaterForm::SetSoundDirectional   teswaterform.cpp:469
-namespace f4m_14048a720 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[153] |= 0x4;
-    } else {
-        fields[153] &= ~0x4;
-    }
-}
-}   // namespace f4m_14048a720
 
 // @f4 0x14048a7b0
 // TESWaterForm::SetNoiseTextureName   teswaterform.cpp:519
@@ -1229,113 +1068,6 @@ void TESWaterForm::SetNoiseTextureName(unsigned int auiWhich, const char* apText
     }
 }
 }   // namespace f4m_14048a7c0
-
-// @f4 0x14048a980
-// TESWaterForm::GetProceduralWater   teswaterform.cpp:579
-namespace f4m_14048a990 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct AttachedObject;
-struct AttachedData;
-
-AttachedData* TESObjectACTI_ctor(AttachedData* data);
-void TESForm_SetTemporary(AttachedData* data);
-
-// Data block created on demand for an object (0x148 bytes, game heap).
-struct AttachedData
-{
-    uint8_t pad000[0x138];
-    AttachedObject* owner;  // 0x138
-    uint16_t flags;         // 0x140
-    uint8_t pad142[6];
-
-};
-
-// Allocates memory from the game heap, setting the heap up first if needed.
-inline void* GameHeapAllocate(size_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-struct AttachedObject
-{
-    uint8_t pad000[0x1e8];
-    AttachedData* data;  // 0x1e8
-
-    AttachedData* TESWaterForm_GetProceduralWater();
-};
-
-// Returns the object's attached data, creating and initializing it on first use.
-AttachedData* AttachedObject::TESWaterForm_GetProceduralWater()
-{
-    if (!data)
-    {
-        AttachedData* memory = (AttachedData*)GameHeapAllocate(sizeof(AttachedData));
-        data = memory ? TESObjectACTI_ctor(memory) : 0;
-        TESForm_SetTemporary(data);
-        data->flags |= 4;
-        data->owner = this;
-    }
-    return data;
-}
-}   // namespace f4m_14048a990
-
-// @f4 0x14048aa20
-// TESWaterForm::GetPlaceableLODWater   teswaterform.cpp:602
-namespace f4m_14048aa30 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);   // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, unsigned size, unsigned align, bool zeroed);  // MemoryManager::Allocate  // src: PDB 1.10.155
-struct TESWaterForm;  // src: PDB 1.10.155
-struct TESObjectACTI* TESObjectACTI_ctor(struct TESObjectACTI* self);  // TESObjectACTI::TESObjectACTI  // src: PDB 1.10.155
-void TESForm_SetTemporary(struct TESForm* self);  // TESForm::SetTemporary  // src: PDB 1.10.155
-
-// Only the fields touched here are modelled; bases and other members are padding.  // src: PDB 1.10.155
-struct TESObjectACTI
-{
-    uint8_t pad[0x138];
-    TESWaterForm* pWaterForm;  // +0x138
-    uint16_t uiFlags;          // +0x140
-};
-
-struct TESWaterForm
-{
-    uint8_t pad[0x1f0];
-    TESObjectACTI* pPlaceableLODWater;  // +0x1f0
-    TESObjectACTI* GetPlaceableLODWater();
-};
-
-// TESWaterForm::GetPlaceableLODWater  // src: PDB 1.10.155
-TESObjectACTI* TESWaterForm::GetPlaceableLODWater()
-{
-    if (this->pPlaceableLODWater == nullptr)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-        TESObjectACTI* placeable = (TESObjectACTI*)MemoryManager_Allocate(DAT_1438cc980, 0x148, 0, false);
-        if (placeable != nullptr)
-            placeable = TESObjectACTI_ctor(placeable);
-
-        this->pPlaceableLODWater = placeable;
-        TESForm_SetTemporary((struct TESForm*)placeable);
-        this->pPlaceableLODWater->uiFlags |= 8u;
-        this->pPlaceableLODWater->pWaterForm = this;
-    }
-
-    return this->pPlaceableLODWater;
-}
-}   // namespace f4m_14048aa30
 
 // @f4 0x14048aac0
 // TESWaterForm::UpdateWaterMaterial   teswaterform.cpp:643

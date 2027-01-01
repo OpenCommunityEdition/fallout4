@@ -6,29 +6,6 @@
 #include <math.h>
 #include "BSTArray.h"
 
-// @f4 0x142833a30
-// ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget   imagespaceeffectvatstarget.cpp:32
-namespace f4m_142833a40 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-};
-extern void* DAT_143096ff8[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectVatsTarget_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_143096ff8;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	return apThis;
-}
-}   // namespace f4m_142833a40
-
 // @f4 0x142833a70
 // ImageSpaceEffectVatsTarget::~ImageSpaceEffectVatsTarget   imagespaceeffectvatstarget.cpp:38
 namespace f4m_142833a80 {
@@ -235,27 +212,3 @@ extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, fl
     DAT_1467230e0 = p2;
 }
 }   // namespace f4m_1428340f0
-
-// @f4 0x142834270
-// ImageSpaceEffectVatsTarget::`scalar deleting destructor'
-namespace f4m_142834280 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectVatsTarget_dtor(void*, int);
-
-void* ImageSpaceEffectVatsTarget_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectVatsTarget_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142834280

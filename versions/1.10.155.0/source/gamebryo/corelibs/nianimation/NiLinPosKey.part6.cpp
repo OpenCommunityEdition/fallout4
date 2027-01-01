@@ -4,32 +4,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141c4f240
-// NiLinPosKey::SaveToStream   nilinposkey.cpp:155
-namespace f4m_141c4f250 {
-struct Element
-{
-    uint8_t unknown000[0x10];
-};
-
-extern "C" void NiPosKey_SaveBinary(void* object, void* element);
-
-void NiLinPosKey_SaveToStream(void* object, Element* elements, uint32_t count)
-{
-    if (count == 0)
-        return;
-
-    uint64_t remaining = count;
-    Element* current = elements;
-
-    do
-    {
-        NiPosKey_SaveBinary(object, current);
-        ++current;
-    } while (--remaining);
-}
-}   // namespace f4m_141c4f250
-
 // @f4 0x141c4f2a0
 // NiLinPosKey::Copy   nilinposkey.cpp:43
 namespace f4m_141c4f2b0 {

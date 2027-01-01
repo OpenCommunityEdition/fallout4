@@ -188,7 +188,6 @@
 "?BSXAudio2GameSound_scalar_deleting_destructor@f4m_141affce0@@YAPEAXPEAXH@Z": "??_EBSXAudio2GameSound@@UEAAPEAXI@Z",
 "?BSXAudio2StreamState_UnregisterForStreamEvents@f4m_141afcfd0@@YAXPEAX0@Z": "?UnregisterForStreamEvents@BSXAudio2StreamState@@QEAAXPEAV?$BSTEventSink@UBSXAudio2StreamEvent@@@@@Z",
 "?CalcEnvFastSeekSample@BSGameSound@f4m_141afcbd0@@KAIIIIIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@2@PEBD@Z": "?CalcEnvFastSeekSample@BSGameSound@@KAIIIIIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@PEBD@Z",
-"?CopyDword19CTo0And1A4To4And1A0To8@f4m_141afda90@@YAXPEBIPEAI@Z": "?GetEmitterPositionImpl@BSXAudio2GameSound@@EEBAXAEAVNiPoint3@@@Z",
 "?DAT_142c48d60@f4m_141afd7e0@@3MA": "__real@3f800000",
 "?DAT_142e0a068@f4m_141afefb0@@3PAEA": "??_7?$BSIAudioEffectVisitor@V?$reference_wrapper@$$CBV<lambda_f37815d38aa05819f55cde481fa665d1>@@@std@@@@6B@",
 "?DAT_1438cc980@f4m_141afc4f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

@@ -4,6 +4,7 @@ namespace BSGraphics { struct __declspec(dllexport) FogStateType; }
 class __declspec(dllexport) BSFogProperty;
 class __declspec(dllexport) Sky;
 class __declspec(dllexport) NiFogProperty;
+namespace BSGraphics { class __declspec(dllexport) State; }
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -27,9 +28,18 @@ class __declspec(dllexport) NiFogProperty;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/sky/sky.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<BSFogProperty>::NiPointer();
 template NiPointer<BSFogProperty>::~NiPointer();
 template NiPointer<BSFogProperty> & NiPointer<BSFogProperty>::operator=(BSFogProperty *);
+template struct EmitConversion<NiPointer<BSFogProperty>, BSFogProperty *>;
 template BSFogProperty * NiPointer<BSFogProperty>::operator->() const;
 template BSFogProperty * NiPointer<BSFogProperty>::Acquire(BSFogProperty *);
 template void NiPointer<BSFogProperty>::Release(BSFogProperty *);

@@ -419,18 +419,6 @@ void* hkSerializeUtil_loadOnHeap_3(const void* buf, int buflen, void* errorOut, 
 }
 }   // namespace f4m_141501130
 
-// @f4 0x1415016a0
-// hkSerializeUtil::save   hkserializeutil.cpp:688
-namespace f4m_1415016b0 {
-void hkSerializeUtil_saveTagfile(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-unsigned __int64 hkSerializeUtil_save(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
-{
-	hkSerializeUtil_saveTagfile(auiArg0, auiArg1, auiArg2, auiArg3, 0, (unsigned int)auiArg4);
-	return auiArg0;
-}
-}   // namespace f4m_1415016b0
-
 // @f4 0x141501730
 // hkSerializeUtil::detectFormat   hkserializeutil.cpp:725
 namespace f4m_141501740 {
@@ -504,33 +492,6 @@ int* hkSerializeUtil_detectFormat_2(int* apFormatType, hkStreamReader* apStream,
     return apFormatType;
 }
 }   // namespace f4m_141501740
-
-// @f4 0x1415017f0
-// hkSerializeUtil::detectFormat   hkserializeutil.cpp:844
-namespace f4m_141501800 {
-struct Guard_141501800
-{
-    char data[0x20];
-};
-
-struct Handle_141501800
-{
-    char pad00[0x10];
-    void* target;                   // 0x10
-};
-
-Handle_141501800* hkIstream_ctor(Guard_141501800* guard, void* source) throw();
-void hkIstream_dtor(Guard_141501800* guard) throw();
-void hkSerializeUtil_detectFormat(void* target, void* a, void* b);
-
-void hkSerializeUtil_detectFormat_3(void* source, void* a, void* b)
-{
-    Guard_141501800 guard;
-    Handle_141501800* handle = hkIstream_ctor(&guard, source);
-    hkSerializeUtil_detectFormat(handle->target, a, b);
-    hkIstream_dtor(&guard);
-}
-}   // namespace f4m_141501800
 
 // @f4 0x141501d30
 // hkSerializeUtil::isLoadable   hkserializeutil.cpp:693

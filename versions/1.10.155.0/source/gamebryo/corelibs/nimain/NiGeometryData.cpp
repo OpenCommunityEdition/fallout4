@@ -64,6 +64,12 @@ void NiGeometryData::IndexQSort(unsigned short *pusIndex, int l, int r, const Ni
     }
 }
 
+void NiGeometryData::LinkObject(NiStream &kStream) {
+    NiObject::LinkObject(kStream);
+    NiObject *pObjectFromLinkID = kStream.GetObjectFromLinkID();
+    m_spAdditionalGeomData = static_cast<NiAdditionalGeometryData *>(pObjectFromLinkID);
+}
+
 bool NiGeometryData::RegisterStreamables(NiStream &kStream) {
     if (!NiObject::RegisterStreamables(kStream))
         return false;

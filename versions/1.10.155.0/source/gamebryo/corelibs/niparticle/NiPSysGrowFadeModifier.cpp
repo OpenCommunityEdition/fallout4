@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysgrowfademodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysGrowFadeModifier::NiPSysGrowFadeModifier() {
     m_fGrowTime = 0.0f;
@@ -35,6 +36,15 @@ void NiPSysGrowFadeModifier::LinkObject(NiStream &kStream) {
 
 bool NiPSysGrowFadeModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
+}
+
+void NiPSysGrowFadeModifier::SaveBinary(NiStream &kStream) {
+    NiPSysModifier::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fGrowTime);
+    NiStreamSaveBinary(kStream, m_usGrowGeneration);
+    NiStreamSaveBinary(kStream, m_fFadeTime);
+    NiStreamSaveBinary(kStream, m_usFadeGeneration);
+    NiStreamSaveBinary(kStream, m_fBaseScale);
 }
 
 bool NiPSysGrowFadeModifier::IsEqual(NiObject *pkObject) {

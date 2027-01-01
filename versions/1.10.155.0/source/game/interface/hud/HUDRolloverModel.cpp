@@ -216,7 +216,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     UI_DEBUG_CALCULATION(pickRefDestroyed, [&]() { return spPickRef()->GetDestroyed(); });
     UI_DEBUG_CALCULATION(pkeyword, [&]() { return ActivationBlockedKeywordObject.QFormT<BGSKeyword>(); });
     UI_DEBUG_CALCULATION(keywordCheck, [&]() {
-        return pkeyword() != nullptr && spPickRef()->HasKeyword(pkeyword(), spPickRef()->QExtra().GetInstanceData());
+        return pkeyword() != nullptr && spPickRef()->HasKeyword(pkeyword(), spPickRef()->GetInstanceData());
     });
     UI_DEBUG_CALCULATION(pickRefBlocksActivateText, [&]() {
         return spPickRef()->QExtra().GetExtraFlag(EXTRA_FLAG_BLOCK_ACTIVATE_TEXT) || keywordCheck();
@@ -256,10 +256,10 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
                 DialogueItem *pdialogueItem = pprocess->GetGreetingInfo();
                 if (pdialogueItem) {
                     TESTopicInfo *pdialogueInfo = pdialogueItem->GetInfo();
-                    if (pdialogueInfo) {
-                        return pdialogueInfo->QStartSceneOnEnd() ||
-                               (pdialogueInfo->pParentTopic && pdialogueInfo->pParentTopic->QDialogueSubtype() == DST_FAVOR_TRADE);
-                    }
+                    if (pdialogueInfo &&
+                        (pdialogueInfo->QStartSceneOnEnd() ||
+                         (pdialogueInfo->pParentTopic && pdialogueInfo->pParentTopic->QDialogueSubtype() == DST_FAVOR_TRADE)))
+                        return true;
                 }
             }
         }
@@ -400,24 +400,24 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
             char ptemp[512];
             char *pstrtokRemainder = nullptr;
             strcpy_s(ptemp, firstMultiActivateButton().TextStr);
-            rolloverNoun += strtok_s(ptemp, "\n", &pstrtokRemainder);
+            rolloverNoun << strtok_s(ptemp, "\n", &pstrtokRemainder);
             break;
         }
         case UseFullDispalyName:
-            rolloverNoun += spPickRef()->GetDisplayFullName();
+            rolloverNoun << spPickRef()->GetDisplayFullName();
             break;
         case UseCommandedActorDisplayName:
-            rolloverNoun += commandedActorDisplayName();
+            rolloverNoun << commandedActorDisplayName();
             break;
         case UseActivateText: {
             char ptemp[512];
             char *pstrtokRemainder = nullptr;
             strcpy_s(ptemp, getActivateButtonText());
-            rolloverNoun += strtok_s(ptemp, "\n", &pstrtokRemainder);
+            rolloverNoun << strtok_s(ptemp, "\n", &pstrtokRemainder);
             break;
         }
         case UseLoadDoorText:
-            rolloverNoun += autoLoadDoorText().QValue().QString();
+            rolloverNoun << autoLoadDoorText().QValue().QString();
             break;
         }
         return rolloverNoun;
@@ -432,21 +432,21 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
                 char *pstrtokRemainder = nullptr;
                 strcpy_s(ptemp, firstMultiActivateButton().TextStr);
                 strtok_s(ptemp, "\n", &pstrtokRemainder);
-                rolloverVerb += pstrtokRemainder;
+                rolloverVerb << pstrtokRemainder;
             } else {
-                rolloverVerb += firstMultiString();
+                rolloverVerb << firstMultiString();
             }
         } else if (useCommandText()) {
             if (spPickRef() && !pickRefIsActorDoingPlayerCommand() && currentCommandType() != COMMAND_CALL && currentCommandType() != COMMAND_MOVE)
                 rolloverVerb.SPrintF("%s %s", commandModeText(), spPickRef()->GetDisplayFullName());
             else
-                rolloverVerb += commandModeText();
+                rolloverVerb << commandModeText();
         } else if (useActivateText()) {
             char ptemp[512];
             char *pstrtokRemainder = nullptr;
             strcpy_s(ptemp, getActivateButtonText());
             strtok_s(ptemp, "\n", &pstrtokRemainder);
-            rolloverVerb += pstrtokRemainder;
+            rolloverVerb << pstrtokRemainder;
         }
         return rolloverVerb;
     };
@@ -455,7 +455,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     auto getRolloverVerbSecondary = [&]() -> BSString {
         BSString rolloverVerbSecondary;
         if (useMultiActivateButtons() && multiActivateMode() == MARM_TWO_BUTTON)
-            rolloverVerbSecondary += secondMultiActivatebutton().TextStr;
+            rolloverVerbSecondary << secondMultiActivatebutton().TextStr;
         return rolloverVerbSecondary;
     };
     UI_DEBUG_CALCULATION(nextRolloverVerbSecondary, [&]() { return getRolloverVerbSecondary(); });

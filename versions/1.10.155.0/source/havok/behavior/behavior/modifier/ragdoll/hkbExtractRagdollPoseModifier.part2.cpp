@@ -62,53 +62,6 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
 }
 }   // namespace f4m_141ed4e60
 
-// @f4 0x141ed4ea0
-// hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier   hkbextractragdollposemodifier.cpp:30
-namespace f4m_141ed4eb0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x7];
-    unsigned short m58; // +0x58
-    unsigned short m5a; // +0x5a
-    unsigned short m5c; // +0x5c
-    unsigned char m5e; // +0x5e
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x7];
-    unsigned short m58; // +0x58
-    unsigned short m5a; // +0x5a
-    unsigned short m5c; // +0x5c
-    unsigned char m5e; // +0x5e
-};
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142e9ebf8[];
-void hkbNode_ctor(void*, void*);
-
-void* hkbExtractRagdollPoseModifier_ctor(Object* apArg1, Object2* apArg2)
-{
-    hkbNode_ctor(apArg1, apArg2);
-    apArg1->m0 = DAT_142def588;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m0 = DAT_142e9ebf8;
-    apArg1->m58 = apArg2->m58;
-    apArg1->m5a = apArg2->m5a;
-    apArg1->m5c = apArg2->m5c;
-    apArg1->m5e = apArg2->m5e;
-    return apArg1;
-}
-}   // namespace f4m_141ed4eb0
-
 // @f4 0x141ed4f10
 // hkbExtractRagdollPoseModifier::isValid   hkbextractragdollposemodifier.cpp:43
 namespace f4m_141ed4f20 {
@@ -191,28 +144,6 @@ bool hkbExtractRagdollPoseModifier::isValid(const hkbCharacter* character, hkStr
     return true;
 }
 }   // namespace f4m_141ed4f20
-
-// @f4 0x141ed5080
-// hkbExtractRagdollPoseModifier::cloneNode   hkbextractragdollposemodifier.cpp:89
-namespace f4m_141ed5090 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbExtractRagdollPoseModifier_ctor(uint64_t, uint64_t);
-
-void hkbExtractRagdollPoseModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x60));
-  if (value1 == 0) {
-    return;
-  }
-  hkbExtractRagdollPoseModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ed5090
 
 // @f4 0x141ed50d0
 // hkbExtractRagdollPoseModifier::modify   hkbextractragdollposemodifier.cpp:94

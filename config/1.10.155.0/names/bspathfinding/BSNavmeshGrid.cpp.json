@@ -59,7 +59,6 @@
 "?DAT_1438cce00@f4m_14250c350@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_14250dee0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?InitializeFieldsCAnd0And28@f4m_14250c330@@YAPEAEPEAE@Z": "??0BSNavmeshGrid@@QEAA@XZ",
 "?MemoryManager_UpdateInitState@f4m_14250c350@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14250dee0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }

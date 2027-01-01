@@ -124,33 +124,6 @@ IProcedureTreeExecState_1406e8500* BGSProcedureLock_1406e8500::BGSProcedureFollo
 }
 }   // namespace f4m_1406da4e0
 
-// @f4 0x1406da570
-// BGSProcedureFollow::ValidateExecState   bgsprocedurefollow.cpp:182
-namespace f4m_1406da580 {
-struct Result
-{
-    void* unknown000;
-};
-
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
-};
-
-extern void* BGSTypedItem_TypeName;
-
-bool BGSProcedureFollow_ValidateExecState(void* context, Object* object)
-{
-    Result* result = object->unknown028();
-    return result->unknown000 == BGSTypedItem_TypeName;
-}
-}   // namespace f4m_1406da580
-
 // @f4 0x1406da5a0
 // BGSProcedureFollow::InitActorLocation   bgsprocedurefollow.cpp:256
 namespace f4m_1406da5b0 {
@@ -580,33 +553,6 @@ IProcedureTreeExecState_1406e8500* BGSProcedureLock_1406e8500::BGSProcedureFollo
 }
 }   // namespace f4m_1406dab40
 
-// @f4 0x1406dabd0
-// BGSProcedureFollowTo::ValidateExecState   bgsprocedurefollow.cpp:382
-namespace f4m_1406dabe0 {
-struct Result
-{
-    void* unknown000;
-};
-
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
-};
-
-extern void* BGSTypedItem_TypeName;
-
-bool BGSProcedureFollowTo_ValidateExecState(void* context, Object* object)
-{
-    Result* result = object->unknown028();
-    return result->unknown000 == BGSTypedItem_TypeName;
-}
-}   // namespace f4m_1406dabe0
-
 // @f4 0x1406dac00
 // BGSProcedureFollowTo::InitActorLocation   bgsprocedurefollow.cpp:461
 namespace f4m_1406dac10 {
@@ -797,41 +743,6 @@ void RegisterProcedureFollowToFactory() // src: RTTI
     }
 }
 }   // namespace f4m_1406db000
-
-// @f4 0x1406db120
-// BGSProcedureFollowExecState::BGSProcedureFollowExecState   bgsprocedurefollow.cpp:1768
-namespace f4m_1406db130 {
-uint64_t CompanionWarpUtil_ctor(uint64_t);
-uint64_t CompanionWarpUtil_Initialize(uint64_t, uint32_t, float, uint32_t, uint8_t);
-
-extern unsigned char DAT_142cf4cf8[];
-extern uint32_t DAT_14373dd50;
-extern float DAT_14373dd68;
-
-uint64_t BGSProcedureFollowExecState_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cf4cf8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
-    CompanionWarpUtil_ctor((arg1 + 0x48));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x5c) = 0x43000000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x43800000;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x64) = 0x7f7fffff;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x6c) = static_cast<uint16_t>(0);
-    const uint32_t value17 = DAT_14373dd50;
-    const float value18 = DAT_14373dd68;
-    CompanionWarpUtil_Initialize(arg1 + 0x48, value17, value18, 0x96, 1);
-    return arg1;
-}
-}   // namespace f4m_1406db130
 
 // @f4 0x1406db1d0
 // BGSProcedureFollowExecState::~BGSProcedureFollowExecState   bgsprocedurefollow.cpp:1950
@@ -2416,64 +2327,6 @@ BSContainer::ForEachResult EnterIntoCombatToProtectLeaderFunctor::operator()(Com
 	return BSContainer::kContinue;
 }
 }   // namespace f4m_1406e01a0
-
-// @f4 0x1406e04c0
-// BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1406e04d0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1406e04d0
-
-// @f4 0x1406e0610
-// BGSProcedureFollowExecState::`scalar deleting destructor'
-namespace f4m_1406e0620 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSProcedureFollowExecState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureFollowExecState_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSProcedureFollowExecState_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406e0620
 
 // @f4 0x1406e0950
 // BSPathingRequest::GetSoftGoalRadius   bspathingrequest.h:203

@@ -52,69 +52,6 @@ void* getVtablehkxVertexAnimation_f()
 }
 }   // namespace f4m_141a989b0
 
-// @f4 0x141a98a40
-// hkxVertexAnimation::hkxVertexAnimation   hkxvertexanimation.inl:16
-namespace f4m_141a98a50 {
-// addr: 0x141a98a50
-// src: RTTI (hkxVertexAnimation constructor)
-
-class hkFinishLoadedObjectFlag_141a98a50 { public: int m_finishing; };
-
-extern const void* const DAT_142e04a28[];
-
-extern "C" void hkxVertexBuffer_ctor(void* self, hkFinishLoadedObjectFlag_141a98a50 flag);
-
-struct hkxVertexAnimation_141a98a50
-{
-    const void* m_vtable;
-    uint8_t m_pad[0x10];
-    uint8_t m_vertData[0x88];
-};
-
-void* hkxVertexAnimation_ctor(hkxVertexAnimation_141a98a50* self, hkFinishLoadedObjectFlag_141a98a50 flag)
-{
-    self->m_vtable = DAT_142e04a28;
-    hkxVertexBuffer_ctor(&self->m_vertData, flag);
-    return self;
-}
-}   // namespace f4m_141a98a50
-
-// @f4 0x141a98e10
-// hkxVertexAnimation::`scalar deleting destructor'
-namespace f4m_141a98e20 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkxVertexAnimation_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141a98e20(hkObj* self, uint32_t flags) {
-    hkxVertexAnimation_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xc0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141a98e20
-
 // @f4 0x142ae9ef0
 // `dynamic initializer for 'hkxVertexAnimationClass''   hkxvertexanimationreflection.cpp:113
 namespace f4m_142ae9f00 {

@@ -236,56 +236,6 @@ void BGSCellNumericIDArrayMap::RemoveReference(unsigned int aiCellID, unsigned i
 }
 }   // namespace f4m_140cfcb90
 
-// @f4 0x140cfcc80
-// BGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap   bgssaveloadreferencesmap.cpp:66
-namespace f4m_140cfcc90 {
-// The end marks of the hash maps.  src: reasoned (.data)
-extern uint32_t DAT_1436cdad4;
-extern uint32_t DAT_143789f00;
-extern uint32_t DAT_143789f04;
-
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSReadWriteLock {
-    BSReadWriteLock() : writerThread(0), lockCount(0) {}
-
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-// The references a save knows, by form ID and by cell.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-class BGSSaveLoadReferencesMap {
-public:
-    BGSSaveLoadReferencesMap();
-
-    BSTHashMap<&DAT_1436cdad4> references;
-    BSTHashMap<&DAT_143789f00> cellReferences;
-    BSTHashMap<&DAT_143789f04> worldReferences;
-    BSReadWriteLock lock;
-};
-
-// src: modding community (Buffout 4 PDB)
-BGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap()
-{
-}
-}   // namespace f4m_140cfcc90
-
 // @f4 0x140cfcd40
 // BGSSaveLoadReferencesMap::Clear   bgssaveloadreferencesmap.cpp:76
 namespace f4m_140cfcd50 {

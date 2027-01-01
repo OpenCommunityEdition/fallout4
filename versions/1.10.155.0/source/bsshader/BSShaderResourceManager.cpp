@@ -1,9 +1,11 @@
+#include "bscore/memorymanager.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
 #include "bsmain/bstexturestreamer.local.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshaderresourcemanager.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/bsdynamiclines.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
@@ -13,6 +15,7 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
@@ -172,6 +175,15 @@ void *BSShaderResourceManager::CreateVertexBuffer(unsigned int &auiDataSize, voi
 
 void BSShaderResourceManager::DecRefVertexBuffer(void *apRendererData) {
     BSGraphics::gRenderer.DecRef(static_cast<BSGraphics::VertexBuffer *>(apRendererData));
+}
+
+NiShadeProperty *BSShaderResourceManager::CreateDefaultEffectShaderProperty(bool abVertexColors, bool abSkinned) {
+    BSEffectShaderProperty *pEffectShaderProperty = new BSEffectShaderProperty;
+    pEffectShaderProperty->SetFlag(31, true);
+    pEffectShaderProperty->SetFlag(32, true);
+    pEffectShaderProperty->SetFlag(37, abVertexColors);
+    pEffectShaderProperty->SetFlag(1, abSkinned);
+    return pEffectShaderProperty;
 }
 
 void BSShaderResourceManager::CreateTangentSpace(unsigned int auiNumTriangles, unsigned short *apIndices, unsigned int auiNumVertices,

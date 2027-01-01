@@ -1,8 +1,45 @@
 #include "bsanimation/bsanimationgraphevent.h"
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstvalueevent.h"
+#include "bsdevices/bsinputdevicemanager.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/menucursor.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
+#include "game/ai/camera/playercamera.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/interface3drenderer.h"
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboymanager.local.h"
+#include "game/misc/taskqueueinterface.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/oldscreeneffectcontrol.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
+#include "shared/tesforms/objects/bgsterminal.h"
+
+namespace InterfaceStrings { const BSFixedString &QPipboyMenu(); }
+namespace InterfaceStrings { const BSFixedString &QTerminalMenu(); }
+extern NiPointer<PlayerCharacter> pPlayer;
+namespace PowerArmor { bool QActorInPowerArmor(const Actor &); }
+extern SettingT<INISettingCollection> fPipboyLargeBurstIntensity;
+extern SettingT<INISettingCollection> fPipboyLargeBurstFadeRate;
+extern SettingT<INISettingCollection> fPipboySmallBurstIntensity;
+extern SettingT<INISettingCollection> fPipboySmallBurstFadeRate;
+extern SettingT<INISettingCollection> fPipboyShudderIntensity;
+extern SettingT<INISettingCollection> fPipboyShudderDuration;
+extern SettingT<INISettingCollection> fPipboyVerticalHoldCount;
+extern SettingT<INISettingCollection> fPipboyVerticalHoldRate;
+extern SettingT<INISettingCollection> uPipboyConstraintHeight_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintWidth_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintTLY_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintHeight;
+extern SettingT<INISettingCollection> uPipboyConstraintWidth;
+extern SettingT<INISettingCollection> uPipboyConstraintTLY;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX;
 
 SettingT<INISettingCollection> fPipboyLoopFadeTimeSeconds("fPipboyLoopFadeTimeSeconds:Pipboy", 0.5f);
 SettingT<INISettingCollection> fPipboyScanlineFrequency("fScanlineFrequency:Pipboy", 200.0f);
@@ -56,7 +93,108 @@ PipboyListeningFunctor::PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEven
 
 }  // namespace
 
+const BSFixedString &PipboyManager::Get3DRendererName() const {
+    return InterfaceStrings::QPipboyMenu();
+}
+
+void PipboyManager::PlayPipboyOpenAnim(const BSFixedString &arMenuToOpen) {
+    static BSFixedString strpipboyOpened("pipboyOpened");
+    if (!bPipboyOpening) {
+        bPipboyOpening = true;
+        strMenuToOpen = arMenuToOpen;
+        PlayerCamera::QInstance().StartPipboyMode(false);
+        strOpenAnimEvent = strpipboyOpened;
+        StartAnimationGraphListening();
+        TaskQueueInterface::GetInstance()->QueueShowPipboy(DO_ACTION_PIPBOY);
+    }
+}
+
+void PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal *apTerminalRef) {
+    pTerminalToLoad = apTerminalRef;
+    PlayPipboyOpenAnim(InterfaceStrings::QTerminalMenu());
+}
+
+bool PipboyManager::GetLoadMenuImmediate(const BSFixedString &arMenuName) const {
+    return arMenuName == InterfaceStrings::QPipboyMenu();
+}
+
+bool PipboyManager::GetAnimationsAllowed() const {
+    return !PowerArmor::QActorInPowerArmor(*pPlayer);
+}
+
+bool PipboyManager::QPipboyActive() const {
+    BSAutoLock<BSSpinLock> autoLock(bPipboyActive.QDataLock());
+    return bPipboyActive.QValue();
+}
+
 void PipboyManager::ProcessRaise() {
     eLoweringReason = LR_NONE;
     _PipboyRaising = false;
+}
+
+void PipboyManager::EnableRenderer(bool abEnable) {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (pByName) {
+        if (abEnable)
+            pByName->Enable(false);
+        else
+            pByName->Disable();
+    }
+}
+
+void PipboyManager::TriggerLargeBurst() {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (pByName) {
+        float fFloat = fPipboyLargeBurstIntensity.Float();
+        float fFloat2 = fPipboyLargeBurstFadeRate.Float();
+        OldScreenEffectControl &kOffscreen_QPipboyEffectControl = pByName->Offscreen_QPipboyEffectControl();
+        kOffscreen_QPipboyEffectControl.TriggerBurst(fFloat, fFloat2);
+    }
+}
+
+void PipboyManager::TriggerSmallBurst() {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (pByName) {
+        float fFloat = fPipboySmallBurstIntensity.Float();
+        float fFloat2 = fPipboySmallBurstFadeRate.Float();
+        OldScreenEffectControl &kOffscreen_QPipboyEffectControl = pByName->Offscreen_QPipboyEffectControl();
+        kOffscreen_QPipboyEffectControl.TriggerBurst(fFloat, fFloat2);
+    }
+}
+
+void PipboyManager::TriggerShudder() {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (pByName) {
+        float fFloat = fPipboyShudderIntensity.Float();
+        float fFloat2 = fPipboyShudderDuration.Float();
+        OldScreenEffectControl &kOffscreen_QPipboyEffectControl = pByName->Offscreen_QPipboyEffectControl();
+        kOffscreen_QPipboyEffectControl.TriggerShudder(fFloat, fFloat2);
+    }
+}
+
+void PipboyManager::TriggerVHold() {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (pByName) {
+        float fFloat = fPipboyVerticalHoldCount.Float();
+        float fFloat2 = fPipboyVerticalHoldRate.Float();
+        OldScreenEffectControl &kOffscreen_QPipboyEffectControl = pByName->Offscreen_QPipboyEffectControl();
+        kOffscreen_QPipboyEffectControl.TriggerVerticalHold(fFloat2, fFloat);
+    }
+}
+
+void PipboyManager::UpdateCursorConstraint(bool abEnable) {
+    if (abEnable && BSInputDeviceManager::QInstance().QUsingGamepad()) {
+        if (PowerArmor::QActorInPowerArmor(*pPlayer))
+            MenuCursor::QInstance().SetCursorConstraintsRaw(uPipboyConstraintTLX_PowerArmor.UInt(), uPipboyConstraintTLY_PowerArmor.UInt(),
+                uPipboyConstraintWidth_PowerArmor.UInt(), uPipboyConstraintHeight_PowerArmor.UInt());
+        else
+            MenuCursor::QInstance().SetCursorConstraintsRaw(uPipboyConstraintTLX.UInt(), uPipboyConstraintTLY.UInt(),
+                uPipboyConstraintWidth.UInt(), uPipboyConstraintHeight.UInt());
+    } else {
+        MenuCursor::QInstance().ClearConstraints();
+    }
+}
+
+bool PipboyManager::ShouldAnimateLowering() const {
+    return eLoweringReason != LR_PERK_GRID && !PowerArmor::QActorInPowerArmor(*pPlayer);
 }

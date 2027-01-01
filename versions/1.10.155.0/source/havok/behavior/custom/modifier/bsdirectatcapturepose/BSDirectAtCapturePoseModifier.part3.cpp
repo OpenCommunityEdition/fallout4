@@ -72,32 +72,6 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(hkFinishLoadedObjec
 }
 }   // namespace f4m_141f65240
 
-// @f4 0x141f65270
-// BSDirectAtCapturePoseModifier::cloneNode   bsdirectatcaptureposemodifier.cpp:57
-namespace f4m_141f65280 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDirectAtCapturePoseModifier_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f65280(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSDirectAtCapturePoseModifier_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f65280
-
 // @f4 0x141f652d0
 // BSDirectAtCapturePoseModifier::getActiveEvents   bsdirectatcaptureposemodifier.cpp:75
 namespace f4m_141f652e0 {
@@ -137,61 +111,6 @@ void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* ob
     }
 }
 }   // namespace f4m_141f65310
-
-// @f4 0x141f656d0
-// BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier   bsdirectatcaptureposemodifier.cpp:48
-namespace f4m_141f656e0 {
-// src: RTTI (BSDirectAtCapturePoseModifier vftable at 0x142ea4678); copy
-// constructor of the Havok behavior modifier.
-
-extern "C" char DAT_142def588[];  // ??_7hkbModifier@@6B@
-extern "C" char DAT_142ea4678[];  // ??_7BSDirectAtCapturePoseModifier@@6B@
-
-// Base node copy constructor.
-extern "C" void hkbNode_ctor_2(void* self, const void* other);
-
-struct hkbNode
-{
-    uint8_t m_auData[0x50];
-
-    hkbNode(const hkbNode& other)
-    {
-        hkbNode_ctor_2(this, &other);
-    }
-};
-
-struct __declspec(align(8)) hkbModifier : hkbNode
-{
-    uint8_t m_bFlag50;      // 0x50
-    uint8_t m_auPadding[7]; // 0x51..0x57
-
-    hkbModifier(const hkbModifier& other)
-        : hkbNode(other)
-    {
-        *(char**)this = DAT_142def588;
-        m_bFlag50 = other.m_bFlag50;
-    }
-};
-
-struct BSDirectAtCapturePoseModifier : hkbModifier
-{
-    int32_t m_iValue58;  // 0x58
-    uint8_t m_bFlag5c;   // 0x5c
-    uint8_t m_bFlag5d;   // 0x5d
-
-    BSDirectAtCapturePoseModifier(const BSDirectAtCapturePoseModifier& other);
-};
-
-BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(
-    const BSDirectAtCapturePoseModifier& other)
-    : hkbModifier(other)
-{
-    *(char**)this = DAT_142ea4678;
-    m_iValue58 = other.m_iValue58;
-    m_bFlag5c = other.m_bFlag5c;
-    m_bFlag5d = other.m_bFlag5d;
-}
-}   // namespace f4m_141f656e0
 
 // @f4 0x141f657c0
 // BSDirectAtCapturePoseModifier::`scalar deleting destructor'

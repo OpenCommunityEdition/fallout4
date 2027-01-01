@@ -4,70 +4,6 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 
-// @f4 0x1425426a0
-// MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual   movementagentpathfollowervirtual.cpp:51
-namespace f4m_1425426b0 {
-class MovementAgent {
-public:
-    MovementAgent() throw();
-    virtual void Update() = 0;
-private:
-    unsigned char state[0x10];
-};
-
-class __declspec(novtable) IMovementPlannerAgent {
-public:
-    virtual void Plan() = 0;
-};
-
-class __declspec(novtable) IMovementPathManagerAgent {
-public:
-    virtual void UpdatePath() = 0;
-};
-
-class __declspec(novtable) IMovementQueryPathFollowing {
-public:
-    virtual void QueryFollowing() = 0;
-};
-
-class __declspec(novtable) IMovementSetPathFollowing {
-public:
-    virtual void SetFollowing() = 0;
-};
-
-// BSSpinLock constructed out of line (BSReadWriteLock_ctor).
-struct BSSpinLock_FUN_141b10910 : BSSpinLock
-{
-    BSSpinLock_FUN_141b10910() throw();
-};
-
-class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
-    public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing { // src: named vtables
-public:
-    MovementAgentPathFollowerVirtual() throw();
-    virtual void Update();
-    virtual void Plan();
-    virtual void UpdatePath();
-    virtual void QueryFollowing();
-    virtual void SetFollowing();
-
-private:
-    BSSpinLock_FUN_141b10910 lock;
-    uint32_t field40;
-    void* field48;
-    void* field50;
-    void* field58;
-};
-
-MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual() throw()
-{
-    field40 = 0;
-    field48 = 0;
-    field50 = 0;
-    field58 = 0;
-}
-}   // namespace f4m_1425426b0
-
 // @f4 0x142542710
 // MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual   movementagentpathfollowervirtual.cpp:57
 namespace f4m_142542720 {
@@ -220,40 +156,6 @@ void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFo
     (*reinterpret_cast<Registry_1425428c0**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace f4m_1425428c0
-
-// @f4 0x142542a30
-// MovementAgentPathFollowerVirtual::GetPlannerAgentType   movementagentpathfollowervirtual.cpp:171
-namespace f4m_142542a40 {
-struct Virtual2
-{
-	virtual void F0();
-	virtual void F1();
-};
-
-void MovementAgentPathFollowerVirtual_GetPlannerAgentType(char* apThis)
-{
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
-}
-}   // namespace f4m_142542a40
-
-// @f4 0x142542a50
-// MovementAgentPathFollowerVirtual::GetPathManagerAgentType   movementagentpathfollowervirtual.cpp:178
-namespace f4m_142542a60 {
-struct BSTArray_142542a60
-{
-    void* vftable; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-};
-
-void MovementAgentPathFollowerVirtual_GetPathManagerAgentType(BSTArray_142542a60* self)
-{
-    BSTArray_142542a60* other = (BSTArray_142542a60*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray_142542a60*))other->vftable)[1](other);
-}
-}   // namespace f4m_142542a60
 
 // @f4 0x142542a80
 // MovementAgentPathFollowerVirtual::UpdateLargeDelta   movementagentpathfollowervirtual.cpp:196
@@ -498,46 +400,6 @@ void MovementAgentPathFollowerVirtual::SetNewPath(
 }
 }   // namespace f4m_142542ae0
 
-// @f4 0x142542bf0
-// MovementAgentPathFollowerVirtual::PathManagerUpdate   movementagentpathfollowervirtual.cpp:503
-namespace f4m_142542c00 {
-void BSReadWriteLock_LockForRead(void* lock);
-void BSReadWriteLock_UnlockRead(void* lock);
-
-struct ScopedLock_142542c00
-{
-    ScopedLock_142542c00(void* lock) : held(lock)
-    {
-        BSReadWriteLock_LockForRead(lock);
-    }
-
-    ~ScopedLock_142542c00()
-    {
-        if (held != 0)
-            BSReadWriteLock_UnlockRead(held);
-    }
-
-    void* held;
-};
-
-struct Owner_142542c00
-{
-    char pad00[0x18];
-    void* lock;
-    uint32_t unk20;
-    uint32_t unk24;
-};
-
-void MovementAgentPathFollowerVirtual_PathManagerUpdate(Owner_142542c00* self, uint32_t* result, uint32_t* out)
-{
-    ScopedLock_142542c00 guard(&self->lock);
-
-    *out = 0;
-    if (self->unk20 == 3)
-        *out = 4;
-}
-}   // namespace f4m_142542c00
-
 // @f4 0x142542c60
 // MovementAgentPathFollowerVirtual::ClearPath   movementagentpathfollowervirtual.cpp:528
 namespace f4m_142542c70 {
@@ -769,26 +631,6 @@ bool MovementAgentPathFollowerVirtual_IsPathing(MovementAgentPathFollowerVirtual
 }
 }   // namespace f4m_142542e00
 
-// @f4 0x142542e40
-// MovementAgentPathFollowerVirtual::IsMoving   movementagentpathfollowervirtual.cpp:601
-namespace f4m_142542e50 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-};
-
-
-void MovementAgentPathFollowerVirtual_IsMoving(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
-    return;
-}
-}   // namespace f4m_142542e50
-
 // @f4 0x142542e50
 // MovementAgentPathFollowerVirtual::GetCurrentRequest   movementagentpathfollowervirtual.cpp:609
 namespace f4m_142542e60 {
@@ -1001,30 +843,6 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_142543090
-
-// @f4 0x142543a50
-// MovementAgentPathFollowerVirtual::`scalar deleting destructor'
-namespace f4m_142543a60 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgentPathFollowerVirtual_dtor(void*, int);
-
-void* MovementAgentPathFollowerVirtual_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementAgentPathFollowerVirtual_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142543a60
 
 // @f4 0x142543b20
 // BSPathingRequest::GetWaitIfPlayerWaits   bspathingrequest.h:227

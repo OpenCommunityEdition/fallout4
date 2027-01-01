@@ -21,6 +21,14 @@ class __declspec(dllexport) NiParticleSystem;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void ClearArray<BSParticleSystemManager::QueuedMPS, BSTArrayHeapAllocator>(BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator> &, bool);
 template void BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::ConstructItems<BSParticleSystemManager::QueuedMPS *const &>(unsigned int, unsigned int, BSParticleSystemManager::QueuedMPS *const &);
 template BSContainer::ForEachResult BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BSParticleSystemManager::QueuedMPS>>(BSContainer::ArrayElementDeleter<BSParticleSystemManager::QueuedMPS> &);
@@ -37,6 +45,7 @@ template NiPointer<BSParticleSystemManager>::~NiPointer();
 template NiPointer<BSValueNode>::~NiPointer();
 template bool BSTArrayConstIterator<BSParticleSystemManager::QueuedMPS *>::operator!=(BSTArrayConstIterator<BSParticleSystemManager::QueuedMPS *> const &) const;
 template BSParticleSystemManager::QueuedMPS *& BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSValueNode>, BSValueNode *>;
 template BSValueNode * NiPointer<BSValueNode>::operator->() const;
 template BSParticleSystemManager::QueuedMPS *& BSTArrayIterator<BSParticleSystemManager::QueuedMPS *>::operator*() const;
 template BSTArrayIterator<BSParticleSystemManager::QueuedMPS *> & BSTArrayIterator<BSParticleSystemManager::QueuedMPS *>::operator++();

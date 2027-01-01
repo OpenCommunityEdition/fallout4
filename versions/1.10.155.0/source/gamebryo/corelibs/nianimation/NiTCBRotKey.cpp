@@ -44,6 +44,13 @@ void NiTCBRotKey::Interpolate(float fTime, const NiAnimationKey *pKey0, const Ni
         static_cast<const NiTCBRotKey *>(pKey1)->m_quat);
 }
 
+void NiTCBRotKey::LoadBinary(NiStream &stream) {
+    NiRotKey::LoadBinary(stream);
+    NiStreamLoadBinary(stream, m_fTension);
+    NiStreamLoadBinary(stream, m_fContinuity);
+    NiStreamLoadBinary(stream, m_fBias);
+}
+
 void NiTCBRotKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiRotKey::SaveBinary(stream, pkKey);
     NiStreamSaveBinary(stream, pkKey[5]);

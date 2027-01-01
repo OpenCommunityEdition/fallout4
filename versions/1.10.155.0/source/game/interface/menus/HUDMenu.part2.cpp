@@ -602,60 +602,6 @@ void HUDMenu::OnHUDMessage_SetMode(const HUDData& arHUDData)
 }
 }   // namespace f4m_141279160
 
-// @f4 0x141279250
-// HUDMenu::AdvanceMovie   hudmenu.cpp:868
-namespace f4m_141279260 {
-// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for its lifetime.  src: reasoned
-class MemoryContextScope {
-public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(void* params);
-    virtual void MapCodeObjectFunctions();
-};
-
-// A menu.  src: PC_PDB_2019 (class name and virtual order)
-class IMenu : public SWFToCodeFunctionHandler {
-public:
-    virtual void ProcessMessage(void* message);
-    // src: PC_PDB_2019 (bound name)
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-};
-
-// The base of the game's menus.  src: PC_PDB_2019 (class name)
-class GameMenuBase : public IMenu {
-};
-
-// The HUD.  src: PC_PDB_2019 (class name)
-class HUDMenu : public GameMenuBase {
-public:
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-
-private:
-    // src: PC_PDB_2019 (bound name)
-    void UpdateHUD();
-};
-
-// Advances the HUD: updates its parts, then its movie, with the HUD's memory context set.
-// src: PC_PDB_2019 0x141279260
-void HUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
-{
-    MemoryContextScope context(0x44);
-    UpdateHUD();
-    IMenu::AdvanceMovie(afTimeDelta, auiTime);
-}
-}   // namespace f4m_141279260
-
 // @f4 0x141279320
 // HUDMenu::Call   hudmenu.cpp:466
 #pragma push_macro("SF_INLINE")

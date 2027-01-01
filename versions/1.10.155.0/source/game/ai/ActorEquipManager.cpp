@@ -4,12 +4,26 @@
 #include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+
+void ObjectEquipParams::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&uiNumber, 4, 0);
+    apSaveGameBuffer->SaveFormID(pEquipSlot, 0);
+    apSaveGameBuffer->SaveFormID(pSlotBeingReplaced, 0);
+    apSaveGameBuffer->SaveData(&bQueueEquip, 1, 0);
+    apSaveGameBuffer->SaveData(&bForceEquip, 1, 0);
+    apSaveGameBuffer->SaveData(&bPlayEquipSounds, 1, 0);
+    apSaveGameBuffer->SaveData(&bApplyNow, 1, 0);
+    apSaveGameBuffer->SaveData(&bExtraWasDeleted, 1, 0);
+}
 
 void ObjectEquipParams::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&uiNumber, 4);

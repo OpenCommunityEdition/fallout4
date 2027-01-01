@@ -205,32 +205,6 @@ void Modifier_141f66a50::BSEventEveryNEventsModifier_handleEvent(Context_141f66a
 }
 }   // namespace f4m_141f66a50
 
-// @f4 0x141f66b10
-// BSEventEveryNEventsModifier::cloneNode   bseventeveryneventsmodifier.cpp:101
-namespace f4m_141f66b20 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSEventEveryNEventsModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f66b20(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x88);
-    return mem ? BSEventEveryNEventsModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f66b20
-
 // @f4 0x141f66c00
 // BSEventEveryNEventsModifier::ChooseNewRandomNumber   bseventeveryneventsmodifier.cpp:129
 namespace f4m_141f66c10 {

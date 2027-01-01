@@ -2153,39 +2153,6 @@ float BGSTerrainNode::GetRangeSq(const NiPoint3& aViewPosition)
 }
 }   // namespace f4m_1407c8090
 
-// @f4 0x142a67800
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >:   bsresourcestreamer.h:162
-namespace f4m_142a67810 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a67810
-
-// @f4 0x142a67810
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a67820 {
-extern uint8_t destroy_MaxKeyValue_5;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_5(void) {
-    return atexit_f(&destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a67820
-
-// @f4 0x142a67820
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_142a67830 {
-extern uint8_t destroy_MaxKeyValue_6;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_6(void) {
-    return atexit_f(&destroy_MaxKeyValue_6);
-}
-}   // namespace f4m_142a67830
-
 // @f4 0x142a67830
 // `dynamic initializer for 'BGSTerrainNode::fCellWidth''   bgsterrainnode.cpp:70
 namespace f4m_142a67840 {
@@ -2196,33 +2163,3 @@ void init_fCellWidth()
     BGSTerrainNode_fCellWidth = 4096.0f;
 }
 }   // namespace f4m_142a67840
-
-// @f4 0x142bbeeb0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
-namespace f4m_142bbeec0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142bbeec0
-
-// @f4 0x142bbeec0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bbeed0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_11()
-{
-}
-}   // namespace f4m_142bbeed0
-
-// @f4 0x142bbeed0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142bbeee0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_12()
-{
-}
-}   // namespace f4m_142bbeee0

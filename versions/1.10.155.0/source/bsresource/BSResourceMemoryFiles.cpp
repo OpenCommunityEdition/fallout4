@@ -37,6 +37,16 @@ ErrorCode MemoryFileStream::DoGetInfo(Info &arResult) {
     return EC_UNSUPPORTED;
 }
 
+ErrorCode MemoryFileLocation::DoCreateAsyncStream(const char *apString,
+                                                  BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer,
+                                                  Location *&arValue, bool abValue, LocationTraverser *apLocationTraverser) {
+    return EC_UNSUPPORTED;
+}
+
+ErrorCode MemoryFileLocation::DoTraversePrefix(const char *apString, LocationTraverser &arLocationTraverser) {
+    return EC_UNSUPPORTED;
+}
+
 ErrorCode MemoryFileLocation::DoGetInfo(const char *apString, Info &arInfo, LocationTraverser *apLocationTraverser) {
     return EC_UNSUPPORTED;
 }

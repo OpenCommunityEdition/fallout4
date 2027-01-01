@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementsettweener.h"
+#include "bspathfinding/movementcorrection.h"
 #include "bspathfinding/movementtweeneragenttargetposandvel.h"
 #include "bssystem/bsfixedstring.h"
 
@@ -42,4 +43,20 @@ unsigned char MovementTweenerAgentTargetPosAndVel::GetAgentSaveType() const {
 
 unsigned char MovementTweenerAgentTargetPosAndVel::QClassAgentSaveType() {
     return 20;
+}
+
+void MovementTweenerAgentTargetPosAndVel::SetCorrectionData(const MovementCorrectionData &arCorrection) {
+    SetCorrection(arCorrection.TargetLocation, arCorrection.TargetRotation, arCorrection.EndVelocity, arCorrection.EndRotSpeed,
+        arCorrection.fCorrectionStartTime, arCorrection.fCorrectionEndTime, arCorrection.fCorrectionStartRotateTime,
+        arCorrection.fCorrectionEndRotateTime, arCorrection.fTotalTime);
+}
+
+bool MovementTweenerAgentTargetPosAndVel::GetTweenerActive() const {
+    return State.fCurrentTime >= fStartTime && State.fCurrentTime < fEndTime;
+}
+
+float MovementTweenerAgentTargetPosAndVel::GetTweenerTimeRemaining() const {
+    if (fEndTime - State.fCurrentTime <= 0.0f)
+        return 0.0f;
+    return fEndTime - State.fCurrentTime;
 }

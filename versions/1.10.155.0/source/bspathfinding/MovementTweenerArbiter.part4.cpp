@@ -213,41 +213,6 @@ void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, cha
 }
 }   // namespace f4m_1424f68a0
 
-// @f4 0x1424f68c0
-// MovementTweenerArbiter::SetupTweenerForNextAnim   movementtweenerarbiter.cpp:347
-namespace f4m_1424f68d0 {
-class MovementTweenerArbiter;
-
-void MovementCorrection_op_assign(void* member);
-
-// src: RTTI (slot 1 of MovementTweenerArbiter's vtable); the function's name is not known. Calls MovementCorrection_op_assign on the
-// member at +0x38 and answers true.
-bool MovementTweenerArbiter_SetupTweenerForNextAnim(MovementTweenerArbiter* object)
-{
-    MovementCorrection_op_assign(reinterpret_cast<char*>(object) + 0x38);
-    return true;
-}
-}   // namespace f4m_1424f68d0
-
-// @f4 0x1424f68e0
-// MovementTweenerArbiter::ClearTweenerData   movementtweenerarbiter.cpp:356
-namespace f4m_1424f68f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x38];
-    unsigned char m38; // +0x38
-};
-
-void MovementCorrection_ClearCorrection(void*);
-
-void MovementTweenerArbiter_ClearTweenerData(Object* apArg1)
-{
-    MovementCorrection_ClearCorrection(&apArg1->m38);
-}
-}   // namespace f4m_1424f68f0
-
 // @f4 0x1424f68f0
 // MovementTweenerArbiter::InitTweeningCorrection   movementtweenerarbiter.cpp:196
 namespace f4m_1424f6900 {
@@ -298,43 +263,6 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
 }
 }   // namespace f4m_1424f6900
 
-// @f4 0x1424f6960
-// MovementTweenerArbiter::GetTransform   movementtweenerarbiter.cpp:366
-namespace f4m_1424f6970 {
-extern "C" void NiMatrix3_FromEulerAnglesZXY(void* self, float xmm1, float xmm2, float xmm3);
-
-struct Src_1424f6970 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-};
-
-struct Dst_1424f6970 {
-    uint8_t unk00[0x30];
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-};
-
-extern "C" bool MovementTweenerArbiter_GetTransform(Src_1424f6970* src, Dst_1424f6970* dst)
-{
-    dst->unk30 = src->unk08;
-    dst->unk34 = src->unk0c;
-    dst->unk38 = src->unk10;
-    float f18 = *reinterpret_cast<float*>(&src->unk18);
-    float f14 = *reinterpret_cast<float*>(&src->unk14);
-    float f1c = *reinterpret_cast<float*>(&src->unk1c);
-    NiMatrix3_FromEulerAnglesZXY(dst, f1c, f14, f18);
-    dst->unk3c = 0x3F800000;
-    return true;
-}
-}   // namespace f4m_1424f6970
-
 // @f4 0x1424f69b0
 // MovementTweenerArbiter::GetCCTransform   movementtweenerarbiter.cpp:378
 namespace f4m_1424f69c0 {
@@ -383,42 +311,6 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
     return true;
 }
 }   // namespace f4m_1424f69c0
-
-// @f4 0x1424f6a40
-// MovementTweenerArbiter::GetSpeeds   movementtweenerarbiter.cpp:391
-namespace f4m_1424f6a50 {
-class MovementTweenerArbiter;
-
-// src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
-// +0x20 into the point it is given and the value at +0x2C into *heading; answers true.
-bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* point, uint32_t* heading)
-{
-    const uint32_t* fields = reinterpret_cast<const uint32_t*>(object);
-    point[0] = fields[8];
-    point[1] = fields[9];
-    point[2] = fields[10];
-    *heading = fields[11];
-    return true;
-}
-}   // namespace f4m_1424f6a50
-
-// @f4 0x1424f6a60
-// MovementTweenerArbiter::GetCorrection   movementtweenerarbiter.cpp:401
-namespace f4m_1424f6a70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-};
-
-void* MovementTweenerArbiter_GetCorrection(UnkObject* self) {
-    return &self->unk30;
-}
-}   // namespace f4m_1424f6a70
 
 // @f4 0x1424f6a70
 // MovementTweenerArbiter::GetTweenerActive   movementtweenerarbiter.cpp:408
@@ -917,21 +809,6 @@ void MovementTweenerArbiter::LoadGame(BSPathingStreamRead& arStream)
     BSPathingStream::Trait<float>::Read(arStream, State.fLastFrameRotationSpeed);
 }
 }   // namespace f4m_1424f6db0
-
-// @f4 0x1424f73c0
-// MovementTweenerAgent::GetTweenerAgentType   movementtweenerarbiter.cpp:56
-namespace f4m_1424f73d0 {
-struct Virtual2
-{
-	virtual void F0();
-	virtual void F1();
-};
-
-void MovementTweenerAgent_GetTweenerAgentType(char* apThis)
-{
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
-}
-}   // namespace f4m_1424f73d0
 
 // @f4 0x1424f7540
 // AutoRegisterMovementArbiterCreator<MovementTweenerArbiter>::AutoRegisterMovementArbiterCreator<MovementTweenerArbiter>   movementarbiter.h:157

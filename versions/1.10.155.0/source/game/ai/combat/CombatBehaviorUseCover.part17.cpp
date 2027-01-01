@@ -140,23 +140,6 @@ void init_MaxKeyValue_3()
 }
 }   // namespace f4m_142abfab0
 
-// @f4 0x142abfae0
-// `dynamic initializer for 'CombatEventT<CombatMovementEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142abfaf0 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID_3;
-
-extern "C" uint32_t init_uiEventID_2()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_3 = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142abfaf0
-
 // @f4 0x142bed450
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
 namespace f4m_142bed460 {

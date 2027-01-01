@@ -127,51 +127,6 @@ void FlagWordOwner::ClearLowBit()
 }
 }   // namespace f4m_1409bbeb0
 
-// @f4 0x1409bbeb0
-// CombatViewController::SaveGame   combatviewcontroller.cpp:91
-namespace f4m_1409bbec0 {
-extern "C" void CombatObjectT_SaveGame();
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, void* src, uint32_t a, uint32_t b, uint32_t c);
-extern "C" void CombatFlagsT_SaveGame(void* self, void* writer);
-
-struct Cls_1409bbec0 {
-    uint8_t unk00[0x10];
-    float unk10;
-    float unk14;
-    float unk18;
-    uint8_t unk1c[0xc];
-    uint8_t unk28[4];
-    uint8_t unk2c[4];
-};
-
-struct Writer_1409bbec0 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void CombatViewController_SaveGame(Cls_1409bbec0* self, Writer_1409bbec0* writer)
-{
-    CombatObjectT_SaveGame();
-    uint32_t newSize = writer->size + 0xc;
-    float f0 = self->unk10;
-    float f1 = self->unk14;
-    float f2 = self->unk18;
-    if (newSize > writer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    }
-    uint8_t* dst = writer->data + writer->size;
-    *reinterpret_cast<float*>(dst) = f0;
-    *reinterpret_cast<float*>(dst + 4) = f1;
-    *reinterpret_cast<float*>(dst + 8) = f2;
-    writer->size = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(writer, self->unk28, 4, 4, 0);
-    CombatFlagsT_SaveGame(self->unk2c, writer);
-}
-}   // namespace f4m_1409bbec0
-
 // @f4 0x1409bbf70
 // CombatViewController::LoadGame   combatviewcontroller.cpp:102
 namespace f4m_1409bbf80 {
@@ -985,39 +940,6 @@ extern "C" CombatViewController_1409bdbb0* CombatViewControllerStandard_scalar_d
 }
 }   // namespace f4m_1409bdbb0
 
-// @f4 0x142a737a0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a737b0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a737b0
-
-// @f4 0x142a737d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a737e0 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a737e0
-
 // @f4 0x142a73810
 // `dynamic initializer for 'CombatEventT<CombatPathStateChangeEvent>::uiEventID''   combatevent.inl:23
 namespace f4m_142a73820 {
@@ -1031,33 +953,3 @@ void init_uiEventID()
     DAT_145a594e0 = value + 1;
 }
 }   // namespace f4m_142a73820
-
-// @f4 0x142bc5f10
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc5f20 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc5f20() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc5f20

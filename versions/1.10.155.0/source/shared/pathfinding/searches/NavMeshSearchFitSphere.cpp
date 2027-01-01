@@ -1,4 +1,7 @@
 #include "bspathfinding/bsnavmesh.h"
+#include "shared/pathfinding/searches/navmeshsearchfitsphere.h"
+
+NavMeshSearchFitSphere::~NavMeshSearchFitSphere() {}
 
 namespace {
 

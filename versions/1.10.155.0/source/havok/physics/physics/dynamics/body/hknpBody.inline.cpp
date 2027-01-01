@@ -8,6 +8,7 @@ class __declspec(dllexport) hkTransformf;
 class __declspec(dllexport) hkQuaternionf;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"

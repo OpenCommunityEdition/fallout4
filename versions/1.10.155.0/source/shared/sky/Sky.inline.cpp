@@ -1,5 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Sky.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) SkyEffectController;
+class __declspec(dllexport) BGSSaveLoadBufferPointer;
+class __declspec(dllexport) NiColor;
+class __declspec(dllexport) BGSSaveLoadBuffer;
+class __declspec(dllexport) BGSSaveLoadScrapBuffer;
+class __declspec(dllexport) ImageSpaceEffectHDR;
+class __declspec(dllexport) BGSLoadGameBuffer;
+class __declspec(dllexport) SkySound;
+class __declspec(dllexport) TESWeather;
+class __declspec(dllexport) Clouds;
+class __declspec(dllexport) Sky;
+class __declspec(dllexport) BGSSaveGameBuffer;
+class __declspec(dllexport) TESClimate;
+class __declspec(dllexport) BSSkyShaderProperty;
+class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) ImageSpaceManager;
+class __declspec(dllexport) BGSGodRays;
+class __declspec(dllexport) BGSTerrainManager;
+class __declspec(dllexport) ReferenceEffect;
+class __declspec(dllexport) BSImagespaceShaderLensFlare;
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bssimplelist.h"
@@ -10,18 +31,30 @@
 #include "bscore/bsttuple.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/imagespaceeffecthdr.h"
+#include "bsshader/imagespacemanager.h"
+#include "bsshader/shaders/bsimagespaceshaderlensflare.h"
+#include "bsshader/shaders/bsskyshaderproperty.h"
 #include "game/magic/referenceeffect.h"
+#include "game/magic/referenceeffectcontrollers.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nibillboardnode.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/regions/tesregion.h"
+#include "shared/sky/clouds.h"
 #include "shared/sky/sky.h"
 #include "shared/sky/sun.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
+#include "shared/tesforms/world/bgsgodrays.h"
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
@@ -32,6 +65,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator>::Add<NiTexture *>(NiTexture *);
 template unsigned int BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Add<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>);
@@ -68,6 +109,7 @@ template struct Emit<bool (Sky::SkyStaticRefData::*)(BSPointerHandle<TESObjectRE
 template NiPointer<NiTexture> & BSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template Sky::SkyStaticRefData & BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template Sky::SkyStaticRefData const & BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<ReferenceEffect>, ReferenceEffect *>;
 template ReferenceEffect * NiPointer<ReferenceEffect>::operator->() const;
 template TESObjectSTAT *const & BSTArrayConstIterator<TESObjectSTAT *>::operator*() const;
 template BSTArrayConstIterator<TESObjectSTAT *> & BSTArrayConstIterator<TESObjectSTAT *>::operator++();

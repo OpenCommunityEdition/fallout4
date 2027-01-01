@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
 #include "bsaudio/bsiaudioeffect.h"
 #include "bsaudio/xaudio2/bsxaudio2audioeffect.h"
 #include "bsaudio/xaudio2/bsxaudio2audioeffect.local.h"
@@ -12,8 +13,13 @@
 namespace { extern BSCXAPOCache<BSOverdrive_XAPO, 16> BSOverdrive_XAPOCache; }
 namespace { extern BSCXAPOCache<BSStateVariableFilter_XAPO, 16> BSStateVariableFilter_XAPOCache; }
 namespace { extern BSCXAPOCache<BSDelayEffect_XAPO, 8> BSDelayEffect_XAPOCache; }
+extern XAPO_REGISTRATION_PROPERTIES BSOverdrive_XAPO_RegPropC;
+extern XAPO_REGISTRATION_PROPERTIES BSDelayEffect_XAPO_RegPropC;
 
 namespace {
+
+BSOverdrive_XAPO::BSOverdrive_XAPO() : BSCXAPOWrapper(&BSOverdrive_XAPO_RegPropC), uiChannelCount(0), fInputGain(1.0f), fOutputGain(1.0f),
+                                   fLowThreshold(0.25f), fHighThreshold(0.75f), fInverseThresholdDelta(2.0f), fThresholdRatio(3.0f) {}
 
 BSOverdrive_XAPO::~BSOverdrive_XAPO() {}
 
@@ -67,6 +73,11 @@ void BSStateVariableFilter_XAPO::ResetState() {
 
 void BSStateVariableFilter_XAPO::SetFrequencyControl(float afCenterFreq, float afSampleRate) {
     fFrequencyControl = sinf(afCenterFreq * 3.1415927f / afSampleRate) * 2.0f;
+}
+
+BSDelayEffect_XAPO::BSDelayEffect_XAPO() : BSCXAPOWrapper(&BSDelayEffect_XAPO_RegPropC), pBufEnd(DelayBuf), pBufCur(DelayBuf),
+                                       WetPct(0.0f), FeedbackPct(0.0f), DelayMS(0), ChannelCount(0) {
+    memset(DelayBuf, 0, 38400);
 }
 
 BSDelayEffect_XAPO::~BSDelayEffect_XAPO() {}

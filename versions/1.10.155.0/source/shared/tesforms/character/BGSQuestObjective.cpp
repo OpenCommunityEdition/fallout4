@@ -1,8 +1,20 @@
-#include "shared/formcomponents/tesform.h"
+#include "bscore/bstevent.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
-#include "shared/tesforms/character/tesquest.h"
-#include "shared/tesforms/character/tesquesttarget.h"
+
+namespace ObjectiveState { namespace { BSTEventSource<Event> &QEventSource(); } }
+
+namespace ObjectiveState {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+}  // namespace ObjectiveState
 
 BGSQuestObjective::BGSQuestObjective() : usIndex(0) {
     strDisplayText.SetString("");
@@ -31,15 +43,6 @@ void BGSQuestObjective::InitializeData() {
 
 void BGSQuestObjective::ClearData() {
     ClearTargetList();
-}
-
-void BGSQuestObjective::InitItem(TESQuest *apUser) {
-    if (!bInitialized) {
-        pOwnerQuest = apUser;
-        for (unsigned int i = 0; i < uiNumTargets; ++i)
-            pTargetsA[i]->InitItem(apUser);
-        bInitialized = true;
-    }
 }
 
 SettingT<GameSettingCollection> uQuestTargetRepathInterval("uQuestTargetRepathInterval", 5u);

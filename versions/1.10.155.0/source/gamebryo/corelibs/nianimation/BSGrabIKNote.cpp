@@ -36,6 +36,13 @@ void BSGrabIKNote::CopyMembers(BSGrabIKNote *pDest, NiCloningProcess &arCloneDat
     pDest->eState = eState;
 }
 
+void BSGrabIKNote::LoadBinary(NiStream &arStream) {
+    BSAnimNote::LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, eArm);
+    NiStreamLoadBinary(arStream, fGain);
+    NiStreamLoadBinary(arStream, eState);
+}
+
 void BSGrabIKNote::LinkObject(NiStream &arStream) {
     BSAnimNote::LinkObject(arStream);
 }

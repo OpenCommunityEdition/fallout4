@@ -10,6 +10,7 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
@@ -32,6 +33,7 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bsscript/bsscriptstruct.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -47,6 +49,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>::Add<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSScript::MergedBoundScript>(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &, BSScript::MergedBoundScript const &);
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *&);
@@ -163,6 +173,7 @@ template bool BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCou
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template unsigned __int64 const & BSTArray<unsigned __int64, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, 512, ::FixedLengthMemoryManagementPol>, char const *>;
 template BSScript::BoundScript * BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSScript::Struct * BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSScript::StructTypeInfo * BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
@@ -193,6 +204,7 @@ template void BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>::C
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, BSScript::Variable const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject> const &);
+template struct Emit<BSScript::Variable (*)(const BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> >::CreateVarFromValue>;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> *) const;
@@ -240,6 +252,7 @@ template GameScript::ObjectBindPolicy::QueuedObject const * BSTSmallSharedArray<
 template BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::Variable, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template struct Emit<BSScript::TypeInfo::RawType (BSScript::BoundScript::SimpleValue::*)() const, &BSScript::BoundScript::SimpleValue::QType>;
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> >::QTypeInfo>;
 template unsigned int const & BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QValue() const;
 template BSScript::BoundScript::SimpleValue const & BSTScatterTableDefaultKVStorage<BSFixedString, BSScript::BoundScript::SimpleValue>::QValue() const;
 template BSScript::Variable const & BSTScatterTableDefaultKVStorage<BSFixedString, BSScript::Variable>::QValue() const;

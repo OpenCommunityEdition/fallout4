@@ -7,6 +7,7 @@ class __declspec(dllexport) hkColor;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/types/color/hkcolor.h"

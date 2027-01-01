@@ -633,54 +633,6 @@ void TESSound_InitItemImpl(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140559d60
 
-// @f4 0x140559dd0
-// TESSound::InitializeData   tessound.cpp:75
-namespace f4m_140559de0 {
-// src: RTTI .?AVTESSound@@; slot 7 of its vtable resets the sound's runtime state. Its real name is not known yet.
-class TESSound {
-public:
-    virtual void TESSound_InitializeData();  // vtable slot 7
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;  // 68
-    void* unk70;  // 70
-    bool unk78;   // 78
-};
-
-// Clears the two pointers and the flag that hold the sound's runtime state.
-void TESSound::TESSound_InitializeData()
-{
-    unk68 = NULL;
-    unk70 = NULL;
-    unk78 = false;
-}
-}   // namespace f4m_140559de0
-
-// @f4 0x140559df0
-// TESSound::SetFormEditorID   tessound.cpp:172
-namespace f4m_140559e00 {
-// src: reasoned name
-
-void BGSAudio_RegisterSoundForm(void*, void*);
-
-bool TESSound_SetFormEditorID(char* rcx, char* rdx)
-{
-    BGSAudio_RegisterSoundForm(rdx, rcx);
-    return 1;
-}
-}   // namespace f4m_140559e00
-
 // @f4 0x140559e10
 // TESSound::Clone3D   tessound.cpp:141
 namespace f4m_140559e20 {
@@ -768,18 +720,6 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
     BSFixedString_dtor((__int64)&locals);
 }
 }   // namespace f4m_140559e20
-
-// @f4 0x140559f70
-// TESSound::UnClone3D   tessound.cpp:164
-namespace f4m_140559f80 {
-void TESObject_ClearRequesterHandle();
-
-void TESSound_UnClone3D(void)
-{
-    TESObject_ClearRequesterHandle();
-    return;
-}
-}   // namespace f4m_140559f80
 
 // @f4 0x14055a1d0
 // TESFile::GetChunkDataStructStream<TESSoundDefs::RepeaterData>   tesfile.h:638

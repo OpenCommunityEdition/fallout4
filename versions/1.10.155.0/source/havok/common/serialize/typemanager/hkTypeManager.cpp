@@ -29,6 +29,20 @@ hkBool hkTypeManager::Type::isEqual(const hkTypeManager::Type *apType) const {
     return _isEqual(this, apType);
 }
 
+hkTypeManager::Type *hkTypeManager::replaceParent(hkTypeManager::Type *apType, hkTypeManager::Type *apType2) {
+    if (apType->getParent() == apType2)
+        return apType;
+    switch (apType->getSubType()) {
+    case SUB_TYPE_TUPLE:
+        return makeTuple(apType2, apType->getTupleSize());
+    case SUB_TYPE_ARRAY:
+        return makeArray(apType2);
+    case SUB_TYPE_POINTER:
+        return makePointer(apType2);
+    }
+    return 0;
+}
+
 hkTypeManager::Type *hkTypeManager::makeArray(hkTypeManager::SubType aeSubType) {
     if (!m_builtInTypes[aeSubType])
         return 0;

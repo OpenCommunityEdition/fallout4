@@ -14,24 +14,6 @@
 #include <stdlib.h>
 #include "MemoryManager.h"
 
-// @f4 0x140434090
-// REFREventCallbacks::IEventCallback::~IEventCallback   tesobjectrefr_events.cpp:27
-namespace f4m_1404340a0 {
-// Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallback).
-struct REFREventCallbacks_IEventCallback {
-    const void* const* vtable;
-};
-
-// vtable of REFREventCallbacks::IEventCallback (src: RTTI .?AVIEventCallback@REFREventCallbacks@@)
-extern const void* const DAT_142c89a78[];
-
-// src: RTTI (constructor of REFREventCallbacks::IEventCallback with nothing to do but install its vtable)
-void ConstructREFREventCallbacks_IEventCallback(REFREventCallbacks_IEventCallback* object)
-{
-    object->vtable = DAT_142c89a78;
-}
-}   // namespace f4m_1404340a0
-
 // @f4 0x1404340b0
 // REFREventCallbacks::IEventCallback::Save   tesobjectrefr_events.cpp:34
 namespace f4m_1404340c0 {
@@ -126,34 +108,6 @@ bool IEventCallback_1404340c0::REFREventCallbacks_IEventCallback_Save(BSStorage_
     return eResult == 0;
 }
 }   // namespace f4m_1404340c0
-
-// @f4 0x140434340
-// REFREventCallbacks::IEventCallback::Load   tesobjectrefr_events.cpp:71
-namespace f4m_140434350 {
-// Always true (a trivial override).
-bool REFREventCallbacks_IEventCallback_Load()
-{
-    return true;
-}
-}   // namespace f4m_140434350
-
-// @f4 0x140434350
-// REFREventCallbacks::IEventCallbackFactory::~IEventCallbackFactory   tesobjectrefr_events.cpp:78
-namespace f4m_140434360 {
-// Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallbackFactory).
-struct REFREventCallbacks_IEventCallbackFactory {
-    const void* const* vtable;
-};
-
-// vtable of REFREventCallbacks::IEventCallbackFactory (src: RTTI .?AVIEventCallbackFactory@REFREventCallbacks@@)
-extern const void* const DAT_142c89aa8[];
-
-// src: RTTI (constructor of REFREventCallbacks::IEventCallbackFactory with nothing to do but install its vtable)
-void ConstructREFREventCallbacks_IEventCallbackFactory(REFREventCallbacks_IEventCallbackFactory* object)
-{
-    object->vtable = DAT_142c89aa8;
-}
-}   // namespace f4m_140434360
 
 // @f4 0x140434370
 // REFREventCallbacks::IEventCallbackFactory::GetFactory   tesobjectrefr_events.cpp:85
@@ -17497,89 +17451,6 @@ void TESHitEventSource::BSTEventSource_dtor_84()
     sinks.Destroy();
 }
 }   // namespace f4m_14044e3c0
-
-// @f4 0x140450ed0
-// REFREventCallbacks::IEventCallback::`scalar deleting destructor'
-namespace f4m_140450ee0 {
-// REFREventCallbacks_IEventCallback_scalar_deleting_destructor: REFREventCallbacks::IEventCallback, virtual function slot 0 (the deleting
-// destructor). Returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-namespace REFREventCallbacks
-{
-    class IEventCallback
-    {
-    public:
-        virtual ~IEventCallback() {}
-
-        IEventCallback* REFREventCallbacks_IEventCallback_scalar_deleting_destructor(unsigned int a_flags);
-    };
-}
-
-REFREventCallbacks::IEventCallback* REFREventCallbacks::IEventCallback::REFREventCallbacks_IEventCallback_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->IEventCallback::~IEventCallback();
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140450ee0
-
-// @f4 0x140450f20
-// REFREventCallbacks::IEventCallbackFactory::`scalar deleting destructor'
-namespace f4m_140450f30 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c89aa8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c89aa8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-
-
-
-}   // namespace f4m_140450f30
 
 // @f4 0x1429ce1e0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

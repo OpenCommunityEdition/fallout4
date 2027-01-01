@@ -9,39 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @f4 0x141b1dfb0
-// IMemoryStore::IMemoryStore   imemorystore.cpp:23
-namespace f4m_141b1dfc0 {
-struct DispatchObject141b1dfc0 { const void* dispatch; };
-extern const char DAT_142e0b458[];
-
-DispatchObject141b1dfc0* IMemoryStore_ctor(DispatchObject141b1dfc0* self)
-{
-    self->dispatch = DAT_142e0b458;
-    return self;
-}
-}   // namespace f4m_141b1dfc0
-
-// @f4 0x141b1dfd0
-// IMemoryStore::~IMemoryStore   imemorystore.cpp:28
-namespace f4m_141b1dfe0 {
-// src: RTTI
-class IMemoryStoreBase
-{
-public:
-    IMemoryStoreBase() {}
-    virtual ~IMemoryStoreBase();
-
-    void IMemoryStore_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void IMemoryStoreBase::IMemoryStore_dtor()
-{
-    this->IMemoryStoreBase::IMemoryStoreBase();
-}
-}   // namespace f4m_141b1dfe0
-
 // @f4 0x141b1e000
 // IMemoryStore::`scalar deleting destructor'
 namespace f4m_141b1e010 {

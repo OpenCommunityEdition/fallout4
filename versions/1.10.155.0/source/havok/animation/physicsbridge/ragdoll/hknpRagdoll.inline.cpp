@@ -7,6 +7,7 @@ class __declspec(dllexport) hknpRagdollData;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -18,9 +19,7 @@ class __declspec(dllexport) hknpRagdollData;
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
-#ifdef BETAVERSION
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
-#endif
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -47,6 +46,4 @@ template hkArrayBase<hknpBodyCinfo> & hkArrayBase<hknpBodyCinfo>::copyFromArray(
 template hkArrayBase<hkRefPtr<hkReferencedObject const>> & hkArrayBase<hkRefPtr<hkReferencedObject const>>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkRefPtr<hkReferencedObject const>> const &, hkTrait::TraitBool<0>);
 template hkArrayBase<hknpConstraintCinfo> & hkArrayBase<hknpConstraintCinfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpConstraintCinfo> const &, hkTrait::TraitBool<0>);
 
-#ifdef BETAVERSION
 template hkRefPtr<hkaSkeleton const>::hkRefPtr(hkFinishLoadedObjectFlag);
-#endif

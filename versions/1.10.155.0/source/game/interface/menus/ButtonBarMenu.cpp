@@ -37,6 +37,14 @@ UI_MESSAGE_RESULTS ButtonBarMenu::ProcessMessage(UIMessage &arMessage) {
     return UIMR_PASS_ON;
 }
 
+void ButtonHintData::ReadValues() {
+    ButtonText << GetMemberString("ButtonText");
+    bButtonDisabled = GetMemberBool("ButtonDisabled");
+    bSecondaryButtonDisabled = GetMemberBool("SecondaryButtonDisabled");
+    bButtonVisible = GetMemberBool("ButtonVisible");
+    bButtonFlashing = GetMemberBool("ButtonFlashing");
+}
+
 void ButtonHintData::ImportValues(const ButtonHintData &arRHS) {
     ButtonText = arRHS.ButtonText;
     SetMemberString("ButtonText", ButtonText.QString());
@@ -77,6 +85,11 @@ void ButtonHintData::SetButtonVisible(bool abVisible) {
 void ButtonHintData::SetButtonFlashing(bool abFlashing) {
     bButtonFlashing = abFlashing;
     SetMemberBool("ButtonFlashing", abFlashing);
+}
+
+void ButtonHintDataWithClone::onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params &arParams) {
+    ReadValues();
+    ClonedButton.ImportValues(*this);
 }
 
 void ButtonHintDataWithClone::onTextClick(const Scaleform::GFx::FunctionHandler::Params &arParams) {

@@ -717,50 +717,6 @@ void TESFile_SetCompileIndex(uint64_t argument1,uint8_t argument2)
 }
 }   // namespace f4m_1401304e0
 
-// @f4 0x1401306b0
-// TESFile::StartGroup   tesfile.cpp:3191
-namespace f4m_1401306c0 {
-extern "C" void TESFile_OpenGroup(void* self, void* a);
-extern "C" void TESFile_EasyWrite(void* self, void* a, uint32_t b);
-extern "C" uint32_t NiFile_ms_iSeekEnd;
-
-struct Cls_1401306c0 {
-    uint8_t unk00[0x50];
-    void* unk50;
-    uint8_t unk58[0x2f0 - 0x58];
-    void* unk2f0;
-    uint8_t unk2f8[0x32c - 0x2f8];
-    uint32_t unk32c;
-};
-
-extern "C" void TESFile_StartGroup(Cls_1401306c0* self, void* a)
-{
-    if (a == nullptr) {
-        return;
-    }
-    TESFile_OpenGroup(self, a);
-    void* p = self->unk50;
-    if (p == nullptr) {
-        return;
-    }
-    void** vtbl = *reinterpret_cast<void***>(p);
-    void* rdi = self->unk2f0;
-    reinterpret_cast<void(*)(void*, void*, uint32_t)>(vtbl[7])(p, nullptr, NiFile_ms_iSeekEnd);
-    void* q = self->unk50;
-    int32_t c = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(q) + 0x60);
-    uint64_t rax;
-    if (c != -1) {
-        rax = static_cast<uint64_t>(static_cast<int64_t>(c));
-    } else {
-        rax = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(q) + 0x180);
-    }
-    rax = static_cast<uint32_t>(rax);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x18) = rax;
-    TESFile_EasyWrite(self, rdi, 0x18);
-    ++self->unk32c;
-}
-}   // namespace f4m_1401306c0
-
 // @f4 0x1401307c0
 // TESFile::OpenGroup   tesfile.cpp:3243
 namespace f4m_1401307d0 {

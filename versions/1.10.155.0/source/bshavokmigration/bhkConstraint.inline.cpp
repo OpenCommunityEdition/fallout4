@@ -15,7 +15,16 @@ class __declspec(dllexport) hkpVelocityConstraintMotor;
 #include "havok/source/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 template void NiBinaryStreamSave<hkEnum<hkpConstraintMotor::MotorType, signed char>>(NiBinaryStream &, hkEnum<hkpConstraintMotor::MotorType, signed char> const *, unsigned int);
 template void NiStreamSaveBinary<hkEnum<hkpConstraintMotor::MotorType, signed char>>(NiStream &, hkEnum<hkpConstraintMotor::MotorType, signed char> const &);
+template struct EmitConversion<hkEnum<hkpConstraintMotor::MotorType, signed char>, hkpConstraintMotor::MotorType>;
 #endif

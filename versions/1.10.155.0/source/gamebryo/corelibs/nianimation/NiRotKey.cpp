@@ -49,6 +49,11 @@ NiAnimationKey *NiRotKey::CreateFromStream(NiStream &, unsigned int) {
     return 0;
 }
 
+void NiRotKey::LoadBinary(NiStream &stream) {
+    NiAnimationKey::LoadBinary(stream);
+    m_quat.LoadBinary(stream);
+}
+
 void NiRotKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
 }
 

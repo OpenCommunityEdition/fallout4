@@ -296,185 +296,6 @@ void RobotModMenu_AdvanceMovie(RobotModMenuView* menu, float time)
 }
 }   // namespace f4m_140bab530
 
-// @f4 0x140babb90
-// RobotModMenu::RevertToInventoryItem   robotmodmenu.cpp:623
-namespace f4m_140babba0 {
-void BuildABot_RevertMod(void*);
-void RobotModMenu_SetCurrentModTreeNode(void*);
-
-void RobotModMenu_RevertToInventoryItem(void* apArg1)
-{
-    BuildABot_RevertMod(apArg1);
-    RobotModMenu_SetCurrentModTreeNode(apArg1);
-}
-}   // namespace f4m_140babba0
-
-// @f4 0x140babdb0
-// RobotModMenu::UpdateModChoiceList   robotmodmenu.cpp:461
-namespace f4m_140babdc0 {
-// RobotModMenu control-menu handler (virtual function slot 63). src: RTTI class RobotModMenu.
-struct RobotModMenu {
-    virtual void vtableSlot0();
-    virtual void vtableSlot1();
-    virtual void vtableSlot2();
-    virtual void vtableSlot3();
-    virtual void vtableSlot4();
-    virtual void vtableSlot5();
-    virtual void vtableSlot6();
-    virtual void vtableSlot7();
-    virtual void vtableSlot8();
-    virtual void vtableSlot9();
-    virtual void vtableSlot10();
-    virtual void vtableSlot11();
-    virtual void vtableSlot12();
-    virtual void vtableSlot13();
-    virtual void vtableSlot14();
-    virtual void vtableSlot15();
-    virtual void vtableSlot16();
-    virtual void vtableSlot17();
-    virtual void vtableSlot18();
-    virtual void vtableSlot19();
-    virtual void vtableSlot20();
-    virtual void vtableSlot21();
-    virtual void vtableSlot22();
-    virtual void vtableSlot23();
-    virtual void vtableSlot24();
-    virtual void vtableSlot25();
-    virtual void vtableSlot26();
-    virtual void vtableSlot27();
-    virtual void vtableSlot28();
-    virtual void vtableSlot29();
-    virtual void vtableSlot30();
-    virtual void vtableSlot31();
-    virtual void vtableSlot32();
-    virtual void vtableSlot33();
-    virtual void vtableSlot34();
-    virtual void vtableSlot35();
-    virtual void vtableSlot36();
-    virtual void vtableSlot37();
-    virtual void vtableSlot38();
-    virtual void vtableSlot39();
-    virtual void vtableSlot40();
-    virtual void vtableSlot41();
-    virtual void vtableSlot42();
-    virtual void vtableSlot43();
-    virtual void vtableSlot44();
-    virtual void vtableSlot45();
-    virtual void vtableSlot46();
-    virtual void vtableSlot47();
-    virtual void vtableSlot48();
-    virtual void vtableSlot49();
-    virtual void vtableSlot50();
-    virtual void vtableSlot51();
-    virtual void vtableSlot52();
-    virtual void vtableSlot53();
-    virtual void vtableSlot54();
-    virtual void vtableSlot55();
-    virtual void vtableSlot56();
-    virtual void vtableSlot57();
-    virtual void vtableSlot58();
-    virtual void vtableSlot59();
-    virtual void vtableSlot60();
-    virtual void vtableSlot61();
-    // vtable offset 0x1f0 (slot index 62).
-    virtual void refreshMenuState();
-};
-
-bool BuildABot_QModPreviewQueued(RobotModMenu* menu);
-void RobotModMenu_SetCurrentModTreeNode(RobotModMenu* menu);
-void ExamineMenu_UpdateModChoiceList(RobotModMenu* menu);
-
-extern uint8_t BuildABot_bModSlotListDirty;
-
-void RobotModMenu_UpdateModChoiceList(RobotModMenu* menu)
-{
-    if (!BuildABot_QModPreviewQueued(menu))
-    {
-        if (BuildABot_bModSlotListDirty)
-        {
-            menu->refreshMenuState();
-            BuildABot_bModSlotListDirty = 0;
-        }
-        RobotModMenu_SetCurrentModTreeNode(menu);
-        ExamineMenu_UpdateModChoiceList(menu);
-    }
-}
-}   // namespace f4m_140babdc0
-
-// @f4 0x140bac2f0
-// RobotModMenu::PreviousItemPart   robotmodmenu.cpp:1071
-namespace f4m_140bac300 {
-void ExamineMenu_PreviousItemPart(void*);
-void RobotModMenu_SetCurrentModTreeNode(void*);
-
-void RobotModMenu_PreviousItemPart(void* apArg1)
-{
-    ExamineMenu_PreviousItemPart(apArg1);
-    RobotModMenu_SetCurrentModTreeNode(apArg1);
-}
-}   // namespace f4m_140bac300
-
-// @f4 0x140bac320
-// RobotModMenu::NextItemPart   robotmodmenu.cpp:1061
-namespace f4m_140bac330 {
-void ExamineMenu_NextItemPart(void*);
-void RobotModMenu_SetCurrentModTreeNode(void*);
-
-void RobotModMenu_NextItemPart(void* apArg1)
-{
-    ExamineMenu_NextItemPart(apArg1);
-    RobotModMenu_SetCurrentModTreeNode(apArg1);
-}
-}   // namespace f4m_140bac330
-
-// @f4 0x140bac540
-// RobotModMenu::GetInitialObjectInstanceExtra   robotmodmenu.cpp:608
-namespace f4m_140bac550 {
-class RobotModMenu;
-
-int RobotModMenu_GetInitialObjectInstanceExtra(const RobotModMenu*)
-{
-    return 0;
-}
-}   // namespace f4m_140bac550
-
-// @f4 0x140bac5f0
-// RobotModMenu::HighlightWeaponPart   robotmodmenu.cpp:451
-namespace f4m_140bac600 {
-class RobotModMenu;
-
-// src: RTTI (slot 40 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
-{
-}
-}   // namespace f4m_140bac600
-
-// @f4 0x140bac600
-// RobotModMenu::ShouldShowModSlot   robotmodmenu.cpp:359
-namespace f4m_140bac610 {
-void RobotModMenu_ShouldShowModSlot(void*, void*, int);
-
-void RobotModMenu_ShouldShowModSlot_2(void* apArg1, void* apArg2)
-{
-    RobotModMenu_ShouldShowModSlot(apArg1, apArg2, 0);
-}
-}   // namespace f4m_140bac610
-
-// @f4 0x140bac610
-// RobotModMenu::ShowCurrent3D   robotmodmenu.cpp:1756
-namespace f4m_140bac620 {
-void UIUtils_SetText(char*, char*, uint32_t, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void RobotModMenu_ShowCurrent3D(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[44](arg0);
-    UIUtils_SetText((arg0 + 0x4A8), result2, 0, 0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x558)) = 1;
-}
-}   // namespace f4m_140bac620
-
 // @f4 0x140bac6d0
 // RobotModMenu::GetCurrentObj   robotmodmenu.cpp:263
 namespace f4m_140bac6e0 {
@@ -527,27 +348,6 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
     return result;
 }
 }   // namespace f4m_140bac6e0
-
-// @f4 0x140bacad0
-// RobotModMenu::SetMouseRotation   robotmodmenu.cpp:1588
-namespace f4m_140bacae0 {
-extern unsigned char DAT_143759a2c;
-void RobotModMenu_SetMouseRotation(const void* context, unsigned char value)
-{
-    DAT_143759a2c = value;
-}
-}   // namespace f4m_140bacae0
-
-// @f4 0x140bacae0
-// RobotModMenu::UpdateItemCard   robotmodmenu.cpp:1336
-namespace f4m_140bacaf0 {
-class RobotModMenu;
-
-// src: RTTI (slot 46 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void RobotModMenu_UpdateItemCard(RobotModMenu* object)
-{
-}
-}   // namespace f4m_140bacaf0
 
 // @f4 0x140bacaf0
 // RobotModMenu::GetItemExtraDataList   robotmodmenu.cpp:1580
@@ -769,17 +569,6 @@ void RobotModMenu_HandleEvent(char* arg0, void* arg1)
     (*reinterpret_cast<void (***)(char*, void*)>((arg0 + 0x100)))[6]((arg0 + 0x100), arg1);
 }
 }   // namespace f4m_140bacd40
-
-// @f4 0x140badab0
-// RobotModMenu::PreDisplay   robotmodmenu.cpp:616
-namespace f4m_140badac0 {
-class RobotModMenu;
-
-// src: RTTI (slot 5 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void RobotModMenu_PreDisplay(RobotModMenu* object)
-{
-}
-}   // namespace f4m_140badac0
 
 // @f4 0x140badac0
 // RobotModMenu::UpdateMenu   robotmodmenu.cpp:1104
@@ -5585,28 +5374,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_140bb56a0
-
-// @f4 0x140bb5ec0
-// `anonymous namespace'::BaseBotConfirmCallback::OnAccept   robotmodmenu.cpp:1127
-namespace f4m_140bb5ed0 {
-class PinnedArrayAllocator;
-void RobotModMenu_BaseBotBuildConfirmed(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void BaseBotConfirmCallback_OnAccept();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::BaseBotConfirmCallback_OnAccept()
-{
-    RobotModMenu_BaseBotBuildConfirmed(allocator);
-}
-}   // namespace f4m_140bb5ed0
 
 // @f4 0x140bb5ed0
 // `anonymous namespace'::FavoriteMissingComponentsConfirmCallback::OnAccept   robotmodmenu.cpp:1140

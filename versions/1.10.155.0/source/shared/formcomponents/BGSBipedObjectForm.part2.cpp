@@ -5,26 +5,6 @@
 #include <string.h>
 #include "BSTArray.h"
 
-// @f4 0x140138a30
-// BGSBipedObjectForm::CopyComponent   bgsbipedobjectform.cpp:88
-namespace f4m_140138a40 {
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_1436d5ca0[];
-extern unsigned char DAT_1436cdee8[];
-
-void BGSBipedObjectForm_CopyComponent(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(DAT_1436cdee8), reinterpret_cast<uintptr_t>(DAT_1436d5ca0), 0);
-    if (callResult1 == 0) {
-        return;
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value2;
-    return;
-}
-}   // namespace f4m_140138a40
-
 // @f4 0x140138ae0
 // BGSBipedObjectForm::GetFormAsBipedObject   bgsbipedobjectform.cpp:153
 namespace f4m_140138af0 {

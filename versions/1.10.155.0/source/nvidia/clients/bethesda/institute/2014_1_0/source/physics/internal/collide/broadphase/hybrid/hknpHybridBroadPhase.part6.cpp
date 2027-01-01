@@ -71,54 +71,6 @@ void hkIntSpaceUtil::convert4IntToFloatAabbIntSpaceTransposed(const hkAabb16* aa
 }   // namespace f4m_14179c310
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14179c3f0
-// hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::deallocateLeafDataIdx   hknphybridaabbtree.inl:69
-namespace f4m_14179c400 {
-struct RecordArray_14179c500;
-
-struct IntArray_14179c400 {
-    int32_t* data;      
-    uint32_t unk08;     
-    uint32_t unk0c;     
-};
-
-struct Owner_14179c400 {
-    uint32_t unk00;     
-    uint32_t unk04;     
-    uint32_t unk08;     
-    uint32_t unk0c;     
-    uint32_t unk10;     
-    uint32_t unk14;     
-    uint32_t unk18;     
-    uint32_t unk1c;     
-    uint32_t unk20;     
-    uint32_t unk24;     
-    uint32_t unk28;     
-    uint32_t unk2c;     
-    uint32_t unk30;     
-    uint32_t unk34;     
-    uint32_t unk38;     
-    uint32_t unk3c;     
-    IntArray_14179c400 array;  
-    uint32_t unk50;     
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,RecordArray_14179c500*,uint32_t);
-
-void hknpHybridAabbTree_deallocateLeafDataIdx(Owner_14179c400* owner, int32_t value)
-{
-    IntArray_14179c400* array = &owner->array;
-
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (RecordArray_14179c500*)array, 4);
-
-    array->data[(int64_t)(int32_t)array->unk08] = value;
-    array->unk08++;
-    owner->unk24--;
-}
-}   // namespace f4m_14179c400
-
 // @f4 0x14179c4f0
 // hkArray<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::LeafData,hkContainerHeapAllocator>::expandOne   hkarray.h:351
 namespace f4m_14179c500 {

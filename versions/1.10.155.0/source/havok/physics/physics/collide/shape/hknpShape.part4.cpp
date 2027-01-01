@@ -4,19 +4,6 @@
 #include <xmmintrin.h>
 #include <windows.h>
 
-// @f4 0x1414d8540
-// hknpShape::hknpShape   hknpshape.cpp:184
-namespace f4m_1414d8550 {
-struct DispatchObject1414d8550 { const void* dispatch; };
-extern const char DAT_142c5c0d8[];
-
-DispatchObject1414d8550* hknpShape_ctor(DispatchObject1414d8550* self)
-{
-    self->dispatch = DAT_142c5c0d8;
-    return self;
-}
-}   // namespace f4m_1414d8550
-
 // @f4 0x1414d8560
 // hknpShape::~hknpShape   hknpshape.cpp:188
 namespace f4m_1414d8570 {
@@ -621,25 +608,6 @@ void hknpShape_buildMassProperties(int64_t *argument1,uint64_t argument2,uint64_
   return;
 }
 }   // namespace f4m_1414d9650
-
-// @f4 0x1414d96b0
-// hknpShapeMassProperties::hknpShapeMassProperties   hknpshape.cpp:179
-namespace f4m_1414d96c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dbbfe8[];
-
-Object* hknpShapeMassProperties_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dbbfe8;
-    return apArg1;
-}
-}   // namespace f4m_1414d96c0
 
 // @f4 0x1414d97b0
 // hknpShapeKeyIterator<256>::hknpShapeKeyIterator<256>   hknpshapekeyiterator.inl:13

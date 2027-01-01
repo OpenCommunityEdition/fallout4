@@ -15,6 +15,14 @@ namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgskeywordfunc.local.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<void (*)(BGSKeywordFunc::KeywordFunctionParameters const &)>(BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, void (*&)(BGSKeywordFunc::KeywordFunctionParameters const &)) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, void (*const &)(BGSKeywordFunc::KeywordFunctionParameters const &))>(void (&)(BSFixedString const &, void (*const &)(BGSKeywordFunc::KeywordFunctionParameters const &)), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, void (*const &)(BGSKeywordFunc::KeywordFunctionParameters const &), BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
@@ -45,6 +53,7 @@ template NiPointer<BSConnectPoint::ChildOrigin>::~NiPointer();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, void (*)(BGSKeywordFunc::KeywordFunctionParameters const &), ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(void (*const &)(BGSKeywordFunc::KeywordFunctionParameters const &));
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSConnectPoint::Parent const *) const;
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSConnectPoint::Parent const *) const;
+template struct EmitConversion<NiPointer<BSConnectPoint::ChildOrigin>, BSConnectPoint::ChildOrigin *>;
 template BSConnectPoint::Parent * BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSConnectPoint::ChildOrigin * NiPointer<BSConnectPoint::ChildOrigin>::operator->() const;
 template BSConnectPoint::ChildOrigin * NiPointer<BSConnectPoint::ChildOrigin>::Acquire(BSConnectPoint::ChildOrigin *);

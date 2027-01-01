@@ -3,11 +3,10 @@
 class __declspec(dllexport) hkBlockStreamCommandWriter;
 class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
 class __declspec(dllexport) hknpBodyQualityLibrary;
+class __declspec(dllexport) hknpSimulationThreadContext;
 class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkCommand;
-#ifdef BETAVERSION
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
-#endif
 
 #include "havok/common/base/container/blockstream/allocator/hkthreadlocalblockstreamallocator.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
@@ -37,10 +36,16 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template hkPadSpu<hknpDeactivationThreadData *>::hkPadSpu();
 template hkPadSpu<hknpSpaceSplitterData *>::hkPadSpu();
@@ -71,6 +76,8 @@ template void hkPadSpu<hknpMaterial const *>::operator=(hknpMaterial const *);
 template void hkPadSpu<hknpMotionProperties const *>::operator=(hknpMotionProperties const *);
 template void hkPadSpu<hknpShapeTagCodec const *>::operator=(hknpShapeTagCodec const *);
 template void hkPadSpu<bool>::operator=(bool);
+template struct EmitConversion<hkPadSpu<hkBlockStreamCommandWriter *>, hkBlockStreamCommandWriter *>;
+template struct EmitConversion<hkPadSpu<hknpCommandGrid *>, hknpCommandGrid *>;
 template hkThreadLocalBlockStreamAllocator * hkPadSpu<hkThreadLocalBlockStreamAllocator *>::operator->() const;
 template hkCommand const * hkBlockStream<hkCommand>::Reader::access();
 template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(int);

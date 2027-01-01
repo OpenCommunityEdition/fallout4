@@ -201,55 +201,6 @@ void GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder1422e2f90_1422e2f90* hold
 }
 }   // namespace f4m_1422e2f90
 
-// @f4 0x1422e3000
-// Scaleform::GFx::IMEManagerBase::DoFinalize   gfx_imemanager.cpp:329
-namespace f4m_1422e3010 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    uint8_t pad8[0x28];
-    void* m30; // +0x30
-};
-
-void Scaleform_RefCountNTSImpl_Release(void*);
-
-void GFx_IMEManagerBase_DoFinalize(Object* apArg1)
-{
-    apArg1->vf24();
-    if (apArg1->m30 != 0)
-    {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m30);
-    }
-    apArg1->m30 = 0;
-}
-}   // namespace f4m_1422e3010
-
 // @f4 0x1422e3090
 // Scaleform::GFx::IMEManagerBase::FinalizeComposition   gfx_imemanager.cpp:64
 namespace f4m_1422e30a0 {
@@ -630,70 +581,6 @@ void* GFx_IMEManagerBase_GetCompositionString(Object* apArg1)
     return 0;
 }
 }   // namespace f4m_1422e32a0
-
-// @f4 0x1422e3780
-// Scaleform::GFx::IMEManagerBase::OnMouseDown   gfx_imemanager.cpp:268
-namespace f4m_1422e3790 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual unsigned char vf30(void*, void*, void*);
-    uint8_t pad8[0x28];
-    void* m30; // +0x30
-};
-
-void Scaleform_RefCountNTSImpl_Release(void*);
-
-void GFx_IMEManagerBase_OnMouseDown(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    if ((apArg1->vf30(apArg2, apArg3, apArg4)) != 0)
-    {
-        if (apArg1->m30 != 0)
-        {
-            if (apArg4 == apArg1->m30)
-            {
-                apArg1->vf24();
-                if (apArg1->m30 != 0)
-                {
-                    Scaleform_RefCountNTSImpl_Release(apArg1->m30);
-                }
-                apArg1->m30 = 0;
-            }
-        }
-    }
-}
-}   // namespace f4m_1422e3790
 
 // @f4 0x1422e38a0
 // Scaleform::GFx::IMEManagerBase::SetActiveMovie   gfx_imemanager.cpp:199

@@ -5,29 +5,6 @@
 #include <type_traits>
 #include <intrin.h>
 
-// @f4 0x140c5a050
-// DarknessEffect::DarknessEffect   darknesseffect.cpp:37
-namespace f4m_140c5a060 {
-// vftable of DarknessEffect.  src: RTTI
-extern const void* const DAT_142d2e598[];
-
-struct Effect140c5a060 {
-    const void* const* vftable;
-
-    Effect140c5a060* DarknessEffect_ctor();
-};
-// Base class constructor.
-void ValueModifierEffect_ctor(Effect140c5a060* effect);
-
-// src: RTTI - DarknessEffect constructor.
-Effect140c5a060* Effect140c5a060::DarknessEffect_ctor()
-{
-    ValueModifierEffect_ctor(this);
-    vftable = DAT_142d2e598;
-    return this;
-}
-}   // namespace f4m_140c5a060
-
 // @f4 0x140c5a080
 // DarknessEffect::Instantiate   darknesseffect.cpp:86
 namespace f4m_140c5a090 {
@@ -129,66 +106,6 @@ void DarknessEffect_Finish(Menu* menu)
 }
 }   // namespace f4m_140c5a200
 
-// @f4 0x140c5a4f0
-// DarknessEffect::`scalar deleting destructor'
-namespace f4m_140c5a500 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class DarknessEffect;
-
-void ActiveEffect_dtor(DarknessEffect* object);  // DarknessEffect's destructor
-
-// src: RTTI (slot 0 of DarknessEffect's vtable, .?AVDarknessEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(DarknessEffect* object, unsigned int flags)
-{
-    ActiveEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c5a500
-
-// @f4 0x142a952b0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a952c0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a952c0
-
-// @f4 0x142a952e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a952f0 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a952f0
-
 // @f4 0x142a95370
 // `anonymous namespace'::`dynamic initializer for 'darknessRegistrar''   darknesseffect.cpp:29
 namespace f4m_142a95380 {
@@ -203,33 +120,3 @@ void init_darknessRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a140, 13, DarknessEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 }   // namespace f4m_142a95380
-
-// @f4 0x142bd4d10
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd4d20 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd4d20() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd4d20

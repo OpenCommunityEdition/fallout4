@@ -8,6 +8,7 @@ class __declspec(dllexport) ActorKnowledge;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbinaryheap.h"
 #include "bscore/bstpriorityqueue.h"
@@ -79,6 +80,7 @@ template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::Remove
 template void BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::RemoveLast();
 template bool BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<NiPointer<ActorKnowledge>, 8>::Swap(NiPointer<ActorKnowledge> *, NiPointer<ActorKnowledge> *);
 template BSTArrayConstIterator<NiPointer<DetectionState>> BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiPointer<DetectionState>> BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::end() const;
 

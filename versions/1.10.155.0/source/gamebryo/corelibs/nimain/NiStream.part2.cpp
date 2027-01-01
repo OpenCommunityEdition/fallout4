@@ -694,42 +694,6 @@ bool NiStream::Load(const char* pcFileName)
 }
 }   // namespace f4m_141bb9540
 
-// @f4 0x141bb9760
-// NiStream::Save   nistream.cpp:1458
-namespace f4m_141bb9770 {
-struct Query {
-    char pad[0x20];
-    uint64_t value;
-    char pad2[0x18];
-};
-
-void NiMemStream_ctor(Query* q);
-void* NiMemStream_Str(Query* q);
-void NiMemStream_dtor(Query* q);
-
-struct Guard {
-    Query q;
-    Guard() { NiMemStream_ctor(&q); }
-    ~Guard() { NiMemStream_dtor(&q); }
-};
-
-struct Provider {
-    virtual void Vfunc0();
-    virtual void Vfunc1();
-    virtual void Vfunc2();
-    virtual void Vfunc3();
-    virtual bool Run(Query* query);
-};
-
-bool NiStream_Save(Provider* provider, void** result, uint64_t* value) {
-    Guard g;
-    bool ok = provider->Run(&g.q);
-    *value = g.q.value;
-    *result = NiMemStream_Str(&g.q);
-    return ok;
-}
-}   // namespace f4m_141bb9770
-
 // @f4 0x141bb9a40
 // NiStream::LoadFixedString   nistream.cpp:1542
 namespace f4m_141bb9a50 {

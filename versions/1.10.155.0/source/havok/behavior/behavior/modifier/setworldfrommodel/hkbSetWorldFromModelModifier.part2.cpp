@@ -71,67 +71,6 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier() throw()
 }
 }   // namespace f4m_141ef5d20
 
-// @f4 0x141ef5d60
-// hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier   hkbsetworldfrommodelmodifier.cpp:24
-namespace f4m_141ef5d70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-};
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142ea0c98[];
-void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor(void*, void*);
-
-void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, Object* apArg2)
-{
-    hkbNode_ctor(apArg1, apArg2);
-    apArg1->m0 = DAT_142def588;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m0 = DAT_142ea0c98;
-    hkString_memCpy(&apArg1->m60, &apArg2->m60, 0x22);
-    return apArg1;
-}
-}   // namespace f4m_141ef5d70
-
-// @f4 0x141ef5dc0
-// hkbSetWorldFromModelModifier::cloneNode   hkbsetworldfrommodelmodifier.cpp:38
-namespace f4m_141ef5dd0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbSetWorldFromModelModifier_ctor(uint64_t, uint64_t);
-
-void hkbSetWorldFromModelModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x90));
-  if (value1 == 0) {
-    return;
-  }
-  hkbSetWorldFromModelModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef5dd0
-
 // @f4 0x141ef5e10
 // hkbSetWorldFromModelModifier::modify   hkbsetworldfrommodelmodifier.cpp:43
 namespace f4m_141ef5e20 {

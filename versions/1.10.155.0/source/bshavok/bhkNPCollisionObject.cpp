@@ -10,6 +10,12 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 
+bhkNPCollisionObject::bhkNPCollisionObject(unsigned int auiSystemBodyIdx, bhkPhysicsSystem &arSystem) : spSystem(&arSystem),
+                                           uiSystemBodyIdx(auiSystemBodyIdx) {
+    SetReset(false);
+    SetSyncOnUpdate(true);
+}
+
 void bhkNPCollisionObject::hktoNiTransform() {}
 
 void bhkNPCollisionObject::NitohkTransform() {}

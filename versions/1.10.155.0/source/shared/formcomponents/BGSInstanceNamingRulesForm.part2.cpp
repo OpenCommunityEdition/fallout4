@@ -62,18 +62,6 @@ void BGSInstanceNamingRulesForm_InitComponent(NamingRuleLink* link, FormFile* fi
 }
 }   // namespace f4m_14004a010
 
-// @f4 0x14004a080
-// BGSInstanceNamingRulesForm::CopyComponent   bgsinstancenamingrulesform.cpp:75
-namespace f4m_14004a080 {
-extern "C" char DAT_1436cdee8[];
-extern "C" char DAT_1436ce0c0[];
-struct S { void* f0; void* f8; };
-void BGSInstanceNamingRulesForm_CopyComponent(S* self, void* p) {
-    void* r = __RTDynamicCast(p, 0, DAT_1436cdee8, DAT_1436ce0c0, 0);
-    if (r) self->f8 = *(void**)((char*)r + 8);
-}
-}   // namespace f4m_14004a080
-
 // @f4 0x14004a0d0
 // BGSInstanceNamingRulesForm::`scalar deleting destructor'
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")

@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSMultiBoundCapsule::BSMultiBoundCapsule() {}
 
@@ -16,8 +17,22 @@ void BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule *pDest, NiCloningProce
     pDest->Radius = Radius;
 }
 
+void BSMultiBoundCapsule::LoadBinary(NiStream &arStream) {
+    BSMultiBoundShape::LoadBinary(arStream);
+    PointA.LoadBinary(arStream);
+    PointB.LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, Radius);
+}
+
 void BSMultiBoundCapsule::LinkObject(NiStream &arStream) {
     BSMultiBoundShape::LinkObject(arStream);
+}
+
+void BSMultiBoundCapsule::SaveBinary(NiStream &arStream) {
+    BSMultiBoundShape::SaveBinary(arStream);
+    PointA.SaveBinary(arStream);
+    PointB.SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, Radius);
 }
 
 BSMultiBoundShape::BSMBShapeType BSMultiBoundCapsule::QType() const {

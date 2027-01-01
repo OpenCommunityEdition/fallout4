@@ -71,21 +71,6 @@ namespace BSScript
 }
 }   // namespace f4m_14271d270
 
-// @f4 0x14271d300
-// BSScript::SimpleAllocMemoryPagePolicy::~SimpleAllocMemoryPagePolicy   bsscriptmemorypagepolicy.cpp:52
-namespace f4m_14271d310 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14307c0d8[];
-}
-
-void BSScript_SimpleAllocMemoryPagePolicy_dtor(void* self)
-{
-    *(void**)self = DAT_14307c0d8;
-}
-}   // namespace f4m_14271d310
-
 // @f4 0x14271d590
 // BSScript::SimpleAllocMemoryPagePolicy::DisposePage   bsscriptmemorypagepolicy.cpp:150
 namespace f4m_14271d5a0 {

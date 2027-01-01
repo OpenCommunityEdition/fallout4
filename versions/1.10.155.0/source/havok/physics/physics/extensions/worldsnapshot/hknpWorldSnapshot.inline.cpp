@@ -5,12 +5,11 @@ class __declspec(dllexport) hknpExternMeshShape;
 class __declspec(dllexport) hknpWorldSnapshot;
 class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hknpMotion;
-#ifdef BETAVERSION
 class __declspec(dllexport) hknpWorld;
+class __declspec(dllexport) hknpBodyManager;
 class __declspec(dllexport) hknpMotionManager;
 class __declspec(dllexport) hknpConstraintManager;
 class __declspec(dllexport) hkOstream;
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -32,7 +31,6 @@ class __declspec(dllexport) hkOstream;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/extensions/worldsnapshot/hknpworldsnapshot.h"
-#ifdef BETAVERSION
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/system/io/ostream/hkostream.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
@@ -49,6 +47,7 @@ class __declspec(dllexport) hkOstream;
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
@@ -57,7 +56,14 @@ class __declspec(dllexport) hkOstream;
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/hknptypes.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void hkArrayUtil::constructWithCopy<hknpBody>(hknpBody *, int, hknpBody const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpMotion>(hknpMotion *, int, hknpMotion const &, hkTrait::TraitBool<1>);
@@ -85,7 +91,6 @@ template void hkArray<hknpBody, hkContainerHeapAllocator>::pushBack(hknpBody con
 template hkResult hkArray<hknpConstraintCinfo, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<hknpMotionId, hkContainerHeapAllocator>::setSize(int);
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkReferencedObject *>(hkReferencedObject **, int, hkReferencedObject *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkReferencedObject *>(hkReferencedObject **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpBody>(hknpBody *, int, hkTrait::TraitBool<1>);
@@ -106,7 +111,7 @@ template hkArrayBase<hkReferencedObject *>::~hkArrayBase();
 template hkArrayBase<hknpBody>::~hkArrayBase();
 template hkArrayBase<hknpMotion>::~hkArrayBase();
 template hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> & hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>::operator=(hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>);
-template hkRefPtr<hkStreamWriter>::operator hkStreamWriter *() const;
+template struct EmitConversion<hkRefPtr<hkStreamWriter>, hkStreamWriter *>;
 template void hkArrayBase<hkReferencedObject *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpBody>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpMotion>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -127,4 +132,3 @@ template int hkArrayBase<hknpMotionId>::getSize() const;
 template int hkArrayBase<hknpMotion>::getSize() const;
 template void hkArray<hkReferencedObject *, hkContainerHeapAllocator>::pushBack(hkReferencedObject *const &);
 template hkStreamWriter * hkRefPtr<hkStreamWriter>::val() const;
-#endif

@@ -71,6 +71,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLayerGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, BShkbUtils::SavedLayerGeneratorData const &>(BSFixedString const &, BShkbUtils::SavedLayerGeneratorData const &);
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, short>(BSFixedString const &, short);
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData>(BSFixedString const &, BShkbUtils::SavedManualSelectorGeneratorData);
@@ -125,6 +133,9 @@ template hkbGenerator *const & hkArrayBase<hkbGenerator *>::operator[](int) cons
 template hkbLayer *const & hkArrayBase<hkbLayer *>::operator[](int) const;
 template BSLookAtModifierBoneData & hkArrayBase<BSLookAtModifierBoneData>::operator[](int);
 template hkbLayerGenerator::LayerInternalState const & hkArrayBase<hkbLayerGenerator::LayerInternalState>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkbLayerGenerator::LayerInternalState::FadingState, signed char>, hkbLayerGenerator::LayerInternalState::FadingState>;
+template struct EmitConversion<hkEnum<hkbPoseMatchingGenerator::Mode, signed char>, hkbPoseMatchingGenerator::Mode>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>, hkbBehaviorGraph::GlobalTransitionData const *>;
 template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::operator->() const;
 template hkaDefaultAnimationControl * hkRefPtr<hkaDefaultAnimationControl>::operator->() const;
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, float> const &);

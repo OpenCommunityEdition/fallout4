@@ -4,12 +4,14 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
 #include "shared/tesforms/objects/bgsaddonnode.local.h"
 
 namespace { void KillAddonLoopingSound(BGSAddonNodeSoundHandleExtra &); }
+namespace { void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra &, NiAVObject &, const BGSSoundDescriptorForm &); }
 
 BGSAddonNode::~BGSAddonNode() {
     if (&TESDataHandler::QInstance())
@@ -35,6 +37,10 @@ void PlayAddonLoopingSound(BSSoundHandle &arOutHandle, const BGSSoundDescriptorF
 }
 
 }  // namespace
+
+BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra(NiAVObject &arRoot, const BGSSoundDescriptorForm &arSound) : NiExtraData(*pTag) {
+    InitAddonLoopingSound(*this, arRoot, arSound);
+}
 
 BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra() {
     KillAddonLoopingSound(*this);

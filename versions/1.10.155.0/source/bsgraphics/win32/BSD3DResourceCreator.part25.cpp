@@ -65,25 +65,6 @@ __int64 RBTNode_QLeftChild(const __int64* value)
 }
 }   // namespace f4m_141d4f2e0
 
-// @f4 0x141d4f2e0
-// `anonymous namespace'::AddrAccess::QMaxKeyValue   bsd3dresourcecreator.cpp:174
-namespace f4m_141d4f2f0 {
-int AddrAccess_QMaxKeyValue()
-{
-    return -1;
-}
-}   // namespace f4m_141d4f2f0
-
-// @f4 0x141d4f2f0
-// `anonymous namespace'::FreeAccess::QMaxKeyValue   bsd3dresourcecreator.cpp:190
-namespace f4m_141d4f300 {
-// Always returns -1.
-int32_t FreeAccess_QMaxKeyValue()
-{
-    return -1;
-}
-}   // namespace f4m_141d4f300
-
 // @f4 0x141d4f300
 // `anonymous namespace'::AddrAccessNode::QNode   bsd3dresourcecreator.cpp:166
 namespace f4m_141d4f310 {

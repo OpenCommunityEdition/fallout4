@@ -2,6 +2,7 @@
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementhandleragentstoreplanneroutput.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
+#include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
 
 const BSFixedString &MovementHandlerAgentStorePlannerOutput::GetAgentType() const {
@@ -35,3 +36,7 @@ void MovementHandlerAgentStorePlannerOutput::UnregisterWithController() {
 }
 
 void MovementHandlerAgentStorePlannerOutput::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}
+
+float MovementHandlerAgentStorePlannerOutput::GetDesiredMovementSpeed() const {
+    return State.Translation.QSpeed();
+}

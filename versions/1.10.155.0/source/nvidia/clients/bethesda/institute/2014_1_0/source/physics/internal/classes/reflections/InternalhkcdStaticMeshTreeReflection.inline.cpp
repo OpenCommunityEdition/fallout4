@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for InternalhkcdStaticMeshTreeReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
 

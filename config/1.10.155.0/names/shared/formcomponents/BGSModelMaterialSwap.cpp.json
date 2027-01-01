@@ -1,12 +1,4 @@
 {
-"2": {
-"??_R0?AVBGSModelMaterialSwap@f4m_140052f20@@@8": "??_R0?AVBGSModelMaterialSwap@@@8",
-"??_R0?AVBaseFormComponent@f4m_140052f20@@@8": "??_R0?AVBaseFormComponent@@@8",
-"?CopyComponent@BGSModelMaterialSwap@f4m_140052f20@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@BGSModelMaterialSwap@@UEAAXPEAVBaseFormComponent@@@Z",
-"?CopyComponent@TESModel@f4m_140052f20@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESModel@@UEAAXPEAVBaseFormComponent@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_140052f20@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "?BGSModelMaterialSwap_Apply@f4m_1400531b0@@YAXPEAX0MMH@Z": "?Apply@BGSModelMaterialSwap@@SAXPEAVNiAVObject@@PEBVBGSMaterialSwap@@MMPEAVQueuedHandles@BSTextureDB@@@Z",
 "?BSVisit_TraverseScenegraphGeometries@f4m_1400531b0@@YAXPEAXAEBUCaps@1@@Z": "??$TraverseScenegraphGeometries@V<lambda_c3b424f439fe39a17dbd1b48dabfcd62>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_c3b424f439fe39a17dbd1b48dabfcd62>@@@Z",

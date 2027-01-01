@@ -112,76 +112,6 @@ int BGSStandardSoundDef_GetTypeS()
 }
 }   // namespace f4m_1404c1f00
 
-// @f4 0x1404c1f30
-// BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyShift   bgsstandardsounddef.cpp:305
-namespace f4m_1404c1f40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1404c1f40
-
-// @f4 0x1404c1f40
-// BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyVariance   bgsstandardsounddef.cpp:306
-namespace f4m_1404c1f50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
-};
-
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance(UnkObject* self) {
-    return self->unk09;
-}
-}   // namespace f4m_1404c1f50
-
-// @f4 0x1404c1f50
-// BGSStandardSoundDef::SoundPlaybackCharacteristics::GetPriority   bgsstandardsounddef.cpp:307
-namespace f4m_1404c1f60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-};
-
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority(UnkObject* self) {
-    return self->unk0A;
-}
-}   // namespace f4m_1404c1f60
-
-// @f4 0x1404c1f60
-// BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuationVariancedB   bgsstandardsounddef.cpp:308
-namespace f4m_1404c1f70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-    uint8_t unk0B;
-};
-
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB(UnkObject* self) {
-    return self->unk0B;
-}
-}   // namespace f4m_1404c1f70
-
-// @f4 0x1404c1f70
-// BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuation   bgsstandardsounddef.cpp:309
-namespace f4m_1404c1f80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-};
-
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation(UnkObject* self) {
-    return self->unk0C;
-}
-}   // namespace f4m_1404c1f80
-
 // @f4 0x1404c1f80
 // BGSStandardSoundDef::DoGetMaxAudibleDistance   bgsstandardsounddef.cpp:318
 namespace f4m_1404c1f90 {
@@ -220,28 +150,6 @@ float BGSStandardSoundDef_DoGetMaxAudibleDistance(Outer* outer)
     return result;
 }
 }   // namespace f4m_1404c1f90
-
-// @f4 0x1404c1fb0
-// BGSStandardSoundDef::DoGetIsLoop   bgsstandardsounddef.cpp:327
-namespace f4m_1404c1fc0 {
-struct ObjectState_1404c1fc0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
-};
-
-bool BGSStandardSoundDef_DoGetIsLoop(const ObjectState_1404c1fc0* state) {
-    return (state->flags & 0x3800) != 0;
-}
-}   // namespace f4m_1404c1fc0
 
 // @f4 0x1404c1fd0
 // BGSStandardSoundDef::DoGetType   bgsstandardsounddef.cpp:286
@@ -302,50 +210,6 @@ bool BGSStandardSoundDef::BGSStandardSoundDef_DoAudibilityTest()
     return false;
 }
 }   // namespace f4m_1404c2020
-
-// @f4 0x1404c23e0
-// BGSStandardSoundDef::DoMultiResolve   bgsstandardsounddef.cpp:277
-namespace f4m_1404c23f0 {
-// The argument reset.  src: traced callee
-extern "C" void BSTArray_SetSize(void* a1, int a2);
-
-// The sound argument.  src: reasoned name
-struct SoundArg {
-    uint8_t m_pad000[8];
-    void* m_pField8;   // +0x08
-};
-
-// The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
-struct SoundDefVTable {
-    void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
-};
-
-// The sound definition.  src: RTTI (BGSStandardSoundDef)
-struct SoundDef {
-    SoundDefVTable* m_pVTable;   // +0x00
-};
-
-// Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* a3)
-{
-    BSTArray_SetSize(arg, 1);
-
-    void* field8 = arg->m_pField8;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, a3);
-}
-}   // namespace f4m_1404c23f0
-
-// @f4 0x1404c2430
-// BGSStandardSoundDef::DoGetMultiResolves   bgsstandardsounddef.cpp:300
-namespace f4m_1404c2440 {
-class BGSStandardSoundDef;
-
-bool BGSStandardSoundDef_DoGetMultiResolves(const BGSStandardSoundDef*)
-{
-    return false;
-}
-}   // namespace f4m_1404c2440
 
 // @f4 0x1429d0a00
 // `anonymous namespace'::`dynamic initializer for 'registerBGSSoundDescriptorStandard''   bgsstandardsounddef.cpp:35

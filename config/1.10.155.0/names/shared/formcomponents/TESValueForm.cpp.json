@@ -1,28 +1,14 @@
 {
 "2": {
-"??_R0?AVBaseFormComponent@f4m_140169a90@@@8": "??_R0?AVBaseFormComponent@@@8",
-"??_R0?AVTESForm@f4m_140169a90@@@8": "??_R0?AVTESForm@@@8",
-"??_R0?AVTESForm@f4m_140169c70@@@8": "??_R0?AVTESForm@@@8",
-"??_R0?AVTESValueForm@f4m_140169a90@@@8": "??_R0?AVTESValueForm@@@8",
 "??_R0?AVTESValueForm@f4m_140169b10@@@8": "??_R0?AVTESValueForm@@@8",
-"??_R0?AVTESValueForm@f4m_140169c70@@@8": "??_R0?AVTESValueForm@@@8",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_140169d20@@YA_K_K0II@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140169cc0@@YA_K_KI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSTypedFormValuePair_ForEachPair@Sum_140169fc0@f4m_140169fc0@@QEAAXPEAUEntries_140169fc0@2@@Z": "??$ForEachPair@V<lambda_829165e53453c4d401eaa7fb22e51283>@@@BGSTypedFormValuePair@@YAXAEBV<lambda_829165e53453c4d401eaa7fb22e51283>@@PEBV?$BSTArray@U?$BSTTuple@PEAVTESForm@@TSharedVal@BGSTypedFormValuePair@@@@VBSTArrayHeapAllocator@@@@@Z",
-"?CopyComponent@TESValueForm@f4m_140169a90@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESValueForm@@UEAAXPEAVBaseFormComponent@@@Z",
-"?DAT_142c4bf38@f4m_14016a050@@3PAPEBXA": "??_7BaseFormComponent@@6B@",
-"?DAT_1438cc980@f4m_14016a050@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14016a050@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetCost@MagicItem@f4m_140169b10@@QEBAMPEAVActor@2@@Z": "?GetCost@MagicItem@@QEBAMPEAVActor@@@Z",
 "?GetFormValue@TESValueForm@f4m_140169b10@@SAHPEBVTESForm@@PEBVTBO_InstanceData@2@@Z": "?GetFormValue@TESValueForm@@SAHPEBVTESForm@@PEBVTBO_InstanceData@@@Z",
-"?MemoryManager_Deallocate@f4m_14016a050@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14016a050@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?RTDynamicCast@f4m_140169c70@@YAPEAXPEAXHPEBX1H@Z": "__RTDynamicCast",
 "?TESValueForm_GetFormValue@f4m_140169fc0@@YAHPEAXI@Z": "?GetFormValue@TESValueForm@@SAHPEBVTESForm@@PEBVTBO_InstanceData@@@Z",
 "?TESValueForm_LoadGame@f4m_140169d20@@YAX_K0@Z": "?LoadGame@TESValueForm@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESValueForm_SaveGame@f4m_140169cc0@@YAX_K0@Z": "?SaveGame@TESValueForm@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESValueForm_SetFormValue@f4m_140169c70@@YAXPEAVTESValueForm@1@H@Z": "?SetFormValue@TESValueForm@@QEAAXH@Z",
-"?TESValueForm_scalar_deleting_destructor@f4m_14016a050@@YAPEAUBaseFormComponent@1@PEAU21@E@Z": "??_ETESValueForm@@UEAAPEAXI@Z",
 "TESValueForm_GetFormValue": "?GetFormValue@TESValueForm@@SAHPEBVTESForm@@PEBVTBO_InstanceData@@@Z",
 "lambda_829165e5_op_call": "<lambda_829165e53453c4d401eaa7fb22e51283>::operator()"
 }

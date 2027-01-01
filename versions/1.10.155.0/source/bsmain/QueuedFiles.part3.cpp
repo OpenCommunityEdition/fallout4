@@ -8,17 +8,6 @@
 #include <DirectXMath.h>
 #include <emmintrin.h>
 
-// @f4 0x141ca7cf0
-// QueuedFile::GetChildCount   queuedfiles.cpp:159
-namespace f4m_141ca7d00 {
-struct Obj {
-    char m_pad_0x0[0x50];
-    char* m_value;
-};
-
-int QueuedFile_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x38) : 0; }
-}   // namespace f4m_141ca7d00
-
 // @f4 0x141ca7d10
 // QueuedFile::GetAllChildrenFinished   queuedfiles.cpp:168
 namespace f4m_141ca7d20 {
@@ -501,29 +490,6 @@ void QueuedFile_NotifyChildFinished(Object_141ca8160* object)
 }
 }   // namespace f4m_141ca8160
 
-// @f4 0x141ca8170
-// QueuedFile::GetChildCountFinished   queuedfiles.cpp:163
-namespace f4m_141ca8180 {
-struct Counter_141ca8180 {
-    unsigned int count;  // 00
-};
-
-struct Object_141ca8180 {
-    char unk00[0x50];
-    Counter_141ca8180* counter;  // 50
-};
-
-// src: reasoned; the counter value, or 0 without a counter. Name unknown.
-unsigned int QueuedFile_GetChildCountFinished(const Object_141ca8180* object)
-{
-    Counter_141ca8180* counter = object->counter;
-    if (counter) {
-        return counter->count;
-    }
-    return 0;
-}
-}   // namespace f4m_141ca8180
-
 // @f4 0x141ca8210
 // QueuedNamedFile::GetDescription   queuedfiles.cpp:355
 namespace f4m_141ca8220 {
@@ -547,43 +513,6 @@ bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
     return named;
 }
 }   // namespace f4m_141ca8220
-
-// @f4 0x141ca8320
-// QueuedChildren::QueuedChildren   queuedfiles.cpp:36
-namespace f4m_141ca8330 {
-void BSTArrayBase_ctor(uint32_t* count);
-
-struct InlineArray
-{
-    uint32_t capacityAndFlags;
-    union
-    {
-        void* allocation;
-        uint8_t inlineEntries[40];
-    };
-    uint32_t count;
-
-    InlineArray() : capacityAndFlags(0x80000000u)
-    {
-        BSTArrayBase_ctor(&count);
-    }
-};
-
-struct ArrayOwner
-{
-    uint32_t state;
-    InlineArray array;
-
-    ArrayOwner() : state(0) {}
-    ArrayOwner* QueuedChildren_ctor();
-};
-
-ArrayOwner* ArrayOwner::QueuedChildren_ctor()
-{
-    this->ArrayOwner::ArrayOwner();
-    return this;
-}
-}   // namespace f4m_141ca8330
 
 // @f4 0x141ca8400
 // QueuedChildren::`scalar deleting destructor'

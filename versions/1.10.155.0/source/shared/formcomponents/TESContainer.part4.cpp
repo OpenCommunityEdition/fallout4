@@ -15,39 +15,6 @@
 #include <ctype.h>
 #include <string.h>
 
-// @f4 0x14014e2a0
-// ContainerObject::~ContainerObject   tescontainer.cpp:59
-namespace f4m_14014e2b0 {
-struct MemoryManager;
-struct OwnedRecord;
-
-struct RecordHolder
-{
-    void* owner;
-    void* context;
-    OwnedRecord* record;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void ContainerItemExtra_dtor(OwnedRecord* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-void ContainerObject_dtor(RecordHolder* holder)
-{
-    OwnedRecord* record = holder->record;
-    if (record)
-    {
-        ContainerItemExtra_dtor(record);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, record, false);
-    }
-}
-}   // namespace f4m_14014e2b0
-
 // @f4 0x14014e300
 // ContainerObject::InitItem   tescontainer.cpp:218
 namespace f4m_14014e310 {
@@ -877,31 +844,6 @@ void TESContainer::AddToHead(ContainerObject* apObject)
     pContainerObjectsA = pNewObjects;
 }
 }   // namespace f4m_14014f430
-
-// @f4 0x14014f7a0
-// ContainerItemExtra::`scalar deleting destructor'
-namespace f4m_14014f7b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void ContainerItemExtra_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* ContainerItemExtra_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    ContainerItemExtra_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14014f7b0
 
 // @f4 0x14014f800
 // ContainerObject::`scalar deleting destructor'

@@ -6,46 +6,6 @@
 #include "BSFixedString.h"
 #include <string.h>
 
-// @f4 0x142883b10
-// BSFaceCustomizationShader::~BSFaceCustomizationShader   bsfacecustomizationshader.cpp:72
-namespace f4m_142883b20 {
-class ShaderResource
-{
-public:
-    virtual ~ShaderResource();
-    virtual void DeleteThis();
-    volatile long references;
-};
-
-struct FaceCustomizationShader
-{
-    const void* const* shaderDispatch;
-    uint32_t references;
-    const void* const* secondaryDispatch;
-    unsigned char shaderState[0x108];
-    ShaderResource* resource;
-};
-
-extern const void* const DAT_143099588[];
-extern const void* const DAT_1430995f8[];
-extern FaceCustomizationShader* BSFaceCustomizationShader_pInstance;
-
-void BSShader_dtor(FaceCustomizationShader* shader);
-
-void BSFaceCustomizationShader_dtor(FaceCustomizationShader* shader)
-{
-    shader->shaderDispatch = DAT_143099588;
-    shader->secondaryDispatch = DAT_1430995f8;
-    BSFaceCustomizationShader_pInstance = 0;
-
-    ShaderResource* resource = shader->resource;
-    if (resource && !_InterlockedDecrement(&resource->references))
-        resource->DeleteThis();
-
-    BSShader_dtor(shader);
-}
-}   // namespace f4m_142883b20
-
 // @f4 0x142883b70
 // BSFaceCustomizationShader::SetupTechnique   bsfacecustomizationshader.cpp:125
 namespace f4m_142883b80 {
@@ -395,10 +355,3 @@ void BSFaceCustomizationShader::BSFaceCustomizationShader_SetupGeometry() {
   }
 }
 }   // namespace f4m_1428840b0
-
-// @f4 0x142884430
-// BSFaceCustomizationShader::`scalar deleting destructor'
-namespace f4m_142884440 {
-extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator DAT_1438cc980;extern void* DAT_143099588[];extern void* DAT_1430995f8[];extern void* BSFaceCustomizationShader_pInstance;struct Ref{virtual void v0();virtual void DeleteThis();long count;};
-struct Object{void* vtable;void* field08;void* secondVtable;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;Ref* ref;void BSShader_dtor();Object* BSFaceCustomizationShader_scalar_deleting_destructor(unsigned);};Object* Object::BSFaceCustomizationShader_scalar_deleting_destructor(unsigned flags){vtable=DAT_143099588;secondVtable=DAT_1430995f8;BSFaceCustomizationShader_pInstance=0;Ref* p=ref;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis();BSShader_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.MemoryManager_Deallocate(this,false);}return this;}
-}   // namespace f4m_142884440

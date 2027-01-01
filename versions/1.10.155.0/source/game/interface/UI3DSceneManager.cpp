@@ -1,6 +1,11 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bslight.h"
+#include "bsshader/bsshaderutil.h"
+#include "bsshader/shadowscenenode.h"
 #include "game/gameenums.h"
 #include "game/interface/ui3dscenemanager.h"
 #include "game/interface/ui3dscenemanager.local.h"
@@ -9,8 +14,11 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+
+namespace BSGraphics { extern State gState; }
 
 SettingT<INISettingCollection> UI3DSceneManager::fBookLightX("fBookLightX:Interface", 100.0f);
 SettingT<INISettingCollection> UI3DSceneManager::fBookLightY("fBookLightY:Interface", 350.0f);
@@ -77,12 +85,40 @@ SettingT<INISettingCollection> fLockpickLightDiffuseColorB("fLockpickLightDiffus
 SettingT<INISettingCollection> fLockpickLightRadius("fLockpickLightRadius:Interface", 400.0f);
 SettingT<INISettingCollection> fLockpickLightDimmerValue("fLockpickLightDimmerValue:Interface", 1.75f);
 
+void UI3DSceneManager::GetRayFromScreenPoint(NiPoint3 &arDir, NiPoint3 &arOrig, NiPoint2 &arPoint) {
+    spUICamera->WindowPointToRay(static_cast<int>(arPoint.x), static_cast<int>(arPoint.y), arOrig, arDir,
+        static_cast<float>(BSGraphics::gState.uiBackBufferWidth), static_cast<float>(BSGraphics::gState.uiBackBufferHeight));
+}
+
+void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3 &arOutPoint, NiPoint3 &arWorldLocation) {
+    spUICamera->WorldPtToScreenPt3(arWorldLocation, arOutPoint.x, arOutPoint.y, arOutPoint.z, 1e-05f);
+}
+
+void UI3DSceneManager::RefreshSchemeLights(INTERFACE_LIGHT_SCHEME aeScheme) {
+    if (eLightScheme != ILS_NONE && LightingSchemes[eLightScheme])
+        LightingSchemes[eLightScheme]->ClearLights();
+    pShadowNode->ProcessQueuedLights(p3dInterfaceCullingProcess);
+}
+
+void UI3DSceneManager::AttachChild(NiAVObject *apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme) {
+    BSAutoLock<BSSpinLock> autoLock(ScenegraphLock);
+    if (aeLightScheme >= ILS_INV_ITEMS && aeLightScheme <= ILS_LOCKPICK_MENU)
+        pSchemeParentNodesA[aeLightScheme]->AttachChild(apNewChild, true);
+}
+
 void UI3DSceneManager::Update(NiUpdateData &arUpdateData) {
     pSchemeParentNodesA[eLightScheme]->Update(arUpdateData);
 }
 
 void UI3DSceneManager::DetachChild(NiAVObject *apDetachChild) {
     DetachChild(apDetachChild, eLightScheme);
+}
+
+void UI3DSceneManager::DetachChild(NiAVObject *apDetachChild, INTERFACE_LIGHT_SCHEME aeLightScheme) {
+    BSAutoLock<BSSpinLock> autoLock(ScenegraphLock);
+    BSShaderUtil::ClearRenderPasses(apDetachChild);
+    if (aeLightScheme >= ILS_INV_ITEMS && aeLightScheme <= ILS_LOCKPICK_MENU)
+        pSchemeParentNodesA[aeLightScheme]->DetachChild(apDetachChild);
 }
 
 void UI3DSceneManager::AttachLightingToNode(NiNode *apNode) {

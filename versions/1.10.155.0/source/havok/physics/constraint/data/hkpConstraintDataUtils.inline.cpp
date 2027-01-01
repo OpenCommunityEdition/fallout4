@@ -15,11 +15,10 @@ class __declspec(dllexport) hkpRagdollLimitsData;
 class __declspec(dllexport) hkpStiffSpringConstraintData;
 class __declspec(dllexport) hkpWheelConstraintData;
 struct __declspec(dllexport) hkpBridgeAtoms;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkSimdFloat32;
-#endif
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/physics/constraint/atom/bridge/hkpbridgeconstraintatom.h"
@@ -49,9 +48,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.h"
 #include "havok/source/physics/constraint/data/stiffspring/hkpstiffspringconstraintdata.h"
 #include "havok/source/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
-#ifdef BETAVERSION
 #include "havok/common/base/math/vector/hksimdfloat32.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {

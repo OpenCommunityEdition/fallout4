@@ -1,3 +1,4 @@
+#include <directxmath.h>
 #include "bscore/bsthashmap.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bscullingprocess.h"
@@ -5,6 +6,7 @@
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsocclusionplane.h"
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderaccumulator.h"
@@ -33,7 +35,23 @@ void BSCuller::Process(bool abUsePreviousResults) {
     }
 }
 
+bool BSCuller::TestBaseVisibility(const DirectX::XMFLOAT4A &aBound) {
+    bool bResult = true;
+    for (unsigned int i = 0; i < 6; ++i) {
+        if (!bResult)
+            break;
+        float fY = kPlanes[i].y;
+        float fX = kPlanes[i].x;
+        float fZ = kPlanes[i].z;
+        float fW = kPlanes[i].w;
+        bResult = fY * aBound.y + fX * aBound.x + aBound.z * fZ - fW + aBound.w > 0.0f;
+    }
+    return bResult;
+}
+
 namespace CullingJob {
+
+BatchCull::~BatchCull() {}
 
 void BatchCull::BeginBatch() {
     BatchList.Wait();
@@ -98,6 +116,10 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray *apVisibleSet) : NiCullingProc
                                    kCullMode(BSCP_CULL_NORMAL), iCTStackIndex(0), pCompoundFrustum(0) {
     spAccumulator = 0;
     bRecurseToGeometry = true;
+}
+
+BSCullingProcess::~BSCullingProcess() {
+    delete pPortalGraphEntry;
 }
 
 void BSCullingProcess::SetAccumulator(NiAccumulator *apAccumulator) {

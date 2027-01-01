@@ -39,7 +39,6 @@
 "?DefaultVersionStringC@@3VBSFixedString@@A": "DefaultVersionStringC"
 },
 "5": {
-"??$ForEach@UFunctor142928130@BSResource@f4m_142928130@@@?$REntryCache@U?$EntryCacheTraits@V?$NiPointer@VNiNode@f4m_142928130@@@f4m_142928130@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@f4m_142928130@@V?$EntryDB@UDBTraits@BSModelDB@f4m_142928130@@@BSResource@3@@BSResource@2@UDAP@52@$0EA@@BSResource@f4m_142928130@@@BSResource@f4m_142928130@@QEAAXAEBUFunctor142928130@12@@Z": "??$ForEach@V<lambda_363cf12c8f5d1e3dc6c592d2bc259c77>@@@?$REntryCache@U?$EntryCacheTraits@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@UDAP@4@$0EA@@BSResource@@@BSResource@@QEAAXAEBV<lambda_363cf12c8f5d1e3dc6c592d2bc259c77>@@@Z",
 "??0?$ObjQueueBase@V?$PtrMultiProdCons@VMemOp@BSSystemMonitorMessageMemOps@f4m_142928570@@$0IAA@$0A@@BSTLocklessQueue@f4m_142928570@@VMemOp@BSSystemMonitorMessageMemOps@3@$0EAA@$0A@@BSTLocklessQueue@f4m_142928570@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@VMemOp@BSSystemMonitorMessageMemOps@@$0IAA@$0A@@BSTLocklessQueue@@VMemOp@BSSystemMonitorMessageMemOps@@$0EAA@$0A@@BSTLocklessQueue@@AEAA@XZ",
 "??0BSSystemMonitorMessageModelInfoSendPacket@f4m_142928880@@QEAA@XZ": "??0BSSystemMonitorMessageModelInfoSendPacket@@QEAA@XZ",
 "??0BSSystemMonitorMessageTextureInfoSendPacket@f4m_1429289b0@@QEAA@XZ": "??0BSSystemMonitorMessageTextureInfoSendPacket@@QEAA@XZ",
@@ -66,7 +65,6 @@
 "?BSPrecisionTimer_fFrequencyMS@f4m_142926eb0@@3MA": "?fFrequencyMS@BSPrecisionTimer@@1MA",
 "?BSPrecisionTimer_fFrequencyMSRecip@f4m_142926de0@@3MA": "?fFrequencyMSRecip@BSPrecisionTimer@@1MA",
 "?BSPrecisionTimer_fFrequencyMSRecip@f4m_142926e60@@3MA": "?fFrequencyMSRecip@BSPrecisionTimer@@1MA",
-"?BSResource_RHandleType_op_assign@f4m_142927f90@@YAXPEAX0@Z": "??4?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@QEAAAEAV01@PEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@1@@Z",
 "?BSResource_RHandleType_op_assign@f4m_1429281e0@@YAXPEAXPEAUStatefulObject@1@@Z": "??4?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@QEAAAEAV01@PEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@1@@Z",
 "?BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor@f4m_142928b10@@YAPEAUObject_142928b10@1@PEAU21@@Z": "??0ModelInfo@BSSystemMonitorMessageModelInfoSendPacket@@QEAA@XZ",
 "?BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_op_assign@f4m_142928d90@@YAPEAUNamedRecord@1@PEAU21@PEBU21@@Z": "??4ModelInfo@BSSystemMonitorMessageModelInfoSendPacket@@QEAAAEBU01@AEBU01@@Z",
@@ -131,9 +129,7 @@
 "?Next@?$PtrMultiProdCons@VMemOp@BSSystemMonitorMessageMemOps@f4m_142926bb0@@$0IAA@$0A@@BSTLocklessQueue@f4m_142926bb0@@QEAAPEAVMemOp@BSSystemMonitorMessageMemOps@3@XZ": "?Next@?$PtrMultiProdCons@VMemOp@BSSystemMonitorMessageMemOps@@$0IAA@$0A@@BSTLocklessQueue@@QEAAPEAVMemOp@BSSystemMonitorMessageMemOps@@XZ",
 "?ProcessClientMessage@BSSystemMonitor@f4m_142927030@@AEAAXAEBVBSSystemMonitorMessage@2@@Z": "?ProcessClientMessage@BSSystemMonitor@@AEAAXAEBVBSSystemMonitorMessage@@@Z",
 "?ProcessSocketBuffer@BSSystemMonitor@f4m_142927030@@AEAA_KPEBE_K@Z": "?ProcessSocketBuffer@BSSystemMonitor@@AEAA_KPEBE_K@Z",
-"?Release@HolderB@f4m_142927fd0@@QEAAXPEAUEntry@2@@Z": "??$CachedForEach@USendModelInfoFunctor@?A0xbc62e08d@@@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXAEAUSendModelInfoFunctor@?A0xbc62e08d@@@Z",
 "?SendClientMemOpMessage@BSSystemMonitor@f4m_142926bb0@@QEAAXW4TYPE@MemOp@BSSystemMonitorMessageMemOps@2@PEBX_KW4MEM_CONTEXT@2@@Z": "?SendClientMemOpMessage@BSSystemMonitor@@QEAAXW4TYPE@MemOp@BSSystemMonitorMessageMemOps@@PEBX_KW4MEM_CONTEXT@@@Z",
-"?SendModelInfoFunctor_op_call@f4m_142927f90@@YAXPEAX00@Z": "??RSendModelInfoFunctor@?A0xbc62e08d@@QEAA?AW4ForEachResult@BSContainer@@AEBUID@BSResource@@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@5@@Z",
 "?SendModelInfoFunctor_op_call@f4m_1429281e0@@YAIPEAXPEAUStatefulObject@1@0@Z": "??RSendModelInfoFunctor@?A0xbc62e08d@@QEAA?AW4ForEachResult@BSContainer@@AEBUID@BSResource@@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@5@@Z",
 "?SocketThreadNameC_f@f4m_142b50580@@3VBSFixedString@1@A": "SocketThreadNameC",
 "?SocketThreadNameC_f@f4m_142c0bca0@@3DA": "SocketThreadNameC",
@@ -159,7 +155,6 @@
 "?init_FrameCapturedEventSource@f4m_142b50480@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'FrameCapturedEventSource''",
 "?init_TimerAS@f4m_142b505b0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'TimerAS''",
 "?lambda_1e10ab1c_op_call@f4m_142927ce0@@YAI_K0@Z": "<lambda_1e10ab1c486d553ebe418553290a9352>::operator()",
-"?lambda_363cf12c_op_call@f4m_142927f90@@YAXPEAPEAXPEAX1@Z": "<lambda_363cf12c8f5d1e3dc6c592d2bc259c77>::operator()",
 "BSCoreUtils_StackTrace_uiFramesS": "?uiFramesS@StackTrace@BSCoreUtils@@0IA",
 "BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
 "BSResource_EntryDBBaseUtil_ReleaseEntryAction": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",

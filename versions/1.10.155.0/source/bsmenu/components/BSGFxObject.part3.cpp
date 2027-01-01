@@ -4,45 +4,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x1420f06c0
-// BSGFxObject::BSGFxObject   bsgfxobject.cpp:31
-namespace f4m_1420f06d0 {
-// Initialises the array allocator.  src: BSTArray
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* alloc);
-// Initialises the array size.  src: BSTArray
-extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A dynamic array built from the engine's allocator/base pair.  src: reasoned name
-template <class T>
-struct DynamicArray
-{
-    BSTArrayHeapAllocator alloc;   // +0x00
-    BSTArrayBase          base;    // +0x10
-
-    DynamicArray()
-    {
-        BSTArrayHeapAllocator_ctor(&alloc);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// The object owning one array.  src: reasoned name
-struct Object
-{
-    uint64_t      field0;   // +0x00
-    uint32_t      field8;   // +0x08
-    uint8_t       pad0c[0x14];
-    DynamicArray<int> array;   // +0x20
-
-    Object();
-};
-
-// Constructs the object and its array.  src: reasoned name
-Object::Object() : field0(0), field8(0)
-{
-}
-}   // namespace f4m_1420f06d0
-
 // @f4 0x1420f0700
 // BSGFxObject::BSGFxObject   bsgfxobject.cpp:48
 namespace f4m_1420f0710 {
@@ -814,23 +775,6 @@ void BSGFxObject_InvokeT(MovieValue* receiver, const char* name, int32_t first, 
     while (--remaining >= 0);
 }
 }   // namespace f4m_1420f15d0
-
-// @f4 0x1420f16a0
-// UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler
-namespace f4m_1420f16b0 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// UsesBSGFXFunctionHandler_ctor: construct the array allocator and base, then return it.
-void* UsesBSGFXFunctionHandler_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1420f16b0
 
 // @f4 0x142b15210
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61

@@ -154,6 +154,12 @@ void Archive::DeleteFilenameStringArray(bool abPreserveOffsets) {
     cArchiveFlags &= ~0x20;
 }
 
+bool Archive::FindFile(BSHash &arDirectoryHash, BSHash &arFileNameHash, unsigned __int64 &aruiDirectoryIndex,
+                       unsigned __int64 &aruiFileIndex, const char *apFileName) {
+    return FindDirectory(arDirectoryHash, aruiDirectoryIndex, apFileName) &&
+        FindFileInDirectory(aruiDirectoryIndex, arFileNameHash, aruiFileIndex, apFileName, false);
+}
+
 void ArchiveFile::Seek(__int64 aiOffset) {
     Seek(aiOffset, 1);
 }

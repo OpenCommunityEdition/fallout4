@@ -42,6 +42,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSCRC32::CRC<TESObjectREFR const *>(TESObjectREFR const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESObjectREFR const *>(TESObjectREFR const *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESObjectREFR const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
@@ -70,8 +78,8 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *
 template BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template NiPointer<NiTimeController> & NiPointer<NiTimeController>::operator=(NiTimeController *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(bool const &);
-template NiPointer<NiControllerSequence>::operator NiControllerSequence *() const;
-template NiPointer<NiTimeController>::operator NiTimeController *() const;
+template struct EmitConversion<NiPointer<NiControllerSequence>, NiControllerSequence *>;
+template struct EmitConversion<NiPointer<NiTimeController>, NiTimeController *>;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(TESObjectREFR const *const &, bool const &) const;
 template NiTimeController * NiPointer<NiTimeController>::Acquire(NiTimeController *);
 template BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, bool, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

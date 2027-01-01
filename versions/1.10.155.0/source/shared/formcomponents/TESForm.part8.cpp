@@ -11,51 +11,6 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x140151c80
-// IFormFactory::VisitFormFactories   tesform.cpp:415
-namespace f4m_140151c90 {
-class DispatchInterface140151c90_43 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern uint8_t DAT_1458d36c3;
-extern unsigned char DAT_1458d3bf0[];
-
-void IFormFactory_VisitFormFactories(uint64_t arg1)
-{
-    const uint8_t value61 = DAT_1458d36c3;
-    if (value61 == 0) {
-        return;
-    } else {
-        uint64_t loopValue1 = static_cast<uint64_t>(1);
-        uint32_t loopValue2 = 0;
-        uint64_t loopValue3 = reinterpret_cast<uintptr_t>(DAT_1458d3bf0);
-        for (;;) {
-            if (static_cast<uint32_t>(loopValue1) != 1) {
-                return;
-            } else {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue3);
-                if (!(value531 == 0)) {
-                    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1);
-                    loopValue1 = value611;
-                    const uint64_t callResult671 = reinterpret_cast<DispatchInterface140151c90_43*>(arg1)->Invoke(value531);
-                    loopValue1 = callResult671;
-                }
-                loopValue2 = (loopValue2 + 1);
-                loopValue3 = (loopValue3 + 8);
-                if (loopValue2 < 0x9f) {
-                    continue;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-}
-}   // namespace f4m_140151c90
-
 // @f4 0x140151cf0
 // IFormFactory::VisitObjectFactories   tesform.cpp:431
 namespace f4m_140151d00 {
@@ -1497,45 +1452,6 @@ TESForm* TESForm_GetFormByString(const char* text, char separator)
 }
 }   // namespace f4m_140153500
 
-// @f4 0x140153680
-// TESForm::GetFile   tesform.cpp:2094
-namespace f4m_140153690 {
-class TESFile;
-
-// The files a form comes from.  src: modding community (CommonLibF4 TESFileArray)
-struct TESFileArray {
-    TESFile*& operator[](uint32_t index) { return data[index]; }
-
-    TESFile** data;
-    uint32_t size;
-};
-
-// A form: the files it comes from at 0x8.  src: modding community (CommonLibF4 TESForm)
-class TESForm {
-public:
-    TESFile* GetFile(int32_t index);
-
-    void* vtable;
-    TESFileArray* sourceFiles;
-};
-
-// One of the files that define or change the form; an index out of range gives the last one.  src: modding community (CommonLibF4 + Address Library)
-TESFile* TESForm::GetFile(int32_t index)
-{
-    TESFileArray* files = sourceFiles;
-    if (files) {
-        int32_t count = files->size;
-        if (count > 0) {
-            if (index < 0 || index >= count) {
-                index = count - 1;
-            }
-            return (*files)[index];
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140153690
-
 // @f4 0x1401536b0
 // TESForm::GetRevertFile   tesform.cpp:2105
 namespace f4m_1401536c0 {
@@ -2156,50 +2072,6 @@ void TESForm::FreeFormBuffer()
 }
 }   // namespace f4m_140154db0
 
-// @f4 0x140154e90
-// GetAsActor   tesform.cpp:7685
-namespace f4m_140154ea0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1a];
-    uint8_t unk1a;
-};
-
-extern "C" TargetStruct* GetAsActor_f(TargetStruct* self)
-{
-    if (self != nullptr)
-    {
-        if (self->unk1a == 0x41)
-        {
-            return self;
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_140154ea0
-
-// @f4 0x140154eb0
-// GetAsActor   tesform.cpp:7693
-namespace f4m_140154ec0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1a];
-    uint8_t unk1a;
-};
-
-extern "C" TargetStruct* GetAsActor_2(TargetStruct* self)
-{
-    if (self != nullptr)
-    {
-        if (self->unk1a == 0x41)
-        {
-            return self;
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_140154ec0
-
 // @f4 0x140154ed0
 // TESFormUtils::IsSpellForm   tesform.cpp:5334
 namespace f4m_140154ee0 {
@@ -2607,20 +2479,6 @@ unsigned int FindIndexForForm(const TESForm* form, FormValues* values)
 }
 }
 }   // namespace f4m_140155510
-
-// @f4 0x140155550
-// BGSTypedFormValuePair::GetPairAtIndex   tesform.cpp:6731
-namespace f4m_140155560 {
-struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase {};
-
-// src: reasoned name; returns the selected sixteen-byte record when its index is in range.
-void* GetArrayRecordIfInRange(const RecordArray* array, uint32_t index)
-{
-    if (array && index < array->size)
-        return static_cast<uint8_t*>(array->data) + static_cast<uint64_t>(index) * 16;
-    return 0;
-}
-}   // namespace f4m_140155560
 
 // @f4 0x140155570
 // BGSTypedFormValuePair::ModValues   tesform.cpp:6651

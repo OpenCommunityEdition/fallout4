@@ -15,9 +15,5 @@
 "?TESForm_GetFile@f4m_140725270@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_140725270@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "BGSTopicSubtypeUnion_GetTopicInfo": "?GetTopicInfo@BGSTopicSubtypeUnion@@QEBAPEAVTESTopicInfo@@PEAVTESObjectREFR@@0AEA_N@Z"
-},
-"3": {
-"?PackageEventAction_GetTopicInfo@f4m_140725180@@YAXPEAX0@Z": "?GetTopicInfo@PackageEventAction@@QEBAPEAVTESTopicInfo@@PEAVTESObjectREFR@@@Z",
-"BGSTopicSubtypeUnion_GetTopicInfo": "?GetTopicInfo@BGSTopicSubtypeUnion@@QEBAPEAVTESTopicInfo@@PEAVTESObjectREFR@@0AEA_N@Z"
 }
 }

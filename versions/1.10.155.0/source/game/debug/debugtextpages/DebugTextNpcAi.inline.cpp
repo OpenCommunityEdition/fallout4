@@ -1,6 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextNpcAi.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSVisitProceduresGetSandboxExecState;
+class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) ActorPackage;
+class __declspec(dllexport) PlayerCamera;
+class __declspec(dllexport) ThirdPersonState;
+class __declspec(dllexport) ExtraRefrPath;
+class __declspec(dllexport) DetectionState;
+class __declspec(dllexport) TESAIForm;
+class __declspec(dllexport) FirstPersonState;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -8,12 +20,20 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actorpackage.h"
 #include "game/ai/actorpackagedata.h"
+#include "game/ai/camera/firstpersonstate.h"
+#include "game/ai/camera/playercamera.h"
+#include "game/ai/camera/thirdpersonstate.h"
 #include "game/ai/custompackages/custompackage.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionstate.h"
+#include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/ai/bgsprocesscontext.h"
 #include "shared/camera/tescamerastate.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/tesaiform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #endif
@@ -24,6 +44,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
 template unsigned int AddUnique<TESActorBase *, BSScrapArrayAllocator>(BSTArray<TESActorBase *, BSScrapArrayAllocator> &, TESActorBase *const &);
@@ -45,6 +73,8 @@ template NiPointer<ActorKnowledge>::~NiPointer();
 template NiPointer<DetectionState>::~NiPointer();
 template bool BSTArrayConstIterator<TESActorBase *>::operator!=(BSTArrayConstIterator<TESActorBase *> const &) const;
 template TESActorBase *const & BSTArray<TESActorBase *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<ActorKnowledge>, ActorKnowledge *>;
+template struct EmitConversion<NiPointer<DetectionState>, DetectionState *>;
 template DetectionState * NiPointer<DetectionState>::operator->() const;
 template TESActorBase *& BSTArrayIterator<TESActorBase *>::operator*() const;
 template BSTArrayIterator<TESActorBase *> & BSTArrayIterator<TESActorBase *>::operator++();

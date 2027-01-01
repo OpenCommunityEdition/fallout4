@@ -8,78 +8,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x14126d4d0
-// FaderMenu::~FaderMenu   fadermenu.cpp:83
-namespace f4m_14126d4e0 {
-uint64_t BSTValueEventSource_dtor(uint64_t);
-uint64_t GameMenuBase_dtor(uint64_t);
-class DispatchInterface14126d4e0_89 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface14126d4e0_73 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface14126d4e0_5d {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface14126d4e0_40 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_142d870d8[];
-extern unsigned char DAT_142d87188[];
-
-struct ObservedLayout1 {
-    uint8_t unknown0[224];
-    uint64_t fielde0;
-    uint64_t fielde8;
-    uint64_t fieldf0;
-};
-
-uint64_t FaderMenu_dtor(const ObservedLayout1* typed1)
-{
-    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(DAT_142d870d8);
-    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(DAT_142d87188);
-    BSTValueEventSource_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    const uint64_t value491 = typed1->fieldf0;
-    if (!(value491 == 0)) {
-        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
-        reinterpret_cast<DispatchInterface14126d4e0_40*>(value491)->Invoke();
-    }
-    const uint64_t value671 = typed1->fieldf0;
-    if (!(value671 == 0)) {
-        const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
-        if (!(atomicValue791 != 0)) {
-            const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value671);
-            reinterpret_cast<DispatchInterface14126d4e0_5d*>(value671)->Invoke(1);
-        }
-    }
-    const uint64_t value951 = typed1->fielde8;
-    if (!(value951 == 0)) {
-        const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface14126d4e0_73*>(value951)->Invoke(1);
-    }
-    const uint64_t value1171 = typed1->fielde0;
-    if (!(value1171 == 0)) {
-        const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
-        reinterpret_cast<DispatchInterface14126d4e0_89*>(value1171)->Invoke(1);
-    }
-    return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
-}
-}   // namespace f4m_14126d4e0
-
 // @f4 0x14126d570
 // FaderMenu::ProcessMessage   fadermenu.cpp:126
 namespace f4m_14126d580 {
@@ -322,47 +250,6 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
     return result;
 }
 }   // namespace f4m_14126d580
-
-// @f4 0x14126e620
-// FaderMenu::`scalar deleting destructor'
-namespace f4m_14126e630 {
-extern "C" void FaderMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *FaderMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::FaderMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    FaderMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_14126e630
 
 // @f4 0x142ac8850
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

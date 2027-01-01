@@ -19,6 +19,7 @@ namespace DirectX { struct __declspec(dllexport) Rect; }
 namespace BSGraphics { struct __declspec(dllexport) RenderTargetProperties; }
 namespace BSGraphics { struct __declspec(dllexport) RendererWindow; }
 namespace DirectX { class __declspec(dllexport) ScratchImage; }
+namespace BSGraphics { class __declspec(dllexport) Texture; }
 namespace BSGraphics { class __declspec(dllexport) TriShape; }
 namespace BSGraphics { struct __declspec(dllexport) ResourceCacheAllocator; }
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
@@ -177,6 +178,7 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template BSGraphics::DynamicLineShape * BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Get() const;
 template BSGraphics::DynamicTriShape * BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Get() const;
 template BSGraphics::LineShape * BSGraphics::ResourceCache<BSGraphics::LineShape>::Get() const;
+template BSGraphics::Texture * BSGraphics::ResourceCache<BSGraphics::Texture>::Get() const;
 template BSGraphics::TriShape * BSGraphics::ResourceCache<BSGraphics::TriShape>::Get() const;
 template BSGraphics::TriShapeDataAccess * BSGraphics::ResourceCache<BSGraphics::TriShapeDataAccess>::Get() const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, ID3D11InputLayout *, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout *>>>::GetAt(unsigned __int64 const &, ID3D11InputLayout *&) const;

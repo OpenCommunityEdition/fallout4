@@ -21,6 +21,8 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
@@ -28,6 +30,15 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<hkEnum<hkpConstraintMotor::MotorType, signed char>, hkpConstraintMotor::MotorType>;
 template void hkArrayBase<float>::_setData(float *, int, int, hkTrait::TraitBool<1>);
 template void hkArrayBase<float>::setDataAutoFree(float *, int, int);
 template void hkArrayBase<hkQsTransformf>::setDataAutoFree(hkQsTransformf *, int, int);

@@ -1,4 +1,8 @@
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/system/io/istream/hkistream.h"
+#include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.h"
 #include "havok/common/serialize/util/hkserializeutil.local.h"
 #include "havok/source/common/base/object/hksingleton.h"
@@ -9,6 +13,9 @@
 #include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
 #include "havok/source/common/serialize/util/hkbuiltintyperegistry.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
+
+namespace hkSerializeUtil { hkResult saveTagfile(const void *, const hkClass &, hkStreamWriter *, hkPackfileWriter::AddObjectListener *, SaveOptions); }
+namespace hkSerializeUtil { void detectFormat(hkStreamReader *, FormatDetails &, ErrorDetails *); }
 
 namespace {
 
@@ -33,6 +40,10 @@ const hkTypeInfoRegistry *LoadOptions::getTypeInfoRegistry() const {
     return m_typeInfoReg;
 }
 
+hkResult save(const void *apBuffer, const hkClass &arClass, hkStreamWriter *apStreamWriter, SaveOptions aSaveOptions) {
+    return saveTagfile(apBuffer, arClass, apStreamWriter, 0, aSaveOptions);
+}
+
 }  // namespace hkSerializeUtil
 
 namespace {
@@ -52,3 +63,11 @@ void PeekStreamReader::resetPos() {
 }
 
 }  // namespace
+
+namespace hkSerializeUtil {
+
+void detectFormat(const char *apString, FormatDetails &arFormatDetails, ErrorDetails *apErrorDetails) {
+    detectFormat(hkIstream(apString).getStreamReader(), arFormatDetails, apErrorDetails);
+}
+
+}  // namespace hkSerializeUtil

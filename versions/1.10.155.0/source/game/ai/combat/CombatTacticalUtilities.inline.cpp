@@ -16,7 +16,9 @@ class __declspec(dllexport) CombatSuppressiveFireRequest;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
@@ -155,6 +157,7 @@ template struct Emit<BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapA
 template void CombatBlackboardMember<CombatBlackboardMemberBase, CombatSuppressiveFireBehavior *>::SaveObject(BGSSaveGameBuffer *, void *) const;
 template bool BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<float, CombatController *>, 16>::Swap(BSTTuple<float, CombatController *> *, BSTTuple<float, CombatController *> *);
 template BSTArrayIterator<BSTTuple<float, CombatController *>> BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTTuple<BGSExplosion *, float>> BSTArray<BSTTuple<BGSExplosion *, float>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>> BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::begin();

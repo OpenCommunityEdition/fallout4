@@ -233,146 +233,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1421dff00
 
-// @f4 0x1421dff10
-// Scaleform::Render::TransformArgs::TransformArgs   render_treecachenode.h:140
-namespace f4m_1421dff20 {
-struct Object_1421dff20;
-struct Object2_1421dff20;
-struct Object3_1421dff20;
-
-struct Object_1421dff20
-{
-    int m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
-    float mc; // +0xc
-    uint8_t pad10[0x30];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
-    int m84; // +0x84
-    int m88; // +0x88
-    int m8c; // +0x8c
-    unsigned char m90; // +0x90
-    uint8_t pad91[0x2f];
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-};
-
-struct Object2_1421dff20
-{
-    int m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
-    float mc; // +0xc
-    uint8_t pad10[0x30];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
-    int m84; // +0x84
-    int m88; // +0x88
-    int m8c; // +0x8c
-    unsigned char m90; // +0x90
-    uint8_t pad91[0xf];
-    int ma0; // +0xa0
-    int ma4; // +0xa4
-    int ma8; // +0xa8
-    int mac; // +0xac
-    int mb0; // +0xb0
-    int mb4; // +0xb4
-    int mb8; // +0xb8
-    int mbc; // +0xbc
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-};
-
-struct Object3_1421dff20
-{
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-};
-
-
-// src: PC_PDB_2019 0x1421dff20
-Object2_1421dff20* Render_TransformArgs_ctor(Object2_1421dff20* apArg1, Object_1421dff20* apArg2, Object3_1421dff20* apArg3)
-{
-    int32_t value = apArg2->m0;
-    float value2 = apArg2->mc;
-    float value4 = apArg2->m8;
-    float value3 = apArg2->m4;
-    apArg1->m0 = value;
-    apArg1->m4 = value3;
-    apArg1->m8 = value4;
-    apArg1->mc = value2;
-    apArg1->ma0 = apArg3->m0;
-    apArg1->ma4 = apArg3->m4;
-    apArg1->ma8 = apArg3->m8;
-    apArg1->mac = apArg3->mc;
-    apArg1->mb0 = apArg3->m10;
-    apArg1->mb4 = apArg3->m14;
-    apArg1->mb8 = apArg3->m18;
-    apArg1->mbc = apArg3->m1c;
-    apArg1->mc0 = apArg2->mc0;
-    apArg1->mc8 = apArg2->mc8;
-    apArg1->md0 = apArg2->md0;
-    apArg1->md8 = apArg2->md8;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m48 = apArg2->m48;
-    apArg1->m90 = apArg2->m90;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m54 = apArg2->m54;
-    apArg1->m58 = apArg2->m58;
-    apArg1->m5c = apArg2->m5c;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m64 = apArg2->m64;
-    apArg1->m68 = apArg2->m68;
-    apArg1->m6c = apArg2->m6c;
-    apArg1->m70 = apArg2->m70;
-    apArg1->m74 = apArg2->m74;
-    apArg1->m78 = apArg2->m78;
-    apArg1->m7c = (&apArg2->m7c)[0];
-    apArg1->m80 = apArg2->m80;
-    apArg1->m84 = apArg2->m84;
-    apArg1->m88 = apArg2->m88;
-    apArg1->m8c = apArg2->m8c;
-    return apArg1;
-}
-}   // namespace f4m_1421dff20
-
 // @f4 0x1421e0060
 // Scaleform::Render::TreeCacheShape::TreeCacheShape   render_treeshape.cpp:283
 namespace f4m_1421e0070 {
@@ -593,46 +453,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1421e01c0
 
-// @f4 0x1421e0240
-// Scaleform::Render::TreeCacheShapeLayer::~TreeCacheShapeLayer   render_treeshape.cpp:415
-namespace f4m_1421e0250 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xb0];
-    void* mb8; // +0xb8
-    Object2* mc0; // +0xc0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-extern unsigned char DAT_142ec9a20[];
-void Render_TreeCacheMeshBase_dtor(void*);
-void Render_MeshKey_Release(void*);
-
-void Render_TreeCacheShapeLayer_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ec9a20;
-    if (apArg1->mc0 != 0)
-    {
-        apArg1->mc0->vf2();
-    }
-    if (apArg1->mb8 != 0)
-    {
-        Render_MeshKey_Release(apArg1->mb8);
-    }
-    Render_TreeCacheMeshBase_dtor(apArg1);
-}
-}   // namespace f4m_1421e0250
-
 // @f4 0x1421e0530
 // Scaleform::Render::Scale9GridData::`scalar deleting destructor'
 namespace f4m_1421e0540 {
@@ -704,70 +524,6 @@ void* Render_TreeCacheShape_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421e0580
-
-// @f4 0x1421e05b0
-// Scaleform::Render::TreeCacheShapeLayer::`scalar deleting destructor'
-namespace f4m_1421e05c0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xb0];
-    void* mb8; // +0xb8
-    Object2* mc0; // +0xc0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object3* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142ec9a20[];
-void Render_TreeCacheMeshBase_dtor(void*);
-void Render_MeshKey_Release(void*);
-
-void* Render_TreeCacheShapeLayer_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142ec9a20;
-    if (apArg1->mc0 != 0)
-    {
-        apArg1->mc0->vf2(apArg2);
-    }
-    if (apArg1->mb8 != 0)
-    {
-        Render_MeshKey_Release(apArg1->mb8);
-    }
-    Render_TreeCacheMeshBase_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421e05c0
 
 // @f4 0x1421e0f30
 // Scaleform::Render::TreeCacheShapeLayer::GetMeshProvider   render_treeshape.cpp:92
@@ -865,36 +621,6 @@ float Render_TreeCacheShapeLayer_GetMorphRatio(Object_1421e0ff0* object)
     return owner->value;
 }
 }   // namespace f4m_1421e0ff0
-
-// @f4 0x1421e1080
-// Scaleform::Render::TreeCacheNode::GetNodeData   render_treecachenode.h:308
-namespace f4m_1421e1090 {
-uint64_t Render_TreeCacheNode_GetNodeData(int64_t argument1)
-{
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(argument1 + 0x20) & 0xfffffffffffff000;
-  return *(uint64_t *)
-          (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(argument1 + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
-         0xfffffffffffffffe;
-}
-}   // namespace f4m_1421e1090
-
-// @f4 0x1421e10c0
-// Scaleform::Render::TreeCacheRoot::GetNodeData   render_treecachenode.h:515
-namespace f4m_1421e10d0 {
-uint64_t Render_TreeCacheRoot_GetNodeData(int64_t argument1)
-{
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(argument1 + 0x20) & 0xfffffffffffff000;
-  return *(uint64_t *)
-          (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(argument1 + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
-         0xfffffffffffffffe;
-}
-}   // namespace f4m_1421e10d0
 
 // @f4 0x1421e1100
 // Scaleform::Render::TreeCacheShape::GetNodeData   render_treeshape.cpp:45
@@ -1266,29 +992,6 @@ unsigned int NF_MaskNode_MapTo_PartOfMask(unsigned int flags)
 }   // namespace Scaleform
 }   // namespace f4m_1421e16a0
 
-// @f4 0x1421e18b0
-// Scaleform::Render::TreeCacheShapeLayer::RemoveMesh   render_treeshape.cpp:886
-namespace f4m_1421e18c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
-};
-
-void Render_MeshKey_Release(void*);
-
-void Render_TreeCacheShapeLayer_RemoveMesh(Object* apArg1)
-{
-    if (apArg1->mb8 != 0)
-    {
-        Render_MeshKey_Release(apArg1->mb8);
-    }
-    apArg1->mb8 = 0;
-}
-}   // namespace f4m_1421e18c0
-
 // @f4 0x1421e19f0
 // Scaleform::Render::TreeCacheShape::UpdateChildSubtree   render_treeshape.cpp:368
 namespace f4m_1421e1a00 {
@@ -1618,33 +1321,6 @@ void Scaleform::Render::TreeCacheShapeLayer::UpdateChildSubtree(const TreeNode::
         updateMaskCache(data, depth, true);
 }
 }   // namespace f4m_1421e1b70
-
-// @f4 0x1421e2520
-// Scaleform::Render::BundleEntry::clearBundlePtr   render_bundle.h:611
-namespace f4m_1421e2530 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x12];
-    unsigned short m12; // +0x12
-    uint8_t pad14[0x14];
-    void* m28; // +0x28
-};
-
-void Scaleform_RefCountNTSImpl_Release(void*);
-
-int Render_BundleEntry_clearBundlePtr(Object* apArg1)
-{
-    if (apArg1->m28 != 0)
-    {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m28);
-    }
-    apArg1->m28 = 0;
-    apArg1->m12 = 0;
-    return 0;
-}
-}   // namespace f4m_1421e2530
 
 // @f4 0x1421e2a20
 // Scaleform::Render::TreeCacheShapeLayer::propagateEdgeAA   render_treeshape.cpp:916

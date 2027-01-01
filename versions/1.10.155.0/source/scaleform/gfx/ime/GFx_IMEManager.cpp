@@ -1,14 +1,24 @@
 #include "bsmovie/movieplayer.h"
 #include "scaleform/gfx/gfx_asimemanager.h"
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_playerimpl.h"
 #include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/ime/gfx_imemanager.h"
 #include "scaleform/gfx/text/text_editorkit.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 
 namespace Scaleform { namespace GFx {
+
+IMEManagerBase::IMEManagerBase() : State(State::State_IMEManager) {
+    pASIMEManager = 0;
+    IMEDisabled = false;
+    pMovie = 0;
+    pTextField = 0;
+    CursorPosition = 0;
+}
 
 void IMEManagerBase::ClearComposition() {
     if (pTextField)
@@ -76,6 +86,13 @@ Movie *IMEManagerBase::GetActiveMovie() const {
     return pMovie;
 }
 
+void IMEManagerBase::OnMouseDown(Movie *apMovie, int aiValue, InteractiveObject *apInteractiveObject) {
+    if (IsMovieActive(apMovie) && pTextField && apInteractiveObject == pTextField) {
+        OnFinalize();
+        pTextField = 0;
+    }
+}
+
 void IMEManagerBase::OnMouseUp(Movie *apMovie, int aiValue, InteractiveObject *apInteractiveObject) {}
 
 unsigned int IMEManagerBase::HandleIMEEvent(Movie *apMovie, const IMEEvent &arIMEEvent) {
@@ -109,6 +126,11 @@ bool IMEManagerBase::GetCandidateListErrorMsg(String *apString) {
     if (apString)
         *apString = pASIMEManager->CandidateSwfErrorMsg;
     return pASIMEManager->CandidateSwfErrorMsg.GetLength() != 0;
+}
+
+void IMEManagerBase::DoFinalize() {
+    OnFinalize();
+    pTextField = 0;
 }
 
 void IMEManagerBase::EnableIME(bool abValue) {

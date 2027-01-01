@@ -1,9 +1,17 @@
 #include <windows.h>
+#include "bscore/memorymanager.h"
 #include "bssystem/bstaskletgroupdata.h"
 #include "bssystem/bstaskletmanager.h"
+#include "bssystem/win32/bswin32taskletgroupdata.h"
 #include "bssystem/win32/bswin32taskletmanager.h"
 
 BSWin32TaskletManager::~BSWin32TaskletManager() {}
+
+bool BSWin32TaskletManager::CreateTaskGroupData(BSTaskletGroupData *&apResult) {
+    BSWin32TaskletGroupData *pWin32TaskletGroupData = new BSWin32TaskletGroupData;
+    apResult = pWin32TaskletGroupData;
+    return pWin32TaskletGroupData != 0;
+}
 
 void BSWin32TaskletManager::DestroyTaskGroupData(BSTaskletGroupData *apData) {
     delete apData;

@@ -12,6 +12,9 @@ bool BSiStateTaggingGenerator::canRecycleOutput() const {
 
 BSiStateTaggingStateListener::BSiStateTaggingStateListener(int aiValue, int aiValue2) : m_iStateToSetAs(aiValue), m_iPriority(aiValue2) {}
 
+BSiStateTaggingStateListener::BSiStateTaggingStateListener(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                           hkbStateListener(aFinishLoadedObjectFlag) {}
+
 BSiStateTaggingStateListener::BSiStateTaggingStateListener(const BSiStateTaggingStateListener &arBSiStateTaggingStateListener) :
                                                            m_iStateToSetAs(arBSiStateTaggingStateListener.m_iStateToSetAs),
                                                            m_iPriority(arBSiStateTaggingStateListener.m_iPriority) {}

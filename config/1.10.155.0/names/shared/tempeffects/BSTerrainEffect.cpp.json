@@ -146,8 +146,6 @@
 "?BSTArray_ForEach@f4m_14073cdb0@@YAXAEBV?$BSTArray@PEBVNiAVObject@f4m_14073cdb0@@VBSTArrayHeapAllocator@@@1@AEBUEffectBoneClosure@1@@Z": "??$ForEach@V<lambda_905efc905177bf0e7fc9dd0361ad3994>@@@?$BSTArray@PEBVNiAVObject@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_905efc905177bf0e7fc9dd0361ad3994>@@@Z",
 "?BSTerrainEffect_ApplyAdjustments@Owner_14073b940@f4m_14073b940@@QEAAXXZ": "?ApplyAdjustments@BSTerrainEffect@@AEAAXXZ",
 "?BSTerrainEffect_ApplyAdjustments@f4m_14073b3f0@@YAXPEAUObject@1@@Z": "?ApplyAdjustments@BSTerrainEffect@@AEAAXXZ",
-"?BSTerrainEffect_GetManagerHandlesSaveLoad@f4m_14073b800@@YAIPEAUUnkObject@1@@Z": "?GetManagerHandlesSaveLoad@BSTerrainEffect@@UEBA_NXZ",
-"?BSTerrainEffect_ProcessEvent@f4m_14073b810@@YAI_K0@Z": "?ProcessEvent@BSTerrainEffect@@UEAA?AW4BSEventNotifyControl@@AEBUPositionPlayerEvent@@PEAV?$BSTEventSource@UPositionPlayerEvent@@@@@Z",
 "?BSTerrainEffect_SampleAdjustments@f4m_14073b3f0@@YAXPEAUObject@1@PEAX@Z": "?SampleAdjustments@BSTerrainEffect@@AEAAXAEAV?$BSTArray@VBoneAdjustment@BSTerrainEffect@@VBSTArrayHeapAllocator@@@@@Z",
 "?BSTerrainEffect_Update@f4m_14073b3f0@@YAIPEAUObject@1@M@Z": "?Update@BSTerrainEffect@@UEAA_NM@Z",
 "?BSTerrainEffect_dtor@f4m_14073cfc0@@YAXPEAXH@Z": "??1BSTerrainEffect@@UEAA@XZ",

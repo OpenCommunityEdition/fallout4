@@ -10,6 +10,8 @@ extern SettingT<GameSettingCollection> fPhysicsDamageSpeedMin;
 
 FOCollisionListener::ObjectDamageImpactData::ObjectDamageImpactData() : fDamage(0.0f) {}
 
+FOCollisionListener::ObjectDamageImpactData::~ObjectDamageImpactData() {}
+
 void FOCollisionListener::StoreObjectDamage(float afProjectedVelocity, bhkNPCollisionObject *apBodyA, bhkNPCollisionObject *apBodyB,
                                             TESObjectREFR *apRefA, TESObjectREFR *apRefB) {
     if (fabsf(afProjectedVelocity) >= fPhysicsDamageSpeedMin.Float()) {

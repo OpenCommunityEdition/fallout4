@@ -34,9 +34,9 @@ class __declspec(dllexport) DialoguePackage;
 namespace Movement { struct __declspec(dllexport) TypeData; }
 class __declspec(dllexport) PathingRequestCover;
 class __declspec(dllexport) BSPathingActorAttributes;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) DialogueItem;
 class __declspec(dllexport) BSFaceGenNiNode;
-class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) PathingRequestFlyLand;
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) BSPathingGoal;
@@ -50,6 +50,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -146,6 +147,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSTSmartPointer<PathingRequestCover, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequestCover> *);
 template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestFlee *);
@@ -277,6 +286,8 @@ template SubgraphIdentifier & BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllo
 template SubgraphIdentifier const & BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::operator[](unsigned int) const;
 template PathingCoverLocation & BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::operator[](unsigned int);
 template DEFAULT_OBJECT & BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<ActorKnowledge>, ActorKnowledge *>;
+template struct EmitConversion<NiPointer<StandardDetectionListener>, StandardDetectionListener *>;
 template AnimationSpeedInformationTypes::AnimationStateAdjustment const & BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::operator*() const;
 template SubgraphIdentifier const & BSTArrayConstIterator<SubgraphIdentifier>::operator*() const;
 template QueuedDialogueType *& BSTArrayIterator<QueuedDialogueType *>::operator*() const;
@@ -396,6 +407,7 @@ template void BSTScatterTableDefaultKVStorage<BGSKeyword const *, AITimeStamp>::
 template void BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>::SetValue(AITimeStamp const &);
 template void BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::Swap(BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> &);
+template void BSTArrayInternal::SwapItems<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, 16>::Swap(BSTTuple<unsigned int, NiPointer<ActorKnowledge>> *, BSTTuple<unsigned int, NiPointer<ActorKnowledge>> *);
 template BSTArrayIterator<QueuedDialogueType *> BSTArray<QueuedDialogueType *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::begin() const;

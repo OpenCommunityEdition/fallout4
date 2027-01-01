@@ -3,6 +3,8 @@
 #include "bsaudio/bssoundcategoryhandle.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
@@ -130,6 +132,9 @@ KillEmAll::KillEmAll(bool abFadeOut) : bFadeEmOut(abFadeOut) {}
 bool RegionSoundIDMatch::operator()(const TESRegionSound *arRgnSnd, unsigned int auiID) const {
     return arRgnSnd->pSound->GetFormID() == auiID;
 }
+
+NotInRegionFinder::NotInRegionFinder(const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> *apRegionSoundsA) :
+                                     pRegionSoundsA(apRegionSoundsA) {}
 
 bool NonDialogSubCategory::Matches(const BSISoundCategory *apOtherCategory, bool abExclusive) const {
     return apOtherCategory == this || (pNonDialogVoiceCategory && pNonDialogVoiceCategory->Matches(apOtherCategory, abExclusive));

@@ -33,6 +33,14 @@ class __declspec(dllexport) hkbNode;
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<int>(BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, int &) const;
 template void hkArrayUtil::constructWithCopy<BGSGamebryoSequenceTrigger>(BGSGamebryoSequenceTrigger *, int, BGSGamebryoSequenceTrigger const &, hkTrait::TraitBool<0>);
 template BGSGamebryoSequenceTrigger const * hkAddByteOffsetConst<BGSGamebryoSequenceTrigger>(BGSGamebryoSequenceTrigger const *, __int64);
@@ -56,5 +64,5 @@ template int hkArrayBase<BGSGamebryoSequenceTrigger>::getCapacity() const;
 template void hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::pushBack(BGSGamebryoSequenceTrigger const &);
 
 #ifdef BETAVERSION
-template hkEnum<hkbNode::CloneState, signed char>::operator hkbNode::CloneState() const;
+template struct EmitConversion<hkEnum<hkbNode::CloneState, signed char>, hkbNode::CloneState>;
 #endif

@@ -9,20 +9,6 @@
 #include <stdint.h>
 #include <emmintrin.h>
 
-// @f4 0x141a9e410
-// hkMonitorStreamStringMap::hkMonitorStreamStringMap   hkmonitorstreamanalyzer.cpp:28
-namespace f4m_141a9e420 {
-// src: PC_PDB_2019 0x141a9e420  hkMonitorStreamStringMap::hkMonitorStreamStringMap(hkFinishLoadedObjectFlag f)
-struct hkMonitorStreamStringMap_ctor_2
-{
-    hkMonitorStreamStringMap_ctor_2();
-};
-
-hkMonitorStreamStringMap_ctor_2::hkMonitorStreamStringMap_ctor_2()
-{
-}
-}   // namespace f4m_141a9e420
-
 // @f4 0x141a9e480
 // hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo   hkmonitorstreamanalyzer.cpp:124
 namespace f4m_141a9e490 {

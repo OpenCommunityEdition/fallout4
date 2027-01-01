@@ -52,32 +52,6 @@ uint32_t NiBezRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c4c5f0
 
-// @f4 0x141c4c830
-// NiBezRotKey::SaveToStream   nibezrotkey.cpp:170
-namespace f4m_141c4c840 {
-struct Entry36_141c4c840
-{
-    uint8_t unk00[0x24];
-};
-
-void NiRotKey_SaveBinary(void* target, Entry36_141c4c840* entry);
-
-void NiBezRotKey_SaveToStream_2(void* target, Entry36_141c4c840* entries, uint32_t count)
-{
-    if (count == 0)
-        return;
-
-    uint64_t remaining = count;
-    Entry36_141c4c840* current = entries;
-    do
-    {
-        NiRotKey_SaveBinary(target, current);
-        current = (Entry36_141c4c840*)((uint8_t*)current + 0x24);
-        --remaining;
-    } while (remaining != 0);
-}
-}   // namespace f4m_141c4c840
-
 // @f4 0x141c4c890
 // NiBezRotKey::Copy   nibezrotkey.cpp:49
 namespace f4m_141c4c8a0 {

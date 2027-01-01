@@ -1,25 +1,8 @@
 {
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGSLoadGameBuffer_LoadDataEndian@f4m_1407233e0@@YAXPEAVBGSLoadGameBuffer@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?DAT_143743128@f4m_1407231d0@@3PAEA": "??_R0?AVTESPackageData@@@8",
-"?DAT_1437432a8@f4m_1407231d0@@3PAEA": "??_R0?AVTESEscortPackageData@@@8",
-"?DAT_1438cc980@f4m_1407231d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_1407233e0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1407231d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_1407233e0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140723340@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?MemoryManager_Allocate@f4m_1407231d0@@YAPEAXPEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1407231d0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_1407233e0@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PackageLocation_Copy@f4m_1407231d0@@YAPEAXPEAX0H@Z": "?Copy@PackageLocation@@QEAAXPEBV1@_N@Z",
-"?PackageLocation_LoadGame@f4m_1407233e0@@YAXPEAXPEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@PackageLocation@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?PackageLocation_ctor@f4m_1407231d0@@YAPEAXPEAX@Z": "??0PackageLocation@@QEAA@XZ",
-"?PackageLocation_ctor@f4m_1407233e0@@YAPEAXPEAX@Z": "??0PackageLocation@@QEAA@XZ",
-"?RTDynamicCast@f4m_1407231d0@@YAPEAUObject3@1@PEAXH00H@Z": "__RTDynamicCast",
 "?SaveGame@PackageLocation@f4m_140723340@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@PackageLocation@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?SaveGame@TESEscortPackageData@f4m_140723340@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESEscortPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESEscortPackageData_Copy@f4m_1407231d0@@YAXPEAUObject@1@PEAX@Z": "?Copy@TESEscortPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z",
-"?TESEscortPackageData_LoadGame@f4m_1407233e0@@YAXPEAUTESEscortPackageData@1@PEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@TESEscortPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+"?SaveGame@TESEscortPackageData@f4m_140723340@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESEscortPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z"
 }
 }

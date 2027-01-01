@@ -1587,32 +1587,6 @@ uint32_t GameScript_GetInputEnableLayerID(uint64_t value)
 }
 }   // namespace f4m_1412e4b00
 
-// @f4 0x1412e4b60
-// GameScript::`anonymous namespace'::FindBaseObjVisitor::operator()   bgsgamescripthandlepolicy.cpp:253
-namespace f4m_1412e4b70 {
-// The object holding the two pointers.  src: reasoned name
-struct Object {
-    void* field0;   // +0x00
-    void* field8;   // +0x08
-};
-
-// The source argument whose first pointer is stored.  src: reasoned name
-struct Arg {
-    void* field0;   // +0x00
-};
-
-extern "C" void BGSInventoryItem_ForEachExtraList(Arg* arg, Object* self);
-
-// Stores the argument's pointer and reports whether the object's own is clear.
-// src: reasoned name
-bool GameScript_FindBaseObjVisitor_op_call(Object* self, Arg* arg)
-{
-    self->field8 = arg->field0;
-    BGSInventoryItem_ForEachExtraList(arg, self);
-    return self->field0 == NULL;
-}
-}   // namespace f4m_1412e4b70
-
 // @f4 0x1412e4c00
 // GameScript::`anonymous namespace'::GetInventoryObjectBase   bgsgamescripthandlepolicy.cpp:279
 namespace f4m_1412e4c10 {
@@ -2321,141 +2295,6 @@ int ItemList::TESContainer_ForEachContainerObject_2(Context* ctx)
 }
 }   // namespace f4m_1412e5f60
 
-// @f4 0x1412e5ff0
-// BGSInventoryItem::ForEachExtraList<GameScript::`anonymous namespace'::FindBaseObjVisitor>   bgsinventoryitem.h:274
-namespace f4m_1412e6000 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager DAT_1438cc980;
-// Its init state (2 when ready).  src: reasoned
-extern uint32_t DAT_1438cce00;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-namespace BSContainer {
-// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
-
-// A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct ArrayElementDeleter {
-    ForEachResult operator()(T*& item) const
-    {
-        delete item;
-        return kContinue;
-    }
-};
-}
-
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A form.  src: RTTI
-class TESForm;
-
-// A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
-
-// The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
-
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetUniqueID  // src: modding community (Buffout 4 PDB)
-    void ExtraDataList_GetUniqueID(uint16_t& uniqueID, uint32_t& baseID);
-};
-
-namespace GameScript {
-namespace {
-struct FindBaseObjVisitor;
-}
-}
-
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
-    // One stack of the item.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-    struct Stack {
-        uint8_t pad00[0x10];
-        Stack* nextStack;      // src: reasoned (+0x10)
-        ExtraDataList* extra;  // src: reasoned (+0x18)
-        int32_t count;         // src: reasoned (+0x20)
-        uint16_t flags;        // src: reasoned (+0x24)
-    };
-
-    template <class F>
-    BSContainer::ForEachResult ForEachStack(F& functor);
-    template <class F>
-    BSContainer::ForEachResult ForEachExtraList(F& functor);
-
-    TESBoundObject* object;
-    Stack* stacks;
-};
-
-namespace GameScript {
-namespace {
-// Finds the base object of the stack with one unique id.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-struct FindBaseObjVisitor {
-    BSContainer::ForEachResult operator()(ExtraDataList* extra)
-    {
-        uint16_t id = 0;
-        uint32_t baseID = 0;
-        extra->ExtraDataList_GetUniqueID(id, baseID);
-        if (id == uniqueID) {
-            found = candidate;
-        }
-        return found == 0 ? BSContainer::kContinue : BSContainer::kStop;
-    }
-
-    TESForm* found;
-    TESForm* candidate;  // src: reasoned (+0x8)
-    uint16_t uniqueID;   // src: reasoned (+0x10)
-};
-}
-}
-
-// Calls the functor on the extra data of each stack until it says to stop.
-template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
-{
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(stack->extra);
-        stack = stack->nextStack;
-    }
-    return result;
-}
-}   // namespace f4m_1412e6000
-
 // @f4 0x1412e6070
 // BGSInventoryItem::ForEachExtraList<GameScript::`anonymous namespace'::FindRefrObjVisitor>   bgsinventoryitem.h:274
 namespace f4m_1412e6080 {
@@ -3004,15 +2843,6 @@ void* GameScript_FindActiveEffectFunctor_QEffect(UnkObject* self) {
     return self->unk08;
 }
 }   // namespace f4m_1412e7d40
-
-// @f4 0x1412e7d60
-// GameScript::`anonymous namespace'::FindRefrObjVisitor::QFoundObj   bgsgamescripthandlepolicy.cpp:331
-namespace f4m_1412e7d70 {
-__int64 GameScript_FindRefrObjVisitor_QFoundObj(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1412e7d70
 
 // @f4 0x1412e8050
 // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

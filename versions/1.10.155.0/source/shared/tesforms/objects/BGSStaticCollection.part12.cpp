@@ -2216,29 +2216,6 @@ void* QueuedBGSStaticCollection_ctor(Object* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_140301ea0
 
-// @f4 0x140302080
-// BGSStaticCollection::RootFacade::RootFacade   bgsstaticcollection.cpp:103
-namespace f4m_140302090 {
-extern "C" void BSFadeNode_ctor(void* self);
-extern "C" void* DAT_142c732b8;
-
-struct RootFacade_140302090 {
-    void* vtable;
-    uint8_t unk08[0x1b8];
-    void* unk1c0;
-    void* unk1c8;
-};
-
-extern "C" RootFacade_140302090* BGSStaticCollection_RootFacade_ctor(RootFacade_140302090* self)
-{
-    BSFadeNode_ctor(self);
-    self->vtable = &DAT_142c732b8;
-    self->unk1c0 = nullptr;
-    self->unk1c8 = nullptr;
-    return self;
-}
-}   // namespace f4m_140302090
-
 // @f4 0x140302b00
 // BSMeshCombiner::~BSMeshCombiner
 namespace f4m_140302b10 {
@@ -2472,38 +2449,6 @@ Object* hknpMaterial_op_assign(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140303090
 
-// @f4 0x140303180
-// hkStringPtr::operator==   hkstringptr.inl:30
-namespace f4m_140303190 {
-struct Holder_140303190
-{
-    uint64_t bits;      // low bit is a flag
-};
-
-int hkString_strCmp(const char* a, const char* b) throw();
-
-static inline int Compare_140303190(const char* a, const char* b)
-{
-    int order;
-    if (a)
-    {
-        if (b)
-            order = hkString_strCmp(a, b);
-        else
-            order = 1;
-    }
-    else
-        order = b ? -1 : 0;
-    return order;
-}
-
-int hkStringPtr_op_equals(Holder_140303190* holder, const char* key)
-{
-    const char* text = (const char*)(holder->bits & ~(uint64_t)1);
-    return Compare_140303190(text, key) == 0;
-}
-}   // namespace f4m_140303190
-
 // @f4 0x1403031d0
 // hknpMaterial::operator==   hknpmaterial.inl:11
 namespace f4m_1403031e0 {
@@ -2618,30 +2563,6 @@ extern "C" void* RootFacade_HandleArray_scalar_deleting_destructor(void* self, u
     return self;
 }
 }   // namespace f4m_140303970
-
-// @f4 0x140303a40
-// BGSStaticCollection::RootFacade::`scalar deleting destructor'
-namespace f4m_140303a50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSStaticCollection_RootFacade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSStaticCollection_RootFacade_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSStaticCollection_RootFacade_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140303a50
 
 // @f4 0x140303ce0
 // BGSStaticCollection::RootFacade::HandleArray::AddHandle   bgsstaticcollection.cpp:82
@@ -2940,19 +2861,6 @@ RootFacade* RootFacade_Clone(RootFacade* self, void* arg)
     return facade;
 }
 }   // namespace f4m_140304990
-
-// @f4 0x140304ea0
-// BGSStaticCollection::RootFacade::GetRTTI   bgsstaticcollection.cpp:68
-namespace f4m_140304eb0 {
-// src: reasoned name
-
-extern unsigned char BGSStaticCollection_RootFacade_ms_RTTI[];
-
-void* BGSStaticCollection_RootFacade_GetRTTI()
-{
-    return BGSStaticCollection_RootFacade_ms_RTTI;
-}
-}   // namespace f4m_140304eb0
 
 // @f4 0x140305260
 // BSTSmartPointerIntrusiveRefCount<BGSStaticCollection::RootFacade::HandleArray>::Release   bstsmartpointer.h:428

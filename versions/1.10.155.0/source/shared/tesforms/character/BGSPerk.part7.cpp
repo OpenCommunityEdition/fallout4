@@ -89,37 +89,6 @@ void QuestPerkEntryData_LoadFrom(ParsedValue_14056f550* out, ByteStream_14056f55
 }
 }   // namespace f4m_14056f550
 
-// @f4 0x14056f5c0
-// BGSQuestPerkEntry::BGSQuestPerkEntry   bgsperk.cpp:253
-namespace f4m_14056f5d0 {
-struct TESQuest;
-
-class BGSPerkEntry
-{
-public:
-    BGSPerkEntry() : rank(0), priority(0) {}
-    virtual ~BGSPerkEntry();
-
-    uint8_t rank;     // 0x08
-    uint8_t priority; // 0x09
-};
-
-// Reasoned: a perk entry that sets a quest stage.
-class BGSQuestPerkEntry : public BGSPerkEntry
-{
-public:
-    BGSQuestPerkEntry();
-    virtual ~BGSQuestPerkEntry();
-
-    TESQuest* quest;  // 0x10
-    uint16_t  stage;  // 0x18
-};
-
-BGSQuestPerkEntry::BGSQuestPerkEntry() : quest(NULL), stage(0)
-{
-}
-}   // namespace f4m_14056f5d0
-
 // @f4 0x14056f5f0
 // BGSQuestPerkEntry::InitItem   bgsperk.cpp:263
 namespace f4m_14056f600 {
@@ -1082,56 +1051,6 @@ void BGSPerk_dtor(BGSPerk* perk)
     TESForm_dtor(perk);
 }
 }   // namespace f4m_1405704c0
-
-// @f4 0x140570590
-// BGSPerk::Kill   bgsperk.cpp:506
-namespace f4m_1405705a0 {
-struct TESObjectREFR; // src: PDB 1.10.155
-
-struct BSPointerHandle // src: PDB 1.10.155
-{
-    unsigned int handle;
-};
-
-struct BSHandleRefObject // src: PDB 1.10.155
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount; // 0x08
-};
-
-struct TESObjectREFR // src: PDB 1.10.155
-{
-    char pad00[0x20];
-    BSHandleRefObject handleRefObject; // 0x20
-};
-
-extern "C" BSPointerHandle *__fastcall TESObjectREFR_GetHandle(TESObjectREFR *a_refr, BSPointerHandle *a_handle);
-extern "C" void __fastcall BSPointerHandleManagerInterface_Destroy(BSPointerHandle *a_handle);
-
-extern TESObjectREFR *DAT_1459da658; // src: PDB 1.10.155 spTempConditionsRefG.m_pObject
-
-// BGSPerk::Kill  // src: PDB 1.10.155
-void __fastcall BGSPerk_Kill()
-{
-    if (DAT_1459da658 != nullptr)
-    {
-        {
-            BSPointerHandle handle;
-            BSPointerHandleManagerInterface_Destroy(TESObjectREFR_GetHandle(DAT_1459da658, &handle));
-        }
-
-        if (DAT_1459da658 != nullptr)
-        {
-            BSHandleRefObject *ref = &DAT_1459da658->handleRefObject;
-            DAT_1459da658 = nullptr;
-            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0)
-                ref->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_1405705a0
 
 // @f4 0x140570600
 // BGSPerk::ValidatePerkChains   bgsperk.cpp:1409
@@ -3054,40 +2973,6 @@ void* BGSPerk_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140573230
 
-// @f4 0x1405732d0
-// BGSQuestPerkEntry::`scalar deleting destructor'
-namespace f4m_1405732e0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cb6108;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSQuestPerkEntry_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cb6108;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1405732e0
-
 // @f4 0x140573320
 // `anonymous namespace'::MainStatusHandler::`scalar deleting destructor'
 namespace f4m_140573330 {
@@ -3121,17 +3006,6 @@ void* MainStatusHandler_scalar_deleting_destructor(PolymorphicObject* object, ui
     return object;
 }
 }   // namespace f4m_140573330
-
-// @f4 0x1429d4050
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d4060 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429d4060
 
 // @f4 0x1429d4060
 // `anonymous namespace'::`dynamic initializer for 'ConditionLock''   bgsperk.cpp:490
@@ -3185,16 +3059,6 @@ int RegisterExitDestructor_MainStatusHandler()
     return atexit_f(destroy_theMainStatusHandler);
 }
 }   // namespace f4m_1429d4190
-
-// @f4 0x142b6d610
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6d620 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b6d620
 
 // @f4 0x142b6d620
 // `PerkAdded::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

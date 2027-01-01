@@ -6,11 +6,10 @@ class __declspec(dllexport) hclTransitionConstraintInstanceData;
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -25,6 +24,4 @@ template hkArrayBase<hclTransitionConstraintSet::PerParticle>::hkArrayBase();
 template hclTransitionConstraintSet::PerParticle const & hkArrayBase<hclTransitionConstraintSet::PerParticle>::operator[](int) const;
 template int hkArrayBase<hclTransitionConstraintSet::PerParticle>::getSize() const;
 
-#ifdef BETAVERSION
 template struct Emit<void (hclConstraintSet::EmptyFunctor::*)(const hkVector4f &), &hclConstraintSet::EmptyFunctor::updateVelocity>;
-#endif

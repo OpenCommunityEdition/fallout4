@@ -10,39 +10,6 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 
-// @f4 0x1406a6f20
-// BGSPackageDataList::InitItems   bgsnamedpackagedata.cpp:171
-namespace f4m_1406a6f30 {
-class DispatchInterface1406a6f30_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-void BGSPackageDataList_InitItems(uint64_t arg1, uint64_t arg2)
-{
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
-    if (static_cast<uint16_t>(0) >= value231) {
-        return;
-    } else {
-        uint32_t loopValue1 = 0;
-        for (;;) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface1406a6f30_2d*>(value381)->Invoke(arg2);
-            const uint16_t value481 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
-            loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value481)) {
-                continue;
-            } else {
-                return;
-            }
-        }
-    }
-}
-}   // namespace f4m_1406a6f30
-
 // @f4 0x1406a6f70
 // BGSPackageDataList::Copy   bgsnamedpackagedata.cpp:179
 namespace f4m_1406a6f80 {
@@ -414,41 +381,6 @@ bool BGSPackageDataList_1406a75d0::BGSPackageDataList_MoveTowardEnd(const IPacka
     return true;
 }
 }   // namespace f4m_1406a75d0
-
-// @f4 0x1406a7730
-// BGSPackageDataList::RemapInterruptData   bgsnamedpackagedata.cpp:358
-namespace f4m_1406a7740 {
-struct Element
-{
-    virtual void unknown0();
-    virtual void unknown8();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void Notify(unsigned int a, unsigned int b, unsigned int* value);
-};
-
-struct ItemList
-{
-    Element**        items;
-    unsigned __int64 unknown08;
-    unsigned short   count;
-};
-
-void BGSPackageDataList_RemapInterruptData(ItemList* list, unsigned int a, unsigned int b, const unsigned int* value)
-{
-    for (unsigned int index = 0; index < list->count; ++index)
-    {
-        Element* element = list->items[index];
-        if (element != 0)
-        {
-            unsigned int argument = *value;
-            element->Notify(a, b, &argument);
-        }
-    }
-}
-}   // namespace f4m_1406a7740
 
 // @f4 0x1406a7820
 // BGSPackageDataList::SaveGame   bgsnamedpackagedata.cpp:415

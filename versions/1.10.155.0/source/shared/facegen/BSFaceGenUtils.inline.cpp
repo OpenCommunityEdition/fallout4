@@ -19,6 +19,7 @@ class __declspec(dllexport) BSLightingShaderMaterialBase;
 class __declspec(dllexport) BGSColorForm;
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Mask; } }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Palette; } }
+class __declspec(dllexport) BSFaceCustomizationShader;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSFaceGenModel;
 
@@ -31,6 +32,7 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -47,6 +49,7 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsfacecustomizationshader.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
@@ -96,6 +99,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void AllocateSufficient<BGSHeadPart *, BSScrapArrayAllocator>(BSTArray<BGSHeadPart *, BSScrapArrayAllocator> &, unsigned int);
 template void BGSHeadPart::ForEachExtraHeadPart<BSFaceGenUtils::RemoveHeadPartOnActorFunctor>(BSFaceGenUtils::RemoveHeadPartOnActorFunctor const &);
@@ -147,6 +158,8 @@ template FR2MatrixVTC<float>::RowConstT FR2MatrixVTC<float>::operator[](unsigned
 template float & std::vector<float, std::allocator<float>>::operator[](unsigned __int64);
 template float const & std::vector<float, std::allocator<float>>::operator[](unsigned __int64) const;
 template float const & FR2MatrixVTC<float>::RowConstT::operator[](unsigned __int64) const;
+template struct EmitConversion<NiPointer<NiIntegersExtraData>, NiIntegersExtraData *>;
+template struct EmitConversion<NiPointer<BSTextureArray::StaticTextureIndexed>, BSTextureArray::StaticTextureIndexed *>;
 template BSTextureArray::StaticTextureIndexed * NiPointer<BSTextureArray::StaticTextureIndexed>::operator->() const;
 template BGSCharacterMorph::Preset const & BSTArrayConstIterator<BGSCharacterMorph::Preset>::operator*() const;
 template FR2MatrixVTC<float> FR2MatrixVTC<float>::operator*(float) const;
@@ -177,6 +190,7 @@ template unsigned int BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::QAllocSize
 template void NiPointer<NiIntegersExtraData>::Release(NiIntegersExtraData *);
 template bool BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<BSFaceGenUtils::BoneData, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSFaceGenUtils::BoneData, 16>::Swap(BSFaceGenUtils::BoneData *, BSFaceGenUtils::BoneData *);
 template void std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::_Compat(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> const &) const;
 template unsigned __int64 std::vector<float, std::allocator<float>>::_Grow_to(unsigned __int64) const;
 template bool std::vector<float, std::allocator<float>>::_Inside(float const *) const;

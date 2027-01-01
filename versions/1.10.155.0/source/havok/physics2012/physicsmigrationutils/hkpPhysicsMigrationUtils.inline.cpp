@@ -1,18 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpPhysicsMigrationUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkRefVariant;
 class __declspec(dllexport) hknpBreakableConstraintData;
 class __declspec(dllexport) hknpMalleableConstraintData;
 class __declspec(dllexport) hknpPhysicsSceneData;
 class __declspec(dllexport) hknpStaticCompoundShape;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -48,7 +46,6 @@ class __declspec(dllexport) hknpStaticCompoundShape;
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -57,7 +54,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hknpShapeInstance const * hkAddByteOffsetConst<hknpShapeInstance>(hknpShapeInstance const *, __int64);
 template hkArray<char, hkContainerHeapAllocator>::hkArray();
@@ -82,7 +86,7 @@ template hkResourceHandle *& hkArrayBase<hkResourceHandle *>::operator[](int);
 template hknpShapeInstance & hkArrayBase<hknpShapeInstance>::operator[](int);
 template hkRootLevelContainer::NamedVariant & hkArrayBase<hkRootLevelContainer::NamedVariant>::operator[](int);
 template hkRootLevelContainer::NamedVariant const & hkArrayBase<hkRootLevelContainer::NamedVariant>::operator[](int) const;
-template hkRefPtr<hkReferencedObject>::operator hkReferencedObject *() const;
+template struct EmitConversion<hkRefPtr<hkReferencedObject>, hkReferencedObject *>;
 template hknpShape * hkPointerMapCast<hknpShape *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hknpShape *, unsigned __int64>::StoreCast(hknpShape *);
 template void hkArrayBase<hkResourceContainer *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -101,6 +105,7 @@ template int hkArrayBase<hkResourceContainer *>::getCapacity() const;
 template int hkArrayBase<hkResourceHandle *>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpPhysicsSystemData>>::getCapacity() const;
 template int hkArrayBase<hkRootLevelContainer::NamedVariant>::getCapacity() const;
+template struct Emit<const char * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getName>;
 template struct Emit<void * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getObject>;
 template int hkArrayBase<char>::getSize() const;
 template int hkArrayBase<hkResourceContainer *>::getSize() const;
@@ -111,4 +116,3 @@ template void hkArray<hknpShapeInstance, hkContainerTempAllocator>::pushBack(hkn
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::removeAt(int);
 template void hkRefPtr<hkLocalFrame>::setAndDontIncrementRefCount(hkLocalFrame *);
 template hkReferencedObject * hkRefPtr<hkReferencedObject>::val() const;
-#endif

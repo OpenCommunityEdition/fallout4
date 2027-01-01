@@ -3787,23 +3787,6 @@ void Render_DrawableImageContext_dtor(Object* apArg1)
 }
 }   // namespace f4m_1422d69c0
 
-// @f4 0x1422d74f0
-// Scaleform::Render::ContextImpl::Context::`scalar deleting destructor'
-namespace f4m_1422d7500 {
-void op_delete(void*);
-void ContextImpl_Context_dtor(void*, int);
-
-void* ContextImpl_Context_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ContextImpl_Context_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422d7500
-
 // @f4 0x1422d7ec0
 // Scaleform::Render::ShapeDataFloatMP::AddFillStyle   render_shapedatafloatmp.h:31
 namespace f4m_1422d7ed0 {
@@ -3883,25 +3866,6 @@ unsigned int ShapeDataFloatMP::AddFillStyle(const FillStyleType& fill)
 
 }}
 }   // namespace f4m_1422d7ed0
-
-// @f4 0x1422d9d40
-// Scaleform::Render::HAL::GetHALState   render_hal.h:693
-namespace f4m_1422d9d50 {
-// src: PC_PDB_2019 0x1422d9d50
-namespace Scaleform {
-namespace Render {
-class HAL {
-public:
-    unsigned int GetHALState() const;
-};
-}
-}
-
-unsigned int Scaleform::Render::HAL::GetHALState() const
-{
-    return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0x10);
-}
-}   // namespace f4m_1422d9d50
 
 // @f4 0x1422d9ee0
 // Scaleform::Render::DrawableImage::GetPixel   render_drawableimage.cpp:832
@@ -4090,56 +4054,6 @@ void Render_DrawableImage_Noise(MainObj_1422daf20* obj, uint32_t a2, uint32_t a3
 }
 }   // namespace f4m_1422daf20
 
-// @f4 0x1422db0e0
-// Scaleform::Render::DrawableImageContext::OnShutdown   render_drawableimage.cpp:91
-namespace f4m_1422db0f0 {
-struct Owner_1422db0f0;
-
-void Render_DICommandQueue_ExecuteCommandsAndWait(void* resource);
-void Render_DICommandQueue_DiscardCommands(void* resource);
-void Scaleform_RefCountImpl_Release(void* resource);
-void* Render_DrawableImageContext_processTreeRootKillList(void*);
-void ContextImpl_Context_dtor(void* handle);
-void ContextImpl_Context_Shutdown(void* handle, uint32_t flags);
-
-struct Owner_1422db0f0 {
-    uint8_t unk00[0x20];
-    void* handle;             
-    uint8_t unk28[0x110];
-    void* unk138;             
-    uint8_t unk140[0x48];
-    void* resource;           
-};
-
-void Render_DrawableImageContext_OnShutdown(Owner_1422db0f0* owner, bool release)
-{
-    void* resource = owner->resource;
-    bool doRelease = release;
-    if (resource) {
-        if (release)
-            Render_DICommandQueue_ExecuteCommandsAndWait(resource);
-        else
-            Render_DICommandQueue_DiscardCommands(resource);
-        resource = owner->resource;
-        if (resource)
-            Scaleform_RefCountImpl_Release(resource);
-        owner->resource = 0;
-    }
-
-    owner->unk138 = 0;
-    if (owner->handle) {
-        Render_DrawableImageContext_processTreeRootKillList((void*)((Owner_1422db0f0*)((uint8_t*)owner - 0x10)));
-        void* handle = owner->handle;
-        if (doRelease) {
-            ContextImpl_Context_dtor(handle);
-            owner->handle = 0;
-        } else {
-            ContextImpl_Context_Shutdown(handle, 0);
-        }
-    }
-}
-}   // namespace f4m_1422db0f0
-
 // @f4 0x1422db650
 // Scaleform::Render::ShapeDataFloatMP::RectanglePath   render_shapedatafloatmp.h:70
 namespace f4m_1422db660 {
@@ -4194,34 +4108,6 @@ void ShapeDataFloatMP::RectanglePath(float x1, float y1, float x2, float y2)
 
 }}
 }   // namespace f4m_1422db660
-
-// @f4 0x1422dc0e0
-// Scaleform::Render::DrawableImage::TextureLost   render_drawableimage.cpp:440
-namespace f4m_1422dc0f0 {
-struct Owner_1422dc0f0
-{
-    uint8_t unk00[0xb8];
-    void* unkB8;
-};
-
-struct Handler_1422dc0f0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-};
-
-void Render_DrawableImage_TextureLost(Owner_1422dc0f0* owner, int mode)
-{
-    if (mode == 1)
-    {
-        Handler_1422dc0f0* handler = (Handler_1422dc0f0*)owner->unkB8;
-        if (handler != 0)
-            handler->unk10();
-        owner->unkB8 = 0;
-    }
-}
-}   // namespace f4m_1422dc0f0
 
 // @f4 0x1422dc4c0
 // Scaleform::Render::DrawableImage::createTextureFromManager   render_drawableimage.cpp:380

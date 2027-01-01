@@ -16,10 +16,19 @@ class __declspec(dllexport) NiParticleInfo;
 #include "gamebryo/corelibs/niparticle/nipsysmeshupdatemodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<NiPSysRotationModifier>::NiPointer();
 template NiPointer<NiPSysRotationModifier>::~NiPointer();
 template NiPointer<NiPSysRotationModifier> & NiPointer<NiPSysRotationModifier>::operator=(NiPointer<NiPSysRotationModifier> const &);
 template NiPointer<NiPSysRotationModifier> & NiPointer<NiPSysRotationModifier>::operator=(NiPSysRotationModifier *);
+template struct EmitConversion<NiPointer<NiPSysRotationModifier>, NiPSysRotationModifier *>;
 template NiPSysRotationModifier * NiPointer<NiPSysRotationModifier>::operator->() const;
 template NiPSysRotationModifier * NiPointer<NiPSysRotationModifier>::Acquire(NiPSysRotationModifier *);
 template void NiPointer<NiPSysRotationModifier>::Release(NiPSysRotationModifier *);

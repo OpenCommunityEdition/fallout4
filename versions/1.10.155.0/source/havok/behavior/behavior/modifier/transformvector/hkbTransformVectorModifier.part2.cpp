@@ -129,28 +129,6 @@ void hkbTransformVectorModifier_activate(Object_141ef64d0* object)
 }
 }   // namespace f4m_141ef64d0
 
-// @f4 0x141ef64e0
-// hkbTransformVectorModifier::cloneNode   hkbtransformvectormodifier.cpp:57
-namespace f4m_141ef64f0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTransformVectorModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbTransformVectorModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xb0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbTransformVectorModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef64f0
-
 // @f4 0x141ef6550
 // hkbTransformVectorModifier::hkbTransformVectorModifier   hkbtransformvectormodifier.cpp:37
 namespace f4m_141ef6560 {

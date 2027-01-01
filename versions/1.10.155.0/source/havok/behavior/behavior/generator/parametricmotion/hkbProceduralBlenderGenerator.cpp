@@ -3,6 +3,10 @@
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+
+hkbProceduralBlenderGenerator::hkbProceduralBlenderGenerator(hkbNodeType aeHkbNodeType) : hkbGenerator(aeHkbNodeType) {}
 
 void hkbProceduralBlenderGenerator::activate(const hkbContext &arHkbContext) {
     precompute(arHkbContext);

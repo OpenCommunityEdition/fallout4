@@ -5,6 +5,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSParentVelocityModifier::BSParentVelocityModifier() {
     m_uiOrder = 3000;
@@ -19,9 +20,20 @@ void BSParentVelocityModifier::HandleReset() {
     pntLast = NiPoint3::ZERO;
 }
 
+NiObject *BSParentVelocityModifier::CreateClone(NiCloningProcess &arCloneData) {
+    BSParentVelocityModifier *pParentVelocityModifier = new BSParentVelocityModifier;
+    NiPSysModifier::CopyMembers(pParentVelocityModifier, arCloneData);
+    pParentVelocityModifier->fDamping = fDamping;
+    return pParentVelocityModifier;
+}
+
 void BSParentVelocityModifier::CopyMembers(BSParentVelocityModifier *apDest, NiCloningProcess &arCloneData) {
     NiPSysModifier::CopyMembers(apDest, arCloneData);
     apDest->fDamping = fDamping;
+}
+
+NiObject *BSParentVelocityModifier::CreateObject() {
+    return new BSParentVelocityModifier;
 }
 
 namespace CreateNS_BSParentVelocityModifier {
@@ -32,10 +44,20 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSParentVelocityModifier
 
+void BSParentVelocityModifier::LoadBinary(NiStream &arStream) {
+    NiPSysModifier::LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, fDamping);
+}
+
 void BSParentVelocityModifier::LinkObject(NiStream &arStream) {
     NiPSysModifier::LinkObject(arStream);
 }
 
 bool BSParentVelocityModifier::RegisterStreamables(NiStream &arStream) {
     return NiPSysModifier::RegisterStreamables(arStream);
+}
+
+void BSParentVelocityModifier::SaveBinary(NiStream &arStream) {
+    NiPSysModifier::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, fDamping);
 }

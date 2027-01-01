@@ -42,6 +42,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int const Scaleform::Alg::Clamp<int>(int, int, int);
 template void Scaleform::FreeListElements<Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>, Scaleform::ListAllocDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, 2>>(Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement> &, Scaleform::ListAllocDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, 2> &);
 template int Scaleform::GFx::G_Get3WayFlag<26>(unsigned long);
@@ -75,7 +83,8 @@ template Scaleform::RefCountBase<Scaleform::Render::Text::FontHandle, 74>::~RefC
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 74>::~RefCountBaseStatImpl();
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 74>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::GFx::FontHandle> const & Scaleform::Ptr<Scaleform::GFx::FontHandle>::operator=(Scaleform::GFx::FontHandle &);
-template Scaleform::Ptr<Scaleform::GFx::TimelineDef>::operator Scaleform::GFx::TimelineDef *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontHandle>, Scaleform::GFx::FontHandle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::TimelineDef>, Scaleform::GFx::TimelineDef *>;
 template Scaleform::GFx::FontHandle * Scaleform::Ptr<Scaleform::GFx::FontHandle>::operator->() const;
 template void Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::GFx::TimelineSnapshot::SnapshotElement>::Destruct(Scaleform::GFx::TimelineSnapshot::SnapshotElement *);

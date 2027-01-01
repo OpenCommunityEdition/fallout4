@@ -17,6 +17,8 @@ BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier() : NiPSysModifier(Modifi
     spBound = 0;
 }
 
+BSPSysRecycleBoundModifier::~BSPSysRecycleBoundModifier() {}
+
 void BSPSysRecycleBoundModifier::SetBoundObject(NiAVObject *apBound) {
     spBound = apBound;
 }

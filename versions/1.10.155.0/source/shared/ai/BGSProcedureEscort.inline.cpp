@@ -24,6 +24,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -47,6 +48,13 @@ class __declspec(dllexport) BSPathingRequest;
 #include "shared/pathfinding/pathing/pathingrequest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &);
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequest *);
 template bool BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &) const;

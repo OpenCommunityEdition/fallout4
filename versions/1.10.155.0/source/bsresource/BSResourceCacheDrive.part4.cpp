@@ -18,44 +18,6 @@ void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
 }
 }   // namespace f4m_141b886c0
 
-// @f4 0x141b88770
-// BSResource::CacheDrive::~CacheDrive   bsresourcecachedrive.cpp:675
-namespace f4m_141b88780 {
-extern "C" void* DAT_142e13d48;
-extern "C" void* DAT_142c5bb68;
-extern "C" void* DAT_142c5bb78;
-
-struct RefCounted_141b88780 {
-    void* vtable;
-    uint8_t unk08[0x48];
-    volatile long refCount;
-};
-
-struct Cls_141b88780 {
-    void* vtable;
-    uint8_t unk08;
-    uint8_t unk09[7];
-    RefCounted_141b88780* unk10;
-};
-
-extern "C" void BSResource_CacheDrive_dtor(Cls_141b88780* self)
-{
-    self->vtable = &DAT_142e13d48;
-    RefCounted_141b88780* p = self->unk10;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p, 1);
-        }
-    }
-    bool flag = self->unk08 != 0;
-    self->vtable = &DAT_142c5bb68;
-    if (flag) {
-        reinterpret_cast<void(__fastcall*)(void*)>(DAT_142c5bb78)(self);
-    }
-}
-}   // namespace f4m_141b88780
-
 // @f4 0x141b888d0
 // BSResource::CacheDrive::Pause   bsresourcecachedrive.cpp:704
 namespace f4m_141b888e0 {
@@ -280,67 +242,6 @@ void* CacheDrive_Op_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
     return apArg1;
 }
 }   // namespace f4m_141b88ab0
-
-// @f4 0x141b88b80
-// BSResource::CacheDrive::Task::Task   bsresourcecachedrive.cpp:1182
-namespace f4m_141b88b90 {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-void BSTArrayBase_ctor(BSTArrayBase*);
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-};
-
-template <class T, class RefCountPolicy = void>
-class BSTSmartPointer {
-public:
-    T* m_ptr;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-struct BSTArray {
-    Allocator allocator;
-    BSTArrayBase base;
-
-    BSTArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-namespace BSResource {
-    namespace CacheDrive {
-        class Op;
-
-        class Task : public BSIntrusiveRefCounted {
-        public:
-            virtual ~Task();
-            Task(char const* apCleanFilesList);
-
-            BSTArray<BSTSmartPointer<Op, void>, BSTArrayHeapAllocator> Ops;
-            const char* pCleanFilesList;
-            unsigned int uiMaximumPacketAlign;
-            unsigned int uiMaximumBufferSize;
-            bool bCancel;
-            bool bInitialCachingCompleted;
-        };
-
-        // src: PC_PDB_2019 0x141b88b90
-        Task::Task(char const* apCleanFilesList)
-            : BSIntrusiveRefCounted()
-            , Ops()
-            , pCleanFilesList(apCleanFilesList)
-            , uiMaximumPacketAlign(0)
-            , uiMaximumBufferSize(0)
-            , bCancel(false)
-            , bInitialCachingCompleted(false)
-        {
-        }
-    }
-}
-}   // namespace f4m_141b88b90
 
 // @f4 0x141b88bf0
 // BSResource::CacheDrive::Task::AccumulateTotals   bsresourcecachedrive.cpp:1440
@@ -2818,53 +2719,6 @@ void CacheDrive_CacheContext_dtor(Resource* self)
 }
 }   // namespace f4m_141b8b8e0
 
-// @f4 0x141b8b960
-// BSResource::CacheDrive::Impl::~Impl   bsresourcecachedrive.cpp:538
-namespace f4m_141b8b970 {
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
-
-struct CacheDriveDispatch;
-extern const CacheDriveDispatch DAT_142e13de0;
-extern uint32_t BSResource_CachePauseEvent_uiCount;
-extern uint32_t BSResource_PauseBlockMutex_uiCount;
-
-struct CacheResource
-{
-    virtual ~CacheResource();
-    volatile long references;
-};
-
-struct CacheDrive
-{
-    const CacheDriveDispatch* dispatch;
-    uint8_t threadState[0x58];
-    void* threadHandle;
-    CacheResource* resource;
-    uintptr_t queueState;
-    uintptr_t ioState;
-    void* readyEvent;
-    void* completionEvent;
-};
-
-void BSThread_dtor(CacheDrive* drive);
-
-void CacheDrive_Impl_dtor(CacheDrive* drive)
-{
-    drive->dispatch = &DAT_142e13de0;
-    --BSResource_PauseBlockMutex_uiCount;
-    CloseHandle(drive->completionEvent);
-    --BSResource_CachePauseEvent_uiCount;
-    CloseHandle(drive->readyEvent);
-
-    CacheResource* resource = drive->resource;
-    if (resource && !_InterlockedDecrement(&resource->references))
-        delete resource;
-
-    CloseHandle(drive->threadHandle);
-    BSThread_dtor(drive);
-}
-}   // namespace f4m_141b8b970
-
 // @f4 0x141b8bb90
 // BSResource::CleanFilesFunctor::operator()   bsresourcecachedrive.cpp:1465
 namespace f4m_141b8bba0 {
@@ -2902,90 +2756,6 @@ extern "C" void BSResource_CleanFilesFunctor_op_call(Holder* holder, void* argum
     }
 }
 }   // namespace f4m_141b8bba0
-
-// @f4 0x141b8bc90
-// BSResource::CacheDrive::`scalar deleting destructor'
-namespace f4m_141b8bca0 {
-struct CacheDriveState_141b8bca0;
-
-extern "C" {
-extern const void* const DAT_142e13d48[];
-extern const void* const DAT_142c5bb68[];
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-extern void (*DAT_142c5bb78)(CacheDriveState_141b8bca0* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, CacheDriveState_141b8bca0* object, int mode);
-}
-
-struct DeletingHandle_141b8bca0
-{
-    virtual ~DeletingHandle_141b8bca0();
-
-    uint64_t unk08;             
-    uint64_t unk10;             
-    uint64_t unk18;             
-    uint64_t unk20;             
-    uint64_t unk28;             
-    uint64_t unk30;             
-    uint64_t unk38;             
-    uint64_t unk40;             
-    uint64_t unk48;             
-    long refCount;              
-};
-
-struct CacheDriveState_141b8bca0
-{
-    const void* const* vtable;                   
-    bool flag;                                   
-    DeletingHandle_141b8bca0* handle;            
-};
-
-void* BSResource_CacheDrive_scalar_deleting_destructor(CacheDriveState_141b8bca0* object, uint32_t flags)
-{
-    object->vtable = DAT_142e13d48;
-
-    DeletingHandle_141b8bca0* handle = object->handle;
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
-        delete handle;
-
-    bool flag = object->flag;
-    object->vtable = DAT_142c5bb68;
-    if (flag)
-        DAT_142c5bb78(object);
-
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_141b8bca0
-
-// @f4 0x141b8bd70
-// BSResource::CacheDrive::Impl::`scalar deleting destructor'
-namespace f4m_141b8bd80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void CacheDrive_Impl_dtor(void*, int);
-
-void* CacheDrive_Impl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CacheDrive_Impl_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b8bd80
 
 // @f4 0x141b8bdd0
 // BSResource::CacheDrive::Task::`scalar deleting destructor'

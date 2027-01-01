@@ -637,35 +637,6 @@ void RegisterProcedureUnlockFactory() // src: RTTI
 }
 }   // namespace f4m_1406e8830
 
-// @f4 0x1406e8950
-// BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState   bgsprocedurelockunlock.cpp:100
-namespace f4m_1406e8960 {
-class FUN_1406e8960_Base
-{
-public:
-    FUN_1406e8960_Base() : data(NULL), a(1), b(0) {}
-    virtual ~FUN_1406e8960_Base();
-
-    void*   data; // 0x08
-    uint8_t a;    // 0x10
-    uint8_t b;    // 0x11
-    uint8_t lock; // 0x12
-};
-
-// Reasoned: constructor of the lock/unlock procedure state.
-class BGSProcedureLockUnlockExecState : public FUN_1406e8960_Base
-{
-public:
-    BGSProcedureLockUnlockExecState();
-    virtual ~BGSProcedureLockUnlockExecState();
-};
-
-BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState()
-{
-    lock = 1;
-}
-}   // namespace f4m_1406e8960
-
 // @f4 0x1406e89b0
 // BGSProcedureLockUnlockExecState::RecycleChildren   bgsprocedurelockunlock.cpp:448
 namespace f4m_1406e89c0 {
@@ -1079,40 +1050,6 @@ void DestroyNamedEntry_1406e8f20() {
     }
 }
 }   // namespace f4m_1406e8f20
-
-// @f4 0x1406e9bb0
-// BGSTypedItem<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1406e9bc0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1406e9bc0
 
 // @f4 0x142a5d440
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

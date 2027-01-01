@@ -1,7 +1,24 @@
+#include "bscore/memoryheap.h"
 #include "scaleform/gfx/gfx_stream.h"
+#include "scaleform/kernel/sf_file.h"
+#include "scaleform/kernel/sf_string.h"
 #include "scaleform/render/render_color.h"
 
 namespace Scaleform { namespace GFx {
+
+Stream::Stream(File *apFile, MemoryHeap *apMemoryHeap, Log *apLog, ParseControl *apParseControl) : FileName(apMemoryHeap),
+               pBuffer(BuiltinBuffer), BufferSize(512) {
+    Initialize(apFile, apLog, apParseControl);
+}
+
+Stream::~Stream() {}
+
+void Stream::ShutDown() {
+    FileName.Clear();
+    pInput = 0;
+    pLog = 0;
+    pParseControl = 0;
+}
 
 bool Stream::PopulateBuffer1() {
     return PopulateBuffer(1);

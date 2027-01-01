@@ -533,33 +533,6 @@ void StreamingInstallMenu_AdvanceMovie(Menu_140bc5b70* menu, float elapsed, uint
 }
 }   // namespace f4m_140bc5b70
 
-// @f4 0x140bc5e80
-// StreamingInstallMenu::MapCodeObjectFunctions   streaminginstallmenu.cpp:325
-namespace f4m_140bc5e90 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
-
-// Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "RequestRefreshInstallProgress" and 0.  src: STRING "RequestRefreshInstallProgress"
-void CallRequestRefreshInstallProgress(void* target)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "RequestRefreshInstallProgress", 0);
-}
-}   // namespace f4m_140bc5e90
-
-// @f4 0x140bc5fa0
-// StreamingInstallMenu::OpenStreamingInstallMenu   streaminginstallmenu.cpp:135
-namespace f4m_140bc5fb0 {
-extern void* DAT_1458d0ac8;
-
-void* InterfaceStrings_QStreamingInstallMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void StreamingInstallMenu_OpenStreamingInstallMenu()
-{
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QStreamingInstallMenu(), 1);
-}
-}   // namespace f4m_140bc5fb0
-
 // @f4 0x140bc5fd0
 // StreamingInstallMenu::OnThreadVideoLoaded   streaminginstallmenu.cpp:227
 namespace f4m_140bc5fe0 {

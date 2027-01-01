@@ -16,9 +16,7 @@ class __declspec(dllexport) hkbBindable;
 #include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
 #include "havok/common/base/types/hkrefvariant.h"
-#endif
 
 bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
 bool (*phkMath_clamp_bool_bool_bool)(bool, bool, bool) = &hkMath::clamp<bool, bool, bool>;
@@ -73,6 +71,4 @@ template void hkbVariableBindingSetUtils::VariableToMemberCopier<int, float>::co
 template bool hkbVariableBindingSetUtils::VariableToMemberCopier<int, hkBool>::copy(hkbVariableValue &, int, hkBool *, bool);
 template bool hkbVariableBindingSetUtils::VariableToMemberCopier<bool, hkBool>::copy(hkbVariableValue &, int, hkBool *, bool);
 
-#ifdef BETAVERSION
 template hkRefVariant const & hkArrayBase<hkRefVariant>::operator[](int) const;
-#endif

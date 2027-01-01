@@ -20,6 +20,11 @@ void hknpShape::queryPointImpl(hknpCollisionQueryContext *apHknpCollisionQueryCo
         arHknpShapeQueryInfo, apHknpCollisionQueryCollector);
 }
 
+hknpShapeMassProperties::hknpShapeMassProperties(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                 hkReferencedObject(aFinishLoadedObjectFlag) {}
+
+hknpShape::hknpShape(hkFinishLoadedObjectFlag dispatchType) : hkReferencedObject(dispatchType) {}
+
 hknpShapeSignals *hknpShape::getMutationSignals() {
     return 0;
 }

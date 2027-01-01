@@ -1,5 +1,6 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsshader/bsshadermaterial.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bseffectshadermaterial.h"
@@ -11,6 +12,12 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 extern MEM_CONTEXT etMemContextS;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiObject *BSEffectShaderProperty::CreateObject() {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    return new BSEffectShaderProperty;
+}
 
 namespace CreateNS_BSEffectShaderProperty {
 
@@ -43,6 +50,14 @@ BSEffectShaderProperty::~BSEffectShaderProperty() {}
 
 int BSEffectShaderProperty::QShader() const {
     return 0;
+}
+
+NiObject *BSEffectShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    BSEffectShaderProperty *pEffectShaderProperty = new BSEffectShaderProperty;
+    etMemContextS = MC_RENDER_PROPERTY;
+    BSShaderProperty::CopyMembers(pEffectShaderProperty, arCloneData);
+    return pEffectShaderProperty;
 }
 
 void BSEffectShaderProperty::CopyMembers(BSEffectShaderProperty *pDest, NiCloningProcess &arCloneData) {

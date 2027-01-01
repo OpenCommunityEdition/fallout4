@@ -215,34 +215,6 @@ void Owner_14176b490::hknpSimulationThreadContext_appendCommands(void* arg)
 }
 }   // namespace f4m_14176b490
 
-// @f4 0x14176b4e0
-// hknpSimulationThreadContext::dispatchCommands   hknpsimulationthreadcontext.cpp:147
-namespace f4m_14176b4f0 {
-extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
-extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
-
-struct Cls_14176b4f0 {
-    uint8_t unk00[0x3a0];
-    void* ptr3a0;
-    void* ptr3a8;
-};
-
-extern "C" void hknpSimulationThreadContext_dispatchCommands(Cls_14176b4f0* self, void* arg)
-{
-    if (self->ptr3a8 != nullptr) {
-        void* p = self->ptr3a0;
-        if (p != nullptr) {
-            hkBlockStreamBase_Writer_finalize(reinterpret_cast<uint8_t*>(p) + 0x10);
-        }
-        if (arg == nullptr) {
-            void** vtable = *reinterpret_cast<void***>(self);
-            arg = vtable[0x598 / 8];
-        }
-        hknpCommandGrid_dispatchCommands(self->ptr3a8, arg);
-    }
-}
-}   // namespace f4m_14176b4f0
-
 // @f4 0x14176b540
 // hknpSimulationThreadContext::shutdownThreadContext   hknpsimulationthreadcontext.cpp:112
 namespace f4m_14176b550 {

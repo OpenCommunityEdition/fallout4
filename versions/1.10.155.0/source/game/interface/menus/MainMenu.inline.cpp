@@ -3,6 +3,7 @@
 class __declspec(dllexport) StartMenuBase;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) LoadingMenu;
+class __declspec(dllexport) BSSystemUtility;
 
 #include <functional>
 #include <typeinfo>
@@ -28,6 +29,7 @@ class __declspec(dllexport) LoadingMenu;
 #include "bsplatform/bsplatformdefs.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bssystemutilities/bssystemutility.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/mainmenu.h"

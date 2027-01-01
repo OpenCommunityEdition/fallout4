@@ -38,7 +38,6 @@ class __declspec(dllexport) bhkWorld;
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
-#include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/combat/vats.h"
@@ -56,8 +55,15 @@ class __declspec(dllexport) bhkWorld;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestClosePoint *);
+template BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> &);
 template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor *);
 template unsigned int BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<VATSCommand *>(VATSCommand *);
 template unsigned int AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);

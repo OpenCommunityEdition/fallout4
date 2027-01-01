@@ -165,34 +165,3 @@ void hknpSphereShape_buildMassProperties(Object_1415783b0* self, void* arg, void
         hknpShape_buildMassProperties(self, arg, extra);
 }
 }   // namespace f4m_1415783b0
-
-// @f4 0x141578680
-// hknpConvexShape::allocateConvexShape   hknpconvexshape.inl:26
-namespace f4m_141578690 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct AllocatorObject
-{
-    virtual void unknown000();
-    virtual void* unknown008(int size);
-};
-
-struct ThreadLocal
-{
-    uint8_t unknown000[0x58];
-    AllocatorObject* allocator;
-};
-
-void* hknpConvexShape_allocateConvexShape(int numVertices, int sizeOfBaseClass, int& shapeSizeOut)
-{
-    int vertexPart = ((numVertices >> 2) * 64 + 15) & ~15;
-    int basePart = ((sizeOfBaseClass + 15) & ~15) + 15;
-    shapeSizeOut = (vertexPart + basePart) & ~15;
-
-    ThreadLocal* local = (ThreadLocal*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = shapeSizeOut;
-    return local->allocator->unknown008(size);
-}
-}   // namespace f4m_141578690

@@ -749,44 +749,6 @@ void ItemList::TESLeveledList_AppendPointerToScriptAddedList(void* a_item)
 }
 }   // namespace f4m_14015c850
 
-// @f4 0x14015cbc0
-// TESLeveledList::CombineCalcedObjects   tesleveledlist.cpp:748
-namespace f4m_14015cbd0 {
-struct Entry_14015cbd0
-{
-	uint64_t a;          // 0x00
-	uint64_t b;          // 0x08
-	uint32_t c;          // 0x10
-	char pad14[4];
-	char d[0x18];        // 0x18
-	char e[0x28];        // 0x30
-};
-
-struct Array_14015cbd0
-{
-	uint64_t header;           // 0x00
-	Entry_14015cbd0* data;     // 0x08
-	uint32_t capacity;         // 0x10
-	char pad14[4];
-	uint32_t size;             // 0x18
-};
-
-struct Owner_14015cbd0
-{
-	void TESLeveledList_AddCalcedObject(uint64_t a, uint32_t c, void* d, void* e, uint64_t b);
-	void TESLeveledList_CombineCalcedObjects(Array_14015cbd0* arr);
-};
-
-void Owner_14015cbd0::TESLeveledList_CombineCalcedObjects(Array_14015cbd0* arr)
-{
-	for (uint32_t i = 0; i < arr->size; ++i)
-	{
-		Entry_14015cbd0* e = &arr->data[i];
-		TESLeveledList_AddCalcedObject(e->a, e->c, e->d, e->e, e->b);
-	}
-}
-}   // namespace f4m_14015cbd0
-
 // @f4 0x14015d1a0
 // TESLeveledList::GetFormAsLeveledList   tesleveledlist.cpp:386
 namespace f4m_14015d1b0 {

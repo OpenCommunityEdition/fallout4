@@ -7,6 +7,7 @@ namespace AnimationGraphData { struct __declspec(dllexport) WeightedClipData; }
 class __declspec(dllexport) hkbEventProperty;
 class __declspec(dllexport) hkbAssetLoader;
 struct __declspec(dllexport) LoadedBehavior;
+class __declspec(dllexport) hkStringPtr;
 class __declspec(dllexport) BSBoneLODExtraData;
 class __declspec(dllexport) BSBoneLODTuple;
 class __declspec(dllexport) NiAVObject;
@@ -45,7 +46,9 @@ class __declspec(dllexport) BSFlattenedBoneRef;
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
@@ -114,6 +117,21 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> EmitCopy<BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>(const BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> &);
 template bool BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::operator==<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>(BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount> const &) const;
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, float>(BSFixedString const &, float);
 template unsigned int BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::Add<float, unsigned short, bool>(float, unsigned short, bool);
@@ -121,6 +139,8 @@ template unsigned int BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator
 template unsigned int BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::Add<hkbGenerator *, hkbBehaviorGraph *, int, unsigned short>(hkbGenerator *, hkbBehaviorGraph *, int, unsigned short);
 template unsigned int AddUnique<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32> &, LoadedBehavior const &);
 template void AllocateSufficient<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>, BSTArrayHeapAllocator>(BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>, BSTArrayHeapAllocator> &, unsigned int);
+template unsigned int ArrayPartitionRecursive<BSBoneLODSetting, ArrayQuickSortFunctor<BSBoneLODSetting>, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<BSBoneLODSetting> const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<BSBoneLODSetting, ArrayQuickSortFunctor<BSBoneLODSetting>, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<BSBoneLODSetting> const &, unsigned int, unsigned int);
 template void BSSwap<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *>(BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *&, BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *&);
 template unsigned int BSCRC32::CRC<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *>(BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *>(BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *const &, unsigned int, BSIntToType<8>);
@@ -140,6 +160,7 @@ template bool IsInArray<hkRefPtr<hkbBehaviorGraph>, ArrayEqualFunctor<hkRefPtr<h
 template bool IsInArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator, BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>>(BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator> const &, BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount> const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSFixedString const &)>(void (&)(BSFixedString const &, BSFixedString const &), bool);
 template hkbStateMachine * hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::LoadCast<hkbStateMachine *>(unsigned __int64);
+template void QuickSort<BSBoneLODSetting, ArrayQuickSortFunctor<BSBoneLODSetting>, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<BSBoneLODSetting> const &);
 template void QuickSort<BSBoneLODSetting, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> &);
 template void BSResource::Replicate<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>> &, BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned short const &, hkbStateMachine *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
@@ -258,12 +279,16 @@ template hkbStateMachine::TransitionInfo const & hkArrayBase<hkbStateMachine::Tr
 template hkaAnnotationTrack & hkArrayBase<hkaAnnotationTrack>::operator[](int);
 template hkaAnnotationTrack const & hkArrayBase<hkaAnnotationTrack>::operator[](int) const;
 template hkbClipTrigger & hkArrayBase<hkbClipTrigger>::operator[](int);
-template hkEnum<hkaAnimation::AnimationType, int>::operator hkaAnimation::AnimationType() const;
-template hkEnum<hkbNode::CloneState, signed char>::operator hkbNode::CloneState() const;
-template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
-template hkRefPtr<hkbStateMachine::TransitionInfoArray>::operator hkbStateMachine::TransitionInfoArray *() const;
-template hkRefPtr<hkbProjectData>::operator hkbProjectData *() const;
-template hkRefPtr<hkbProjectStringData>::operator hkbProjectStringData *() const;
+template struct EmitConversion<hkEnum<hkaAnimation::AnimationType, int>, hkaAnimation::AnimationType>;
+template struct EmitConversion<hkEnum<hkbNode::CloneState, signed char>, hkbNode::CloneState>;
+template struct EmitConversion<hkEnum<hkbClipGenerator::PlaybackMode, signed char>, hkbClipGenerator::PlaybackMode>;
+template struct EmitConversion<hkRefPtr<hkaAnimationBinding const>, hkaAnimationBinding const *>;
+template struct EmitConversion<hkRefPtr<hkbStateMachine::TransitionInfoArray>, hkbStateMachine::TransitionInfoArray *>;
+template struct EmitConversion<hkRefPtr<hkaSkeleton>, hkaSkeleton *>;
+template struct EmitConversion<hkRefPtr<hkbClipTriggerArray>, hkbClipTriggerArray *>;
+template struct EmitConversion<hkRefPtr<hkbProjectData>, hkbProjectData *>;
+template struct EmitConversion<hkRefPtr<hkbProjectStringData>, hkbProjectStringData *>;
+template struct EmitConversion<hkRefPtr<hkbStringEventPayload>, hkbStringEventPayload *>;
 template LoadedBehavior * BSTArrayIterator<LoadedBehavior>::operator->() const;
 template hkbBehaviorGraph * BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::operator->() const;
 template hkbStateMachine::TransitionInfoArray * hkRefPtr<hkbStateMachine::TransitionInfoArray>::operator->() const;
@@ -396,6 +421,7 @@ template void BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultK
 template void BSTScrapSet<hkbNode *>::Entry::SetValue(hkbNode *const &);
 template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSBoneLODSetting, 8>::Swap(BSBoneLODSetting *, BSBoneLODSetting *);
 template void hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbAnimationBindingWithTriggers *>::_pushBack(hkMemoryAllocator &, hkbAnimationBindingWithTriggers *const &);
 template BSTArrayIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::begin();

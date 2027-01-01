@@ -1,16 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbBehaviorServer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkbAuxiliaryNodeInfo;
 class __declspec(dllexport) hkbBehaviorGraphInternalState;
 class __declspec(dllexport) hkbEvent;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -20,14 +18,21 @@ class __declspec(dllexport) hkbEvent;
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
+#include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/hkbvdbcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#endif
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 bool (*phkMath_clamp_bool_bool_bool)(bool, bool, bool) = &hkMath::clamp<bool, bool, bool>;
 signed char (*phkMath_clamp_signed_char_signed_char_signed_char)(signed char, signed char, signed char) = &hkMath::clamp<signed char, signed char, signed char>;
 short (*phkMath_clamp_short_short_short)(short, short, short) = &hkMath::clamp<short, short, short>;
@@ -57,6 +62,8 @@ template hkbClipGenerator *& hkArrayBase<hkbClipGenerator *>::operator[](int);
 template hkbBehaviorInfo::IdToNamePair & hkArrayBase<hkbBehaviorInfo::IdToNamePair>::operator[](int);
 template hkRefPtr<hkbAuxiliaryNodeInfo> & hkArrayBase<hkRefPtr<hkbAuxiliaryNodeInfo>>::operator[](int);
 template hkRefPtr<hkbBehaviorGraph> & hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::operator[](int);
+template struct EmitConversion<hkEnum<hkbSimulationControlCommand::SimulationControlCommand, unsigned char>, hkbSimulationControlCommand::SimulationControlCommand>;
+template struct EmitConversion<hkEnum<hkbVariableInfo::VariableType, unsigned char>, hkbVariableInfo::VariableType>;
 template hkbAuxiliaryNodeInfo * hkRefPtr<hkbAuxiliaryNodeInfo>::operator->() const;
 template void hkArrayBase<hkbClipGenerator *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbClipGenerator *>::_pushBack(hkMemoryAllocator &, hkbClipGenerator *const &);
@@ -70,4 +77,3 @@ template int hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::getSize() const;
 template void hkArray<hkbClipGenerator *, hkContainerHeapAllocator>::pushBack(hkbClipGenerator *const &);
 template void hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hkbAuxiliaryNodeInfo> const &);
 template void hkRefPtr<hkbBehaviorGraphInternalState>::setAndDontIncrementRefCount(hkbBehaviorGraphInternalState *);
-#endif

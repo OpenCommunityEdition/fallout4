@@ -3,13 +3,12 @@
 class __declspec(dllexport) hkpJacobian1dLinearMotorSchema;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dlinearmotorschema.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryin.h"
-#ifdef BETAVERSION
 #include "havok/physics/constraint/motor/hkpconstraintmotor.h"
-#endif
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;

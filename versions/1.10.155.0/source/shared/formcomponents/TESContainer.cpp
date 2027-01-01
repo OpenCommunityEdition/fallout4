@@ -1,10 +1,16 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "shared/extradata/containeritemextra.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobject.h"
+
+ContainerObject::~ContainerObject() {
+    ContainerItemExtra *pItemExtra2 = pItemExtra;
+    delete pItemExtra2;
+}
 
 TESContainer::TESContainer() : pContainerObjectsA(0), uiNumContainerObjects(0) {}
 

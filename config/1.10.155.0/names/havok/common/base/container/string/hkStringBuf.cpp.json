@@ -23,8 +23,6 @@
 "?hkContainerTempAllocator_s_alloc@f4m_14175c4a0@@3EA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_14175c730@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_14175c7b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkMath_max2@f4m_14175d280@@YAHHH@Z": "hkMath::max2<int,int>",
-"?hkMath_min2@f4m_14175d270@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkMemUtil_memCpy@f4m_14175c850@@YAX_K0I@Z": "?memCpy@hkMemUtil@@YAXPEAXPEBXH@Z",
 "?hkStringBuf_append@f4m_14175c850@@YAXPEA_J_JH@Z": "?append@hkStringBuf@@QEAAXPEBDH@Z",
 "?hkStringBuf_appendJoin@f4m_14175b920@@YAXPEAUStringState_14175b920@1@PEAX11_K22@Z": "?appendJoin@hkStringBuf@@QEAAAEAV1@PEBD00000@Z",

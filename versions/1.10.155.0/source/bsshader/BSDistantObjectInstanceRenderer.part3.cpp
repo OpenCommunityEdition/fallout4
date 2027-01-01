@@ -858,25 +858,6 @@ void BSDistantObjectInstanceRenderer::Render() {
 }
 }   // namespace f4m_1428306c0
 
-// @f4 0x142830930
-// BSDistantObjectInstanceRenderer::CreateTransformBuffer   bsdistantobjectinstancerenderer.cpp:232
-namespace f4m_142830940 {
-extern char BSGraphics_gRenderer[];
-struct Item_142830940 {
-    char pad00[0x10];
-    void* data;     // 10
-    char pad18[8];
-    uint32_t size;  // 20
-};
-void BSGraphics_Renderer_CreateStructuredBuffer(void* table, uint32_t kind, uint32_t size, bool a, bool b, void* data, bool c, bool d);
-
-// Registers the item's data (kind 0x20) with the table at 0x1461e0900.
-void BSDistantObjectInstanceRenderer_CreateTransformBuffer(void* self, Item_142830940* item)
-{
-    BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, item->size, true, false, item->data, false, false);
-}
-}   // namespace f4m_142830940
-
 // @f4 0x142830970
 // BSDistantObjectInstanceRenderer::CreateVisibilityBuffer   bsdistantobjectinstancerenderer.cpp:239
 namespace f4m_142830980 {

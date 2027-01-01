@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSWindModifier::BSWindModifier() : fStrength(1.0f) {
     m_uiOrder = 4000;
@@ -21,10 +22,20 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSWindModifier
 
+void BSWindModifier::LoadBinary(NiStream &arStream) {
+    NiPSysModifier::LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, fStrength);
+}
+
 void BSWindModifier::LinkObject(NiStream &arStream) {
     NiPSysModifier::LinkObject(arStream);
 }
 
 bool BSWindModifier::RegisterStreamables(NiStream &arStream) {
     return NiPSysModifier::RegisterStreamables(arStream);
+}
+
+void BSWindModifier::SaveBinary(NiStream &arStream) {
+    NiPSysModifier::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, fStrength);
 }

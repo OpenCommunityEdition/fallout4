@@ -5,26 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ed3f00
-// hkbEventsFromRangeModifier::hkbEventsFromRangeModifier   hkbeventsfromrangemodifier.cpp:25
-namespace f4m_141ed3f10 {
-extern uint8_t DAT_142e9ea78[];
-extern void hkbNode_ctor(uint64_t, uint64_t);
-
-uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *argument1)
-{
-  hkbNode_ctor((uint64_t)(argument1), (uint64_t)(0x4a));
-  *(uint8_t *)(argument1 + 10) = 1;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e9ea78);
-  argument1[0xb] = 0;
-  argument1[0xc] = 0;
-  argument1[0xd] = 0;
-  *(uint32_t *)(argument1 + 0xe) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x74) = 0x80000000;
-  return argument1;
-}
-}   // namespace f4m_141ed3f10
-
 // @f4 0x141ed3f50
 // hkbEventsFromRangeModifier::hkbEventsFromRangeModifier   hkbeventsfromrangemodifier.cpp:33
 #pragma push_macro("HK_FORCE_INLINE")
@@ -741,28 +721,6 @@ bool hkbEventsFromRangeModifier::isValid(const hkbCharacter* character, hkString
 }
 }   // namespace f4m_141ed4350
 
-// @f4 0x141ed43e0
-// hkbEventsFromRangeModifier::cloneNode   hkbeventsfromrangemodifier.cpp:154
-namespace f4m_141ed43f0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbEventsFromRangeModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x78));
-  if (value1 == 0) {
-    return;
-  }
-  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ed43f0
-
 // @f4 0x141ed4430
 // hkbEventsFromRangeModifier::hkbEventsFromRangeModifier   hkbeventsfromrangemodifier.cpp:39
 namespace f4m_141ed4440 {
@@ -1140,39 +1098,3 @@ void* hkbEventRangeData_op_assign(Object2* apArg1, Object* apArg2)
     return apArg1;
 }
 }   // namespace f4m_141ed4910
-
-// @f4 0x141ed49f0
-// hkbEventsFromRangeModifier::`scalar deleting destructor'
-namespace f4m_141ed4a00 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbEventsFromRangeModifier_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ed4a00(hkObj* self, uint32_t flags) {
-    hkbEventsFromRangeModifier_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x78 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ed4a00

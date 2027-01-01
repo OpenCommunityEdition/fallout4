@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyscylinderemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysCylinderEmitter::NiPSysCylinderEmitter() {
     m_fEmitterRadius = 0.0f;
@@ -33,6 +34,12 @@ void NiPSysCylinderEmitter::LinkObject(NiStream &kStream) {
 
 bool NiPSysCylinderEmitter::RegisterStreamables(NiStream &kStream) {
     return NiPSysVolumeEmitter::RegisterStreamables(kStream);
+}
+
+void NiPSysCylinderEmitter::SaveBinary(NiStream &kStream) {
+    NiPSysVolumeEmitter::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fEmitterRadius);
+    NiStreamSaveBinary(kStream, m_fEmitterHeight);
 }
 
 bool NiPSysCylinderEmitter::IsEqual(NiObject *pkObject) {

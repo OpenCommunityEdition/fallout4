@@ -7,7 +7,6 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 

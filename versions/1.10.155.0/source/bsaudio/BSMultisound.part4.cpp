@@ -4,30 +4,6 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 
-// @f4 0x141af0260
-// BSMultisound::QMasterID   bsmultisound.cpp:100
-namespace f4m_141af0270 {
-// src: reasoned; a 0x68-byte entry with a 32-bit value at +0x58
-struct Entry_141af0270 {
-    char unk00[0x58];
-    unsigned int value;  // 58
-    char unk5c[0xc];
-};
-
-struct Table_141af0270 {
-    Entry_141af0270* entries;  // 00
-    void* unk08;               // 08
-    void* unk10;               // 10
-    unsigned int current;      // 18
-};
-
-// src: reasoned; the +0x58 value of the current entry. Name unknown.
-unsigned int BSMultisound_QMasterID(const Table_141af0270* table)
-{
-    return table->entries[table->current].value;
-}
-}   // namespace f4m_141af0270
-
 // @f4 0x141af0280
 // BSMultisound::GetForwardingList   bsmultisound.cpp:106
 namespace f4m_141af0290 {

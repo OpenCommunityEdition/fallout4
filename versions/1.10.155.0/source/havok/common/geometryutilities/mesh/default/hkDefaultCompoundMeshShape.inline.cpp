@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDefaultCompoundMeshShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -16,9 +15,15 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#endif
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkMeshBody *>(hkMeshBody **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMeshBody *>(hkMeshBody **, int, hkTrait::TraitBool<1>);
 template hkMeshSectionCinfo const ** hkAllocateStack<hkMeshSectionCinfo const *>(int, char const *);
@@ -42,7 +47,7 @@ template hkLocalBuffer<hkMeshSectionCinfo const *>::~hkLocalBuffer();
 template void hkPadSpu<hkMeshSectionCinfo const **>::operator=(hkMeshSectionCinfo const **);
 template hkMeshBody *& hkArrayBase<hkMeshBody *>::operator[](int);
 template hkMeshSectionCinfo const *& hkFixedArray<hkMeshSectionCinfo const *>::operator[](int);
-template hkPadSpu<hkMeshSectionCinfo const **>::operator hkMeshSectionCinfo const **() const;
+template struct EmitConversion<hkPadSpu<hkMeshSectionCinfo const **>, hkMeshSectionCinfo const **>;
 template void hkArrayBase<hkMeshBody *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMatrix4f>::_insertAt(hkMemoryAllocator &, int, hkMatrix4f const *, int);
 template hkResult hkArrayBase<hkMeshBody *>::_reserve(hkMemoryAllocator &, int);
@@ -64,4 +69,3 @@ template void hkArray<hkMeshBody *, hkContainerHeapAllocator>::setSize(int);
 template hkMeshSectionCinfo const ** hkPadSpu<hkMeshSectionCinfo const **>::val() const;
 template hkBool hkLocalArray<hkMeshShape const *>::wasReallocated() const;
 template hkBool hkLocalArray<hkMeshSectionCinfo>::wasReallocated() const;
-#endif

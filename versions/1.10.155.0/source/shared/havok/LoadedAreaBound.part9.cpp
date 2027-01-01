@@ -769,51 +769,6 @@ unsigned char lambda_87f288ee_op_call(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_1406394d0
 
-// @f4 0x140639590
-// <lambda_726b8d50cbf9a32e196d73085faec415>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406395a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_726b8d50_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1406395a0
-
-// @f4 0x140639730
-// <lambda_130d5f11fa4f947c104d4e9d7de915dc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140639740 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_130d5f11_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140639740
-
-// @f4 0x140639750
-// <lambda_130d5f11fa4f947c104d4e9d7de915dc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140639760 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_130d5f11(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140639760
-
 // @f4 0x140639780
 // BSTArray<GridCellArray::QueuedDetach,BSTArrayHeapAllocator>::ForEach<<lambda_218a6d9379bfe02cfffb36f7743b6d57> >   bstarray.h:700
 namespace f4m_140639790 {
@@ -1199,17 +1154,6 @@ void init_MaxExtent()
 }
 }   // namespace f4m_1429d9820
 
-// @f4 0x1429d9860
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429d9870 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d9870
-
 // @f4 0x1429d9870
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d9880 {
@@ -1273,19 +1217,6 @@ void init_activateVelC() {
 }
 }   // namespace f4m_1429d9940
 
-// @f4 0x1429d9940
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d9950 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d9950
-
 // @f4 0x1429d99c0
 // `anonymous namespace'::`dynamic initializer for 'spUnitBoxShapeS''   loadedareabound.cpp:73
 namespace f4m_1429d99d0 {
@@ -1298,38 +1229,6 @@ void init_spUnitBoxShapeS()
     atexit_f(destroy_spUnitBoxShapeS);
 }
 }   // namespace f4m_1429d99d0
-
-// @f4 0x1429d99d0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d99e0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db7b4;
-extern float DAT_1459db7b8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db7b4 = fBS2HkScaleSC_f;
-	DAT_1459db7b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d99e0
-
-// @f4 0x1429d9a00
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d9a10 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db7a4;
-extern float DAT_1459db7a8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db7a4 = fHk2BSScaleSC;
-	DAT_1459db7a8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d9a10
 
 // @f4 0x142b703e0
 // `dynamic atexit destructor for 'LoadedAreaBound::BroadphaseExitSet''
@@ -1369,16 +1268,6 @@ void destroy_HitListS()
     BSTArrayHeapAllocator_dtor(&LoadedAreaBound_HitListS.heap);
 }
 }   // namespace f4m_142b70460
-
-// @f4 0x142b704d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b704e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b704e0
 
 // @f4 0x142b704e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

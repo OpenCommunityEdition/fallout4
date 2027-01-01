@@ -1,11 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclVertexGatherSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclGatherAllVerticesOperator;
 class __declspec(dllexport) hclGatherSomeVerticesOperator;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/vertexgather/hclgatherallverticesoperator.h"
 #include "havok/cloth/cloth/operator/vertexgather/hclgathersomeverticesoperator.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -16,9 +13,7 @@ class __declspec(dllexport) hclGatherSomeVerticesOperator;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template hkArray<int, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<int, hkContainerHeapAllocator>>(int &);
 template hkArray<hkBool, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<hkBool, hkContainerHeapAllocator>>(int &);
 template void hkArrayUtil::construct<hkArray<hkBool, hkContainerHeapAllocator>>(hkArray<hkBool, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
@@ -38,4 +33,3 @@ template void hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::clear();
 template void hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclGatherSomeVerticesOperator::VertexPair, hkContainerHeapAllocator>::pushBack(hclGatherSomeVerticesOperator::VertexPair const &);
-#endif

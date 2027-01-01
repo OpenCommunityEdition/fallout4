@@ -9,6 +9,10 @@ namespace { extern BSTEventSource<BSMusicEvent> MESource; }
 
 namespace {
 
+NoMusic::NoMusic() {
+    ucPriority = 100;
+}
+
 void NoMusic::DoUpdate() {}
 
 void NoMusic::DoPlay() {

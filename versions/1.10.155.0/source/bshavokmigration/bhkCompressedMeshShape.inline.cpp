@@ -12,6 +12,7 @@ class __declspec(dllexport) hkQsTransformf;
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitristripsdata.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -30,6 +31,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkGeometry * hkMemoryAllocator::_bufAlloc<hkGeometry>(int &);
@@ -37,7 +46,8 @@ template hkArray<hkGeometry, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkQsTransformf, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkQsTransformf>::hkArrayBase();
 template hkGeometry const & hkArrayBase<hkGeometry>::operator[](int) const;
-template NiPointer<NiGeometryData>::operator NiGeometryData *() const;
+template struct EmitConversion<NiPointer<NiGeometryData>, NiGeometryData *>;
+template struct EmitConversion<NiPointer<NiTriStripsData>, NiTriStripsData *>;
 template struct Emit<const NiGeometryData::TConstPtrAllocation<NiPoint3> & (NiGeometryData::*)() const, &NiGeometryData::GetVertices>;
 template hkResult hkArrayBase<hkQsTransformf>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<unsigned short>::_setDataUnchecked(unsigned short *, int, int);

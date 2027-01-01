@@ -1756,47 +1756,6 @@ WaitingOnQuestStageItemScripts::WaitingOnQuestStageItemScripts() : count(0), pen
 }
 }   // namespace f4m_14134f5f0
 
-// @f4 0x14134f670
-// GameScript::QuestMgrInternal::WaitingOnQuestStartScripts::WaitingOnQuestStartScripts   bgsgamescriptquestcallbackmgr.cpp:331
-namespace f4m_14134f680 {
-struct ArrayHeap;
-struct ArrayCount;
-void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
-void BSTArrayBase_ctor(ArrayCount* count) throw();
-
-// The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
-struct ArrayHeap {
-    void* data;
-    uint32_t capacity;
-    ArrayHeap() { BSTArrayHeapAllocator_ctor(this); }
-};
-
-// The count of an array; its constructor is the shared one.  src: BSTArray.h note
-struct ArrayCount {
-    uint32_t size;
-    ArrayCount() { BSTArrayBase_ctor(this); }
-};
-
-// src: reasoned name
-struct Array {
-    ArrayHeap heap;
-    ArrayCount count;
-};
-
-// A value (starts at zero) and an array.  src: reasoned name
-struct Tracker14134f680 {
-    uint32_t value;
-    Array array;
-
-    Tracker14134f680();
-};
-
-Tracker14134f680::Tracker14134f680()
-    : value(0)
-{
-}
-}   // namespace f4m_14134f680
-
 // @f4 0x141350740
 // GameScript::`anonymous namespace'::WriteIntMapFunctor<BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts,BSTSmartPointerIntrusiveRefCount> >::operator()   bgsgamescriptquestcallbackmgr.cpp:282
 namespace f4m_141350750 {
@@ -2599,24 +2558,6 @@ unsigned char GameScript_WriteIntMapFunctor_QSuccess_4(const unsigned char* valu
     return *value;
 }
 }   // namespace f4m_141352720
-
-// @f4 0x141352720
-// GameScript::`anonymous namespace'::SaveItemsDoneFunctor::QSuccess   bgsgamescriptquestcallbackmgr.cpp:91
-namespace f4m_141352730 {
-unsigned char GameScript_SaveItemsDoneFunctor_QSuccess(const unsigned char* value)
-{
-    return *value;
-}
-}   // namespace f4m_141352730
-
-// @f4 0x141352730
-// GameScript::`anonymous namespace'::WriteScriptsWithStageFunctor::QSuccess   bgsgamescriptquestcallbackmgr.cpp:245
-namespace f4m_141352740 {
-unsigned char GameScript_WriteScriptsWithStageFunctor_QSuccess(const unsigned char* value)
-{
-    return *value;
-}
-}   // namespace f4m_141352740
 
 // @f4 0x142ad41c0
 // GameScript::`anonymous namespace'::`dynamic initializer for 'OnAliasShutdownEventC''   bgsgamescriptquestcallbackmgr.cpp:24

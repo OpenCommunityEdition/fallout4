@@ -8,6 +8,8 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Reader; }
 
 #include "havok/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h"

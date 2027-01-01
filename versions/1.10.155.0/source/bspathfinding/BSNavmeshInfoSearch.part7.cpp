@@ -44,20 +44,6 @@ NavmeshInfoSearch* NavmeshInfoSearch_Init(NavmeshInfoSearch* self)
 }
 }   // namespace f4m_1424fba90
 
-// @f4 0x1424fbad0
-// BSNavmeshInfoSearch::~BSNavmeshInfoSearch   bsnavmeshinfosearch.cpp:57
-namespace f4m_1424fbae0 {
-struct DispatchObject1424fbae0 { const void* dispatch; };
-extern const char DAT_14302fcd8[];
-void AStarSearch_dtor(DispatchObject1424fbae0* self);
-
-void BSNavmeshInfoSearch_dtor(DispatchObject1424fbae0* self)
-{
-    self->dispatch = DAT_14302fcd8;
-    AStarSearch_dtor(self);
-}
-}   // namespace f4m_1424fbae0
-
 // @f4 0x1424fc630
 // BSPrecomputedNavmeshInfoSearch::BSPrecomputedNavmeshInfoSearch   bsnavmeshinfosearch.cpp:376
 namespace f4m_1424fc640 {
@@ -109,20 +95,6 @@ BSPrecomputedNavmeshInfoSearch* BSPrecomputedNavmeshInfoSearch_ctor(BSPrecompute
     return self;
 }
 }   // namespace f4m_1424fc640
-
-// @f4 0x1424fc680
-// BSPrecomputedNavmeshInfoSearch::~BSPrecomputedNavmeshInfoSearch   bsnavmeshinfosearch.cpp:382
-namespace f4m_1424fc690 {
-struct DispatchObject1424fc690 { const void* dispatch; };
-extern const char DAT_14302fcd8[];
-void AStarSearch_dtor(DispatchObject1424fc690* self);
-
-void BSPrecomputedNavmeshInfoSearch_dtor(DispatchObject1424fc690* self)
-{
-    self->dispatch = DAT_14302fcd8;
-    AStarSearch_dtor(self);
-}
-}   // namespace f4m_1424fc690
 
 // @f4 0x1424fc6a0
 // BSPrecomputedNavmeshInfoSearch::IsGoalNode   bsnavmeshinfosearch.cpp:390
@@ -245,40 +217,6 @@ bool BSTBTreePolicy_InsertEntry(Tree *tree, TreePage *page, unsigned &split,
   return true;
 }
 }   // namespace f4m_1424fcca0
-
-// @f4 0x1424fdc10
-// BSNavmeshInfoSearch::`scalar deleting destructor'
-namespace f4m_1424fdc20 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void AStarSearch_dtor(void* object);
-
-// src: RTTI (BSNavmeshInfoSearch, vtable slot 0 is its scalar deleting destructor)
-class BSNavmeshInfoSearch
-{
-public:
-	virtual ~BSNavmeshInfoSearch() { AStarSearch_dtor(this); }
-
-	void* BSNavmeshInfoSearch_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424fdc20
 
 // @f4 0x1424fdc70
 // BSPrecomputedNavmeshInfoSearch::`scalar deleting destructor'

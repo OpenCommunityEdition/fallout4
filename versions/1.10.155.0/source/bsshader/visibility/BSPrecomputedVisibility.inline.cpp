@@ -41,6 +41,21 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int AddUnique<Umbra::Tome const *, BSScrapArrayAllocator>(BSTArray<Umbra::Tome const *, BSScrapArrayAllocator> &, Umbra::Tome const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<Umbra::Tome const *, BSScrapArrayAllocator>::ConstructItems<Umbra::Tome const *const &>(unsigned int, unsigned int, Umbra::Tome const *const &);
@@ -119,6 +134,7 @@ template Umbra::Tome const *const & BSTArray<Umbra::Tome const *, BSScrapArrayAl
 template BSPrecomputedVisibility::CellVisibilityDataRecord & BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPrecomputedVisibility::CellVisibilityDataRecord const & BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template Umbra::Vector3 & BSTArray<Umbra::Vector3, BSScrapArrayAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>, BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask *>;
 template BSPrecomputedVisibility::TomeCollection * BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask * NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>::operator->() const;
 template BSPrecomputedVisibility::CellVisibilityDataRecord const & BSTArrayConstIterator<BSPrecomputedVisibility::CellVisibilityDataRecord>::operator*() const;

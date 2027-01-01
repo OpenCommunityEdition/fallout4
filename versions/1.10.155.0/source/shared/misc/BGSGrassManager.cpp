@@ -1,6 +1,12 @@
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/bgsgrassmanager.local.h"
+
+extern SettingT<INISettingCollection> bDrawShaderGrass;
+extern SettingT<INIPrefSettingCollection> fGrassMinStartFadeDistance;
+extern SettingT<INIPrefSettingCollection> fGrassStartFadeDistance;
 
 SettingT<INISettingCollection> bDrawShaderGrass("bDrawShaderGrass:Grass", true);
 SettingT<INIPrefSettingCollection> fGrassMinStartFadeDistance("fGrassMinStartFadeDistance:Grass", 1000.0f);
@@ -22,3 +28,10 @@ namespace {
 NameContext::~NameContext() {}
 
 }  // namespace
+
+void BGSGrassManager::SetEnabled(bool abEnabled) {
+    if (abEnabled && bDrawShaderGrass.Bool() && fGrassStartFadeDistance.Float() >= fGrassMinStartFadeDistance.Float() + 0.5f)
+        bEnabled = true;
+    else
+        bEnabled = false;
+}

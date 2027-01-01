@@ -13,9 +13,9 @@ void BGSPickupPutdownSounds::InitializeDataComponent() {
 void BGSPickupPutdownSounds::ClearDataComponent() {}
 
 void BGSPickupPutdownSounds::CopyComponent(BaseFormComponent *apCopyFC) {
-    BGSPickupPutdownSounds *pcopy = dynamic_cast<BGSPickupPutdownSounds *>(apCopyFC);
-    if (pcopy) {
-        SetPickupSound(pcopy->pPickupSound);
-        SetPutdownSound(pcopy->pPutdownSound);
+    BGSPickupPutdownSounds *pPickupPutdownSounds = dynamic_cast<BGSPickupPutdownSounds *>(apCopyFC);
+    if (pPickupPutdownSounds) {
+        pPickupSound = pPickupPutdownSounds->pPickupSound;
+        pPutdownSound = pPickupPutdownSounds->pPutdownSound;
     }
 }

@@ -5,6 +5,14 @@
 #include "bscore/bstscattertable.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 template BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::BSStringT();
 template BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::BSStringT();
@@ -15,6 +23,8 @@ template BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template FixedLengthMemoryManagementPol<char, 72>::~FixedLengthMemoryManagementPol();
 template FixedLengthMemoryManagementPol<char, 2880>::~FixedLengthMemoryManagementPol();
 template BSStringT<char, 72, ::FixedLengthMemoryManagementPol> & BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::operator=(char const *);
+template struct EmitConversion<BSStringT<char, 72, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>, char const *>;
 template BSStringT<char, 72, ::FixedLengthMemoryManagementPol> & BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSStringT<char, 2880, ::FixedLengthMemoryManagementPol> & BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 72>::Allocate(unsigned __int64, char *&);

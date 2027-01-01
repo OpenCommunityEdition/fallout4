@@ -60,11 +60,19 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template CombatPtr::operator CombatBehaviorWaitForMovementRequest *() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>::operator bool() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMovementRequest, bool (CombatBehaviorContextMovementRequest::*)()>>::operator bool() const;
-template CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>::operator bool() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextMovementRequest, bool (CombatBehaviorContextMovementRequest::*)()>::operator bool() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatPtr, CombatBehaviorWaitForMovementRequest *>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>, bool>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMovementRequest, bool (CombatBehaviorContextMovementRequest::*)()>>, bool>;
+template struct EmitConversion<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>, bool>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextMovementRequest, bool (CombatBehaviorContextMovementRequest::*)()>, bool>;
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSequenceNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorAcquireResource>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorAcquireResource, BSFixedString, CombatBehaviorResource::PRIORITY>(BSFixedString const &, CombatBehaviorResource::PRIORITY const &);

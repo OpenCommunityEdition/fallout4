@@ -1,15 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416dc4f0
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_1416dc500 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_1416dc500
-
 // @f4 0x1416dc540
 // hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >   hkmap.cxx:33
 namespace f4m_1416dc550 {

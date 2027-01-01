@@ -482,45 +482,6 @@ ShaderState* BSShaderManager_State_ctor(ShaderState* pState)
 }
 }   // namespace f4m_1427d5ef0
 
-// @f4 0x1427d60a0
-// BSShaderManager::State::~State   bsshadermanager.cpp:226
-namespace f4m_1427d60b0 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface1427d60b0_37 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface1427d60b0_22 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void BSShaderManager_State_dtor(uint64_t arg1)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1b8);
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue251 != 0)) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface1427d60b0_22*>(value131)->Invoke();
-        }
-    }
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    if (!(value371 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
-        if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value371);
-            reinterpret_cast<DispatchInterface1427d60b0_37*>(value371)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_1427d60b0
-
 // @f4 0x1427d6120
 // BSShaderManager::SetEmittanceRecurse   bsshadermanager.cpp:731
 namespace f4m_1427d6130 {

@@ -8,8 +8,8 @@ class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) CustomActorPackageData;
-class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingRequest;
+class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingGoal;
 
 #include "bsanimation/animationspeedinformation.h"

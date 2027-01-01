@@ -61,6 +61,12 @@ unsigned int BGSCameraPath::GetChildCount() {
     return 0;
 }
 
+BGSCameraPath *BGSCameraPath::GetChildByIndex(unsigned int aiIndex) {
+    if (pChildPaths)
+        return dynamic_cast<BGSCameraPath *>(pChildPaths->GetFormAt(aiIndex));
+    return 0;
+}
+
 unsigned int BGSCameraPath::GetIndexForChild(BGSCameraPath *apChild) {
     if (pChildPaths)
         return pChildPaths->GetIndexForForm(apChild);

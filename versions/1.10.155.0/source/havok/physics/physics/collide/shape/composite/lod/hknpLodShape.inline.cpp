@@ -4,6 +4,7 @@ class __declspec(dllexport) hknpLodShape;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkfixedinplacearray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/physics/physics/collide/shape/composite/lod/hknplodshape.h"
 #include "havok/source/common/base/container/array/hkarray.h"

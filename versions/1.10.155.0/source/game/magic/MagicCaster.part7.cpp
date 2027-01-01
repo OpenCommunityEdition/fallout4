@@ -65,35 +65,6 @@ bool MagicCaster::TestProjectilePlacement(const EffectItem& effect, const bhkPic
 }
 }   // namespace f4m_140c67c60
 
-// @f4 0x140c67cc0
-// MagicCaster::AdjustActiveEffect   magiccaster.cpp:895
-namespace f4m_140c67cd0 {
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    void Adjust(float afMultiplier, bool abOnlyHostile);
-};
-
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-
-protected:
-    virtual void AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffectStrength, bool abAdjustOnlyHostileEffectiveness);
-};
-
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-// src: PC_PDB_2019 0x140c67cd0
-void MagicCaster::AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffectStrength, bool abAdjustOnlyHostileEffectiveness)
-{
-    if (apActiveEffect) {
-        apActiveEffect->Adjust(afEffectStrength, abAdjustOnlyHostileEffectiveness);
-    }
-}
-}   // namespace f4m_140c67cd0
-
 // @f4 0x140c67ce0
 // MagicCaster::PlayReleaseSound   magiccaster.cpp:2264
 namespace f4m_140c67cf0 {

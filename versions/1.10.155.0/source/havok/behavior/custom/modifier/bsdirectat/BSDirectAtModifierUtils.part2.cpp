@@ -22,34 +22,6 @@ float GetClampedSourceWSCounterActAngle_f(float value, float limit)
 }
 }   // namespace f4m_1420078c0
 
-// @f4 0x1420078e0
-// hkMath::clamp<float,int,float>   hkssemathfuncs.inl:889
-namespace f4m_1420078f0 {
-float hkMath_clamp(float value, int minValue, float maxValue)
-{
-    float minFloat = (float)minValue;
-    if (value < minFloat)
-        return minFloat;
-    if (value > maxValue)
-        return maxValue;
-    return value;
-}
-}   // namespace f4m_1420078f0
-
-// @f4 0x142007900
-// hkMath::clamp<float,float,int>   hkssemathfuncs.inl:889
-namespace f4m_142007910 {
-float hkMath_clamp_2(float x, float mi, int ma)
-{
-    if (x < mi)
-        return mi;
-    float limit = static_cast<float>(ma);
-    if (x > limit)
-        return limit;
-    return x;
-}
-}   // namespace f4m_142007910
-
 // @f4 0x142007e10
 // `anonymous namespace'::WrapForNoYawLimit   bsdirectatmodifierutils.cpp:152
 namespace f4m_142007e20 {

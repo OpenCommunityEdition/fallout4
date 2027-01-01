@@ -52,35 +52,6 @@ BSAlignBoneModifier::BSAlignBoneModifier(AlignMode141f5b420 mode) : target(mode)
 }
 }   // namespace f4m_141f5b420
 
-// @f4 0x141f5b460
-// BSAlignBoneModifier::cloneNode   bsalignbonemodifier.cpp:89
-namespace f4m_141f5b470 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
-
-struct Allocator_141f5b470 {
-    virtual void Unused0();
-    virtual void* BlockAlloc(int size);
-};
-
-struct BSAlignBoneModifier_141f5b470;
-
-void* BSAlignBoneModifier_ctor(void* memory, const BSAlignBoneModifier_141f5b470* source);
-
-// src: RTTI (slot 15 of BSAlignBoneModifier's vtable); the function's name is not known. Clones the modifier: a
-// 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor (null when out of memory).
-void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier_141f5b470* object)
-{
-    char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<Allocator_141f5b470**>(router + 0x58))->BlockAlloc(0xE0);
-    if (memory) {
-        return BSAlignBoneModifier_ctor(memory, object);
-    }
-    return 0;
-}
-}   // namespace f4m_141f5b470
-
 // @f4 0x141f5ba90
 // BSAlignBoneModifier::~BSAlignBoneModifier
 namespace f4m_141f5baa0 {

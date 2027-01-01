@@ -20,6 +20,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::append<hkRefCountedProperties::Entry>(hkArrayBase<hkRefCountedProperties::Entry> const &);
 template void hkArrayUtil::construct<hkRefCountedProperties::Entry>(hkRefCountedProperties::Entry *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkRefCountedProperties::Entry>(hkRefCountedProperties::Entry *, int, hkRefCountedProperties::Entry const *, hkTrait::TraitBool<0>);
@@ -33,6 +41,7 @@ template hkRefPtr<hkReferencedObject>::hkRefPtr(hkReferencedObject *);
 template hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkRefCountedProperties::Entry>::~hkArrayBase();
 template hkRefCountedProperties::Entry & hkArrayBase<hkRefCountedProperties::Entry>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkReferencedObject>, hkReferencedObject *>;
 template void hkArrayBase<hkRefCountedProperties::Entry>::_append(hkMemoryAllocator &, hkRefCountedProperties::Entry const *, int);
 template void hkArrayBase<hkRefCountedProperties::Entry>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkRefCountedProperties::Entry & hkArrayBase<hkRefCountedProperties::Entry>::_expandOne(hkMemoryAllocator &);

@@ -4,6 +4,10 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+BSBoneLODExtraData::BSBoneLODExtraData() {
+    SetName(TagS);
+}
+
 BSBoneLODExtraData::~BSBoneLODExtraData() {}
 
 NiObject *BSBoneLODExtraData::CreateClone(NiCloningProcess &arCloningProcess) {

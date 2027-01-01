@@ -4,6 +4,7 @@
 #include "game/ai/animation/animationstreamsaveloadgame.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -84,6 +85,38 @@ bool AnimationStreamLoadGame::ReadImpl(SubgraphIdentifier &arIdentifier) {
 }
 
 AnimationStreamSaveGame::~AnimationStreamSaveGame() {}
+
+bool AnimationStreamSaveGame::WriteImpl(const unsigned int &aruiInt) {
+    BGSSaveGameBuffer *c = apSaveGameBuffer;
+    c->SaveData(&aruiInt, 4, 0);
+    return true;
+}
+
+bool AnimationStreamSaveGame::WriteImpl(const int &ariInt) {
+    BGSSaveGameBuffer *c = apSaveGameBuffer;
+    c->SaveData(&ariInt, 4, 0);
+    return true;
+}
+
+bool AnimationStreamSaveGame::WriteImpl(const unsigned short &arusInt) {
+    apSaveGameBuffer->SaveData(&arusInt, 2, 0);
+    return true;
+}
+
+bool AnimationStreamSaveGame::WriteImpl(const unsigned char &arByte) {
+    apSaveGameBuffer->SaveData(&arByte, 1, 0);
+    return true;
+}
+
+bool AnimationStreamSaveGame::WriteImpl(const bool &arbBool) {
+    apSaveGameBuffer->SaveData(&arbBool, 1, 0);
+    return true;
+}
+
+bool AnimationStreamSaveGame::WriteImpl(const float &arfFloat) {
+    apSaveGameBuffer->SaveData(&arfFloat, 4, 0);
+    return true;
+}
 
 bool AnimationStreamSaveGame::WriteImpl(const hkVector4f &apString) {
     apSaveGameBuffer->SaveDataEndian(&apString, 16, 4, 0);

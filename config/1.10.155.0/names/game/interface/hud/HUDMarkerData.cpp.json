@@ -74,7 +74,6 @@
 "?GetMajorFrame@HUDMarkerData@f4m_140a38940@@QEBAAEBVBSFixedStringCS@2@XZ": "?GetMajorFrame@HUDMarkerData@@QEBAAEBVBSFixedStringCS@@XZ",
 "?HUDMarkerData_CalculateQuestMarkerDisplayScale@f4m_140a39000@@YAM_J@Z": "?CalculateQuestMarkerDisplayScale@HUDMarkerData@@QEBAMXZ",
 "?HUDMarkerData_GetFlashSymbolNameForMapMarker@f4m_140a38b10@@YAAEBUBSFixedString@1@PEBUMapMarker@1@@Z": "?GetFlashSymbolNameForMapMarker@HUDMarkerData@@QEBAAEBVBSFixedStringCS@@XZ",
-"?HUDMarkerData_IsMatchFor@f4m_140a39150@@YA_NPEBURecord_140a39150@1@0@Z": "?IsMatchFor@HUDMarkerData@@QEBA_NAEBV1@@Z",
 "?HUDMarkerData_ctor@f4m_140a38680@@YAPEAUObject@1@PEAU21@@Z": "??0HUDMarkerData@@QEAA@XZ",
 "?HUDMarkerData_fMarkerFullAlphaDistanceSqr@f4m_142a7a710@@3MA": "?fMarkerFullAlphaDistanceSqr@HUDMarkerData@@2MA",
 "?HUDMarkerData_fMarkerRevealDistSqr@f4m_142a7a730@@3MA": "?fMarkerRevealDistSqr@HUDMarkerData@@2MA",

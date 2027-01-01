@@ -838,27 +838,6 @@ void BSFadeNode_SetMeshLODLevel2Fade(float value, int index)
 }
 }   // namespace f4m_1427d24a0
 
-// @f4 0x1427d2520
-// BSFadeNode::SetMeshLODFadeTime   bsfadenode.cpp:1257
-namespace f4m_1427d2530 {
-extern "C" float DAT_142c4b1f0;
-extern "C" float DAT_1438c4f90;
-extern "C" float BSFadeNode_fMeshLODFadeTime;
-extern "C" float DAT_142c4b194;
-
-extern "C" void BSFadeNode_SetMeshLODFadeTime(float value)
-{
-    float v = value;
-    if (v == DAT_142c4b1f0) {
-        v = DAT_1438c4f90;
-    }
-    BSFadeNode_fMeshLODFadeTime = v;
-    if (!(v > 0.0f)) {
-        BSFadeNode_fMeshLODFadeTime = DAT_142c4b194;
-    }
-}
-}   // namespace f4m_1427d2530
-
 // @f4 0x1427d2700
 // BSFadeNode::ComputeFadeAmount   bsfadenode.cpp:1295
 namespace f4m_1427d2710 {

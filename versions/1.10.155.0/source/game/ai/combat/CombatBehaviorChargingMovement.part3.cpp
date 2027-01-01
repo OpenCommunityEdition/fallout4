@@ -1991,24 +1991,6 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSea
 }
 }   // namespace f4m_140869bb0
 
-// @f4 0x14086c000
-// CombatTargetLocationAngle::CheckAngle   combattargetmap.h:41
-namespace f4m_14086c010 {
-float GetAngleDelta_f(float value);  // the measured offset
-
-// src: reasoned name. A value and its allowed range.
-struct ToleranceCheck {
-    float value;  // 00
-    float range;  // 04
-};
-
-// src: reasoned name. Whether the measured offset is within half the range.
-bool CombatTargetLocationAngle_CheckAngle(const ToleranceCheck* check)
-{
-    return check->range * 0.5f > fabsf(GetAngleDelta_f(check->value));
-}
-}   // namespace f4m_14086c010
-
 // @f4 0x14086d6d0
 // CombatNavmeshSearchT<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge> >::CreateNode   combatpathbuilder.inl:503
 namespace f4m_14086d6e0 {

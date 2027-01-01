@@ -1,7 +1,9 @@
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/transitioneffect/generator/hkbgeneratortransitioneffect.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -29,6 +31,10 @@ bool hkbGeneratorTransitionEffect::isDone() {
 
 hkbGenerator *hkbGeneratorTransitionEffect::getTransitionGenerator() const {
     return m_transitionGenerator;
+}
+
+hkbNode *hkbGeneratorTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbGeneratorTransitionEffect(*this);
 }
 
 float hkbGeneratorTransitionEffect::getFromGeneratorBlendOutTime() {

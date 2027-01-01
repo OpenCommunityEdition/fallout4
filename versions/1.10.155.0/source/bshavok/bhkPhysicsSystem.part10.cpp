@@ -81,28 +81,6 @@ void bhkPhysicsSystem_LoadBinary(bhkPhysicsSystem* apThis, NiStream& arStream)
 }
 }   // namespace f4m_141d83730
 
-// @f4 0x141d837d0
-// bhkPhysicsSystem::SaveBinary   bhkphysicssystem.cpp:338
-namespace f4m_141d837e0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-unsigned __int64 hknpPhysicsSystemData_staticClass();
-void bhkStream_SaveBinary(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void bhkPhysicsSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 v0 = apThis->u10;
-	unsigned __int64 r0 = hknpPhysicsSystemData_staticClass();
-	bhkStream_SaveBinary(auiArg1, v0, r0);
-}
-}   // namespace f4m_141d837e0
-
 // @f4 0x141d83b50
 // bhkPhysicsSystem::bhkPhysicsSystem   bhkphysicssystem.cpp:202
 namespace f4m_141d83b60 {
@@ -253,15 +231,6 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* body)
     return owner && owner->shape == body->shape;
 }
 }   // namespace f4m_141d83ce0
-
-// @f4 0x141d83cf0
-// bhkPhysicsSystem::IsSameInstance   bhkphysicssystem.cpp:655
-namespace f4m_141d83d00 {
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const uint64_t* fields, uint64_t expected) {
-    return fields[3] == expected;
-}
-}   // namespace f4m_141d83d00
 
 // @f4 0x141d83d00
 // bhkPhysicsSystem::GetBodyId   bhkphysicssystem.cpp:455
@@ -491,143 +460,6 @@ bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 }
 }   // namespace f4m_141d83e90
 
-// @f4 0x141d83fa0
-// bhkPhysicsSystem::GetBodyCinfo   bhkphysicssystem.cpp:428
-namespace f4m_141d83fb0 {
-struct Inner
-{
-    uint8_t pad0[0x40];
-    uint8_t* items;
-};
-
-struct Outer
-{
-    uint8_t pad0[0x10];
-    Inner* inner;
-    uint8_t* bhkPhysicsSystem_GetBodyCinfo(int32_t index);
-};
-
-uint8_t* Outer::bhkPhysicsSystem_GetBodyCinfo(int32_t index)
-{
-    Inner* inner = this->inner;
-    return inner->items + (int64_t)index * 3 * 32;
-}
-}   // namespace f4m_141d83fb0
-
-// @f4 0x141d83fc0
-// bhkPhysicsSystem::GetMotionCinfo   bhkphysicssystem.cpp:437
-namespace f4m_141d83fd0 {
-struct Item_141d83fd0 {
-    char bytes[0x70];
-};
-
-// Returns the address of 0x70-byte item `index` of the table at +0x30 of the object's owner (+0x10).
-Item_141d83fd0* bhkPhysicsSystem_GetMotionCinfo(const char* object, int index)
-{
-    const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
-    return *reinterpret_cast<Item_141d83fd0* const*>(owner + 0x30) + index;
-}
-}   // namespace f4m_141d83fd0
-
-// @f4 0x141d83fe0
-// bhkPhysicsSystem::GetMaterialCinfo   bhkphysicssystem.cpp:446
-namespace f4m_141d83ff0 {
-struct Element_141d83ff0
-{
-    char data[0x50];
-};
-
-struct Block_141d83ff0
-{
-    char pad00[0x10];
-    Element_141d83ff0* elements;    // 0x10
-};
-
-struct Owner_141d83ff0
-{
-    char pad00[0x10];
-    Block_141d83ff0* block;         // 0x10
-
-    Element_141d83ff0* bhkPhysicsSystem_GetMaterialCinfo(int index);
-};
-
-Element_141d83ff0* Owner_141d83ff0::bhkPhysicsSystem_GetMaterialCinfo(int index)
-{
-    return &block->elements[index];
-}
-}   // namespace f4m_141d83ff0
-
-// @f4 0x141d84000
-// bhkPhysicsSystem::GetConstraintCinfo   bhkphysicssystem.cpp:615
-namespace f4m_141d84010 {
-struct Item_141d84010 {
-    char bytes[0x18];
-};
-
-// Returns the address of 0x18-byte item `index` of the table at +0x50 of the object's owner (+0x10).
-Item_141d84010* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int index)
-{
-    const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
-    return *reinterpret_cast<Item_141d84010* const*>(owner + 0x50) + index;
-}
-}   // namespace f4m_141d84010
-
-// @f4 0x141d84020
-// bhkPhysicsSystem::GetNumBodies   bhkphysicssystem.cpp:594
-namespace f4m_141d84030 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-int bhkPhysicsSystem_GetNumBodies(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x48) : 0; }
-}   // namespace f4m_141d84030
-
-// @f4 0x141d84040
-// bhkPhysicsSystem::GetNumConstraintCinfo   bhkphysicssystem.cpp:600
-namespace f4m_141d84050 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-int bhkPhysicsSystem_GetNumConstraintCinfo(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x58) : 0; }
-}   // namespace f4m_141d84050
-
-// @f4 0x141d84060
-// bhkPhysicsSystem::GetNumMotionCinfo   bhkphysicssystem.cpp:608
-namespace f4m_141d84070 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-int bhkPhysicsSystem_GetNumMotionCinfo(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x38) : 0; }
-}   // namespace f4m_141d84070
-
-// @f4 0x141d84ee0
-// bhkPhysicsSystem::AccessSystemData   bhkphysicssystem.cpp:650
-namespace f4m_141d84ef0 {
-// mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
-
-void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
-{
-    return *(void**)((char*)self + 0x10);
-}
-}   // namespace f4m_141d84ef0
-
-// @f4 0x141d84ef0
-// bhkPhysicsSystem::CreateInstanceImpl   bhkphysicssystem.cpp:208
-namespace f4m_141d84f00 {
-struct Obj {
-    char m_pad_0[0x10];
-    void* m_v;
-};
-
-extern "C" void bhkWorld_CreatePhysicsSystemInstance(unsigned __int64, void*);
-void bhkPhysicsSystem_CreateInstanceImpl(Obj* self, unsigned __int64 a) { bhkWorld_CreatePhysicsSystemInstance(a, self->m_v); }
-}   // namespace f4m_141d84f00
-
 // @f4 0x141d84f10
 // bhkRagdollSystem::LoadBinary   bhkphysicssystem.cpp:663
 namespace f4m_141d84f20 {
@@ -692,28 +524,6 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
     m_pkSystemData = fresh;
 }
 }   // namespace f4m_141d84f20
-
-// @f4 0x141d84fc0
-// bhkRagdollSystem::SaveBinary   bhkphysicssystem.cpp:672
-namespace f4m_141d84fd0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-unsigned __int64 hknpRagdollData_staticClass();
-void bhkStream_SaveBinary(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void bhkRagdollSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 v0 = apThis->u10;
-	unsigned __int64 r0 = hknpRagdollData_staticClass();
-	bhkStream_SaveBinary(auiArg1, v0, r0);
-}
-}   // namespace f4m_141d84fd0
 
 // @f4 0x141d85010
 // bhkRagdollSystem::CreateObject   bhkphysicssystem.cpp:679

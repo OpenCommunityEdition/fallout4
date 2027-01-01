@@ -74,224 +74,6 @@ unsigned char TESObjectREFR_PopulateGraphProjectsToLoad(Object* apThis, unsigned
 }
 }   // namespace f4m_140430510
 
-// @f4 0x140430570
-// TESObjectREFR::SetupAnimationUpdateDataForReference   tesobjectrefr_animation.cpp:1009
-namespace f4m_140430580 {
-struct Arg1;
-class Object;
-
-struct Arg1
-{
-	char pad00[0x1a];
-	unsigned char u1a;
-};
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
-	virtual void V76();
-	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
-	virtual void V112();
-	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
-	virtual void V139();
-	virtual void V140();
-	virtual void V141();
-	virtual void V142();
-	virtual void V143();
-	virtual void V144();
-	virtual void V145();
-	virtual void V146();
-	virtual void V147();
-	virtual void V148();
-	virtual void V149();
-	virtual void V150();
-	virtual void V151();
-	virtual void V152();
-	virtual void V153();
-	virtual void V154();
-	virtual void V155(Arg1*);
-};
-
-unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
-
-Arg1* TESObjectREFR_SetupAnimationUpdateDataForReference(Object* apThis, Arg1* apArg1)
-{
-	unsigned char r0 = TESObjectREFR_GetHasMandatoryAnimUpdate();
-	apArg1->u1a = (unsigned char)r0;
-	apThis->V155(apArg1);
-	return apArg1;
-}
-}   // namespace f4m_140430580
-
-// @f4 0x1404305b0
-// TESObjectREFR::ProcessEvent   tesobjectrefr_animation.cpp:813
-namespace f4m_1404305c0 {
-// The part of the sub-object's vtable this function uses.  src: reasoned name
-struct SubObject;
-
-struct SubObjectVtable
-{
-    void* m_pUnused[0x10 / 8];
-    void (*m_pRelease)(SubObject* aSelf);
-};
-
-// The sub-object the call is made on.  src: reasoned name
-struct SubObject
-{
-    SubObjectVtable* m_pVtable;  // +0x00
-};
-
-// The holder of the sub-object.  src: reasoned name
-struct SubHolder
-{
-    char pad0[0x18];
-    SubObject m_sub;  // +0x18
-};
-
-// Releases the sub-object.  src: reasoned name
-int TESObjectREFR_ProcessEvent(SubHolder* self)
-{
-    self->m_sub.m_pVtable->m_pRelease(&self->m_sub);
-    return 0;
-}
-}   // namespace f4m_1404305c0
-
 // @f4 0x1404305d0
 // TESObjectREFR::ProcessEvent   tesobjectrefr_animation.cpp:822
 namespace f4m_1404305e0 {
@@ -445,37 +227,6 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent &ar
   return BSEventNotifyControl_Continue;
 }
 }   // namespace f4m_1404305e0
-
-// @f4 0x1404307d0
-// TESObjectREFR::GetBehaviorRootNameOverrides   tesobjectrefr_animation.cpp:962
-namespace f4m_1404307e0 {
-class TESObjectREFR;
-
-bool TESObjectREFR_GetBehaviorRootNameOverrides(const TESObjectREFR*)
-{
-    return false;
-}
-}   // namespace f4m_1404307e0
-
-// @f4 0x1404307e0
-// TESObjectREFR::GetBehaviorRootNameReplacement   tesobjectrefr_animation.cpp:969
-namespace f4m_1404307f0 {
-class TESObjectREFR;
-
-bool TESObjectREFR_GetBehaviorRootNameReplacement(const TESObjectREFR*)
-{
-    return false;
-}
-}   // namespace f4m_1404307f0
-
-// @f4 0x140430ac0
-// TESObjectREFR::OnHeadInitialized   tesobjectrefr_animation.cpp:89
-namespace f4m_140430ad0 {
-// Does nothing (an empty override or callback).
-void TESObjectREFR_OnHeadInitialized()
-{
-}
-}   // namespace f4m_140430ad0
 
 // @f4 0x140430ad0
 // TESObjectREFR::InitAnimation   tesobjectrefr_animation.cpp:95
@@ -1021,102 +772,6 @@ void TESObjectREFR::TESObjectREFR_ModifyInitialAnimationStateImpl()
 }
 }   // namespace f4m_140431300
 
-// @f4 0x1404313a0
-// TESObjectREFR::SetAnimationGraphManagerImpl   tesobjectrefr_animation.cpp:709
-namespace f4m_1404313b0 {
-struct AnimationGraphManager;
-struct ExtraAnimGraphManager;
-struct ExtraData;
-
-struct GraphManagerPointer
-{
-    AnimationGraphManager* manager;
-};
-
-struct WriteLock
-{
-    uint32_t owner;
-    uint32_t depth;
-};
-
-struct ExtraDataList
-{
-    uint64_t listState;
-    struct Records
-    {
-        ExtraData* head;
-        ExtraData** tailLink;
-        uint8_t* typePresence;
-    } records;
-    WriteLock lock;
-};
-
-struct AnimationGraphHolder
-{
-    void* vtable;
-    uintptr_t referenceData08;
-    uintptr_t referenceData10;
-    uintptr_t referenceData18;
-    uintptr_t referenceData20;
-    uintptr_t referenceData28;
-    uintptr_t referenceData30;
-    uintptr_t referenceData38;
-    uintptr_t referenceData40;
-    uintptr_t referenceData48;
-    uintptr_t referenceData50;
-    uintptr_t referenceData58;
-    uintptr_t referenceData60;
-    uintptr_t referenceData68;
-    uintptr_t referenceData70;
-    uintptr_t referenceData78;
-    uintptr_t referenceData80;
-    uintptr_t referenceData88;
-    uintptr_t referenceData90;
-    uintptr_t referenceData98;
-    uintptr_t referenceDataA0;
-    uintptr_t referenceDataA8;
-    uintptr_t referenceDataB0;
-    ExtraDataList* extraData;
-};
-
-void BSReadWriteLock_LockForWrite(WriteLock* lock);
-void BSReadWriteLock_UnlockWrite(WriteLock* lock);
-bool BaseExtraList_RemoveExtra(ExtraDataList::Records* records, uint8_t type);
-ExtraAnimGraphManager* ExtraDataList_SetAnimationGraphManager(ExtraDataList* extras, const GraphManagerPointer& manager);
-
-struct ExtraDataWriteAccess
-{
-    WriteLock* lock;
-
-    void Enter(WriteLock& target)
-    {
-        lock = &target;
-        BSReadWriteLock_LockForWrite(lock);
-    }
-
-    void Leave()
-    {
-        if (lock)
-            BSReadWriteLock_UnlockWrite(lock);
-    }
-};
-
-bool TESObjectREFR_SetAnimationGraphManagerImpl(AnimationGraphHolder* holder, const GraphManagerPointer& manager)
-{
-    if (!manager.manager)
-    {
-        ExtraDataList* extras = holder->extraData;
-        ExtraDataWriteAccess access;
-        access.Enter(extras->lock);
-        BaseExtraList_RemoveExtra(&extras->records, 0x10);
-        access.Leave();
-        return true;
-    }
-
-    return ExtraDataList_SetAnimationGraphManager(holder->extraData, manager) != 0;
-}
-}   // namespace f4m_1404313b0
-
 // @f4 0x140431410
 // TESObjectREFR::GetAnimationGraphManagerImpl   tesobjectrefr_animation.cpp:684
 namespace f4m_140431420 {
@@ -1172,24 +827,6 @@ bool Object::TESObjectREFR_SetupAnimEventSinks(SmartPtr* apArg2)
     return Setup(this, apArg2);
 }
 }   // namespace f4m_140431450
-
-// @f4 0x1404314d0
-// TESObjectREFR::DoFailedToLoadGraph   tesobjectrefr_animation.cpp:1002
-namespace f4m_1404314e0 {
-// Does nothing (an empty override or callback).
-void TESObjectREFR_DoFailedToLoadGraph()
-{
-}
-}   // namespace f4m_1404314e0
-
-// @f4 0x1404314e0
-// TESObjectREFR::ModifyAnimationUpdateData   tesobjectrefr_animation.cpp:886
-namespace f4m_1404314f0 {
-// Does nothing (an empty override or callback).
-void TESObjectREFR_ModifyAnimationUpdateData()
-{
-}
-}   // namespace f4m_1404314f0
 
 // @f4 0x1404314f0
 // TESObjectREFR::ShouldSaveAnimationOnUnloading   tesobjectrefr_animation.cpp:937
@@ -1261,17 +898,6 @@ uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t argument1)
 
 }
 }   // namespace f4m_140431550
-
-// @f4 0x1404315b0
-// TESObjectREFR::ShouldPerformRevert   tesobjectrefr_animation.cpp:955
-namespace f4m_1404315c0 {
-class TESObjectREFR;
-
-bool TESObjectREFR_ShouldPerformRevert(const TESObjectREFR*)
-{
-    return true;
-}
-}   // namespace f4m_1404315c0
 
 // @f4 0x1404315c0
 // TESObjectREFR::GetAnimationGraphPath   tesobjectrefr_animation.cpp:796
@@ -1515,79 +1141,6 @@ void Actor::TESObjectREFR_UpdateAnimation()
     return dispatch->ScaledValueHandler()(this, value * scale);
 }
 }   // namespace f4m_140431890
-
-// @f4 0x140431b50
-// BGSBehaviorRootData::BGSBehaviorRootData   tesobjectrefr_animation.cpp:1016
-namespace f4m_140431b60 {
-// Initialises a fixed string to the empty string.  src: traced callee
-extern "C" void BSFixedString_ctor(void* pString);
-// Initialises a smart pointer to null.  src: traced callee
-extern "C" void SubgraphIdentifier_ctor(void* pPointer);
-
-// The object with two fixed strings, a pointer and a flag.  src: reasoned name
-struct Object {
-    uint8_t m_kField00[0x08];   // +0x00
-    uint8_t m_kField08[0x08];   // +0x08
-    uint8_t m_kField10[0x08];   // +0x10
-    uint8_t m_ucField18;        // +0x18
-};
-
-// Constructs the object's members.  src: reasoned name
-Object* BGSBehaviorRootData_ctor(Object* self)
-{
-    BSFixedString_ctor(self->m_kField00);
-    BSFixedString_ctor(self->m_kField08);
-    SubgraphIdentifier_ctor(self->m_kField10);
-
-    self->m_ucField18 = 0;
-
-    return self;
-}
-}   // namespace f4m_140431b60
-
-// @f4 0x140431b90
-// BGSBehaviorRootData::BGSBehaviorRootData   tesobjectrefr_animation.cpp:1021
-namespace f4m_140431ba0 {
-extern "C" void BSFixedString_ctor_2(void* dst, void* src);
-
-struct Cls_140431ba0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-extern "C" Cls_140431ba0* BGSBehaviorRootData_ctor_2(Cls_140431ba0* self, Cls_140431ba0* src)
-{
-    BSFixedString_ctor_2(self, src);
-    BSFixedString_ctor_2(&self->unk08, &src->unk08);
-    self->unk10 = src->unk10;
-    self->unk18 = src->unk18;
-    return self;
-}
-}   // namespace f4m_140431ba0
-
-// @f4 0x140431be0
-// BGSBehaviorRootData::BGSBehaviorRootData   tesobjectrefr_animation.cpp:1029
-namespace f4m_140431bf0 {
-extern "C" void BSFixedString_ctor_2(void* self, void* src);
-
-struct Cls_140431bf0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-extern "C" Cls_140431bf0* BGSBehaviorRootData_ctor_3(Cls_140431bf0* self, void* a2, void* a3, uint64_t* a4, uint8_t a5)
-{
-    BSFixedString_ctor_2(self, a2);
-    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, a3);
-    self->unk10 = *a4;
-    self->unk18 = a5;
-    return self;
-}
-}   // namespace f4m_140431bf0
 
 // @f4 0x140431c80
 // <lambda_12e39f4b8650320813cd3f74668cb5c4>::operator()   tesobjectrefr_animation.cpp:207
@@ -2457,19 +2010,6 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
 }
 }   // namespace f4m_140433ed0
 
-// @f4 0x1429ce0c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429ce0d0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429ce0d0
-
 // @f4 0x1429ce0d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429ce0e0 {
@@ -2495,16 +2035,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_1429ce0f0
-
-// @f4 0x142b6a3c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b6a3d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b6a3d0
 
 // @f4 0x142b6a3d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

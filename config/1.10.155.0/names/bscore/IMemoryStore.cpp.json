@@ -1,16 +1,12 @@
 {
 "2": {
-"??_7IMemoryStoreBase@f4m_141b1dfe0@@6B@": "??_7IMemoryStoreBase@@6B@",
 "??_7IMemoryStoreBase@f4m_141b1e010@@6B@": "??_7IMemoryStoreBase@@6B@",
 "??_7IMemoryStoreBase@f4m_141b1e060@@6B@": "??_7IMemoryStoreBase@@6B@",
-"?DAT_142e0b458@f4m_141b1dfc0@@3QBDB": "??_7IMemoryStore@@6B@",
 "?DAT_1438cc980@f4m_141b1e010@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141b1e060@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b1e010@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141b1e060@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?IMemoryStore_ctor@f4m_141b1dfc0@@YAPEAUDispatchObject141b1dfc0@1@PEAU21@@Z": "??0IMemoryStore@@QEAA@XZ",
-"?IMemoryStore_dtor@IMemoryStoreBase@f4m_141b1dfe0@@QEAAXXZ": "??1IMemoryStore@@UEAA@XZ",
 "?MemoryManager_UpdateInitState@f4m_141b1e010@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141b1e060@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_141b1e010@@YAPEAXPEAVIMemoryStore@1@I@Z": "??_EIMemoryStore@@UEAAPEAXI@Z",

@@ -9,25 +9,6 @@
 #include <new>
 #include "BSSpinLock.h"
 
-// @f4 0x1401cc580
-// BSMagicShaderParticles::BSMagicShaderParticles   bsmagicshaderparticles.cpp:124
-namespace f4m_1401cc590 {
-struct BlockLinks {
-    void* previous;
-    void* next;
-    uint32_t flags;
-    uint32_t pad;
-    void* tail;
-};
-BlockLinks* BSMagicShaderParticles_ctor(BlockLinks* self) {
-    memset(&self->previous, 0, 8);
-    self->next = 0;
-    self->tail = 0;
-    self->flags = 0x1000000;
-    return self;
-}
-}   // namespace f4m_1401cc590
-
 // @f4 0x1401cc640
 // BSMagicShaderParticles::Load   bsmagicshaderparticles.cpp:135
 namespace f4m_1401cc650 {

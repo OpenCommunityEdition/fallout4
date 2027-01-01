@@ -3,97 +3,6 @@
 #include <emmintrin.h>
 #include <string.h>
 
-// @f4 0x140243370
-// BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPo   bstscattertable.h:301
-namespace f4m_140243380 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
-struct HashTable {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    TableEntry* sentinel;
-
-    TableEntry* BSTScatterTableKernel_GetAt_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            uint64_t k = key;
-            do {
-                if (entry->key == k) {
-                    res = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return res;
-}
-}   // namespace f4m_140243380
-
-// @f4 0x1402434d0
-// BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPoli   bstscattertable.h:1133
-namespace f4m_1402434e0 {
-void BSCRC32_GenerateCRC_2(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
-    uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
-    uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_2(HashTable *table, const void **key, uint64_t *out)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
-    if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry)
-                    break;
-            } while (entry != table->end);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *out = found->value;
-
-    return result;
-}
-}   // namespace f4m_1402434e0
-
 // @f4 0x140243570
 // BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection,PowerUtils::GridConnection,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>,BSTScatterTableHeapAll   bstscattertable.h:1133
 namespace f4m_140243580 {
@@ -149,26 +58,6 @@ bool BSTScatterTableBase_GetAtImpl_3(PairTable_140243580 *table, PairKey_1402435
     return result;
 }
 }   // namespace f4m_140243580
-
-// @f4 0x140243770
-// TESObjectREFR::GetCount   tesobjectrefr.h:1917
-namespace f4m_140243780 {
-int16_t ExtraDataList_GetCount(void* object);
-
-// Reasoned: ExtraDataList_GetCount of the object at 0x100, widened.
-struct FUN_140243780_Owner
-{
-    int32_t TESObjectREFR_GetCount() const;
-
-    uint8_t unk000[0x100];
-    void*   object; // 0x100
-};
-
-int32_t FUN_140243780_Owner::TESObjectREFR_GetCount() const
-{
-    return ExtraDataList_GetCount(object);
-}
-}   // namespace f4m_140243780
 
 // @f4 0x1402437f0
 // BSTSetBase<BSTSetTraits<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
@@ -391,81 +280,6 @@ template bool BSTSetBase<BSTSetTraits<PowerUtils::GridConnection, BSTScatterTabl
     const PowerUtils::GridConnection& arElem) const;
 }   // namespace f4m_140243800
 
-// @f4 0x140243900
-// BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPo   bstscattertable.h:236
-namespace f4m_140243910 {
-// BSTScatterTableEntry<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*,float,uint>,BSTArrayHeapAllocator>*>: one slot of the hash table.
-struct TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry {
-    void* key;
-    void* value;
-    TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* next;
-};
-
-// BSTScatterTableKernel for keys TESObjectREFR* and values BSTArray<BSTTuple3<TESObjectREFR*,float,uint>,BSTArrayHeapAllocator>*: the counts of a hash table.
-struct TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_2(TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_2(TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* entries)
-{
-    TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace f4m_140243910
-
-// @f4 0x140243960
-// BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection,PowerUtils::GridConnection,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>,BSTScatterTableHeapA   bstscattertable.h:236
-namespace f4m_140243970 {
-struct HashEntry_140243970
-{
-    uint64_t value;     // 00
-    HashEntry_140243970* next;    // 08
-};
-
-struct HashTable_140243970
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry_140243970* BSTScatterTableKernel_GetNewEntry_3(HashTable_140243970* table, HashEntry_140243970* entries)
-{
-    HashEntry_140243970* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry_140243970* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
-            }
-        } while (result == 0);
-        --table->freeCount;
-    }
-    return result;
-}
-}   // namespace f4m_140243970
-
 // @f4 0x1402439b0
 // bhkCollisionFilter::GetNewSystemGroup   bhkcollisionfilter.h:289
 namespace f4m_1402439c0 {
@@ -486,39 +300,6 @@ unsigned __int64 AdvanceIdentifier(Counter_1402439c0* counter)
     return next;
 }
 }   // namespace f4m_1402439c0
-
-// @f4 0x140243a00
-// BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPo   bstscattertable.h:171
-namespace f4m_140243a10 {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node140cd2190 {
-    char pad[0x10];
-    void* field10;
-};
-
-Node140cd2190* BSTScatterTableKernel_GetOccupied_2(Node140cd2190* cur, Node140cd2190* end)
-{
-    auto keepGoing = [](Node140cd2190* c, Node140cd2190* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node140cd2190*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace f4m_140243a10
-
-// @f4 0x140243a40
-// TESObjectREFR::GetRelevantWaterType   tesobjectrefr.h:2050
-namespace f4m_140243a50 {
-struct Obj {
-    char m_pad_0x0[0xf0];
-    char* m_value;
-};
-
-void* TESObjectREFR_GetRelevantWaterType(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x10) : 0; }
-}   // namespace f4m_140243a50
 
 // @f4 0x140243a70
 // HK2NI   bhkconvert.h:237
@@ -762,27 +543,3 @@ void KeyTree::BSTBTreePolicy_HandleUnderflow(KeyTreeNode *parent, KeyTreeNode *n
     }
 }
 }   // namespace f4m_140243b90
-
-// @f4 0x140243fb0
-// BGSTypedKeywordValueArray<9>::HasKeyword   bgskeyword.h:414
-namespace f4m_140243fc0 {
-class TESForm;
-TESForm* BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint16_t id);
-
-struct IdList {
-    uint16_t* ids;
-    uint32_t count;
-};
-
-// True when one of the ids resolves (as kind 9) to form.
-bool BGSTypedKeywordValueArray_HasKeyword(IdList* list, TESForm* form) {
-    int32_t found = -1;
-    for (uint32_t i = 0; i < list->count; ++i) {
-        if (BGSKeyword_GetTypedKeywordByIndex(9, list->ids[i]) == form) {
-            found = i;
-            i = list->count;
-        }
-    }
-    return found != -1;
-}
-}   // namespace f4m_140243fc0

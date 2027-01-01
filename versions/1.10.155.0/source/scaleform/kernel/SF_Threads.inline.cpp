@@ -18,6 +18,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1>>::Array(Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1>> const &);
 template Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1>>::Array();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::ArrayBase(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>> const &);
@@ -41,7 +49,7 @@ template void * Scaleform::NewOverrideBase<2>::operator new(unsigned __int64);
 template void Scaleform::NewOverrideBase<2>::operator delete(void *);
 template struct Emit<bool (Scaleform::Waitable::HandlerStruct::*)(const Scaleform::Waitable::HandlerStruct &), &Scaleform::Waitable::HandlerStruct::operator==>;
 template Scaleform::Waitable::HandlerStruct & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Waitable::HandlerArray>::operator Scaleform::Waitable::HandlerArray *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Waitable::HandlerArray>, Scaleform::Waitable::HandlerArray *>;
 template Scaleform::Waitable::HandlerArray * Scaleform::Ptr<Scaleform::Waitable::HandlerArray>::operator->() const;
 template long Scaleform::AtomicInt<long>::operator++(int);
 template struct Emit<void (Scaleform::Waitable::HandlerArray::*)(), &Scaleform::Waitable::HandlerArray::AddRef>;

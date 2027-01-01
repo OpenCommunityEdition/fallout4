@@ -3,31 +3,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141f5c0b0
-// hkMemoryMeshShape::hkMemoryMeshShape   hkmemorymeshshape.cpp:87
-namespace f4m_141f5c0c0 {
-struct Member40
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x38];
-	Member40 k40;
-};
-extern void* DAT_142ea3bb8[];
-void hkStringPtr_ctor(void* apThis);
-
-Object* hkMemoryMeshShape_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142ea3bb8;
-	hkStringPtr_ctor(&apThis->k40);
-	return apThis;
-}
-}   // namespace f4m_141f5c0c0
-
 // @f4 0x141f5c3d0
 // hkMemoryMeshShape::unlockSection   hkmemorymeshshape.cpp:130
 namespace f4m_141f5c3e0 {
@@ -119,73 +94,3 @@ void hkMemoryMeshShape_unlockSection(Object2* apArg1, Object* apArg2)
     value3->m8 = value4;
 }
 }   // namespace f4m_141f5c3e0
-
-// @f4 0x141f5c950
-// hkMemoryMeshShape::`scalar deleting destructor'
-namespace f4m_141f5c960 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkMemoryMeshShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f5c960(hkObj* self, uint32_t flags) {
-    hkMemoryMeshShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x48 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f5c960
-
-// @f4 0x141f5ccb0
-// hkMemoryMeshShape::getClassType   hkmemorymeshshape.h:96
-namespace f4m_141f5ccc0 {
-extern unsigned char hkMemoryMeshShapeClass[];
-
-void* hkMemoryMeshShape_getClassType()
-{
-    return hkMemoryMeshShapeClass;
-}
-}   // namespace f4m_141f5ccc0
-
-// @f4 0x141f5ccc0
-// hkMemoryMeshShape::getName   hkmemorymeshshape.h:98
-namespace f4m_141f5ccd0 {
-// src: RTTI (vtable of hkMemoryMeshShape, virtual function slot 7)
-
-// The memory-backed mesh shape is not part of the shared headers, so only what this accessor
-// touches is declared here.
-
-class hkMemoryMeshShape
-{
-public:
-    void* getMesh() const;
-
-    unsigned char m_unk000[0x40];  // 0x00
-    void* m_mesh;                  // 0x40: mesh pointer tagged with a user flag in bit 0
-};
-
-void* hkMemoryMeshShape::getMesh() const
-{
-    return (void*)((uintptr_t)m_mesh & ~(uintptr_t)1);
-}
-}   // namespace f4m_141f5ccd0

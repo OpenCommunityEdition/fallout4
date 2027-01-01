@@ -125,28 +125,6 @@ Object_141c6e360* NiPSysDragFieldModifier_CreateObject()
 }
 }   // namespace f4m_141c6e360
 
-// @f4 0x141c6e420
-// NiPSysDragFieldModifier::NiPSysDragFieldModifier   nipsysdragfieldmodifier.cpp:30
-namespace f4m_141c6e430 {
-uint64_t NiPSysFieldModifier_ctor_2(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
-
-extern unsigned char DAT_142e291a8[];
-
-uint64_t NiPSysDragFieldModifier_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, float arg7, uint64_t arg8, uint64_t arg9)
-{
-    NiPSysFieldModifier_ctor_2(arg5, arg2, arg3, arg4, arg5, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg6))), arg7);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e291a8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg8)));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg9);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg9 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg9 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x5c) = value8;
-    return arg1;
-}
-}   // namespace f4m_141c6e430
-
 // @f4 0x141c6e950
 // NiPSysDragFieldModifier::ProcessClone   nipsysdragfieldmodifier.cpp:231
 namespace f4m_141c6e960 {

@@ -30,6 +30,4 @@ template void hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::_clearAndDe
 template void hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::clear();
 template void hkArray<hkbAnimationBindingWithTriggers::Trigger, hkContainerHeapAllocator>::clearAndDeallocate();
 
-#ifdef BETAVERSION
 template int hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::getCapacity() const;
-#endif

@@ -26,11 +26,21 @@ class __declspec(dllexport) PipboyRadioController;
 #include "game/interface/pipboyradiocontroller.h"
 #include "game/interface/pipboyvalue.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template PipboyPrimitiveValue<float> * BSBetaDyncast<PipboyPrimitiveValue<float> *, PipboyValue *>(PipboyValue *);
 template PipboyPrimitiveValue<bool> * BSBetaDyncast<PipboyPrimitiveValue<bool> *, PipboyValue *>(PipboyValue *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyValue *>(BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, PipboyValue *&) const;
 template PipboyPrimitiveValue<float> const * PipboyObject::GetPrimitiveMember<float>(BSFixedString const &) const;
 template PipboyPrimitiveValue<bool> const * PipboyObject::GetPrimitiveMember<bool>(BSFixedString const &) const;
+template struct EmitConversion<PipboyPrimitiveValue<float>, float>;
+template struct EmitConversion<PipboyPrimitiveValue<bool>, bool>;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, PipboyValue *, BSTDefaultScatterTable<BSFixedString, PipboyValue *>>>::GetAt(BSFixedString const &, PipboyValue *&) const;
 template BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, PipboyValue *&) const;

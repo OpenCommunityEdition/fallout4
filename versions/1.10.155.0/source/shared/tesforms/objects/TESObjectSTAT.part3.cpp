@@ -591,26 +591,6 @@ void LinkedForm::TESObjectSTAT_InitItemImpl() {
 }
 }   // namespace f4m_140346830
 
-// @f4 0x1403468b0
-// TESObjectSTAT::ClearData   tesobjectstat.cpp:168
-namespace f4m_1403468c0 {
-// Does nothing (an empty override or callback).
-void TESObjectSTAT_ClearData()
-{
-}
-}   // namespace f4m_1403468c0
-
-// @f4 0x1403468c0
-// TESObjectSTAT::SetIsSkyObject   tesobjectstat.cpp:176
-namespace f4m_1403468d0 {
-void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
-
-void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char auiArg1)
-{
-	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)auiArg1);
-}
-}   // namespace f4m_1403468d0
-
 // @f4 0x1403468e0
 // TESObjectSTAT::QIsSkyObject   tesobjectstat.cpp:186
 namespace f4m_1403468f0 {
@@ -626,38 +606,6 @@ bool TESObjectSTAT_QIsSkyObject(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_1403468f0
-
-// @f4 0x1403468f0
-// TESObjectSTAT::Clone3D   tesobjectstat.cpp:210
-namespace f4m_140346900 {
-extern "C" void TESBoundObject_Clone3D(void* self);
-
-struct Cls_140346900 {
-    uint8_t unk00[0xdc];
-    uint32_t f0dc;
-    uint32_t f0e0;
-};
-
-extern "C" void TESObjectSTAT_Clone3D(Cls_140346900* self, void* a2, void** a3)
-{
-    TESBoundObject_Clone3D(self);
-    void* p = *a3;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        typedef void* (__fastcall *Fn30)(void*);
-        void* r = reinterpret_cast<Fn30>(vt[6])(p);
-        if (r != nullptr) {
-            void** vt2 = *reinterpret_cast<void***>(r);
-            typedef void* (__fastcall *Fn220)(void*);
-            void* r2 = reinterpret_cast<Fn220>(vt2[0x44])(r);
-            if (r2 != nullptr) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->f0dc;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->f0e0;
-            }
-        }
-    }
-}
-}   // namespace f4m_140346900
 
 // @f4 0x140346960
 // GetComponentsTESObjectSTAT   tesobjectstat.cpp:36

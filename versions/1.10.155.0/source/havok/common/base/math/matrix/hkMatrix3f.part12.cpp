@@ -267,20 +267,6 @@ void AccumulateScaledPackedVector3_14169cd60(PackedVector314169cd60* sum, const 
 }
 }   // namespace f4m_14169cd60
 
-// @f4 0x14169cd90
-// hkMatrix3f::changeBasis   hkmatrix3f.cpp:68
-namespace f4m_14169cda0 {
-extern "C" void hkMatrix3f_setMulInverse(void* self, void* a, void* b);
-extern "C" void hkMatrix3f_setMul(void* self, void* a, void* b);
-
-extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
-{
-    uint8_t buf[0x30];
-    hkMatrix3f_setMulInverse(buf, self, a);
-    hkMatrix3f_setMul(self, a, buf);
-}
-}   // namespace f4m_14169cda0
-
 // @f4 0x14169cde0
 // hkMatrix3f::add   hkmatrix3f.cpp:217
 namespace f4m_14169cdf0 {

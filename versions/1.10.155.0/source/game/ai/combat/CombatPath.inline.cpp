@@ -11,6 +11,7 @@ class __declspec(dllexport) AITimer;
 class __declspec(dllexport) CombatPathController;
 class __declspec(dllexport) CombatPath;
 class __declspec(dllexport) CombatPathingRequest;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) PathingRequestFlyOrbit;
 class __declspec(dllexport) PathingRequestFlyLand;
 struct __declspec(dllexport) IMovementState;
@@ -34,6 +35,7 @@ struct __declspec(dllexport) IMovementState;
 #include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/imovementstate.h"
@@ -63,6 +65,14 @@ struct __declspec(dllexport) IMovementState;
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(BSTArray<float, BSScrapArrayAllocator> const &);
 template BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSPathingGoal, BSScrapArrayAllocator> const &);
@@ -129,7 +139,7 @@ template bool BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator
 template BSTTuple<BGSWorldLocation, float> & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSWorldLocation, float> const & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatPathingLocationWeightedGoal & BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<CombatPathController>::operator CombatPathController *() const;
+template struct EmitConversion<NiPointer<CombatPathController>, CombatPathController *>;
 template CombatPathController * NiPointer<CombatPathController>::operator->() const;
 template BSTTuple<BGSWorldLocation, float> const & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator++();

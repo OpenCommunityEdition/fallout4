@@ -26,6 +26,14 @@ class __declspec(dllexport) PipboyLogData;
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyvalue.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template PipboyPrimitiveValue<int> * BSBetaDyncast<PipboyPrimitiveValue<int> *, PipboyValue *>(PipboyValue *);
 template PipboyPrimitiveValue<BSFixedStringCS> * BSBetaDyncast<PipboyPrimitiveValue<BSFixedStringCS> *, PipboyValue *>(PipboyValue *);
 template PipboyArray * BSBetaDyncast<PipboyArray *, PipboyValue *>(PipboyValue *);
@@ -36,3 +44,5 @@ template PipboyPrimitiveValue<int> const * PipboyObject::GetPrimitiveMember<int>
 template PipboyPrimitiveValue<BSFixedStringCS> const * PipboyObject::GetPrimitiveMember<BSFixedStringCS>(BSFixedString const &) const;
 template BSTEventSink<PipboyValueChangedEvent>::~BSTEventSink();
 template PipboyValue *const & BSTArray<PipboyValue *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<PipboyPrimitiveValue<int>, int>;
+template struct EmitConversion<PipboyPrimitiveValue<BSFixedStringCS>, BSFixedStringCS>;

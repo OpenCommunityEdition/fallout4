@@ -11,6 +11,8 @@ namespace hkString { int strLen(const char *); }
 
 hkMonitorStreamStringMap::hkMonitorStreamStringMap() {}
 
+hkMonitorStreamStringMap::hkMonitorStreamStringMap(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_map(aFinishLoadedObjectFlag) {}
+
 hkMonitorStreamStringMap::StringMap::StringMap() {}
 
 hkMonitorStreamStringMap::StringMap::StringMap(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_string(aFinishLoadedObjectFlag) {}

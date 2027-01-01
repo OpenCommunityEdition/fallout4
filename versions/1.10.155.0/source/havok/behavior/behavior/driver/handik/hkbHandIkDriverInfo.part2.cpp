@@ -5,27 +5,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14198b260
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_14198b270 {
-// Quad of four floats the engine's math helpers work on.
-typedef __m128 hkQuad;
-
-namespace hkMath
-{
-hkQuad hkMath_quadFabs(const hkQuad& q);
-}
-
-// src: PC_PDB_2019 0x14198b270
-hkQuad hkMath::hkMath_quadFabs(const hkQuad& q)
-{
-    __m128i i = _mm_castps_si128(q);
-    i = _mm_slli_epi32(i, 1);
-    i = _mm_srli_epi32(i, 1);
-    return _mm_castsi128_ps(i);
-}
-}   // namespace f4m_14198b270
-
 // @f4 0x14198b280
 // hkbHandIkDriverInfo::Hand::Hand   hkbhandikdriverinfo.cpp:27
 namespace f4m_14198b290 {

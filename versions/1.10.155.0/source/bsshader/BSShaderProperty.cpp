@@ -80,6 +80,14 @@ void BSShaderProperty::SetPreRegisteredMaterial(BSShaderMaterial *apMaterial) {
     pMaterial = apMaterial;
 }
 
+unsigned int BSShaderProperty::RenderPassArray::CountSize() const {
+    unsigned int uiValue = 0;
+    BSRenderPass *pPassList2 = pPassList;
+    for (; pPassList2; ++uiValue)
+        pPassList2 = pPassList2->GetNext();
+    return uiValue;
+}
+
 bool BSShaderProperty::QCanBeAffectedByLight(BSLight *apLight) const {
     return apLight->QAffectLand() || ((ulFlags & 0x4000) <= 0 && (ulFlags & 0x400000000000) <= 0);
 }

@@ -6,14 +6,20 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiBSplineFloatInterpolator::NiBSplineFloatInterpolator(NiBSplineData *pkData, unsigned int kFloatCPHandle,
-                                                       NiBSplineBasisData *pkBasisData) : NiBSplineInterpolator(pkData, pkBasisData),
-                                                       m_fFloatValue(0.0f), m_kFloatCPHandle(kFloatCPHandle) {}
+    NiBSplineBasisData *pkBasisData) : NiBSplineInterpolator(pkData, pkBasisData) {
+    m_fFloatValue = 0.0f;
+    m_kFloatCPHandle = kFloatCPHandle;
+}
 
-NiBSplineFloatInterpolator::NiBSplineFloatInterpolator(float kPoseValue) : NiBSplineInterpolator(0, 0), m_fFloatValue(kPoseValue),
-                                                       m_kFloatCPHandle(0xFFFF) {}
+NiBSplineFloatInterpolator::NiBSplineFloatInterpolator(float kPoseValue) : NiBSplineInterpolator(0, 0) {
+    m_kFloatCPHandle = 65535;
+    m_fFloatValue = kPoseValue;
+}
 
 bool NiBSplineFloatInterpolator::IsFloatValueSupported() const {
     return true;
@@ -23,16 +29,15 @@ unsigned short NiBSplineFloatInterpolator::GetChannelCount() const {
     return 1;
 }
 
-bool NiBSplineFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) {
-    if (fTime == m_fLastTime) {
-        kValue = m_fFloatValue;
-    } else {
-        if (m_kFloatCPHandle != 0xFFFF)
-            m_spData->GetValueDegree3((fTime - m_fStartTime) / (m_fEndTime - m_fStartTime), &m_fFloatValue, 1, m_spBasisData,
-                m_kFloatCPHandle);
-        kValue = m_fFloatValue;
-        m_fLastTime = fTime;
+bool NiBSplineFloatInterpolator::Update(float fTime, NiObjectNET *, float &fValue) {
+    if (m_fLastTime == fTime) {
+        fValue = m_fFloatValue;
+        return true;
     }
+    if (m_kFloatCPHandle != 65535)
+        m_spData->GetValueDegree3((fTime - m_fStartTime) / (m_fEndTime - m_fStartTime), &m_fFloatValue, 1, m_spBasisData, m_kFloatCPHandle);
+    fValue = m_fFloatValue;
+    m_fLastTime = fTime;
     return true;
 }
 
@@ -49,7 +54,7 @@ unsigned int NiBSplineFloatInterpolator::GetControlHandle(unsigned short usChann
 }
 
 void NiBSplineFloatInterpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
-    if (usChannel == 0)
+    if (!usChannel)
         m_kFloatCPHandle = kControlHandle;
 }
 
@@ -67,6 +72,12 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiBSplineFloatInterpolator
 
+void NiBSplineFloatInterpolator::LoadBinary(NiStream &kStream) {
+    NiBSplineInterpolator::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fFloatValue);
+    NiStreamLoadBinary(kStream, m_kFloatCPHandle);
+}
+
 void NiBSplineFloatInterpolator::LinkObject(NiStream &kStream) {
     NiBSplineInterpolator::LinkObject(kStream);
 }
@@ -74,4 +85,10 @@ void NiBSplineFloatInterpolator::LinkObject(NiStream &kStream) {
 bool NiBSplineFloatInterpolator::RegisterStreamables(NiStream &kStream) {
     bool bResult = NiBSplineInterpolator::RegisterStreamables(kStream);
     return bResult != false;
+}
+
+void NiBSplineFloatInterpolator::SaveBinary(NiStream &kStream) {
+    NiBSplineInterpolator::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fFloatValue);
+    NiStreamSaveBinary(kStream, m_kFloatCPHandle);
 }

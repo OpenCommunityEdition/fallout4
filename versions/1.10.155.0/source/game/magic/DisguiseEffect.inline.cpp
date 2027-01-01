@@ -22,8 +22,17 @@ class __declspec(dllexport) DetectionCollector;
 #include "game/ai/processlists.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<DisguiseEffect::DetectionChecker>::NiPointer(DisguiseEffect::DetectionChecker *);
 template NiPointer<DisguiseEffect::DetectionChecker>::~NiPointer();
+template struct EmitConversion<NiPointer<DisguiseEffect::DetectionChecker>, DisguiseEffect::DetectionChecker *>;
 template DisguiseEffect::DetectionChecker * NiPointer<DisguiseEffect::DetectionChecker>::operator->() const;
 template DisguiseEffect::DetectionChecker * NiPointer<DisguiseEffect::DetectionChecker>::Acquire(DisguiseEffect::DetectionChecker *);
 template void NiPointer<DisguiseEffect::DetectionChecker>::Release(DisguiseEffect::DetectionChecker *);

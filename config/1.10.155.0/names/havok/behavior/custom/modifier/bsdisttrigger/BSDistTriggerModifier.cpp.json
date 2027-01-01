@@ -15,7 +15,6 @@
 "4": {
 "??0BSDistTriggerModifier@f4m_141f664a0@@QEAA@XZ": "??0BSDistTriggerModifier@@QEAA@XZ",
 "??_7BSDistTriggerModifier@f4m_141f664a0@@6B@": "??_7BSDistTriggerModifier@@6B@",
-"?AllocAndConstruct_141f66540@f4m_141f66540@@YAPEAXPEAX@Z": "?cloneNode@BSDistTriggerModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSDistTriggerModifier_ctor@DistTriggerModifier_141f664f0@f4m_141f664f0@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSDistTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSDistTriggerModifier_dtor@f4m_141f667e0@@YAXPEAUObject_141f667e0@1@@Z": "??1BSDistTriggerModifier@@UEAA@XZ",
 "?BSDistTriggerModifier_scalar_deleting_destructor@f4m_141f668c0@@YAPEAUObject_141f668c0@1@PEAU21@I@Z": "??_EBSDistTriggerModifier@@UEAAPEAXI@Z",

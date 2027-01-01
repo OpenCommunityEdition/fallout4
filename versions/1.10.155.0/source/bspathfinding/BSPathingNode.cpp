@@ -7,7 +7,11 @@
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+BSPathingNode::BSPathingNode(const BSPathingNode &arNode) : Location(arNode.Location), spActionAtNode(arNode.spActionAtNode),
+                             Tangent(arNode.Tangent) {}
 
 BSPathingNode::~BSPathingNode() {}
 

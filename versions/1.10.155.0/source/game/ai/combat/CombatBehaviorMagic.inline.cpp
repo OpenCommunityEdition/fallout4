@@ -41,10 +41,18 @@ class __declspec(dllexport) CombatProjectileAimController;
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>::operator float() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>::operator float() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>, float>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>, float>;
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddRandomNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<MagicSystem::CastingType>(char const *, MagicSystem::CastingType const &, CombatBehaviorTreeNode *);
@@ -131,6 +139,7 @@ template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehavio
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
 template NiPointer<CombatMagicCaster>::~NiPointer();
 template NiPointer<CombatMagicCaster> & NiPointer<CombatMagicCaster>::operator=(CombatMagicCaster *);
+template struct EmitConversion<NiPointer<CombatMagicCaster>, CombatMagicCaster *>;
 template CombatMagicCaster * NiPointer<CombatMagicCaster>::operator->() const;
 template void CombatBehaviorContext<CombatBehaviorContextMagic>::Abort();
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Abort(CombatBehaviorThread *) const;

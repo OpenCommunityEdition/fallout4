@@ -12,64 +12,6 @@
 #include <stddef.h>
 #include "BSScrapArray.h"
 
-// @f4 0x14271d980
-// BSScript::CompiledScriptLoader::CompiledScriptLoader   bsscriptcompiledscriptloader.cpp:34
-namespace f4m_14271d990 {
-// src: PC_PDB_2019 0x14271d990
-
-namespace BSScript {
-    class ErrorLogger;
-    class IStore;
-
-    struct ILoader {
-        virtual ~ILoader();
-    };
-
-    template <class T, class RefCount = void>
-    class BSTSmartPointer {
-    public:
-        T* m_ptr;
-        BSTSmartPointer() : m_ptr(0) {}
-    };
-
-    namespace Internal {
-        class ReadableStringTable {
-        public:
-            char pad[24];
-            ReadableStringTable() throw();
-        };
-    }
-
-    class CompiledScriptLoader : public ILoader {
-    public:
-        ErrorLogger& rErrorHandler;
-        BSTSmartPointer<IStore> pScriptStore;
-        Internal::ReadableStringTable StringTable;
-        unsigned char ucFileMajorVersion;
-        unsigned char ucFileMinorVersion;
-        unsigned char ucLoadFlags;
-
-        CompiledScriptLoader(ErrorLogger& arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings);
-    };
-
-    CompiledScriptLoader::CompiledScriptLoader(ErrorLogger& arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings)
-        : rErrorHandler(arErrorHandler),
-          pScriptStore(),
-          StringTable(),
-          ucFileMajorVersion(0),
-          ucFileMinorVersion(0),
-          ucLoadFlags(0)
-    {
-        if (abLoadDebugInfo) {
-            ucLoadFlags |= 1;
-        }
-        if (abLoadDocStrings) {
-            ucLoadFlags |= 2;
-        }
-    }
-}
-}   // namespace f4m_14271d990
-
 // @f4 0x14271dd30
 // BSScript::CompiledScriptLoader::ReadDocString   bsscriptcompiledscriptloader.cpp:119
 namespace f4m_14271dd40 {
@@ -3413,30 +3355,6 @@ CachedErrorMessageImpl_f393b1d3* CachedErrorMessageImpl_f393b1d3::ScalarDeleting
     return this;
 }
 }   // namespace f4m_14272be40
-
-// @f4 0x14272bea0
-// BSScript::CompiledScriptLoader::`scalar deleting destructor'
-namespace f4m_14272beb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSScript_CompiledScriptLoader_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSScript_CompiledScriptLoader_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_CompiledScriptLoader_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14272beb0
 
 // @f4 0x14272caa0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_0ea3f8189c538f92a2fb24da35641954> >::GetErrorMsg   bsscripterrorlogger.h:164

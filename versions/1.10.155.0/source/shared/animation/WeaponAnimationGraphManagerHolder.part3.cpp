@@ -4,103 +4,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1408223e0
-// WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder   weaponanimationgraphmanagerholder.cpp:26
-namespace f4m_1408223f0 {
-struct WeaponAnimationGraphManagerHolder;
-
-struct WeaponAnimationGraphManagerHolder
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    uint8_t pad14[4];
-    void* __restrict m18; // +0x18
-    int m20; // +0x20
-};
-
-extern uint8_t DAT_142d06108[];
-extern unsigned char DAT_142d061f0[];
-void IAnimationGraphManagerHolder_ctor(void*);
-
-void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* apThis)
-{
-    IAnimationGraphManagerHolder_ctor(apThis);
-    apThis->m10 = 0;
-    (&apThis->m0)[0] = DAT_142d06108;
-    apThis->m8 = DAT_142d061f0;
-    (&apThis->m18)[0] = 0;
-    (&apThis->m20)[0] = 0;
-    return apThis;
-}
-}   // namespace f4m_1408223f0
-
-// @f4 0x140822420
-// WeaponAnimationGraphManagerHolder::~WeaponAnimationGraphManagerHolder   weaponanimationgraphmanagerholder.cpp:30
-namespace f4m_140822430 {
-extern "C" void* DAT_142d06108;
-extern "C" void* DAT_142d061f0;
-extern "C" void* DAT_142c879f0;
-extern "C" void IAnimationGraphManagerHolder_dtor(void* self);
-
-struct RefCounted_140822430 {
-    void* vtable;
-    volatile long refCount;
-    uint32_t pad0c;
-};
-
-struct WeaponAnimationGraphManagerHolder_140822430 {
-    void* vtable;
-    void* vtable08;
-    uint64_t unk10;
-    RefCounted_140822430* ptr18;
-};
-
-extern "C" void WeaponAnimationGraphManagerHolder_dtor(WeaponAnimationGraphManagerHolder_140822430* self)
-{
-    self->vtable = &DAT_142d06108;
-    self->vtable08 = &DAT_142d061f0;
-    RefCounted_140822430* p = self->ptr18;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            typedef void (*DtorFn)(void*, int);
-            DtorFn fn = reinterpret_cast<DtorFn>(vt[0]);
-            fn(p, 1);
-        }
-    }
-    self->vtable08 = &DAT_142c879f0;
-    IAnimationGraphManagerHolder_dtor(self);
-}
-}   // namespace f4m_140822430
-
-// @f4 0x140822480
-// WeaponAnimationGraphManagerHolder::CreateWeaponManager   weaponanimationgraphmanagerholder.cpp:39
-namespace f4m_140822490 {
-extern "C" bool IAnimationGraphManagerHolder_CreateAnimationGraphManager(void* self, void* arg);
-
-struct Cls_140822490 {
-    void* vtable;
-    uint8_t unk08[0x18];
-    uint32_t field20;
-};
-
-extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls_140822490* self, void* arg2, void* arg3, uint32_t* arg4)
-{
-    self->field20 = *arg4;
-    if (arg2 != nullptr) {
-        if (IAnimationGraphManagerHolder_CreateAnimationGraphManager(self, arg2)) {
-            void* vtable = self->vtable;
-            typedef bool (*Fn)(Cls_140822490*, void*);
-            Fn fn = *reinterpret_cast<Fn*>(reinterpret_cast<uint8_t*>(vtable) + 0xd0);
-            fn(self, arg3);
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140822490
-
 // @f4 0x140822660
 // WeaponAnimationGraphManagerHolder::GetAnimationGraphManagerImpl   weaponanimationgraphmanagerholder.cpp:100
 namespace f4m_140822670 {
@@ -148,38 +51,6 @@ bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDO
     return result->object != 0;
 }
 }   // namespace f4m_140822670
-
-// @f4 0x1408226b0
-// WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl   weaponanimationgraphmanagerholder.cpp:108
-namespace f4m_1408226c0 {
-struct AnimationGraphManager_1408226c0 {
-    virtual ~AnimationGraphManager_1408226c0();
-    volatile long refCount;
-};
-
-struct WeaponAnimationGraphManagerHolder {
-    char unknown[0x18];
-    AnimationGraphManager_1408226c0* manager;
-
-    bool WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(AnimationGraphManager_1408226c0* const& value);
-};
-
-bool WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(AnimationGraphManager_1408226c0* const& value)
-{
-    AnimationGraphManager_1408226c0* next = value;
-    AnimationGraphManager_1408226c0* previous = manager;
-    if (next != previous) {
-        if (next) {
-            _InterlockedIncrement(&next->refCount);
-        }
-        manager = next;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
-            delete previous;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_1408226c0
 
 // @f4 0x140822700
 // WeaponAnimationGraphManagerHolder::ConstructAnimationGraph   weaponanimationgraphmanagerholder.cpp:116
@@ -345,17 +216,6 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls_14
     }
 }
 }   // namespace f4m_140822880
-
-// @f4 0x140822b50
-// WeaponAnimationGraphManagerHolder::`scalar deleting destructor'
-namespace f4m_140822b60 {
-// Reference: saved FNV nimaterialcolorcontroller.cpp retained-member/base/delete workflow; target's secondary event-sink vptr transitions independently resolved.
-struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern const unsigned char DAT_142d06108[],DAT_142d061f0[],DAT_142c879f0[];
-// src: original RTTI WeaponAnimationGraphManagerHolder and BSTEventSink<BSAnimationGraphEvent>.
-struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;Child* child;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_destructor(unsigned);};
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_destructor(unsigned flags){vtable0=DAT_142d06108;vtable8=DAT_142d061f0;Release(child);vtable8=DAT_142c879f0;IAnimationGraphManagerHolder_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}
-}   // namespace f4m_140822b60
 
 // @f4 0x142a6cab0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

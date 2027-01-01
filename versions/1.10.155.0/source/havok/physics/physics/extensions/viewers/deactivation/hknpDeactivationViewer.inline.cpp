@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -11,9 +10,7 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hkDisplayAABB>(hkDisplayAABB *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkDisplayAABB>(hkDisplayAABB *, int, hkTrait::TraitBool<0>);
 template hkArray<hkDisplayGeometry *, hkContainerTempAllocator>::hkArray();
@@ -36,4 +33,3 @@ template hkDisplayAABB & hkArray<hkDisplayAABB, hkContainerTempAllocator>::expan
 template int hkArrayBase<hkDisplayAABB>::getCapacity() const;
 template hkResult hkArray<hkDisplayGeometry *, hkContainerTempAllocator>::reserve(int);
 template hkResult hkArray<hkDisplayAABB, hkContainerTempAllocator>::reserve(int);
-#endif

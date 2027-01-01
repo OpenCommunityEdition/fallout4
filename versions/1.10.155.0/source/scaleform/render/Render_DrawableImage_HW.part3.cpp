@@ -7,33 +7,6 @@
 #include "BSSpinLock.h"
 #include <math.h>
 
-// @f4 0x1423f67a0
-// Scaleform::Render::DICommand_Draw::ExecuteDiscard   render_drawableimage_hw.cpp:137
-namespace f4m_1423f67b0 {
-struct Object;
-struct Type1_8;
-
-struct Object
-{
-	char pad00[0x8];
-	Type1_8* p8;
-	unsigned __int64 u10;
-};
-
-struct Type1_8
-{
-	char pad00[0xb0];
-	unsigned __int64 ub0;
-};
-
-void Render_DrawableImageContext_AddTreeRootToKillList(unsigned __int64, unsigned __int64);
-
-void Render_DICommand_Draw_ExecuteDiscard(Object* apThis)
-{
-	Render_DrawableImageContext_AddTreeRootToKillList(apThis->p8->ub0, apThis->u10);
-}
-}   // namespace f4m_1423f67b0
-
 // @f4 0x1423f67c0
 // Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::ExecuteHW   render_drawableimage_hw.cpp:146
 namespace f4m_1423f67d0 {

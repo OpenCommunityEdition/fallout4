@@ -800,56 +800,6 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
 }
 }   // namespace f4m_141ba1f70
 
-// @f4 0x141ba2020
-// BSFlattenedBoneTree::BSFlattenedBoneTree   bsflattenedbonetree.cpp:192
-namespace f4m_141ba2030 {
-extern int DAT_143827bd4;
-
-// Stand-in for the NiNode base (no header in include/ yet). Only the virtual table pointer and the
-// base size are modelled.
-class NiNode {
-public:
-    NiNode(unsigned int flags);
-    virtual ~NiNode();
-    unsigned char unk08[0x138];
-};
-
-// Non-polymorphic second base laid out right after NiNode; its constructor runs before the
-// derived vtable pointer is written.
-struct BSFlattenedBoneTreeData {
-    BSFlattenedBoneTreeData() : unk140(0), unk148(0) {}
-    uint64_t unk140;
-    uint64_t unk148;
-};
-
-// src: RTTI (class name); layout from the constructor's stores.
-class BSFlattenedBoneTree : public NiNode, public BSFlattenedBoneTreeData {
-public:
-    BSFlattenedBoneTree(unsigned int flags) : NiNode(flags) {
-        unk15c = 0;
-        unk160 = 0;
-        unk164 = 0;
-        unk168 = &DAT_143827bd4;
-        unk178 = 0;
-    }
-    virtual const void* GetRTTI() const;
-
-    unsigned char unk150[0x0c];
-    uint32_t unk15c;
-    uint32_t unk160;
-    uint32_t unk164;
-    void* unk168;
-    unsigned char unk170[0x08];
-    uint64_t unk178;
-};
-
-
-BSFlattenedBoneTree* BSFlattenedBoneTree_ctor(BSFlattenedBoneTree* self, unsigned int flags) {
-    self->BSFlattenedBoneTree::BSFlattenedBoneTree(flags);
-    return self;
-}
-}   // namespace f4m_141ba2030
-
 // @f4 0x141ba2080
 // BSFlattenedBoneTree::UpdateBoneArray   bsflattenedbonetree.cpp:371
 namespace f4m_141ba2090 {
@@ -1610,30 +1560,6 @@ BSFlattenedBoneTree::FlattenedBone& BSFlattenedBoneTree::FlattenedBone::operator
     return *this;
 }
 }   // namespace f4m_141ba3040
-
-// @f4 0x141ba3220
-// BSFlattenedBoneTree::`scalar deleting destructor'
-namespace f4m_141ba3230 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFlattenedBoneTree_dtor(void*, int);
-
-void* BSFlattenedBoneTree_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFlattenedBoneTree_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ba3230
 
 // @f4 0x141ba3280
 // BSFlattenedBoneTree::FlattenedBone::`scalar deleting destructor'

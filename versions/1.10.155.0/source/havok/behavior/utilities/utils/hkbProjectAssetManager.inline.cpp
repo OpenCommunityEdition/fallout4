@@ -12,6 +12,7 @@ class __declspec(dllexport) hkbWorld;
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
@@ -26,10 +27,16 @@ class __declspec(dllexport) hkbWorld;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkbProjectAssetManager::AnimationBindingSetInfo * hkPointerMap<hkbAnimationBindingSet const *, hkbProjectAssetManager::AnimationBindingSetInfo *, hkContainerHeapAllocator>::LoadCast<hkbProjectAssetManager::AnimationBindingSetInfo *>(unsigned __int64);
@@ -61,6 +68,8 @@ template void hkEnum<hkbProjectAssetManager::AssetManagementMode, signed char>::
 template void hkRefPtr<hkbAssetLoader>::operator=(hkbAssetLoader *);
 template void hkRefPtr<hkbScriptAssetLoader>::operator=(hkbScriptAssetLoader *);
 template hkBool hkEnum<hkbProjectAssetManager::AssetManagementMode, signed char>::operator==(hkbProjectAssetManager::AssetManagementMode) const;
+template struct EmitConversion<hkRefPtr<hkbAssetLoader>, hkbAssetLoader *>;
+template struct EmitConversion<hkRefPtr<hkbScriptAssetLoader>, hkbScriptAssetLoader *>;
 template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::operator->() const;
 template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::operator->() const;
 template hkbProjectAssetManager::AnimationBindingSetInfo * hkPointerMapCast<hkbProjectAssetManager::AnimationBindingSetInfo *, unsigned __int64>::LoadCast(unsigned __int64);
@@ -128,7 +137,6 @@ template void hkStringMap<hkbProjectData *, hkContainerHeapAllocator>::setValue(
 template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::val() const;
 template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::val() const;
 
-#ifdef BETAVERSION
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::hkArray();
 template hkPointerMap<void *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::~hkArray();
@@ -137,4 +145,3 @@ template void hkRefPtr<hkaSkeleton const>::operator=(hkRefPtr<hkaSkeleton const>
 template void hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::clearAndDeallocate();
 template hkbBehaviorGraph * hkStringMap<hkbBehaviorGraph *, hkContainerHeapAllocator>::getWithDefault(char const *, hkbBehaviorGraph *) const;
 template void hkStringMap<hkbBehaviorGraph *, hkContainerHeapAllocator>::insert(char const *, hkbBehaviorGraph *);
-#endif

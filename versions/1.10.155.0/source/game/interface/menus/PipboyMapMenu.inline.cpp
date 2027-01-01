@@ -39,6 +39,14 @@ class __declspec(dllexport) PipboyMapData;
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template PipboyPrimitiveValue<unsigned char> * BSBetaDyncast<PipboyPrimitiveValue<unsigned char> *, PipboyValue *>(PipboyValue *);
 template PipboyPrimitiveValue<unsigned int> * BSBetaDyncast<PipboyPrimitiveValue<unsigned int> *, PipboyValue *>(PipboyValue *);
 template PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>> * BSBetaDyncast<PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>> *, PipboyValue *>(PipboyValue *);
@@ -104,6 +112,10 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjec
 template BSTEventSink<LocalMapCameraUpdate::Event> *const & BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LocalMapPostRendered::Event> *const & BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LocalMapRendered::Event> *const & BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<PipboyPrimitiveValue<unsigned char>, unsigned char>;
+template struct EmitConversion<PipboyPrimitiveValue<unsigned int>, unsigned int>;
+template struct EmitConversion<PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>>, BSStringT<char, -1, ::DynamicMemoryManagementPol>>;
+template struct EmitConversion<PipboyPrimitiveValue<BGSLocalizedString>, BGSLocalizedString>;
 template PipboyObject *const & BSTArrayConstIterator<PipboyObject *>::operator*() const;
 template BSTEventSink<LocalMapCameraUpdate::Event> *& BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::operator*() const;
 template BSTEventSink<LocalMapPostRendered::Event> *& BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::operator*() const;

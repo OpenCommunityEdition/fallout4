@@ -25,6 +25,14 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkRefPtr<hkClassNameRegistry const>::hkRefPtr();
 template hkRefPtr<hkTypeInfoRegistry const>::hkRefPtr();
 template hkRefPtr<hkVtableClassRegistry const>::hkRefPtr();
@@ -34,6 +42,9 @@ template hkRefPtr<hkVtableClassRegistry const>::~hkRefPtr();
 template void hkRefPtr<hkClassNameRegistry const>::operator=(hkClassNameRegistry const *);
 template void hkRefPtr<hkTypeInfoRegistry const>::operator=(hkTypeInfoRegistry const *);
 template void hkRefPtr<hkVtableClassRegistry const>::operator=(hkVtableClassRegistry const *);
+template struct EmitConversion<hkRefPtr<hkClassNameRegistry const>, hkClassNameRegistry const *>;
+template struct EmitConversion<hkRefPtr<hkTypeInfoRegistry const>, hkTypeInfoRegistry const *>;
+template struct EmitConversion<hkRefPtr<hkVtableClassRegistry const>, hkVtableClassRegistry const *>;
 template hkClassNameRegistry const * hkRefPtr<hkClassNameRegistry const>::operator->() const;
 template hkVtableClassRegistry const * hkRefPtr<hkVtableClassRegistry const>::operator->() const;
 template void hkArrayBase<hkDataClassImpl *>::_pushBack(hkMemoryAllocator &, hkDataClassImpl *const &);

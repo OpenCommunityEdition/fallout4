@@ -154,29 +154,6 @@ void CellLoader::BSFaceGenManager_ClearModelCache() {
 }
 }   // namespace f4m_140678a70
 
-// @f4 0x140678ad0
-// BSFaceGenManager::UnloadAllCachedFaceGenData   bsfacegenmanager.cpp:347
-namespace f4m_140678ae0 {
-extern void BSFaceGenDB_FlushReleases(bool flag);
-void BSFaceGenManager_UnloadAllCachedFaceGenData()
-{
-    BSFaceGenDB_FlushReleases(true);
-}
-}   // namespace f4m_140678ae0
-
-// @f4 0x140678ae0
-// BSFaceGenManager::UnloadAllCachedModelMeshData   bsfacegenmanager.cpp:353
-namespace f4m_140678af0 {
-extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* arg1);
-extern "C" void BSFaceGenDB_FlushReleases(uint8_t arg1);
-
-extern "C" void BSFaceGenManager_UnloadAllCachedModelMeshData(void* self)
-{
-    BSFaceGenModelMap_UnloadAllMeshData((uint8_t*)self + 0x34b0);
-    BSFaceGenDB_FlushReleases(1);
-}
-}   // namespace f4m_140678af0
-
 // @f4 0x140678da0
 // BSFaceGenManager::UnloadPresetsTextures   bsfacegenmanager.cpp:996
 namespace f4m_140678db0 {
@@ -231,35 +208,6 @@ void BSFaceGenManager_UnloadPresetsTextures(BSFaceGenManager_140678db0* self) {
     }
 }
 }   // namespace f4m_140678db0
-
-// @f4 0x140678f90
-// BSFaceGenManager::ApplyHairMorph   bsfacegenmanager.cpp:471
-namespace f4m_140678fa0 {
-struct Obj_140678fa0;
-struct Handler_140678fa0;
-
-Handler_140678fa0* BSFaceGenUtils_GetFaceGenMorphDataHair(Obj_140678fa0* obj);
-void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, Obj_140678fa0* obj);
-void BSFaceGenMorphDataHair_ApplyMorph(Handler_140678fa0* h, Obj_140678fa0* obj, float t);
-
-struct Owner_140678fa0
-{
-    void BSFaceGenManager_ApplyHairMorph(Obj_140678fa0* obj, float t);
-};
-
-void Owner_140678fa0::BSFaceGenManager_ApplyHairMorph(Obj_140678fa0* obj, float t)
-{
-    if (obj && t >= 0.0f)
-    {
-        Handler_140678fa0* h = BSFaceGenUtils_GetFaceGenMorphDataHair(obj);
-        if (h)
-        {
-            BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(this, obj);
-            BSFaceGenMorphDataHair_ApplyMorph(h, obj, t);
-        }
-    }
-}
-}   // namespace f4m_140678fa0
 
 // @f4 0x140679000
 // BSFaceGenManager::ApplyCharGenMorphToHead   bsfacegenmanager.cpp:419
@@ -1261,95 +1209,6 @@ void BSFaceGenManager::OnFinishUpdateCustomization(const PendingCustomizationDat
     }
 }
 }   // namespace f4m_14067aaf0
-
-// @f4 0x14067abe0
-// BSFaceGenPendingHeadData::BSFaceGenPendingHeadData   bsfacegenmanager.cpp:1236
-namespace f4m_14067abf0 {
-// addr: 0x14067abf0
-// src: public symbol name, PC_PDB_2019 0x14067abf0
-// BSFaceGenPendingHeadData::BSFaceGenPendingHeadData(apNPC, ahActor, abChargen, abPrepareForShaders, abUpdateBodyTint, aePriority, apParent)
-
-enum IO_TASK_PRIORITY_14067abf0 {
-    IO_TASK_PRIORITY_DEFAULT_14067abf0 = 0
-};
-
-class TESNPC_14067abf0;
-class BSFaceGenNiNode_14067abf0;
-
-extern void* DAT_142cea858[];             // BSFaceGenPendingHeadData vftable
-
-// QueuedFile::QueuedFile(IO_TASK_PRIORITY, QueuedFile*, bool)
-void QueuedFile_ctor(void* apThis, IO_TASK_PRIORITY_14067abf0 aePriority, void* apParent, bool abFlag);
-
-class QueuedFile_14067abf0 {
-public:
-    QueuedFile_14067abf0(IO_TASK_PRIORITY_14067abf0 aePriority, QueuedFile_14067abf0* apParent, bool abFlag)
-    {
-        QueuedFile_ctor(this, aePriority, apParent, abFlag);
-    }
-
-    void* vftable;
-    uint8_t pad08[0x58];
-};
-
-// Base construction followed by the vftable install for the derived class.
-class QueuedFileVtbl_14067abf0 : public QueuedFile_14067abf0 {
-public:
-    QueuedFileVtbl_14067abf0(IO_TASK_PRIORITY_14067abf0 aePriority, QueuedFile_14067abf0* apParent)
-        : QueuedFile_14067abf0(aePriority, apParent, true)
-    {
-        vftable = DAT_142cea858;
-    }
-};
-
-class BSPointerHandle_14067abf0 {
-public:
-    uint32_t iBits;
-    BSPointerHandle_14067abf0(const BSPointerHandle_14067abf0& other) : iBits(other.iBits) {}
-};
-
-class RHandleType_14067abf0 {
-public:
-    void* pEntry;
-    RHandleType_14067abf0() : pEntry(0) {}
-};
-
-template <class T>
-class NiPointer_14067abf0 {
-public:
-    T* m_pObject;
-    NiPointer_14067abf0() : m_pObject(0) {}
-};
-
-class BSFaceGenPendingHeadData_14067abf0 : public QueuedFileVtbl_14067abf0 {
-public:
-    BSFaceGenPendingHeadData_14067abf0(TESNPC_14067abf0* apNPC, BSPointerHandle_14067abf0 ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, IO_TASK_PRIORITY_14067abf0 aePriority, QueuedFile_14067abf0* apParent);
-
-    TESNPC_14067abf0* pNPC;
-    BSPointerHandle_14067abf0 hActor;
-    RHandleType_14067abf0 rhHeadData;
-    NiPointer_14067abf0<BSFaceGenNiNode_14067abf0> spFaceNode;
-    bool bChargen;
-    bool bPrepareForShaders;
-    bool bCreated;
-    bool bCustomizationPending;
-    bool bFlag84;
-    bool bUpdateBodyTint;
-};
-
-BSFaceGenPendingHeadData_14067abf0::BSFaceGenPendingHeadData_14067abf0(TESNPC_14067abf0* apNPC, BSPointerHandle_14067abf0 ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, IO_TASK_PRIORITY_14067abf0 aePriority, QueuedFile_14067abf0* apParent)
-    : QueuedFileVtbl_14067abf0(aePriority, apParent),
-      pNPC(apNPC),
-      hActor(ahActor)
-{
-    bChargen = abChargen;
-    bPrepareForShaders = abPrepareForShaders;
-    bCreated = false;
-    bCustomizationPending = false;
-    bFlag84 = false;
-    bUpdateBodyTint = abUpdateBodyTint;
-}
-}   // namespace f4m_14067abf0
 
 // @f4 0x14067ac90
 // BSFaceGenPendingHeadData::GetDescription   bsfacegenmanager.cpp:1473
@@ -2369,33 +2228,6 @@ BSFaceGenDB_TRI_QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(BSFaceGenD
 }
 }   // namespace f4m_14067cda0
 
-// @f4 0x14067d5d0
-// `anonymous namespace'::ApplyCharGenMorphFunctor::operator()   bsfacegenmanager.cpp:401
-namespace f4m_14067d5e0 {
-extern "C" void* DAT_1458d0880;
-extern "C" void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* a, void* b, void* c, void* d, float e);
-
-struct FUN_14067d5e0_Struct {
-    void* unk00;
-    uint64_t unk08;
-    void* unk10;
-    float unk18;
-};
-
-extern "C" int ApplyCharGenMorphFunctor_op_call(FUN_14067d5e0_Struct* self, void* param)
-{
-    if (param != nullptr) {
-        float f = self->unk18;
-        void* r9 = self->unk10;
-        void* r8 = param;
-        void* rdx = self->unk00;
-        void* rcx = DAT_1458d0880;
-        BSFaceGenManager_ApplyCharGenMorphToHeadPart(rcx, rdx, r8, r9, f);
-    }
-    return 1;
-}
-}   // namespace f4m_14067d5e0
-
 // @f4 0x14067d604
 // ??_E?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@TRI@BSFaceGenDB@@@BSResource@@$01@@WGA@EAAPEAXI@Z
 namespace f4m_14067d614 {
@@ -2498,31 +2330,6 @@ void InstantiateVtable_14067d620() {
 template void InstantiateVtable_14067d620<BSFaceGenDB::TRI::QueuedHandles>();
 }   // namespace f4m_14067d620
 
-// @f4 0x14067d7f0
-// BSFaceGenPendingHeadData::`scalar deleting destructor'
-namespace f4m_14067d800 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSFaceGenPendingHeadData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSFaceGenPendingHeadData_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSFaceGenPendingHeadData_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14067d800
-
 // @f4 0x14067df30
 // BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::DoGetBusyHandleCount   bsqueuedresourcecollection.h:234
 namespace f4m_14067df40 {
@@ -2619,21 +2426,6 @@ void* BSFaceGenModel_GetModelMeshData(UnkObject* self) {
     return &self->unk10;
 }
 }   // namespace f4m_14067e0f0
-
-// @f4 0x14067e1b0
-// NiTConvertingStrideIterator<NiPoint3>::Next   nitconvertingstrideiterator.h:170
-namespace f4m_14067e1c0 {
-struct ObjectWithValues {
-  uint64_t value0;
-  uint64_t value8;
-};
-
-uint64_t NiTConvertingStrideIterator_Next(ObjectWithValues *object) {
-  uint64_t value = object->value8;
-  object->value0 += value;
-  return value;
-}
-}   // namespace f4m_14067e1c0
 
 // @f4 0x142a532e0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

@@ -36,6 +36,7 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"

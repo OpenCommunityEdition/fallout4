@@ -334,27 +334,6 @@ bool CombatSuppressiveFireBehavior::CheckReady() const
 }
 }   // namespace f4m_1409b4fc0
 
-// @f4 0x1409b5480
-// CombatSuppressiveFireBehavior::LoadGame   combattacticalutilities.cpp:182
-namespace f4m_1409b5490 {
-uint64_t CombatObjectT_LoadGame();
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-uint64_t CombatFlagsT_LoadGame(uint64_t, uint64_t);
-uint64_t AITimer_LoadGame(uint64_t, uint64_t);
-
-uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    CombatObjectT_LoadGame();
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x1c);
-    BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x20);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x2c, 4, 4);
-    CombatFlagsT_LoadGame(arg1 + 0x30, arg2);
-    return AITimer_LoadGame(arg1 + 0x24, arg2);
-}
-}   // namespace f4m_1409b5490
-
 // @f4 0x1409b5500
 // CombatSuppressiveFireBehavior::GetObjectType   combattacticalutilities.cpp:69
 namespace f4m_1409b5510 {

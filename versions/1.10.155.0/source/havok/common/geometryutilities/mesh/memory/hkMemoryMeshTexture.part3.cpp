@@ -233,28 +233,6 @@ void hkMemoryMeshTexture_setUsageHint(Obj_141f5d5f0* p, char v)
 }
 }   // namespace f4m_141f5d5f0
 
-// @f4 0x141f5d610
-// hkMemoryMeshTexture::createSampler   hkmemorymeshtexture.cpp:132
-namespace f4m_141f5d620 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkMemoryMeshTexture_Sampler_ctor(uint64_t, uint64_t);
-
-void hkMemoryMeshTexture_createSampler(int64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x18));
-  if (value1 == 0) {
-    return;
-  }
-  hkMemoryMeshTexture_Sampler_ctor((uint64_t)(value1), (uint64_t)(argument1 + 0x10));
-  return;
-}
-}   // namespace f4m_141f5d620
-
 // @f4 0x141f5d660
 // hkMemoryMeshTexture::equals   hkmemorymeshtexture.cpp:140
 namespace f4m_141f5d670 {
@@ -385,34 +363,3 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
     return hkString::memCmp(m_data.begin(), otherTexture->m_data.begin(), m_data.getSize()) == 0;
 }
 }   // namespace f4m_141f5d670
-
-// @f4 0x141f5d830
-// hkMemoryMeshTexture::Sampler::operator new   hkmemorymeshtexture.h:27
-namespace f4m_141f5d840 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkMemoryMeshTexture_Sampler_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_141f5d840

@@ -1,6 +1,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -16,6 +17,8 @@ NiExtraDataController::NiExtraDataController(const BSFixedString &kExtraDataName
 
 NiExtraDataController::NiExtraDataController() {
 }
+
+NiExtraDataController::~NiExtraDataController() {}
 
 void NiExtraDataController::SetTarget(NiObjectNET *pkTarget) {
     m_spExtraData = 0;

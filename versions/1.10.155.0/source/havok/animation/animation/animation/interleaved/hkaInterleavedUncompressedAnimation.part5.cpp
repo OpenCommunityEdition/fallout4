@@ -215,16 +215,6 @@ void hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa1c60
-// hkaInterleavedUncompressedAnimation::getSizeInBytes   hkainterleaveduncompressedanimation.cpp:51
-namespace f4m_141fa1c70 {
-int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t argument1)
-{
-  return ((uint64_t)*(uint32_t *)(argument1 + 0x50) + (uint64_t)*(uint32_t *)(argument1 + 0x40) * 0xc) * 4 +
-         0x58;
-}
-}   // namespace f4m_141fa1c70
-
 // @f4 0x141fa1ca0
 // hkaInterleavedUncompressedAnimation::getNumDataChunks   hkainterleaveduncompressedanimation.cpp:184
 namespace f4m_141fa1cb0 {

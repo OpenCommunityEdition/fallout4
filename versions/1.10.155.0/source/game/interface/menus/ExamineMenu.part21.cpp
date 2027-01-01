@@ -4836,58 +4836,6 @@ int lambda_72e8bcd3_op_call(void* sortFunctor, const WorkbenchMenuBase::ModChoic
 }
 }   // namespace f4m_140b27aa0
 
-// @f4 0x140b27e50
-// <lambda_72f604ab213d86ca08853a3e850fcfec>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b27e60 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_72f604ab_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_5(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b27e60
-
-// @f4 0x140b28100
-// <lambda_54a342da1069e7e53b41ce52dc0af38b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b28110 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_54a342da_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b28110
-
-// @f4 0x140b28120
-// <lambda_54a342da1069e7e53b41ce52dc0af38b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b28130 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_54a342da(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b28130
-
 // @f4 0x140b28200
 // <lambda_6d6d9cbf46f7d86caf9d7066ab247924>::operator()   bgsobjectinstanceextra.h:177
 namespace f4m_140b28210 {
@@ -12425,19 +12373,6 @@ void init_InputRepeatHandler()
 }
 }   // namespace f4m_142a837f0
 
-// @f4 0x142a83860
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a83870 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a83870
-
 // @f4 0x142a83d40
 // `dynamic initializer for 'g_ExamineMenuFactory''   examinemenu.cpp:94
 namespace f4m_142a83d50 {
@@ -12457,40 +12392,6 @@ void init_g_ExamineMenuFactory()
     UI_RegisterMenu(p, "ExamineMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a83d50
-
-// @f4 0x142a83d80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a83d90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67204;
-extern float DAT_145a67208;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67204 = fBS2HkScaleSC_f;
-    DAT_145a67208 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a83d90
-
-// @f4 0x142a83db0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a83dc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a671f4;
-extern float DAT_145a671f8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a671f4 = fHk2BSScaleSC;
-    DAT_145a671f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a83dc0
 
 // @f4 0x142bcc060
 // `anonymous namespace'::`dynamic atexit destructor for 'InputRepeatHandler''

@@ -63,7 +63,6 @@
 "?NiInterpController_IsEqual@f4m_141c1c3e0@@YA_NPEAUMultiTargetControllerView@1@0@Z": "?IsEqual@NiInterpController@@UEAA_NPEAVNiObject@@@Z",
 "?NiInterpController_LinkObject@f4m_141c1c2f0@@YAXPEAX@Z": "?LinkObject@NiInterpController@@UEAAXAEAVNiStream@@@Z",
 "?NiInterpController_LoadBinary@NiInterpController@f4m_141c1c250@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiInterpController@@UEAAXAEAVNiStream@@@Z",
-"?NiInterpController_SaveBinary@f4m_141c1c350@@YAXPEAUMultiTargetTransformControllerSaveView@1@AEAVMultiTargetSaveStream@1@@Z": "?SaveBinary@NiInterpController@@UEAAXAEAVNiStream@@@Z",
 "?NiInterpController_ms_RTTI@f4m_142af09b0@@3UTypeInfo@1@A": "?ms_RTTI@NiInterpController@@2VNiRTTI@@B",
 "?NiMultiTargetTransformController_AllocateStorage@Array_141c1cee0@f4m_141c1cee0@@QEAAXG@Z": "?AllocateStorage@NiMultiTargetTransformController@@IEAAXG@Z",
 "?NiMultiTargetTransformController_AllocateStorage@NiMultiTargetTransformController@f4m_141c1c250@@QEAAXG@Z": "?AllocateStorage@NiMultiTargetTransformController@@IEAAXG@Z",
@@ -79,7 +78,6 @@
 "?NiTransformInterpolator_ctor@f4m_141c1cb30@@YAPEAXPEAXPEBX@Z": "??0NiTransformInterpolator@@QEAA@VNiQuatTransform@@@Z",
 "?ProcessClone@NiMultiTargetTransformController@f4m_141c1cd70@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiMultiTargetTransformController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?ProcessClone@NiTimeController@f4m_141c1cd70@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiTimeController@@UEAAXAEAVNiCloningProcess@@@Z",
-"?SaveBinary@f4m_141c1c350@@YAXPEAUMultiTargetTransformControllerSaveView@1@AEAVMultiTargetSaveStream@1@@Z": "?SaveBinary@NiMultiTargetTransformController@@UEAAXAEAVNiStream@@@Z",
 "?UpdateInterpolators@f4m_141c1cca0@@YAXPEAVNiMultiTargetTransformController@1@MM@Z": "?GuaranteeTimeRange@NiMultiTargetTransformController@@UEAAXMM@Z",
 "?init_ms_RTTI@f4m_142af09b0@@YAXXZ": "`dynamic initializer for 'NiMultiTargetTransformController::ms_RTTI''",
 "?op_delete_array@f4m_141c1cee0@@YAXPEAX@Z": "??_V@YAXPEAX@Z"

@@ -176,62 +176,6 @@ void Object::Text_CompositionString_dtor()
 }
 }   // namespace f4m_1423ec960
 
-// @f4 0x1423ecab0
-// Scaleform::GFx::Text::EditorKit::~EditorKit   text_editorkit.cpp:44
-namespace f4m_1423ecac0 {
-struct Object;
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	Member30_Object k30;
-};
-
-extern char DAT_142f0f800[];
-extern char DAT_142f0f790[];
-void Scaleform_AutoPtr_dtor(void*);
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-void Text_EditorKit_dtor(Object* apThis)
-{
-	apThis->p0 = DAT_142f0f800;
-	Scaleform_AutoPtr_dtor(&apThis->k30);
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	unsigned __int64 v1 = apThis->u20;
-	if (v1)
-	{
-	Scaleform_RefCountImpl_Release(v1);
-	}
-	unsigned __int64 v2 = apThis->u18;
-	if (v2)
-	{
-	Scaleform_RefCountImpl_Release(v2);
-	}
-	unsigned __int64 v3 = apThis->u10;
-	if (v3)
-	{
-	Scaleform_RefCountImpl_Release(v3);
-	}
-	apThis->p0 = DAT_142f0f790;
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_1423ecac0
-
 // @f4 0x1423ecba0
 // Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::operator=   sf_autoptr.h:57
 namespace f4m_1423ecbb0 {
@@ -846,76 +790,6 @@ bool EditorKit::CheckRestrict(wchar_t character) const
 }
 }}}
 }   // namespace f4m_1423eda20
-
-// @f4 0x1423edab0
-// Scaleform::GFx::Text::CompositionString::ClearHighlighting   text_editorkit.cpp:1653
-namespace f4m_1423edac0 {
-namespace Scaleform { namespace Render { namespace Text {
-
-struct HighlightDesc
-{
-    uint64_t StartPos;
-    uint64_t Length;
-};
-
-class Highlighter
-{
-public:
-    HighlightDesc* GetHighlighterPtr(unsigned int id);
-};
-
-class DocView
-{
-public:
-    Highlighter* CreateHighlighterManager();
-    void UpdateHighlight(const HighlightDesc& desc);
-};
-
-}}}
-
-namespace Scaleform { namespace GFx { namespace Text {
-
-class EditorKit
-{
-public:
-    Render::Text::DocView* GetDocument() const { return pDocView; }
-
-    char pad00[0x10];
-    Render::Text::DocView* pDocView;    // 0x10
-};
-
-class CompositionString
-{
-public:
-    void ClearHighlighting();
-    EditorKit* GetEditorKit() const { return pEditorKit; }
-
-    char pad00[0x18];
-    EditorKit* pEditorKit;              // 0x18
-    char pad20[0x78 - 0x20];
-    bool HasHighlightingFlag;           // 0x78
-    char pad79[0xd0 - 0x79];
-    unsigned int HighlightIds[10];      // 0xd0
-    unsigned char HighlightIdsUsed;     // 0xf8
-};
-
-// src: PC_PDB_2019 0x1423edac0
-void CompositionString::ClearHighlighting()
-{
-    HasHighlightingFlag = false;
-    Render::Text::Highlighter* phighlighter = GetEditorKit()->GetDocument()->CreateHighlighterManager();
-    for (size_t i = 0; i < HighlightIdsUsed; ++i)
-    {
-        Render::Text::HighlightDesc* pdesc = phighlighter->GetHighlighterPtr(HighlightIds[i]);
-        pdesc->StartPos = 0;
-        pdesc->Length = 0;
-        GetEditorKit()->GetDocument()->UpdateHighlight(*pdesc);
-    }
-    HighlightIdsUsed = 0;
-}
-
-}}}
-}   // namespace f4m_1423edac0
 
 // @f4 0x1423edf00
 // Scaleform::GFx::Text::EditorKit::ClearRestrict   text_editorkit.cpp:1491
@@ -1660,35 +1534,6 @@ void CompositionString::HighlightText(unsigned __int64 pos, unsigned __int64 len
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1423eeaf0
-
-// @f4 0x1423eecf0
-// Scaleform::GFx::Text::EditorKit::InvalidateSelectionColors   text_editorkit.cpp:1338
-namespace f4m_1423eed00 {
-extern "C" void Text_DocView_SetSelectionTextColor(void* self, uint32_t value);
-extern "C" void Text_DocView_SetSelectionBackgroundColor(void* self, uint32_t value);
-
-struct Cls_1423eed00 {
-    uint8_t unk00[0x10];
-    void* ptr10;
-    uint8_t unk18[0x78];
-    uint32_t u90;
-    uint32_t u94;
-    uint32_t u98;
-    uint32_t u9c;
-    uint16_t flagsA0;
-};
-
-extern "C" void Text_EditorKit_InvalidateSelectionColors(Cls_1423eed00* self)
-{
-    if (self->flagsA0 & 0x400) {
-        Text_DocView_SetSelectionTextColor(self->ptr10, self->u94);
-        Text_DocView_SetSelectionBackgroundColor(self->ptr10, self->u90);
-    } else {
-        Text_DocView_SetSelectionTextColor(self->ptr10, self->u9c);
-        Text_DocView_SetSelectionBackgroundColor(self->ptr10, self->u98);
-    }
-}
-}   // namespace f4m_1423eed00
 
 // @f4 0x1423eee70
 // Scaleform::GFx::Text::EditorKit::OnChar   text_editorkit.cpp:1029
@@ -3089,32 +2934,6 @@ bool Member::Text_EditorKit_OnKeyUp(void* name, void* context) throw()
 }
 }   // namespace f4m_1423ef8b0
 
-// @f4 0x1423ef900
-// Scaleform::GFx::Text::EditorKit::OnKillFocus   text_editorkit.cpp:1149
-namespace f4m_1423ef910 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	char pad18[0x80];
-	unsigned int u98;
-	unsigned int u9c;
-	unsigned short ua0;
-};
-
-void Text_DocView_SetSelectionTextColor(unsigned __int64, unsigned int);
-void Text_DocView_SetSelectionBackgroundColor(unsigned __int64, unsigned int);
-
-void Text_EditorKit_OnKillFocus(Object* apThis)
-{
-	Text_DocView_SetSelectionTextColor(apThis->u10, apThis->u9c);
-	Text_DocView_SetSelectionBackgroundColor(apThis->u10, apThis->u98);
-	apThis->ua0 = apThis->ua0 & 0xfb9f;
-}
-}   // namespace f4m_1423ef910
-
 // @f4 0x1423ef940
 // Scaleform::GFx::Text::EditorKit::OnMouseDown   text_editorkit.cpp:528
 namespace f4m_1423ef950 {
@@ -3292,53 +3111,6 @@ void Text_EditorKit_OnMouseMove(GridView* v, float x, float y)
 }
 }   // namespace f4m_1423efcd0
 
-// @f4 0x1423efd90
-// Scaleform::GFx::Text::EditorKit::OnMouseUp   text_editorkit.cpp:609
-namespace f4m_1423efda0 {
-struct TargetStruct
-{
-    uint8_t unk00[0xa0];
-    uint16_t field_a0;
-};
-
-extern "C" void Text_EditorKit_OnMouseUp(TargetStruct* self, void* arg1, void* arg2, uint8_t arg3)
-{
-    if (arg3 & 0x01)
-    {
-        return;
-    }
-
-    self->field_a0 &= 0xffdf;
-}
-}   // namespace f4m_1423efda0
-
-// @f4 0x1423efdb0
-// Scaleform::GFx::Text::EditorKit::OnSetFocus   text_editorkit.cpp:1142
-namespace f4m_1423efdc0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	char pad18[0x78];
-	unsigned int u90;
-	unsigned int u94;
-	char pad98[0x8];
-	unsigned short ua0;
-};
-
-void Text_DocView_SetSelectionTextColor(unsigned __int64, unsigned int);
-void Text_DocView_SetSelectionBackgroundColor(unsigned __int64, unsigned int);
-
-void Text_EditorKit_OnSetFocus(Object* apThis)
-{
-	Text_DocView_SetSelectionTextColor(apThis->u10, apThis->u94);
-	Text_DocView_SetSelectionBackgroundColor(apThis->u10, apThis->u90);
-	apThis->ua0 = apThis->ua0 | 0x400;
-}
-}   // namespace f4m_1423efdc0
-
 // @f4 0x1423f04b0
 // Scaleform::GFx::Text::CompositionString::Reformat   text_editorkit.cpp:1583
 namespace f4m_1423f04c0 {
@@ -3482,40 +3254,6 @@ extern "C" void Scaleform_AutoPtr_Reset(Cls_1423f0700* self, void* value, bool o
     }
 }
 }   // namespace f4m_1423f0700
-
-// @f4 0x1423f0790
-// Scaleform::GFx::Text::EditorKit::ResetBlink   text_editorkit.cpp:438
-namespace f4m_1423f07a0 {
-struct StateObject_1423f07a0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual bool unk10();
-
-    uint8_t unk08_pad[0x68];
-    uint64_t unk70;
-    uint8_t unk78_pad[0x28];
-    uint16_t flags;
-};
-
-void Text_EditorKit_ResetBlink(StateObject_1423f07a0* self, uint8_t allowFlag, uint8_t enableFlag)
-{
-    bool ready = self->unk10();
-    if (!ready && allowFlag != 0)
-    {
-        self->flags |= 0x8;
-    }
-    else
-    {
-        self->flags &= 0xFFF7;
-    }
-    self->unk70 = 0;
-    if (enableFlag != 0)
-    {
-        self->flags |= 0x10;
-    }
-}
-}   // namespace f4m_1423f07a0
 
 // @f4 0x1423f0800
 // Scaleform::ArrayData<Scaleform::RangeData<void *>,Scaleform::AllocatorLH<Scaleform::RangeData<void *>,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
@@ -3786,24 +3524,6 @@ void Owner_1423f0ca0::Text_CompositionString_SetCursorPosition(int64_t newOffset
 }
 }   // namespace f4m_1423f0ca0
 
-// @f4 0x1423f0de0
-// Scaleform::GFx::Text::CompositionString::SetPosition   text_editorkit.cpp:1605
-namespace f4m_1423f0df0 {
-struct Owner1423f0df0 {
-    char pad00[0x60];
-    void* target;
-};
-
-void Text_CompositionString_Reformat(Owner1423f0df0* owner, void* target);
-
-// src: reasoned name (stores the new target, then refreshes the owner with it)
-void SetTarget_1423f0df0(Owner1423f0df0* owner, void* target)
-{
-    owner->target = target;
-    Text_CompositionString_Reformat(owner, target);
-}
-}   // namespace f4m_1423f0df0
-
 // @f4 0x1423f1350
 // Scaleform::GFx::Text::EditorKit::SetRestrict   text_editorkit.cpp:1476
 namespace f4m_1423f1360 {
@@ -3888,57 +3608,6 @@ void Object_1423f13c0::Text_EditorKit_SetSelection(void* a, void* b)
     Text_DocView_SetSelection(target, a, b, Flag());
 }
 }   // namespace f4m_1423f13c0
-
-// @f4 0x1423f1440
-// Scaleform::GFx::Text::CompositionString::SetText   text_editorkit.cpp:1593
-namespace f4m_1423f1450 {
-class Object;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual unsigned __int64 V5();
-	char pad08[0x8];
-	unsigned __int64 u10;
-	char pad18[0x10];
-	Member28_Object k28;
-	unsigned __int64 u30;
-};
-
-void Text_CompositionString_ClearHighlighting();
-void Text_Paragraph_Clear(void*);
-void Text_Paragraph_SetText(void*, unsigned __int64, unsigned __int64, unsigned __int64);
-void Text_Paragraph_SetTextFormat(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
-void Text_Paragraph_AppendTermNull(void*, unsigned __int64, unsigned __int64);
-void Text_CompositionString_Reformat(Object*);
-
-void Text_CompositionString_SetText(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Text_CompositionString_ClearHighlighting();
-	Text_Paragraph_Clear(&apThis->k28);
-	unsigned __int64 r2 = apThis->V5();
-	Text_Paragraph_SetText(&apThis->k28, r2, auiArg1, auiArg2);
-	unsigned __int64 v0 = apThis->u30;
-	unsigned __int64 v1 = apThis->u10;
-	unsigned __int64 r4 = apThis->V5();
-	Text_Paragraph_SetTextFormat(&apThis->k28, r4, v1, 0, v0);
-	unsigned __int64 v2 = apThis->u10;
-	unsigned __int64 r6 = apThis->V5();
-	Text_Paragraph_AppendTermNull(&apThis->k28, r6, v2);
-	Text_CompositionString_Reformat(apThis);
-}
-}   // namespace f4m_1423f1450
 
 // @f4 0x1423f1650
 // Scaleform::GFx::Text::EditorKit::UpdateWideCursor   text_editorkit.cpp:297

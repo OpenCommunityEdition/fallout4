@@ -1,13 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBendLinkSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclBendLinkConstraintSet;
 class __declspec(dllexport) hclBendLinkConstraintSetMx;
 class __declspec(dllexport) hclStandardLinkConstraintSet;
 class __declspec(dllexport) hclStandardLinkConstraintSetMx;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintsetmx.h"
@@ -16,6 +13,7 @@ class __declspec(dllexport) hclStandardLinkConstraintSetMx;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -23,9 +21,7 @@ class __declspec(dllexport) hclStandardLinkConstraintSetMx;
 #include "havok/common/geometryutilities/misc/hkgeometryutils.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hclBendLinkConstraintSetMx::Batch>(hclBendLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclStandardLinkConstraintSetMx::Batch>(hclStandardLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
@@ -61,4 +57,3 @@ template void hkArray<hclBendLinkConstraintSet::Link, hkContainerHeapAllocator>:
 template void hkArray<hclStandardLinkConstraintSet::Link, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendLinkConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclStandardLinkConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);
-#endif

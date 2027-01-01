@@ -63,6 +63,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *);
 template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Add<BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *>(BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *);
 template void BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::ConstructItems<MagicSystem::CastingSource const &>(unsigned int, unsigned int, MagicSystem::CastingSource const &);
@@ -82,6 +90,7 @@ template BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::~B
 template NiPointer<BGSArtObjectCloneTask>::~NiPointer();
 template MagicSystem::CastingSource & BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int);
 template MagicSystem::CastingSource const & BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BGSArtObjectCloneTask>, BGSArtObjectCloneTask *>;
 template BSLight * NiPointer<BSLight>::operator->() const;
 template bool ArrayEqualFunctor<MagicSystem::CastingSource, MagicSystem::CastingSource>::operator()(MagicSystem::CastingSource const &, MagicSystem::CastingSource const &) const;
 template BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> * BSTSmartPointerIntrusiveRefCount<BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel>>::Acquire(BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *);

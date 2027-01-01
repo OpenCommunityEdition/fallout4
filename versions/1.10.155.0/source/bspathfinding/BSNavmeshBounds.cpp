@@ -1,3 +1,5 @@
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
 #include "bspathfinding/bsnavmeshbounds.h"
@@ -14,6 +16,8 @@ void BSNavmeshBounds::SetBoundingBox(const NiPoint3 &aBoxMin, const NiPoint3 &ab
     BoundingBoxMin = aBoxMin;
     BoundingBoxMax = aboxMax;
 }
+
+EditorNavMeshBounds::EditorNavMeshBounds() {}
 
 BSCompressedNavmeshBounds::BSCompressedNavmeshBounds() : BoundingBoxMin(NiPoint3::ZERO), BoundingBoxMax(NiPoint3::ZERO), pTriangles(0),
                                                      pVertices(0), uiNumTriangles(0), uiNumVertices(0) {}

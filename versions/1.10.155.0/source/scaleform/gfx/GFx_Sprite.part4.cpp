@@ -783,49 +783,6 @@ void Sprite::CloneInternalData(const InteractiveObject* src) {
 }
 }   // namespace f4m_14226ba30
 
-// @f4 0x14226ba70
-// Scaleform::GFx::Sprite::CreateAndReplaceDisplayObject   gfx_sprite.cpp:1409
-namespace f4m_14226ba80 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object3* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x11c];
-    int m11c; // +0x11c
-};
-
-struct Object3
-{
-    uint8_t pad0[0x30];
-    int m30; // +0x30
-};
-
-void GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(void*, void*, void*, Object*);
-
-void GFx_Sprite_CreateAndReplaceDisplayObject(Object2* apArg1, void* apArg2, void* apArg3, Object* apArg4)
-{
-    if (apArg4 != 0)
-    {
-        apArg4->m0 = 0;
-    }
-    GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(apArg1, apArg2, apArg3, apArg4);
-    if (apArg4 != 0)
-    {
-        if (apArg4->m0 != 0)
-        {
-            apArg4->m0->m30 = apArg1->m11c;
-        }
-    }
-}
-}   // namespace f4m_14226ba80
-
 // @f4 0x14226bac0
 // Scaleform::GFx::Sprite::DefaultOnEventLoad   gfx_sprite.cpp:1536
 namespace f4m_14226bad0 {
@@ -1063,38 +1020,6 @@ void GFx_Sprite_ForceShutdown(int64_t argument1)
 }
 }   // namespace f4m_14226bd40
 
-// @f4 0x14226bf50
-// Scaleform::GFx::Sprite::GetBytesLoaded   gfx_sprite.cpp:224
-namespace f4m_14226bf60 {
-namespace Scaleform
-{
-namespace GFx
-{
-
-class MovieDefRootNode;
-
-// Root-node lookup shared with the display object container.
-void* GFx_DisplayObjContainer_FindRootNode(const void* self);
-
-class Sprite
-{
-public:
-    unsigned long GetBytesLoaded() const;
-};
-
-// src: PC_PDB_2019 0x14226bf60
-unsigned long Sprite::GetBytesLoaded() const
-{
-    const MovieDefRootNode* proot = static_cast<const MovieDefRootNode*>(GFx_DisplayObjContainer_FindRootNode(this));
-    if (proot)
-        return *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(proot) + 0x2c);
-    return 0;
-}
-
-}
-}
-}   // namespace f4m_14226bf60
-
 // @f4 0x14226bf90
 // Scaleform::GFx::Sprite::GetDrawingContext   gfx_sprite.cpp:1652
 namespace f4m_14226bfa0 {
@@ -1199,61 +1124,6 @@ DrawingContext* Sprite_14226bfa0::GFx_Sprite_GetDrawingContext()
 }
 }   // namespace f4m_14226bfa0
 
-// @f4 0x14226c1a0
-// Scaleform::GFx::Sprite::GetHitArea   gfx_sprite.cpp:1708
-namespace f4m_14226c1b0 {
-namespace Scaleform { namespace GFx {
-
-class MovieImpl;
-class DisplayObject;
-
-class CharacterHandle
-{
-public:
-    DisplayObject* ResolveCharacter(MovieImpl* proot) const;
-};
-
-class MovieRoot
-{
-public:
-    char unk00[0x10];
-    MovieImpl* pMovieImpl;
-};
-
-class DisplayObject
-{
-public:
-    virtual void v0();
-    char unk08[0x18];
-    MovieRoot* pASRoot;
-    char unk28[0x42];
-    unsigned short Flags;
-    bool IsSprite() const { return (Flags >> 10) & 1; }
-};
-
-class Sprite : public DisplayObject
-{
-public:
-    char unk70[0xb8];
-    CharacterHandle* pHitAreaHandle;
-    virtual Sprite* GFx_Sprite_GetHitArea() const;
-};
-
-Sprite* Sprite::GFx_Sprite_GetHitArea() const
-{
-    if (pHitAreaHandle)
-    {
-        MovieImpl* root = pASRoot->pMovieImpl;
-        DisplayObject* ch = pHitAreaHandle->ResolveCharacter(root);
-        if (ch)
-            return ch->IsSprite() ? static_cast<Sprite*>(ch) : 0;
-    }
-    return 0;
-}
-
-}}
-}   // namespace f4m_14226c1b0
-
 // @f4 0x14226c220
 // Scaleform::GFx::Sprite::GetLevel   gfx_sprite.cpp:1429
 namespace f4m_14226c230 {
@@ -1329,110 +1199,6 @@ int Scaleform::GFx::Sprite::GetLevel() const
     return container->GetLevelSource()->GetLevel();
 }
 }   // namespace f4m_14226c230
-
-// @f4 0x14226c250
-// Scaleform::GFx::Sprite::GetLoadingFrame   gfx_sprite.cpp:234
-namespace f4m_14226c260 {
-namespace Scaleform { namespace GFx {
-class TimelineDef { public: virtual ~TimelineDef(); virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual unsigned GetLoadingFrame() const; };
-struct MovieDefRootNode { uint8_t pad[0x28]; unsigned LoadingFrame; uint32_t pad2c; bool ImportFlag; };
-class Sprite {
-public:
-    virtual unsigned GetLoadingFrame() const;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    MovieDefRootNode* pRootNode;   // 108
-    TimelineDef* pDef;             // 110
-};
-}}
-
-// src: PC_PDB_2019 0x14226c260
-unsigned Scaleform::GFx::Sprite::GetLoadingFrame() const {
-    return (pRootNode && !pRootNode->ImportFlag) ? pRootNode->LoadingFrame : pDef->GetLoadingFrame();
-}
-}   // namespace f4m_14226c260
-
-// @f4 0x14226c280
-// Scaleform::GFx::Sprite::GetMovieHeap   gfx_sprite.cpp:39
-namespace f4m_14226c290 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    Object3* m10; // +0x10
-};
-
-struct Object3
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-};
-
-
-void* GFx_Sprite_GetMovieHeap(Object* apArg1)
-{
-    return apArg1->m20->m10->m40;
-}
-}   // namespace f4m_14226c290
-
-// @f4 0x14226c2c0
-// Scaleform::GFx::Sprite::GetRectBounds   gfx_sprite.cpp:281
-namespace f4m_14226c2d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
-};
-
-void GFx_DisplayList_GetRectBounds(void*, void*);
-
-void* GFx_Sprite_GetRectBounds(Object* apArg1, void* apArg2)
-{
-    GFx_DisplayList_GetRectBounds(&apArg1->md8, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_14226c2d0
 
 // @f4 0x14226c2e0
 // Scaleform::GFx::Sprite::GetRenderContainer   gfx_sprite.cpp:1676
@@ -2581,166 +2347,6 @@ InteractiveObject* Sprite::GetTopParent(bool ignoreLockRoot) const
 }}
 }   // namespace f4m_14226c630
 
-// @f4 0x14226c930
-// Scaleform::GFx::Sprite::GotoLabeledFrame   gfx_sprite.cpp:1262
-namespace f4m_14226c940 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110(int);
-    uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0xf7];
-    Object2* m110; // +0x110
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual unsigned char vf13(void*, void*, int);
-};
-
-void GFx_LogBase_LogWarning(void*, const char*, void*);
-
-bool GFx_Sprite_GotoLabeledFrame(Object* apArg1, void* apArg2, int apArg3)
-{
-    unsigned int tmp;
-    Object2* value = apArg1->m110;
-    tmp = 0xffffffff;
-    if ((value->vf13(apArg2, &tmp, 0)) != 0)
-    {
-        apArg1->vf110(tmp + apArg3);
-        return true;
-    }
-    GFx_LogBase_LogWarning(&apArg1->m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", apArg2);
-    return false;
-}
-}   // namespace f4m_14226c940
-
 // @f4 0x14226c9d0
 // Scaleform::GFx::Sprite::IncrementFrameAndCheckForLoop   gfx_sprite.cpp:964
 namespace f4m_14226c9e0 {
@@ -3342,14 +2948,6 @@ bool Scaleform::GFx::Sprite::OnEvent(const EventId& id) {
 }
 }   // namespace f4m_14226cd70
 
-// @f4 0x14226cda0
-// Scaleform::GFx::Sprite::OnEventIntervalTimer   gfx_sprite.cpp:1552
-namespace f4m_14226cdb0 {
-// Empty stub: returns immediately without touching any state.
-void GFx_Sprite_OnEventIntervalTimer() {
-}
-}   // namespace f4m_14226cdb0
-
 // @f4 0x14226cdb0
 // Scaleform::GFx::Sprite::OnEventLoadProgress   gfx_sprite.cpp:1559
 namespace f4m_14226cdc0 {
@@ -3727,29 +3325,6 @@ void Sprite::OnGettingKeyboardFocus(unsigned int controllerIdx, FocusMovedType f
 
 } }
 }   // namespace f4m_14226cf20
-
-// @f4 0x14226cfb0
-// Scaleform::GFx::Sprite::OnIntervalTimer   gfx_sprite.cpp:240
-namespace f4m_14226cfc0 {
-namespace Scaleform
-{
-namespace GFx
-{
-
-class Sprite
-{
-public:
-    virtual void OnIntervalTimer(void* timer);
-};
-
-// src: PC_PDB_2019 0x14226cfc0
-void Sprite::OnIntervalTimer(void* timer)
-{
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_14226cfc0
 
 // @f4 0x14226cfc0
 // Scaleform::GFx::Sprite::OnKeyEvent   gfx_sprite.cpp:1493
@@ -4926,29 +4501,6 @@ namespace Scaleform { namespace GFx {
 } }
 }   // namespace f4m_14226d640
 
-// @f4 0x14226d6d0
-// Scaleform::GFx::Sprite::SetDirtyFlag   gfx_sprite.cpp:141
-namespace f4m_14226d6e0 {
-namespace Scaleform
-{
-namespace GFx
-{
-
-class Sprite
-{
-public:
-    void SetDirtyFlag();
-};
-
-// src: PC_PDB_2019 0x14226d6e0
-void Sprite::SetDirtyFlag()
-{
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_14226d6e0
-
 // @f4 0x14226d700
 // Scaleform::GFx::Sprite::SetHitArea   gfx_sprite.cpp:1689
 namespace f4m_14226d710 {
@@ -5245,134 +4797,6 @@ void Sprite::SetHitArea(Sprite* phitArea)
 } }
 }   // namespace f4m_14226d710
 
-// @f4 0x14226d810
-// Scaleform::GFx::Sprite::SetIMECandidateListFont   gfx_sprite.cpp:157
-namespace f4m_14226d820 {
-namespace Scaleform { namespace GFx {
-class FontHandle;
-class FontManager { public: void SetIMECandidateFont(FontHandle* pfont); };
-class MovieDefRootNode {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    FontManager* pFontManager;   // 38
-};
-class Sprite {
-public:
-    void SetIMECandidateListFont(FontHandle* pfontHandle);
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    MovieDefRootNode* pRootNode;   // 108
-};
-}}
-
-// src: PC_PDB_2019 0x14226d820
-void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
-    if (pfontHandle)
-        pRootNode->pFontManager->SetIMECandidateFont(pfontHandle);
-}
-}   // namespace f4m_14226d820
-
-// @f4 0x14226d9f0
-// Scaleform::GFx::Sprite::SetLoadedSeparately   gfx_sprite.cpp:134
-namespace f4m_14226da00 {
-struct Object_14226da00
-{
-    uint8_t unk00[0x138];
-    uint8_t flags;
-};
-
-void GFx_DisplayObjContainer_AssignRootNode(Object_14226da00* object, uint8_t value);
-
-void GFx_Sprite_SetLoadedSeparately(Object_14226da00* object, uint8_t enable)
-{
-    uint32_t flags = object->flags;
-    if (enable)
-        flags |= 0x10;
-    else
-        flags &= 0xffffffef;
-    object->flags = (uint8_t)flags;
-
-    if (enable)
-        GFx_DisplayObjContainer_AssignRootNode(object, 0);
-}
-}   // namespace f4m_14226da00
-
-// @f4 0x14226da40
-// Scaleform::GFx::Sprite::SetName   gfx_sprite.cpp:1719
-namespace f4m_14226da50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xf8];
-    void* mf8; // +0xf8
-};
-
-void GFx_DisplayObject_SetName(void*);
-
-void GFx_Sprite_SetName(Object* apArg1)
-{
-    GFx_DisplayObject_SetName(apArg1);
-    apArg1->mf8 = 0;
-}
-}   // namespace f4m_14226da50
-
-// @f4 0x14226daa0
-// Scaleform::GFx::Sprite::SetPause   gfx_sprite.cpp:933
-namespace f4m_14226dab0 {
-namespace Scaleform { namespace GFx {
-
-class Sprite
-{
-public:
-    virtual void SetPause(bool pause);
-};
-
-// src: PC_PDB_2019 0x14226dab0
-void Sprite::SetPause(bool pause)
-{
-}
-
-}}
-}   // namespace f4m_14226dab0
-
 // @f4 0x14226dab0
 // Scaleform::GFx::Sprite::SetPlayState   gfx_sprite.cpp:1277
 namespace f4m_14226dac0 {
@@ -5401,22 +4825,6 @@ void GFx_Sprite_SetPlayState(Object_14226dac0* object, uint32_t value)
         GFx_InteractiveObject_ModifyOptimizedPlayListLocal(object);
 }
 }   // namespace f4m_14226dac0
-
-// @f4 0x14226dae0
-// Scaleform::GFx::Sprite::SetRootNodeLoadingStat   gfx_sprite.cpp:146
-namespace f4m_14226daf0 {
-void GFx_Sprite_SetRootNodeLoadingStat(int64_t argument1,uint32_t argument2,uint32_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x108) != 0) {
-    *(uint32_t *)(*(int64_t *)(argument1 + 0x108) + 0x2c) = argument2;
-    if (*(char *)(*(int64_t *)(argument1 + 0x108) + 0x30) != '\0') {
-      argument3 = 0;
-    }
-    *(uint32_t *)(*(int64_t *)(argument1 + 0x108) + 0x28) = argument3;
-  }
-  return;
-}
-}   // namespace f4m_14226daf0
 
 // @f4 0x14226db40
 // Scaleform::GFx::Sprite::SetVisible   gfx_sprite.cpp:1636

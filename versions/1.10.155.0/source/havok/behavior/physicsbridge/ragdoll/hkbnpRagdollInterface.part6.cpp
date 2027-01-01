@@ -71,44 +71,6 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 }
 }   // namespace f4m_1417360a0
 
-// @f4 0x1417363e0
-// hkbnpRagdollInterface::isInWorld   hkbnpragdollinterface.cpp:76
-namespace f4m_1417363f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
-};
-
-
-bool hkbnpRagdollInterface_isInWorld(Object* apArg1)
-{
-    return (apArg1->m58 != 0);
-}
-}   // namespace f4m_1417363f0
-
-// @f4 0x141736a10
-// hkbnpRagdollInterface::getRigidBodyOfBone   hkbnpragdollinterface.cpp:453
-namespace f4m_141736a20 {
-struct TableHolder_141736a20
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void** table;               
-};
-
-void* hkbnpRagdollInterface_getRigidBodyOfBone(TableHolder_141736a20* holder, int index)
-{
-    return holder->table[index];
-}
-}   // namespace f4m_141736a20
-
 // @f4 0x141736a30
 // hkbnpRagdollInterface::getConstraintOfBone   hkbnpragdollinterface.cpp:459
 namespace f4m_141736a40 {
@@ -143,31 +105,6 @@ hkbnpRefCountedId<ConstraintHandle>* hkbnpRagdollInterface_getConstraintOfBone(O
     return self->m10->createHandle(handle);
 }
 }   // namespace f4m_141736a40
-
-// @f4 0x141736cb0
-// hkbnpRagdollInterface::getSkeleton   hkbnpragdollinterface.cpp:497
-namespace f4m_141736cc0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-};
-
-
-void* hkbnpRagdollInterface_getSkeleton(Object* apArg1)
-{
-    return apArg1->m18->m40;
-}
-}   // namespace f4m_141736cc0
 
 // @f4 0x141736cc0
 // hkbnpRagdollInterface::setSkeleton   hkbnpragdollinterface.cpp:502
@@ -270,44 +207,6 @@ void hkbnpRagdollInterface_setSkeleton(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_141736cd0
 
-// @f4 0x141736dd0
-// hkbnpRagdollInterface::getPoseWorldSpace   hkbnpragdollinterface.cpp:509
-namespace f4m_141736de0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void hknpRagdoll_getPoseWorldSpace(void*);
-
-void hkbnpRagdollInterface_getPoseWorldSpace(Object* apArg1)
-{
-    hknpRagdoll_getPoseWorldSpace(apArg1->m18);
-}
-}   // namespace f4m_141736de0
-
-// @f4 0x141736de0
-// hkbnpRagdollInterface::setPoseWorldSpace   hkbnpragdollinterface.cpp:514
-namespace f4m_141736df0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void hknpRagdoll_setPoseWorldSpace(void*);
-
-void hkbnpRagdollInterface_setPoseWorldSpace(Object* apArg1)
-{
-    hknpRagdoll_setPoseWorldSpace(apArg1->m18);
-}
-}   // namespace f4m_141736df0
-
 // @f4 0x141736df0
 // hkbnpRagdollInterface::addToWorld   hkbnpragdollinterface.cpp:519
 namespace f4m_141736e00 {
@@ -366,25 +265,6 @@ void hkbnpRagdollInterface_removeFromWorld(Object* apArg1)
     apArg1->m58 = 0;
 }
 }   // namespace f4m_141736e30
-
-// @f4 0x141736e50
-// hkbnpRagdollInterface::getPhysicsInterface   hkbnpragdollinterface.cpp:109
-namespace f4m_141736e60 {
-// hkbnpRagdollInterface_getPhysicsInterface: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkbnpRagdollInterface_getPhysicsInterface(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_141736e60
 
 // @f4 0x141736e60
 // hkbnpRagdollInterface::getRagdollData   hkbnpragdollinterface.cpp:114
@@ -515,27 +395,6 @@ bool hkbnpRagdollInterface::isRigidBodyDisabled(hknpBodyId bodyId) const
     return (boneIdx != -1) ? (m_disabledRigidBodies.get(boneIdx) != 0) : false;
 }
 }   // namespace f4m_141736fa0
-
-// @f4 0x141737030
-// hkbnpRagdollInterface::isBoneDisabled   hkbnpragdollinterface.cpp:579
-namespace f4m_141737040 {
-struct BitField_141737040 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t* bits;
-};
-
-bool hkbnpRagdollInterface_isBoneDisabled(BitField_141737040* field, int index)
-{
-    return (field->bits[index >> 5] >> (index & 0x1f)) & 1;
-}
-}   // namespace f4m_141737040
 
 // @f4 0x141737060
 // hkbnpRagdollInterface::isAnyRigidBodyDisabled   hkbnpragdollinterface.cpp:572
@@ -857,23 +716,6 @@ void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t value)
 }
 }   // namespace f4m_141737430
 
-// @f4 0x141737440
-// hkbnpRagdollInterface::getDisabledRigidBodySize   hkbnpragdollinterface.cpp:585
-namespace f4m_141737450 {
-// src: PC_PDB_2019 0x141737450  virtual int hkbnpRagdollInterface::getDisabledRigidBodySize() const
-struct hkbnpRagdollInterface_getDisabledRigidBodySize
-{
-    uint8_t pad0[0x50];   // 0x00
-    int value;                // 0x50
-    int get() const;
-};
-
-int hkbnpRagdollInterface_getDisabledRigidBodySize::get() const
-{
-    return value;
-}
-}   // namespace f4m_141737450
-
 // @f4 0x141737450
 // hkbnpRagdollInterface::getOriginalMassOfBody   hkbnpragdollinterface.cpp:650
 namespace f4m_141737460 {
@@ -925,23 +767,6 @@ float hkbnpRagdollInterface_getOriginalMassOfBody(Ragdoll_x* self, int bodyId)
     return result;
 }
 }   // namespace f4m_141737460
-
-// @f4 0x1417374d0
-// hkbnpRagdollInterface::setAddedToWorld   hkbnpragdollinterface.cpp:665
-namespace f4m_1417374e0 {
-// src: PC_PDB_2019 0x1417374e0  hkbnpRagdollInterface::setAddedToWorld
-struct hkbnpRagdollInterface
-{
-    uint8_t pad0[0x58];       // 0x00
-    bool addedToWorld;        // 0x58
-    void setAddedToWorld(bool addedToWorld);
-};
-
-void hkbnpRagdollInterface::setAddedToWorld(bool addedToWorld)
-{
-    this->addedToWorld = addedToWorld;
-}
-}   // namespace f4m_1417374e0
 
 // @f4 0x141738070
 // hkbnpRagdollInterface::cacheRigidBodyHandles   hkbnpragdollinterface.cpp:538

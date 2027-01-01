@@ -21,10 +21,7 @@
 },
 "5": {
 "??0BSNavmeshObstacleCoverData@f4m_1424fb0e0@@QEAA@XZ": "??0BSNavmeshObstacleCoverData@@QEAA@XZ",
-"??0BSNavmeshObstacleData@f4m_1424fae00@@QEAA@XZ": "??0BSNavmeshObstacleData@@QEAA@XZ",
 "??_7BSNavmeshObstacleCoverData@f4m_1424fb0e0@@6B@": "??_7BSNavmeshObstacleCoverData@@6B@",
-"??_7BSNavmeshObstacleData@f4m_1424fae00@@6B@": "??_7BSNavmeshObstacleData@@6B@",
-"??_7NiRefObject@f4m_1424fae00@@6B@": "??_7NiRefObject@@6B@",
 "??_7NiRefObject@f4m_1424fb0e0@@6B@": "??_7NiRefObject@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSNavmeshObstacleCoverData_QCoverEdge@Object_1424fb230@f4m_1424fb230@@QEBAPEA_KI@Z": "?QCoverEdge@BSNavmeshObstacleCoverData@@QEBAAEBVBSNavmeshCoverEdge@@I@Z",

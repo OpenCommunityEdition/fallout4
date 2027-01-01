@@ -12,6 +12,7 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 
 void CombatBehaviorSequence::Enter() {
     CombatBehaviorController::QCurrentThread()->Descend(uiCurrentChild);
@@ -136,6 +137,12 @@ CombatBehaviorDynamicConditionalNode::~CombatBehaviorDynamicConditionalNode() {
 void CombatBehaviorDynamicConditionalNode::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     UpdateTimer.SaveGame(apSaveGameBuffer);
     CombatBehaviorThread::Save(apSaveGameBuffer, pChildThread);
+}
+
+void CombatBehaviorRepeat::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    Flags.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fRepeatTime, 4, 0);
+    RepeatTimer.SaveGame(apSaveGameBuffer);
 }
 
 void CombatBehaviorRepeat::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

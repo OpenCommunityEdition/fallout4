@@ -304,29 +304,6 @@ void hkaPredictiveCompressedAnimation::recoverChunkData(const DataChunk* chunks,
 }
 }   // namespace f4m_142016b40
 
-// @f4 0x142019510
-// hkaPredictiveCompressedAnimation::getSizeInBytes   hkapredictivecompressedanimation.cpp:1046
-namespace f4m_142019520 {
-struct Layout_142019520 {
-    uint8_t unk00[0x40];
-    uint32_t field40;   
-    uint8_t unk44[0x0c];
-    uint32_t field50;   
-    uint8_t unk54[0x34];
-    uint32_t field88;   
-};
-
-uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout_142019520* self)
-{
-    uint32_t a = self->field50;
-    uint32_t b = self->field88;
-    uint64_t r8 = (uint64_t)b + 0x30;
-    r8 = a + r8 * 2;
-    uint32_t d = self->field40;
-    return (uint32_t)(d + r8 * 2);
-}
-}   // namespace f4m_142019520
-
 // @f4 0x142019970
 // hkaPredictiveCompressedAnimation::getCompressedDataOffset   hkapredictivecompressedanimation.cpp:291
 namespace f4m_142019980 {

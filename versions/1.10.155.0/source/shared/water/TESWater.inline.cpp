@@ -6,6 +6,7 @@ class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiGeometry;
 class __declspec(dllexport) NiFrustumPlanes;
 class __declspec(dllexport) TESWaterDisplacement;
+class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) TESWaterObject;
 class __declspec(dllexport) TESWaterReflections;
 class __declspec(dllexport) NiFogProperty;
@@ -26,6 +27,7 @@ class __declspec(dllexport) BSPortalSharedNode;
 class __declspec(dllexport) BSCompoundFrustum;
 class __declspec(dllexport) BSWaterShaderMaterial;
 class __declspec(dllexport) NiPlane;
+class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSCubeMapCamera;
 class __declspec(dllexport) BSSpinLock;
 
@@ -53,7 +55,9 @@ class __declspec(dllexport) BSSpinLock;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bscubemapcamera.h"
 #include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shaders/bswatershadermaterial.h"
 #include "bsshader/shaders/bswatershaderproperty.h"
 #include "bsshader/shadowscenenode.h"
@@ -93,6 +97,14 @@ class __declspec(dllexport) BSSpinLock;
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -167,6 +179,12 @@ template NiPointer<TESWaterDisplacement> & BSTArray<NiPointer<TESWaterDisplaceme
 template NiPointer<TESWaterNormals> & BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<TESWaterObject> & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<TESWaterReflections> & BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSCubeMapCamera>, BSCubeMapCamera *>;
+template struct EmitConversion<NiPointer<BSMultiBoundAABB>, BSMultiBoundAABB *>;
+template struct EmitConversion<NiPointer<TESWaterDisplacement>, TESWaterDisplacement *>;
+template struct EmitConversion<NiPointer<TESWaterNormals>, TESWaterNormals *>;
+template struct EmitConversion<NiPointer<TESWaterObject>, TESWaterObject *>;
+template struct EmitConversion<NiPointer<TESWaterReflections>, TESWaterReflections *>;
 template BSWaterShaderMaterial * BSTSmartPointer<BSWaterShaderMaterial, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSCubeMapCamera * NiPointer<BSCubeMapCamera>::operator->() const;
 template TESWaterDisplacement * NiPointer<TESWaterDisplacement>::operator->() const;

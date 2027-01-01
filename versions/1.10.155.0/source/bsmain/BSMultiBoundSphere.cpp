@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSMultiBoundSphere::BSMultiBoundSphere() {}
 
@@ -17,8 +18,20 @@ void BSMultiBoundSphere::CopyMembers(BSMultiBoundSphere *pDest, NiCloningProcess
     pDest->Radius = Radius;
 }
 
+void BSMultiBoundSphere::LoadBinary(NiStream &arStream) {
+    BSMultiBoundShape::LoadBinary(arStream);
+    Center.LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, Radius);
+}
+
 void BSMultiBoundSphere::LinkObject(NiStream &arStream) {
     BSMultiBoundShape::LinkObject(arStream);
+}
+
+void BSMultiBoundSphere::SaveBinary(NiStream &arStream) {
+    BSMultiBoundShape::SaveBinary(arStream);
+    Center.SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, Radius);
 }
 
 BSMultiBoundShape::BSMBShapeType BSMultiBoundSphere::QType() const {

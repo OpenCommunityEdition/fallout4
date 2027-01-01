@@ -6,6 +6,16 @@
 
 extern const char AnimationEventDataRootPathSC[35];
 
+namespace {
+
+BehaviorGraphSpecificData::BehaviorGraphSpecificData() {}
+
+}  // namespace
+
+ImportantEventData::ImportantEventData() : bMotionDriven(false) {}
+
+ImportantEventData::ImportantEventData(const char *apEventName) : EventName(apEventName), bMotionDriven(false) {}
+
 ImportantEventData::ImportantEventData(const ImportantEventData &arCopy) : EventName(arCopy.EventName),
     ClipGeneratorNameA(arCopy.ClipGeneratorNameA) {
     bMotionDriven = arCopy.bMotionDriven;

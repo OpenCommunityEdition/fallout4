@@ -8,6 +8,7 @@ class __declspec(dllexport) BSPathingStreamWrite;
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
+#include "bspathfinding/bspathingstreamsimplebuffer.h"
 #include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentactorstate.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
@@ -24,6 +25,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSPathingStreamSimpleBufferWrite::BSPathingStreamSimpleBufferWrite(char (&)[8]);
+template BSPathingStreamSimpleBufferWrite::BSPathingStreamSimpleBufferWrite(char (&)[256]);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);

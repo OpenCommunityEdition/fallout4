@@ -27,6 +27,13 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &);
 template void BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>::Add<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>>>>::ClearEach<BSScript::ObjBindPolicyInternal::ClearAttachedScriptsFunctor>(BSScript::ObjBindPolicyInternal::ClearAttachedScriptsFunctor &, bool);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>>>>::ClearEach<BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor>(BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor &, bool);

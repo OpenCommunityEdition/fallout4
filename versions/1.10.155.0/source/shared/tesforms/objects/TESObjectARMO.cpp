@@ -8,11 +8,14 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/enchantmentitem.h"
+#include "shared/misc/bipedanimdef.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/bgsmaterialswap.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
+
+namespace BGSTypedFormValuePair { void Clear(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *&); }
 
 namespace {
 
@@ -60,6 +63,14 @@ void ModBlockBashMaterial(TESObjectARMO::InstanceData &arData, const BGSMod::Pro
 SettingT<GameSettingCollection> sPropModNameArmoEnchantment("sPropModNameArmoEnchantment", "Enchantment");
 SettingT<GameSettingCollection> fPropModScaleArmofWeight("fPropModScaleArmofWeight", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmofWeight("sPropModNameArmofWeight", "fWeight");
+
+bool GetfWeight(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value &arDest) {
+    float fWeight = arData.fWeight;
+    arDest.eOP = BGSMod::Filter::OP_FLOAT;
+    arDest.uValue.f = fWeight;
+    return true;
+}
+
 SettingT<GameSettingCollection> fPropModScaleArmouiValue("fPropModScaleArmouiValue", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmouiValue("sPropModNameArmouiValue", "uiValue");
 
@@ -103,6 +114,82 @@ bool GetusIndex(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value
 SettingT<GameSettingCollection> fPropModScaleArmofColorRemappingIndex("fPropModScaleArmofColorRemappingIndex", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmofColorRemappingIndex("sPropModNameArmofColorRemappingIndex", "fColorRemappingIndex");
 
+bool GetfColorRemappingIndex(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value &arDest) {
+    float fColorRemappingIndex = arData.fColorRemappingIndex;
+    arDest.eOP = BGSMod::Filter::OP_FLOAT;
+    arDest.uValue.f = fColorRemappingIndex;
+    return true;
+}
+
+void TESObjectARMO::Copy(TESForm *apCopy) {
+    if (apCopy && apCopy->GetFormTypeAsChar() == 29) {
+        CopyAllComponents(apCopy);
+        CopyHelper(static_cast<TESObjectARMO *>(apCopy));
+        pTemplate = static_cast<TESObjectARMO *>(apCopy)->pTemplate;
+    }
+}
+
+bool TESObjectARMO::GetShield(BIPED_OBJECT aeShieldObject) const {
+    return FillsBipedSlot(aeShieldObject);
+}
+
+float TESObjectARMO::GetDesirability(TBO_InstanceData *apInstanceData, const TESForm *apUser) const {
+    if (apUser && apUser->GetFormTypeAsChar() == 65)
+        return apUser->GetDesirability(apInstanceData, this);
+    return static_cast<float>(data.usRating);
+}
+
 TESObjectARMO::InstanceData::InstanceData() : pEnchantments(0), pMaterialSwapA(0), pBlockBashData(0), pKeywords(0), pDamageTypesA(0),
                                           pActorValuesA(0), fWeight(0.0f), fColorRemappingIndex(FLT_MAX), uiValue(0), uiHealth(0),
                                           eStaggerRating(STAGGER_NONE), usRating(0), usIndex(0) {}
+
+void TESObjectARMO::InstanceData::Clear() {
+    DeleteBlockBashData();
+    DeleteEnchantmentArray();
+    DeleteMaterialSwapArray();
+    DeleteKeywordData();
+    BGSTypedFormValuePair::Clear(pDamageTypesA);
+    BGSTypedFormValuePair::Clear(pActorValuesA);
+}
+
+BGSKeywordForm *TESObjectARMO::InstanceData::GetKeywordData() const {
+    return pKeywords;
+}
+
+void TESObjectARMO::InstanceData::DeleteKeywordData() {
+    delete pKeywords;
+    pKeywords = 0;
+}
+
+BGSBlockBashData *TESObjectARMO::InstanceData::GetBlockBashData() const {
+    return pBlockBashData;
+}
+
+void TESObjectARMO::InstanceData::DeleteBlockBashData() {
+    delete pBlockBashData;
+    pBlockBashData = 0;
+}
+
+BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *TESObjectARMO::InstanceData::GetEnchantmentArray() const {
+    return pEnchantments;
+}
+
+BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *TESObjectARMO::InstanceData::GetMaterialSwapArray() const {
+    return pMaterialSwapA;
+}
+
+float TESObjectARMO::InstanceData::GetWeight() const {
+    return fWeight;
+}
+
+int TESObjectARMO::InstanceData::GetValue() const {
+    return uiValue;
+}
+
+unsigned int TESObjectARMO::InstanceData::GetHealth() const {
+    return uiHealth;
+}
+
+float TESObjectARMO::InstanceData::GetColorRemappingIndex() const {
+    return fColorRemappingIndex;
+}

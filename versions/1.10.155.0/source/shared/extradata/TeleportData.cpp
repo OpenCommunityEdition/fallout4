@@ -46,6 +46,14 @@ void DoorTeleportData::SetTeleportRotation(const NiPoint3 &aTeleportRot) {
     rotation = aTeleportRot;
 }
 
+void DoorTeleportData::Copy(DoorTeleportData *apCopy) {
+    hLinkedDoor = apCopy->hLinkedDoor;
+    pTransitionCell = apCopy->pTransitionCell;
+    position = apCopy->position;
+    rotation = apCopy->rotation;
+    cFlags = apCopy->cFlags;
+}
+
 bool DoorTeleportData::Compare(DoorTeleportData *apCompare) {
     if (hLinkedDoor != apCompare->hLinkedDoor || pTransitionCell != apCompare->pTransitionCell || position.x != apCompare->position.x
         || position.y != apCompare->position.y || position.z != apCompare->position.z || rotation.x != apCompare->rotation.x

@@ -59,46 +59,6 @@ void DestroyImageSpaceEffectMap(ImageSpaceEffectMap_Object* effect)
 }
 }   // namespace f4m_1428d4e30
 
-// @f4 0x1428d4fd0
-// ImageSpaceEffectMap::UpdateParams   imagespaceeffectmap.cpp:47
-namespace f4m_1428d4fe0 {
-// src: reasoned layout from this function: the effect's input texture holder (the texture at +8)
-struct MapEffectInput {
-    void* unk00;
-    void* texture;  // 08
-};
-
-// src: RTTI (.?AVImageSpaceEffectMap@@, an ImageSpaceEffect); fields from this function
-struct ImageSpaceEffectMapView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void** shaders;           // 30 the effect's shader list (first entry used)
-    void* unk38;
-    void* unk40;
-    MapEffectInput* input;    // 48
-};
-
-void ImageSpaceTexture_GetDimensions(void* texture, int* width, int* height);  // the texture's size in pixels
-void ImageSpaceShaderParam_SetPixelConstant(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
-
-// src: RTTI (slot 9 of ImageSpaceEffectMap's vtable); the function's name is not known. It sets the first shader's
-// constant 0 to one texel of the input texture (1/width, 1/height, 0, 0) and reports success. The second argument
-// (the effect parameters the slot is given) is not used here.
-bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* parameters)
-{
-    void* shader = effect->shaders[0];
-    int width;
-    int height;
-    ImageSpaceTexture_GetDimensions(effect->input->texture, &width, &height);
-    ImageSpaceShaderParam_SetPixelConstant(shader, 0, 1.0f / (float)width, 1.0f / (float)height, 0.0f, 0.0f);
-    return true;
-}
-}   // namespace f4m_1428d4fe0
-
 // @f4 0x1428d50a0
 // ImageSpaceEffectMap::IsActive   imagespaceeffectmap.h:44
 namespace f4m_1428d50b0 {

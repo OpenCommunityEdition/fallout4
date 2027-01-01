@@ -165,13 +165,3 @@ void GFx_ImageCreator_CreateImage(Holder_1422fcea0* holder, SourceData_1422fcea0
     target->unk60(&param);
 }
 }   // namespace f4m_1422fcea0
-
-// @f4 0x1422fd350
-// Scaleform::GFx::ImageCreator::LoadProtocolImage   gfx_imagecreator.cpp:53
-namespace f4m_1422fd360 {
-// Name unknown; returns zero.
-int GFx_ImageCreator_LoadProtocolImage()
-{
-    return 0;
-}
-}   // namespace f4m_1422fd360

@@ -1,14 +1,19 @@
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/animationspeedinformationconcreteclasses.h"
 #include "bsanimation/bsanimationenums.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern BSFixedString IndividualClipAnimationSpeedContourNameSC;
 extern BSFixedString SpeedSampledAnimationSpeedContourNameSC;
 extern BSFixedString CollectionAnimationSpeedContourNameSC;
+namespace SaveLoadBinaryHelpers { bool LoadContourArray(NiBinaryStream &, unsigned int, BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &); }
 
 namespace {
 
@@ -28,6 +33,10 @@ const BSFixedString &IndividualClipAnimationSpeedContour::GetContourTypeImpl() c
     return IndividualClipAnimationSpeedContourNameSC;
 }
 
+SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour() : DataZeroCentered(true) {}
+
+SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour() {}
+
 const BSFixedString &SpeedSampledAnimationSpeedContour::GetContourClassName() {
     return SpeedSampledAnimationSpeedContourNameSC;
 }
@@ -35,6 +44,8 @@ const BSFixedString &SpeedSampledAnimationSpeedContour::GetContourClassName() {
 const BSFixedString &SpeedSampledAnimationSpeedContour::GetContourTypeImpl() const {
     return SpeedSampledAnimationSpeedContourNameSC;
 }
+
+CollectionAnimationSpeedContour::CollectionAnimationSpeedContour() : bDirectionCollection(false) {}
 
 CollectionAnimationSpeedContour::~CollectionAnimationSpeedContour() {}
 
@@ -52,4 +63,10 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 
 const BSFixedString &CollectionAnimationSpeedContour::GetContourTypeImpl() const {
     return CollectionAnimationSpeedContourNameSC;
+}
+
+void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream &arStream, unsigned int auiStreamVersionC) {
+    SaveLoadBinaryHelpers::LoadContourArray(arStream, auiStreamVersionC, ContourA);
+    if (auiStreamVersionC >= 2)
+        NiStreamLoadBinary(arStream, bDirectionCollection);
 }

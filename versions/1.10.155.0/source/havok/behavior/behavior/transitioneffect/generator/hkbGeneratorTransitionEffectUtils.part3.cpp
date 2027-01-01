@@ -32,19 +32,3 @@ void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(Layou
     }
 }
 }   // namespace f4m_1419bec40
-
-// @f4 0x1419bec80
-// hkEnum<enum hkbGeneratorTransitionEffect::ChildState,signed char>::operator enum hkbGeneratorTransitionEffect::ChildState   hkbasetypes.h:759
-namespace f4m_1419bec90 {
-// src: PC_PDB_2019 0x1419bec90  hkEnum<hkbGeneratorTransitionEffect::ChildState,signed char>::operator hkbGeneratorTransitionEffect::ChildState() const
-struct hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState
-{
-    int8_t value;             // 0x00
-    int get() const;
-};
-
-int hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState::get() const
-{
-    return value;
-}
-}   // namespace f4m_1419bec90

@@ -8,6 +8,10 @@
 
 namespace BSSystemFileStreamer { bool QEnabled(); }
 namespace BSSystemFileStreamer { void WaitOnSignalCount(volatile unsigned int *, unsigned int, bool, BSEventFlag *); }
+namespace BSSystemFileStreamer { bool RequestAt(const BSSystemFile *, const ID &, unsigned __int64, unsigned __int64, unsigned int, BSEventFlag *); }
+namespace BSResource { extern __declspec(thread) bool bEnableSignalOnPrefetch; }
+namespace BSSystemFileStreamer { void Signal(); }
+namespace BSResource { extern __declspec(thread) unsigned int PrefetchedWhileDisabled; }
 
 namespace BSResource {
 
@@ -30,6 +34,16 @@ ErrorCode TranslateErrorCode(BSSystemFile::ErrorCode aeErrorCode) {
 namespace BSResource { namespace {
 
 TranslatedPath::~TranslatedPath() {}
+
+void PrefetchFromSystemFile(const BSSystemFile &arFile, const BSSystemFileStreamer::ID &arPathID, unsigned __int64 auiBytes,
+                            unsigned __int64 auiOffset, unsigned int auiPriority) {
+    if (BSSystemFileStreamer::RequestAt(&arFile, arPathID, auiBytes, auiOffset, auiPriority, 0)) {
+        if (bEnableSignalOnPrefetch)
+            BSSystemFileStreamer::Signal();
+        else
+            ++PrefetchedWhileDisabled;
+    }
+}
 
 LooseFileSBTraits::LooseFileSBTraits() {}
 
@@ -54,6 +68,19 @@ void LooseFileAsyncBase::FunctorType::operator()(BSSystemFile::ErrorCode aeError
     uiTransferred = aiValue;
 }
 
+ErrorCode LooseFileAsyncBase::PrefetchAt(unsigned __int64 auiBytes, unsigned __int64 auiOffset, unsigned int auiPriority,
+                                         const BSSystemFile &arFile) const {
+    if (BSSystemFileStreamer::RequestAt(&arFile, PathID, auiBytes, auiOffset, auiPriority, 0)) {
+        if (bEnableSignalOnPrefetch)
+            BSSystemFileStreamer::Signal();
+        else
+            ++PrefetchedWhileDisabled;
+    }
+    return EC_NONE;
+}
+
+LooseFileAsyncChild::~LooseFileAsyncChild() {}
+
 const BSSystemFile &LooseFileAsyncStream::QFile() const {
     return File;
 }
@@ -74,6 +101,16 @@ Location *LooseFileStream::QLocation() const {
     return pLocation;
 }
 
+ErrorCode LooseFileStream::DoPrefetchAt(unsigned __int64 auiBytes, unsigned __int64 auiOffset, unsigned int auiPriority) const {
+    if (BSSystemFileStreamer::RequestAt(&File, PathID, auiBytes, auiOffset, auiPriority, 0)) {
+        if (bEnableSignalOnPrefetch)
+            BSSystemFileStreamer::Signal();
+        else
+            ++PrefetchedWhileDisabled;
+    }
+    return EC_NONE;
+}
+
 ErrorCode LooseFileStream::DoWaitTags(volatile unsigned int *apuiCompletionTag, unsigned int auiCompletionTagWaitValue,
                                       BSEventFlag *apEventFlag) const {
     if (BSSystemFileStreamer::QEnabled()) {
@@ -85,6 +122,10 @@ ErrorCode LooseFileStream::DoWaitTags(volatile unsigned int *apuiCompletionTag, 
 
 ErrorCode LooseFileStream::DoGetInfo(Info &arResult) {
     return GetFileInfo(arResult);
+}
+
+unsigned __int64 LooseFileStream::DoGetKey() const {
+    return static_cast<unsigned __int64>(PathID) << 32;
 }
 
 }}  // namespace BSResource

@@ -22,3 +22,7 @@ CustomGeometryConverter::CustomGeometryConverter(hknpShape::ConvexRadiusDisplayM
                                                  m_radiusMode(radiusMode), m_defaultConvexRadius(defaultConvexRadius) {}
 
 }  // namespace
+
+int hknpCompressedMeshShape::getNumPrimitiveKeys() const {
+    return m_data->m_meshTree.m_numPrimitiveKeys;
+}

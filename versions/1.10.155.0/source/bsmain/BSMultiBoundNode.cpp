@@ -12,6 +12,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSMultiBoundNode::BSMultiBoundNode() {
     spMultiBound = 0;
@@ -38,11 +39,22 @@ BSMultiBoundNode::BSMultiBoundNode(NiNode *apNode) : BSNiNode(apNode, true) {
     fLastAccumTime = 0.0f;
 }
 
+BSMultiBoundNode::~BSMultiBoundNode() {
+    spMultiBound = 0;
+}
+
 void BSMultiBoundNode::CopyMembers(BSMultiBoundNode *pDest, NiCloningProcess &arCloneData) {
     BSNiNode::CopyMembers(pDest, arCloneData);
     NiObject *pCreateClone = spMultiBound->CreateClone(arCloneData);
     pDest->spMultiBound = static_cast<BSMultiBound *>(pCreateClone);
     pDest->CullingMode = CullingMode;
+}
+
+void BSMultiBoundNode::LoadBinary(NiStream &arStream) {
+    NiNode::LoadBinary(arStream);
+    arStream.ReadLinkID();
+    if (arStream.m_BSStreamHeader.uiVersion >= 78)
+        NiStreamLoadBinary(arStream, CullingMode);
 }
 
 void BSMultiBoundNode::LinkObject(NiStream &arStream) {
@@ -56,6 +68,12 @@ bool BSMultiBoundNode::RegisterStreamables(NiStream &arStream) {
         return false;
     spMultiBound->RegisterStreamables(arStream);
     return true;
+}
+
+void BSMultiBoundNode::SaveBinary(NiStream &arStream) {
+    NiNode::SaveBinary(arStream);
+    arStream.SaveLinkID(spMultiBound);
+    NiStreamSaveBinary(arStream, CullingMode);
 }
 
 bool BSMultiBoundNode::IsEqual(NiObject *apObject) {

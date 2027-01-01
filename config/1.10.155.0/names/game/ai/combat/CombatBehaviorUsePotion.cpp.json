@@ -37,7 +37,6 @@
 "?CheckUsePotion@CombatBehaviorContextUsePotion@f4m_1411d7590@@QEBA_NXZ": "?CheckUsePotion@CombatBehaviorContextUsePotion@@QEBA_NXZ",
 "?CombatBehaviorContextMagic_ctor@Record1411d8010@f4m_1411d8010@@QEAAXPEAUSource1411d8010@2@@Z": "??0CombatBehaviorContextMagic@@QEAA@PEAVCombatInventoryItem@@@Z",
 "?CombatBehaviorContextMagic_ctor_2@f4m_1411d8450@@YAXPEAX@Z": "??0CombatBehaviorContextMagic@@QEAA@XZ",
-"?CombatBehaviorContextUsePotion_LoadGame@f4m_1411d7520@@YAXPEAUOwner@1@PEAX@Z": "?LoadGame@CombatBehaviorContextUsePotion@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?CombatBehaviorContextUsePotion_ctor_2@f4m_1411d8450@@YAPEAXPEAX@Z": "??0CombatBehaviorContextUsePotion@@QEAA@XZ",
 "?CombatBehaviorController_pCurrentThread@f4m_1411d7400@@3PEAUCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorController_pCurrentThread@f4m_1411d7590@@3PEAUCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",

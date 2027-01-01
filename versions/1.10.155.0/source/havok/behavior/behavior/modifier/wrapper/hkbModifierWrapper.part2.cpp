@@ -8,38 +8,6 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ef0f70
-// hkbModifierWrapper::hkbModifierWrapper   hkbmodifierwrapper.cpp:16
-namespace f4m_141ef0f80 {
-// src: PC_PDB_2019 0x141ef0f80 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-enum hkbNodeType {};
-
-extern char DAT_142e591e8[];
-
-void* hkbNode_ctor(void* self, hkbNodeType);
-
-class hkbModifierWrapper
-{
-protected:
-    hkbModifierWrapper(hkbNodeType);
-
-    uint8_t base00[0x50];   // hkbNode (constructor 0x1418bb520)
-    uint8_t unk50;   // 50
-    uint8_t pad51[0x7];
-    struct { uint64_t unk00; } m_modifier;   // 58 hkRefPtr<hkbModifier>
-};
-
-hkbModifierWrapper::hkbModifierWrapper(hkbNodeType nodeType)
-{
-    hkbNode_ctor(this, nodeType);
-    unk50 = (uint8_t)0x1;
-    ((void**)this)[0] = (void*)DAT_142e591e8;
-    m_modifier.unk00 = 0;
-}
-}   // namespace f4m_141ef0f80
-
 // @f4 0x141ef0fb0
 // hkbModifierWrapper::hkbModifierWrapper   hkbmodifierwrapper.cpp:22
 namespace f4m_141ef0fc0 {

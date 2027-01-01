@@ -396,57 +396,6 @@ void RegisterProcedureWanderFactory() // src: RTTI
 }
 }   // namespace f4m_140714f60
 
-// @f4 0x140715080
-// BGSProcedureWanderExecState::BGSProcedureWanderExecState   bgsprocedurewander.cpp:510
-namespace f4m_140715090 {
-// src: PC_PDB_2019 0x140715090 (class layouts from the same build)
-class IAIWorldLocation;
-class PathingRequest;
-struct BSTSmartPointerIntrusiveRefCount {};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
-struct AITimeStamp
-{
-    float fTime;
-    AITimeStamp() : fTime(-3.402823466e+38f) {}
-};
-
-template <class T, class RefCount>
-struct BSTSmartPointer
-{
-    T* pObject;
-    BSTSmartPointer() : pObject(0) {}
-};
-
-class BGSProcedureWanderExecState : public BGSTypedItem<BGSProcedureWanderExecState, IProcedureTreeExecState>
-{
-public:
-    BGSProcedureWanderExecState();
-
-    const IAIWorldLocation* pLocation;   // 08
-    AITimeStamp fDelayTimer;             // 10
-    float fMinDist;                      // 14
-    int FramesWaitedForSuccess;          // 18
-    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spPathRequest;   // 20
-    bool bPreferredOnly;                 // 28
-};
-
-BGSProcedureWanderExecState::BGSProcedureWanderExecState()
-    : pLocation(0), fMinDist(0.0f), FramesWaitedForSuccess(0), bPreferredOnly(false)
-{
-}
-}   // namespace f4m_140715090
-
 // @f4 0x1407150e0
 // BGSProcedureWanderExecState::Process   bgsprocedurewander.cpp:185
 namespace f4m_1407150f0 {
@@ -471,35 +420,6 @@ uint64_t BGSProcedureWanderExecState_Process(uint64_t arg1, uint64_t arg2, uint6
     return value2;
 }
 }   // namespace f4m_1407150f0
-
-// @f4 0x140715120
-// BGSProcedureWanderExecState::~BGSProcedureWanderExecState   bgsprocedurewander.cpp:515
-namespace f4m_140715130 {
-struct RefObj_140715130 {
-    virtual void* Destroy(uint32_t flags) throw();
-    volatile long refCount;
-    int pad;
-};
-
-struct IProcedureTreeExecState {
-    virtual ~IProcedureTreeExecState() throw() {}
-};
-
-struct BGSProcedureWanderExecState : IProcedureTreeExecState {
-    char pad[0x18];
-    RefObj_140715130* ref;
-
-    void BGSProcedureWanderExecState_RecycleChildren() throw();
-    virtual ~BGSProcedureWanderExecState() throw();
-};
-
-BGSProcedureWanderExecState::~BGSProcedureWanderExecState() throw() {
-    BGSProcedureWanderExecState_RecycleChildren();
-    RefObj_140715130* r = ref;
-    if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
-        r->Destroy(1);
-}
-}   // namespace f4m_140715130
 
 // @f4 0x140715170
 // BGSProcedureWanderExecState::RecycleChildren   bgsprocedurewander.cpp:550
@@ -1302,93 +1222,6 @@ void DestroyNamedEntry_140716190() {
     }
 }
 }   // namespace f4m_140716190
-
-// @f4 0x1407168d0
-// BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1407168e0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1407168e0
-
-// @f4 0x1407169d0
-// BGSProcedureWanderExecState::`scalar deleting destructor'
-namespace f4m_1407169e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49808[];
-extern unsigned char DAT_142cfb2f8[];
-extern unsigned char DAT_1438cc980[];
-void* BGSProcedureWanderExecState_RecycleChildren(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureWanderExecState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cfb2f8;
-    BGSProcedureWanderExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m20 != 0)
-    {
-        Object2* value2 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
-        {
-            value2->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_142c49808;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1407169e0
 
 // @f4 0x142a61fe0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

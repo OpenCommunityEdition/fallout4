@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hknpSolverSchedulerTaskData;
 class __declspec(dllexport) hkTask;
 namespace hkBlockStreamBase { class __declspec(dllexport) LinkedRange; }
+class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/blockstream/hkblockstreambaserange.h"
@@ -19,11 +20,19 @@ namespace hkBlockStreamBase { class __declspec(dllexport) LinkedRange; }
 #include "havok/source/common/base/thread/task/hktask.h"
 #include "havok/source/common/base/thread/task/hktaskgraph.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
-#ifdef BETAVERSION
+#include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkhandle.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template hkTaskGraph::Dependency * hkAllocateStack<hkTaskGraph::Dependency>(int, char const *);
 template void hkDeallocateStack<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int);
@@ -34,12 +43,13 @@ template hkLocalArray<hkTaskGraph::Dependency>::hkLocalArray(int);
 template hkLocalArray<hkTaskGraph::Dependency>::~hkLocalArray();
 template hkTaskGraph::Dependency & hkArrayBase<hkTaskGraph::Dependency>::operator[](int);
 template hknpSolverSchedulerTask & hkArrayBase<hknpSolverSchedulerTask>::operator[](int);
+template struct EmitConversion<hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>, hknpSolverSchedulerTaskData::ProcessType>;
+template struct EmitConversion<hkPadSpu<hknpGrid<hknpIdxRange> *>, hknpGrid<hknpIdxRange> *>;
+template struct EmitConversion<hkPadSpu<hknpDeactivationStepInfo *>, hknpDeactivationStepInfo *>;
 template unsigned int hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::anyIsSet(int) const;
 template int hkArrayBase<hknpSolverSchedulerTask>::getSize() const;
 template hkBool hkLocalArray<hkTaskGraph::Dependency>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::operator[](int);
 template int hkArrayBase<hkTaskGraph::Dependency>::getSize() const;
 template unsigned short hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::value() const;
-#endif

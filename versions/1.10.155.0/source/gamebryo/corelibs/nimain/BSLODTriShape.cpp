@@ -7,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitrishape.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 void BSLODTriShape::CopyMembers(BSLODTriShape *pkDest, NiCloningProcess &kCloning) {
     NiTriShape::CopyMembers(pkDest, kCloning);
@@ -23,12 +24,22 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSLODTriShape
 
+void BSLODTriShape::LoadBinary(NiStream &kStream) {
+    NiTriShape::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, uiNumPrimitivesA, 3);
+}
+
 void BSLODTriShape::LinkObject(NiStream &kStream) {
     NiTriShape::LinkObject(kStream);
 }
 
 bool BSLODTriShape::RegisterStreamables(NiStream &kStream) {
     return NiTriShape::RegisterStreamables(kStream);
+}
+
+void BSLODTriShape::SaveBinary(NiStream &kStream) {
+    NiTriShape::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiNumPrimitivesA, 3);
 }
 
 bool BSLODTriShape::IsEqual(NiObject *pkObject) {

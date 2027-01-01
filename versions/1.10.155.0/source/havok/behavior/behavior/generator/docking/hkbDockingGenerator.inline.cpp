@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbDockingGenerator;
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/generator/docking/hkbdockinggenerator.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "havok/source/common/base/container/array/hkarray.h"

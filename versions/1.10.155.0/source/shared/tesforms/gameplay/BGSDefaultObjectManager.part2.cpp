@@ -7,36 +7,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1404a8e10
-// DefaultObjectsReadyEvent::RegisterSink   bgsdefaultobjectmanager.cpp:36
-namespace f4m_1404a8e20 {
-struct Object;
-struct Owner;
-Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DefaultObjectsReadyEvent_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1404a8e20
-
-// @f4 0x1404a8e40
-// DefaultObjectsReadyEvent::UnregisterSink   bgsdefaultobjectmanager.cpp:41
-namespace f4m_1404a8e50 {
-struct Object;
-struct Owner;
-Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DefaultObjectsReadyEvent_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1404a8e50
-
 // @f4 0x1404a8e70
 // BGSDefaultObjectManager::BGSDefaultObjectManager   bgsdefaultobjectmanager.cpp:508
 namespace f4m_1404a8e80 {

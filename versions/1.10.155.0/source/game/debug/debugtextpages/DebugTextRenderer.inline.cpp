@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSShadowDirectionalLight;
 #endif
@@ -21,6 +22,7 @@ class __declspec(dllexport) BSShadowDirectionalLight;
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/shadowscenenode.h"
 #endif
 
 #ifdef BETAVERSION

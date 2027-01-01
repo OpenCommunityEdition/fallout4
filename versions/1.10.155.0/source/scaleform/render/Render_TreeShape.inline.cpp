@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_TreeShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) TransformArgs; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) TransformArgs; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntry; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryRef; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeRoot; } }
@@ -41,6 +42,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr(Scaleform::Ptr<Scaleform::Render::Bundle> &);
 template Scaleform::Render::TreeShape::NodeData * Scaleform::ConstructAlt<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>>(void *, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData> const &);
 template Scaleform::Render::OrigScale9ParentState const * Scaleform::Render::TreeNode::NodeData::GetState<Scaleform::Render::OrigScale9ParentState>() const;
@@ -70,9 +79,10 @@ template Scaleform::Ptr<Scaleform::Render::Scale9GridData> const & Scaleform::Pt
 template Scaleform::Ptr<Scaleform::Render::MeshBase> const & Scaleform::Ptr<Scaleform::Render::MeshBase>::operator=(Scaleform::Render::MeshBase &);
 template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scaleform::Render::MeshKey>::operator=(Scaleform::Render::MeshKey &);
 template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scaleform::Render::MeshKey>::operator=(Scaleform::Render::MeshKey *);
-template Scaleform::Ptr<Scaleform::Render::Bundle>::operator Scaleform::Render::Bundle *() const;
-template Scaleform::Ptr<Scaleform::Render::MeshBase>::operator Scaleform::Render::MeshBase *() const;
-template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator Scaleform::Render::MeshKeyManager *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Bundle>, Scaleform::Render::Bundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MeshBase>, Scaleform::Render::MeshBase *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MeshKey>, Scaleform::Render::MeshKey *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MeshKeyManager>, Scaleform::Render::MeshKeyManager *>;
 template Scaleform::Render::TreeShape::NodeData const * Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>::operator->() const;
 template Scaleform::Render::Bundle * Scaleform::Ptr<Scaleform::Render::Bundle>::operator->() const;
 template Scaleform::Render::MeshBase * Scaleform::Ptr<Scaleform::Render::MeshBase>::operator->() const;

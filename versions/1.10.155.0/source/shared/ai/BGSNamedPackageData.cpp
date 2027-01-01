@@ -1,7 +1,11 @@
 #include "bscore/memorymanager.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/sharedenums.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 BGSPackageDataList::BGSPackageDataList() {
     pDataA = 0;
@@ -12,6 +16,11 @@ BGSPackageDataList::BGSPackageDataList() {
 
 BGSPackageDataList::~BGSPackageDataList() {
     DeleteData();
+}
+
+void BGSPackageDataList::InitItems(TESForm *apOwner) {
+    for (unsigned int i = 0; i < uiDataSize; ++i)
+        pDataA[i]->InitItem(apOwner);
 }
 
 IPackageData *BGSPackageDataList::GetByUID(unsigned char aiUid) const {
@@ -41,6 +50,14 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid) {
             return;
         }
         ++i;
+    }
+}
+
+void BGSPackageDataList::RemapInterruptData(PACK_INTERRUPT_TARGET aeTargetData, PACK_INTERRUPT_LOCATION aeLocationData,
+                                            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
+    for (unsigned int i = 0; i < uiDataSize; ++i) {
+        if (pDataA[i])
+            pDataA[i]->RemapInterruptData(aeTargetData, aeLocationData, ahRef);
     }
 }
 

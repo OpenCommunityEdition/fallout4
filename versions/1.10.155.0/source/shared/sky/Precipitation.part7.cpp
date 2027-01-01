@@ -338,33 +338,6 @@ void Precipitation_UpdateWetnessEnvMap(Object_140649090* object)
 }
 }   // namespace f4m_140649090
 
-// @f4 0x140649100
-// Precipitation::Precipitation   precipitation.cpp:85
-namespace f4m_140649110 {
-uint64_t Precipitation_OcclusionMapData_ctor(uint64_t);
-uint64_t BSFixedString_ctor(uint64_t);
-
-extern unsigned char DAT_142cbfa48[];
-extern float DAT_142c5bf78;
-extern float Precipitation_fCurrentCubeSize;
-
-uint64_t Precipitation_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(DAT_142cbfa48);
-    Precipitation_OcclusionMapData_ctor((arg1 + 16));
-    BSFixedString_ctor(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
-    const float value7 = DAT_142c5bf78;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x90) = 0x45800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x94) = 0x3f800000;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0x3f800000;
-    Precipitation_fCurrentCubeSize = value7;
-    return arg1;
-}
-}   // namespace f4m_140649110
-
 // @f4 0x140649280
 // Precipitation::OcclusionMapData::OcclusionMapData   precipitation.cpp:93
 namespace f4m_140649290 {
@@ -507,88 +480,6 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     return apThis;
 }
 }   // namespace f4m_140649290
-
-// @f4 0x1406493f0
-// Precipitation::OcclusionMapData::~OcclusionMapData   precipitation.cpp:104
-namespace f4m_140649400 {
-struct RefTarget_140649400 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    long refCount;                    
-};
-
-struct Slot58Object_140649400 {
-    virtual void unk00() = 0;         
-    virtual void unk01() = 0;
-    virtual void unk02() = 0;
-    virtual void unk03() = 0;
-    virtual void unk04() = 0;
-    virtual void unk05() = 0;
-    virtual void unk06() = 0;
-    virtual void unk07() = 0;
-    virtual void unk08() = 0;
-    virtual void unk09() = 0;
-    virtual void unk0a() = 0;
-    virtual void unk0b() = 0;
-    virtual void unk0c() = 0;
-    virtual void unk0d() = 0;
-    virtual void unk0e() = 0;
-    virtual void unk0f() = 0;
-    virtual void unk10() = 0;
-    virtual void unk11() = 0;
-    virtual void unk12() = 0;
-    virtual void unk13() = 0;
-    virtual void unk14() = 0;
-    virtual void unk15() = 0;
-    virtual void unk16() = 0;
-    virtual void unk17() = 0;
-    virtual void unkc0(int flags) = 0;
-};
-
-struct MainObject_140649400 {
-    uint64_t unk00;                   
-    uint64_t unk08;                   
-    uint64_t unk10;                   
-    uint64_t unk18;                   
-    uint64_t unk20;                   
-    uint64_t unk28;                   
-    uint64_t unk30;                   
-    uint64_t unk38;                   
-    RefTarget_140649400* field40;     
-    RefTarget_140649400* field48;     
-    uint64_t unk50;                   
-    Slot58Object_140649400* field58;  
-};
-
-void Precipitation_OcclusionMapData_dtor(MainObject_140649400* object)
-{
-    Slot58Object_140649400* slot58 = object->field58;
-    if (slot58)
-        slot58->unkc0(1);
-
-    RefTarget_140649400* first = object->field40;
-    if (first) {
-        object->field40 = 0;
-        long count = _InterlockedDecrement(&first->refCount);
-        if (count == 0)
-            first->unk08();
-    }
-
-    RefTarget_140649400* second = object->field48;
-    if (second) {
-        long count = _InterlockedDecrement(&second->refCount);
-        if (count == 0)
-            second->unk08();
-    }
-
-    RefTarget_140649400* third = object->field40;
-    if (third) {
-        long count = _InterlockedDecrement(&third->refCount);
-        if (count == 0)
-            third->unk08();
-    }
-}
-}   // namespace f4m_140649400
 
 // @f4 0x140649a60
 // Precipitation::FlushAll   precipitation.cpp:619
@@ -1134,31 +1025,6 @@ CompositeObject::~CompositeObject() throw()
     BSCullingGroup_Cleanup(true, true);
 }
 }   // namespace f4m_14064ae60
-
-// @f4 0x14064b030
-// Precipitation::`scalar deleting destructor'
-namespace f4m_14064b040 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void Precipitation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* Precipitation_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    Precipitation_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14064b040
 
 // @f4 0x14064b700
 // BSCullingGroup::SetCamera   bscullingprocess.h:207

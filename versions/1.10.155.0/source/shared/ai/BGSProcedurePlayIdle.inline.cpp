@@ -17,6 +17,7 @@ class __declspec(dllexport) BSTArrayBase;
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bshavok/bhkconvert.h"
@@ -104,5 +105,6 @@ template BSFixedString const & BGSTypedItem<BGSProcedurePlayIdleExecState, IProc
 template BSFixedString const & BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>::QTypeS();
 template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>::QTypeS();
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<unsigned int, 4>::Swap(unsigned int *, unsigned int *);
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end();

@@ -42,34 +42,6 @@ uint64_t BGSCameraShot_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1404a2c90
 
-// @f4 0x1404a2d40
-// BGSCameraShot::~BGSCameraShot   bgscamerashot.cpp:253
-namespace f4m_1404a2d50 {
-uint64_t BGSCameraShotContext_ResetCamera(uint64_t);
-uint64_t TESCondition_dtor(uint64_t);
-uint64_t TESModel_dtor(uint64_t);
-uint64_t TESForm_dtor(uint64_t);
-
-extern unsigned char DAT_142c8b828[];
-extern unsigned char DAT_142c8ba88[];
-extern unsigned char DAT_142c8bae8[];
-extern uint64_t BGSCameraShot_rContext;
-extern unsigned char DAT_142c4bf38[];
-
-uint64_t BGSCameraShot_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c8b828);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_142c8ba88);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(DAT_142c8bae8);
-    const uint64_t value4 = BGSCameraShot_rContext;
-    BGSCameraShotContext_ResetCamera(value4);
-    TESCondition_dtor(arg1 + 0xa0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
-    TESModel_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
-}
-}   // namespace f4m_1404a2d50
-
 // @f4 0x1404a2dc0
 // BGSCameraShot::InitializeData   bgscamerashot.cpp:261
 namespace f4m_1404a2dd0 {
@@ -434,18 +406,6 @@ bool BGSCameraShot_IsInitialized(uint64_t arg1)
 }
 }   // namespace f4m_1404a34c0
 
-// @f4 0x1404a3500
-// BGSCameraShot::FreeCamera   bgscamerashot.cpp:614
-namespace f4m_1404a3510 {
-extern void* BGSCameraShot_rContext;
-void BGSCameraShotContext_ResetCamera(void*);
-
-void BGSCameraShot_FreeCamera()
-{
-    BGSCameraShotContext_ResetCamera(BGSCameraShot_rContext);
-}
-}   // namespace f4m_1404a3510
-
 // @f4 0x1404a3890
 // BGSCameraShot::SetCameraTarget   bgscamerashot.cpp:523
 namespace f4m_1404a38a0 {
@@ -779,31 +739,6 @@ void BGSCameraShot::SetCameraLocationRef(TESObjectREFR *apRef) {
 }
 }   // namespace f4m_1404a3c50
 
-// @f4 0x1404a54b0
-// BGSCameraShot::GetAttackerRef   bgscamerashot.cpp:379
-namespace f4m_1404a54c0 {
-extern void *BGSCameraShot_rContext;
-
-uint32_t *BGSCameraShot_GetAttackerRef(void *, uint32_t *destination) {
-  const char *global = static_cast<const char *>(BGSCameraShot_rContext);
-  uint32_t value = *reinterpret_cast<const uint32_t *>(global + 0xf0);
-  *destination = value;
-  return destination;
-}
-}   // namespace f4m_1404a54c0
-
-// @f4 0x1404a55b0
-// BGSCameraShot::ResetContext   bgscamerashot.cpp:360
-namespace f4m_1404a55c0 {
-extern void* BGSCameraShot_rContext;
-void BGSCameraShotContext_ResetContext(void*);
-
-void BGSCameraShot_ResetContext()
-{
-    BGSCameraShotContext_ResetContext(BGSCameraShot_rContext);
-}
-}   // namespace f4m_1404a55c0
-
 // @f4 0x1404a55d0
 // BGSCameraShot::ResetPath   bgscamerashot.cpp:366
 namespace f4m_1404a55e0 {
@@ -1087,33 +1022,6 @@ SkyLightingState* SkyLightingState::BGSCameraShotContext_ctor() {
     return this;
 }
 }   // namespace f4m_1404a5bd0
-
-// @f4 0x1404a60f0
-// BGSCameraShot::`scalar deleting destructor'
-namespace f4m_1404a6100 {
-class BGSCameraShot;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BGSCameraShot_dtor(BGSCameraShot* shot);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-BGSCameraShot* BGSCameraShot_scalar_deleting_destructor(BGSCameraShot* shot, unsigned int flags)
-{
-    BGSCameraShot_dtor(shot);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-        MemoryManager_Deallocate(&DAT_1438cc980, shot, false);
-    }
-    return shot;
-}
-}   // namespace f4m_1404a6100
 
 // @f4 0x1404a6360
 // BGSCameraShotContext::ResetCamera   bgscamerashot.cpp:81

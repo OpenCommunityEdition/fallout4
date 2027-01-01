@@ -11,21 +11,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x1400301a0
-// BGSAnimationSubGraphDataSingleton::~BGSAnimationSubGraphDataSingleton   bgsanimationsubgraphdatasingleton.cpp:108
-namespace f4m_1400301a0 {
-extern void* DAT_1458ced70;
-void BSTArray_dtor(void*);
-void BSTScatterTableBase_dtor(void*);
-
-void BGSAnimationSubGraphDataSingleton_dtor(char* self)
-{
-    BSTArray_dtor(self + 0x38);
-    BSTScatterTableBase_dtor(self + 0x10);
-    DAT_1458ced70 = nullptr;
-}
-}   // namespace f4m_1400301a0
-
 // @f4 0x140030320
 // BGSAnimationSubGraphDataSingleton::RemoveSubGraphData   bgsanimationsubgraphdatasingleton.cpp:143
 namespace f4m_140030320 {
@@ -435,23 +420,6 @@ bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(RegistrationTable* t
 }
 }   // namespace f4m_140030ab0
 
-// @f4 0x1400311f0
-// BGSAnimationSubGraphDataSingleton::RemoveRaceSubGraphDataUse   bgsanimationsubgraphdatasingleton.cpp:426
-namespace f4m_1400311f0 {
-extern void RaceSubGraphData_RemoveDataForRace(void*, uint32_t);
-extern void RaceSubGraphData_DecrementUseCount(void*);
-struct S { char pad[0x38]; char* arr; char pad2[8]; uint32_t count; };
-void BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse(S* self, uint32_t idx, uint32_t arg)
-{
-    char* base = (char*)self;
-    if (idx >= *(uint32_t*)(base + 0x48)) return;
-    char* p = *(char**)(base + 0x38) + ((uint64_t)idx << 9);
-    RaceSubGraphData_RemoveDataForRace(p, arg);
-    char* q = *(char**)(base + 0x38) + ((uint64_t)idx << 9);
-    RaceSubGraphData_DecrementUseCount(q);
-}
-}   // namespace f4m_1400311f0
-
 // @f4 0x140031240
 // BGSAnimationSubGraphDataSingleton::RetrieveSubGraphDataHelper   bgsanimationsubgraphdatasingleton.cpp:440
 namespace f4m_140031240 {
@@ -547,65 +515,6 @@ unsigned int BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object
 	return 0;
 }
 }   // namespace f4m_140031240
-
-// @f4 0x140031300
-// SubGraphData::SubGraphData   bgsanimationsubgraphdatasingleton.cpp:849
-namespace f4m_140031300 {
-// The 8-byte identifier of a subgraph record.
-void SubgraphIdentifier_ctor(void* identifier);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSFixedString_ctor(void* text);
-
-// The header of a small array whose first element-sized slots live inside it.  src: reasoned
-struct SmallArrayHeader {
-    uint32_t capacityAndFlags;
-    union {
-        uint8_t inlineBytes[8];
-        void* external;
-    } buffer;
-    BSTArrayBase base;
-};
-
-// One subgraph record: an identifier, three inline small arrays, a role, a graph
-// name and the ordering fields.  src: reasoned
-struct SubGraphRecord {
-    uint64_t identifier;
-    SmallArrayHeader actorKeywords;
-    SmallArrayHeader targetKeywords;
-    SmallArrayHeader animationPaths;
-    uint32_t role;
-    void* graphName;
-    uint32_t rank;
-    uint32_t order;
-    uint16_t raceIndex;
-    bool first;
-};
-
-// Builds an empty subgraph record.
-SubGraphRecord* SubGraphData_ctor(SubGraphRecord* record)
-{
-    SubgraphIdentifier_ctor(&record->identifier);
-
-    record->actorKeywords.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&record->actorKeywords.base);
-
-    record->targetKeywords.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&record->targetKeywords.base);
-
-    record->animationPaths.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&record->animationPaths.base);
-
-    // 5 is the "no role" value of the role enumeration.
-    record->role = 5;
-    BSFixedString_ctor(&record->graphName);
-
-    record->rank = 0;
-    record->order = 0;
-    record->raceIndex = 0xffff;
-    record->first = false;
-    return record;
-}
-}   // namespace f4m_140031300
 
 // @f4 0x140031370
 // SubGraphData::SubGraphData   bgsanimationsubgraphdatasingleton.cpp:865
@@ -2097,61 +2006,6 @@ void BGSKeywordPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_140034d60
-
-// @f4 0x140035100
-// BSTSmallArray<unsigned int,2>::~BSTSmallArray<unsigned int,2>
-namespace f4m_140035100 {
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor(void*);
-
-void BSTSmallArray_dtor(void* self)
-{
-    uint32_t f = *(uint32_t*)self;
-    void* p = (f & 0x80000000) ? (char*)self + 8 : *(void**)((char*)self + 8);
-    if (p) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x10) = 0;
-    }
-    BSTArrayBase_dtor((char*)self + 0x10);
-}
-}   // namespace f4m_140035100
-
-// @f4 0x140035210
-// SubGraphDataArray::~SubGraphDataArray
-namespace f4m_140035210 {
-extern "C" {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void BSTArray_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
-}
-
-struct ArrayPair {
-    BSTArrayHeapAllocator firstAllocator;
-    BSTArrayBase firstBase;
-    BSTArrayHeapAllocator secondAllocator;
-    BSTArrayBase secondBase;
-};
-
-void FUN_140000000(ArrayPair* self)
-{
-    if (self->secondAllocator.data) {
-        self->secondAllocator.Deallocate();
-        self->secondBase.size = 0;
-    }
-
-    BSTArrayBase_dtor(&self->secondBase);
-    BSTArrayHeapAllocator_dtor(&self->secondAllocator);
-
-    if (self->firstAllocator.data) {
-        BSTArray_DestructItems(&self->firstAllocator, 0, self->firstBase.size);
-        self->firstAllocator.Deallocate();
-        self->firstBase.size = 0;
-    }
-
-    BSTArrayBase_dtor(&self->firstBase);
-    BSTArrayHeapAllocator_dtor(&self->firstAllocator);
-}
-}   // namespace f4m_140035210
 
 // @f4 0x140035e80
 // RaceSubGraphData::ForEachData   bgsanimationsubgraphdatasingleton.cpp:64

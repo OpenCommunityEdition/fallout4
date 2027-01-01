@@ -1,10 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpPhysicsSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBitField;
+class __declspec(dllexport) hknpMotionProperties;
+struct __declspec(dllexport) hknpMotionPropertiesId;
+class __declspec(dllexport) hknpPhysicsSystem;
+struct __declspec(dllexport) hknpMaterialId;
+class __declspec(dllexport) hknpWorld;
+
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/memory/util/hkmemutil.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -12,6 +21,7 @@
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/collide/filter/group/hknpgroupcollisionfilter.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #include "havok/physics/physics/dynamics/material/hknpmaterialid.h"
@@ -47,6 +57,14 @@
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
 template void hkArrayUtil::construct<hknpBodyId>(hknpBodyId *, int, hkTrait::TraitBool<0>);
@@ -127,3 +145,73 @@ template hknpMotionCinfo & hkArrayBase<hknpMotionCinfo>::operator[](int);
 template hknpMotionCinfo const & hkArrayBase<hknpMotionCinfo>::operator[](int) const;
 template hknpMotionId & hkArrayBase<hknpMotionId>::operator[](int);
 template hknpConstraintCinfo & hkArrayBase<hknpConstraintCinfo>::operator[](int);
+template hknpConstraintCinfo const & hkArrayBase<hknpConstraintCinfo>::operator[](int) const;
+template hknpMaterial & hkArrayBase<hknpMaterial>::operator[](int);
+template hknpMaterial const & hkArrayBase<hknpMaterial>::operator[](int) const;
+template hknpMotionProperties & hkArrayBase<hknpMotionProperties>::operator[](int);
+template hknpMotionProperties const & hkArrayBase<hknpMotionProperties>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkpConstraintData>, hkpConstraintData *>;
+template hknpPhysicsSystemData const * hkRefPtr<hknpPhysicsSystemData const>::operator->() const;
+template hknpWorld * hkRefPtr<hknpWorld>::operator->() const;
+template void hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hknpMaterialId>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hknpMotionId>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hknpMotionPropertiesId>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hknpMaterialId>::_pushBack(hkMemoryAllocator &, hknpMaterialId const &);
+template void hkArrayBase<hknpMotionCinfo>::_pushBack(hkMemoryAllocator &, hknpMotionCinfo const &);
+template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator &, hknpMotionId const &);
+template hkResult hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hknpMaterialId>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hknpMotionCinfo>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hknpMotionId>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hknpMaterial>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hknpMotionProperties>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpBodyId>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpMaterialId>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hknpMotionId>::_setSize(hkMemoryAllocator &, int);
+template hknpMotionCinfo & hkArrayBase<hknpMotionCinfo>::back();
+template unsigned int const * hkArrayBase<unsigned int>::begin() const;
+template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> * hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::begin();
+template unsigned int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::calcFilterInfo(int, int, int, int);
+template void hkArrayBase<hknpMaterialId>::clear();
+template void hkArrayBase<hknpMotionId>::clear();
+template void hkArrayBase<hknpMotionPropertiesId>::clear();
+template void hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hknpMaterialId, hkContainerTempAllocator>::clearAndDeallocate();
+template void hkArray<hknpMotionId, hkContainerTempAllocator>::clearAndDeallocate();
+template void hkArray<hknpMotionPropertiesId, hkContainerTempAllocator>::clearAndDeallocate();
+template void hkArrayBase<hknpMotionCinfo>::copy(hknpMotionCinfo *, hknpMotionCinfo const *, int);
+template void hkArrayBase<hknpMaterial>::copy(hknpMaterial *, hknpMaterial const *, int);
+template hkArrayBase<hknpMotionCinfo> & hkArrayBase<hknpMotionCinfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpMotionCinfo> const &, hkTrait::TraitBool<0>);
+template hkArrayBase<hknpMaterial> & hkArrayBase<hknpMaterial>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpMaterial> const &, hkTrait::TraitBool<0>);
+template int hkArrayBase<hknpMaterialId>::getCapacity() const;
+template int hkArrayBase<hknpMotionId>::getCapacity() const;
+template int hkArrayBase<hknpMotionPropertiesId>::getCapacity() const;
+template int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::getLayerFromFilterInfo(unsigned int);
+template int hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::getSize() const;
+template int hkArrayBase<hknpBodyCinfo>::getSize() const;
+template int hkArrayBase<hknpConstraintCinfo>::getSize() const;
+template int hkArrayBase<hknpMotionProperties>::getSize() const;
+template int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::getSubSystemDontCollideWithFromFilterInfo(unsigned int);
+template int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::getSubSystemIdFromFilterInfo(unsigned int);
+template int hkArrayBase<hknpMaterialId>::indexOf(hknpMaterialId const &, int, int) const;
+template int hkArrayBase<hknpMotionId>::indexOf(hknpMotionId const &, int, int) const;
+template int hkArrayBase<hknpMotionPropertiesId>::indexOf(hknpMotionPropertiesId const &, int, int) const;
+template int hkArrayBase<hkRefPtr<hkReferencedObject const>>::indexOf(hkRefPtr<hkReferencedObject const> const &, int, int) const;
+template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::invalid();
+template bool hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::isValid() const;
+template void hkArray<hknpMaterialId, hkContainerTempAllocator>::pushBack(hknpMaterialId const &);
+template void hkArray<hknpMotionCinfo, hkContainerHeapAllocator>::pushBack(hknpMotionCinfo const &);
+template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(hknpMotionId const &);
+template void hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::pushBackUnchecked(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const &);
+template void hkArrayBase<hknpBodyCinfo>::removeAt(int);
+template void hkArrayBase<hknpMotionCinfo>::removeAt(int);
+template void hkArrayBase<hknpConstraintCinfo>::removeAt(int);
+template void hkArrayBase<hknpMaterial>::removeAt(int);
+template hkResult hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<hknpBodyId, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hknpMaterialId, hkContainerTempAllocator>::setSize(int);
+template void hkArray<hknpMotionId, hkContainerTempAllocator>::setSize(int);
+template hkpConstraintData * hkRefPtr<hkpConstraintData>::val() const;
+template hkBool hkLocalArray<int>::wasReallocated() const;
+template hkBool hkLocalArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::wasReallocated() const;

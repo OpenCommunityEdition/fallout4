@@ -1,7 +1,10 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshupdatemodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier() {}
 
 namespace CreateNS_NiPSysMeshUpdateModifier {
 

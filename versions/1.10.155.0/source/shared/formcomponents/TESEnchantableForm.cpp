@@ -18,10 +18,10 @@ void TESEnchantableForm::InitializeDataComponent() {
 void TESEnchantableForm::ClearDataComponent() {}
 
 void TESEnchantableForm::CopyComponent(BaseFormComponent *apCopyFC) {
-    TESEnchantableForm *pCopy = dynamic_cast<TESEnchantableForm *>(apCopyFC);
-    if (pCopy) {
-        SetBaseEnchanting(pCopy->pFormEnchanting);
-        SetBaseCharge(pCopy->iAmountofEnchantment);
-        SetCastingType(pCopy->GetCastingType());
+    TESEnchantableForm *pEnchantableForm = dynamic_cast<TESEnchantableForm *>(apCopyFC);
+    if (pEnchantableForm) {
+        pFormEnchanting = pEnchantableForm->pFormEnchanting;
+        iAmountofEnchantment = pEnchantableForm->iAmountofEnchantment;
+        eCastingType = static_cast<unsigned short>(pEnchantableForm->GetCastingType());
     }
 }

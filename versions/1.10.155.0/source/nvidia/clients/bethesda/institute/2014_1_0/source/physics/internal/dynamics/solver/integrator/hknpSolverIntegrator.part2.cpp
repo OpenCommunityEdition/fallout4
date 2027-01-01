@@ -280,27 +280,3 @@ void hknpInternalMotionUtil::_integrateMotionTransform(const hkVector4f& linVel,
 }
 }   // namespace f4m_1419a1dc0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x1419a31d0
-// hkMxQuaternionf<4>::setMulQ   hkmxquaternionf.inl:73
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace f4m_1419a31e0 {
-// src: PC_PDB_2019 0x1419a31e0
-
-extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_f[16 * 4];
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_f
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-// Real name: hkMxQuaternionf<4>::setMulQ(const hkMxQuaternionf<4>& p, const hkMxQuaternionf<4>& q)
-// (?setMulQ@?$hkMxQuaternionf@$03@@QEAAXAEBV1@0@Z), the header template's body (setMulQH<4> inlined).
-// `template void hkMxQuaternionf<4>::setMulQ(...)` compiles to exactly these 474 bytes, but the build also
-// emits its inlinee setMulQH<4> (twin 0x1419a08f0) at the same size, so f4check cannot tell the target apart.
-// It is therefore written under its placeholder name with `this` as the first parameter and the member's body.
-void hkMxQuaternionf_setMulQ(hkMxQuaternionf<4>* pThis, const hkMxQuaternionf<4>& p, const hkMxQuaternionf<4>& q)
-{
-	hkMxQuaternionf_Implementation::setMulQH<4>( (hkQuaternionf*)pThis->m_vec.v, (const hkQuaternionf*)p.m_vec.v, (const hkQuaternionf*)q.m_vec.v);
-}
-}   // namespace f4m_1419a31e0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")

@@ -1,6 +1,8 @@
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/shaders/bswatershadermaterial.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
@@ -40,6 +42,14 @@ SettingT<INIPrefSettingCollection> TESWaterSystem::bUseWaterDisplacements("bUseW
 SettingT<INISettingCollection> TESWaterSystem::bUseBulletWaterDisplacements("bUseBulletWaterDisplacements:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::bUseWaterLOD("bUseWaterLOD:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::iAnimFPS("uSurfaceFPS:Water", 12u);
+
+TESWaterObject *TESWaterSystem::FindWaterObject(const NiAVObject *apWaterObj) {
+    for (unsigned int i = 0; i < WaterObjects.QSize(); ++i) {
+        if (WaterObjects[i]->spWaterObject == apWaterObj)
+            return WaterObjects[i];
+    }
+    return 0;
+}
 
 DoRemoveWater::DoRemoveWater() {}
 

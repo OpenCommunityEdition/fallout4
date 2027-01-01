@@ -311,30 +311,6 @@ void BSThreadStagesManager_WaitOnThreadStage(unsigned int group, unsigned int in
 }
 }   // namespace f4m_141b63210
 
-// @f4 0x141b63240
-// BSThreadStagesManager::SetLocalStageIndex   bsthreadstages.cpp:208
-namespace f4m_141b63250 {
-extern __declspec(thread) unsigned int DAT_146a8c9cc;
-
-// src: reasoned; stores the thread-local value. Name unknown.
-void BSThreadStagesManager_SetLocalStageIndex(unsigned int value)
-{
-    DAT_146a8c9cc = value;
-}
-}   // namespace f4m_141b63250
-
-// @f4 0x141b63270
-// BSThreadStagesManager::QLocalStageIndex   bsthreadstages.cpp:216
-namespace f4m_141b63280 {
-extern __declspec(thread) unsigned int DAT_146a8c9cc;
-
-// src: reasoned; the thread-local value. Name unknown.
-unsigned int BSThreadStagesManager_QLocalStageIndex()
-{
-    return DAT_146a8c9cc;
-}
-}   // namespace f4m_141b63280
-
 // @f4 0x141b632a0
 // BSThreadStagesManager::Kill   bsthreadstages.cpp:60
 namespace f4m_141b632b0 {
@@ -382,22 +358,6 @@ void BSThreadStagesManager_TestRange()
 {
 }
 }   // namespace f4m_141b632f0
-
-// @f4 0x141b632f0
-// `anonymous namespace'::CreateEventF   bsthreadstages_win32.inl:23
-namespace f4m_141b63300 {
-extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* security, int manualReset, int initialState, const char* name);
-
-struct Event_141b63300 {
-    void* handle;  // 00
-};
-
-// src: Windows import (CreateEventA); creates an unnamed manual-reset event, initially clear. Name unknown.
-void CreateEventF_f(Event_141b63300* event)
-{
-    event->handle = CreateEventA(0, 1, 0, 0);
-}
-}   // namespace f4m_141b63300
 
 // @f4 0x141b63370
 // <lambda_89f1a5d9fce844c999d82537aea15f05>::operator()   bsthreadstages.cpp:61
@@ -552,26 +512,6 @@ void lambda_d32747a9(const Owner_141b63570* owner)
 }
 }   // namespace f4m_141b63570
 
-// @f4 0x141b63690
-// BSThreadStages::ForEach<void (__cdecl*)(void * &)>   bsthreadstages_win32.inl:55
-namespace f4m_141b636a0 {
-struct Container_141b636a0 {
-    void** data;
-    uint32_t size;
-};
-
-extern "C" void BSThreadStages_ForEach(Container_141b636a0* self, void (*fn)(void*))
-{
-    uint32_t i = 0;
-    if (self->size > 0) {
-        do {
-            fn(&self->data[i]);
-            ++i;
-        } while (i < self->size);
-    }
-}
-}   // namespace f4m_141b636a0
-
 // @f4 0x141b636d0
 // BSThreadStagesManager::ForEach<<lambda_89f1a5d9fce844c999d82537aea15f05> >   bsthreadstages.h:167
 namespace f4m_141b636e0 {
@@ -662,113 +602,6 @@ void Owner_141b63810::BSThreadStagesManager_ForEach_2()
 }
 }   // namespace f4m_141b63810
 
-// @f4 0x141b63870
-// BSStaticArray<BSThreadStages *>::BSStaticArray<BSThreadStages *>   bsstaticarray.h:129
-namespace f4m_141b63880 {
-extern "C" {
-    void BSStaticArray_AllocateElements(void* param1, uint32_t param2);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint32_t unk_field_1;
-    uint32_t unk_field_2;
-};
-
-TargetObject* BSStaticArray_ctor(TargetObject* self, uint32_t unk_arg1) {
-    self->unk_field_0 = 0;
-    self->unk_field_1 = unk_arg1;
-    BSStaticArray_AllocateElements(self, unk_arg1);
-    return self;
-}
-}   // namespace f4m_141b63880
-
-// @f4 0x141b63900
-// BSThreadStages::BSThreadStages   bsthreadstages_win32.inl:67
-namespace f4m_141b63910 {
-extern "C" void BSStaticArray_AllocateElements_2(void* self);
-extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attr, int manualReset, int initialState, const char* name);
-
-struct Cls_141b63910 {
-    void** data;
-    uint32_t count;
-};
-
-extern "C" Cls_141b63910* BSThreadStages_ctor(Cls_141b63910* self, uint32_t count)
-{
-    self->count = count;
-    self->data = nullptr;
-    BSStaticArray_AllocateElements_2(self);
-    if (self->count > 0) {
-        uint32_t i = 0;
-        do {
-            void** slot = &self->data[i];
-            *slot = CreateEventA(nullptr, 1, 0, nullptr);
-            ++i;
-        } while (i < self->count);
-    }
-    return self;
-}
-}   // namespace f4m_141b63910
-
-// @f4 0x141b63970
-// BSStaticArray<BSThreadStages *>::~BSStaticArray<BSThreadStages *>   bsstaticarray.h:136
-namespace f4m_141b63980 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSStaticArray_dtor(void* apArg1)
-{
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
-    }
-}
-}   // namespace f4m_141b63980
-
-// @f4 0x141b63a60
-// BSThreadStages::~BSThreadStages   bsthreadstages_win32.inl:81
-namespace f4m_141b63a70 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* imp_CloseHandle;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141b63a70 {
-    void** data;
-    uint32_t count;
-};
-
-extern "C" void BSThreadStages_dtor(Cls_141b63a70* self)
-{
-    uint32_t i = 0;
-    if (self->count > 0) {
-        do {
-            void* handle = self->data[i];
-            reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(handle);
-            ++i;
-        } while (i < self->count);
-    }
-    void** block = self->data;
-    if (block != nullptr) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-        self->data = nullptr;
-    }
-}
-}   // namespace f4m_141b63a70
-
 // @f4 0x141b63b20
 // BSThreadStages::`scalar deleting destructor'
 namespace f4m_141b63b30 {
@@ -792,80 +625,6 @@ void* BSThreadStages_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141b63b30
-
-// @f4 0x141b63b80
-// BSStaticArray<BSThreadStages *>::AllocateElements   bsstaticarray.h:78
-namespace f4m_141b63b90 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate_141b63b90(size_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-struct PointerBlock_141b63b90
-{
-    void** data;        // 0x00
-    uint32_t count;     // 0x08
-};
-
-// Allocates room for count pointers (null when count is 0).
-void BSStaticArray_AllocateElements(PointerBlock_141b63b90* block)
-{
-    if (block->count)
-        block->data = (void**)Allocate_141b63b90(block->count * sizeof(void*));
-    else
-        block->data = 0;
-}
-}   // namespace f4m_141b63b90
-
-// @f4 0x141b63c80
-// BSStaticArray<BSThreadStages *>::DeallocateElements   bsstaticarray.h:95
-namespace f4m_141b63c90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSStaticArray_DeallocateElements(void* apArg1)
-{
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
-    }
-}
-}   // namespace f4m_141b63c90
-
-// @f4 0x141b63d80
-// BSThreadStages::Reset   bsthreadstages_win32.inl:89
-namespace f4m_141b63d90 {
-extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
-extern "C" void* imp_ResetEvent;
-
-struct EventList_141b63d90 {
-    void** data;
-    uint32_t size;
-};
-
-extern "C" void BSThreadStages_Reset(EventList_141b63d90* self)
-{
-    for (uint32_t i = 0; i < self->size; ++i) {
-        ResetEvent(self->data[i]);
-    }
-}
-}   // namespace f4m_141b63d90
 
 // @f4 0x141b63dd0
 // BSThreadStages::Test   bsthreadstages_win32.inl:124

@@ -149,27 +149,6 @@ float ActorValueOwner1405a25d0::TESActorBase_GetActorValue(ActorValueInfo1405a25
 }
 }   // namespace f4m_1405a25d0
 
-// @f4 0x1405a2820
-// TESActorBase::GetIsPlayerOwner   tesactorbase.cpp:265
-namespace f4m_1405a2830 {
-// Reasoned: the record that holds this part at 0x11c; its state word is at 0x00.
-struct FUN_1405a2830_Outer
-{
-    int32_t state; // 0x00
-};
-
-struct FUN_1405a2830_Inner
-{
-    bool TESActorBase_GetIsPlayerOwner() const;
-};
-
-bool FUN_1405a2830_Inner::TESActorBase_GetIsPlayerOwner() const
-{
-    const FUN_1405a2830_Outer* outer = reinterpret_cast<const FUN_1405a2830_Outer*>(reinterpret_cast<const char*>(this) - 0x11c);
-    return outer->state == 7;
-}
-}   // namespace f4m_1405a2830
-
 // @f4 0x1405a2840
 // TESActorBase::ShouldRunInitDefaultWorn   tesactorbase.cpp:123
 namespace f4m_1405a2850 {

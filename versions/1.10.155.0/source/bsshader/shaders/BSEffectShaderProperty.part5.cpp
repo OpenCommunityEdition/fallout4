@@ -6,49 +6,6 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 
-// @f4 0x1427ca340
-// BSEffectShaderProperty::CreateClone   bseffectshaderproperty.cpp:323
-namespace f4m_1427ca350 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct ScopedMemoryContext_1427ca350
-{
-    explicit ScopedMemoryContext_1427ca350(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_1427ca350() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Property_1427ca350;
-
-Property_1427ca350* BSEffectShaderProperty_ctor(void* memory) throw();
-void BSShaderProperty_CopyMembers(Property_1427ca350* self, Property_1427ca350* copy, void* arg) throw();
-
-Property_1427ca350* BSEffectShaderProperty_CreateClone(Property_1427ca350* self, void* arg)
-{
-    ScopedMemoryContext_1427ca350 scope(0x1c);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = ((MemoryManager*)&DAT_1438cc980)->Allocate(0x88, 0, false);
-    Property_1427ca350* copy = memory ? BSEffectShaderProperty_ctor(memory) : 0;
-    {
-        ScopedMemoryContext_1427ca350 inner(0x1c);
-        BSShaderProperty_CopyMembers(self, copy, arg);
-    }
-    return copy;
-}
-}   // namespace f4m_1427ca350
-
 // @f4 0x1427ca460
 // BSEffectShaderProperty::LoadBinary   bseffectshaderproperty.cpp:46
 namespace f4m_1427ca470 {
@@ -382,52 +339,6 @@ void BSEffectShaderProperty_SaveBinary(EffectShader_1427ca810* self, Stream_1427
     WriteRaw_1427ca810(stream->writer, &self->data->unkB0, 4);
 }
 }   // namespace f4m_1427ca810
-
-// @f4 0x1427ca9d0
-// BSEffectShaderProperty::CreateObject   bseffectshaderproperty.cpp:38
-namespace f4m_1427ca9e0 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSEffectShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_1427ca9e0 {
-    uint32_t prev;
-
-    AutoTag_1427ca9e0(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_1427ca9e0()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_1427ca9e0()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0x88-byte object under TLS tag 0x3b.
-// src: reasoned name
-void* AllocWithTag_1427ca9e0()
-{
-    AutoTag_1427ca9e0 guard(0x3b);
-    void* obj = MemoryManager_Allocate(GetMemMgr_1427ca9e0(), 0x88, 0, false);
-    if (obj) {
-        return BSEffectShaderProperty_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_1427ca9e0
 
 // @f4 0x1427cab50
 // BSEffectShaderProperty::SetupGeometry   bseffectshaderproperty.cpp:350

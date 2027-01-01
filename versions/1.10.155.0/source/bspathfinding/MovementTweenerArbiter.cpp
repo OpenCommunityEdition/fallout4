@@ -6,11 +6,13 @@
 #include "bspathfinding/imovementtweeneragent.h"
 #include "bspathfinding/ipipelinestageinterface.h"
 #include "bspathfinding/movementagentdatatracker.h"
+#include "bspathfinding/movementcorrection.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/movementtweenerarbiter.h"
 #include "bspathfinding/movementupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 
 MovementTweenerAgent::MovementTweenerAgent() {}
 
@@ -20,6 +22,10 @@ IPipelineStageInterface *MovementTweenerAgent::GetPipelineStageInterface(const B
     if (arStage == IMovementTweenerAgent::StageString && this)
         return this;
     return 0;
+}
+
+const BSFixedString &MovementTweenerAgent::GetTweenerAgentType() const {
+    return GetAgentType();
 }
 
 namespace {
@@ -69,6 +75,32 @@ void MovementTweenerArbiter::ResetAccumulatedData() {
 }
 
 void MovementTweenerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta &arMovementUpdateDataLargeDelta) {}
+
+bool MovementTweenerArbiter::SetupTweenerForNextAnim(const MovementCorrection &arCorrection) {
+    ErrorCorrection = arCorrection;
+    return true;
+}
+
+void MovementTweenerArbiter::ClearTweenerData() {
+    ErrorCorrection.ClearCorrection();
+}
+
+bool MovementTweenerArbiter::GetTransform(NiTransform &arRetTransform) const {
+    arRetTransform.m_Translate = State.AccumTranslation;
+    arRetTransform.m_Rotate.FromEulerAnglesZXY(State.AccumRotation.z, State.AccumRotation.x, State.AccumRotation.y);
+    arRetTransform.m_fScale = 1.0f;
+    return true;
+}
+
+bool MovementTweenerArbiter::GetSpeeds(NiPoint3 &arRetSpeedVector, float &afRetRotationSpeed) const {
+    arRetSpeedVector = State.LastFrameSpeedVector;
+    afRetRotationSpeed = State.fLastFrameRotationSpeed;
+    return true;
+}
+
+const MovementCorrection &MovementTweenerArbiter::GetCorrection() const {
+    return ErrorCorrection;
+}
 
 void MovementTweenerArbiter::SetDataTracker(IMovementAgentDataTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData> &arTracker) {
     pDataTracker = &arTracker;

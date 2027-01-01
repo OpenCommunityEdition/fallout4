@@ -6,6 +6,7 @@ class __declspec(dllexport) hkbTransitionEffect;
 
 #include "havok/behavior/behavior/generator/script/hkbscriptgenerator.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/common/base/container/array/hkarray.h"

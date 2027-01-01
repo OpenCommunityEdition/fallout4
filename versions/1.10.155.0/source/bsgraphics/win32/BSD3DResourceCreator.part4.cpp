@@ -96,45 +96,6 @@ StoreBlockAlloc* StoreBlockAlloc_ctor(StoreBlockAlloc* aAlloc)
 }
 }   // namespace f4m_141d4d240
 
-// @f4 0x141d4d2f0
-// BSD3DResourceCreator::BufferAllocator::~BufferAllocator   bsd3dresourcecreator.cpp:670
-namespace f4m_141d4d300 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace BSSmallBlockAllocatorUtil {
-
-class UserPoolBase
-{
-public:
-    virtual ~UserPoolBase(void);
-};
-
-}
-
-namespace BSD3DResourceCreator {
-
-class BufferAllocator
-{
-public:
-    class D3DBufferHeap
-    {
-    public:
-        ~D3DBufferHeap(void);
-        uint8_t unknown000[0x130];
-    };
-
-    D3DBufferHeap heaps[8];
-    BSSmallBlockAllocatorUtil::UserPoolBase pool;
-};
-
-}
-
-void BSD3DResourceCreator_BufferAllocator_dtor(BSD3DResourceCreator::BufferAllocator* object)
-{
-    object->~BufferAllocator();
-}
-}   // namespace f4m_141d4d300
-
 // @f4 0x141d4d350
 // BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::~D3DBufferHeap   bsd3dresourcecreator.cpp:549
 namespace f4m_141d4d360 {
@@ -280,36 +241,3 @@ void BufferAllocator_D3DBufferHeap_dtor(Container_141d4d360* self)
     }
 }
 }   // namespace f4m_141d4d360
-
-// @f4 0x141d4d4b0
-// `anonymous namespace'::StoreBlockAlloc::~StoreBlockAlloc
-namespace f4m_141d4d4c0 {
-void BSSmallBlockAllocatorUtil_UserPoolBase_dtor();
-
-void StoreBlockAlloc_dtor(void)
-{
-    BSSmallBlockAllocatorUtil_UserPoolBase_dtor();
-    return;
-}
-}   // namespace f4m_141d4d4c0
-
-// @f4 0x141d4d4c0
-// `anonymous namespace'::DeviceProxy::operator->   bsd3dresourcecreator.cpp:60
-namespace f4m_141d4d4d0 {
-extern volatile unsigned BSGraphics_PresentBarrier;
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
-// src: PDB 1.10.155
-struct ID3D11Device;
-
-// `anonymous namespace'::DeviceProxy::operator->  // src: PDB 1.10.155
-ID3D11Device* DeviceProxy_op_arrow(void** thisPtr)
-{
-    if (BSGraphics_PresentBarrier != 0) {
-        do {
-            Sleep(1u);
-        } while (BSGraphics_PresentBarrier != 0);
-    }
-    return (ID3D11Device*)*thisPtr;
-}
-}   // namespace f4m_141d4d4d0

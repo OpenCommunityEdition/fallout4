@@ -4,63 +4,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1424fadf0
-// BSNavmeshObstacleData::BSNavmeshObstacleData   bsnavmeshobstacledata.cpp:41
-namespace f4m_1424fae00 {
-// src: PC_PDB_2019 0x1424fae00
-extern "C" {
-    extern long NiRefObject_ms_uiObjects;
-    void BSTArrayHeapAllocator_ctor(void*);
-    void BSTArrayBase_ctor(void*);
-}
-class NiRefObject {
-public:
-    NiRefObject() throw() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    virtual void UnknownVirtual();
-    volatile unsigned int m_uiRefCount;
-};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
-typedef BSTArray<void*, BSTArrayHeapAllocator> NavArray;
-
-struct FieldsBase {
-    void* pColObj;
-    void* spCoverData;
-    char pad20[0x110 - 0x20];
-    unsigned __int64 iLastUpdateTime;
-    unsigned int SourceFormID;
-    float SourceScale;
-    bool bActive;
-    bool bExterior;
-    bool bExternallyControlled;
-    char pad123[5];
-    void zeroInit() {
-        pColObj = 0; spCoverData = 0; iLastUpdateTime = 0;
-        SourceFormID = 0xffffffff; SourceScale = 1.0f;
-        bActive = true; bExterior = true; bExternallyControlled = false;
-    }
-};
-struct NavBase {
-    NavArray arr;
-    void* sp3DNode;
-};
-class BSNavmeshObstacleData : public NiRefObject, public FieldsBase, public NavBase {
-public:
-    BSNavmeshObstacleData(); // src: PC_PDB_2019 0x1424fae00
-    virtual ~BSNavmeshObstacleData();
-    virtual void UnknownVirtual();
-};
-BSNavmeshObstacleData::BSNavmeshObstacleData() {
-    NavArray* nav = &arr;
-    zeroInit();
-    BSTArrayHeapAllocator_ctor(nav);
-    BSTArrayBase_ctor((char*)nav + 0x10);
-    sp3DNode = 0;
-    (void)nav;
-}
-}   // namespace f4m_1424fae00
-
 // @f4 0x1424fae90
 // BSNavmeshObstacleData::~BSNavmeshObstacleData   bsnavmeshobstacledata.cpp:47
 namespace f4m_1424faea0 {

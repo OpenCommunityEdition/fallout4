@@ -11,26 +11,6 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 
-// @f4 0x1413f4140
-// GameScript::`anonymous namespace'::mem_ActorBase_GetUniqueActor   bgstesnpcbindings.cpp:44
-namespace f4m_1413f4150 {
-extern uint8_t DAT_142da59f0;
-uint32_t TESNPC_GetUniqueActor(void *object);
-void GameScript_LogFormError(void *object, void *data, void *first, uint32_t second,
-                   int mode);
-
-uint32_t GameScript_mem_ActorBase_GetUniqueActor(void *first, uint32_t second, void *third) {
-  uint32_t flags =
-      *reinterpret_cast<uint32_t *>(static_cast<char *>(third) + 0x70);
-  bool enabled = static_cast<bool>((flags >> 5) & 1);
-  if (enabled) {
-    return TESNPC_GetUniqueActor(third);
-  }
-  GameScript_LogFormError(third, &DAT_142da59f0, first, second, 2);
-  return 0;
-}
-}   // namespace f4m_1413f4150
-
 // @f4 0x1413f4dc0
 // `GameScript::BindTESNPCToScript'::`11'::mem_ActorBase_IsUnique::ActorBase_IsUnique   bgstesnpcbindings.cpp:103
 namespace f4m_1413f4dd0 {

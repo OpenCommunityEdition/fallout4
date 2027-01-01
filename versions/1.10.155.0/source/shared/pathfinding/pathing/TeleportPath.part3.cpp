@@ -9,41 +9,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x140780020
-// TeleportPath::~TeleportPath   teleportpath.cpp:24
-namespace f4m_140780030 {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// A BSTArray whose element type needs no destruction.
-struct FUN_140780030_Array_140125010_140780030 {
-    ~FUN_140780030_Array_140125010_140780030()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Two BSTArrays side by side.
-struct FUN_140780030_ArrayPair_140125010_140780030 {
-    FUN_140780030_Array_140125010_140780030 first;
-    FUN_140780030_Array_140125010_140780030 second;
-};
-
-void TeleportPath_dtor(FUN_140780030_ArrayPair_140125010_140780030* pair)
-{
-    pair->second.~FUN_140780030_Array_140125010_140780030();
-    pair->first.~FUN_140780030_Array_140125010_140780030();
-}
-}   // namespace f4m_140780030
-
 // @f4 0x140780100
 // TeleportPath::Clear   teleportpath.cpp:53
 namespace f4m_140780110 {

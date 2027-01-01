@@ -343,21 +343,6 @@ unsigned int BShkbUtils_LinkClipsAndSetupAnimationBindings(char const* apProject
 }
 }   // namespace f4m_141703590
 
-// @f4 0x1417036b0
-// BShkbUtils::SetupGlobalTransitionData   bshkbutils.cpp:399
-namespace f4m_1417036c0 {
-void IDAllStateMachines_f(void*);
-void SetupIDToStateMachineTemplateMap_f(void*);
-void hkbBehaviorGraph_initializeGlobalTransitionData(void*);
-
-void BShkbUtils_SetupGlobalTransitionData(void* apArg1)
-{
-    IDAllStateMachines_f(apArg1);
-    hkbBehaviorGraph_initializeGlobalTransitionData(apArg1);
-    SetupIDToStateMachineTemplateMap_f(apArg1);
-}
-}   // namespace f4m_1417036c0
-
 // @f4 0x1417039e0
 // BShkbUtils::LinkSubBehavior   bshkbutils.cpp:501
 namespace f4m_1417039f0 {
@@ -1306,25 +1291,6 @@ void BShkbUtils_SetStateOfStateMachine(ScriptInvocation* invocation, ScriptFrame
     invocation->suspended = false;
 }
 }   // namespace f4m_141706020
-
-// @f4 0x1417068a0
-// `anonymous namespace'::BSResourceAssetLoader::unloadAsset   bshkbutils.cpp:1927
-namespace f4m_1417068b0 {
-// Does nothing (an empty override or callback).
-void BSResourceAssetLoader_unloadAsset()
-{
-}
-}   // namespace f4m_1417068b0
-
-// @f4 0x1417068b0
-// `anonymous namespace'::BSResourceAssetLoader::loadAssetFromStream   bshkbutils.cpp:1933
-namespace f4m_1417068c0 {
-// src: reasoned; a stub that reports no value.
-int BSResourceAssetLoader_loadAssetFromStream()
-{
-    return 0;
-}
-}   // namespace f4m_1417068c0
 
 // @f4 0x1417068c0
 // `anonymous namespace'::BSResourceAssetLoader::AddHandle   bshkbutils.cpp:1828
@@ -3405,47 +3371,6 @@ void HavokReferenceOwner_14170c490::ClearReference()
 }
 }   // namespace f4m_14170c490
 
-// @f4 0x14170c8c0
-// hkStringPtr::operator!=   hkstringptr.inl:35
-namespace f4m_14170c8d0 {
-namespace hkString
-{
-    int strCmp(const char* a, const char* b);
-}
-
-// src: PC_PDB_2019 0x14170c8d0
-class hkStringPtr
-{
-public:
-    unsigned int operator!=(const char* cptr) const;
-
-private:
-    const char* m_stringAndFlag;
-
-    const char* cString() const
-    {
-        return (const char*)((uintptr_t)m_stringAndFlag & ~(uintptr_t)1);
-    }
-
-    int compareTo(const char* rhs) const
-    {
-        const char* lhs = cString();
-        if (lhs && rhs)
-            return hkString::strCmp(lhs, rhs);
-        if (lhs)
-            return 1;
-        if (rhs)
-            return -1;
-        return 0;
-    }
-};
-
-unsigned int hkStringPtr::operator!=(const char* cptr) const
-{
-    return compareTo(cptr) != 0;
-}
-}   // namespace f4m_14170c8d0
-
 // @f4 0x14170cbf0
 // `anonymous namespace'::CompileExpressionFunctor::operator()   bshkbutils.cpp:2480
 namespace f4m_14170cc00 {
@@ -3709,58 +3634,6 @@ void* ScalarDeletingDestructor(CompileExpressionFunctor* object, unsigned int fl
 }
 }   // namespace f4m_14170d060
 
-// @f4 0x14170d5f0
-// BShkbUtils::CreateStateArrayFunctor::Begin   bshkbutils.cpp:701
-namespace f4m_14170d600 {
-struct Pair_14170d600
-{
-    uint64_t first;
-    uint64_t second;
-    Pair_14170d600(uint64_t a, uint64_t b) : first(a), second(b) {}
-    Pair_14170d600(const Pair_14170d600& o) : first(o.first), second(o.second) {}
-};
-
-struct Owner_14170d600
-{
-    char pad[0x200];
-    uint64_t limit;
-};
-
-struct Range_14170d600
-{
-    char pad0[8];
-    uint64_t link;
-    char pad1[0x18 - 0x10];
-    Owner_14170d600* owner;
-    char pad2[0x28 - 0x20];
-    uint64_t begin;
-    uint64_t cur;
-
-    uint64_t Resolve() const
-    {
-        uint64_t r = begin;
-        if (owner)
-        {
-            const uint64_t* lim = &owner->limit;
-            if (r >= (uint64_t)lim)
-            {
-                uint64_t v = *lim;
-                if (v)
-                    r = v;
-            }
-        }
-        return r;
-    }
-
-    Pair_14170d600 BShkbUtils_CreateStateArrayFunctor_Begin();
-};
-
-Pair_14170d600 Range_14170d600::BShkbUtils_CreateStateArrayFunctor_Begin()
-{
-    return cur == begin ? Pair_14170d600(Resolve(), 0) : Pair_14170d600(link ? cur : 0, link);
-}
-}   // namespace f4m_14170d600
-
 // @f4 0x14170e430
 // `anonymous namespace'::BSResourceAssetLoader::QFoundLastFile   bshkbutils.cpp:136
 namespace f4m_14170e440 {
@@ -3818,33 +3691,6 @@ int BShkbUtils_CreateStateArrayFunctor_QMaxID(const UnknownRecord* record)
     return record->unk48;
 }
 }   // namespace f4m_14170e460
-
-// @f4 0x14170e520
-// BShkbUtils::CreateStateArrayFunctor::QSize   bshkbutils.cpp:700
-namespace f4m_14170e530 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-};
-int BShkbUtils_CreateStateArrayFunctor_QSize(const UnknownRecord* record)
-{
-    return record->unk38;
-}
-}   // namespace f4m_14170e530
 
 // @f4 0x14170e960
 // `anonymous namespace'::BSResourceAssetLoader::ReplicateLastLoadedHandle   bshkbutils.cpp:148

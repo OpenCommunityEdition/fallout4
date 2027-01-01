@@ -5,6 +5,7 @@ class __declspec(dllexport) BSPathingRequest;
 
 #include <xmmintrin.h>
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
 #include "bshavok/bhkworld.h"
@@ -43,6 +44,7 @@ template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::Realloc
 template bool BSTSmallArrayHeapAllocator<576>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSPathingNode, 72>::Swap(BSPathingNode *, BSPathingNode *);
 template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::begin() const;
 template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::end() const;
 

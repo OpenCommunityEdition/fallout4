@@ -6,61 +6,6 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 
-// @f4 0x141ef2aa0
-// hkbScriptGenerator::hkbScriptGenerator   hkbscriptgenerator.cpp:23
-namespace f4m_141ef2ab0 {
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x48];
-    uint8_t m50;
-    uint8_t pad51[0x27];
-    void* volatile m78;
-    uint8_t pad80[0x8];
-    void* volatile m88;
-    uint8_t m90;
-    uint8_t pad91[0x7];
-    uint8_t m98;
-    uint8_t pad99[0x7];
-    uint8_t ma0;
-    uint8_t pada1[0x7];
-    uint8_t ma8;
-    uint8_t pada9[0x7];
-    uint8_t mb0;
-    uint8_t padb1[0x7];
-    int64_t mb8;
-    int64_t mc0;
-    uint32_t mc8;
-    int32_t mcc;
-};
-
-extern unsigned char DAT_142dc2218[];
-extern unsigned char DAT_142ea0948[];
-void hkStringPtr_ctor(void*);
-void hkbGeneratorPartitionInfo_ctor(void*);
-void hkbNode_ctor(void*, int);
-
-void* hkbScriptGenerator_ctor(Object* obj)
-{
-    hkbNode_ctor(obj, 9);
-    obj->m0 = DAT_142dc2218;
-    hkbGeneratorPartitionInfo_ctor(&obj->m50);
-    obj->m0 = DAT_142ea0948;
-    obj->m78 = 0;
-    obj->m88 = 0;
-    hkStringPtr_ctor(&obj->m90);
-    hkStringPtr_ctor(&obj->m98);
-    hkStringPtr_ctor(&obj->ma0);
-    hkStringPtr_ctor(&obj->ma8);
-    hkStringPtr_ctor(&obj->mb0);
-    obj->mb8 = -1;
-    obj->mc0 = -1;
-    obj->mc8 = 0xffffffff;
-    obj->mcc = 0;
-    return obj;
-}
-}   // namespace f4m_141ef2ab0
-
 // @f4 0x141ef2d60
 // hkbScriptGenerator::getChildren   hkbscriptgenerator.cpp:65
 namespace f4m_141ef2d70 {
@@ -126,28 +71,6 @@ void Node_141ef2d70::getChildren(int flags, ChildrenInfo_141ef2d70& childrenInfo
     }
 }
 }   // namespace f4m_141ef2d70
-
-// @f4 0x141ef2e90
-// hkbScriptGenerator::cloneNode   hkbscriptgenerator.cpp:92
-namespace f4m_141ef2ea0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbScriptGenerator_ctor_2(uint64_t, uint64_t);
-
-void hkbScriptGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbScriptGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef2ea0
 
 // @f4 0x141ef2ee0
 // hkbScriptGenerator::updateSync   hkbscriptgenerator.cpp:97
@@ -238,39 +161,3 @@ void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
     value9->m8e = 0;
 }
 }   // namespace f4m_141ef2ef0
-
-// @f4 0x141ef30a0
-// hkbScriptGenerator::`scalar deleting destructor'
-namespace f4m_141ef30b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbScriptGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ef30b0(hkObj* self, uint32_t flags) {
-    hkbScriptGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ef30b0

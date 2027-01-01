@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclSimulateSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclSimulateOperator;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -13,9 +10,7 @@ class __declspec(dllexport) hclSimulateOperator;
 #include "havok/source/cloth/cloth/constraint/hclconstraintsettype.h"
 #include "havok/source/cloth/cloth/operator/simulate/hclsimulateoperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template hclConstraintSetType const * hkAddByteOffsetConst<hclConstraintSetType>(hclConstraintSetType const *, __int64);
 template hkArray<hclConstraintSetType, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclConstraintSetType>::hkArrayBase();
@@ -29,4 +24,3 @@ template void hkArray<hclConstraintSetType, hkContainerHeapAllocator>::clearAndD
 template int hkArrayBase<hclConstraintSetType>::getCapacity() const;
 template int hkArrayBase<hclConstraintSetType>::getSize() const;
 template void hkArray<hclConstraintSetType, hkContainerHeapAllocator>::pushBack(hclConstraintSetType const &);
-#endif

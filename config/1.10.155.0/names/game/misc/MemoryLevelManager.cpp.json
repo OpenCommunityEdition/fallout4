@@ -50,7 +50,6 @@
 "?MemoryManager_UpdateInitState@f4m_140d54490@@YAX_K0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ModelLoader_ClearUnusedModels@f4m_140d541f0@@YAXPEAXE@Z": "?ClearUnusedModels@ModelLoader@@QEAAX_N@Z",
 "?NiObjectGarbage_ClearAll@f4m_140d541f0@@YAXE@Z": "?ClearAll@NiObjectGarbage@@SAX_N@Z",
-"?RefreshRegistrations@f4m_140d54510@@YAXPEAXPEAURefreshFlags@1@@Z": "?EndMemoryFree@MemoryLevelManager@@IEBAXAEBUMEM_FREE_DATA@1@@Z",
 "?ShadowSceneNode_ProcessQueuedRemovals@f4m_140d541f0@@YAXPEAX@Z": "?ProcessQueuedRemovals@ShadowSceneNode@@QEAAXXZ",
 "?TESDataHandler_ForEachFormOfType@TESDataHandler@f4m_140d54a10@@QEAAXH@Z": "??$ForEachFormOfType@V<lambda_4f90e8c4255e9f274f25e3cef4f53f66>@@@TESDataHandler@@QEAAXW4ENUM_FORM_ID@@AEBV<lambda_4f90e8c4255e9f274f25e3cef4f53f66>@@@Z",
 "?TESWaterForm_TryReleaseWaterMaterial@f4m_140d541f0@@YAXPEAX@Z": "?TryReleaseWaterMaterial@TESWaterForm@@QEAAXXZ",

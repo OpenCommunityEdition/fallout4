@@ -25,6 +25,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkgpIndexedMeshDefinitions::Vertex * hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::LoadCast<hkgpIndexedMeshDefinitions::Vertex *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
@@ -90,6 +98,7 @@ template hkgpIndexedMeshDefinitions::Edge & hkArrayBase<hkgpIndexedMeshDefinitio
 template hkgpIndexedMesh::EdgeMatch & hkArrayBase<hkgpIndexedMesh::EdgeMatch>::operator[](int);
 template hkgpIndexedMesh::SetInfos & hkArrayBase<hkgpIndexedMesh::SetInfos>::operator[](int);
 template hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::operator[](int);
+template struct EmitConversion<hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator, hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator const *>;
 template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator & hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::operator++();
 template struct Emit<bool (hkgpIndexedMesh::SortByAscendingReferences::*)(const hkgpIndexedMeshDefinitions::Triangle *, const hkgpIndexedMeshDefinitions::Triangle *) const, &hkgpIndexedMesh::SortByAscendingReferences::operator()>;
 template hkgpIndexedMeshDefinitions::Triangle * hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::operator()() const;
@@ -179,6 +188,4 @@ template hkgpIndexedMeshDefinitions::Edge hkgpTopology::Edge<hkgpIndexedMeshDefi
 template unsigned __int64 hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::uid() const;
 template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMeshDefinitions::Triangle<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkgpIndexedMeshDefinitions::Vertex *>::vertex(int) const;
 
-#ifdef BETAVERSION
 template unsigned __int64 hkGeometryProcessing::makeHash<unsigned __int64, unsigned __int64>(unsigned __int64, unsigned __int64);
-#endif

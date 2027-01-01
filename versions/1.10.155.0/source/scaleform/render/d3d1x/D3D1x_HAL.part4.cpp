@@ -67,15 +67,6 @@ template<> unsigned ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::GetU
 } }
 }   // namespace f4m_14214d420
 
-// @f4 0x14214d550
-// Scaleform::Render::HAL::GetViewportScaling   render_hal.h:690
-namespace f4m_14214d560 {
-float Render_HAL_GetViewportScaling()
-{
-    return -1.0f;
-}
-}   // namespace f4m_14214d560
-
 // @f4 0x14214d590
 // Scaleform::Render::D3D1x::HAL::InitHAL   d3d1x_hal.cpp:66
 namespace f4m_14214d5a0 {
@@ -344,35 +335,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14214d8d0
 
-// @f4 0x14214da20
-// Scaleform::Render::HAL::IsInitialized   render_hal.h:289
-namespace f4m_14214da30 {
-// src: PC_PDB_2019 0x14214da30
-
-namespace Scaleform
-{
-namespace Render
-{
-
-class HAL
-{
-public:
-    virtual bool IsInitialized() const;
-
-private:
-    __int64 unk08;          // 0x08
-    unsigned int HALState;  // 0x10
-};
-
-bool HAL::IsInitialized() const
-{
-    return (HALState & 1) != 0;
-}
-
-}   // namespace Render
-}   // namespace Scaleform
-}   // namespace f4m_14214da30
-
 // @f4 0x14214da70
 // Scaleform::Render::D3D1x::RenderSync::IsPending   d3d1x_sync.h:229
 namespace f4m_14214da80 {
@@ -472,26 +434,6 @@ bool D3D1x_RenderSync_IsPending(RenderSync* object, FenceType type, uint64_t ind
 }
 }
 }   // namespace f4m_14214da80
-
-// @f4 0x14214dad0
-// Scaleform::Render::HAL::IsPrepassRequired   render_hal.h:399
-namespace f4m_14214dae0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Render_HAL_IsPrepassRequired()
-{
-    return false;
-}
-}   // namespace f4m_14214dae0
-
-// @f4 0x14214daf0
-// Scaleform::Render::HAL::IsRasterModeSupported   render_hal.h:563
-namespace f4m_14214db00 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Render_HAL_IsRasterModeSupported()
-{
-    return true;
-}
-}   // namespace f4m_14214db00
 
 // @f4 0x14214db10
 // Scaleform::Render::D3D1x::HAL::MapVertexFormat   d3d1x_hal.h:195

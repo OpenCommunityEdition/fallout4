@@ -53,27 +53,6 @@ void Workshop_SendItemScrappedEvent()
 }
 }   // namespace f4m_1401f9060
 
-// @f4 0x1401f92f0
-// Workshop::GetEmbeddedNavmesh   workshop.cpp:390
-namespace f4m_1401f9300 {
-extern "C" void* BGSNavmeshableObject_GetAsNavmeshableObject(void* self);
-extern "C" void BGSNavmeshableObject_GetEmbeddedNavmesh(void* self, void* arg);
-
-extern "C" void Workshop_GetEmbeddedNavmesh(void* self, void* arg)
-{
-    if (self == nullptr) {
-        return;
-    }
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xE0);
-    if (p != nullptr) {
-        void* r = BGSNavmeshableObject_GetAsNavmeshableObject(p);
-        if (r != nullptr) {
-            BGSNavmeshableObject_GetEmbeddedNavmesh(r, arg);
-        }
-    }
-}
-}   // namespace f4m_1401f9300
-
 // @f4 0x1401f9340
 // <lambda_a75b792d735d96864277905058434ce8>::operator()   aiprocess.h:1380
 namespace f4m_1401f9350 {

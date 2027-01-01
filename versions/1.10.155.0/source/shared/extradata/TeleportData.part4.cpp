@@ -900,55 +900,6 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
 }
 }   // namespace f4m_1400e03d0
 
-// @f4 0x1400e0620
-// DoorTeleportData::Copy   teleportdata.cpp:502
-namespace f4m_1400e0620 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned char u24;
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned char u24;
-};
-
-
-
-void DoorTeleportData_Copy(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = apArg1->u8;
-	apThis->u0 = apArg1->u0;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	unsigned char v0 = apArg1->u24;
-	apThis->u24 = (unsigned char)v0;
-}
-}   // namespace f4m_1400e0620
-
 // @f4 0x1400e06d0
 // DoorTeleportData::SaveGame   teleportdata.cpp:545
 namespace f4m_1400e06d0 {

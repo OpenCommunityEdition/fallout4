@@ -778,44 +778,6 @@ void BSResource_EntryDBBase_ForceLoadEntry(void* self, const void* key)
 }
 }   // namespace f4m_1400041b0
 
-// @f4 0x140006e80
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTr   bsresourcestreamer.h:133
-namespace f4m_140006e80 {
-// Private stand-in (Q5 debt): qword flag word behind a 0x28-byte header.
-struct Flagged28 {
-    char pad0000[0x28];
-    unsigned long long flags;    // 0x28
-};
-
-// Clears or sets the low flag bit depending on the requested state.
-void StreamerTraits_RBTNodeAccess_SetRed(Flagged28* self, bool on)
-{
-    if (on) {
-        self->flags &= ~1ULL;
-    } else {
-        self->flags |= 1ULL;
-    }
-}
-}   // namespace f4m_140006e80
-
-// @f4 0x140006e90
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::   bsresourcestreamer.h:133
-namespace f4m_140006e90 {
-struct FlagHolder
-{
-    char     pad[0x28];
-    uint64_t flags;
-};
-
-void StreamerTraits_RBTNodeAccess_SetRed_2(FlagHolder* self, bool set)
-{
-    if (set)
-        self->flags &= ~uint64_t(1);
-    else
-        self->flags |= uint64_t(1);
-}
-}   // namespace f4m_140006e90
-
 // @f4 0x140007230
 // noop   bscoremessage.h:216
 namespace f4m_140007230 {

@@ -398,32 +398,6 @@ void SequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 }
 }   // namespace f4m_14171df90
 
-// @f4 0x14171e0a0
-// BGSGamebryoSequenceGenerator::cloneNode   bgsgamebryosequencegenerator.cpp:121
-namespace f4m_14171e0b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BGSGamebryoSequenceGenerator_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_14171e0b0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0xb8);
-    return mem ? BGSGamebryoSequenceGenerator_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_14171e0b0
-
 // @f4 0x14171e0f0
 // BGSGamebryoSequenceGenerator::GetBlendPercentage   bgsgamebryosequencegenerator.cpp:235
 namespace f4m_14171e100 {

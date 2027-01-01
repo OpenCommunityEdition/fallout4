@@ -63,6 +63,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BGSLoadGameBuffer::LoadFormID<TESObjectREFR>(TESObjectREFR *&);
 template bool BGSLoadGameBuffer::LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
 template void BGSSaveGameBuffer::SaveFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
@@ -87,7 +95,7 @@ template NiPointer<BSHandleRefObject> & NiPointer<BSHandleRefObject>::operator=(
 template NiPointer<TESObjectREFR> & NiPointer<TESObjectREFR>::operator=(TESObjectREFR *);
 template bool BSUntypedPointerHandle<21, 5>::operator==(BSUntypedPointerHandle<21, 5> const &) const;
 template bool NiPointer<TESObjectREFR>::operator!=(TESObjectREFR *) const;
-template NiPointer<TESObjectREFR>::operator TESObjectREFR *() const;
+template struct EmitConversion<NiPointer<TESObjectREFR>, TESObjectREFR *>;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::operator->() const;
 template TESObjectREFR * NiPointer<TESObjectREFR>::operator->() const;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::Acquire(BSHandleRefObject *);

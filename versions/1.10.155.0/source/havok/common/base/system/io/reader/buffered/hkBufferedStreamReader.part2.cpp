@@ -452,17 +452,3 @@ int refillBuffer_f(Object* apArg1, void* apArg2, int apArg3)
     return value6;
 }
 }   // namespace f4m_141749e20
-
-// @f4 0x14174a0c0
-// hkSeekableStreamReader::isSeekTellSupported   hkstreamreader.h:55
-namespace f4m_14174a0d0 {
-// src: PC_PDB_2019 0x14174a0d0  virtual hkSeekableStreamReader* hkSeekableStreamReader::isSeekTellSupported()
-struct hkSeekableStreamReader_isSeekTellSupported
-{
-    hkSeekableStreamReader_isSeekTellSupported();
-};
-
-hkSeekableStreamReader_isSeekTellSupported::hkSeekableStreamReader_isSeekTellSupported()
-{
-}
-}   // namespace f4m_14174a0d0

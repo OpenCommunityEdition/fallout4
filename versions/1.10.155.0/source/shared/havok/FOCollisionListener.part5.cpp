@@ -625,46 +625,6 @@ void Owner_1406313c0::FOCollisionListener_ReportProjectileImpact(Actor_1406313c0
 }
 }   // namespace f4m_1406313c0
 
-// @f4 0x140631610
-// FOCollisionListener::ObjectDamageImpactData::~ObjectDamageImpactData   focollisionlistener.cpp:52
-namespace f4m_140631620 {
-class DispatchInterface140631620_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t ActorCause_DecRefCount(uint64_t);
-
-void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (value2 == 0) {
-            return;
-        }
-        const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-        if (atomicValue3 != 0) {
-            return;
-        }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-        reinterpret_cast<DispatchInterface140631620_2d*>(value2)->Invoke();
-        return;
-    }
-    ActorCause_DecRefCount(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (value3 == 0) {
-        return;
-    }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue4 != 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface140631620_2d*>(value3)->Invoke();
-    return;
-}
-}   // namespace f4m_140631620
-
 // @f4 0x1406319c0
 // BSTArray<FOCollisionListener::ObjectDamageImpactData,BSTArrayHeapAllocator>::~BSTArray<FOCollisionListener::ObjectDamageImpactData,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_1406319d0 {

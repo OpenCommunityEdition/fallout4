@@ -1,20 +1,26 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "game/ai/actor.h"
 #include "game/interface/uiutils.local.h"
 #include "game/misc/mainstatus.h"
 #include "game/misc/taskqueueinterface.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
 #include "shared/tesforms/character/bgsentrypointfunction.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/character/bgsperk.local.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace PerkAdded { namespace { BSTEventSource<Event> &QEventSource(); } }
 namespace { extern MainStatusHandler theMainStatusHandler; }
 namespace MainStatus { void RegisterForStageEvents(BSTEventSink<StageEvent> *); }
+namespace { extern NiPointer<TESObjectREFR> spTempConditionsRefG; }
 
 namespace {
 
@@ -81,6 +87,11 @@ unsigned short BGSPerkEntry::GetID() const {
     return 0xFFFF;
 }
 
+BGSQuestPerkEntry::BGSQuestPerkEntry() {
+    Data.pQuest = 0;
+    Data.uiQuestStage = 0;
+}
+
 BGSAbilityPerkEntry::BGSAbilityPerkEntry() : pAbility(0) {}
 
 BGSEntryPointPerkEntry::BGSEntryPointPerkEntry() : pFunctionData(0), pConditionsArray(0), pParent(0) {
@@ -91,6 +102,13 @@ BGSEntryPointPerkEntry::BGSEntryPointPerkEntry() : pFunctionData(0), pConditions
 
 void BGSPerk::Init() {
     MainStatus::RegisterForStageEvents(&theMainStatusHandler);
+}
+
+void BGSPerk::Kill() {
+    if (spTempConditionsRefG) {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(spTempConditionsRefG->GetHandle());
+        spTempConditionsRefG = 0;
+    }
 }
 
 void BGSEntryPointPerkEntry::SetParent(BGSPerk *apParent) {

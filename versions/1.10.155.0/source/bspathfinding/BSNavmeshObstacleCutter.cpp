@@ -2,6 +2,7 @@
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.local.h"
+#include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bsnavmeshvertex.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -17,6 +18,10 @@ unsigned short AddVertex(BSNavmesh &arNavmesh, const NiPoint3 &arPos) {
 }
 
 }  // namespace
+
+BSNavmeshObstacleCutter::BSNavmeshObstacleCutter() {}
+
+BSNavmeshObstacleCutter::~BSNavmeshObstacleCutter() {}
 
 float BSNavmeshObstacleCutter::Plane::GetSignedDistanceTo(const NiPoint3 &arPos) const {
     return arPos.y * Normal.y + arPos.x * Normal.x + arPos.z * Normal.z - fDistance;

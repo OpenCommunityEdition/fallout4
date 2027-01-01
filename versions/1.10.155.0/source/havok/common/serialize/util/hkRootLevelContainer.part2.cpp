@@ -88,39 +88,3 @@ hkRootLevelContainer::NamedVariant::NamedVariant(const char* name, const hkVaria
     m_className = m_variant.getClass() ? hkClass_getName(m_variant.getClass()) : 0;
 }
 }   // namespace f4m_141748d10
-
-// @f4 0x141748e70
-// hkRootLevelContainer::NamedVariant::NamedVariant   hkrootlevelcontainer.cpp:24
-namespace f4m_141748e80 {
-// src: PC_PDB_2019 0x141748e80 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-namespace hkRootLevelContainer {
-class NamedVariant
-{
-public:
-    NamedVariant(hkFinishLoadedObjectFlag);
-
-    hkStringPtr m_name;   // 00
-    hkStringPtr m_className;   // 08
-    uint8_t m_variant[0x8];   // 10 hkRefVariant
-};
-}
-
-
-hkRootLevelContainer::NamedVariant::NamedVariant(hkFinishLoadedObjectFlag f)
-    : m_name(f), m_className(f)
-{
-}
-}   // namespace f4m_141748e80

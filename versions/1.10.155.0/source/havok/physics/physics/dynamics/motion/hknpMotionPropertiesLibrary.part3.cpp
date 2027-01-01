@@ -505,55 +505,6 @@ hkObj* target_1416e7f70(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_1416e7f70
 
-// @f4 0x1416e8030
-// hkSignal1<hknpMotionPropertiesId>::_fire   hksignalslots.hxx:124
-namespace f4m_1416e8040 {
-struct Arg_1416e8040 { uint16_t v; };
-
-struct SignalSlot_1416e8040 {
-    union {
-        uintptr_t next;
-        uint8_t flags;
-    };
-
-    virtual ~SignalSlot_1416e8040() {}
-    virtual void pad1() = 0;
-    virtual void Call(Arg_1416e8040 arg) = 0;
-};
-
-struct Signal_1416e8040 {
-    uintptr_t slots;
-
-    void Fire(Arg_1416e8040 arg);
-};
-
-// Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
-// src: PC_PDB_2019 0x1416e8040
-void Signal_1416e8040::Fire(Arg_1416e8040 arg) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot_1416e8040* cur = reinterpret_cast<SignalSlot_1416e8040*>(slots & ~3ull);
-    while (cur) {
-        SignalSlot_1416e8040* next = reinterpret_cast<SignalSlot_1416e8040*>(cur->next & ~3ull);
-        if (cur->flags & 3) {
-            delete cur;
-            *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
-        } else {
-            cur->Call(arg);
-            if (cur->flags & 3) {
-                delete cur;
-                *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
-            } else {
-                prev = &cur->next;
-            }
-        }
-        cur = next;
-    }
-    slots &= ~3ull;
-}
-}   // namespace f4m_1416e8040
-
 // @f4 0x1416e8170
 // hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::allocate   hkfreelistarray.inl:121
 namespace f4m_1416e8180 {

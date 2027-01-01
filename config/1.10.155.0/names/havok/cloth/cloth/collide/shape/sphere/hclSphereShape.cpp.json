@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142e8cbc8@f4m_141f89e00@@3PAEA": "??_7hclSphereShape@@6B@",
 "?hclSphereShape_ctor@f4m_141f89e00@@YA_K_K0@Z": "??0hclSphereShape@@QEAA@AEBVhkSphere@@@Z",
-"?hkMath_quadReciprocalSquareRoot@f4m_141f89dd0@@YA?AT__m128@@T2@@Z": "hkMath::quadReciprocalSquareRoot",
 "hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
 "hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB"
 }

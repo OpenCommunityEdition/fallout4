@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConstraintManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/physics/physics/dynamics/constraint/hknpconstraintmanager.h"

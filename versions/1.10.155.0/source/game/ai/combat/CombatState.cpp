@@ -5,10 +5,12 @@
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatstate.h"
+#include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/formcomponents/tesaiform.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
@@ -77,6 +79,13 @@ float CombatState::GetUnreachableTargetTime(Actor *apTarget) const {
     if (punreachableTarget)
         return punreachableTarget->QTimeStamp().ElapsedTime();
     return -FLT_MAX;
+}
+
+void CombatUnreachableTarget::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveFormID(hTarget, 0);
+    TargetLocation.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fDistance, sizeof(fDistance), 0);
+    fTimeStamp.SaveGame(apSaveGameBuffer);
 }
 
 UnreachableLocation::UnreachableLocation(const BGSWorldLocation &aLocation, float afTimeStamp) : Location(aLocation),

@@ -27,6 +27,7 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hksingleton.h"
@@ -68,6 +69,7 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/source/common/serialize/serialize/hkcontentpredicate.h"
 #include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
+#include "havok/source/common/serialize/util/hkstructurelayout.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -76,6 +78,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+int (*phkMath_max2_int_double)(int, double) = &hkMath::max2<int, double>;
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
@@ -112,9 +124,13 @@ template void hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::opera
 template void hkPadSpu<int>::operator=(int);
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator==(hkSerializeUtil::ErrorDetails::ErrorID) const;
 template hkBool hkEnum<hkSerializeUtil::FormatType, int>::operator==(hkSerializeUtil::FormatType) const;
+template struct Emit<hkBool (hkStructureLayout::LayoutRules::*)(const hkStructureLayout::LayoutRules &) const, &hkStructureLayout::LayoutRules::operator==>;
 template hkDataClassImpl *& hkArrayBase<hkDataClassImpl *>::operator[](int);
-template hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::operator hkContentPredicate::PredicateIdEnum() const;
-template hkRefPtr<hkStreamReader>::operator hkStreamReader *() const;
+template struct EmitConversion<hkEnum<hkSerializeUtil::FormatType, int>, hkSerializeUtil::FormatType>;
+template struct EmitConversion<hkEnum<hkTagfileReader::FormatType, int>, hkTagfileReader::FormatType>;
+template struct EmitConversion<hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>, hkContentPredicate::PredicateIdEnum>;
+template struct EmitConversion<hkRefPtr<hkResource>, hkResource *>;
+template struct EmitConversion<hkRefPtr<hkStreamReader>, hkStreamReader *>;
 template hkResource * hkRefPtr<hkResource>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
 template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);

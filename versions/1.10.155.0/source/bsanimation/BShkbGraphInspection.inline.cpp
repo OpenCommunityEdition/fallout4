@@ -38,11 +38,20 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+#include "havok/source/behavior/behavior/utils/hkbblendcurveutils.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/custom/generator/bsboneswitch/bsboneswitchgeneratorbonedata.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void AllocateSufficient<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>(BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator> &, unsigned int);
 template BSScrapArray<BShkbUtils::StateRecursionData>::BSScrapArray(unsigned int);
@@ -59,7 +68,8 @@ template hkbBlenderGeneratorChild *const & hkArrayBase<hkbBlenderGeneratorChild 
 template hkbGenerator *& hkArrayBase<hkbGenerator *>::operator[](int);
 template hkbLayer *& hkArrayBase<hkbLayer *>::operator[](int);
 template hkbLayerGenerator::LayerInternalState & hkArrayBase<hkbLayerGenerator::LayerInternalState>::operator[](int);
-template hkRefPtr<hkbModifier>::operator hkbModifier *() const;
+template struct EmitConversion<hkEnum<hkbBlendCurveUtils::BlendCurve, signed char>, hkbBlendCurveUtils::BlendCurve>;
+template struct EmitConversion<hkRefPtr<hkbModifier>, hkbModifier *>;
 template void BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);

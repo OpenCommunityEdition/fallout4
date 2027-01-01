@@ -1800,31 +1800,6 @@ template bool HitTestShapeStrokes<TransformerBase>(const ShapeDataInterface& sha
 }}
 }   // namespace f4m_1421d4650
 
-// @f4 0x1421d6830
-// Scaleform::Render::ShapeDataInterface::CountPathEdges   render_shapedatadefs.h:264
-namespace f4m_1421d6840 {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-extern uint64_t security_cookie;
-
-int Render_ShapeDataInterface_CountPathEdges(int64_t *argument1,uint64_t argument2)
-{
-  int value1;
-  int value2;
-  uint8_t buffer48 [32];
-  uint8_t buffer28 [24];
-  uint64_t frame10;
-
-  frame10 = security_cookie ^ (uint64_t)buffer48;
-  value2 = 0;
-  value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
-  while (value1 != 0) {
-    value2 = value2 + 1;
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
-  }
-  return value2;
-}
-}   // namespace f4m_1421d6840
-
 // @f4 0x1421d6cb0
 // Scaleform::Render::ShapeMeshProvider::GetBounds   render_shapemeshprovider.cpp:1809
 namespace f4m_1421d6cc0 {

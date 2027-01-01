@@ -379,40 +379,6 @@ void BSTSingletonSDMOpStaticBuffer_Destroy(uint8_t* object)
 }
 }   // namespace f4m_1416acd30
 
-// @f4 0x1416acd90
-// BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData   bsthashmap.h:211
-namespace f4m_1416acda0 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_3(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_3(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_1416acda0
-
 // @f4 0x1416ad250
 // BSTSingletonSDM<AnimationStanceDataHelperSingleton,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_1416ad260 {
@@ -776,61 +742,6 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 	return result;
 }
 }   // namespace f4m_1416ad2e0
-
-// @f4 0x1416ad500
-// BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData   bsthashmap.h:216
-namespace f4m_1416ad510 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl(void*);
-
-void BSTHashMapBase_QContainsKey(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl(&apArg1->m8);
-}
-}   // namespace f4m_1416ad510
-
-// @f4 0x1416ad8e0
-// BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData   bsthashmap.h:228
-namespace f4m_1416ad8f0 {
-// BSTHashMapBase_RemoveAt: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_1416ad8f0
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner_1416ad8f0
-{
-	void*           vtbl;   // 00
-	Table_1416ad8f0 table;  // 08
-
-	void BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value);
-};
-void Owner_1416ad8f0::BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value)
-{
-	Table_1416ad8f0* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
-}
-}   // namespace f4m_1416ad8f0
 
 // @f4 0x142ae0a60
 // `anonymous namespace'::`dynamic initializer for 'AnimationStanceDBDataNameSC''   animationstancedatasingleton.cpp:25

@@ -9,7 +9,9 @@ void UnPackPriorityAndDucking(unsigned int auiValue, unsigned char &aucPriority,
 
 }  // namespace
 
+#ifndef BETAVERSION
 bool BGSMusicType::SetFormEditorID(const char *apString) {
     cFormEditorID << apString;
     return true;
 }
+#endif

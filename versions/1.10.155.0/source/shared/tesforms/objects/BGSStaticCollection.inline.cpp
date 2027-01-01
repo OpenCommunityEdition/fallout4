@@ -3,6 +3,7 @@
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) hkQuaternionf;
+class __declspec(dllexport) hkStringPtr;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) bhkNPCollisionObject;
@@ -41,6 +42,7 @@ class __declspec(dllexport) NiCloningProcess;
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -66,6 +68,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSSwap<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *>(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&, BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&);
 template unsigned int BSCRC32::CRC<TESBoundObject *>(TESBoundObject *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESBoundObject *>(TESBoundObject *const &, unsigned int, BSIntToType<8>);
@@ -82,6 +92,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimp
 template BGSStaticCollection::REF_COL_DATA const & std::forward<BGSStaticCollection::REF_COL_DATA const &>(BGSStaticCollection::REF_COL_DATA const &);
 template TESBoundObject *&& std::forward<TESBoundObject *>(TESBoundObject *&);
 template hknpBodyCinfo * hkAllocateStack<hknpBodyCinfo>(int, char const *);
+template char const * hkClearBits<char const *, hkStringPtr::StringFlags>(char const *, hkStringPtr::StringFlags);
 template void hkDeallocateStack<hknpBodyCinfo>(hknpBodyCinfo *, int);
 template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&& std::move<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&>(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&);
 template COL_LAYER && std::move<COL_LAYER &>(COL_LAYER &);
@@ -154,7 +165,7 @@ template struct Emit<bool (BGSStaticCollection::REF_COL_DATA::*)(const BGSStatic
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template struct Emit<bool (BGSStaticCollection::REF_COL_DATA::*)(const BGSStaticCollection::REF_COL_DATA &) const, &BGSStaticCollection::REF_COL_DATA::operator!=>;
-template NiPointer<bhkPhysicsSystem>::operator bhkPhysicsSystem *() const;
+template struct EmitConversion<NiPointer<bhkPhysicsSystem>, bhkPhysicsSystem *>;
 template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::operator->();
 template BGSStaticCollection::RootFacade::HandleArray * BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template QueuedBGSStaticCollection * BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::operator->() const;

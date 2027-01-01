@@ -3,40 +3,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x1418a99d0
-// hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator   hkbbehaviorreferencegenerator.cpp:20
-namespace f4m_1418a99e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x27];
-    void* m78; // +0x78
-    uint8_t pad80[0x8];
-    unsigned char m88; // +0x88
-};
-
-extern unsigned char DAT_142dc2218[];
-extern unsigned char DAT_142dce0f8[];
-void hkStringPtr_ctor(void*);
-void hkbGeneratorPartitionInfo_ctor(void*);
-void hkbNode_ctor(void*, int);
-
-void* hkbBehaviorReferenceGenerator_ctor(Object* apArg1)
-{
-    hkbNode_ctor(apArg1, 2);
-    apArg1->m0 = DAT_142dc2218;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
-    apArg1->m0 = DAT_142dce0f8;
-    apArg1->m78 = 0;
-    hkStringPtr_ctor(&apArg1->m88);
-    return apArg1;
-}
-}   // namespace f4m_1418a99e0
-
 // @f4 0x1418a9a30
 // hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator   hkbbehaviorreferencegenerator.cpp:27
 namespace f4m_1418a9a40 {
@@ -339,28 +305,6 @@ void hkbBehaviorReferenceGenerator::getChildren(int flags, hkbNode::ChildrenInfo
 }
 }   // namespace f4m_1418a9b70
 
-// @f4 0x1418a9ca0
-// hkbBehaviorReferenceGenerator::cloneNode   hkbbehaviorreferencegenerator.cpp:87
-namespace f4m_1418a9cb0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
-
-void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x98));
-  if (value1 == 0) {
-    return;
-  }
-  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_1418a9cb0
-
 // @f4 0x1418a9d20
 // hkbBehaviorReferenceGenerator::updateSync   hkbbehaviorreferencegenerator.cpp:111
 namespace f4m_1418a9d30 {
@@ -491,39 +435,3 @@ void hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator_setBehavior(hk
     }
 }
 }   // namespace f4m_1418a9dc0
-
-// @f4 0x1418a9ed0
-// hkbBehaviorReferenceGenerator::`scalar deleting destructor'
-namespace f4m_1418a9ee0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbBehaviorReferenceGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418a9ee0(hkObj* self, uint32_t flags) {
-    hkbBehaviorReferenceGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x98 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418a9ee0

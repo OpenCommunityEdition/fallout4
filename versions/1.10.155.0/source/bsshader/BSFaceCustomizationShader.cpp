@@ -1,8 +1,13 @@
 #include "bsshader/bsfacecustomizationshader.h"
 #include "bsshader/bsrenderpass.h"
 #include "bsshader/bsshadermaterial.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 
 int BSsprintf(char *, unsigned __int64, const char *, ...);
+
+BSFaceCustomizationShader::~BSFaceCustomizationShader() {
+    pInstance = 0;
+}
 
 unsigned int BSFaceCustomizationShader::GetShaderDeclFromID(unsigned int auiID) {
     return 0;

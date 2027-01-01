@@ -1,6 +1,5 @@
 {
 "2": {
-"?BGSFeaturedItemMessage_GetFeaturedItemMessage@f4m_140049c00@@YAPEAXPEAX@Z": "?GetFeaturedItemMessage@BGSFeaturedItemMessage@@SAPEAVBGSMessage@@PEAVTESForm@@@Z",
 "?BGSFeaturedItemMessage_InitComponent@f4m_140049b90@@YAX_K0@Z": "?InitComponent@BGSFeaturedItemMessage@@UEAAXPEAVTESForm@@@Z",
 "?DAT_1436cb140@f4m_140049b90@@3PAEA": "??_R0?AVTESForm@@@8",
 "?DAT_1436ce038@f4m_140049b90@@3PAEA": "??_R0?AVBGSMessage@@@8",

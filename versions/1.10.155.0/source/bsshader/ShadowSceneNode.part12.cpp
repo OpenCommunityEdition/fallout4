@@ -1725,66 +1725,6 @@ SceneLight* SceneLights::ShadowSceneNode_GetQueuedLight(const NiLight* light) co
 }
 }   // namespace f4m_142811790
 
-// @f4 0x1428117d0
-// ShadowSceneNode::GetLight   shadowscenenode.cpp:2537
-namespace f4m_1428117e0 {
-// ShadowSceneNode_GetLight: returns entry a_index of the pointer array whose data is at +0x158.
-// src: reasoned (name unknown)
-struct Object_1428117e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    void**   data;  // 158
-
-    void* ShadowSceneNode_GetLight(uint32_t a_index);
-};
-
-void* Object_1428117e0::ShadowSceneNode_GetLight(uint32_t a_index)
-{
-    return data[a_index];
-}
-}   // namespace f4m_1428117e0
-
 // @f4 0x1428117f0
 // ShadowSceneNode::GetShadowLight   shadowscenenode.cpp:2546
 namespace f4m_142811800 {
@@ -1847,72 +1787,6 @@ void* Object_142811800::ShadowSceneNode_GetShadowLight(uint32_t a_index)
     return data[a_index];
 }
 }   // namespace f4m_142811800
-
-// @f4 0x142811810
-// ShadowSceneNode::GetAmbientLight   shadowscenenode.cpp:2555
-namespace f4m_142811820 {
-// ShadowSceneNode_GetAmbientLight: returns entry a_index of the pointer array whose data is at +0x188.
-// src: reasoned (name unknown)
-struct Object_142811820 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    void**   data;  // 188
-
-    void* ShadowSceneNode_GetAmbientLight(uint32_t a_index);
-};
-
-void* Object_142811820::ShadowSceneNode_GetAmbientLight(uint32_t a_index)
-{
-    return data[a_index];
-}
-}   // namespace f4m_142811820
 
 // @f4 0x142811bf0
 // ShadowSceneNode::GetActiveLightCount   shadowscenenode.cpp:2671
@@ -1989,95 +1863,6 @@ void ShadowSceneNode_SetShadowAccumFlag(Object_142811c60* object, Item_142811c60
     }
 }
 }   // namespace f4m_142811c60
-
-// @f4 0x142811cb0
-// ShadowSceneNode::GetShadowLightForAccumIndex   shadowscenenode.cpp:2707
-namespace f4m_142811cc0 {
-// ShadowSceneNode_GetShadowLightForAccumIndex: returns entry a_index of the pointer array whose data is at +0x240.
-// src: reasoned (name unknown)
-struct Object_142811cc0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    void**   data;  // 240
-
-    void* ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index);
-};
-
-void* Object_142811cc0::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index)
-{
-    return data[a_index];
-}
-}   // namespace f4m_142811cc0
 
 // @f4 0x142811cd0
 // ShadowSceneNode::InvalidateShadowAccumFlags   shadowscenenode.cpp:2715
@@ -2207,41 +1992,6 @@ bool ShadowSceneNode::IsShadowLightActive(NiLight* apLight)
     return false;
 }
 }   // namespace f4m_142811d90
-
-// @f4 0x142811dd0
-// ShadowSceneNode::FindAndCullLight   shadowscenenode.cpp:2660
-namespace f4m_142811de0 {
-// Reasoned: does the work only when given an object.
-struct FUN_142811de0_Owner
-{
-    void ShadowSceneNode_FindAndCullLightRecurse(void* object);
-    void ShadowSceneNode_FindAndCullLight(void* object);
-};
-
-void FUN_142811de0_Owner::ShadowSceneNode_FindAndCullLight(void* object)
-{
-    if (object)
-        ShadowSceneNode_FindAndCullLightRecurse(object);
-}
-}   // namespace f4m_142811de0
-
-// @f4 0x142811df0
-// ShadowSceneNode::EnableTestLight   shadowscenenode.cpp:2777
-namespace f4m_142811e00 {
-// Does nothing (an empty override or callback).
-void ShadowSceneNode_EnableTestLight()
-{
-}
-}   // namespace f4m_142811e00
-
-// @f4 0x142811e00
-// ShadowSceneNode::ClearVisibilityData   shadowscenenode.cpp:2914
-namespace f4m_142811e10 {
-void ShadowSceneNode_ClearVisibilityData(void* self)
-{
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x238) = 0;
-}
-}   // namespace f4m_142811e10
 
 // @f4 0x1428126b0
 // ShadowSceneNode::BuildSharedCompoundFrustum   shadowscenenode.cpp:3295
@@ -3655,24 +3405,6 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
     return &ShadowSceneNode_ms_RTTI;
 }
 }   // namespace f4m_142817800
-
-// @f4 0x142817890
-// NiCullingProcess::IsExactKindOf   nicullingprocess.h:44
-namespace f4m_1428178a0 {
-class Object_1428178a0 {
-public:
-    virtual void* Get();  // slot 0
-};
-
-// True when the other object exists and slot 0 returns this one.
-bool NiCullingProcess_IsExactKindOf_2(void* self, Object_1428178a0* other)
-{
-    if (!other) {
-        return false;
-    }
-    return other->Get() == self;
-}
-}   // namespace f4m_1428178a0
 
 // @f4 0x142b4b540
 // `dynamic initializer for 'ShadowSceneNode::HEMISPHERE_FOV_RAD''   shadowscenenode.cpp:88

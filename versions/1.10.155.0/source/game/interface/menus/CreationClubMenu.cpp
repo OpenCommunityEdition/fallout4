@@ -1,11 +1,19 @@
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bsstring.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/gameenums.h"
 #include "game/interface/menus/creationclubmenu.h"
 #include "game/interface/menus/creationclubmenu.local.h"
 #include "game/interface/uimessagedata.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace CreationClub { void ProcessPendingImageLoads(); }
 namespace CreationClub { void TryCleanUpTextureData(); }
+namespace CreationClub { extern BSStringT<char, -1, DynamicMemoryManagementPol> strEnteredText; }
+namespace CreationClub { extern unsigned int _QueuedActions; }
+namespace CreationClub { extern BSReadWriteLock AsyncLogLock; }
+namespace CreationClub { AsyncModRequest *GetAsyncRequestByID(unsigned __int64); }
 
 SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDirectory:Bethesda.net", "Creations");
 SettingT<INISettingCollection> sCreationsInstallDirectory("sCreationsInstallDirectory:Bethesda.net", "");
@@ -51,15 +59,45 @@ unsigned int DownloadedTextureData::GetAge() {
     return _CurrAge;
 }
 
+void DownloadedTextureData::SetTexture(NiTexture *apNewTexture) {
+    _SFTexture.SetTexture(apNewTexture);
+    _SFTexture.QGamebryoTexture();
+}
+
 void DownloadedTextureData::ClearAgeCounter() {
     _AgeCounter_S = 0;
 }
 
+AsyncModRequest::AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) : _ID(aID), _Type(aType),
+                                 _Result(BSPlatform::BNET_NONE), _AffectedContentID(aAffectedContent) {}
+
 AsyncModRequest::~AsyncModRequest() {}
+
+CreationListRequest::CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) :
+                                         AsyncModRequest(aType, aID, aAffectedContent) {}
+
+BundleChildrenRequest::BundleChildrenRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) :
+                                             CreationListRequest(aType, aID, aAffectedContent) {}
+
+CategorySearchRequest::CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) :
+                                             CreationListRequest(aType, aID, aAffectedContent), _QueriedCategory(0) {}
 
 GetIntRequest::~GetIntRequest() {}
 
 CreationChanged_ConfirmResetCallback::CreationChanged_ConfirmResetCallback() {}
+
+void StandardBnetCallbackFn(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID) {
+    AsyncLogLock.LockForRead();
+    AsyncModRequest *pAsyncRequestByID = GetAsyncRequestByID(aRequestID);
+    if (pAsyncRequestByID)
+        pAsyncRequestByID->_Result = aeResult;
+    AsyncLogLock.UnlockRead();
+}
+
+void VirtualKeyboardDone(void *apBuffer, const char *apString) {
+    strEnteredText.Set(apString, 0);
+    _QueuedActions |= 8;
+}
 
 }  // namespace CreationClub
 

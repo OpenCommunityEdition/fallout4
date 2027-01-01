@@ -1,15 +1,4 @@
 {
-"2": {
-"??1ThreadLocalCharRBDeferredCmds@bhkCharProxyManager@f4m_141dd1ea0@@QEAA@XZ": "??1ThreadLocalCharRBDeferredCmds@bhkCharProxyManager@@QEAA@XZ",
-"??1bhkCharProxyManager@f4m_141dd1ea0@@UEAA@XZ": "??1bhkCharProxyManager@@UEAA@XZ",
-"??_7bhkCharProxyManager@f4m_141dd1ea0@@6B@": "??_7bhkCharProxyManager@@6B@",
-"??_7bhkIWorldStepListener@f4m_141dd1ea0@@6B@": "??_7bhkIWorldStepListener@@6B@",
-"?BSTAlignedHeapArrayAllocatorBase_dtor@f4m_141dd1ea0@@YAXPEAVBSTAlignedHeapArrayAllocatorBase@1@@Z": "??1BSTAlignedHeapArrayAllocatorBase@@IEAA@XZ",
-"?BSTArrayBase_dtor@f4m_141dd1ea0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_141dd1ea0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTScatterTableBase_dtor@f4m_141dd1ea0@@YAXPEAVbhkCharProxyControllerIndexTable@1@@Z": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVbhkCharProxyController@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVbhkCharProxyController@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVbhkCharProxyController@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
-"?Deallocate@BSTAlignedHeapArrayAllocatorBase@f4m_141dd1ea0@@QEAAXXZ": "?Deallocate@BSTAlignedHeapArrayAllocatorBase@@QEAAXXZ"
-},
 "3": {
 "?BSTArray_SetSize@f4m_141dd2380@@YA_NPEAXI@Z": "?SetSize@?$BSTArray@UThreadLocalCharRBDeferredCmds@bhkCharProxyManager@@VAllocator@?$BSTAlignedHeapArrayAllocator@$0BA@@@@@QEAA_NI@Z",
 "?BeforeWholePhysicsUpdate_GenerateGraphImpl@bhkCharProxyManager@f4m_141dd2380@@UEAAXHPEAUhkTaskGraph@2@@Z": "?BeforeWholePhysicsUpdate_GenerateGraphImpl@bhkCharProxyManager@@UEAAXHPEAUhkTaskGraph@@@Z",

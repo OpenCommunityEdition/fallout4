@@ -950,42 +950,6 @@ uint32_t Object_1406598e0::Sun_GetSunOcclusionPercent()
 }
 }   // namespace f4m_140619800
 
-// @f4 0x140619840
-// TESTopic::GetFullName   testopic.cpp:2098
-namespace f4m_140619850 {
-extern "C" const char* BGSLocalizedString_QString(const void* fixedString);
-
-struct LocalizedTextEntry_140619850 {
-    uint64_t unk00;
-    const char* text;
-};
-
-struct LocalizedTextOwner_140619850 {
-    uint64_t unk00;
-    void* fixedStringA;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint16_t typeIndex;
-};
-
-extern LocalizedTextEntry_140619850* DAT_143716448[];
-
-const char* TESTopic_GetFullName(LocalizedTextOwner_140619850* owner)
-{
-    if (BGSLocalizedString_QString(&owner->fixedStringA) != 0)
-    {
-        const char* text = BGSLocalizedString_QString(&owner->fixedStringA);
-        if (*text != 0)
-        {
-            return BGSLocalizedString_QString(&owner->fixedStringA);
-        }
-    }
-    uint16_t index = owner->typeIndex;
-    LocalizedTextEntry_140619850** table = DAT_143716448;
-    return table[index * 5]->text;
-}
-}   // namespace f4m_140619850
-
 // @f4 0x140619910
 // TESTopic::InsertInfo   testopic.cpp:874
 namespace f4m_140619920 {
@@ -1366,17 +1330,6 @@ uint64_t TESTopic_GetMatchingInfo_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_14061a7a0
 
-// @f4 0x14061a7e0
-// TESTopic::GetMatchingInfo   testopic.cpp:1269
-namespace f4m_14061a7f0 {
-void TESTopic_GetMatchingInfo(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void TESTopic_GetMatchingInfo_3(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	TESTopic_GetMatchingInfo(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0, 0, 0);
-}
-}   // namespace f4m_14061a7f0
-
 // @f4 0x14061a810
 // TESTopic::GetMatchingInfo   testopic.cpp:1476
 namespace f4m_14061a820 {
@@ -1529,18 +1482,6 @@ bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
     return imyQuestID == iyourQuestID;
 }
 }   // namespace f4m_14061ac70
-
-// @f4 0x14061b020
-// TESTopic::GetMatchingInfo   testopic.cpp:1518
-namespace f4m_14061b030 {
-void* TESTopic_GetMatchingInfo(void* a, void* b, void* c, void* d, uint8_t e, void* f, void* g, void* h);
-
-void* TESTopic_GetMatchingInfo_4(void* a, void* b, void* c, void* d, uint8_t e, void* f, void* g) {
-    if (a)
-        return TESTopic_GetMatchingInfo(a, b, c, d, e, f, g, 0);
-    return 0;
-}
-}   // namespace f4m_14061b030
 
 // @f4 0x14061bf40
 // TESTopic::Compact   testopic.cpp:680
@@ -2162,19 +2103,6 @@ unsigned short GetEntrySecondValue(const Entry_14061e540* entries, unsigned shor
     return entries[static_cast<unsigned __int64>(index) + 1].second;
 }
 }   // namespace f4m_14061e540
-
-// @f4 0x14061e540
-// TESTopic::InfoTree::QFirstRoot   testopic.cpp:211
-namespace f4m_14061e550 {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
-};
-
-unsigned int TESTopic_InfoTree_QFirstRoot(UnkObject* self) {
-    return self->unk02;
-}
-}   // namespace f4m_14061e550
 
 // @f4 0x14061e5c0
 // TESTopic::InfoTree::QNodeA   testopic.cpp:142

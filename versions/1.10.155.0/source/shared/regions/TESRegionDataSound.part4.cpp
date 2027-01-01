@@ -46,42 +46,6 @@ void TESRegionSound_LoadFrom(Record_14028f700* out, ByteStream_14028f700* stream
 }
 }   // namespace f4m_14028f700
 
-// @f4 0x14028f810
-// TESRegionDataSound::TESRegionDataSound   tesregiondatasound.cpp:53
-namespace f4m_14028f820 {
-// addr: 0x14028f820
-// src: RTTI class TESRegionDataSound
-
-void TESRegionData_ctor(void* self, const void* src);   // TESRegionData::TESRegionData(const TESRegionData&)
-void BSTArrayHeapAllocator_ctor(void* self);      // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-void BSTArrayBase_ctor(void* self);      // BSTArrayBase::BSTArrayBase
-extern void* DAT_142c6a308[];        // TESRegionDataSound vftable
-
-struct SoundArray_14028f820 {
-    BSTArrayHeapAllocator alloc;   // +0x00
-    BSTArrayBase base;             // +0x10
-};
-
-struct TESRegionDataSound_14028f820 {
-    void* vtable;                  // +0x00
-    uint64_t baseField08;          // +0x08
-    void* pMusicType;              // +0x10
-    SoundArray_14028f820 SoundsA;  // +0x18
-};
-
-TESRegionDataSound_14028f820* TESRegionDataSound_ctor(TESRegionDataSound_14028f820* self, const TESRegionDataSound_14028f820* src) {
-    TESRegionData_ctor(self, src);
-    self->vtable = DAT_142c6a308;
-    SoundArray_14028f820* pSounds = &self->SoundsA;
-    BSTArrayHeapAllocator_ctor(&pSounds->alloc);
-    BSTArrayBase_ctor(&pSounds->base);
-    if (src->pMusicType != self->pMusicType) {
-        self->pMusicType = src->pMusicType;
-    }
-    return self;
-}
-}   // namespace f4m_14028f820
-
 // @f4 0x14028f940
 // TESRegionDataSound::LoadRegionDataSound   tesregiondatasound.cpp:140
 namespace f4m_14028f950 {

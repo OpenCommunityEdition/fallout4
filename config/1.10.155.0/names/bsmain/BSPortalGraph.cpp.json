@@ -53,7 +53,6 @@
 "?BSPortalGraph_AddUnboundNode@f4m_141cbd140@@YAXPEAUResourceCollection@1@PEAUResource@1@@Z": "?AddUnboundNode@BSPortalGraph@@QEAAXPEAVNiNode@@@Z",
 "?BSPortalGraph_AttachQAlwaysRenderChild@f4m_141cbcdc0@@YAXPEAUGraph@1@PEAX@Z": "?AttachQAlwaysRenderChild@BSPortalGraph@@QEAAXPEAVNiAVObject@@@Z",
 "?BSPortalGraph_DetachAlwaysRenderChild@f4m_141cbcb60@@YAXPEAUBSPortalGraph@1@PEAUNiAVObject@1@@Z": "?DetachAlwaysRenderChild@BSPortalGraph@@QEAAXPEAVNiAVObject@@@Z",
-"?BSPortalGraph_GetAlwaysRenderAt@ChildTable@f4m_141cbcd30@@QEAAPEAUChildObject@2@I@Z": "?GetAlwaysRenderAt@BSPortalGraph@@QEBAPEAVNiAVObject@@I@Z",
 "?BSPortalGraph_RemoveOccluder@f4m_141cbc850@@YAXPEAUObject@1@PEAX@Z": "?RemoveOccluder@BSPortalGraph@@QEAAXPEAVBSOcclusionShape@@@Z",
 "?BSPortalGraph_RemoveRoom@f4m_141cbc910@@YAXPEAUListenerOwner@1@PEAX@Z": "?RemoveRoom@BSPortalGraph@@QEAAXPEAVBSMultiBoundRoom@@@Z",
 "?BSPortalGraph_RemoveUnboundNode@f4m_141cbd1b0@@YAXPEAUObject@1@PEAX@Z": "?RemoveUnboundNode@BSPortalGraph@@QEAAXPEAVNiNode@@@Z",

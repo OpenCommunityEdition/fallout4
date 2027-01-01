@@ -34,7 +34,9 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bscore/bsstring.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstobjectarena.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
@@ -63,6 +65,14 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "shared/tempeffects/bsdismemberutils.local.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add<BSSubIndexTriShape *>(BSSubIndexTriShape *);
 template BSDismember::DismembermentData * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Allocate<BSDismember::DismembermentData::InitParams>(BSDismember::DismembermentData::InitParams const &);
@@ -114,6 +124,8 @@ template BSSkin::BoundTransform const & BSTArray<BSSkin::BoundTransform, BSTAlig
 template BSDismember::ConnectedTRI & BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSDismember::SortedBoneData & BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSDismember::SortedBoneData const & BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<NiPointer<BSSubIndexTriShape>, BSSubIndexTriShape *>;
 template BSGeometrySegmentSharedData * BSTSmartPointer<BSGeometrySegmentSharedData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSSubIndexTriShape * NiPointer<BSSubIndexTriShape>::operator->() const;
 template NiTransform const *const & BSTArrayConstIterator<NiTransform const *>::operator*() const;
@@ -164,6 +176,7 @@ template bool BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::Set(char 
 template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template void BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSDismember::SortedBoneData, 8>::Swap(BSDismember::SortedBoneData *, BSDismember::SortedBoneData *);
 template int BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template bool std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
@@ -175,6 +188,7 @@ template BSTArrayIterator<BSDismember::ConnectedTRI> BSTArray<BSDismember::Conne
 
 #ifdef BETAVERSION
 template BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::~BSTObjectArena();
+template struct EmitConversion<NiPointer<BSSkin::BoneData>, BSSkin::BoneData *>;
 template void BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Clear(bool);
 template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 #endif

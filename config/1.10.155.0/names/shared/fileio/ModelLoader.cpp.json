@@ -690,7 +690,6 @@
 "?QueuedTree_AddTreeToManager@Dispatcher@f4m_1400e5cc0@@QEAAXPEAUSubject@2@@Z": "?AddTreeToManager@QueuedTree@@QEAAXPEAVNiAVObject@@@Z",
 "?QueuedTree_BackgroundClone@f4m_1400e5bd0@@YA_NPEAX@Z": "?BackgroundClone@QueuedTree@@UEAA_NXZ",
 "?QueuedTree_scalar_deleting_destructor@QueuedTree@f4m_1400ecbe0@@QEAAPEAXI@Z": "??_EQueuedTree@@UEAAPEAXI@Z",
-"?ReleaseEntry@EntryDBBase_1400f15a0@BSResource@f4m_1400f15a0@@QEAAXPEAUEntry_1400f15a0@23@I@Z": "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSCombinedCellGeometryDB@@V?$EntryDB@UDBTraits@BGSCombinedCellGeometryDB@@@BSResource@@@BSResource@@@BSResource@@AEAAXPEAV?$Entry@PEAVData@BGSCombinedCellGeometryDB@@UCArgs@?$EntryDBTraits@UDBTraits@BGSCombinedCellGeometryDB@@V?$EntryDB@UDBTraits@BGSCombinedCellGeometryDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?Render_Matrix3x4_Identity@f4m_1429a78b0@@3UVec4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?ResolveHandle_14000ac90@f4m_1400e5d70@@YA_NPEBIAEAUSmartPtr_14000ac90@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?ResolveHandle_14000ac90@f4m_1400e6130@@YA_NPEBIAEAUSmartPtr_14000ac90@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",

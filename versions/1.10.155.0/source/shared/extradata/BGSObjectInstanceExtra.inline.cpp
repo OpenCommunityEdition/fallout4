@@ -116,6 +116,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::Add<BGSKeyword *>(BGSKeyword *);
 template unsigned int BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::Add<BGSMod::Template::Item const *>(BGSMod::Template::Item const *);
 template unsigned int AddUnique<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>(BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator> &, BGSMod::Attachment::Mod const *const &);
@@ -215,7 +223,8 @@ template BGSMod::Template::Item *const & BSTArray<BGSMod::Template::Item *, BSTA
 template BGSMod::Attachment::Mod const *& BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSMod::Attachment::Mod const *const & BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template ModDamageData & BSTArray<ModDamageData, BSScrapArrayAllocator>::operator[](unsigned int);
-template NiPointer<NiAVObject>::operator NiAVObject *() const;
+template struct EmitConversion<NiPointer<BSGeometry>, BSGeometry *>;
+template struct EmitConversion<NiPointer<NiAVObject>, NiAVObject *>;
 template BGSMod::Attachment::Mod const *const & BSTArrayConstIterator<BGSMod::Attachment::Mod const *>::operator*() const;
 template BSFadeNode::FlattenedGeometryData const & BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator*() const;
 template BGSMod::Attachment::Mod const *& BSTArrayIterator<BGSMod::Attachment::Mod const *>::operator*() const;

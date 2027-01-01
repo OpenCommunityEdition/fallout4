@@ -3,9 +3,14 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 
+template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSScrapArrayAllocator>(BSTArray<unsigned short, BSScrapArrayAllocator> &, unsigned int, unsigned int, ArrayQuickSortFunctor<unsigned short> const &);
+template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator> &, unsigned int, unsigned int, ArrayQuickSortFunctor<unsigned short> const &);
+template void HeapSort<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSScrapArrayAllocator>(BSTArray<unsigned short, BSScrapArrayAllocator> &, ArrayQuickSortFunctor<unsigned short> const &);
+template void HeapSort<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator> &, ArrayQuickSortFunctor<unsigned short> const &);
 template void HeapSort<unsigned short, BSScrapArrayAllocator>(BSTArray<unsigned short, BSScrapArrayAllocator> &);
 template void HeapSort<unsigned short, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator> &);
 template bool IsInArray<unsigned short, ArrayEqualFunctor<unsigned short, unsigned short>, BSTArrayHeapAllocator, unsigned short>(BSTArray<unsigned short, BSTArrayHeapAllocator> const &, unsigned short const &, ArrayEqualFunctor<unsigned short, unsigned short> const &);

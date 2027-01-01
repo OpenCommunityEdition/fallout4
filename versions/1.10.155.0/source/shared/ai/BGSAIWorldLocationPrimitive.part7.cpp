@@ -195,30 +195,6 @@ extern "C" void* BGSAIWorldLocationPrimitive_GetParentCell(Cls_140008f10* self)
 }
 }   // namespace f4m_140008f10
 
-// @f4 0x140009230
-// BGSAIWorldLocationPrimitive::GetAsRef   bgsaiworldlocationprimitive.cpp:304
-namespace f4m_140009230 {
-// BGSAIWorldLocationPrimitive_GetAsRef: returns the 32-bit handle at +0x08 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140009230 {
-    Handle_140009230(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_140009230 {
-    uint64_t unk00;  // 00
-    uint32_t handle;  // 08
-
-    Handle_140009230 BGSAIWorldLocationPrimitive_GetAsRef();
-};
-
-Handle_140009230 Object_140009230::BGSAIWorldLocationPrimitive_GetAsRef()
-{
-    return Handle_140009230(handle);
-}
-}   // namespace f4m_140009230
-
 // @f4 0x140009260
 // BGSAIWorldLocationPrimitive::GetWorldLocation   bgsaiworldlocationprimitive.cpp:326
 namespace f4m_140009260 {

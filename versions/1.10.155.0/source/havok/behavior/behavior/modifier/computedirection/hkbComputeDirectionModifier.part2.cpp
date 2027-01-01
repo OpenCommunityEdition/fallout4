@@ -143,28 +143,6 @@ void hkbComputeDirectionModifier::hkbComputeDirectionModifier_activate(const hkb
 }
 }   // namespace f4m_141ece240
 
-// @f4 0x141ece250
-// hkbComputeDirectionModifier::cloneNode   hkbcomputedirectionmodifier.cpp:61
-namespace f4m_141ece260 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeDirectionModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbComputeDirectionModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xa0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbComputeDirectionModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ece260
-
 // @f4 0x141ece2e0
 // hkbComputeDirectionModifier::hkbComputeDirectionModifier   hkbcomputedirectionmodifier.cpp:45
 namespace f4m_141ece2f0 {

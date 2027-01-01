@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkContactPoint;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
 #include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"

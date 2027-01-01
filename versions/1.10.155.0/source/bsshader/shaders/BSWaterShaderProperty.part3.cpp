@@ -8,60 +8,6 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 
-// @f4 0x1428316d0
-// BSWaterShaderProperty::CreateClone   bswatershaderproperty.cpp:195
-namespace f4m_1428316e0 {
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-// src: RTTI for the class; reasoned names for shader state and clone fields.
-class BSWaterShaderProperty {
-public:
-    void* virtualTable;
-    uint32_t referenceCount;
-    uint32_t objectFlags;
-    const char* name;
-    void* controller;
-    void* extraData;
-    uint16_t extraDataCount;
-    uint16_t extraDataCapacity;
-    uint32_t shadeFlags;
-    uint64_t shaderFlags;
-    uint64_t shaderFeatures;
-    float alpha;
-    uint32_t renderFlags;
-    void* effectData;
-    void* material;
-    void* renderPasses;
-    void* debugRenderPasses;
-    uint32_t renderPassState;
-    uint32_t shaderType;
-    uint32_t waterFlags;
-    uint32_t waterType;
-
-    BSWaterShaderProperty* CreateClone(void* cloneContext);
-};
-
-extern BSWaterShaderProperty* BSWaterShaderProperty_ctor(void* storage);
-extern void BSShaderProperty_CopyMembers(BSWaterShaderProperty* source,
-                         BSWaterShaderProperty* destination, void* cloneContext);
-
-// src: reasoned name, allocates and copies a water shader property.
-BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* cloneContext)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* storage = DAT_1438cc980.Allocate(0xc0, 0, false);
-    BSWaterShaderProperty* clone = storage ? BSWaterShaderProperty_ctor(storage) : 0;
-    BSShaderProperty_CopyMembers(this, clone, cloneContext);
-    clone->waterFlags = waterFlags;
-    clone->waterType = waterType;
-    return clone;
-}
-}   // namespace f4m_1428316e0
-
 // @f4 0x1428317a0
 // BSWaterShaderProperty::LoadBinary   bswatershaderproperty.cpp:36
 namespace f4m_1428317b0 {
@@ -142,109 +88,6 @@ void BSWaterShaderProperty_LinkObject(int64_t argument1)
   return;
 }
 }   // namespace f4m_142831870
-
-// @f4 0x1428318f0
-// BSWaterShaderProperty::SaveBinary   bswatershaderproperty.cpp:85
-namespace f4m_142831900 {
-// A byte stream.  src: reasoned name
-struct Stream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
-};
-
-// The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
-    char unknown000[0x3a0];
-    Stream* stream;
-};
-
-// A record with a 4-byte field at +0x70.  src: reasoned name
-struct Record {
-    char unknown000[0x70];
-    uint32_t value;
-
-    void BSWaterShaderProperty_SaveBinary(File* file);
-};
-
-void BSShaderProperty_SaveBinary(Record* record, File* file);
-
-// Reads the field from the file after the shared setup.
-void Record::BSWaterShaderProperty_SaveBinary(File* file)
-{
-    BSShaderProperty_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
-}
-}   // namespace f4m_142831900
-
-// @f4 0x142831a70
-// BSWaterShaderProperty::~BSWaterShaderProperty   bswatershaderproperty.cpp:122
-namespace f4m_142831a80 {
-struct Handle {
-    uint64_t unk00;
-};
-
-void BSShaderProperty_RenderPassArray_Clear(Handle* handle) throw();
-void BSTArrayBase_dtor(uint32_t* size) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct WaterArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Release() throw()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(&size);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-class BSShaderProperty_FUN_1427bb9d0 {
-public:
-    virtual ~BSShaderProperty_FUN_1427bb9d0() throw();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-};
-
-// src: RTTI (class name)
-class BSWaterShaderProperty : public BSShaderProperty_FUN_1427bb9d0 {
-public:
-    virtual ~BSWaterShaderProperty() throw();
-    Handle first;
-    Handle second;
-    uint64_t unk98;
-    uint64_t unkA0;
-    WaterArray array;
-};
-
-BSWaterShaderProperty::~BSWaterShaderProperty() throw()
-{
-    array.Release();
-    BSShaderProperty_RenderPassArray_Clear(&second);
-    BSShaderProperty_RenderPassArray_Clear(&first);
-}
-}   // namespace f4m_142831a80
 
 // @f4 0x142831b00
 // BSWaterShaderProperty::GetRenderPasses   bswatershaderproperty.cpp:285
@@ -909,30 +752,6 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
     }
 }
 }   // namespace f4m_142832440
-
-// @f4 0x1428324f0
-// BSWaterShaderProperty::`scalar deleting destructor'
-namespace f4m_142832500 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSWaterShaderProperty_dtor(void*, int);
-
-void* BSWaterShaderProperty_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSWaterShaderProperty_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142832500
 
 // @f4 0x142832560
 // BSWaterShaderUniqueFeatures::GetNumSpecularLightsMask   bswatershadercommon.h:96

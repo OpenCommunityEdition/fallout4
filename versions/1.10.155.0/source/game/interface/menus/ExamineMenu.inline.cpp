@@ -1,18 +1,42 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ExamineMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ShowingFeaturedItemVaultBoyEvent;
+namespace InventoryInterface { class __declspec(dllexport) Handle; }
+class __declspec(dllexport) ExamineConfirmMenu;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
+class __declspec(dllexport) Inventory3DManager;
+class __declspec(dllexport) WorkbenchMenuBase;
+class __declspec(dllexport) BGSMessage;
+class __declspec(dllexport) PipboyManager;
+class __declspec(dllexport) PlayerControls;
+class __declspec(dllexport) ImageSpaceEffectTemporalAA;
+
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
@@ -20,19 +44,36 @@
 #include "bsmenu/menucursor.h"
 #include "bsmenu/tmenufactory.h"
 #include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/imagespaceeffecttemporalaa.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/movement/playercontrols.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/inventory3dmanager.h"
+#include "game/interface/inventoryuseruiinterface.h"
+#include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/examinemenu.local.h"
 #include "game/interface/menus/workbenchmenubase.h"
+#include "game/interface/pipboymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "scaleform/gfx/gfx_player.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/bgsmod_container.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/gameplay/bgsmessage.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"

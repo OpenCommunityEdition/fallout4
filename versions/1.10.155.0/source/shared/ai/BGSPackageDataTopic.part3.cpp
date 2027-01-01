@@ -4,23 +4,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1406b23a0
-// BGSPackageDataTopic::Copy   bgspackagedatatopic.cpp:46
-namespace f4m_1406b23b0 {
-extern "C" void* DAT_1437365a0;
-extern "C" void* DAT_143734e60;
-extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
-extern "C" void BGSTopicSubtypeUnion_Copy(void* dst, void* src);
-
-extern "C" void BGSPackageDataTopic_Copy(void* self, void* obj)
-{
-    void* result = RTDynamicCast(obj, nullptr, &DAT_143734e60, &DAT_1437365a0, 0);
-    if (result != nullptr) {
-        BGSTopicSubtypeUnion_Copy(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(result) + 0x10);
-    }
-}
-}   // namespace f4m_1406b23b0
-
 // @f4 0x1406b23f0
 // BGSPackageDataTopic::Compare   bgspackagedatatopic.cpp:57
 namespace f4m_1406b2400 {

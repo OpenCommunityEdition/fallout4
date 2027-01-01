@@ -22,12 +22,22 @@ namespace BSScript { class __declspec(dllexport) StackFrame; }
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscriptstruct.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTThreadScrapFunction<BSScript::Variable * (BSScript::Variable &)>::BSTThreadScrapFunction(std::nullptr_t &&);
 template BSTThreadScrapFunction<void (BSScript::Variable &)>::BSTThreadScrapFunction(std::nullptr_t &&);
@@ -61,6 +71,7 @@ template BSScript::Variable * std::_Func_class<BSScript::Variable *, BSScript::V
 template void std::_Func_class<void, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScript::Variable &) const;
 template bool std::_Func_class<bool, BSScript::Variable const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScript::Variable const &) const;
 template unsigned int BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::AddN(BSScript::Variable const &, unsigned int);
+template struct Emit<const BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> & (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<const BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> &>::ExtractFromVariable>;
 template bool BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Insert(unsigned int, BSScript::Variable &&);
 template bool BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template void BSAutoLockDefaultPolicy<BSScript::Struct>::Lock(BSScript::Struct &);
@@ -68,6 +79,11 @@ template void BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::MoveItems(uns
 template void BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::RemoveLast();
 template bool BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template struct Emit<bool (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<const BSFixedString &>::TypeMatches>;
+template struct Emit<bool (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<int>::TypeMatches>;
+template struct Emit<bool (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<float>::TypeMatches>;
+template struct Emit<bool (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<BSFixedString>::TypeMatches>;
+template struct Emit<bool (*)(const BSScript::Variable &, BSScript::IVirtualMachine &), &BSScript::TypeTraits<void>::TypeMatches>;
 template void BSAutoLockDefaultPolicy<BSScript::Struct>::Unlock(BSScript::Struct &);
 template bool std::_Func_class<BSScript::Variable *, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<void, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;

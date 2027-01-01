@@ -35,3 +35,7 @@ BGSProcedureHoverExecState::BGSProcedureHoverExecState() : pTargetLocation(0) {
 
 void BGSProcedureHoverExecState::CleanUp(BGSProcedureCleanUpContext &arCleanUpContext) {
 }
+
+BGSProcedureHoverExecState::~BGSProcedureHoverExecState() {
+    BGSProcedureHoverExecState::RecycleChildren();
+}

@@ -124,28 +124,6 @@ void hkbLayerGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace f4m_141eeaa60
 
-// @f4 0x141eeae60
-// hkbLayerGenerator::cloneNode   hkblayergenerator.cpp:408
-namespace f4m_141eeae70 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbLayerGenerator_ctor(uint64_t, uint64_t);
-
-void hkbLayerGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xb8));
-  if (value1 == 0) {
-    return;
-  }
-  hkbLayerGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141eeae70
-
 // @f4 0x141eeaeb0
 // hkbLayerGenerator::getActiveEvents   hkblayergenerator.cpp:413
 namespace f4m_141eeaec0 {

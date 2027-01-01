@@ -1589,63 +1589,6 @@ bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) con
 }
 }   // namespace f4m_1418996b0
 
-// @f4 0x141899a60
-// hkbStateMachine::cloneNode   hkbstatemachine.cpp:437
-namespace f4m_141899a70 {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void* blockAlloc(int32_t a_numBytes);
-};
-
-struct hkMemoryRouter
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
-	uint64_t unk50;
-	hkMemoryAllocator* heap;  // 58
-};
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkbBehaviorGraph;
-class hkbNode;
-
-class hkbStateMachine
-{
-public:
-	static void* operator new(size_t a_size)
-	{
-		hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-		return router->heap->blockAlloc(static_cast<int32_t>(a_size));
-	}
-	static void operator delete(void*, size_t) {}
-
-	virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
-
-	uint8_t unk08[0x140];
-
-protected:
-	hkbStateMachine(const hkbStateMachine& sm, hkbBehaviorGraph& rootBehavior);
-};
-
-// src: PC_PDB_2019 0x141899a70
-hkbNode* hkbStateMachine::cloneNode(hkbBehaviorGraph& rootBehavior) const
-{
-	return reinterpret_cast<hkbNode*>(new hkbStateMachine(*this, rootBehavior));
-}
-}   // namespace f4m_141899a70
-
 // @f4 0x141899ac0
 // hkbStateMachine::getInternalStateUser   hkbstatemachine.cpp:443
 namespace f4m_141899ad0 {

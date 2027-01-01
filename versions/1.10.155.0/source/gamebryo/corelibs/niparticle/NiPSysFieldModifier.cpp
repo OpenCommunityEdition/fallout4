@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysFieldModifier::NiPSysFieldModifier() {
     m_pkFieldObj = 0;
@@ -32,6 +33,16 @@ void NiPSysFieldModifier::LinkObject(NiStream &kStream) {
 
 bool NiPSysFieldModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
+}
+
+void NiPSysFieldModifier::SaveBinary(NiStream &kStream) {
+    NiPSysModifier::SaveBinary(kStream);
+    kStream.SaveLinkID(m_pkFieldObj);
+    NiStreamSaveBinary(kStream, m_fMagnitude);
+    NiStreamSaveBinary(kStream, m_fAttenuation);
+    bool bUseMaxDistance = m_bUseMaxDistance;
+    NiStreamSaveBinary(kStream, bUseMaxDistance);
+    NiStreamSaveBinary(kStream, m_fMaxDistance);
 }
 
 bool NiPSysFieldModifier::IsEqual(NiObject *pkObject) {

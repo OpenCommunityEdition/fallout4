@@ -19,37 +19,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140befcd0
-// WorkshopMenu::PreDisplay   workshopmenu.cpp:871
-namespace f4m_140befce0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1b0];
-    unsigned char m8; // +0x8
-};
-
-void Inventory3DManager_Display(void*);
-
-void WorkshopMenu_PreDisplay(Object* apArg1)
-{
-    Inventory3DManager_Display(&apArg1->m8);
-}
-}   // namespace f4m_140befce0
-
-// @f4 0x140befe20
-// WorkshopMenu::CloseWorkshop   workshopmenu.cpp:910
-namespace f4m_140befe30 {
-void Workshop_RequestExitWorkshop();
-
-void WorkshopMenu_CloseWorkshop(void)
-{
-    Workshop_RequestExitWorkshop();
-    return;
-}
-}   // namespace f4m_140befe30
-
 // @f4 0x140befe30
 // WorkshopMenu::ShouldHandleEvent   workshopmenu.cpp:989
 namespace f4m_140befe40 {
@@ -178,118 +147,6 @@ bool WorkshopMenu::WorkshopMenu_PassesRenderConditionText(int message, void** ar
 }
 }   // namespace f4m_140bf19d0
 
-// @f4 0x140bf1a80
-// WorkshopMenu::TransferCachedShaderFXQuadsForRenderer   workshopmenu.cpp:2941
-namespace f4m_140bf1a90 {
-class WorkshopMenu;
-class WorkshopEventSource;
-class WorkshopEventTarget;
-
-void BSReadWriteLock_LockForRead(void* lock) throw(); // BSSpinLock::Lock (the lock's out-of-line acquire)
-void BSReadWriteLock_UnlockRead(void* lock) throw(); // BSSpinLock::Unlock (the lock's out-of-line release)
-
-// src: modding community (BSAutoLock: holds the lock for its scope)
-struct WorkshopAutoLock {
-    void* lock;
-
-    explicit WorkshopAutoLock(void* l) throw() : lock(l) { BSReadWriteLock_LockForRead(lock); }
-    ~WorkshopAutoLock() throw()
-    {
-        if (lock) {
-            BSReadWriteLock_UnlockRead(lock);
-        }
-    }
-};
-
-// src: reasoned layout from this function: the event (its source first)
-struct WorkshopMenuEvent {
-    void* source;   // 00
-};
-
-// src: RTTI (.?AVWorkshopMenu@@); fields from this function
-struct WorkshopMenuView {
-    uint8_t unk000[0x48];
-    void* source;          // 48 (the menu's own source)
-    uint8_t unk050[0x128];
-    uint8_t unk178[0x18];  // 178
-    uint8_t unk190[0x18];  // 190
-    uint8_t lock[8];       // 1A8
-};
-
-extern void* strWorkshopMenu3D_f;                                                // the workshop event source
-WorkshopEventTarget* Interface3D_Renderer_GetByName(void* source) throw();                        // the source's current target
-void Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(WorkshopEventTarget* target, void* first, void* second) throw(); // fills the target from the two lists
-void GameMenuBase_TransferCachedShaderFXQuadsForRenderer(WorkshopMenuView* menu, const WorkshopMenuEvent* event); // the menu's own event handling
-
-// src: RTTI (slot 17 of WorkshopMenu's vtable); the function's name is not known. Handles events from the menu's own
-// source; for workshop events, fills the current target from the lists at +0x178 and +0x190 under the lock at +0x1A8.
-void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenuView* menu, const WorkshopMenuEvent* event)
-{
-    if (event->source == menu->source) {
-        GameMenuBase_TransferCachedShaderFXQuadsForRenderer(menu, event);
-        return;
-    }
-    if (event->source == strWorkshopMenu3D_f) {
-        WorkshopEventTarget* target = Interface3D_Renderer_GetByName(&strWorkshopMenu3D_f);
-        if (target) {
-            WorkshopAutoLock locker(menu->lock);
-            Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(target, menu->unk178, menu->unk190);
-        }
-    }
-}
-}   // namespace f4m_140bf1a90
-
-// @f4 0x140bf1be0
-// WorkshopMenu::ResetOnInput   workshopmenu.cpp:2762
-namespace f4m_140bf1bf0 {
-struct Localm38;
-struct Object;
-
-struct Localm38
-{
-	char pad00[0x30];
-};
-
-struct Object
-{
-	char pad00[0x42e];
-	unsigned char u42e;
-};
-
-extern unsigned __int64 pPlayer;
-extern unsigned int BSUntypedPointerHandle_hNull;
-extern unsigned char Workshop_bMenuModeFlag;
-extern unsigned int Workshop_hPlacementItem;
-void Workshop_ContextData_ctor(void*, unsigned __int64);
-unsigned char Workshop_QNewItemMode();
-void Workshop_ToggleEditMode(void*);
-unsigned char Workshop_HasActiveEditItem();
-void Workshop_CancelActiveEdit(void*);
-
-void WorkshopMenu_ResetOnInput(Object* apThis)
-{
-	Localm38 kLocalm38;
-	Workshop_ContextData_ctor(&kLocalm38, pPlayer);
-	unsigned char r1 = Workshop_QNewItemMode();
-	if ((unsigned char)r1)
-	{
-	Workshop_ToggleEditMode(&kLocalm38);
-	}
-	else
-	{
-	unsigned char r3 = Workshop_HasActiveEditItem();
-	if ((unsigned char)r3)
-	{
-	Workshop_CancelActiveEdit(&kLocalm38);
-	}
-	}
-	apThis->u42e = 0;
-	unsigned int v0 = BSUntypedPointerHandle_hNull;
-	Workshop_bMenuModeFlag = 0;
-	Workshop_hPlacementItem = v0;
-}
-}   // namespace f4m_140bf1bf0
-
 // @f4 0x140bf2120
 // WorkshopMenu::CheckAndSetItemForPlacement   workshopmenu.cpp:2909
 namespace f4m_140bf2130 {
@@ -379,17 +236,6 @@ void WorkshopMenu::CheckAndSetItemForPlacement()
     }
 }
 }   // namespace f4m_140bf2130
-
-// @f4 0x140bf2f40
-// WorkshopMenu::ProcessEvent   workshopmenu.cpp:2793
-namespace f4m_140bf2f50 {
-class WorkshopMenu;
-
-int WorkshopMenu_ProcessEvent(const WorkshopMenu*)
-{
-    return 0;
-}
-}   // namespace f4m_140bf2f50
 
 // @f4 0x140bf2f50
 // WorkshopMenu::ProcessEvent   workshopmenu.cpp:2824
@@ -549,47 +395,6 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const PickRefUpdateEvent& event,
     return kContinue;
 }
 }   // namespace f4m_140bf2f60
-
-// @f4 0x140bf3090
-// WorkshopMenu::ProcessEvent   workshopmenu.cpp:2816
-namespace f4m_140bf30a0 {
-
-extern unsigned char strPlacementStatusChanged_f[];
-
-void* InterfaceStrings_QWorkshopMenu();
-void BSUIMessageData_SendUIStringMessage(void*, uint32_t, void*);
-
-int WorkshopMenu_ProcessEvent_2()
-{
-    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QWorkshopMenu(), 6, strPlacementStatusChanged_f);
-    return 0;
-}
-}   // namespace f4m_140bf30a0
-
-// @f4 0x140bf3150
-// WorkshopMenu::OnMenuStackChanged   workshopmenu.cpp:2849
-namespace f4m_140bf3160 {
-extern unsigned char strWorkshopMenu3D_f[];
-
-void Interface3D_Renderer_Enable(void*, int);
-void Interface3D_Renderer_Disable(void*);
-void* Interface3D_Renderer_GetByName(void*);
-void IMenu_OnMenuStackChanged(void*);
-uint8_t IMenu_IsMenuDisplayEnabled(void*);
-
-void WorkshopMenu_OnMenuStackChanged(void* object)
-{
-    IMenu_OnMenuStackChanged(object);
-    void* result = Interface3D_Renderer_GetByName(strWorkshopMenu3D_f);
-    if (result != 0) {
-        if (IMenu_IsMenuDisplayEnabled(object) != 0) {
-            Interface3D_Renderer_Enable(result, 0);
-            return;
-        }
-        Interface3D_Renderer_Disable(result);
-    }
-}
-}   // namespace f4m_140bf3160
 
 // @f4 0x140bf5470
 // WorkshopMenu::PlaceAndAttachItem   workshopmenu.cpp:2406
@@ -796,21 +601,6 @@ TESObjectREFR* WorkshopMenu::GetWorkshopPickRef(void*)
     return ref.p;
 }
 }   // namespace f4m_140bf5e60
-
-// @f4 0x140bf5eb0
-// WorkshopMenu::CanBuildCurrentItem   workshopmenu.cpp:2898
-namespace f4m_140bf5ec0 {
-extern "C" bool Workshop_GetAvailableCount(uint32_t* puiOut, uint32_t uiId, uint32_t uiValue);
-
-bool WorkshopMenu_CanBuildCurrentItem(void* pUnused, uint16_t uiId, uint32_t uiValue)
-{
-    uint32_t uiOut;
-    bool bFound = Workshop_GetAvailableCount(&uiOut, uiId, uiValue);
-    uint32_t uiValue2 = uiOut;
-    if (!bFound) uiValue2 = 0;
-    return uiValue2 != 0;
-}
-}   // namespace f4m_140bf5ec0
 
 // @f4 0x140bf66a0
 // WorkshopMenu::FXWorkshopMenu::FXWorkshopMenu   workshopmenu.cpp:536
@@ -1042,28 +832,6 @@ FXWorkshopMenu* WorkshopMenu_FXWorkshopMenu_ctor(FXWorkshopMenu* menu) {
     return menu;
 }
 }   // namespace f4m_140bf66b0
-
-// @f4 0x140bf79a0
-// DisplayItemModel::DisplayItemModel   workshopmenu.cpp:2786
-namespace f4m_140bf79b0 {
-extern void BaseLoadedInventoryModel_ctor(void *object, void *first, void *second, void *third,
-                          float scale);
-// src: reasoned — initializes a base object and its trailing identifier and
-// word fields.
-void *InitializeTrailingWordRecord(void *object, void *first, void *second,
-                                   void *third, float scale,
-                                   uint32_t identifier, uint16_t low,
-                                   uint16_t middle, uint16_t high) {
-  BaseLoadedInventoryModel_ctor(object, first, second, third, scale);
-  uint8_t *data = static_cast<uint8_t *>(object);
-  *reinterpret_cast<uint32_t *>(data + 0x40) = 0;
-  *reinterpret_cast<uint32_t *>(data + 0x44) = identifier;
-  *reinterpret_cast<uint16_t *>(data + 0x48) = low;
-  *reinterpret_cast<uint16_t *>(data + 0x4A) = middle;
-  *reinterpret_cast<uint16_t *>(data + 0x4C) = high;
-  return object;
-}
-}   // namespace f4m_140bf79b0
 
 // @f4 0x140bf7a00
 // Workshop::GetWorkshopMenuNodeOriginFileIndex   workshopmenu.cpp:151
@@ -5162,131 +4930,6 @@ uint8_t* InitializeHeapArrayFor60ByteEntries(uint8_t* fields, uint32_t count) {
 }
 }   // namespace f4m_140bfe270
 
-// @f4 0x140bfe3a0
-// BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>   bstsmartpointer.h:126
-namespace f4m_140bfe3b0 {
-uint8_t TESForm_IsCreated(char*);
-void BGSCreatedObjectManager_IncrementRef(char*, char*);
-extern char* DAT_1458d0788;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_ctor(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    if (value2 != 0) {
-        uint8_t result3 = TESForm_IsCreated(value2);
-        if (result3 != 0) {
-            uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
-            if (value4 == 0x30) {
-                char* value5 = DAT_1458d0788;
-                BGSCreatedObjectManager_IncrementRef(value5, value2);
-            }
-        }
-    }
-    return arg0;
-}
-}   // namespace f4m_140bfe3b0
-
-// @f4 0x140bfe620
-// BaseLoadedInventoryModel::BaseLoadedInventoryModel
-namespace f4m_140bfe630 {
-extern "C" bool TESForm_IsCreated(void* self);
-extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* ptr);
-extern "C" void* DAT_1458d0788;
-
-struct Cls_140bfe630 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-};
-
-struct RefCounted_140bfe630 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" Cls_140bfe630* BaseLoadedInventoryModel_ctor_2(Cls_140bfe630* self, Cls_140bfe630* src)
-{
-    self->unk00 = src->unk00;
-    void* rsi = src->unk00;
-    if (rsi != nullptr && TESForm_IsCreated(rsi) && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x30) {
-        BGSCreatedObjectManager_IncrementRef(DAT_1458d0788, rsi);
-    }
-    self->unk08 = src->unk08;
-    self->unk10 = src->unk10;
-    void* rax = src->unk10;
-    if (rax != nullptr) {
-        RefCounted_140bfe630* rc = reinterpret_cast<RefCounted_140bfe630*>(rax);
-        _InterlockedIncrement(&rc->refCount);
-    }
-    self->unk10 = rax;
-    self->unk18 = src->unk18;
-    self->unk20 = src->unk20;
-    self->unk28 = src->unk28;
-    self->unk2c = src->unk2c;
-    self->unk30 = src->unk30;
-    self->unk34 = src->unk34;
-    self->unk38 = src->unk38;
-    return self;
-}
-}   // namespace f4m_140bfe630
-
-// @f4 0x140bfe730
-// `anonymous namespace'::HappinessBarData::HappinessBarData   workshopmenu.cpp:227
-namespace f4m_140bfe740 {
-uint32_t Workshop_GetGeneratedPower(char*);
-uint32_t Workshop_GetFood(char*);
-uint32_t Workshop_GetWater(char*);
-uint32_t Workshop_GetBeds(char*);
-uint32_t Workshop_GetSafety(char*);
-uint32_t Workshop_GetPopulation(char*);
-uint32_t Workshop_GetHappiness(char*);
-uint32_t Workshop_GetFoodRating(char*);
-uint32_t Workshop_GetWaterRating(char*);
-uint32_t Workshop_GetSafetyRating(char*);
-uint32_t Workshop_GetBedsRating(char*);
-uint32_t Workshop_GetHappinessTarget(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* HappinessBarData_ctor(char* arg0, char* arg1)
-{
-    uint32_t result1 = Workshop_GetGeneratedPower(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = result1;
-    uint32_t result2 = Workshop_GetFood(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = result2;
-    uint32_t result3 = Workshop_GetWater(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = result3;
-    uint32_t result4 = Workshop_GetBeds(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = result4;
-    uint32_t result5 = Workshop_GetSafety(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = result5;
-    uint32_t result6 = Workshop_GetPopulation(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x14)) = result6;
-    uint32_t result7 = Workshop_GetHappiness(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = result7;
-    uint32_t result8 = Workshop_GetFoodRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = result8;
-    uint32_t result9 = Workshop_GetWaterRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = result9;
-    uint32_t result10 = Workshop_GetSafetyRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = result10;
-    uint32_t result11 = Workshop_GetBedsRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x2C)) = result11;
-    uint32_t result12 = Workshop_GetHappinessTarget(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = result12;
-    return arg0;
-}
-}   // namespace f4m_140bfe740
-
 // @f4 0x140bfe950
 // nsWorkshopMenu::WorkshopMenuPromptRequest::WorkshopMenuPromptRequest   workshopmenu.cpp:301
 namespace f4m_140bfe960 {
@@ -5388,31 +5031,6 @@ void BSTArray_dtor_2(BSTArrayHeapAllocator* self)
     BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace f4m_140bfea50
-
-// @f4 0x140bfebc0
-// BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::~BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>   bstsmartpointer.h:165
-namespace f4m_140bfebd0 {
-uint8_t TESForm_IsCreated(char*);
-void BGSCreatedObjectManager_DecrementRef(char*, char*);
-extern char* DAT_1458d0788;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (value1 != 0) {
-        uint8_t result2 = TESForm_IsCreated(value1);
-        if (result2 != 0) {
-            uint8_t value3 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
-            if (value3 == 0x30) {
-                char* value4 = DAT_1458d0788;
-                BGSCreatedObjectManager_DecrementRef(value4, value1);
-            }
-            return;
-        }
-    }
-}
-}   // namespace f4m_140bfebd0
 
 // @f4 0x140bfece0
 // WorkshopMenu::FXWorkshopMenu::~FXWorkshopMenu
@@ -6050,26 +5668,6 @@ void* ScalarDeletingDestructor(nsWorkshopMenu::WorkshopMenuPromptRequest* object
 }
 }   // namespace f4m_140bff800
 
-// @f4 0x140bff850
-// BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<TESForm>::Acquire   bgscreatedobjectmanager.h:48
-namespace f4m_140bff860 {
-extern "C" bool TESForm_IsCreated(void* self);
-extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* arg);
-extern "C" void* DAT_1458d0788;
-
-extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire(void* self)
-{
-    if (self != nullptr) {
-        if (TESForm_IsCreated(self)) {
-            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x1A) == 0x30) {
-                BGSCreatedObjectManager_IncrementRef(DAT_1458d0788, self);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_140bff860
-
 // @f4 0x140bffab0
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_140bffac0 {
@@ -6288,29 +5886,6 @@ void* UserEvents_QCloseMenu()
 }
 }   // namespace f4m_140c000a0
 
-// @f4 0x140c00190
-// BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<TESForm>::Release   bgscreatedobjectmanager.h:60
-namespace f4m_140c001a0 {
-uint8_t TESForm_IsCreated();
-void BGSCreatedObjectManager_DecrementRef(char*, char*);
-extern char* DAT_1458d0788;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release(char* arg0)
-{
-    if (arg0 != 0) {
-        uint8_t result1 = TESForm_IsCreated();
-        if (result1 != 0) {
-            uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x1A));
-            if (value2 == 0x30) {
-                char* value3 = DAT_1458d0788;
-                BGSCreatedObjectManager_DecrementRef(value3, arg0);
-            }
-        }
-    }
-}
-}   // namespace f4m_140c001a0
-
 // @f4 0x140c00250
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
 namespace f4m_140c00260 {
@@ -6357,67 +5932,6 @@ void BSTArray_Remove(Arr_140c00260* arr, uint32_t index, uint32_t count) {
     }
 }
 }   // namespace f4m_140c00260
-
-// @f4 0x140c008e0
-// nsWorkshopMenu::WorkshopMenuPromptRequest::onPromptPressed   workshopmenu.cpp:310
-namespace f4m_140c008f0 {
-struct PromptState;
-struct WorkshopContext;
-struct WorkshopMenuSystem;
-
-extern PromptState* DAT_1458d0780;
-extern WorkshopContext* pPlayer;
-extern WorkshopMenuSystem* DAT_1459da218;
-
-enum WorkshopPromptEvent : unsigned char {
-    kWorkshopPromptRequested = 4
-};
-
-extern bool BSInputEnableManager_UserEventEnabled(PromptState*, int);
-extern void PlayerCharacter_StopDialogueCamera(WorkshopContext*, int, int);
-extern void Workshop_StartNearbyWorkshop(WorkshopPromptEvent*);
-extern void PlayerControls_ClearTogglePOV(WorkshopMenuSystem*);
-
-void nsWorkshopMenu_WorkshopMenuPromptRequest_onPromptPressed(void*)
-{
-    if (BSInputEnableManager_UserEventEnabled(DAT_1458d0780, 1)) {
-        PlayerCharacter_StopDialogueCamera(pPlayer, 0, 0);
-        WorkshopPromptEvent event = kWorkshopPromptRequested;
-        Workshop_StartNearbyWorkshop(&event);
-        PlayerControls_ClearTogglePOV(DAT_1459da218);
-    }
-}
-}   // namespace f4m_140c008f0
-
-// @f4 0x142a8db80
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a8db90 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a8db90
-
-// @f4 0x142a8dbb0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a8dbc0 {
-extern char BSPointerHandleManager_HandleManagerLock;
-void BSReadWriteLock_ctor(void *object);
-
-void init_HandleManagerLock() { BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock); }
-}   // namespace f4m_142a8dbc0
 
 // @f4 0x142a8dbc0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
@@ -6550,42 +6064,6 @@ void InitializeWorkshopMenu3DFixedString()
     atexit_f(nsWorkshopMenu_destroy_strWorkshopMenu3D);
 }
 }   // namespace f4m_142a8e510
-
-// @f4 0x142bd1d80
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd1d90 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd1d90
 
 // @f4 0x142bd1e30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

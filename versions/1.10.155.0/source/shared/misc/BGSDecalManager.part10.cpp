@@ -658,18 +658,6 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* apRoot, bool abSkinnedNod
 }
 }   // namespace f4m_140181b10
 
-// @f4 0x140181bf0
-// BGSDecalManager::RemoveDecal   bgsdecalmanager.cpp:1484
-namespace f4m_140181c00 {
-extern void* TaskQueueInterface_pInstance;
-void TaskQueueInterface_QueueRemoveDecal(void*);
-
-void BGSDecalManager_RemoveDecal()
-{
-    TaskQueueInterface_QueueRemoveDecal(TaskQueueInterface_pInstance);
-}
-}   // namespace f4m_140181c00
-
 // @f4 0x140181c10
 // BGSDecalManager::RemoveStaticDecalsIntersecting   bgsdecalmanager.cpp:1288
 namespace f4m_140181c20 {
@@ -2259,46 +2247,6 @@ extern "C" FUN_140182d90_Struct* BGSDecalEmitter_ctor(FUN_140182d90_Struct* self
 }
 }   // namespace f4m_140182d90
 
-// @f4 0x140182db0
-// BGSDecalEmitter::~BGSDecalEmitter   bgsdecalmanager.cpp:1324
-namespace f4m_140182dc0 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface140182dc0_3c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface140182dc0_27 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void BGSDecalEmitter_dtor(uint64_t arg1)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-        const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue301 != 0)) {
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface140182dc0_27*>(value131)->Invoke();
-        }
-    }
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(value421 == 0)) {
-        const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
-        if (!(atomicValue511 != 0)) {
-            const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value421);
-            reinterpret_cast<DispatchInterface140182dc0_3c*>(value421)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_140182dc0
-
 // @f4 0x140183850
 // BGSDecalGroup::RemoveAllDecals   bgsdecalmanager.cpp:2024
 namespace f4m_140183860 {
@@ -2358,24 +2306,6 @@ void BGSDecalGroup::RemoveAllDecals()
     kDecalGroupA.Release();
 }
 }   // namespace f4m_140183860
-
-// @f4 0x1401838c0
-// BGSDecalGroup::SaveDecalGroup   bgsdecalmanager.cpp:2039
-namespace f4m_1401838d0 {
-// Does nothing (an empty override or callback).
-void BGSDecalGroup_SaveDecalGroup()
-{
-}
-}   // namespace f4m_1401838d0
-
-// @f4 0x1401838d0
-// BGSDecalGroup::LoadDecalGroup   bgsdecalmanager.cpp:2069
-namespace f4m_1401838e0 {
-// Does nothing (an empty override or callback).
-void BGSDecalGroup_LoadDecalGroup()
-{
-}
-}   // namespace f4m_1401838e0
 
 // @f4 0x1401838e0
 // <lambda_71b4343a3c6e1fc0801a7f26dcc8666e>::operator()   bgsdecalmanager.cpp:611
@@ -3845,81 +3775,6 @@ extern "C" unsigned int DoAddDecal_op_call(DecalVisitor* self, NiAVObject* obj) 
 }
 }   // namespace f4m_140186730
 
-// @f4 0x1401868c0
-// `anonymous namespace'::RemoveTempDecalNodeFunctor::operator()   bgsdecalmanager.cpp:1512
-namespace f4m_1401868d0 {
-struct NiNodeVTable_1401868d0 {
-    char pad[0x1e8];
-    void (*DetachChild_2)(void* aParent, void* aChild);
-};
-
-struct NiNode_1401868d0 {
-    NiNodeVTable_1401868d0* vtable;
-};
-
-struct FadeNodeVTable_1401868d0 {
-    char pad[8];
-    void (*DeleteThis)(void* aNode);
-};
-
-struct BSFadeNode_1401868d0 {
-    FadeNodeVTable_1401868d0* vtable;        // 0x00
-    long m_uiRefCount;                      // 0x08
-    char pad0[0x108 - 0x0C];                // 0x0C
-    unsigned __int64 m_uFlags;              // 0x108
-};
-
-struct BGSDecalNode_1401868d0 {
-    void* vtable;                           // 0x00
-    char pad0[0x28 - 0x08];                 // 0x08
-    NiNode_1401868d0* m_pkParent;           // 0x28
-    char pad1[0x150 - 0x30];                // 0x30
-    int m_iDecalSize;                       // 0x150
-};
-
-struct NiPointerDecalNode_1401868d0 {
-    BGSDecalNode_1401868d0* m_pObject;      // 0x00
-};
-
-extern "C" {
-    void BGSDecalNode_RemoveTempDecals(void* aObject, void* aSecond);
-    void* BSFadeNode_FindParentFadeNode(void* aObject);
-    void BSFadeNode_UpdateGeomArray(void* aFadeNode, unsigned int aFlags);
-}
-
-// RemoveTempDecalNodeFunctor_op_call  // src: PC_PDB_2019 0x1401868d0
-// Removes temporary decals from a node and detaches it from its parent.
-int RemoveTempDecalNodeFunctor_op_call(void* aThis, const NiPointerDecalNode_1401868d0& arNodePtr, bool& arbShouldDelete)
-{
-    BGSDecalNode_1401868d0* m_pObject = arNodePtr.m_pObject;
-    if (m_pObject == nullptr)
-        return 1;
-    if (m_pObject->m_pkParent != nullptr) {
-        BGSDecalNode_RemoveTempDecals(m_pObject, nullptr);
-        if (arNodePtr.m_pObject->m_iDecalSize != 0)
-            return 1;
-        BSFadeNode_1401868d0* parentFadeNode = (BSFadeNode_1401868d0*)BSFadeNode_FindParentFadeNode(arNodePtr.m_pObject);
-        if (parentFadeNode != nullptr)
-            _InterlockedIncrement(&parentFadeNode->m_uiRefCount);
-        NiNode_1401868d0* parent = arNodePtr.m_pObject->m_pkParent;
-        parent->vtable->DetachChild_2(parent, arNodePtr.m_pObject);
-        if (parentFadeNode != nullptr) {
-            parentFadeNode->m_uFlags &= ~0x40000000ULL;
-            BSFadeNode_UpdateGeomArray(parentFadeNode, 0xFFFFFFFFu);
-        }
-        arbShouldDelete = true;
-        unsigned int newRefCount = 0;
-        if (parentFadeNode != nullptr && (newRefCount = _InterlockedDecrement(&parentFadeNode->m_uiRefCount)) == 0) {
-            parentFadeNode->vtable->DeleteThis(parentFadeNode);
-            return 1;
-        }
-        return 1;
-    }
-    arbShouldDelete = true;
-    return 1;
-}
-}   // namespace f4m_1401868d0
-
 // @f4 0x140186b80
 // BGSDecalEmitter::`scalar deleting destructor'
 namespace f4m_140186b90 {
@@ -5050,13 +4905,6 @@ __m128 DirectX_XMVectorSelect(const __m128& a_first, const __m128& a_second, con
 	return _mm_or_ps(_mm_andnot_ps(a_mask, a_first), _mm_and_ps(a_second, a_mask));
 }
 }   // namespace f4m_14018a410
-
-// @f4 0x14018a430
-// hknpCollisionResult::asRayCast   hknpcollisionresult.inl:60
-namespace f4m_14018a440 {
-// Returns the object itself.
-void* hknpCollisionResult_asRayCast(void* self) { return self; }
-}   // namespace f4m_14018a440
 
 // @f4 0x1429ad880
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

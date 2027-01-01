@@ -2848,78 +2848,6 @@ void AIProcess::SendRandomDialogue(Actor*apActor){
 }
 }   // namespace f4m_140e39f20
 
-// @f4 0x140e3a0e0
-// AIProcess::GetSubtitleItem   aiprocess_high.cpp:4078
-namespace f4m_140e3a0f0 {
-extern "C" void BSFixedStringCS_ctor(void* self, void* name);
-extern "C" void atexit_f(void* self);
-extern "C" uint32_t DAT_1458d0688;
-extern "C" char DAT_1458d0680;
-extern "C" char DAT_142c4bb83;
-extern "C" char QEmptyString_2_destroy_empty;
-
-struct Cls_140e3a0f0 {
-    uint8_t unk00[0x10];
-    uint8_t* ptr10;
-};
-
-extern "C" void* AIProcess_GetSubtitleItem(Cls_140e3a0f0* self)
-{
-    uint8_t* p = self->ptr10;
-    if (p != nullptr) {
-        return p + 0x2E0;
-    }
-    if ((DAT_1458d0688 & 1U) == 0) {
-        DAT_1458d0688 |= 1U;
-        BSFixedStringCS_ctor(&DAT_1458d0680, &DAT_142c4bb83);
-        atexit_f(&QEmptyString_2_destroy_empty);
-    }
-    return &DAT_1458d0680;
-}
-}   // namespace f4m_140e3a0f0
-
-// @f4 0x140e3a160
-// AIProcess::ClearSubtitleItem   aiprocess_high.cpp:4091
-namespace f4m_140e3a170 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x2e0];
-    unsigned char m2e0; // +0x2e0
-};
-
-extern int DAT_1458d0688;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d0680[];
-void* BSFixedStringCS_ctor(void*, void*);
-void BSFixedStringCS_op_assign(void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty_2();
-
-void AIProcess_ClearSubtitleItem(Object* apArg1)
-{
-    if (apArg1->m10 != 0)
-    {
-        if ((DAT_1458d0688 & 1) == 0)
-        {
-            DAT_1458d0688 = DAT_1458d0688 | 1;
-            BSFixedStringCS_ctor(DAT_1458d0680, DAT_142c4bb83);
-            atexit_f(QEmptyString_2_destroy_empty_2);
-        }
-        BSFixedStringCS_op_assign(&apArg1->m10->m2e0, DAT_1458d0680);
-        return;
-    }
-}
-}   // namespace f4m_140e3a170
-
 // @f4 0x140e3a390
 // AIProcess::RemoveAvoidPathingNode   aiprocess_high.cpp:4145
 namespace f4m_140e3a3a0 {
@@ -7278,39 +7206,6 @@ ObjectRefHandle AIProcess::GetCurrentHeadTrackTarget() const
 }
 }   // namespace f4m_140e45d60
 
-// @f4 0x140e45da0
-// AIProcess::GetCurrentHeadTrackTarget   aiprocess_high.cpp:9008
-namespace f4m_140e45db0 {
-class TESObjectREFR;
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
-template<class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
-extern ObjectHandle BSUntypedPointerHandle_hNull;
-class AIProcess {
-public:
-    enum HEAD_TRACK_TYPE { HEAD_TRACK_DEFAULT };
-    MiddleLowProcessData* pMiddleLow;
-    MiddleHighProcessData* pMiddleHigh;
-    HighProcessData* pHigh;
-    ObjectHandle GetCurrentHeadTrackTarget(HEAD_TRACK_TYPE aType) const;
-};
-// src: PC_PDB_2019 0x140e45db0
-ObjectHandle AIProcess::GetCurrentHeadTrackTarget(HEAD_TRACK_TYPE aType) const
-{
-    const ObjectHandle& selected = pHigh ? reinterpret_cast<ObjectHandle*>(pHigh)[static_cast<long long>(aType) + 141] : BSUntypedPointerHandle_hNull;
-    return selected;
-}
-}   // namespace f4m_140e45db0
-
 // @f4 0x140e45fa0
 // AIProcess::SetDeathForceDirection   aiprocess_high.cpp:9112
 namespace f4m_140e45fb0 {
@@ -7736,93 +7631,6 @@ extern "C" void AIProcess_UpdateRegenDelay(Cls_140e47050* self, Cls_140e47050_ar
     }
 }
 }   // namespace f4m_140e47050
-
-// @f4 0x140e47330
-// AIProcess::FindAttackData   aiprocess_high.cpp:10015
-namespace f4m_140e47340 {
-// addr: 0x140e47340
-// src: public symbol PC_PDB_2019 0x140e47340
-// AIProcess::FindAttackData(Actor*, const BSFixedString&, NiPointer<BGSAttackData>&)
-
-class NiRefObject_140e47340 {
-public:
-    virtual ~NiRefObject_140e47340();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lRef = _InterlockedDecrement(&m_uiRefCount);
-        if (lRef == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer_140e47340 {
-public:
-    NiPointer_140e47340& operator=(const NiPointer_140e47340& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-struct BSFixedString_140e47340 {
-    const char* pData;
-};
-
-class BGSAttackData_140e47340 : public NiRefObject_140e47340 {
-};
-
-class BGSAttackDataMap_140e47340 : public NiRefObject_140e47340 {
-public:
-    // BGSAttackDataMap::FindAttackData
-    bool BGSAttackDataMap_FindAttackData(const BSFixedString_140e47340& arAttackEvent, NiPointer_140e47340<BGSAttackData_140e47340>& arspAttackData) const;
-};
-
-struct Actor_140e47340 {
-    // Actor::GetAttackDataMap
-    const NiPointer_140e47340<BGSAttackDataMap_140e47340>& Actor_GetAttackDataMap() const;
-};
-
-struct HighProcessData_140e47340 {
-    char pad000[0x320];
-    NiPointer_140e47340<BGSAttackData_140e47340> spAttackData;
-};
-
-struct AIProcess_140e47340 {
-    bool AIProcess_FindAttackData(Actor_140e47340* apActor, const BSFixedString_140e47340& arAttackEvent, NiPointer_140e47340<BGSAttackData_140e47340>& arspAttackData);
-
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    HighProcessData_140e47340* pHigh;
-};
-
-bool AIProcess_140e47340::AIProcess_FindAttackData(Actor_140e47340* apActor, const BSFixedString_140e47340& arAttackEvent, NiPointer_140e47340<BGSAttackData_140e47340>& arspAttackData)
-{
-    bool bResult = false;
-    if (pHigh) {
-        bResult = apActor->Actor_GetAttackDataMap()->BGSAttackDataMap_FindAttackData(arAttackEvent, pHigh->spAttackData);
-        arspAttackData = pHigh->spAttackData;
-    }
-    return bResult;
-}
-}   // namespace f4m_140e47340
 
 // @f4 0x140e473e0
 // AIProcess::ClearAttackData   aiprocess_high.cpp:10030
@@ -17118,24 +16926,6 @@ void SmallArray::BSTSmallArray_dtor_2()
     BSTArrayBase_dtor(&base);
 }
 }   // namespace f4m_140e6a010
-
-// @f4 0x140e6ab30
-// NiPointer<ActorKnowledge>::operator ActorKnowledge *   nismartpointer.h:125
-namespace f4m_140e6ab40 {
-__int64 NiPointer_op_convert(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_140e6ab40
-
-// @f4 0x140e6ab40
-// NiPointer<`anonymous namespace'::StandardDetectionListener>::operator `anonymous namespace'::StandardDetectionListener *   nismartpointer.h:125
-namespace f4m_140e6ab50 {
-__int64 NiPointer_op_convert_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_140e6ab50
 
 // @f4 0x140e6b590
 // CachedValues::`scalar deleting destructor'

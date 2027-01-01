@@ -755,64 +755,6 @@ uint32_t TESObjectACTI_140328c60::TESObjectACTI_GetFullNameLength() const {
 }
 }   // namespace f4m_140328c60
 
-// @f4 0x140328cb0
-// TESObjectACTI::GetFullName   tesobjectacti.cpp:644
-namespace f4m_140328cc0 {
-namespace detail {
-template <class CharT, bool CaseSensitive>
-class BSFixedString {
-public:
-    void* data;
-};
-}
-
-const char* GetTextAfterLocalizationId_1401b2e10(const detail::BSFixedString<char, true>& text);
-
-class NameSource {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual const char* GetName();
-};
-
-struct NamedBase {
-    uint8_t unk00[0x20];
-    NameSource source;
-};
-
-extern const char* DAT_1436e3d78;
-
-struct NamedEntry {
-    const char* TESObjectACTI_GetFullName();
-
-    uint64_t unk00;
-    detail::BSFixedString<char, true> name;
-    uint8_t unk10[0xc0];
-    NamedBase* base;
-};
-
-// The entry's own localized name, else its base's name.
-const char* NamedEntry::TESObjectACTI_GetFullName() {
-    if (GetTextAfterLocalizationId_1401b2e10(name) && *GetTextAfterLocalizationId_1401b2e10(name)) {
-        return GetTextAfterLocalizationId_1401b2e10(name);
-    }
-    if (base) {
-        const char* baseName = base->source.GetName();
-        if (baseName && *baseName) {
-            return baseName;
-        }
-        return DAT_1436e3d78;
-    }
-    return 0;
-}
-}   // namespace f4m_140328cc0
-
 // @f4 0x140328d40
 // TESObjectACTI::Activate   tesobjectacti.cpp:486
 namespace f4m_140328d50 {

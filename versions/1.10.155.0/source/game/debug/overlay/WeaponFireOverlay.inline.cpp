@@ -12,6 +12,7 @@ class __declspec(dllexport) ProjectileBeginUpdateEvent;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
@@ -81,6 +82,7 @@ template unsigned int BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointe
 template void BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, 8>::Swap(BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float> *, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float> *);
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::end() const;
 #endif

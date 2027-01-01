@@ -159,6 +159,11 @@ bool Actor::CheckBleedout(Actor *apAttacker, float afCurrentHealth) {
     return false;
 }
 
+void Actor::UpdateBleedout(float afDelta) {
+    if (nLifeState == 8)
+        SetLifeState(ACTOR_LIFE_STATE_ALIVE);
+}
+
 bool Actor::HasBeenAttacked() {
     return pCurrentProcess->HasBeenAttacked();
 }

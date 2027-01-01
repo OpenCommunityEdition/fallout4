@@ -3,6 +3,8 @@
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
@@ -178,6 +180,7 @@ template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSSoundDescriptorFo
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Swap(BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>> &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>>::Swap(BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>> &);
 template void BSTSetBase<BSTSetTraits<BGSKeyword *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::Swap(BSTSetBase<BSTSetTraits<BGSKeyword *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> &);
+template void BSTArrayInternal::SwapItems<BSTTuple<unsigned int, BGSKeyword const *>, 16>::Swap(BSTTuple<unsigned int, BGSKeyword const *> *, BSTTuple<unsigned int, BGSKeyword const *> *);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SwapImpl(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>> &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>>::SwapImpl(BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>> &);
 template BSTArrayIterator<BSTTuple<unsigned int, BGSKeyword const *>> BSTArray<BSTTuple<unsigned int, BGSKeyword const *>, BSScrapArrayAllocator>::begin();

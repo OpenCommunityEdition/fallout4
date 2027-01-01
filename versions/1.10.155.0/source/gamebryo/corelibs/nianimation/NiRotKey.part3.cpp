@@ -1,26 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141c2dd20
-// NiRotKey::LoadBinary   nirotkey.cpp:203
-namespace f4m_141c2dd30 {
-// The two halves of the object updated here.  src: reasoned name
-struct UpdateState {
-    uint32_t m_uiField0;        // 0x00
-    uint32_t m_uiField4;        // 0x04
-};
-
-extern "C" void NiAnimationKey_LoadBinary(UpdateState* state, void* argument);
-extern "C" void NiQuaternion_LoadBinary(void* part, void* argument);
-
-// Updates both halves of the state from the same argument.  src: reasoned name
-void NiRotKey_LoadBinary(UpdateState* state, void* argument)
-{
-    NiAnimationKey_LoadBinary(state, argument);
-    NiQuaternion_LoadBinary((char*)state + 4, argument);
-}
-}   // namespace f4m_141c2dd30
-
 // @f4 0x141c2ddb0
 // NiRotKey::Interpolate   nirotkey.cpp:146
 namespace f4m_141c2ddc0 {

@@ -20,6 +20,14 @@ Entry::~Entry() {}
 
 namespace BSSystemFileStreamer { namespace ControlRequestTree {
 
+bool Node::IsBlack() const {
+    return (ParentAndBlack & 1) != 0;
+}
+
+bool Node::IsRed() const {
+    return (~static_cast<unsigned int>(ParentAndBlack) & 1) != 0;
+}
+
 void Node::SetBlack(bool abBlack) {
     if (abBlack)
         ParentAndBlack |= 1;
@@ -68,6 +76,10 @@ const Node &PrioAccessNode::QNode(const ControlRequest *apReq) {
 
 Node &PrioAccessNode::QNode(ControlRequest *apReq) {
     return *reinterpret_cast<Node *>(apReq);
+}
+
+unsigned __int64 PrioAccess::QKey(const ControlRequest *apReq) {
+    return static_cast<unsigned __int64>(apReq->uiPriority) << 32 | apReq->ArrivalID;
 }
 
 FileKey::FileKey(unsigned int aFileID, unsigned __int64 aOffset) : Offset(aOffset), FileID(aFileID) {}

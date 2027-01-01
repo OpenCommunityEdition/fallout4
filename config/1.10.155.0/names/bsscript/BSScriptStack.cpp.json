@@ -184,7 +184,6 @@
 "?sSaveFilenameC@@3VBSFixedString@@A": "sSaveFilenameC"
 },
 "13": {
-"??0Stack@BSScript@f4m_142703960@@QEAA@AEAUIMemoryPagePolicy@12@PEAVIProfilePolicy@12@IW4StackType@012@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@f4m_142703960@@UBSTSmartPointerIntrusiveRefCount@3@@2@AEBV?$BSTSmartPointer@VObject@BSScript@f4m_142703960@@UBSTSmartPointerIntrusiveRefCount@3@@2@@Z": "??0Stack@BSScript@@QEAA@AEAUIMemoryPagePolicy@1@PEAVIProfilePolicy@1@IW4StackType@01@AEBV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "??0StackFrame@BSScript@f4m_142701b10@@AEAA@AEAVStack@12@I@Z": "??0StackFrame@BSScript@@AEAA@AEAVStack@1@I@Z",
 "??1Object@BSScript@f4m_142703f00@@QEAA@XZ": "??1Object@BSScript@@QEAA@XZ",
 "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0DA@@f4m_142708f90@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0DA@@@@@6B@",
@@ -200,8 +199,6 @@
 "?BSFixedString_op_assign@BSFixedString@f4m_142704350@@QEAAAEAU12@AEBU12@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
 "?BSScrapArrayAllocator_Deallocate@f4m_1427086a0@@YAXPEAUAllocatorArray@1@@Z": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
 "?BSScrapArray_dtor@AllocatorArray@f4m_1427086a0@@QEAAXXZ": "??1?$BSScrapArray@PEBVStackFrame@BSScript@@@@QEAA@XZ",
-"?BSScript_IProfilePolicy_dtor@f4m_142701af0@@YAXPEAX@Z": "??1IProfilePolicy@BSScript@@UEAA@XZ",
-"?BSScript_IStackCallbackFunctor_dtor@f4m_142701ac0@@YAXPEAX@Z": "??1IStackCallbackFunctor@BSScript@@UEAA@XZ",
 "?BSScript_Object_DecRef@f4m_142703a20@@YAIPEAUBlock@1@@Z": "?DecRef@Object@BSScript@@QEAAIXZ",
 "?BSScript_Object_dtor@f4m_142703a20@@YAXPEAUBlock@1@@Z": "??1Object@BSScript@@QEAA@XZ",
 "?BSScript_Object_pHandlePolicy@f4m_142706c40@@3PEAUHandlePolicy@BSScript@1@EA": "?pHandlePolicy@Object@BSScript@@0PEAUIObjectHandlePolicy@2@EA",
@@ -224,7 +221,6 @@
 "?BSScript_destroy_sSaveFilenameC@f4m_142c07520@@YAXXZ": "BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sSaveFilenameC''",
 "?BSScript_init_sEmptyStackTraceC@f4m_142b47c00@@YAXXZ": "BSScript::`anonymous namespace'::`dynamic initializer for 'sEmptyStackTraceC''",
 "?BSScript_init_sSaveFilenameC@f4m_142b47c60@@YAXXZ": "BSScript::`anonymous namespace'::`dynamic initializer for 'sSaveFilenameC''",
-"?BSTArrayBase_ctor@f4m_142703960@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_142703a20@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1427086a0@@YAXPEAUArrayCount@1@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayBase_dtor@f4m_142708700@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
@@ -323,7 +319,6 @@
 "?GetPageForFrame@Stack@BSScript@f4m_142703b30@@QEBAIPEBVStackFrame@23@@Z": "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
 "?GetPageForFrame@Stack@BSScript@f4m_142704000@@QEBAIPEBVStackFrame@23@@Z": "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
 "?GetStackFrameVariable@Stack@BSScript@f4m_1427040c0@@QEBAAEBVVariable@23@PEBVStackFrame@23@II@Z": "?GetStackFrameVariable@Stack@BSScript@@QEBAAEBVVariable@2@PEBVStackFrame@2@II@Z",
-"?IncRef@Object@BSScript@f4m_142703960@@QEAAXXZ": "?IncRef@Object@BSScript@@QEAAXXZ",
 "?InitFrame@StackFrame@BSScript@f4m_142703d70@@AEAA_NAEBV?$BSTSmartPointer@VIFunction@BSScript@f4m_142703d70@@UBSTSmartPointerIntrusiveRefCount@3@@3@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@f4m_142703d70@@UBSTSmartPointerIntrusiveRefCount@3@@3@AEBVVariable@23@AEBV?$BSScrapArray@VVariable@BSScript@f4m_142703d70@@@3@@Z": "?InitFrame@StackFrame@BSScript@@AEAA_NAEBV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVVariable@2@AEBV?$BSScrapArray@VVariable@BSScript@@@@@Z",
 "?MemoryManager_Deallocate@f4m_142708ed0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_142709080@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

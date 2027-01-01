@@ -28,3 +28,8 @@ void BSShadowDirectionalLight::Render(unsigned int auiIndexFlags) {
 unsigned int BSShadowDirectionalLight::GetPassExtraParam(unsigned int auiAccumFlag) const {
     return auiAccumFlag;
 }
+
+void BSShadowDirectionalLight::ResetShadowMapScale() {
+    for (unsigned int i = 0; i < uiShadowMapCount; ++i)
+        lShadowMapData[i].fUnitsPerTexel = 0.01f;
+}

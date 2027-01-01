@@ -71,36 +71,6 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arg)
 }
 }   // namespace f4m_141cfd060
 
-// @f4 0x141cfd160
-// BSMultiBoundCapsule::LoadBinary   bsmultiboundcapsule.cpp:71
-namespace f4m_141cfd170 {
-extern "C" void BSMultiBoundShape_LoadBinary(void* self);
-extern "C" void NiPoint3_LoadBinary(void* self, void* src);
-
-struct Cls_141cfd170 {
-    uint8_t unk00[0x18];
-    uint8_t unk18[0xc];
-    uint8_t unk24[0xc];
-    uint8_t unk30[0x8];
-};
-
-struct Cls_141cfd170_arg {
-    uint8_t unk00[0x398];
-    void* ptr398;
-};
-
-extern "C" void BSMultiBoundCapsule_LoadBinary(Cls_141cfd170* self, Cls_141cfd170_arg* arg)
-{
-    BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary(self->unk18, arg);
-    NiPoint3_LoadBinary(self->unk24, arg);
-    void* p = arg->ptr398;
-    void** vtbl = *reinterpret_cast<void***>(p);
-    uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
-}
-}   // namespace f4m_141cfd170
-
 // @f4 0x141cfd1d0
 // BSMultiBoundCapsule::RegisterStreamables   bsmultiboundcapsule.cpp:96
 namespace f4m_141cfd1e0 {
@@ -112,34 +82,6 @@ bool BSMultiBoundCapsule_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_141cfd1e0
-
-// @f4 0x141cfd1f0
-// BSMultiBoundCapsule::SaveBinary   bsmultiboundcapsule.cpp:110
-namespace f4m_141cfd200 {
-uint64_t BSMultiBoundShape_SaveBinary();
-uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
-class DispatchInterface141cfd200_44 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t arg1, uint64_t arg2)
-{
-    BSMultiBoundShape_SaveBinary();
-    NiPoint3_SaveBinary(arg1 + 0x18, arg2);
-    NiPoint3_SaveBinary(arg1 + 0x24, arg2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141cfd200_44*>(value4)->Invoke(arg1 + 0x30, 4);
-    *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
-    return callResult4;
-}
-}   // namespace f4m_141cfd200
 
 // @f4 0x141cfd2e0
 // BSMultiBoundCapsule::CreateObject   bsmultiboundcapsule.cpp:143

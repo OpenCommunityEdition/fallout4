@@ -1,108 +1,127 @@
 #include "f4_common.h"
-#include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
-#include "BSFixedString.h"
-#include "TESForm.h"
-#include <string.h>
-#include "BSTArray_inst.h"
 #include <new>
-#include "TESObjectREFR.h"
-#include <cstdint>
-#include <BSTArray.h>
-#include <cstddef>
-#include "BSScrapArray.h"
-#include "BSExtraData.h"
-#include "BSSpinLock.h"
-#include <float.h>
+#include <memory>
 #include "MemoryManager.h"
-#include "BSHandleRefObject.h"
-#include "NiPointer.h"
+#include "BSFixedString.h"
+#include "Setting.h"
+#include "TESForm.h"
+#include <float.h>
+#include <limits.h>
+#include "NiExtraData.h"
+#include <stdint.h>
+#include <string.h>
+#include "BaseFormComponent.h"
+#include "BSScrapArray.h"
+#include "BSSpinLock.h"
+#include <type_traits>
+#include "BSExtraData.h"
+#include "NiPoint3.h"
+#include "Scaleform_GFx_Value.h"
+#include "BSTArray_inst.h"
+#include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 
-// @f4 0x140b30ab0
-// WorkbenchMenuBase::HandleEvent   workbenchmenubase.h:104
-namespace f4m_140b30ac0 {
-void IMenu_HandleEvent();
+// @f4 0x142a83800
+// `dynamic initializer for 'bShowAllModRanks''   examinemenu.cpp:96
+namespace f4m_142a83810 {
+// src: PC_PDB_2019 0x142a83810: bShowAllModRanks. One definition, two functions: its dynamic initializer 0x142a83810 and its atexit
+// destructor 0x142bcc080.
+SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", false);
+}   // namespace f4m_142a83810
 
-void WorkbenchMenuBase_HandleEvent(void)
-{
-    IMenu_HandleEvent();
-    return;
-}
-}   // namespace f4m_140b30ac0
+// @f4 0x142a83b90
+// `dynamic initializer for 'fInspectModeThumbstickToPanSpeed''   examinemenu.cpp:102
+namespace f4m_142a83ba0 {
+// src: PC_PDB_2019 0x142a83ba0: fInspectModeThumbstickToPanSpeed. One definition, two functions: its dynamic initializer 0x142a83ba0 and its atexit
+// destructor 0x142bcc280.
+SettingT<INISettingCollection> fInspectModeThumbstickToPanSpeed("fInspectModeThumbstickToPanSpeed:Interface", 0.5f);
+}   // namespace f4m_142a83ba0
 
-// @f4 0x140b30ac0
-// WorkbenchMenuBase::HandleEvent   workbenchmenubase.h:103
-namespace f4m_140b30ad0 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x100];
-    Base m_base;
-};
+// @f4 0x142bcc070
+// `dynamic atexit destructor for 'bShowAllModRanks''
+namespace f4m_142bcc080 {
+// src: PC_PDB_2019 0x142a83810: bShowAllModRanks. One definition, two functions: its dynamic initializer 0x142a83810 and its atexit
+// destructor 0x142bcc080.
+SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", false);
+}   // namespace f4m_142bcc080
 
-void WorkbenchMenuBase_HandleEvent_2(Obj* self) { self->m_base.target(); }
-}   // namespace f4m_140b30ad0
+// @f4 0x142bcc0b0
+// `dynamic atexit destructor for 'fInspect3DScreenPositionX''
+namespace f4m_142bcc0c0 {
+// src: PC_PDB_2019 0x142a83890: fInspect3DScreenPositionX. One definition, two functions: its dynamic initializer 0x142a83890 and its atexit
+// destructor 0x142bcc0c0.
+SettingT<INISettingCollection> fInspect3DScreenPositionX("fInspect3DScreenPositionX:Interface", 0.5f);
+}   // namespace f4m_142bcc0c0
 
-// @f4 0x140b31430
-// PipboyManager::RequestItemInspection   pipboymanager.h:101
-namespace f4m_140b31440 {
-struct RefHandle
-{
-    uint32_t handle;
+// @f4 0x142bcc0f0
+// `dynamic atexit destructor for 'fInspect3DScreenPositionY''
+namespace f4m_142bcc100 {
+// src: PC_PDB_2019 0x142a83900: fInspect3DScreenPositionY. One definition, two functions: its dynamic initializer 0x142a83900 and its atexit
+// destructor 0x142bcc100.
+SettingT<INISettingCollection> fInspect3DScreenPositionY("fInspect3DScreenPositionY:Interface", 0.5f);
+}   // namespace f4m_142bcc100
 
-    RefHandle& InventoryInterface_Handle_op_assign(const RefHandle& other);
-};
+// @f4 0x142bcc130
+// `dynamic atexit destructor for 'fInspectItemScreenScale''
+namespace f4m_142bcc140 {
+// src: PC_PDB_2019 0x142a83970: fInspectItemScreenScale. One definition, two functions: its dynamic initializer 0x142a83970 and its atexit
+// destructor 0x142bcc140.
+SettingT<INISettingCollection> fInspectItemScreenScale("fInspectItemScreenScale:Interface", 1.5f);
+}   // namespace f4m_142bcc140
 
-void InventoryInterface_Handle_dtor(RefHandle* handle);
+// @f4 0x142bcc170
+// `dynamic atexit destructor for 'fInspectModeMaxZoomDistance''
+namespace f4m_142bcc180 {
+// src: PC_PDB_2019 0x142a839e0: fInspectModeMaxZoomDistance. One definition, two functions: its dynamic initializer 0x142a839e0 and its atexit
+// destructor 0x142bcc180.
+SettingT<INISettingCollection> fInspectModeMaxZoomDistance("fInspectModeMaxZoomDistance:Interface", 42.5f);
+}   // namespace f4m_142bcc180
 
-struct HandleHolder
-{
-    uint8_t unk000[0x1bc];
-    RefHandle target;
-    uint32_t value;
+// @f4 0x142bcc1b0
+// `dynamic atexit destructor for 'fInspectModeMinZoomDistance''
+namespace f4m_142bcc1c0 {
+// src: PC_PDB_2019 0x142a83a50: fInspectModeMinZoomDistance. One definition, two functions: its dynamic initializer 0x142a83a50 and its atexit
+// destructor 0x142bcc1c0.
+SettingT<INISettingCollection> fInspectModeMinZoomDistance("fInspectModeMinZoomDistance:Interface", -42.5f);
+}   // namespace f4m_142bcc1c0
 
-    void PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue);
-};
+// @f4 0x142bcc1f0
+// `dynamic atexit destructor for 'fInspectModePCControlsZoomMultiplier''
+namespace f4m_142bcc200 {
+// src: PC_PDB_2019 0x142a83ac0: fInspectModePCControlsZoomMultiplier. One definition, two functions: its dynamic initializer 0x142a83ac0 and its atexit
+// destructor 0x142bcc200.
+SettingT<INISettingCollection> fInspectModePCControlsZoomMultiplier("fInspectModePCControlsZoomMultiplier:Interface", 3.0f);
+}   // namespace f4m_142bcc200
 
-// Takes over the passed handle as the target together with its value, then releases the passed handle.
-void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue)
-{
-    target.InventoryInterface_Handle_op_assign(newTarget);
-    value = newValue;
-    InventoryInterface_Handle_dtor(&newTarget);
-}
-}   // namespace f4m_140b31440
+// @f4 0x142bcc230
+// `dynamic atexit destructor for 'fInspectModeThumbstickAxisMin''
+namespace f4m_142bcc240 {
+// src: PC_PDB_2019 0x142a83b30: fInspectModeThumbstickAxisMin. One definition, two functions: its dynamic initializer 0x142a83b30 and its atexit
+// destructor 0x142bcc240.
+SettingT<INISettingCollection> fInspectModeThumbstickAxisMin("fInspectModeThumbstickAxisMin:Interface", 0.35f);
+}   // namespace f4m_142bcc240
 
-// @f4 0x140b321d0
-// Scaleform::GFx::Value::VisitElements   gfx_player.h:1082
-namespace f4m_140b321e0 {
-void Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
+// @f4 0x142bcc270
+// `dynamic atexit destructor for 'fInspectModeThumbstickToPanSpeed''
+namespace f4m_142bcc280 {
+// src: PC_PDB_2019 0x142a83ba0: fInspectModeThumbstickToPanSpeed. One definition, two functions: its dynamic initializer 0x142a83ba0 and its atexit
+// destructor 0x142bcc280.
+SettingT<INISettingCollection> fInspectModeThumbstickToPanSpeed("fInspectModeThumbstickToPanSpeed:Interface", 0.5f);
+}   // namespace f4m_142bcc280
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GFx_Value_VisitElements(char* p0, void* p1)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>(p0);
-    Value_ObjectInterface_VisitElements(v2, v1, p1, 0, 0xFFFFFFFF);
-}
-}   // namespace f4m_140b321e0
+// @f4 0x142bcc2b0
+// `dynamic atexit destructor for 'fInspectModeTriggerRepeatRate''
+namespace f4m_142bcc2c0 {
+// src: PC_PDB_2019 0x142a83c10: fInspectModeTriggerRepeatRate. One definition, two functions: its dynamic initializer 0x142a83c10 and its atexit
+// destructor 0x142bcc2c0.
+SettingT<INISettingCollection> fInspectModeTriggerRepeatRate("fInspectModeTriggerRepeatRate:Interface", 0.016666f);
+}   // namespace f4m_142bcc2c0
 
-// @f4 0x140b32200
-// Scaleform::GFx::Value::VisitElements   gfx_player.h:1078
-namespace f4m_140b32210 {
-void Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GFx_Value_VisitElements_2(char* p0, void* p1, uint32_t p2, uint32_t p3)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>(p0);
-    Value_ObjectInterface_VisitElements(v2, v1, p1, p2, p3);
-}
-}   // namespace f4m_140b32210
+// @f4 0x142bcc2f0
+// `dynamic atexit destructor for 'fInspectModeZoomDelta''
+namespace f4m_142bcc300 {
+// src: PC_PDB_2019 0x142a83c80: fInspectModeZoomDelta. One definition, two functions: its dynamic initializer 0x142a83c80 and its atexit
+// destructor 0x142bcc300.
+SettingT<INISettingCollection> fInspectModeZoomDelta("fInspectModeZoomDelta:Interface", 20.0f);
+}   // namespace f4m_142bcc300

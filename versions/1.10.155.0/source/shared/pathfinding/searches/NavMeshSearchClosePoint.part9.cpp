@@ -25,34 +25,6 @@ uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
 }
 }   // namespace f4m_140780b80
 
-// @f4 0x140780bb0
-// NavMeshSearchClosePoint::~NavMeshSearchClosePoint   navmeshsearchclosepoint.cpp:92
-namespace f4m_140780bc0 {
-uint64_t AStarSearch_dtor(uint64_t);
-class DispatchInterface140780bc0_2d {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142d00178[];
-
-uint64_t NavMeshSearchClosePoint_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d00178);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x168);
-    if (value2 == 0) {
-        return AStarSearch_dtor(arg1);
-    }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue3 != 0) {
-        return AStarSearch_dtor(arg1);
-    }
-    reinterpret_cast<DispatchInterface140780bc0_2d*>(value2)->Invoke(1);
-    return AStarSearch_dtor(arg1);
-}
-}   // namespace f4m_140780bc0
-
 // @f4 0x1407822c0
 // BSTBTreePolicy<unsigned __int64,AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> *,AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>:   bstbtree.h:531
 namespace f4m_1407822d0 {
@@ -323,90 +295,6 @@ extern "C" void NavmeshSearchClosePointFilters_dtor(Cls_1407836b0* self)
     BSTArray_dtor_3(reinterpret_cast<uint8_t*>(self) + 8);
 }
 }   // namespace f4m_1407836b0
-
-// @f4 0x140783740
-// NavmeshSearchTriangleFlagFilter::~NavmeshSearchTriangleFlagFilter
-namespace f4m_140783750 {
-// NavmeshSearchTriangleFlagFilter_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_140783750 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_140783750 {
-    void NavmeshSearchTriangleFlagFilter_dtor();
-
-    SmallArrayAllocator_140783750 allocator;  // 00
-    BSTArrayBase              base;       // 48
-};
-
-void SmallArray_140783750::NavmeshSearchTriangleFlagFilter_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_140783750
-
-// @f4 0x140783a70
-// NavMeshSearchClosePoint::`scalar deleting destructor'
-namespace f4m_140783a80 {
-extern "C" void* DAT_142d00178;
-extern "C" void AStarSearch_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct NavMeshSearchClosePoint_140783a80 {
-    void* vtable;
-    uint8_t unk08[0x160];
-    void* unk168;
-};
-
-extern "C" NavMeshSearchClosePoint_140783a80* NavMeshSearchClosePoint_scalar_deleting_destructor(NavMeshSearchClosePoint_140783a80* self, uint32_t flags)
-{
-    self->vtable = &DAT_142d00178;
-    uint32_t f = flags;
-    void* ref = self->unk168;
-    if (ref != nullptr) {
-        long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
-        if (_InterlockedDecrement(count) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(ref, 1);
-        }
-    }
-    AStarSearch_dtor(self);
-    if (f & 1) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140783a80
 
 // @f4 0x140783cd0
 // BSNavmeshFlagFilters::AddFlag   bsnavmeshflagfilters.h:57

@@ -1,4 +1,6 @@
+#include <d3d11.h>
 #include <dxgiformat.h>
+#include "scaleform/render/d3d1x/d3d1x_texture.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_resizeimage.h"
 
@@ -20,6 +22,13 @@ bool IsD3DFormatRescaleCompatible(DXGI_FORMAT aeDXGI_FORMAT, ImageFormat *apImag
     *apImageFormat = Image_R8G8B8A8;
     *apResizeImageType = ResizeRgbaToRgba;
     return true;
+}
+
+DepthStencilSurface::~DepthStencilSurface() {
+    if (pDepthStencilSurface)
+        pDepthStencilSurface->Release();
+    if (pDepthStencilSurfaceView)
+        pDepthStencilSurfaceView->Release();
 }
 
 }}}  // namespace Scaleform::Render::D3D1x

@@ -31,7 +31,6 @@
 "?MemoryManager_UpdateInitState@f4m_141c519a0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiStepPosKey_Copy_2@f4m_141c515b0@@YAXPEAUFourU32@1@PEBU21@@Z": "?Copy@NiStepPosKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiStepPosKey_RegisterLoader@f4m_142af2190@@YAIXZ": "?RegisterLoader@NiStepPosKey@@SAHXZ",
-"?NiStepPosKey_SaveToStream@f4m_141c51550@@YAXPEAXPEAUElement@1@I@Z": "?SaveToStream@NiStepPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?NiStepPosKey_vector_deleting_destructor@f4m_141c519a0@@YAPEAXPEAXE@Z": "??_ENiStepPosKey@@QEAAPEAXI@Z",
 "?NiStepPosKeyautoloaderresult@f4m_142af2190@@3IA": "?NiStepPosKeyautoloaderresult@@3HA",
 "?init_theNiStepPosKeyautoloader@f4m_142af2190@@YAXXZ": "`dynamic initializer for 'theNiStepPosKeyautoloader''",

@@ -2,15 +2,11 @@
 "2": {
 "??0BGSNativeTerminalForm@f4m_1400544c0@@QEAA@XZ": "??0BGSNativeTerminalForm@@QEAA@XZ",
 "??_7BGSNativeTerminalForm@f4m_1400544c0@@6B@": "??_7BGSNativeTerminalForm@@6B@",
-"?BGSNativeTerminalForm_CopyComponent@f4m_140054590@@YAX_K0@Z": "?CopyComponent@BGSNativeTerminalForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSNativeTerminalForm_InitComponent@f4m_140054510@@YAX_K0@Z": "?InitComponent@BGSNativeTerminalForm@@UEAAXPEAVTESForm@@@Z",
 "?DAT_142c4c400@f4m_1400544c0@@3P6AXPEAVBGSNativeTerminalForm@1@@ZEA": "??_7BGSNativeTerminalForm@@6B@+0x18",
 "?DAT_1436cb140@f4m_140054510@@3PAEA": "??_R0?AVTESForm@@@8",
-"?DAT_1436cdee8@f4m_140054590@@3PAEA": "??_R0?AVBaseFormComponent@@@8",
-"?DAT_1436ce380@f4m_140054590@@3PAEA": "??_R0?AVBGSNativeTerminalForm@@@8",
 "?DAT_1436ce3b0@f4m_140054510@@3PAEA": "??_R0?AVBGSTerminal@@@8",
 "?RTDynamicCast@f4m_140054510@@YA_K_KI00I@Z": "__RTDynamicCast",
-"?RTDynamicCast@f4m_140054590@@YA_K_KI00I@Z": "__RTDynamicCast",
 "?TESForm_AddCompileIndex@f4m_140054510@@YA_K_K0@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?TESForm_GetFile@f4m_140054510@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_140054510@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"

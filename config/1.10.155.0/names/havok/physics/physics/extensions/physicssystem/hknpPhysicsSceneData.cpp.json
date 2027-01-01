@@ -16,14 +16,11 @@
 "?getCinfo@hknpWorld@f4m_141f93990@@QEBAXAEAUhknpWorldCinfo@2@@Z": "?getCinfo@hknpWorld@@QEBAXAEAUhknpWorldCinfo@@@Z"
 },
 "5": {
-"?DAT_142ea99c8@f4m_141f93850@@3PAEA": "??_7hknpPhysicsSceneData@@6B@",
 "?hkString_strCmp@f4m_141f93af0@@YAH_KPEAX@Z": "?strCmp@hkString@@YAHPEBD0@Z",
-"?hknpPhysicsSceneData_ctor@f4m_141f93850@@YAPEAUObject@1@PEAU21@@Z": "??0hknpPhysicsSceneData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpPhysicsSceneData_getBodyCinfo@f4m_141f93c30@@YAPEAXPEAXH@Z": "?getBodyCinfo@hknpPhysicsSceneData@@QEBAPEBUhknpBodyCinfo@@UhknpBodyId@@@Z",
 "?hknpPhysicsSceneData_getBodySystem@f4m_141f93c30@@YAPEAUContainer_141f93c30@1@PEAXPEAH@Z": "?getBodySystem@hknpPhysicsSceneData@@QEBAPEBVhknpPhysicsSystemData@@AEAUhknpBodyId@@@Z",
 "?hknpPhysicsSceneData_getBodySystem@f4m_141f93e60@@YAPEAUSegment_141f93e60@1@PEAUSegmentList_141f93e60@1@PEAH@Z": "?getBodySystem@hknpPhysicsSceneData@@QEBAPEBVhknpPhysicsSystemData@@AEAUhknpBodyId@@@Z",
 "?hknpPhysicsSceneData_getSystemByName@f4m_141f93af0@@YAPEAUItem_141f93af0@1@PEAUContainer_141f93af0@1@PEAX@Z": "?getSystemByName@hknpPhysicsSceneData@@QEAAPEAVhknpPhysicsSystemData@@PEBD@Z",
-"?target_141f94220@f4m_141f94220@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpPhysicsSceneData@@UEAAPEAXI@Z",
 "?tryRemoveShape@hknpPhysicsSceneData@f4m_141f93c90@@QEAAXPEBVhknpShape@2@@Z": "?tryRemoveShape@hknpPhysicsSceneData@@QEAAXPEBVhknpShape@@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpPhysicsSceneData_dtor": "??1hknpPhysicsSceneData@@UEAA@XZ"

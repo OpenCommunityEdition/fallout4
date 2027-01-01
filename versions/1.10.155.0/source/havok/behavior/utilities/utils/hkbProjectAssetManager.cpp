@@ -1,9 +1,13 @@
 #include "havok/behavior/utilities/utils/hkbprojectassetmanager.h"
 #include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/behavior/utilities/utils/hkbbehaviorlinkingutils.h"
+
+hkbProjectAssetManager::CharacterInfo::CharacterInfo() : m_projectName(0) {}
 
 void hkbProjectAssetManager::linkBehavior(const char *apString, hkbWorld *apHkbWorld) {
     hkbBehaviorGraph *pFindBehavior = findBehavior(apString);

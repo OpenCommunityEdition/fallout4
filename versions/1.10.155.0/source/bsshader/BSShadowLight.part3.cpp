@@ -557,35 +557,6 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
 }
 }   // namespace f4m_1428c9800
 
-// @f4 0x1428c9a80
-// BSShadowLight::SetGodrayEmitter   bsshadowlight.cpp:296
-namespace f4m_1428c9a90 {
-struct Obj {
-    char m_pad_0x0[0x1dc];
-    unsigned char m_value;
-};
-
-void BSShadowLight_SetGodrayEmitter(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428c9a90
-
-// @f4 0x1428c9a90
-// BSShadowLight::QIsGodrayEmitter   bsshadowlight.cpp:301
-namespace f4m_1428c9aa0 {
-uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
-{
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1dc);
-}
-}   // namespace f4m_1428c9aa0
-
-// @f4 0x1428c9aa0
-// BSShadowLight::SetGodrayIntensity   bsshadowlight.cpp:306
-namespace f4m_1428c9ab0 {
-void BSShadowLight_SetGodrayIntensity(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = value;
-}
-}   // namespace f4m_1428c9ab0
-
 // @f4 0x1428c9cf0
 // BSShadowLight::`scalar deleting destructor'
 namespace f4m_1428c9d00 {

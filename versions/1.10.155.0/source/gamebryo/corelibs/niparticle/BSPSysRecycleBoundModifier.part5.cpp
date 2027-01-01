@@ -8,37 +8,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141c7eed0
-// BSPSysRecycleBoundModifier::~BSPSysRecycleBoundModifier   bspsysrecycleboundmodifier.cpp:29
-namespace f4m_141c7eee0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	NiRefObject* p48;
-};
-extern void* DAT_142e2cf18[];
-void NiPSysModifier_dtor(Object* apThis);
-
-void BSPSysRecycleBoundModifier_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e2cf18;
-	if (NiRefObject* p48 = apThis->p48)
-	{
-		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
-			p48->DeleteThis();
-	}
-	NiPSysModifier_dtor(apThis);
-}
-}   // namespace f4m_141c7eee0
-
 // @f4 0x141c7f440
 // BSPSysRecycleBoundModifier::ProcessClone   bspsysrecycleboundmodifier.cpp:102
 namespace f4m_141c7f450 {
@@ -190,48 +159,6 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
     static_cast<BSPSysRecycleBoundModifier*>(clone)->m_spBoundObject = static_cast<NiAVObject*>(boundClone);
 }
 }   // namespace f4m_141c7f450
-
-// @f4 0x141c7f560
-// BSPSysRecycleBoundModifier::`scalar deleting destructor'
-namespace f4m_141c7f570 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	NiRefObject* p48;
-};
-extern void* DAT_142e2cf18[];
-void NiPSysModifier_dtor(Object* apThis);
-
-Object* BSPSysRecycleBoundModifier_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142e2cf18;
-	if (NiRefObject* p48 = apThis->p48)
-	{
-		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
-			p48->DeleteThis();
-	}
-	NiPSysModifier_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_141c7f570
 
 // @f4 0x142af3f50
 // `dynamic initializer for 'BSPSysRecycleBoundModifier::ModifierTagS''   bspsysrecycleboundmodifier.cpp:16

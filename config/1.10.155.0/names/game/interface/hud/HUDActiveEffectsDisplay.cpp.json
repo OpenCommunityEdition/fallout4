@@ -75,7 +75,6 @@
 "?GFx_MemberValueSet_dtor@f4m_140a08670@@YAXPEAUScaleformArrayData@1@@Z": "??1MemberValueSet@GFx@Scaleform@@QEAA@XZ",
 "?GetIconArray@PlayerActiveEffectIcons@f4m_140a06fb0@@QEBAXAEAV?$BSScrapArray@UActiveEffectIcon@f4m_140a06fb0@@@2@@Z": "?GetIconArray@PlayerActiveEffectIcons@@QEBAXAEAV?$BSScrapArray@UActiveEffectIcon@@@@@Z",
 "?GetPowerArmorShouldBeVisible@PowerArmorGeometry@f4m_140a06fb0@@QEBA_NXZ": "?GetPowerArmorShouldBeVisible@PowerArmorGeometry@@QEBA_NXZ",
-"?HUDActiveEffectsDisplay_SetColor@f4m_140a07190@@YAXXZ": "?SetColor@HUDActiveEffectsDisplay@@EEAAXXZ",
 "?HUDActiveEffectsDisplay_dtor@f4m_140a08a00@@YAXPEAXH@Z": "??1HUDActiveEffectsDisplay@@UEAA@XZ",
 "?HUDActiveEffectsDisplay_scalar_deleting_destructor@f4m_140a08a00@@YAPEAXPEAXH@Z": "??_EHUDActiveEffectsDisplay@@UEAAPEAXI@Z",
 "?HasIcons@PlayerActiveEffectIcons@f4m_140a06fb0@@QEBA_NXZ": "?HasIcons@PlayerActiveEffectIcons@@QEBA_NXZ",

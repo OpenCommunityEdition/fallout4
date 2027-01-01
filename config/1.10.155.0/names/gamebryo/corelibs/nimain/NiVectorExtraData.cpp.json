@@ -30,11 +30,8 @@
 "NiVectorExtraData_ctor": "??0NiVectorExtraData@@QEAA@PEBM@Z"
 },
 "3": {
-"?DAT_142e1b298@f4m_141bd81a0@@3PAPEAXA": "??_7NiVectorExtraData@@6B@",
 "?NiExtraData_LoadBinary@f4m_141bd7ee0@@YAXPEAUObject_141bd7ee0@1@PEAVNiStream@1@@Z": "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
-"?NiExtraData_ctor@f4m_141bd81a0@@YAXXZ": "??0NiExtraData@@QEAA@XZ",
 "?NiVectorExtraData_LoadBinary@Object_141bd7ee0@f4m_141bd7ee0@@QEAAXPEAVNiStream@2@@Z": "?LoadBinary@NiVectorExtraData@@UEAAXAEAVNiStream@@@Z",
-"?NiVectorExtraData_ctor_2@f4m_141bd81a0@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0NiVectorExtraData@@QEAA@VNiPoint3@@@Z",
 "DAT_142e1b298": "??_7NiVectorExtraData@@6B@",
 "NiExtraData_ctor": "??0NiExtraData@@QEAA@XZ",
 "NiVectorExtraData_ctor": "??0NiVectorExtraData@@QEAA@PEBM@Z"

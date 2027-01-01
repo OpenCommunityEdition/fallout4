@@ -12,6 +12,11 @@ hkRootLevelContainer::NamedVariant::NamedVariant(const char *apString, void *apB
     m_className = m_variant.getClass() ? m_variant.getClass()->getName() : 0;
 }
 
+hkRootLevelContainer::NamedVariant::NamedVariant(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_name(aFinishLoadedObjectFlag),
+                                                 m_className(aFinishLoadedObjectFlag), m_variant(aFinishLoadedObjectFlag) {}
+
+hkRootLevelContainer::hkRootLevelContainer(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_namedVariants(aFinishLoadedObjectFlag) {}
+
 namespace {
 
 bool hasRootLevelContainer(hkVariant aVariant) {

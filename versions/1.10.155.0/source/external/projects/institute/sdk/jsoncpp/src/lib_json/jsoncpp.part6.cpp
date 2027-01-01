@@ -145,29 +145,6 @@ bool Value::operator<(const Value& other) const {
 }
 }   // namespace f4m_14148c380
 
-// @f4 0x14148c540
-// Json::Value::operator<=   jsoncpp.cpp:2933
-namespace f4m_14148c550 {
-uint8_t Json_Value_op_less(void*, void*);
-
-bool Json_Value_op_at_most(void* object, void* object2)
-{
-    return Json_Value_op_less(object2, object) == 0;
-}
-}   // namespace f4m_14148c550
-
-// @f4 0x14148c570
-// Json::Value::operator>=   jsoncpp.cpp:2935
-namespace f4m_14148c580 {
-unsigned char Json_Value_op_less();
-
-bool Json_Value_op_at_least()
-{
-    unsigned char result = Json_Value_op_less();
-    return result == 0;
-}
-}   // namespace f4m_14148c580
-
 // @f4 0x14148c6c4
 // ??_E?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$4PPPPPPPM@A@EAAPEAXI@Z
 namespace f4m_14148c6d4 {

@@ -7,6 +7,7 @@ class __declspec(dllexport) BSCombinedTriShape;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSEffectShaderData;
+class __declspec(dllexport) BSShader;
 class __declspec(dllexport) BSLightingShaderMaterialDismemberment;
 class __declspec(dllexport) BSLightingShaderMaterialParallaxOcc;
 namespace BSDismember { class __declspec(dllexport) BSShaderDismembermentExtraData; }
@@ -30,6 +31,7 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsleafanimnode.h"
+#include "bsshader/bsshader.h"
 #include "bsshader/bsshaderdismembermentdata.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshadertechniqueidmap.h"

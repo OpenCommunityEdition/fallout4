@@ -8,6 +8,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSAnimNote::~BSAnimNote() {
 }
@@ -22,6 +23,12 @@ void BSAnimNote::CopyMembers(BSAnimNote *pDest, NiCloningProcess &arCloneData) {
     pDest->fTime = fTime;
 }
 
+void BSAnimNote::LoadBinary(NiStream &arStream) {
+    NiObject::LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, eType);
+    NiStreamLoadBinary(arStream, fTime);
+}
+
 void BSAnimNote::LinkObject(NiStream &arStream) {
     NiObject::LinkObject(arStream);
 }
@@ -29,6 +36,12 @@ void BSAnimNote::LinkObject(NiStream &arStream) {
 bool BSAnimNote::RegisterStreamables(NiStream &arStream) {
     bool bResult = NiObject::RegisterStreamables(arStream);
     return bResult != false;
+}
+
+void BSAnimNote::SaveBinary(NiStream &arStream) {
+    NiObject::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, eType);
+    NiStreamSaveBinary(arStream, fTime);
 }
 
 bool BSAnimNote::IsEqual(NiObject *apObject) {
@@ -85,6 +98,13 @@ void BSAnimNotes::LinkObject(NiStream &arStream) {
         NoteA[i] = static_cast<BSAnimNote *>(arStream.GetObjectFromLinkID());
         NoteA[i]->IncRefCount();
     }
+}
+
+void BSAnimNotes::SaveBinary(NiStream &arStream) {
+    NiObject::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, usNumNotes);
+    for (unsigned int i = 0; i < usNumNotes; ++i)
+        arStream.SaveLinkID(NoteA[i]);
 }
 
 bool BSAnimNotes::IsEqual(NiObject *apObject) {

@@ -4,6 +4,7 @@ class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hkMatrix3f;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hkmatrix3util.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"

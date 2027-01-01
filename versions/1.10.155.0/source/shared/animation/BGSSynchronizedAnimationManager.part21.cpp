@@ -1359,25 +1359,6 @@ int BGSSynchronizedAnimationManager_ProcessEvent(SynchronizedAnimationManager* m
 }
 }   // namespace f4m_1408128a0
 
-// @f4 0x140812900
-// BGSSynchronizedAnimationManager::ProcessEvent   bgssynchronizedanimationmanager.cpp:2631
-namespace f4m_140812910 {
-// BGSSynchronizedAnimationManager_ProcessEvent_2: 20 bytes.
-// Adjustor forwarder on BGSSynchronizedAnimationManager (src: RTTI): the
-// incoming pointer addresses a subobject 8 bytes into the object, so it is
-// stepped back to the object start before the call. Always returns 0.
-
-struct BGSSynchronizedAnimationManager;
-
-void BGSSynchronizedAnimationManager_ClearAllSyncAnimData(BGSSynchronizedAnimationManager* object);
-
-int BGSSynchronizedAnimationManager_ProcessEvent_2(BGSSynchronizedAnimationManager* object)
-{
-    BGSSynchronizedAnimationManager_ClearAllSyncAnimData(reinterpret_cast<BGSSynchronizedAnimationManager*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
-}
-}   // namespace f4m_140812910
-
 // @f4 0x140812990
 // SynchronizedAnimationSingleton::KillSDM   bgssynchronizedanimationmanager.cpp:2658
 namespace f4m_1408129a0 {
@@ -1404,15 +1385,6 @@ void SynchronizedAnimationSingleton_KillSDM()
     }
 }
 }   // namespace f4m_1408129a0
-
-// @f4 0x1408129d0
-// SynchronizedAnimationSingleton::SynchronizedAnimationCallbackImpl   bgssynchronizedanimationmanager.cpp:2667
-namespace f4m_1408129e0 {
-// Does nothing (an empty override or callback).
-void SynchronizedAnimationSingleton_SynchronizedAnimationCallbackImpl()
-{
-}
-}   // namespace f4m_1408129e0
 
 // @f4 0x140812c30
 // <lambda_8caff1fb56577dba281c95d2caef1189>::operator()   bgssynchronizedanimationmanager.cpp:189

@@ -273,7 +273,6 @@
 "?BSTArrayBase_dtor@f4m_1406c7010@@YAXPEAUBSTArrayBase_1406c7010@1@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSUntypedPointerHandle_hNull@f4m_1406c42d0@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
 "?ContainerCanHoldType@TESContainer@f4m_1406c6ed0@@SA_NW4ENUM_FORM_ID@2@@Z": "?ContainerCanHoldType@TESContainer@@SA_NW4ENUM_FORM_ID@@@Z",
-"?CopyObjectReference@f4m_1406c4020@@YAXPEBXPEAPEAVCopiedReferencedObject@1@@Z": "?GetPathingRequest@BGSProcedureActivateExecState@@QEAAXAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?DAT_142c49808@f4m_1406c3d80@@3PAPEAXA": "??_7IProcedureTreeExecState@@6B@",
 "?DAT_142c49808@f4m_1406c7ad0@@3DA": "??_7IProcedureTreeExecState@@6B@",
 "?DAT_142c49c98@f4m_142a585b0@@3PAEA": "??_7?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@6B@",

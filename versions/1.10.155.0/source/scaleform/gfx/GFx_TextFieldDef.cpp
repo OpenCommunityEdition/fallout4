@@ -1,11 +1,15 @@
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/gfx/gfx_textfielddef.local.h"
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/text/text_styledtext.h"
 
 namespace Scaleform { namespace GFx {
 
 TextFieldDef::~TextFieldDef() {}
+
+TextKeyMap::TextKeyMap() : State(State::State_TextKeyMap) {}
 
 }}  // namespace Scaleform::GFx
 

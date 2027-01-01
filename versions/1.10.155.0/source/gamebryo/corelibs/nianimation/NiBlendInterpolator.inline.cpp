@@ -22,6 +22,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void NiBinaryStreamLoad<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> *, unsigned int);
 template void NiBinaryStreamSave<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> const *, unsigned int);
 template void NiStreamLoadBinary<char>(NiStream &, char &);
@@ -29,6 +37,7 @@ template void NiStreamLoadBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(N
 template void NiStreamSaveBinary<char>(NiStream &, char const &);
 template void NiStreamSaveBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(NiStream &, NiTFlags<unsigned char, NiBlendInterpolator> const &);
 template NiTFlags<unsigned char, NiBlendInterpolator>::NiTFlags(unsigned char const &);
+template struct EmitConversion<NiTFlags<unsigned char, NiBlendInterpolator>, unsigned char>;
 template struct Emit<float (*)(), &std::numeric_limits<float>::lowest>;
 template struct Emit<float (*)(), &std::numeric_limits<float>::max>;
 

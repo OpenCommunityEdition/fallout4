@@ -138,30 +138,6 @@ BSShadowDirectionalLight::~BSShadowDirectionalLight() throw()
 }
 }   // namespace f4m_1428ca600
 
-// @f4 0x1428ca780
-// BSShadowDirectionalLight::ResetShadowMapScale   bsshadowdirectionallight.cpp:1018
-namespace f4m_1428ca790 {
-struct Entry_1428ca790 {
-    char pad00[0xc8];
-    float value;  // C8
-    char padcc[0x24];
-};
-struct Object_1428ca790 {
-    char pad00[0x190];
-    uint32_t count;            // 190
-    char pad194[4];
-    Entry_1428ca790* entries;  // 198
-};
-
-// Resets the value of every entry to 0.01.
-void BSShadowDirectionalLight_ResetShadowMapScale(Object_1428ca790* object)
-{
-    for (uint32_t i = 0; i < object->count; ++i) {
-        object->entries[i].value = 0.01f;
-    }
-}
-}   // namespace f4m_1428ca790
-
 // @f4 0x1428cd180
 // BSShadowDirectionalLight::operator delete   bsshadowdirectionallight.h:32
 namespace f4m_1428cd190 {

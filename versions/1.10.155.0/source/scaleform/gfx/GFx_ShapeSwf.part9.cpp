@@ -115,32 +115,6 @@ uint8_t* GFx_ConstShapeWithStyles_ctor(uint8_t* a0, uint8_t* a1)
 }
 }   // namespace f4m_142318bc0
 
-// @f4 0x142319240
-// Scaleform::GFx::ShapeDataBase::ShapeDataBase   gfx_shapeswf.cpp:1215
-namespace f4m_142319250 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	char pad0c[0x4];
-	void** pVtable10;
-	volatile unsigned char u18;
-};
-extern void* DAT_142d274a0[];
-extern void* DAT_142eba650[];
-extern void* emptyShp[];
-
-Object* GFx_ShapeDataBase_ctor(Object* apThis)
-{
-	apThis->u18 = 0;
-	apThis->pVtable = DAT_142d274a0;
-	apThis->u8 = 1;
-	apThis->pVtable = DAT_142eba650;
-	apThis->pVtable10 = emptyShp;
-	return apThis;
-}
-}   // namespace f4m_142319250
-
 // @f4 0x1423192b0
 // Scaleform::GFx::SwfShapeCharacterDef::SwfShapeCharacterDef   gfx_shapeswf.cpp:1517
 namespace f4m_1423192c0 {
@@ -677,13 +651,6 @@ uint64_t GFx_ConstShapeWithStyles_Clone(uint64_t arg1)
 }
 }   // namespace f4m_14231a190
 
-// @f4 0x14231a330
-// Scaleform::GFx::ShapeDataBase::ComputeGeometryHash   gfx_shapeswf.cpp:1287
-namespace f4m_14231a340 {
-// Returns zero.
-int GFx_ShapeDataBase_ComputeGeometryHash() { return 0; }
-}   // namespace f4m_14231a340
-
 // @f4 0x14231a360
 // Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles   gfx_shapeswf.cpp:302
 namespace f4m_14231a370 {
@@ -814,16 +781,6 @@ int GFx_ShapeSwfReader_GetStrokeStyleCount(const Record_14231a9d0* record)
     return record->unk30;
 }
 }   // namespace f4m_14231a9d0
-
-// @f4 0x14231aa70
-// Scaleform::GFx::ShapeDataBase::IsEqualGeometry   gfx_shapeswf.cpp:1292
-namespace f4m_14231aa80 {
-// Always false (a trivial override).
-bool GFx_ShapeDataBase_IsEqualGeometry()
-{
-    return false;
-}
-}   // namespace f4m_14231aa80
 
 // @f4 0x14231ab30
 // Scaleform::GFx::ConstShapeNoStyles::Read   gfx_shapeswf.cpp:1348

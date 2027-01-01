@@ -12,66 +12,6 @@
 #include "NiObject.h"
 #include <atomic>
 
-// @f4 0x14131c300
-// GameScript::ObjectBindPolicy::StartSaveLoad   bgsgamescriptobjectbindpolicy.cpp:692
-namespace f4m_14131c310 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_14131c310 {
-    uint8_t unk00[0x50];
-    BSSpinLock lock;
-    uint8_t flag58;
-    uint8_t flag59;
-};
-
-void GameScript_ObjectBindPolicy_StartSaveLoad(Obj_14131c310* self) {
-    LockGuard guard(&self->lock);
-    self->flag58 = 0;
-    self->flag59 = 1;
-}
-}   // namespace f4m_14131c310
-
-// @f4 0x14131c360
-// GameScript::ObjectBindPolicy::EndSaveLoad   bgsgamescriptobjectbindpolicy.cpp:703
-namespace f4m_14131c370 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_14131c370 {
-    uint8_t unk00[0x50];
-    BSSpinLock lock;
-    uint8_t flag58;
-    uint8_t flag59;
-};
-
-extern "C" void GameScript_ObjectBindPolicy_ResolveScriptProperties(Obj_14131c370* self);
-
-void GameScript_ObjectBindPolicy_EndSaveLoad(Obj_14131c370* self) {
-    LockGuard guard(&self->lock);
-    self->flag59 = 0;
-    GameScript_ObjectBindPolicy_ResolveScriptProperties(self);
-}
-}   // namespace f4m_14131c370
-
 // @f4 0x14131c3c0
 // GameScript::ObjectBindPolicy::ResetAllScripts   bgsgamescriptobjectbindpolicy.cpp:711
 namespace f4m_14131c3d0 {
@@ -812,34 +752,6 @@ void GameScript_ObjectBindPolicy_ReadExtraInfo(ObjectBindPolicy *aThis, unsigned
 }
 }   // namespace f4m_14131d100
 
-// @f4 0x14131d370
-// GameScript::ObjectBindPolicy::IsIgnoringClear   bgsgamescriptobjectbindpolicy.cpp:1030
-namespace f4m_14131d380 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_14131d380 {
-    uint8_t unk00[0x50];
-    BSSpinLock lock;
-    uint8_t flag58;
-    bool flag59;
-};
-
-bool GameScript_ObjectBindPolicy_IsIgnoringClear(Obj_14131d380* self) {
-    LockGuard guard(&self->lock);
-    return self->flag59;
-}
-}   // namespace f4m_14131d380
-
 // @f4 0x14131d3d0
 // GameScript::ObjectBindPolicy::ResolveProperties   bgsgamescriptobjectbindpolicy.cpp:1190
 namespace f4m_14131d3e0 {
@@ -1116,26 +1028,6 @@ void ObjectLoader::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context,
     }
 }
 }   // namespace f4m_14131e460
-
-// @f4 0x14131f0f0
-// GameScript::ObjectBindPolicy::ReadFragment   bgsgamescriptobjectbindpolicy.cpp:1572
-namespace f4m_14131f100 {
-void BSScript_ObjectBindPolicy_ReadString(char*, char*);
-extern __declspec(thread) uint32_t etMemContextS;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_ObjectBindPolicy_ReadFragment(char* arg0, char* arg1, char* arg2)
-{
-    uint64_t out1;
-    uint32_t value1 = etMemContextS;
-    etMemContextS = 0x16;
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*, uint32_t, uint64_t*)>(arg0))[4](arg0, 1, &out1);
-    BSScript_ObjectBindPolicy_ReadString(arg0, arg1);
-    BSScript_ObjectBindPolicy_ReadString(arg0, arg2);
-    etMemContextS = value1;
-}
-}   // namespace f4m_14131f100
 
 // @f4 0x14131f180
 // GameScript::ObjectBindPolicy::ResolveQueuedObjectFunctor::operator()   bgsgamescriptobjectbindpolicy.cpp:1585
@@ -3527,25 +3419,6 @@ uint32_t BSTSetBase_SetForEachShimFunctor_op_call(char* p0, char* p1)
 }
 }   // namespace f4m_1413242a0
 
-// @f4 0x1413242d0
-// GameScript::`anonymous namespace'::RemoveDiskLoadedAliasFunctor::operator()   bgsgamescriptobjectbindpolicy.cpp:523
-namespace f4m_1413242e0 {
-void BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_RemoveDiskLoadedAliasFunctor_op_call(char* arg0, char* arg1)
-{
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value2 = *reinterpret_cast<char**>(value1);
-        char* result3 = (*reinterpret_cast<char* (***)(char*, uint32_t, char*)>(value1))[7](value1, 0xA0, arg1);
-        char* value4 = *reinterpret_cast<char**>(arg0);
-        BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(value4, result3);
-    }
-    return 1;
-}
-}   // namespace f4m_1413242e0
-
 // @f4 0x141324510
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_01a9aeccdae85e62e74f9dfdf482b3ee> >::`scalar deleting destructor'
 namespace f4m_141324520 {
@@ -4288,18 +4161,6 @@ template class BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, Que
     BSTScatterTableDefaultHashPolicy<unsigned __int64>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, QueuedObjectArray, BSTScatterTableDefaultKVStorage> >, 8> >;
 }   // namespace f4m_1413258b0
-
-// @f4 0x141325ce0
-// BSScript::TypeTraits<BSTSmartPointer<BSScript::Struct,BSTSmartPointerIntrusiveRefCount> >::QTypeInfo   bsscripttypetraitsstruct.inl:113
-namespace f4m_141325cf0 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSScript_TypeTraits_QTypeInfo(char* p0)
-{
-    *reinterpret_cast<char**>(p0) = 0;
-    *reinterpret_cast<uint32_t*>(p0) = 0x7;
-    return p0;
-}
-}   // namespace f4m_141325cf0
 
 // @f4 0x142bf7460
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

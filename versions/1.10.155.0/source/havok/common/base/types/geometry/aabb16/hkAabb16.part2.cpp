@@ -69,35 +69,3 @@ void hkAabb16::setExtentsOfCenters(const hkAabb16* aabbsIn, int numAabbsIn)
     _mm_store_sd(reinterpret_cast<double*>(m_max), _mm_castsi128_pd(ma));
 }
 }   // namespace f4m_141915f50
-
-// @f4 0x141915fa0
-// hkIntVector::setPermutation<9011>   hksseintvector.inl:976
-namespace f4m_141915fb0 {
-void hkIntVector_setPermutation(__m128i* dest, const __m128i* src)
-{
-    __m128i value = _mm_shuffle_epi32(*src, 0xfe);
-    _mm_store_si128(dest, value);
-}
-}   // namespace f4m_141915fb0
-
-// @f4 0x141915fb0
-// hkIntVector::setShiftRight16<1>   hksseintvector.inl:812
-namespace f4m_141915fc0 {
-void hkIntVector_setShiftRight16(__m128i* dest, const __m128i* src)
-{
-    __m128i value = _mm_load_si128(src);
-    value = _mm_srli_epi16(value, 1);
-    _mm_store_si128(dest, value);
-}
-}   // namespace f4m_141915fc0
-
-// @f4 0x141915fc0
-// hkIntVector::setAddSaturateU16   hksseintvector.inl:733
-namespace f4m_141915fd0 {
-void hkIntVector_setAddSaturateU16(uint16_t* dest, const uint16_t* a, const uint16_t* b)
-{
-    __m128i va = _mm_load_si128((const __m128i*)a);
-    __m128i vb = _mm_load_si128((const __m128i*)b);
-    _mm_store_si128((__m128i*)dest, _mm_adds_epu16(va, vb));
-}
-}   // namespace f4m_141915fd0

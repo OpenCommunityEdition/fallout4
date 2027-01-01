@@ -12,32 +12,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cff900
-// BSCombinedTriShape::TextureArrayDescription::Initialize   bscombinedtrishape.cpp:57
-namespace f4m_141cff910 {
-struct CountTable {
-    void BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count);
-    void BSStaticArray_SetSize();
-
-    uint32_t* counts;
-    uint64_t unk08;
-    uint64_t total;
-    uint64_t pending;
-    bool dirty;
-};
-
-// Resets the table and zeroes the first count entries.
-void CountTable::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count) {
-    BSStaticArray_SetSize();
-    for (uint32_t i = 0; i < count; ++i) {
-        counts[i] = 0;
-    }
-    total = 0;
-    pending = 0;
-    dirty = false;
-}
-}   // namespace f4m_141cff910
-
 // @f4 0x141cff950
 // BSCombinedTriShape::TextureArrayInfo::Initialize   bscombinedtrishape.cpp:70
 namespace f4m_141cff960 {
@@ -284,49 +258,6 @@ void BSCombinedTriShape::CopyMembers(BSCombinedTriShape* pkDest, NiCloningProces
         pkDest->pTextureFileNames[i] = pTextureFileNames[i];
 }
 }   // namespace f4m_141cffb40
-
-// @f4 0x141cffd10
-// BSCombinedTriShape::LoadBinary   bscombinedtrishape.cpp:217
-namespace f4m_141cffd20 {
-class BSCombinedTriShape;
-
-void BSCombinedTriShape_LoadBinary(BSCombinedTriShape*)
-{
-}
-}   // namespace f4m_141cffd20
-
-// @f4 0x141cffd80
-// BSCombinedTriShape::RegisterStreamables   bscombinedtrishape.cpp:231
-namespace f4m_141cffd90 {
-void BSTriShape_RegisterStreamables();
-
-void BSCombinedTriShape_RegisterStreamables(void)
-{
-    BSTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cffd90
-
-// @f4 0x141cffd90
-// BSCombinedTriShape::SaveBinary   bscombinedtrishape.cpp:236
-namespace f4m_141cffda0 {
-class BSCombinedTriShape;
-
-void BSCombinedTriShape_SaveBinary(BSCombinedTriShape*)
-{
-}
-}   // namespace f4m_141cffda0
-
-// @f4 0x141cffda0
-// BSCombinedTriShape::IsEqual   bscombinedtrishape.cpp:242
-namespace f4m_141cffdb0 {
-class BSCombinedTriShape;
-
-bool BSCombinedTriShape_IsEqual(const BSCombinedTriShape*)
-{
-    return false;
-}
-}   // namespace f4m_141cffdb0
 
 // @f4 0x141cffdb0
 // BSCombinedTriShape::CreateObject   bscombinedtrishape.cpp:214
@@ -649,31 +580,6 @@ void FUN_141d00810_Owner::BSCombinedTriShape_SetSubGeomLocalTransform(const FUN_
     entries[index].block = block;
 }
 }   // namespace f4m_141d00810
-
-// @f4 0x141d00ce0
-// BSCombinedTriShape::SetupCombinedData   bscombinedtrishape.cpp:378
-namespace f4m_141d00cf0 {
-extern "C" {
-void BSCombinedTriShape_UpdateCPUWorldBuffer(void* self);
-void BSGraphics_Renderer_WriteToStructuredBuffer(void* a, void* b, void* c, int d, int e);
-}
-
-extern char BSGraphics_gRenderer[];
-
-struct Target {
-    char pad0[0x1d8];
-    void* field1;   // +0x1d8
-    void* field2;   // +0x1e0
-    char pad1[0x10];
-    int field3;     // +0x1f8
-};
-
-// BSCombinedTriShape_SetupCombinedData
-void BSCombinedTriShape_SetupCombinedData(Target* self) {
-    BSCombinedTriShape_UpdateCPUWorldBuffer(self);
-    BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics_gRenderer, self->field2, self->field1, 100, self->field3);
-}
-}   // namespace f4m_141d00cf0
 
 // @f4 0x141d00d30
 // BSCombinedTriShape::UpdateWorldBound   bscombinedtrishape.cpp:389

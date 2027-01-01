@@ -1,6 +1,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -27,6 +28,17 @@ bool BSSkin::BoneData::RegisterStreamables(NiStream &arStream) {
 bool BSSkin::BoneData::IsEqual(NiObject *apObject) {
     return NiObject::IsEqual(apObject);
 }
+
+namespace BSSkin {
+
+void Instance::AllocBoneData() {
+    if (!spBoneData) {
+        BoneData *pBoneData = new BoneData(BoneTransA.QSize());
+        spBoneData = pBoneData;
+    }
+}
+
+}  // namespace BSSkin
 
 NiObject *BSSkin::Instance::CreateClone(NiCloningProcess &arProcess) {
     if (NeedClone(arProcess))

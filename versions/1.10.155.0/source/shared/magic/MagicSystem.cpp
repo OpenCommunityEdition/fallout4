@@ -27,10 +27,35 @@ namespace FixedStrings { extern BSFixedString strLeftMagicNode; }
 namespace { extern const char *pCastingSourceNames[4]; }
 namespace { extern const char *pWardStateNames[3]; }
 extern SettingT<GameSettingCollection> fMagicCasterTargetUpdateInterval;
+namespace { extern SettingT<GameSettingCollection> *pSchoolNames[5]; }
+namespace { extern SettingT<GameSettingCollection> *pSpellTypeNames[14]; }
+namespace { extern SettingT<GameSettingCollection> *pCastingTypeNames[3]; }
+namespace { extern SettingT<GameSettingCollection> *pDeliveryNames[5]; }
+namespace { extern SettingT<GameSettingCollection> *pProjectileTypeNames[4]; }
 
 SettingT<GameSettingCollection> fMagicDefaultCEBarterFactor("fMagicDefaultCEBarterFactor", 1.0f);
 
 namespace MagicSystem {
+
+const char *GetMagicSchoolName(School aeIndex) {
+    return pSchoolNames[aeIndex]->String();
+}
+
+const char *GetMagicTypeName(SpellType aeIndex) {
+    return pSpellTypeNames[aeIndex]->String();
+}
+
+const char *GetCastingName(CastingType aeIndex) {
+    return pCastingTypeNames[aeIndex]->String();
+}
+
+const char *GetMagicDeliveryName(Delivery aeIndex) {
+    return pDeliveryNames[aeIndex]->String();
+}
+
+const char *GetMagicProjectileTypeName(ProjectileType aeIndex) {
+    return pProjectileTypeNames[aeIndex]->String();
+}
 
 void SetShowMagicStats(bool abShow) {
     bShowMagicStats = abShow;
@@ -50,6 +75,10 @@ const char *GetWardStateName(WardState aeState) {
     if (aeState < WS_COUNT)
         return pWardStateNames[aeState];
     return "unknown";
+}
+
+const ActorValueInfo *MagicSchoolToSkill(School aeSchool) {
+    return 0;
 }
 
 School MagicSkillToSchool(const ActorValueInfo *apSkill) {
@@ -85,6 +114,10 @@ void GetProjectileDistance(ProjectileType aeProjectileType, float &afOptimalDist
         afMaximumDistance = fMagicBallMaximumDistance.Float();
         break;
     }
+}
+
+bool ShouldEffectFlare(FlareType aeFlareType) {
+    return false;
 }
 
 FlareType CheckEffectFlares(const EffectSetting *apEffectSetting) {

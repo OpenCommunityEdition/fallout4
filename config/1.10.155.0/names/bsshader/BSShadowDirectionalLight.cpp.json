@@ -84,7 +84,6 @@
 "??1BSShadowLight@f4m_1428ca600@@UEAA@XZ": "??1BSShadowLight@@UEAA@XZ",
 "??_7BSShadowDirectionalLight@f4m_1428ca600@@6B@": "??_7BSShadowDirectionalLight@@6B@",
 "?BSCullingProcess_SetRecurseToGeometry@f4m_1428cd270@@YAXPEAUObj@1@E@Z": "?SetRecurseToGeometry@BSCullingProcess@@QEAAX_N@Z",
-"?BSShadowDirectionalLight_ResetShadowMapScale@f4m_1428ca790@@YAXPEAUObject_1428ca790@1@@Z": "?ResetShadowMapScale@BSShadowDirectionalLight@@UEAAXXZ",
 "?BSShadowDirectionalLight_dtor@f4m_1428cd1d0@@YAXPEAXH@Z": "??1BSShadowDirectionalLight@@UEAA@XZ",
 "?BSShadowDirectionalLight_op_delete@f4m_1428cd190@@YAXPEAX@Z": "??3BSShadowDirectionalLight@@SAXPEAX@Z",
 "?BSShadowDirectionalLight_scalar_deleting_destructor@f4m_1428cd1d0@@YAPEAXPEAXH@Z": "??_EBSShadowDirectionalLight@@UEAAPEAXI@Z",

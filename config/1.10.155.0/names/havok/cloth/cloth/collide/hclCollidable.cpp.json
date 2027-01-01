@@ -1,6 +1,5 @@
 {
 "2": {
-"?AllocAndConstruct_141ec3320@f4m_141ec3320@@YAPEAXPEAX@Z": "?createCopy@hclCollidable@@QEBAPEAV1@XZ",
 "?DAT_142e45bb8@f4m_141ec3770@@3PAEA": "??_7hclCollidable@@6B@",
 "?hclCollidable_ctor@f4m_141ec3770@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0hclCollidable@@QEAA@PEBV0@@Z",
 "?hkStringPtr_ctor@f4m_141ec3770@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",

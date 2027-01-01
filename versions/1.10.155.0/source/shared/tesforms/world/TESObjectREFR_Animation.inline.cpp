@@ -62,6 +62,14 @@ class __declspec(dllexport) NiTimeController;
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator!=<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSActiveGraphIfInactiveEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &);
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<BSStaticStringT<260> const &>(unsigned int, unsigned int, BSStaticStringT<260> const &);
@@ -84,7 +92,7 @@ template hkBool hkEnum<hkbClipGenerator::PlaybackMode, signed char>::operator==(
 template bool BSTArrayConstIterator<BSStaticStringT<260>>::operator!=(BSTArrayConstIterator<BSStaticStringT<260>> const &) const;
 template BSTEventSink<BSActiveGraphIfInactiveEvent> *const & BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
-template hkEnum<hkbNodeType, unsigned char>::operator hkbNodeType() const;
+template struct EmitConversion<hkEnum<hkbNodeType, unsigned char>, hkbNodeType>;
 template BSStaticStringT<260> & BSTArrayIterator<BSStaticStringT<260>>::operator*() const;
 template BSTArrayIterator<BSStaticStringT<260>> & BSTArrayIterator<BSStaticStringT<260>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *>::operator()(BSTEventSink<BSActiveGraphIfInactiveEvent> *const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &) const;

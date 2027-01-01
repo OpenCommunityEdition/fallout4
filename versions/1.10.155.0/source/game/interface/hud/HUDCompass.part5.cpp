@@ -8,19 +8,6 @@
 #include "MemoryManager.h"
 #include <type_traits>
 
-// @f4 0x140a1bce0
-// HUDCompassBase::UpdateDisplayObject   hudcompass.cpp:251
-namespace f4m_140a1bcf0 {
-void HUDCompassBase_ProcessCompassMarkerFunctor(void*);
-void HUDComponentBase_UpdateDisplayObject(void*);
-
-void HUDCompassBase_UpdateDisplayObject(void* apArg1)
-{
-    HUDCompassBase_ProcessCompassMarkerFunctor(apArg1);
-    HUDComponentBase_UpdateDisplayObject(apArg1);
-}
-}   // namespace f4m_140a1bcf0
-
 // @f4 0x140a1bd10
 // HUDCompassBase::SetColor   hudcompass.cpp:91
 namespace f4m_140a1bd20 {

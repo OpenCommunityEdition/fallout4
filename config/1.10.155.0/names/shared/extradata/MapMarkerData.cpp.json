@@ -5,16 +5,8 @@
 "?etMemContextS@f4m_1400de9f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
-"?BGSLocalizedString_ctor@f4m_1400de7f0@@YAXPEAX@Z": "??0BGSLocalizedString@@QEAA@XZ",
-"?BSFixedStringCS_dtor@f4m_1400de830@@YAXPEAX@Z": "??1BSFixedStringCS@@QEAA@XZ",
-"?DAT_142c4bf38@f4m_1400de830@@3PAPEAXA": "??_7BaseFormComponent@@6B@",
-"?DAT_142c4c1b8@f4m_1400de7f0@@3PAPEAXA": "??_7TESFullName@@6B@",
 "?MapMarkerData_Copy@f4m_1400de950@@YAXPEAVObject@1@PEAUArg1@1@@Z": "?Copy@MapMarkerData@@QEAAXPEAV1@@Z",
-"?MapMarkerData_GetHidden@f4m_1400deaa0@@YA_NPEBUFlags@1@@Z": "?GetHidden@MapMarkerData@@QEBA_NXZ",
-"?MapMarkerData_GetLocationName@f4m_1400de9e0@@YAX_J@Z": "?GetLocationName@MapMarkerData@@QEBAPEBDXZ",
-"?MapMarkerData_GetTravelLoc@f4m_1400dea70@@YA_NPEBUFlags@1@@Z": "?GetTravelLoc@MapMarkerData@@QEBA_NXZ",
-"?MapMarkerData_ctor@f4m_1400de7f0@@YAPEAUObject@1@PEAU21@@Z": "??0MapMarkerData@@QEAA@XZ",
-"?MapMarkerData_dtor@f4m_1400de830@@YAXPEAUObject@1@@Z": "??1MapMarkerData@@QEAA@XZ"
+"?MapMarkerData_GetLocationName@f4m_1400de9e0@@YAX_J@Z": "?GetLocationName@MapMarkerData@@QEBAPEBDXZ"
 },
 "4": {
 "?MapMarkerData_Compare@f4m_1400de990@@YA_NPEAX0@Z": "?Compare@MapMarkerData@@QEAA_NPEAV1@@Z",

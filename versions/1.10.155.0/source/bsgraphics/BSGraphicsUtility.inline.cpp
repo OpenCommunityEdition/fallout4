@@ -9,6 +9,14 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 class __declspec(dllexport) NiPSysMeshEmitter;
 class __declspec(dllexport) NiParticlesData;
 namespace BSSkin { class __declspec(dllexport) BoneData; }
+#ifdef BETAVERSION
+class __declspec(dllexport) NiGeometry;
+class __declspec(dllexport) BSGeometrySegmentFlagData;
+class __declspec(dllexport) NiTriShape;
+class __declspec(dllexport) NiTriShapeData;
+class __declspec(dllexport) NiTriBasedGeom;
+class __declspec(dllexport) BSLODTriShape;
+#endif
 
 #include <directxmath.h>
 #include <xmmintrin.h>
@@ -38,9 +46,15 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 #ifdef BETAVERSION
 #include "bscore/bscoreutils.h"
+#include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/bslodtrishape.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
+#include "gamebryo/corelibs/nimain/nitribasedgeom.h"
+#include "gamebryo/corelibs/nimain/nitrishape.h"
+#include "gamebryo/corelibs/nimain/nitrishapedata.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -49,6 +63,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::Add<NiAVObject *>(NiAVObject *);
 template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::ConstructItems<BSTriShape *const &>(unsigned int, unsigned int, BSTriShape *const &);
@@ -77,7 +99,10 @@ template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterat
 template bool NiPointer<BSEyeCenterExtraData>::operator!=(BSEyeCenterExtraData *) const;
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
-template NiPointer<NiGeometry>::operator NiGeometry *() const;
+template struct EmitConversion<BSStringT<char, 10, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<BSStringT<char, 128, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<NiPointer<BSEyeCenterExtraData>, BSEyeCenterExtraData *>;
+template struct EmitConversion<NiPointer<NiGeometry>, NiGeometry *>;
 template BSTriShape *& BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
@@ -104,6 +129,7 @@ template __m128 DirectX::Internal::PermuteHelper<228, 0, 0, 0, 1>::Permute(__m12
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned __int64 BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::QLength() const;
 template unsigned __int64 BSStringT<char, 10, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
+template struct Emit<const BSScrapArray<unsigned short> & (NiParticlesData::SortData::*)() const, &NiParticlesData::SortData::QRenderOrder>;
 template unsigned int BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template char const * BSStringT<char, 10, ::FixedLengthMemoryManagementPol>::QString() const;
 template void NiPointer<BSEyeCenterExtraData>::Release(BSEyeCenterExtraData *);
@@ -120,5 +146,6 @@ template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BS
 #ifdef BETAVERSION
 template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
 template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometry::*)() const, &NiGeometry::GetColors>;
 template NiGeometryData * NiPointer<NiGeometryData>::getPtr() const;
 #endif

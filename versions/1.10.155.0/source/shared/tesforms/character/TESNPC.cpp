@@ -1,24 +1,31 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/ai/package.h"
+#include "shared/facegen/bsfacegenninode.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmod_filter.h"
+#include "shared/formcomponents/bgsoverridepackcollection.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesraceform.h"
 #include "shared/formulas/aiformulas.h"
 #include "shared/magic/enchantmentitem.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsassociationtype.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -35,6 +42,7 @@
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { extern BGSDefaultObject FemaleKeyword; }
 extern NiPoint3 kDefaultMorphWeight;
@@ -114,6 +122,12 @@ bool TESNPC::HeadRelatedData::operator==(const TESNPC::HeadRelatedData &arOther)
 bool TESNPC::IsHeadRelatedDataRequired() const {
     return pHeadRelatedData != 0 && (pHeadRelatedData->pHairColor != 0 || pHeadRelatedData->pFacialHairColor != 0 ||
         pHeadRelatedData->pFaceDetails != 0);
+}
+
+void TESNPC::CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart *> &arHeadParts, BGSHeadPart **&apToHeadPartsA,
+                               unsigned int &auiToNumHeadParts) {
+    if (arHeadParts.QSize() != 0)
+        CopyHeadPartsFrom(reinterpret_cast<BGSHeadPart *const *>(&arHeadParts[0]), arHeadParts.QSize(), apToHeadPartsA, auiToNumHeadParts);
 }
 
 const char *TESNPC::GetShortName() const {
@@ -218,11 +232,35 @@ SettingT<GameSettingCollection> iAVDSkillsLevelUp("iAVDSkillsLevelUp", 10);
 SettingT<GameSettingCollection> iAVDhmsLevelUp("iAVDhmsLevelUp", 10);
 SettingT<GameSettingCollection> iAVDSkillStart("iAVDSkillStart", 15);
 
+TESNPC *TESNPC::GetDefaultNPC() {
+    if (!pDefaultNPC) {
+        TESNPC *pNPC = new TESNPC;
+        pDefaultNPC = pNPC;
+        pNPC->SetTemporary();
+        pDefaultNPC->SetFormRace(static_cast<TESRace *>(TESDataHandler::QInstance().GetFormOfTypeAtIndex(17, 0)));
+        TESForm *pFormOfTypeAtIndex = TESDataHandler::QInstance().GetFormOfTypeAtIndex(13, 0);
+        TESNPC *pDefaultNP = pDefaultNPC;
+        pDefaultNP->pCl = static_cast<TESClass *>(pFormOfTypeAtIndex);
+        pDefaultNP->AddChange(1024);
+    }
+    return pDefaultNPC;
+}
+
 void TESNPC::FreeDefaultNPC() {
     if (pDefaultNPC) {
         delete pDefaultNPC;
         pDefaultNPC = 0;
     }
+}
+
+void TESNPC::UnClone3D(TESObjectREFR *apRequester) {
+    TESObject::UnClone3D(apRequester);
+}
+
+void TESNPC::SetActorValue(const ActorValueInfo &arInfo, float afValue) {
+    SetBaseActorValue(arInfo, afValue);
+    if (arInfo.QType() != ActorValue::DERIVED_ATTRIBUTE)
+        AddChange(512);
 }
 
 TESCombatStyle *TESNPC::GetCombatStyle() {
@@ -247,6 +285,10 @@ bool TESNPC::FindInFileFast(TESFile *apFile) {
     return apFile && iFileOffset != 0 && apFile->OpenTES(NiFile::READ_ONLY, false) && apFile->SetOffset(iFileOffset) &&
         apFile->GetTESForm() == formEnumString[45].cFormID && apFile->GetFormData()->iFormID == GetFormID();
 }
+
+void TESNPC::ApplyWeightFaceMorph(BSFaceGenNiNode *apFaceGenNiNode) const {}
+
+void TESNPC::ApplyWeightFaceMorph(BSTriShape *apTriShape) const {}
 
 int TESNPC::GetSoundLevelValue() {
     return AiFormulas::GetSoundLevelValue(static_cast<SOUND_LEVEL>(ucSoundLevel), 1.0f);
@@ -316,6 +358,14 @@ BSContainer::ForEachResult MakeFriendanEnemyofPlayerfunctor::operator()(const BG
     return BSContainer::Continue;
 }
 
+TESPackage *TESNPC::ComputeFollowerCommandPackage(Actor *apActor) {
+    return ComputePackage(apActor, pFollowerCommandPackList);
+}
+
+TESPackage *TESNPC::ComputePlayerOnElevatorOverridePackage(Actor *apActor) {
+    return ComputePackage(apActor, pElevatorOverRidePackList);
+}
+
 void TESNPC::SetDefaultOutfit(BGSOutfit *apOutfit) {
     pDefOutfit = apOutfit;
     AddChange(0x1000);
@@ -332,6 +382,12 @@ const NiPoint3 &TESNPC::QDefaultMorphWeight() {
 
 void TESNPC::SetMorphWeight(const NiPoint3 &arkWeight) {
     MorphWeight = arkWeight;
+}
+
+float TESNPC::GetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION arcBoneName) const {
+    if (pMorphRegionSliderValuesA && arcBoneName != BGSCharacterMorph::BMR_COUNT)
+        return (*pMorphRegionSliderValuesA)[arcBoneName];
+    return 0.0f;
 }
 
 BGSKeywordForm *TESNPC::InstanceData::GetKeywordData() const {

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkBitField;
 struct __declspec(dllexport) hkResult;
+struct __declspec(dllexport) hknpEvent;
 class __declspec(dllexport) hknpRagdoll;
 class __declspec(dllexport) hkSimdFloat32;
 
@@ -46,6 +47,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
@@ -55,6 +57,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSCRC32::CRC<NiPointer<bhkPhysicsSystem>>(NiPointer<bhkPhysicsSystem> const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPointer<bhkPhysicsSystem>>(NiPointer<bhkPhysicsSystem> const &, unsigned int, BSIntToType<8>);
@@ -152,6 +162,8 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSyst
 template ContactListenerData & BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760>>::operator[](unsigned int);
 template int const & hkArrayBase<int>::operator[](int) const;
 template hknpBodyId const & hkArrayBase<hknpBodyId>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<BSRagdollContactListenerModifier>, BSRagdollContactListenerModifier *>;
+template struct EmitConversion<hkRefPtr<hknpWorld>, hknpWorld *>;
 template hkaSkeleton const * hkRefPtr<hkaSkeleton const>::operator->() const;
 template BSRagdollContactListenerModifier * hkRefPtr<BSRagdollContactListenerModifier>::operator->() const;
 template hkbBoneIndexArray * hkRefPtr<hkbBoneIndexArray>::operator->() const;

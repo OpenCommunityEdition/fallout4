@@ -13,14 +13,7 @@
 "?hkString_memCpy@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z"
 },
 "5": {
-"?DAT_142ea3bb8@f4m_141f5c0c0@@3PAPEAXA": "??_7hkMemoryMeshShape@@6B@",
-"?getMesh@hkMemoryMeshShape@f4m_141f5ccd0@@QEBAPEAXXZ": "?getName@hkMemoryMeshShape@@UEBAPEBDXZ",
-"?hkMemoryMeshShapeClass@f4m_141f5ccc0@@3PAEA": "?hkMemoryMeshShapeClass@@3VhkClass@@B",
-"?hkMemoryMeshShape_ctor@f4m_141f5c0c0@@YAPEAUObject@1@PEAU21@@Z": "??0hkMemoryMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkMemoryMeshShape_getClassType@f4m_141f5ccc0@@YAPEAXXZ": "?getClassType@hkMemoryMeshShape@@UEBAPEBVhkClass@@XZ",
 "?hkMemoryMeshShape_unlockSection@f4m_141f5c3e0@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?unlockSection@hkMemoryMeshShape@@UEBAXAEBUhkMeshSection@@@Z",
-"?hkStringPtr_ctor@f4m_141f5c0c0@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?target_141f5c960@f4m_141f5c960@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkMemoryMeshShape@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryMeshShape_dtor": "??1hkMemoryMeshShape@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

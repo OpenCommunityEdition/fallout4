@@ -90,55 +90,6 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
 }
 }   // namespace f4m_14178b0a0
 
-// @f4 0x14178b510
-// hknpHybridBroadPhase::buildTaskGraph   hknphybridbroadphase.cpp:486
-namespace f4m_14178b520 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    void* m98; // +0x98
-};
-
-struct Object2
-{
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void* vf1(int);
-};
-
-extern int hkMemoryRouter_s_memoryRouter;
-void* hknpHybridBroadPhaseTaskContext_ctor(void*);
-void hknpHybridBroadPhaseTaskContext_buildTaskGraph(void*, void*, void*, void*, void*, void*);
-extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, void*, void*, void*);
-
-void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
-{
-    if (apArg1->m98 == 0)
-    {
-        Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, apArg3, apArg4));
-        void* result2 = result->m58->vf1(0x100);
-        void* value4 = result2;
-        if (result2 != 0)
-        {
-            void* result3 = hknpHybridBroadPhaseTaskContext_ctor(result2);
-            value4 = result3;
-        }
-        apArg1->m98 = value4;
-    }
-    hknpHybridBroadPhaseTaskContext_buildTaskGraph(apArg1->m98, apArg2, apArg3, apArg4, apArg5, apArg6);
-    return apArg2;
-}
-}   // namespace f4m_14178b520
-
 // @f4 0x14178b5b0
 // hknpHybridBroadPhase::getExtents   hknphybridbroadphase.cpp:604
 namespace f4m_14178b5c0 {

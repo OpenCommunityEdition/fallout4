@@ -28,7 +28,14 @@ class __declspec(dllexport) BSNavmeshInfo;
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 #endif
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
 #ifdef BETAVERSION
+template BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<PathingDoor *>(PathingDoor *);
 template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<PathingDoor *>(unsigned int, unsigned int, PathingDoor *);
 template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();

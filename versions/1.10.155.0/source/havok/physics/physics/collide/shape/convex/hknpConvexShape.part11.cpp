@@ -274,33 +274,6 @@ __m128 hkMath_cos(float angle)
 }
 }   // namespace f4m_14164cec0
 
-// @f4 0x14164cff0
-// hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirectionH   hkmxvectorfutil.inl:1154
-namespace f4m_14164d000 {
-struct Matrix4 {
-    __m128 rows[4];
-};
-
-__forceinline __m128 Transform(const __m128& v, const __m128& a0, const __m128& a1, const __m128& a2) {
-    return _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), a0), _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), a1)), _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), a2));
-}
-
-// out = rows of b transformed by the 3x3 part of a.
-void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH(const Matrix4* a, const Matrix4* b, Matrix4* out) {
-    __m128 a0 = a->rows[0];
-    __m128 a1 = a->rows[1];
-    __m128 a2 = a->rows[2];
-    __m128 b0 = b->rows[0];
-    __m128 b1 = b->rows[1];
-    __m128 b2 = b->rows[2];
-    __m128 b3 = b->rows[3];
-    out->rows[0] = Transform(b0, a0, a1, a2);
-    out->rows[1] = Transform(b1, a0, a1, a2);
-    out->rows[2] = Transform(b2, a0, a1, a2);
-    out->rows[3] = Transform(b3, a0, a1, a2);
-}
-}   // namespace f4m_14164d000
-
 // @f4 0x14164d0e0
 // hknpConvexShape::BuildConfig::BuildConfig   hknpconvexshape.cpp:49
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1361,20 +1334,3 @@ namespace
 	}
 }
 }   // namespace f4m_141651370
-
-// @f4 0x141652030
-// hkVector4f::normalizeIfNotZero<3>   hkvector4f.inl:1071
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-namespace f4m_141652040 {
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-#define hkSse_floatThree hkMath_hkSse_floatThree
-
-// src: PC_PDB_2019 0x141652040
-hkBool32 normalizeIfNotZero(hkVector4f& v)
-{
-    return v.normalizeIfNotZero<3>();
-}
-}   // namespace f4m_141652040
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")

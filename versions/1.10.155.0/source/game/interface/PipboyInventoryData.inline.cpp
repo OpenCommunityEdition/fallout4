@@ -13,6 +13,7 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -69,7 +70,15 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BGSObjectInstance::operator TESBoundObject const *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<BGSObjectInstance, TESBoundObject const *>;
 template unsigned int ArrayPartitionRecursive<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, ItemEntrySorter const &, unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, ItemEntrySorter const &, unsigned int, unsigned int);
 template unsigned int BSCRC32::CRC<BGSComponent const *>(BGSComponent const *const &, unsigned int);
@@ -423,6 +432,7 @@ template void BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTSc
 template void BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>::SetValue(BGSInventoryItem::Stack const *const &);
 template void BSTSetKeyValuePolicy<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *>::SetValue(BGSInventoryItem::Stack const *const &);
 template void BSTArray<PipboyObject *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<PipboyObject *, 8>::Swap(PipboyObject **, PipboyObject **);
 template void BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::UnregisterSink(BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *);
 template void BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::UnregisterSink(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *);
 template void BSTEventSource<ActorEquipManagerEvent::Event>::UnregisterSink(BSTEventSink<ActorEquipManagerEvent::Event> *);

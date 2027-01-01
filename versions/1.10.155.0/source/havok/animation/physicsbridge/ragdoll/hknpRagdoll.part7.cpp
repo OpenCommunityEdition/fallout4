@@ -7,48 +7,6 @@
 #include <xmmintrin.h>
 #include <cstdint>
 
-// @f4 0x1418db1f0
-// hknpRagdollData::hknpRagdollData   hknpragdoll.cpp:24
-namespace f4m_1418db200 {
-extern uint8_t DAT_142dd1d00[];
-void hknpPhysicsSystemData_ctor();
-
-uint64_t * hknpRagdollData_ctor(uint64_t *argument1)
-
-{
-  hknpPhysicsSystemData_ctor();
-  *argument1 = (uint64_t)DAT_142dd1d00;
-  argument1[0xf] = 0;
-  argument1[0x10] = 0;
-  *(uint32_t *)(argument1 + 0x11) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x8c) = 0x80000000;
-  return argument1;
-}
-}   // namespace f4m_1418db200
-
-// @f4 0x1418db240
-// hknpRagdollData::hknpRagdollData   hknpragdoll.cpp:29
-namespace f4m_1418db250 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpPhysicsSystemData_ctor_2(ConstructedObject* object);
-
-extern const char DAT_142dd1d00;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hknpRagdollData_ctor_2(ConstructedObject* object)
-{
-    hknpPhysicsSystemData_ctor_2(object);
-    object->vtable = &DAT_142dd1d00;
-    return object;
-}
-}   // namespace f4m_1418db250
-
 // @f4 0x1418db270
 // hknpRagdollData::hknpRagdollData   hknpragdoll.cpp:34
 namespace f4m_1418db280 {
@@ -167,39 +125,3 @@ void hknpRagdoll::setPoseWorldSpace(const hkQsTransformf* poseWorld)
     }
 }
 }   // namespace f4m_1418dc360
-
-// @f4 0x1418ddc90
-// hknpRagdollData::`scalar deleting destructor'
-namespace f4m_1418ddca0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpRagdollData_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418ddca0(hkObj* self, uint32_t flags) {
-    hknpRagdollData_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x90 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418ddca0

@@ -17,6 +17,14 @@ class __declspec(dllexport) NiQuatTransform;
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void NiBinaryStreamLoad<short>(NiBinaryStream &, short *, unsigned int);
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiPathInterpolator>>(NiBinaryStream &, NiTFlags<unsigned short, NiPathInterpolator> *, unsigned int);
 template void NiBinaryStreamLoadEnum<NiPathInterpolator::BankDir>(NiBinaryStream &, NiPathInterpolator::BankDir *);
@@ -34,7 +42,7 @@ template NiTFlags<unsigned short, NiPathInterpolator>::NiTFlags();
 template NiPointer<NiPosData>::~NiPointer();
 template NiPointer<NiPosData> & NiPointer<NiPosData>::operator=(NiPosData *);
 template NiTFlags<unsigned short, NiPathInterpolator> & NiTFlags<unsigned short, NiPathInterpolator>::operator=(unsigned short const &);
-template NiPointer<NiPosData>::operator NiPosData *() const;
+template struct EmitConversion<NiPointer<NiPosData>, NiPosData *>;
 template NiPosData * NiPointer<NiPosData>::operator->() const;
 template NiPosData * NiPointer<NiPosData>::Acquire(NiPosData *);
 template bool NiTFlags<unsigned short, NiPathInterpolator>::GetBit(unsigned short) const;

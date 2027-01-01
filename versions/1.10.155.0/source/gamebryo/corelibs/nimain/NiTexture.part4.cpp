@@ -365,42 +365,6 @@ const char* fn_141ba5350(const void* tex) {
 }
 }   // namespace f4m_141ba5350
 
-// @f4 0x141ba5540
-// NiTexture::SetLoadLevel   nitexture.cpp:244
-namespace f4m_141ba5550 {
-extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
-
-// src: reasoned; stores the thread-local value. Name unknown.
-void NiTexture_SetLoadLevel(unsigned int value)
-{
-    NiTextureThreadData_iLoadLevel = value;
-}
-}   // namespace f4m_141ba5550
-
-// @f4 0x141ba5570
-// NiTexture::QLoadLevel   nitexture.cpp:248
-namespace f4m_141ba5580 {
-extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
-
-// src: reasoned; the thread-local value. Name unknown.
-unsigned int NiTexture_QLoadLevel()
-{
-    return NiTextureThreadData_iLoadLevel;
-}
-}   // namespace f4m_141ba5580
-
-// @f4 0x141ba55a0
-// NiTexture::SetAllowDegrade   nitexture.cpp:253
-namespace f4m_141ba55b0 {
-extern __declspec(thread) unsigned char NiTextureThreadData_AllowDegrade;
-
-// src: reasoned; stores the thread-local byte. Name unknown.
-void NiTexture_SetAllowDegrade(unsigned char value)
-{
-    NiTextureThreadData_AllowDegrade = value;
-}
-}   // namespace f4m_141ba55b0
-
 // @f4 0x141ba55d0
 // IsNameDDX   nitexture.cpp:56
 namespace f4m_141ba55e0 {

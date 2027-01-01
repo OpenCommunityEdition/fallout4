@@ -1,24 +1,41 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMxContactSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpMxJacobianSorter;
+class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkMatrix4f;
+
 #include <xmmintrin.h>
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/header/hkmathheadermxclasses.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
+#include "havok/common/base/math/vector/hkhalf8util.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxhalf8.h"
+#include "havok/common/base/math/vector/mx/hkmxhalf8f.inl"
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
+#include "havok/common/base/math/vector/mx/hkmxsinglef.h"
+#include "havok/common/base/math/vector/mx/hkmxunroll.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.inl"
+#include "havok/common/base/math/vector/mx/hkmxvectorutil.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolver.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.inl"
+#include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.h"
 #include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 
 template <class Function, Function pFunction>
@@ -27,6 +44,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -80,3 +105,77 @@ template void hkMxVectorf_Implementation::setAddMulS2H<2>(hkVector4f *, hkVector
 template void hkMxVectorf_Implementation::setAddMulS2H<3>(hkVector4f *, hkVector4f const *, hkVector4f const *, hkVector4f const &);
 template void hkMxVectorf_Implementation::setAddMulS2H<4>(hkVector4f *, hkVector4f const *, hkVector4f const *, hkVector4f const &);
 template struct Emit<void (*)(hkVector4f *, const hkSimdFloat32 &), &hkMxVectorf_Implementation::setBCH<1>>;
+template struct Emit<void (*)(hkSimdFloat32 *, const hkVector4f &), &hkMxRealf_Implementation::setBCHR<1>>;
+template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::setCrossH<1>>;
+template void hkVector4f::setHorizontalAdd<3>(hkVector4f const &);
+template void hkVector4f::setHorizontalAdd<4>(hkVector4f const &);
+template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::setMulH<1>>;
+template void hkMxVectorf_Implementation::setMulH<2>(hkVector4f *, hkVector4f const *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setMulH<3>(hkVector4f *, hkVector4f const *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setMulSH<2>(hkVector4f *, hkVector4f const *, hkVector4f const &);
+template void hkMxVectorf_Implementation::setMulSH<3>(hkVector4f *, hkVector4f const *, hkVector4f const &);
+template void hkMxVectorf_Implementation::setMulSH<4>(hkVector4f *, hkVector4f const *, hkVector4f const &);
+template void hkMxVectorf<1>::setScalarBroadcast<3>(hkMxVectorf<1> const &);
+template void hkVector4f::setSqrtInverse<(hkMathAccuracyMode)2, (hkMathNegSqrtMode)0>(hkVector4f const &);
+template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f &), &hkMxVectorf_Implementation::setSubSH<1>>;
+template void hkMxVectorf<3>::setVector<1>(hkVector4f const &);
+template void hkMxVectorf<3>::setVector<2>(hkVector4f const &);
+template void hkMxVectorf<1>::setVector<0>(hkVector4f const &);
+template void hkMxVectorf<3>::setVector<0>(hkVector4f const &);
+template void hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>::step<0>();
+template void hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>::step<0>();
+template void hkMxUnroller<1, 1, 1>::step<hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>> &);
+template void hkMxUnroller<0, 1, 1>::step<hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>> &);
+template void hkMxUnroller<1, 1, 1>::step<hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>> &);
+template void hkMxUnroller<0, 1, 1>::step<hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>> &);
+template void hkVector4f::store<1>(float *) const;
+template void hkVector4f::store<3>(float *) const;
+template struct Emit<void (*)(const hkVector4f *, hkVector4f *__restrict, hkVector4f *__restrict), &hkMxHalf8f_Implementation::unpackH8H<0>>;
+template hknpMxContactJacobianBase<1> * hkBlockStream<unsigned char>::Writer::write16<hknpMxContactJacobianBase<1>>(hknpMxContactJacobianBase<1> const *__restrict, int);
+template void hkMxVectorf<1>::zeroComponent<3>();
+template void hkMxVectorf<3>::zeroComponent<3>();
+template hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>::SetVelocitiesAction2(hknpSolverVelocity **, hkMxVector<1> const &, hkMxVector<1> const &);
+template void hkMxVectorf<1>::operator=(hkMxVectorf<1> const &);
+template struct EmitConversion<hkPadSpu<hknpSolverVelocity *>, hknpSolverVelocity *>;
+template hknpContactSolverTemp * hkBlockStream<hknpContactSolverTemp>::Modifier::access();
+template void hkMxVectorf<1>::add(hkMxVectorf<1> const &);
+template void hkMxVectorf<3>::add(hkMxVectorf<3> const &);
+template void hkMxVectorf<1>::addMul(hkMxVectorf<1> const &, hkMxVectorf<1> const &);
+template void hkMxVectorf<4>::addMul(hkMxSinglef<4> const &, hkMxSinglef<4> const &);
+template hknpContactSolverTemp * hkBlockStream<hknpContactSolverTemp>::Modifier::advanceAndAccessNext(int);
+template struct Emit<void (*)(const hkMxVectorf<1> &, hkVector4f &), &hkMxVectorf_Implementation::hAddH<1, 3>::apply>;
+template struct Emit<void (*)(const hkMxVectorf<1> &, hkVector4f &), &hkMxVectorf_Implementation::hAddH<1, 4>::apply>;
+template void hkMxVectorf_Implementation::hAddH<3, 4>::apply(hkMxVectorf<3> const &, hkVector4f &);
+template void hkMxVectorf_Implementation::hAddH<4, 3>::apply(hkMxVectorf<4> const &, hkVector4f &);
+template void hkMxVectorf_Implementation::hAddHS<1, 3>::apply(hkMxVectorf<1> const &, hkSimdFloat32 &);
+template void hkMxHalf8f_Implementation::scatterH8H<1, 16>::apply(hkVector4f const *, hkHalf *);
+template void hkMxHalf8f_Implementation::scatterH8H<1, 32>::apply(hkVector4f const *, hkHalf *);
+template void hkMxHalf8f_Implementation::scatterH8H<2, 16>::apply(hkVector4f const *, hkHalf *);
+template void hkMxHalf8f_Implementation::scatterH8H<3, 16>::apply(hkVector4f const *, hkHalf *);
+template void hkMxHalf8f_Implementation::scatterH8H<0, 16>::apply(hkVector4f const *, hkHalf *);
+template void hkMxHalf8f_Implementation::scatterH8H<0, 32>::apply(hkVector4f const *, hkHalf *);
+template void hkMxVectorf_Implementation::setScalarBroadcastH<1, 3>::apply(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::zeroCompH<1, 3>::apply(hkVector4f *);
+template void hkMxVectorf_Implementation::zeroCompH<2, 3>::apply(hkVector4f *);
+template void hkMxVectorf_Implementation::zeroCompH<3, 3>::apply(hkVector4f *);
+template struct Emit<void (hknpMxJacobianSorter::MxJacobianElement::*)(hknpCsContactJacWriter *), &hknpMxJacobianSorter::MxJacobianElement::flush>;
+template void hkMxVectorf<1>::moveLoad(hkVector4f const *__restrict);
+template void hkMxVectorf<3>::moveLoad(hkVector4f const *__restrict);
+template void hkMxVectorf<1>::mul(hkMxVectorf<1> const &);
+template void hkMxVectorf<1>::mul(hkMxRealf<1> const &);
+template void hkMxVectorf<3>::mul(hkMxSinglef<3> const &);
+template void hkMxHalf8<1>::pack(hkMxVectorf<1> const &, hkMxVectorf<1> const &);
+template void hkMxVectorf<1>::reduceAdd(hkVector4f &) const;
+template void hkMxHalf8<1>::reducePrecision(hkMxVectorf<1> &);
+template void hkMxVectorf<1>::setAdd(hkMxVectorf<1> const &, hkMxVectorf<1> const &);
+template void hkMxVectorf<1>::setAddMul(hkMxVectorf<1> const &, hkMxVectorf<1> const &, hkMxVectorf<1> const &);
+template void hkMxVectorf<4>::setAddMul(hkMxVectorf<4> const &, hkMxVectorf<4> const &, hkMxSinglef<4> const &);
+template void hkMxVectorf<1>::setAll(hkSimdFloat32 const &);
+template void hkMxRealf<1>::setBroadcast(hkVector4f const &);
+template void hkMxVectorf<1>::setMul(hkMxVectorf<1> const &, hkMxVectorf<1> const &);
+template void hkMxVectorf<3>::setMul(hkMxVectorf<3> const &, hkMxVectorf<3> const &);
+template void hkMxVectorf<4>::setMul(hkMxVectorf<4> const &, hkMxSinglef<4> const &);
+template void hkMxVectorf<1>::setSub(hkMxVectorf<1> const &, hkMxSinglef<1> const &);
+template void hkMxSinglef<3>::setVector(hkVector4f const &);
+template struct Emit<void (hkMxVectorf<3>::*)(hkMatrix4f &) const, &hkMxVectorf<3>::storeTransposed4>;
+template struct Emit<void (hkMxVectorf<4>::*)(hkMatrix4f &) const, &hkMxVectorf<4>::storeTransposed4>;

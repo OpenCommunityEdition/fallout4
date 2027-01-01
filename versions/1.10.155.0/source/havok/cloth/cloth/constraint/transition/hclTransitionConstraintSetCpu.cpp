@@ -1,5 +1,6 @@
 #include "havok/cloth/cloth/buffer/usage/hclbufferusagetracker.h"
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
@@ -30,6 +31,10 @@ void hclTransitionConstraintInstanceData::step(float afValue) {
 hclTransitionConstraintSet::hclTransitionConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_TRANSITION) {}
 
 hclTransitionConstraintSet::~hclTransitionConstraintSet() {}
+
+hkReferencedObject *hclTransitionConstraintSet::createInstanceData(const hclSimClothInstance *apHclSimClothInstance) const {
+    return new hclTransitionConstraintInstanceData(apHclSimClothInstance, this);
+}
 
 hkBool hclTransitionConstraintSet::spuSupported(const hclSimClothInstance *apHclSimClothInstance) const {
     return hkBool(true);

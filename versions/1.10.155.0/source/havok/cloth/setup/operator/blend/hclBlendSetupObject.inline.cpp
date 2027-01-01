@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBlendSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclBlendSomeVerticesOperator;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/blend/hclblendsomeverticesoperator.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -16,9 +13,7 @@ class __declspec(dllexport) hclBlendSomeVerticesOperator;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithArray<hclBlendSomeVerticesOperator::BlendEntry>(hclBlendSomeVerticesOperator::BlendEntry *, int, hclBlendSomeVerticesOperator::BlendEntry const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclOperator *>(hclOperator **, int, hclOperator *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hclBlendSomeVerticesOperator::BlendEntry>(hclBlendSomeVerticesOperator::BlendEntry *, int, hclBlendSomeVerticesOperator::BlendEntry const &, hkTrait::TraitBool<0>);
@@ -30,4 +25,3 @@ template void hkArrayBase<hclBlendSomeVerticesOperator::BlendEntry>::copy(hclBle
 template hkArrayBase<hclBlendSomeVerticesOperator::BlendEntry> & hkArrayBase<hclBlendSomeVerticesOperator::BlendEntry>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hclBlendSomeVerticesOperator::BlendEntry> const &, hkTrait::TraitBool<0>);
 template void hkArray<hclOperator *, hkContainerHeapAllocator>::pushBack(hclOperator *const &);
 template void hkArray<hclBlendSomeVerticesOperator::BlendEntry, hkContainerHeapAllocator>::pushBack(hclBlendSomeVerticesOperator::BlendEntry const &);
-#endif

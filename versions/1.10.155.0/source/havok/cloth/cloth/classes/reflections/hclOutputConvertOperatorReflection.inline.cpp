@@ -3,12 +3,8 @@
 class __declspec(dllexport) hclOutputConvertOperator;
 
 #include "havok/cloth/cloth/operator/convert/hcloutputconvertoperator.h"
-#ifdef BETAVERSION
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/convert/hclruntimeconversioninfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#endif
 
-#ifdef BETAVERSION
 template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum();
-#endif

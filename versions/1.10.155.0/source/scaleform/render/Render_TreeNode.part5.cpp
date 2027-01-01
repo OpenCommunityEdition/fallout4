@@ -189,91 +189,6 @@ S* Render_Scale9GridRect_ctor(S* self)
 }
 }   // namespace f4m_1421cc9d0
 
-// @f4 0x1421cc9f0
-// Scaleform::Render::TreeCacheContainer::TreeCacheContainer   render_treecachenode.h:442
-namespace f4m_1421cca00 {
-// Render::TreeCacheContainer vftable
-extern const void* const DAT_142ec9570[];
-
-
-namespace Scaleform
-{
-    template <class T>
-    struct ListNode
-    {
-        T* pPrev;
-        T* pNext;
-    };
-
-    template <class T, class B = T>
-    class List
-    {
-    public:
-        List() { Root.pNext = Root.pPrev = (T*)&Root; }
-        // stand-in: copying gives an empty list (lets the ctors store their vftable first)
-        List(const List&) { Root.pNext = Root.pPrev = (T*)&Root; }
-
-        ListNode<B> Root;
-    };
-
-    namespace Render
-    {
-        class TreeNode;
-        class TreeShape;
-        class Renderer2DImpl;
-        class BundleEntry;
-
-        class BundleEntryRange
-        {
-        public:
-            BundleEntryRange() : pFirst(0), pLast(0), Length(0x80000000) {}
-
-            BundleEntry* pFirst;
-            BundleEntry* pLast;
-            unsigned long Length;
-        };
-
-        class TreeCacheNode : public ListNode<TreeCacheNode>
-        {
-        public:
-            TreeCacheNode(TreeNode* pnode, Renderer2DImpl* prenderer2D, unsigned flags);
-            virtual ~TreeCacheNode();
-
-            // stand-in fields (the class is 112 bytes)
-            void* unk18;
-            void* unk20;
-            void* unk28;
-            void* unk30;
-            void* unk38;
-            void* unk40;
-            void* unk48;
-            void* unk50;
-            void* unk58;
-            void* unk60;
-            void* unk68;
-        };
-
-        // The game's TreeCacheContainer vftable (DAT_142ec9570) has no symbol-map name,
-        // so the ctor stores it by hand.
-        class __declspec(novtable) TreeCacheContainer : public TreeCacheNode
-        {
-        public:
-            TreeCacheContainer(TreeNode* pnode, Renderer2DImpl* prenderer2D, unsigned flags);
-
-            List<TreeCacheNode, TreeCacheNode> Children;
-            BundleEntryRange CachedChildPattern;
-        };
-
-        // src: PC_PDB_2019 0x1421cca00
-        TreeCacheContainer::TreeCacheContainer(TreeNode* pnode, Renderer2DImpl* prenderer2D, unsigned flags)
-            : TreeCacheNode(pnode, prenderer2D, flags),
-              Children((*reinterpret_cast<const void* const**>(this) = DAT_142ec9570, List<TreeCacheNode, TreeCacheNode>()))
-        {
-        }
-    }
-}
-}   // namespace f4m_1421cca00
-
 // @f4 0x1421cca50
 // Scaleform::Render::TreeNodeArray::TreeNodeArray   render_treenode.cpp:602
 namespace f4m_1421cca60 {
@@ -669,42 +584,6 @@ void* Render_Scale9GridRect_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421cd1f0
-
-// @f4 0x1421cd220
-// Scaleform::Render::TreeCacheContainer::`scalar deleting destructor'
-namespace f4m_1421cd230 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Render_TreeCacheContainer_dtor(void*, int);
-
-void* Render_TreeCacheContainer_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Render_TreeCacheContainer_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421cd230
 
 // @f4 0x1421cd440
 // Scaleform::Render::TreeNode::ClearProjectionMatrix3D   render_treenode.cpp:367

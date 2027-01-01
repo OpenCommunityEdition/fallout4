@@ -68,6 +68,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::MovieDefImpl::BindTaskData>::Ptr(Scaleform::Ptr<Scaleform::GFx::MovieDefImpl::BindTaskData> &);
 template Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider>::Ptr(Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> &);
 template bool Scaleform::HashNode<Scaleform::Render::ShapeMeshProvider *, Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider>, Scaleform::FixedSizeHash<Scaleform::Render::ShapeMeshProvider *>>::operator==<Scaleform::Render::ShapeMeshProvider *>(Scaleform::Render::ShapeMeshProvider *const &) const;
@@ -419,18 +427,24 @@ template Scaleform::GFx::MovieDataDef::SceneInfo & Scaleform::ArrayBase<Scalefor
 template Scaleform::GFx::ImportData::Symbol & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ImportData::Symbol, Scaleform::AllocatorLH<Scaleform::GFx::ImportData::Symbol, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::MovieDefImpl> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, 264>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::MovieDefImpl> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, 264>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::AtomicPtr<Scaleform::GFx::FontDataUseNode>::operator Scaleform::GFx::FontDataUseNode *() const;
-template Scaleform::AtomicPtr<Scaleform::GFx::FrameBindData>::operator Scaleform::GFx::FrameBindData *() const;
-template Scaleform::AtomicPtr<Scaleform::GFx::ImportData>::operator Scaleform::GFx::ImportData *() const;
-template Scaleform::Ptr<Scaleform::GFx::MovieDefImpl::BindTaskData>::operator Scaleform::GFx::MovieDefImpl::BindTaskData *() const;
-template Scaleform::Ptr<Scaleform::GFx::FontPackParams>::operator Scaleform::GFx::FontPackParams *() const;
-template Scaleform::Ptr<Scaleform::GFx::ImagePacker>::operator Scaleform::GFx::ImagePacker *() const;
-template Scaleform::Ptr<Scaleform::GFx::MovieDataDef::LoadTaskData>::operator Scaleform::GFx::MovieDataDef::LoadTaskData *() const;
-template Scaleform::Ptr<Scaleform::GFx::LoadUpdateSync>::operator Scaleform::GFx::LoadUpdateSync *() const;
-template Scaleform::Ptr<Scaleform::GFx::MovieDefBindStates>::operator Scaleform::GFx::MovieDefBindStates *() const;
-template Scaleform::Ptr<Scaleform::GFx::ProgressHandler>::operator Scaleform::GFx::ProgressHandler *() const;
-template Scaleform::HashNode<Scaleform::Render::ShapeMeshProvider *, Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider>, Scaleform::FixedSizeHash<Scaleform::Render::ShapeMeshProvider *>>::NodeRef::operator Scaleform::Render::ShapeMeshProvider *const &() const;
-template Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::StringLH, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeRef::operator Scaleform::GFx::ResourceId const &() const;
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::GFx::FontDataUseNode>, Scaleform::GFx::FontDataUseNode *>;
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::GFx::FrameBindData>, Scaleform::GFx::FrameBindData *>;
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::GFx::ResourceDataNode>, Scaleform::GFx::ResourceDataNode *>;
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::GFx::ImportData>, Scaleform::GFx::ImportData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl::BindTaskData>, Scaleform::GFx::MovieDefImpl::BindTaskData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ConstShapeNoStyles>, Scaleform::GFx::ConstShapeNoStyles *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontPackParams>, Scaleform::GFx::FontPackParams *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ImagePacker>, Scaleform::GFx::ImagePacker *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ImageShapeCharacterDef>, Scaleform::GFx::ImageShapeCharacterDef *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ImportVisitor>, Scaleform::GFx::ImportVisitor *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieDataDef::LoadTaskData>, Scaleform::GFx::MovieDataDef::LoadTaskData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::LoadUpdateSync>, Scaleform::GFx::LoadUpdateSync *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::MemoryHeap>, Scaleform::MemoryHeap *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MovieDefBindStates>, Scaleform::GFx::MovieDefBindStates *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ProgressHandler>, Scaleform::GFx::ProgressHandler *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::SwfShapeCharacterDef>, Scaleform::GFx::SwfShapeCharacterDef *>;
+template struct EmitConversion<Scaleform::HashNode<Scaleform::Render::ShapeMeshProvider *, Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider>, Scaleform::FixedSizeHash<Scaleform::Render::ShapeMeshProvider *>>::NodeRef, Scaleform::Render::ShapeMeshProvider *const &>;
+template struct EmitConversion<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::StringLH, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>>::NodeRef, Scaleform::GFx::ResourceId const &>;
 template Scaleform::GFx::FontDataUseNode * Scaleform::AtomicPtr<Scaleform::GFx::FontDataUseNode>::operator->() const;
 template Scaleform::GFx::ResourceDataNode * Scaleform::AtomicPtr<Scaleform::GFx::ResourceDataNode>::operator->() const;
 template Scaleform::GFx::ImportData * Scaleform::AtomicPtr<Scaleform::GFx::ImportData>::operator->() const;

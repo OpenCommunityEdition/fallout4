@@ -1,8 +1,14 @@
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bsscript/bsscriptinternalscriptfunction.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 
+extern BSFixedString sUnknownC;
+
 namespace BSScript { namespace Internal {
+
+ScriptFunction::CreationParameters::CreationParameters() : bStatic(false), sSourceFilename(sUnknownC) {}
 
 const BSFixedString &ScriptFunction::GetName() const {
     return sName;

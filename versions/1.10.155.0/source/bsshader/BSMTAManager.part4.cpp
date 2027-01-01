@@ -294,64 +294,6 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t arg1, uint64_t arg
 }
 }   // namespace f4m_142860b80
 
-// @f4 0x142860c00
-// BSMTAManager::DeferRegisterGeometryGroupPass   bsmtamanager.cpp:549
-namespace f4m_142860c10 {
-// Forward declarations of game types (private types not in shared headers; Q5 flagged but accepted)
-struct BSBatchRenderer;
-struct BSRenderPass;
-struct BSBatchRenderer_GeometryGroup;
-enum BSBatchRenderer_GEOMETRY_GROUP_ENUM : unsigned int;
-
-// TLS index for BSMTAManager thread-local block
-extern unsigned tls_index;
-
-// Thread-local BSMTAManager data at .tls offset 0x1550
-// (pointer to the BSTArray; the original adds 0x18 to get the array base)
-extern __declspec(thread) void* BSMTAManager_pJobDataTLS;
-
-// BSTArray::Add template specialization (callee)
-extern "C" void __fastcall BSTArray_Add(
-    void* arrThis,
-    BSBatchRenderer* apBatchRenderer,
-    BSRenderPass* apRenderPass,
-    BSBatchRenderer_GEOMETRY_GROUP_ENUM aGroup,
-    BSBatchRenderer_GeometryGroup* apGeometryGroup,
-    bool aAddToFront);
-
-// BSMTAManager_DeferRegisterGeometryGroupPass: 73 bytes
-// BSMTAManager::DeferRegisterGeometryGroupPass  // src: PDB 1.10.155
-void __fastcall BSMTAManager_DeferRegisterGeometryGroupPass(
-    BSBatchRenderer *apBatchRenderer,
-    BSRenderPass *apRenderPass,
-    BSBatchRenderer_GEOMETRY_GROUP_ENUM aGroup,
-    BSBatchRenderer_GeometryGroup *apGeometryGroup,
-    bool aAddToFront)
-{
-    // Access TLS variable; compiler emits: load _tls_index, load gs:[0x58], index TlsSlots, load variable
-    void* p = BSMTAManager_pJobDataTLS;
-    void* arr = (char*)p + 0x18;
-
-    BSTArray_Add(arr, apBatchRenderer, apRenderPass, aGroup, apGeometryGroup, aAddToFront);
-}
-}   // namespace f4m_142860c10
-
-// @f4 0x142860d60
-// BSMTAManager::CalculateBoneMatrices   bsmtamanager.cpp:417
-namespace f4m_142860d70 {
-extern void** BSMTAManager_CalculateBoneMatricesTasksA;
-extern uint32_t DAT_146723a90;
-void BSGraphics_Utility_CalculateBoneMatrices(void* entry);
-
-// Runs BSGraphics_Utility_CalculateBoneMatrices on every entry of the array at 0x146723a80.
-void BSMTAManager_CalculateBoneMatrices()
-{
-    for (uint32_t i = 0; i < DAT_146723a90; ++i) {
-        BSGraphics_Utility_CalculateBoneMatrices(BSMTAManager_CalculateBoneMatricesTasksA[i]);
-    }
-}
-}   // namespace f4m_142860d70
-
 // @f4 0x142860da0
 // BSMTAManager::ExecuteDeferredTasks   bsmtamanager.cpp:429
 namespace f4m_142860db0 {
@@ -458,29 +400,6 @@ void Reset() {
 }
 }
 }   // namespace f4m_142860ec0
-
-// @f4 0x142860f70
-// BSMTAManager::HasSharedSkinInstance   bsmtamanager.cpp:498
-namespace f4m_142860f80 {
-struct Inner_142860f80 {
-    char pad00[8];
-    uint32_t count;  // 08
-};
-struct Object_142860f80 {
-    char pad00[0x140];
-    Inner_142860f80* inner;  // 140
-};
-
-// True when the inner object (+0x140) has more than one entry.
-bool BSMTAManager_HasSharedSkinInstance(Object_142860f80* object)
-{
-    Inner_142860f80* inner = object->inner;
-    if (inner && inner->count > 1) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_142860f80
 
 // @f4 0x142860f90
 // BSMTAManager::JobFunc   bsmtamanager.cpp:558
@@ -590,37 +509,6 @@ uint32_t PointerPairArray_1428610f0::BSTArray_Add_2(void* a_first, void* a_secon
     return Add(item);
 }
 }   // namespace f4m_1428610f0
-
-// @f4 0x142861150
-// BSTArray<BSMTAManager::RegisterGeometryGroupPassTask,BSTArrayHeapAllocator>::Add<BSBatchRenderer *,BSRenderPass *,enum BSBatchRenderer::GEOMETRY_GROUP_ENUM,BSBatchRenderer::GeometryGroup *,bool>   bstarray.inl:677
-namespace f4m_142861160 {
-struct Entry {
-    void* a;
-    void* b;
-    void* c;
-    uint32_t d;
-    uint8_t e;
-
-    Entry(void* a_, void* b_, void* c_, uint32_t d_, uint8_t e_)
-        : a(a_), b(b_), c(c_), d(d_), e(e_) {}
-};
-
-class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t Add(void* a, void* b, uint32_t d, void* c, uint8_t e);
-};
-
-uint32_t EntryArray::Add(void* a, void* b, uint32_t d, void* c, uint8_t e)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, 0x20);
-    if (index != 0xFFFFFFFF) {
-        void* slot = (uint8_t*)data + (uint64_t)index * 0x20;
-        new (slot) Entry(a, b, c, d, e);
-    }
-    return index;
-}
-}   // namespace f4m_142861160
 
 // @f4 0x1428611e0
 // BSTArray<BSMTAManager::RegisterObjectTask,BSTArrayHeapAllocator>::Add<BSGeometry *,int,BSBatchRenderer::GeometryGroup *,bool>   bstarray.inl:665
@@ -917,17 +805,6 @@ void BSMTAManager_JobData_dtor(int64_t *argument1)
   return;
 }
 }   // namespace f4m_142861740
-
-// @f4 0x142861a90
-// BSMTAManager::CalculateBoneMatricesTask::Execute   bsmtamanager.cpp:143
-namespace f4m_142861aa0 {
-void BSGraphics_Utility_CalculateBoneMatrices(void*);
-
-void BSMTAManager_CalculateBoneMatricesTask_Execute(void* apArg1)
-{
-    BSGraphics_Utility_CalculateBoneMatrices(*(void**)apArg1);
-}
-}   // namespace f4m_142861aa0
 
 // @f4 0x142861ae0
 // BSMTAManager::RegisterObjectTask::Execute   bsmtamanager.cpp:80

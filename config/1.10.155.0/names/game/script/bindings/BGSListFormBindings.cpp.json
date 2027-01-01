@@ -7,5 +7,14 @@
 "BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
 "QNoneValue_2_destroy_noneVar": "??__FnoneVar@?1??QNoneValue@Variable@BSScript@@SAAEBV12@XZ@YAXXZ",
 "atexit_f": "atexit"
+},
+"2": {
+"?BGSListForm_RemoveAllScriptAddedForms@f4m_1413d3aa0@@YAXPEAX00@Z": "?RemoveAllScriptAddedForms@BGSListForm@@QEAAXXZ",
+"?f_6_mem_FormList_Revert_FormList_Revert@f4m_1413d3aa0@@YAXPEAX00@Z": "`GameScript::BindListFormToScript'::`6'::mem_FormList_Revert::FormList_Revert",
+"BSScript_TypeTraits_ExtractFromVariable": "?ExtractFromVariable@?$TypeTraits@PEAVBGSListForm@@@BSScript@@SAPEAVBGSListForm@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
+"BSScript_Variable_Assign": "?Assign@Variable@BSScript@@AEAAXAEBV12@@Z",
+"BSScript_Variable_Cleanup": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+"QNoneValue_2_destroy_noneVar": "??__FnoneVar@?1??QNoneValue@Variable@BSScript@@SAAEBV12@XZ@YAXXZ",
+"atexit_f": "atexit"
 }
 }

@@ -491,23 +491,6 @@ namespace Scaleform
 }   // namespace f4m_14213e740
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x14213e7e0
-// Scaleform::Render::ContextImpl::RTHandle::~RTHandle   render_context.cpp:691
-namespace f4m_14213e7f0 {
-struct Holder_14213e7f0 {
-    void* ptr;
-};
-
-void Scaleform_RefCountImpl_Release(void* ptr);
-
-void ContextImpl_RTHandle_dtor(Holder_14213e7f0* holder)
-{
-    void* ptr = holder->ptr;
-    if (ptr != 0)
-        Scaleform_RefCountImpl_Release(ptr);
-}
-}   // namespace f4m_14213e7f0
-
 // @f4 0x14213e830
 // Scaleform::Render::ContextImpl::Snapshot::~Snapshot   render_context.cpp:515
 namespace f4m_14213e840 {

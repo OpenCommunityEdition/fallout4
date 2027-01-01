@@ -6,6 +6,7 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -22,6 +23,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::StoreCast<hkClass const *>(hkClass const *);
 template void hkArrayUtil::constructWithArray<hkClass *>(hkClass **, int, hkClass *const *, hkTrait::TraitBool<1>);
@@ -45,6 +47,4 @@ template hkBool hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::ha
 template unsigned int hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::insert(hkClass const *, int);
 template hkResult hkArray<hkClass *, hkContainerTempAllocator>::reserve(int);
 
-#ifdef BETAVERSION
 template struct Emit<const hkFlags<hkClassMember::FlagValues, unsigned short> & (hkClassMember::*)() const, &hkClassMember::getFlags>;
-#endif

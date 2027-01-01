@@ -6,6 +6,7 @@ class __declspec(dllexport) MenuCursor;
 
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
 #include "bscore/bstscattertable.h"

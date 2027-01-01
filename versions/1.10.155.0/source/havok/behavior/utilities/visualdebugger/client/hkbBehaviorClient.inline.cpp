@@ -25,6 +25,7 @@ class __declspec(dllexport) hkbVariableInfo;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -35,11 +36,20 @@ class __declspec(dllexport) hkbVariableInfo;
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
+#include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/hkbvdbcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkReferencedObject * hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::LoadCast<hkReferencedObject *>(unsigned __int64);
@@ -95,7 +105,12 @@ template hkRefPtr<hkbAuxiliaryNodeInfo> const & hkArrayBase<hkRefPtr<hkbAuxiliar
 template hkRefPtr<hkbClientCharacterState> & hkArrayBase<hkRefPtr<hkbClientCharacterState>>::operator[](int);
 template hkRefPtr<hkbClientCharacterState> const & hkArrayBase<hkRefPtr<hkbClientCharacterState>>::operator[](int) const;
 template hkRefPtr<hkbNodeInternalStateInfo> & hkArrayBase<hkRefPtr<hkbNodeInternalStateInfo>>::operator[](int);
-template hkRefPtr<hkbClientCharacterState>::operator hkbClientCharacterState *() const;
+template struct EmitConversion<hkEnum<hkbCharacterInfo::Event, unsigned char>, hkbCharacterInfo::Event>;
+template struct EmitConversion<hkEnum<hkbWorldEnums::SimulationState, unsigned char>, hkbWorldEnums::SimulationState>;
+template struct EmitConversion<hkRefPtr<hkbLinkedSymbolInfo const>, hkbLinkedSymbolInfo const *>;
+template struct EmitConversion<hkRefPtr<hkbAuxiliaryNodeInfo>, hkbAuxiliaryNodeInfo *>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraphInternalState>, hkbBehaviorGraphInternalState *>;
+template struct EmitConversion<hkRefPtr<hkbClientCharacterState>, hkbClientCharacterState *>;
 template hkbLinkedSymbolInfo const * hkRefPtr<hkbLinkedSymbolInfo const>::operator->() const;
 template hkbBehaviorGraphInternalState * hkRefPtr<hkbBehaviorGraphInternalState>::operator->() const;
 template hkbClientCharacterState * hkRefPtr<hkbClientCharacterState>::operator->() const;

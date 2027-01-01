@@ -251,50 +251,6 @@ extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *sel
 }
 }   // namespace f4m_141cf8ed0
 
-// @f4 0x141cf9060
-// BSBoneLODExtraData::BSBoneLODExtraData   bsbonelodextradata.cpp:31
-namespace f4m_141cf9070 {
-// Stand-in for the NiExtraData base object (0x18 bytes).
-struct NiExtraData {
-    NiExtraData();
-    virtual ~NiExtraData();
-    unsigned char pad[0x10];
-};
-
-// The BoneLODA array's two storage helpers; its constructor is inlined into
-// the enclosing constructor by the compiler.
-struct BoneLODArray {
-    BSTArrayHeapAllocator allocator; // +0x00 (this+0x18)
-    BSTArrayBase arrayBase;          // +0x10 (this+0x28)
-    BoneLODArray();
-};
-
-// BSBoneLODExtraData: NiExtraData base at +0x00, BoneLODA at +0x18.
-struct BSBoneLODExtraData : NiExtraData {
-    BoneLODArray BoneLODA;
-    BSBoneLODExtraData();
-};
-
-extern "C" {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-void NiExtraData_SetName(void* self, const char* data);
-extern char BSBoneLODExtraData_TagS[];
-}
-
-BoneLODArray::BoneLODArray()
-{
-    BSTArrayHeapAllocator_ctor(&allocator);
-    BSTArrayBase_ctor(&arrayBase);
-}
-
-// src: PC_PDB_2019 0x141cf9070
-BSBoneLODExtraData::BSBoneLODExtraData()
-{
-    NiExtraData_SetName(this, BSBoneLODExtraData_TagS);
-}
-}   // namespace f4m_141cf9070
-
 // @f4 0x141cf94f0
 // BSBoneLODTuple::BSBoneLODTuple   bsbonelodextradata.h:44
 namespace f4m_141cf9500 {

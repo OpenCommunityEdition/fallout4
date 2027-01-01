@@ -14,6 +14,7 @@ class __declspec(dllexport) CountdownTimer;
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstcachedcalculation.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -44,6 +45,9 @@ class __declspec(dllexport) CountdownTimer;
 #include "shared/magic/effectsetting.h"
 #endif
 
+template unsigned int ArrayPartitionRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &, ArrayQuickSortFunctor<float> const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &, ArrayQuickSortFunctor<float> const &, unsigned int, unsigned int);
+template bool ConditionalClearValue<BSTValueEventSource<CurrentRadsDisplayMagnitude>>(BSTValueEventSource<CurrentRadsDisplayMagnitude> &, ClearValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<CurrentRadiationSourceCount>>(BSTValueEventSource<CurrentRadiationSourceCount> &, unsigned int const &, SetValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<CurrentRadsDisplayMagnitude>>(BSTValueEventSource<CurrentRadsDisplayMagnitude> &, float const &, SetValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<CurrentRadsPercentOfLethal>>(BSTValueEventSource<CurrentRadsPercentOfLethal> &, float const &, SetValueCondition);
@@ -57,6 +61,7 @@ template unsigned int Find<BSTEventSink<CurrentRadiationSourceCount> *, ArrayEqu
 template unsigned int Find<BSTEventSink<CurrentRadiationSourceCount> *, BSTArrayHeapAllocator, BSTEventSink<CurrentRadiationSourceCount> *>(BSTArray<BSTEventSink<CurrentRadiationSourceCount> *, BSTArrayHeapAllocator> const &, BSTEventSink<CurrentRadiationSourceCount> *const &);
 template unsigned int Find<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>, BSTArrayHeapAllocator, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>(BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> const &);
 template unsigned int Find<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>(BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const &);
+template unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>, float>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> const &, float const &, ArrayQuickSortFunctor<float> const &, bool &);
 template unsigned int FindFirstGreaterEqualSorted<float, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> const &, float const &);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<CurrentRadiationSourceCount>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount>>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -69,6 +74,7 @@ template bool IsInArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSource
 template void BSTGlobalEvent::Notify<CurrentRadiationSourceCount>(CurrentRadiationSourceCount const &);
 template void BSTGlobalEvent::Notify<CurrentRadsDisplayMagnitude>(CurrentRadsDisplayMagnitude const &);
 template void BSTGlobalEvent::Notify<CurrentRadsPercentOfLethal>(CurrentRadsPercentOfLethal const &);
+template void QuickSort<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &, ArrayQuickSortFunctor<float> const &);
 template void QuickSort<float, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &);
 template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *);
 template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>(BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>> *);
@@ -284,7 +290,6 @@ template BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *> BSTArray<B
 template BSTArrayIterator<PlayerRadiationDamageData> BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>>::end();
 
 #ifdef BETAVERSION
-template bool ConditionalClearValue<BSTValueEventSource<CurrentRadsDisplayMagnitude>>(BSTValueEventSource<CurrentRadsDisplayMagnitude> &, ClearValueCondition);
 template unsigned int Find<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>, PlayerRadiationDamageData>(BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>> const &, PlayerRadiationDamageData const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>(nsUIDebug::OverlayEventT<HUDRadiationOverlay> const &);
 template ActiveEffect & mustDerefHelper::mustDerefT<ActiveEffect>(ActiveEffect *, char const *);

@@ -66,37 +66,6 @@ CellLoaderTask_1403914a0::CellLoaderTask_1403914a0(void* apLoader, TESObjectCELL
 }
 }   // namespace f4m_1403914a0
 
-// @f4 0x140391540
-// CellLoaderTask::~CellLoaderTask   exteriorcellloader.cpp:103
-namespace f4m_140391550 {
-extern "C" void* DAT_142c846f8;
-extern "C" void IOTask_dtor(void* self);
-
-struct RefCounted_140391550 {
-    virtual void Release(uint32_t flags);
-    uint64_t unk08[5];
-    uint32_t refCount;
-};
-
-struct CellLoaderTask_140391550 {
-    void* vtable;
-    uint64_t unk08[12];
-    RefCounted_140391550* unk68;
-};
-
-extern "C" void CellLoaderTask_dtor(CellLoaderTask_140391550* self)
-{
-    self->vtable = &DAT_142c846f8;
-    RefCounted_140391550* ref = self->unk68;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) == 0) {
-            ref->Release(1);
-        }
-    }
-    IOTask_dtor(self);
-}
-}   // namespace f4m_140391550
-
 // @f4 0x140391580
 // CellLoaderTask::Run   exteriorcellloader.cpp:129
 namespace f4m_140391590 {
@@ -2012,50 +1981,6 @@ void CellLoaderTaskMap_1403941c0::BSTScatterTableBase_KillTable_2(CancelFunctor_
 #pragma pop_macro("IOManager_1403941c0")
 #pragma pop_macro("IOTask_1403941c0")
 #pragma pop_macro("MemoryManager_1403941c0")
-
-// @f4 0x140394f10
-// CellLoaderTask::`scalar deleting destructor'
-namespace f4m_140394f20 {
-extern "C" void* DAT_142c846f8;
-extern "C" void IOTask_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct CellLoaderTask_140394f20 {
-    void* vtable;
-    uint64_t unk08[12];
-    void* unk68;
-};
-
-struct RefCounted_140394f20 {
-    void** vtable;
-    uint64_t unk08[5];
-    volatile long refCount;
-};
-
-extern "C" CellLoaderTask_140394f20* CellLoaderTask_scalar_deleting_destructor(CellLoaderTask_140394f20* self, int flags)
-{
-    self->vtable = &DAT_142c846f8;
-    RefCounted_140394f20* ref = static_cast<RefCounted_140394f20*>(self->unk68);
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (*ReleaseFn)(void*, int);
-            ReleaseFn fn = reinterpret_cast<ReleaseFn>(ref->vtable[0]);
-            fn(ref, 1);
-        }
-    }
-    IOTask_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140394f20
 
 // @f4 0x140394f90
 // ExteriorCellLoader::`scalar deleting destructor'

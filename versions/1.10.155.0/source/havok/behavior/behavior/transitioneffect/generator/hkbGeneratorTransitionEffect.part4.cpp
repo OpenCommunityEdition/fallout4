@@ -652,28 +652,6 @@ void hkbGeneratorTransitionEffect::getChildren(int flags, ChildrenInfo &children
 }
 }   // namespace f4m_1418d3510
 
-// @f4 0x1418d3870
-// hkbGeneratorTransitionEffect::cloneNode   hkbgeneratortransitioneffect.cpp:426
-namespace f4m_1418d3880 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbGeneratorTransitionEffect_ctor(uint64_t, uint64_t);
-
-void hkbGeneratorTransitionEffect_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd8));
-  if (value1 == 0) {
-    return;
-  }
-  hkbGeneratorTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_1418d3880
-
 // @f4 0x1418d38c0
 // hkbGeneratorTransitionEffect::generate   hkbgeneratortransitioneffect.cpp:143
 namespace f4m_1418d38d0 {

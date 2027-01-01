@@ -1089,33 +1089,6 @@ namespace hknpInternalMotionUtilFunctions
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141753b80
-// hkMxQuaternionf_Implementation::setMulQH<1>   hkmxquaternionf.inl:67
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_141753b90 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-#define g_vectorfConstants g_vectorfConstants_f
-
-
-// src: PC_PDB_2019 0x141753b90
-void hkMxQuaternionf_Implementation_setMulQH(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1>& p, const hkMxQuaternionf<1>& q)
-{
-    self->setMulQ(p, q);
-}
-}   // namespace f4m_141753b90
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")
-#pragma pop_macro("hkSse_floatTwo")
-
 // @f4 0x141753d00
 // hknpInternalMotionUtilFunctions2::updateBodyTransforms<1>   hknpinternalmotionutil.inl:113
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1423,30 +1396,3 @@ void hknpMotionUtil::_sweepBodyAndCalcAabb(hknpBody* body, const hknpShape* shap
 }
 }   // namespace f4m_141754200
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141754b00
-// hkMxQuaternionf<1>::setMulQ   hkmxquaternionf.inl:73
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_141754b10 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-#define g_vectorfConstants g_vectorfConstants_f
-
-
-// src: PC_PDB_2019 0x141754b10
-void hkMxQuaternionf_setMulQ(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1>& p, const hkMxQuaternionf<1>& q)
-{
-    self->setMulQ(p, q);
-}
-}   // namespace f4m_141754b10
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")
-#pragma pop_macro("hkSse_floatTwo")

@@ -59,3 +59,8 @@ bool BSPSysArrayEmitter::IsEqual(NiObject *apObject) {
 void BSPSysArrayEmitter::GetPointFromGeometry(NiAVObject *pObject, NiPoint3 &arPos, NiPoint3 &arVel) {
     arPos = NiPoint3::ZERO;
 }
+
+void BSPSysArrayEmitter::SetEmitterObj(NiAVObject *apEmitter) {
+    m_pkEmitterObj = apEmitter;
+    SetupArray();
+}

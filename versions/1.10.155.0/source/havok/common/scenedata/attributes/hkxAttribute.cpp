@@ -6,6 +6,9 @@
 
 hkxAttribute::hkxAttribute() {}
 
+hkxAttribute::hkxAttribute(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_name(aFinishLoadedObjectFlag),
+                           m_value(aFinishLoadedObjectFlag) {}
+
 void hkxAttribute::setValue(hkReferencedObject *apReferencedObject, const hkClass *apClass) {
     m_value.set(apReferencedObject, apClass);
 }

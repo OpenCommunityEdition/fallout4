@@ -124,28 +124,6 @@ void hkbTimerModifier::update(const hkbContext &context, float timestep)
 }
 }   // namespace f4m_141ef60f0
 
-// @f4 0x141ef61d0
-// hkbTimerModifier::cloneNode   hkbtimermodifier.cpp:48
-namespace f4m_141ef61e0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTimerModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbTimerModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x78));
-  if (value1 == 0) {
-    return;
-  }
-  hkbTimerModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef61e0
-
 // @f4 0x141ef6220
 // hkbTimerModifier::hkbTimerModifier   hkbtimermodifier.cpp:34
 namespace f4m_141ef6230 {

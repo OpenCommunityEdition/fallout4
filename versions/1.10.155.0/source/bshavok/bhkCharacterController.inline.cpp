@@ -78,6 +78,14 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -169,7 +177,10 @@ template hknpShapeInstance & hkArrayBase<hknpShapeInstance>::operator[](int);
 template unsigned char & hkRelArray<unsigned char>::operator[](int);
 template hknpConvexPolytopeShape::Face & hkRelArray<hknpConvexPolytopeShape::Face>::operator[](int);
 template hkVector4f & hkRelArray<hkVector4f>::operator[](int);
-template hkRefPtr<hknpCharacterStateManager>::operator hknpCharacterStateManager *() const;
+template struct EmitConversion<hkRefPtr<bhkCharacterState>, bhkCharacterState *>;
+template struct EmitConversion<hkRefPtr<hknpCapsuleShape>, hknpCapsuleShape *>;
+template struct EmitConversion<hkRefPtr<hknpCharacterStateManager>, hknpCharacterStateManager *>;
+template struct EmitConversion<hkRefPtr<hknpConvexShape>, hknpConvexShape *>;
 template hknpShape const * hkRefPtr<hknpShape const>::operator->() const;
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<bhkNPCollisionObject *, DamageImpactData *>::operator()(bhkNPCollisionObject *const &, DamageImpactData *);
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(NiPointer<bhkNPCollisionObject> const &);

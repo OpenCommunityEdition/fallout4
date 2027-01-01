@@ -85,30 +85,6 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
 }
 }   // namespace f4m_140c33390
 
-// @f4 0x140c33440
-// PipboyPerksData::PipboyPerksData   pipboyperksdata.cpp:52
-namespace f4m_140c33450 {
-void PipboyDataGroup_ctor(char*);
-void BSTArrayBase_ctor(char*);
-void BSTArrayHeapAllocator_ctor(char*);
-extern char DAT_142d2bcf0[];
-extern char DAT_142d2bd18[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPerksData_ctor(char* arg0, void* arg1, char* arg2)
-{
-    PipboyDataGroup_ctor(arg0);
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = arg2;
-    *reinterpret_cast<char**>(arg0) = DAT_142d2bcf0;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = DAT_142d2bd18;
-    BSTArrayHeapAllocator_ctor((arg0 + 0xA8));
-    BSTArrayBase_ctor((arg0 + 0xB8));
-    BSTArrayHeapAllocator_ctor((arg0 + 0xC0));
-    BSTArrayBase_ctor((arg0 + 0xD0));
-    return arg0;
-}
-}   // namespace f4m_140c33450
-
 // @f4 0x140c33610
 // PipboyPerksData::DoClearData   pipboyperksdata.cpp:58
 namespace f4m_140c33620 {
@@ -599,33 +575,6 @@ bool BGSPerkScrapTree::InsertEntry(
   return true;
 }
 }   // namespace f4m_140c34170
-
-// @f4 0x140c349c0
-// PipboyPerksData::`scalar deleting destructor'
-namespace f4m_140c349d0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyPerksData;
-
-void PipboyPerksData_dtor(PipboyPerksData* object);  // PipboyPerksData's destructor
-
-// src: RTTI (slot 0 of PipboyPerksData's vtable, .?AVPipboyPerksData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
-{
-    PipboyPerksData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c349d0
 
 // @f4 0x140c34da0
 // BSTBTreePolicy<BGSPerk const *,BGSPerk const *,BSTScrapSet<BGSPerk const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259

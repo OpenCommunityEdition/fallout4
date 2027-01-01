@@ -1,14 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclObjectSpaceSkinPOperatorReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclObjectSpaceSkinPOperator;
-#ifdef BETAVERSION
 class __declspec(dllexport) hclObjectSpaceDeformer;
 class __declspec(dllexport) hclOperator;
 class __declspec(dllexport) hclObjectSpaceSkinOperator;
-#endif
 
 #include "havok/cloth/cloth/operator/objectspaceskin/hclobjectspaceskinpoperator.h"
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformer.h"
 #include "havok/cloth/cloth/operator/objectspaceskin/hclobjectspaceskinoperator.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -21,9 +18,7 @@ class __declspec(dllexport) hclObjectSpaceSkinOperator;
 #include "havok/source/cloth/cloth/operator/hcloperatortype.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::destruct<hclObjectSpaceDeformer::FourBlendEntryBlock>(hclObjectSpaceDeformer::FourBlendEntryBlock *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclObjectSpaceDeformer::LocalBlockP>(hclObjectSpaceDeformer::LocalBlockP *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclObjectSpaceDeformer::LocalBlockUnpackedP>(hclObjectSpaceDeformer::LocalBlockUnpackedP *, int, hkTrait::TraitBool<0>);
@@ -80,4 +75,3 @@ template int hkArrayBase<hclObjectSpaceDeformer::LocalBlockUnpackedP>::getCapaci
 template int hkArrayBase<hclObjectSpaceDeformer::OneBlendEntryBlock>::getCapacity() const;
 template int hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::getCapacity() const;
 template int hkArrayBase<hclObjectSpaceDeformer::TwoBlendEntryBlock>::getCapacity() const;
-#endif

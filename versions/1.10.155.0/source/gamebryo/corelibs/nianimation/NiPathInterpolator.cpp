@@ -8,6 +8,14 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+void _NiFree(void *);
+
+NiPathInterpolator::~NiPathInterpolator() {
+    m_spPathData = 0;
+    m_spPctData = 0;
+    _NiFree(m_pfPartialLength);
+}
+
 unsigned short NiPathInterpolator::GetKeyChannelCount() const {
     return 2;
 }

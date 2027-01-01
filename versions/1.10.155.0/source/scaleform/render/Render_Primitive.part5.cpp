@@ -79,15 +79,6 @@ void HashSetBase_142329ad0::add(void* pmemAddr, const uint64_t& key, size_t hash
 } // namespace Scaleform
 }   // namespace f4m_142329ad0
 
-// @f4 0x14232b780
-// Scaleform::Ptr<Scaleform::Render::Mesh>::operator Scaleform::Render::Mesh *   sf_refcount.h:534
-namespace f4m_14232b790 {
-__int64 operator_Scaleform_Render_Mesh(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14232b790
-
 // @f4 0x14232f100
 // Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *,Scaleform::Render::PrimitiveFill::PtrHashFunctor,Scaleform::Render::PrimitiveFill::PtrHashFunctor,Scaleform::AllocatorLH<Scaleform::Render::Pr   sf_hash.h:829
 namespace f4m_14232f110 {

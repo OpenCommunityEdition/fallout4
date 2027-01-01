@@ -1,9 +1,12 @@
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/modifier/wrapper/hkbmodifierwrapper.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+
+hkbModifierWrapper::hkbModifierWrapper(hkbNodeType aeHkbNodeType) : hkbModifier(aeHkbNodeType) {}
 
 bool hkbModifierWrapper::isValid(const hkbCharacter *apHkbCharacter, hkStringPtr &arStringPtr) const {
     if (!m_modifier) {

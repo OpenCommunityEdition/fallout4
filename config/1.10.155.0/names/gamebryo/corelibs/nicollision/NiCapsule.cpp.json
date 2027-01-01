@@ -1,8 +1,4 @@
 {
-"2": {
-"?NiCapsule_LoadBinary@f4m_141bfe3b0@@YAXPEAUState_141bfe3b0@1@PEAUArg_141bfe3b0@1@@Z": "?LoadBinary@NiCapsule@@QEAAXAEAVNiStream@@@Z",
-"?NiSegment_LoadBinary@f4m_141bfe3b0@@YAXPEAUState_141bfe3b0@1@PEAUArg_141bfe3b0@1@@Z": "?LoadBinary@NiSegment@@QEAAXAEAVNiStream@@@Z"
-},
 "3": {
 "??8NiSegment@f4m_141bfe360@@QEBA_NAEBV01@@Z": "??8NiSegment@@QEBA_NAEBV0@@Z",
 "??9NiCapsule@f4m_141bfe360@@QEBA_NAEBV01@@Z": "??9NiCapsule@@QEBA_NAEBV0@@Z"

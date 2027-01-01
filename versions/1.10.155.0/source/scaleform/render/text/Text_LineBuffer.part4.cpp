@@ -433,17 +433,6 @@ LineBuffer::GlyphIterator LineBuffer::Line::Begin(const Highlighter* phighlighte
 } // namespace Scaleform
 }   // namespace f4m_1423e9670
 
-// @f4 0x1423e97c0
-// Scaleform::Render::Text::LineBuffer::CalcLineSize   text_linebuffer.cpp:240
-namespace f4m_1423e97d0 {
-// Byte offset of the index's slot past a header.
-uint64_t Text_LineBuffer_CalcLineSize(uint32_t count, uint32_t index, int wide)
-{
-    uint32_t size = count * 8 + 0xb + (wide == 0 ? 0x1a : 0x26);
-    return ((uint64_t)size & ~7u) + (uint64_t)index * 8;
-}
-}   // namespace f4m_1423e97d0
-
 // @f4 0x1423ea7c0
 // Scaleform::Render::Text::LineBuffer::FindLineAtOffset   text_linebuffer.cpp:353
 namespace f4m_1423ea7d0 {

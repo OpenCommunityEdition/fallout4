@@ -188,17 +188,6 @@ void hkaLosslessCompressedAnimation::sampleIndividualFloatTracks(float time, con
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa3470
-// hkaLosslessCompressedAnimation::getSizeInBytes   hkalosslessanimation.cpp:269
-namespace f4m_141fa3480 {
-// src: PC_PDB_2019 0x141fa3480 (declaration types; members are read and written at byte offsets)
-
-int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
-{
-    return (int32_t)(((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
-}
-}   // namespace f4m_141fa3480
-
 // @f4 0x141fa34d0
 // hkaLosslessCompressedAnimation::getFrameTransform   hkalosslessanimation.cpp:284
 namespace f4m_141fa34e0 {

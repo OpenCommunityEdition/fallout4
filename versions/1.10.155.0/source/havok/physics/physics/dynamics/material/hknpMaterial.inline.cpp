@@ -5,6 +5,7 @@ class __declspec(dllexport) hkUFloat8;
 class __declspec(dllexport) hknpRefMaterial;
 class __declspec(dllexport) hkHalf;
 
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -13,6 +14,14 @@ class __declspec(dllexport) hkHalf;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 hkHalf (*phkMath_max2_hkHalf_hkHalf)(hkHalf, hkHalf) = &hkMath::max2<hkHalf, hkHalf>;
@@ -28,4 +37,7 @@ template hkRefPtr<hknpRefMaterial>::~hkRefPtr();
 template void hkEnum<hknpMaterial::CombinePolicy, unsigned char>::operator=(hknpMaterial::CombinePolicy);
 template void hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::operator=(hknpMaterial::MassChangerCategory);
 template hkBool hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::operator==(hknpMaterial::MassChangerCategory) const;
+template struct EmitConversion<hkEnum<hknpMaterial::CombinePolicy, unsigned char>, hknpMaterial::CombinePolicy>;
+template struct EmitConversion<hkEnum<hknpMaterial::MassChangerCategory, unsigned char>, hknpMaterial::MassChangerCategory>;
+template struct EmitConversion<hkEnum<hknpMaterial::TriggerType, unsigned char>, hknpMaterial::TriggerType>;
 template void hkFlags<void, int>::setWithMask(int, int);

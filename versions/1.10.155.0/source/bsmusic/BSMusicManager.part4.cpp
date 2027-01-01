@@ -233,27 +233,6 @@ int BSTBinaryHeap_FindInHeap(PointerArray* list, void* const* const* key)
 }
 }   // namespace f4m_142487780
 
-// @f4 0x142487b60
-// `anonymous namespace'::NoMusic::NoMusic   bsmusicmanager.cpp:133
-namespace f4m_142487b70 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x4];
-	unsigned char uiValue;
-};
-extern void* DAT_14302dca8[];
-void BSIMusicType_ctor(Object* apThis);
-
-Object* NoMusic_ctor(Object* apThis)
-{
-	BSIMusicType_ctor(apThis);
-	apThis->pVtable = DAT_14302dca8;
-	apThis->uiValue = 0x64;
-	return apThis;
-}
-}   // namespace f4m_142487b70
-
 // @f4 0x142487cc0
 // BSTEventSource<BSMusicEvent>::~BSTEventSource<BSMusicEvent>
 namespace f4m_142487cd0 {
@@ -373,30 +352,6 @@ void* ScalarDeletingDestructor(MusicEventSink* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_142487ea0
-
-// @f4 0x142487ee0
-// `anonymous namespace'::NoMusic::`scalar deleting destructor'
-namespace f4m_142487ef0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSIMusicType_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NoMusic_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSIMusicType_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142487ef0
 
 // @f4 0x142488220
 // BSTBinaryHeap<BSIMusicType *,`anonymous namespace'::TrackPriorityCompareFunctor,BSTArrayHeapAllocator>::MoveDown   bstbinaryheap.inl:353

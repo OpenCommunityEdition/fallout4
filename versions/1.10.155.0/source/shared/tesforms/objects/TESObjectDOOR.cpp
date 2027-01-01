@@ -4,16 +4,23 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/uimessagedata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/extradata/teleportdata.h"
+#include "shared/formcomponents/bgsopencloseform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/doorlock.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
 #include "shared/tesforms/objects/tesobjectdoor.local.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fAutoDoorDisplayDistance;
 extern SettingT<GameSettingCollection> fAutoDoorActivateDistance;
 namespace DoorLockpick { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern NiPointer<PlayerCharacter> pPlayer;
 
 SettingT<GameSettingCollection> fAutoDoorActivateDistance("fAutoDoorActivateDistance", 350.0f);
 SettingT<GameSettingCollection> fAutoDoorDisplayDistance("fAutoDoorDisplayDistance", 700.0f);
@@ -33,13 +40,42 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace DoorLockpick
 
+void TESObjectDOOR::InitializeData() {
+    pOpenSound = 0;
+    pCloseSound = 0;
+    pLoopSound = 0;
+    cFlags = 0;
+}
+
 namespace {
+
+void DetachTransitionCell(TESObjectREFR &arLinkedDoor) {
+    DoorTeleportData *pTeleport = arLinkedDoor.GetTeleport();
+    TESObjectCELL *pCELL = pTeleport ? pTeleport->QTransitionCell() : 0;
+    if (pCELL) {
+        TESObjectREFR *pFirstRefr = pCELL->GetFirstRefr(arLinkedDoor.GetObjectReference(), true);
+        if (pFirstRefr) {
+            pFirstRefr->AddTeleport()->Copy(pTeleport);
+            BGSOpenCloseForm::SetOpenState(pFirstRefr, false, true);
+        }
+    }
+}
 
 NormalDoorFadeCallback::NormalDoorFadeCallback(TESObjectDOOR *apDoor,
                                                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arDoorHandle) :
                                                pDoor(apDoor), hDoorHandle(arDoorHandle) {}
 
+void NormalDoorFadeCallback::OnFadeComplete() {
+    if (pDoor)
+        pDoor->HandlePlayerTeleport(hDoorHandle);
+}
+
 }  // namespace
+
+void TESObjectDOOR::HandleCloseStart(TESObjectREFR *apREFR, TESObjectREFR *apREFR2, bool abValue) {
+    if (!abValue && pCloseSound && apREFR && !apREFR->GetTeleport() && !pPlayer->IsSleepingorResting())
+        apREFR->PlayOneShotSoundAtRef(*pCloseSound);
+}
 
 bool TESObjectDOOR::CanActorOpenDoor(DoorLock *apDoorLock, TESObjectREFR *apDoorRef, Actor *apActor, bool &abOutMustPick) {
     return apDoorLock->CanActorUnlockDoorLock(apActor, apDoorRef, abOutMustPick);

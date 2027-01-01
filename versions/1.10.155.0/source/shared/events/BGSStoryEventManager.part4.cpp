@@ -54,29 +54,6 @@ Entry* BGSRegisteredStoryEvent_GetMemberByID(Object* object, uint32_t value)
 }
 }   // namespace f4m_1407ecf70
 
-// @f4 0x1407ed240
-// BGSStoryEventManager::GetEventData   bgsstoryeventmanager.cpp:120
-namespace f4m_1407ed250 {
-// A 40-byte record.
-struct Record {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-struct RecordArray {
-    Record* records;
-};
-
-// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
-Record* BGSStoryEventManager_GetEventData(RecordArray* array, uint32_t index)
-{
-    return &array->records[index];
-}
-}   // namespace f4m_1407ed250
-
 // @f4 0x1407ed260
 // BGSStoryEventManager::GetEventIndex   bgsstoryeventmanager.cpp:130
 namespace f4m_1407ed270 {
@@ -299,29 +276,6 @@ int Table::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key
     return result;
 }
 }   // namespace f4m_1407ed300
-
-// @f4 0x1407ed340
-// BGSStoryEventManager::GetEventMemberArray   bgsstoryeventmanager.cpp:162
-namespace f4m_1407ed350 {
-struct FUN_1407ed350_Entry
-{
-    uint64_t unk00;
-    void*    object; // 0x08
-    uint8_t  unk10[0x18];
-};
-
-// Reasoned: the object of entry i (40-byte entries at 0x00).
-struct FUN_1407ed350_Array
-{
-    void* BGSStoryEventManager_GetEventMemberArray(uint32_t index) const;
-    FUN_1407ed350_Entry* data;
-};
-
-void* FUN_1407ed350_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t index) const
-{
-    return data[index].object;
-}
-}   // namespace f4m_1407ed350
 
 // @f4 0x1407ed560
 // BGSStoryEventManager::BuildDisplayStringForEvent   bgsstoryeventmanager.cpp:296
@@ -567,80 +521,6 @@ void FUN_1407ed820_Object::BGSStoryEventManager_Revert()
         count = 0;
 }
 }   // namespace f4m_1407ed820
-
-// @f4 0x1407ed830
-// BGSStoryEventManager::AddEvent   bgsstoryeventmanager.cpp:174
-namespace f4m_1407ed840 {
-extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-
-struct Record
-{
-    uint8_t data[0x38];
-};
-
-struct RecordArray
-{
-    Record* records;
-    uint32_t count;
-    uint32_t capacity;
-};
-
-struct RecordTable
-{
-    uint8_t unk00[0x48];
-    RecordArray array;
-    uint8_t unk58[8];
-    BSSpinLock lock;
-
-    uint32_t BGSStoryEventManager_AddEvent(uint32_t key, void* extra);
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, int32_t spinCount);
-uint32_t BSTArray_Add(RecordArray* array, uint32_t key, void* extra);
-uint32_t BGSStoryEvent_AssignNextID(Record* record);
-
-// Remembers the thread's allocation context while another one is active.
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-    void Leave() { etMemContextS = previous; }
-};
-
-inline void ReleaseLock(BSSpinLock* lock)
-{
-    uint32_t count = lock->lockCount;
-    uint32_t remaining = count - 1;
-    if (remaining == 0)
-    {
-        lock->owningThread = remaining;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-}
-
-// Finds or creates the record for the key under the table lock and returns its value.
-uint32_t RecordTable::BGSStoryEventManager_AddEvent(uint32_t key, void* extra)
-{
-    AllocationContextScope scope;
-    scope.Enter(0x6c);
-    BSSpinLock_Lock(&lock, 0);
-    uint32_t index = BSTArray_Add(&array, key, extra);
-    uint32_t result = BGSStoryEvent_AssignNextID(&array.records[index]);
-    ReleaseLock(&lock);
-    scope.Leave();
-    return result;
-}
-}   // namespace f4m_1407ed840
 
 // @f4 0x142a6af20
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

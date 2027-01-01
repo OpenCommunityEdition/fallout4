@@ -24,6 +24,14 @@ class __declspec(dllexport) BSLODMultiIndexTriShape;
 #include "bscore/bscoretypes.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection>(NiAVObject *, BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection &);
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessShaderProperty>(NiAVObject *, BSMultiIndexTriShapeUtils::DoProcessShaderProperty &);
 template BSTArrayConstIterator<NiPointer<NiProperty>>::BSTArrayConstIterator(NiPointer<NiProperty> const *);
@@ -34,6 +42,7 @@ template BSTArrayIterator<NiPointer<NiProperty>>::~BSTArrayIterator();
 template NiPointer<BSMultiIndexTriShape>::~NiPointer();
 template NiPointer<BSMultiIndexTriShape> & NiPointer<BSMultiIndexTriShape>::operator=(BSMultiIndexTriShape *);
 template bool BSTArrayConstIterator<NiPointer<NiProperty>>::operator!=(BSTArrayConstIterator<NiPointer<NiProperty>> const &) const;
+template struct EmitConversion<NiPointer<BSMultiIndexTriShape>, BSMultiIndexTriShape *>;
 template BSMultiIndexTriShape * NiPointer<BSMultiIndexTriShape>::operator->() const;
 template BSShaderProperty * NiPointer<BSShaderProperty>::operator->() const;
 template NiPointer<NiProperty> & BSTArrayIterator<NiPointer<NiProperty>>::operator*() const;

@@ -10,6 +10,7 @@
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiParticles::NiParticles(NiParticlesData *pModelData) {
     m_spModelData = 0;
@@ -32,6 +33,13 @@ NiParticles::NiParticles() {
     m_uFlags.SetBit(true, 0x400000000);
     ucType = 1;
     SetVertexDesc(0x840200002000031);
+}
+
+NiParticles::~NiParticles() {
+    if (QRendererData()) {
+        IRendererResourceManager::pInstance->DecRefParticleShape(QRendererData());
+        SetRendererData(0);
+    }
 }
 
 void NiParticles::CopyMembers(NiParticles *pDest, NiCloningProcess &kCloning) {
@@ -59,6 +67,15 @@ NiObject *Create() {
 bool NiParticles::RegisterStreamables(NiStream &stream) {
     m_spModelData->RegisterStreamables(stream);
     return BSGeometry::RegisterStreamables(stream);
+}
+
+void NiParticles::SaveBinary(NiStream &stream) {
+    BSGeometry::SaveBinary(stream);
+    NiStreamSaveBinary(stream, sFarFadeBegin);
+    NiStreamSaveBinary(stream, sFarFadeEnd);
+    NiStreamSaveBinary(stream, sNearFadeBegin);
+    NiStreamSaveBinary(stream, sNearFadeEnd);
+    stream.SaveLinkID(m_spModelData);
 }
 
 bool NiParticles::IsEqual(NiObject *pObject) {

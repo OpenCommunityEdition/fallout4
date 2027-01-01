@@ -8,25 +8,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-// @f4 0x141769db0
-// hknpBroadPhaseConfig::hknpBroadPhaseConfig   hknpbroadphaseconfig.cpp:16
-namespace f4m_141769dc0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dc46f8[];
-
-Object* hknpBroadPhaseConfig_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dc46f8;
-    return apArg1;
-}
-}   // namespace f4m_141769dc0
-
 // @f4 0x141769dd0
 // hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig   hknpbroadphaseconfig.cpp:27
 namespace f4m_141769de0 {

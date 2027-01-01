@@ -24,6 +24,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<NiAdditionalGeometryData>::NiPointer(NiAdditionalGeometryData *);
 template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiColorA> const &);
 template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor();
@@ -45,10 +53,13 @@ template bool NiGeometryData::TConstPtrAllocation<NiPoint3>::operator==(NiGeomet
 template bool NiGeometryData::TConstPtrAllocation<NiColorA>::operator!=(NiGeometryData::TConstPtrAllocation<NiColorA> &) const;
 template bool NiGeometryData::TConstPtrAllocation<NiPoint2>::operator!=(NiGeometryData::TConstPtrAllocation<NiPoint2> &) const;
 template bool NiGeometryData::TConstPtrAllocation<NiPoint3>::operator!=(NiGeometryData::TConstPtrAllocation<NiPoint3> &) const;
-template NiPointer<NiAdditionalGeometryData>::operator NiAdditionalGeometryData *() const;
-template NiGeometryData::TConstPtrAllocation<NiColorA>::operator bool() const;
-template NiGeometryData::TConstPtrAllocation<NiPoint2>::operator bool() const;
-template NiGeometryData::TConstPtrAllocation<NiPoint3>::operator bool() const;
+template struct EmitConversion<NiPointer<NiAdditionalGeometryData>, NiAdditionalGeometryData *>;
+template struct EmitConversion<NiGeometryData::TConstPtrAccessor<NiColorA>, NiColorA const *>;
+template struct EmitConversion<NiGeometryData::TConstPtrAccessor<NiPoint2>, NiPoint2 const *>;
+template struct EmitConversion<NiGeometryData::TConstPtrAccessor<NiPoint3>, NiPoint3 const *>;
+template struct EmitConversion<NiGeometryData::TConstPtrAllocation<NiColorA>, bool>;
+template struct EmitConversion<NiGeometryData::TConstPtrAllocation<NiPoint2>, bool>;
+template struct EmitConversion<NiGeometryData::TConstPtrAllocation<NiPoint3>, bool>;
 template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::operator->() const;
 template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::Acquire(NiAdditionalGeometryData *);
 template struct Emit<NiGeometryData::TPtrAllocation<NiColorA> (NiGeometryData::*)(unsigned int) const, &NiGeometryData::AllocateColors>;

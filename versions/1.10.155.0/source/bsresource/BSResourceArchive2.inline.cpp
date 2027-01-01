@@ -28,6 +28,14 @@ namespace BSResource { namespace Archive2 { class __declspec(dllexport) DataRead
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSSwap<BSResource::Archive2::DataReader::DataLoader *>(BSResource::Archive2::DataReader::DataLoader *&, BSResource::Archive2::DataReader::DataLoader *&);
 template void BSSwap<BSResource::Archive2::DataReader::StringLoader *>(BSResource::Archive2::DataReader::StringLoader *&, BSResource::Archive2::DataReader::StringLoader *&);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
@@ -138,12 +146,13 @@ template BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const & BSTArra
 template BSTEventSink<BSResource::Archive2::RegisteredEvent> *const & BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const & BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSResource::SDirectory2::Cursor *const & BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *() const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *() const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator void *() const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *() const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const *() const;
-template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator void const *() const;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, void *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, void const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr, bool>;
 template BSResource::SDirectory2::Cursor * BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy>::operator->() const;
 template BSResource::SDirectory2::Cursor * BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::WriterHandlePolicy>::operator->() const;
 template BSTEventSink<BSResource::ArchiveRegisteredEvent> *& BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::operator*() const;
@@ -190,6 +199,7 @@ template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFil
 template void BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorClear(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor &);
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorGetAt(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor const &, BSResource::Archive2::Index::Entry &) const;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorGoto(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor &, BSResource::ID const &) const;
+template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorInsertAt(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor &, BSResource::Archive2::Index::Entry const &, BSResource::Archive2::Index::Entry &, bool);
 template void BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorRelease(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor &) const;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::CursorTrySiblingOverflow(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::Cursor const &, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, BSResource::Archive2::Index::Entry const &, unsigned int, unsigned int) const;
 template void BSTSingletonSDMOpStaticBuffer<BSResource::Archive2::Manager>::Destroy(BSResource::Archive2::Manager *);
@@ -224,7 +234,9 @@ template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,
 template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveLeft(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveToNode(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *__restrict, unsigned int, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *__restrict, unsigned int, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveToNode(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int, unsigned int);
@@ -299,7 +311,6 @@ template BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *& BSTArrayIterat
 template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> & BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>::operator()(BSResource::SDirectory2::Cursor *);
 template unsigned int BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Add(BSResource::Archive2::Index::Entry const &);
-template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::Notify(BSResource::Archive2::StreamOpenedEvent const &);
 template BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::QLeafNode(void const *);
 template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryOverflowLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSResource::ID const &, unsigned __int64, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int);

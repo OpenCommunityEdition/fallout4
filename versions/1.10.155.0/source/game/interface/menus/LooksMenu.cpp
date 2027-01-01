@@ -70,6 +70,11 @@ ExitConfirmCallback::ExitConfirmCallback(bool *apChangesCanceled) : pChangesCanc
 ChangePresetConfirmCallback::ChangePresetConfirmCallback(LooksMenu &arThisMenu, unsigned int aNewPresetIndex) : rThisMenu(arThisMenu),
                                                          NewPresetIndex(aNewPresetIndex) {}
 
+void ChangePresetConfirmCallback::operator()(char acButtonPressed) {
+    if (acButtonPressed == 0)
+        rThisMenu.CommitCharacterPresetChange(NewPresetIndex);
+}
+
 }  // namespace LooksMenuUtils
 
 void LooksMenu::ClearBoneRegionTint() {

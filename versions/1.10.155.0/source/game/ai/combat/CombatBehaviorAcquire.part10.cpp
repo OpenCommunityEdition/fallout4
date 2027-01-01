@@ -49,24 +49,6 @@ void Record_1410cc760::CombatAcquireObject_LoadGame(void* stream)
 }
 }   // namespace f4m_1410cc760
 
-// @f4 0x1410ccfe0
-// CombatBehaviorContextAcquireObject::SaveGame   combatbehavioracquire.cpp:291
-namespace f4m_1410ccff0 {
-extern "C" void CombatStaticBlackboard_SaveGame(void* self);
-extern "C" void CombatAcquireObject_SaveGame(void* self, void* arg);
-extern "C" void CombatObjectT_Save(void* self, void* arg);
-
-extern "C" void CombatBehaviorContextAcquireObject_SaveGame(void* self, void* arg)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    CombatStaticBlackboard_SaveGame(p);
-    CombatAcquireObject_SaveGame(p, arg);
-    CombatAcquireObject_SaveGame(p + 0x30, arg);
-    void* v = *reinterpret_cast<void**>(p + 0x60);
-    CombatObjectT_Save(arg, v);
-}
-}   // namespace f4m_1410ccff0
-
 // @f4 0x1410cd030
 // CombatBehaviorContextAcquireObject::LoadGame   combatbehavioracquire.cpp:302
 namespace f4m_1410cd040 {
@@ -1048,72 +1030,6 @@ int lambda_3305ca87_op_call(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_1410d2a00
 
-// @f4 0x1410d3040
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::Add<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>   bstarray.inl:641
-namespace f4m_1410d3050 {
-// src: PC_PDB_2019 0x1410d3050
-
-class TESObjectREFR;
-
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    uint32_t uiHandle;
-};
-
-// A typed handle to a game object.  src: PC_PDB_2019 (BSPointerHandle<T, Handle> : Handle)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
-
-// A plain pair.  src: PC_PDB_2019 (BSTTuple<T1,T2>)
-template <class T1, class T2>
-struct BSTTuple {
-    BSTTuple(const T1& aFirst, const T2& aSecond) : first(aFirst), second(aSecond) {}
-    T1 first;
-    T2 second;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-
-    template <class P0, class P1>
-    unsigned int Add(P0 aP0, P1 aP1);
-
-private:
-    template <class P0, class P1>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0, P1 aP1) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0, aP1);
-        }
-    }
-};
-
-// Appends a pair built in place from aP0, aP1; returns its index, or -1.  src: PC_PDB_2019 0x1410d3050
-template <>
-template <>
-unsigned int BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR>, float>, BSScrapArrayAllocator>::Add<BSPointerHandle<TESObjectREFR>, float>(BSPointerHandle<TESObjectREFR> aP0, float aP1)
-{
-    unsigned int uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSTTuple<BSPointerHandle<TESObjectREFR>, float>));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<BSPointerHandle<TESObjectREFR>, float>(uiIndex, 1, aP0, aP1);
-    }
-    return uiIndex;
-}
-}   // namespace f4m_1410d3050
-
 // @f4 0x1410d3ae0
 // ArrayPartitionRecursive<CombatBehaviorFindObject::ObjectData,ArrayQuickSortFunctor<CombatBehaviorFindObject::ObjectData>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
 namespace f4m_1410d3af0 {
@@ -1179,81 +1095,6 @@ unsigned ArrayPartitionRecursive(BSTArray<ObjectData, BSTArrayHeapAllocator>& ar
     return last;
 }
 }   // namespace f4m_1410d3af0
-
-// @f4 0x1410d3d60
-// CombatUtilities::CheckDistance<CombatHandlePtr<Actor>,BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> > >   combatutilities.h:209
-namespace f4m_1410d3d70 {
-// src: reasoned layout from this function: the returned value (a float and a cleared dword)
-struct FloatResult {
-    float value;      // 00
-    uint32_t extra;   // 04
-
-    FloatResult(float v) throw() : value(v), extra(0) {}
-};
-
-// src: reasoned layout from this function: the second argument (the queried object at +8)
-struct FloatResultSubject {
-    uint8_t unk00[8];
-    void* object;   // 08
-};
-
-float CombatUtilities_CalculateDistanceSquared(void* object, void* key);   // the value
-
-// src: the function's name is not known. Returns CombatUtilities_CalculateDistanceSquared(the subject's +8 object, *key) with a cleared second dword.
-FloatResult CombatUtilities_CheckDistance(FloatResultSubject* subject, void* const* key)
-{
-    return FloatResult(CombatUtilities_CalculateDistanceSquared(subject->object, *key));
-}
-}   // namespace f4m_1410d3d70
-
-// @f4 0x1410d3dc0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>   bstarray.inl:1366
-namespace f4m_1410d3dd0 {
-class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
-template<class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle handle;
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-};
-template<class T, class U>
-struct BSTTuple {
-    T first;
-    U second;
-    BSTTuple(const T& a, const U& b) : first(a), second(b) {}
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-typedef BSTTuple<RefHandle, float> Entry;
-
-class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned uiAllocSize;
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0, class P1>
-    void ConstructItems(unsigned, unsigned, P0, P1);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x1410d3dd0
-void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<RefHandle, float>(
-    unsigned aiStartIndex, unsigned aiCount, RefHandle aP0, float aP1)
-{
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0, aP1);
-}
-}   // namespace f4m_1410d3dd0
 
 // @f4 0x1410d4650
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_8f0b60fd494f8e990ba00a8049c0e0a5> >   bstarray.h:712
@@ -1644,66 +1485,6 @@ void AccessLockedKeyTable_1410d4b90(LockedKeyCollection* collection, uintptr_t k
 }
 }   // namespace f4m_1410d4b90
 
-// @f4 0x1410d5040
-// BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float> >::BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float> >   bsscraparray.inl:35
-namespace f4m_1410d5050 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>>: a BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>.
-class BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapArray* BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapArray::BSScrapArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>) */);
-    return this;
-}
-}   // namespace f4m_1410d5050
-
-// @f4 0x1410d50b0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSSc   bstarray.inl:56
-namespace f4m_1410d50c0 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>
-class BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapBSTArray* BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatScrapBSTArray::BSTArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>) */);
-    return this;
-}
-}   // namespace f4m_1410d50c0
-
 // @f4 0x1410d5670
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorConte   combatblackboard.inl:580
 namespace f4m_1410d5680 {
@@ -1752,28 +1533,6 @@ LayoutData40* CombatStaticBlackboard_ctor(LayoutData40* object)
     return object;
 }
 }   // namespace f4m_1410d5680
-
-// @f4 0x1410d5780
-// CombatAcquireObject::CombatAcquireObject   combatbehavioracquire.h:42
-namespace f4m_1410d5790 {
-uint64_t BGSObjectInstance_ctor_2(uint64_t, uint64_t);
-
-uint64_t CombatAcquireObject_ctor_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, uint64_t arg5, float arg6)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) - 0x8) = value1;
-    BGSObjectInstance_ctor_2((arg1 + 8), arg3);
-    *reinterpret_cast<float*>(arg1 + 0x18) = arg4;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg5);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg5 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg5 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value9;
-    *reinterpret_cast<float*>(arg1 + 0x28) = arg6;
-    return arg1;
-}
-}   // namespace f4m_1410d5790
 
 // @f4 0x1410d5c20
 // CombatBehaviorFindObject::ObjectData::ObjectData   combatbehavioracquire.cpp:417
@@ -1888,85 +1647,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_1410d5db0
 
-// @f4 0x1410d5dd0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::~BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSS   bstarray.inl:155
-namespace f4m_1410d5de0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_2();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_2()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1410d5de0
-
-// @f4 0x1410d71f0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1410d7200 {
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Float;  // BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>) */);
-}
-}   // namespace f4m_1410d7200
-
-// @f4 0x1410d7280
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1410d7290 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_1410d7290
-
 // @f4 0x1410d73f0
 // CombatAcquireObject::Clear   combatbehavioracquire.h:53
 namespace f4m_1410d7400 {
@@ -2001,15 +1681,6 @@ void CombatAcquireObject_Clear(uint8_t* self)
     ((uint32_t*)(self + 0x28))[0] = 0xff7fffffu;
 }
 }   // namespace f4m_1410d7400
-
-// @f4 0x1410d77b0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1410d77c0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_1410d77c0
 
 // @f4 0x1410d7c60
 // CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret>::Enter   combatbehaviortreenode.inl:95
@@ -2102,28 +1773,6 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret>::Enter(CombatBehavior
     thread->GetObject<CombatBehaviorUseTurret>()->Enter();
 }
 }   // namespace f4m_1410d7c70
-
-// @f4 0x1410d87d0
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_1410d87e0 {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray1410d87e0 {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray1410d87e0::BSTArray_InitialReserve(uint32_t capacity)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
-}
-}   // namespace f4m_1410d87e0
 
 // @f4 0x1410d8810
 // CombatBehaviorContextAcquireObject::IsFurniture   combatbehavioracquire.h:79
@@ -2222,30 +1871,6 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
     } while (--count != 0);
 }
 }   // namespace f4m_1410d8bc0
-
-// @f4 0x1410d8ec0
-// CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::SaveGame   combatbehaviortreenode.inl:357
-namespace f4m_1410d8ed0 {
-extern "C" void CombatStaticBlackboard_SaveGame(void* self, void* arg);
-extern "C" void CombatAcquireObject_SaveGame(void* self, void* arg);
-extern "C" void CombatObjectT_Save(void* self, void* arg);
-
-struct Cls_1410d8ed0 {
-    uint8_t* ptr00;
-    uint8_t unk08[0x118];
-    uint32_t offset120;
-};
-
-extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame(void* self, Cls_1410d8ed0* arg2, void* arg3)
-{
-    uint8_t* base = arg2->ptr00 + arg2->offset120;
-    CombatStaticBlackboard_SaveGame(base, arg3);
-    CombatAcquireObject_SaveGame(base, arg3);
-    CombatAcquireObject_SaveGame(base + 0x30, arg3);
-    void* v = *reinterpret_cast<void**>(base + 0x60);
-    CombatObjectT_Save(arg3, v);
-}
-}   // namespace f4m_1410d8ed0
 
 // @f4 0x142abc5b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162

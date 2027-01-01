@@ -17,6 +17,14 @@ class __declspec(dllexport) hkMemoryMeshMaterial;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::append<hkRefPtr<hkMeshTexture>>(hkArrayBase<hkRefPtr<hkMeshTexture>> const &);
 template void hkArrayUtil::construct<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkRefPtr<hkMeshTexture> const *, hkTrait::TraitBool<0>);
@@ -38,6 +46,7 @@ template void hkRefPtr<hkMeshTexture>::operator delete(void *, unsigned __int64)
 template void hkRefPtr<hkMeshTexture>::operator=(hkMeshTexture *);
 template hkRefPtr<hkMeshTexture> & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int);
 template hkRefPtr<hkMeshTexture> const & hkArrayBase<hkRefPtr<hkMeshTexture>>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkMeshTexture>, hkMeshTexture *>;
 template hkMeshTexture * hkRefPtr<hkMeshTexture>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_append(hkMemoryAllocator &, hkRefPtr<hkMeshTexture> const *, int);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_clearAndDeallocate(hkMemoryAllocator &);

@@ -4,7 +4,12 @@
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/bgsautoweaponsounddef.h"
+#include "shared/tesforms/gameplay/bgssounddescriptor.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+
+BGSAutoWeaponSoundDef::BGSAutoWeaponSoundDef() : pBaseDescriptor(0) {}
+
+BGSAutoWeaponSoundDef::~BGSAutoWeaponSoundDef() {}
 
 float BGSAutoWeaponSoundDef::DoGetMaxAudibleDistance() const {
     if (pBaseDescriptor)

@@ -1,11 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSectionUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkxIndexBuffer;
 class __declspec(dllexport) hkxVertexBuffer;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -22,9 +19,7 @@ class __declspec(dllexport) hkxVertexBuffer;
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkArray<short, hkContainerHeapAllocator> *>(hkArray<short, hkContainerHeapAllocator> **, int, hkArray<short, hkContainerHeapAllocator> *const &, hkTrait::TraitBool<1>);
 template hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase();
@@ -39,4 +34,3 @@ template hkResult hkArrayBase<hkxVertexDescription::ElementDecl>::_reserve(hkMem
 template void hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::pushBack(hkArray<short, hkContainerHeapAllocator> *const &);
 template hkResult hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::swap(hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator> &);
-#endif

@@ -455,26 +455,6 @@ float HUDMarkerData_CalculateQuestMarkerDisplayScale(int64_t argument1)
 }
 }   // namespace f4m_140a39000
 
-// @f4 0x140a39140
-// HUDMarkerData::IsMatchFor   hudmarkerdata.cpp:455
-namespace f4m_140a39150 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a39150 {
-    uint32_t id;  // 0
-    char unk4[0x20];
-    uint32_t kind;  // 24
-};
-
-// src: reasoned name. Whether both records have the same id and kind.
-bool HUDMarkerData_IsMatchFor(const Record_140a39150* record, const Record_140a39150* other)
-{
-    if (record->id == other->id && record->kind == other->kind) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140a39150
-
 // @f4 0x142a7a620
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a7a630 {

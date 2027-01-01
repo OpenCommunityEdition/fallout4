@@ -3,6 +3,7 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/ai/iprocedure.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
 #include "shared/ai/packagedatacustom.local.h"
@@ -10,6 +11,18 @@
 namespace CustomUtils {
 
 HasForceGreetVisitor::HasForceGreetVisitor() : bHasForceGreet(false) {}
+
+bool HasForceGreetVisitor::QResult() {
+    return bHasForceGreet;
+}
+
+void HasForceGreetVisitor::VisitProcedure(const IProcedure *apProcedure) {
+    bHasForceGreet = apProcedure->IsForceGreet();
+}
+
+bool HasForceGreetVisitor::IsDone() {
+    return bHasForceGreet;
+}
 
 }  // namespace CustomUtils
 
@@ -31,6 +44,13 @@ void TESCustomPackageData::SetName(const IPackageData *apPackData, const char *a
         if (target)
             target->SetName(uid, acName);
     }
+}
+
+const char *TESCustomPackageData::GetName(const IPackageData *apPackData) const {
+    unsigned char ucUIDForData = Data.GetUIDForData(apPackData);
+    if (ucUIDForData != 255 && spNameMap)
+        return spNameMap->GetName(ucUIDForData);
+    return "<unknown>";
 }
 
 void TESCustomPackageData::SaveGame(BGSSaveFormBuffer *) {

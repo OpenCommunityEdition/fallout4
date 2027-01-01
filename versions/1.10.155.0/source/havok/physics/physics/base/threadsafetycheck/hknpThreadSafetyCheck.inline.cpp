@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkCriticalSection;
 class __declspec(dllexport) hknpThreadSafetyCheck;
 
+#include "havok/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/physics/physics/base/threadsafetycheck/hknpthreadsafetycheck.h"
 #include "havok/source/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/source/physics/physics/base/threadsafetycheck/hknpthreadsafetycheck.h"

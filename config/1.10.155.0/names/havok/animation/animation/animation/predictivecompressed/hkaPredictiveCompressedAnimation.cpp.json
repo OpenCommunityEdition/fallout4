@@ -37,7 +37,6 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_1420162d0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkaPredictiveCompressedAnimation_getCompressedDataOffset@f4m_1420169d0@@YAXPEAX000@Z": "?getCompressedDataOffset@hkaPredictiveCompressedAnimation@@AEBAXIAEAI0@Z",
 "?hkaPredictiveCompressedAnimation_getDataChunks@f4m_1420169d0@@YAHPEAUObject2@1@PEAX1PEAUObject@1@@Z": "?getDataChunks@hkaPredictiveCompressedAnimation@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z",
-"?hkaPredictiveCompressedAnimation_getSizeInBytes@f4m_142019520@@YAIPEBULayout_142019520@1@@Z": "?getSizeInBytes@hkaPredictiveCompressedAnimation@@UEBAHXZ",
 "?recoverChunkData@hkaPredictiveCompressedAnimation@f4m_142016b40@@QEAAXPEBUDataChunk@hkaAnimation@2@H@Z": "?recoverChunkData@hkaPredictiveCompressedAnimation@@QEAAXPEBUDataChunk@hkaAnimation@@H@Z",
 "hkLocalBuffer_dtor": "??1?$hkLocalBuffer@E@@QEAA@XZ"
 }

@@ -74,68 +74,6 @@ NiAlphaProperty* NiAlphaProperty::NiAlphaProperty_CreateClone(CloneContext* cont
 }
 }   // namespace f4m_141baaf90
 
-// @f4 0x141bab070
-// NiAlphaProperty::LoadBinary   nialphaproperty.cpp:53
-namespace f4m_141bab080 {
-// src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
-class NiAlphaProperty {
-public:
-    virtual ~NiAlphaProperty();
-
-    bool GetAlphaBlending() const { return (flags & 0x0001) != 0; }
-    uint16_t GetSrcBlendMode() const { return (flags & 0x001e) >> 1; }
-    uint16_t GetDestBlendMode() const { return (flags & 0x01e0) >> 5; }
-    bool GetAlphaTesting() const { return (flags & 0x0200) != 0; }
-    uint16_t GetTestMode() const { return (flags & 0x1c00) >> 10; }
-    bool GetNoSorter() const { return (flags & 0x2000) != 0; }
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint16_t flags;       // 28
-    uint8_t testRef;      // 2A
-};
-
-// src: modding community (NiBinaryStream: Read is slot 5 and returns the bytes read; the count read so far at +8)
-class AlphaInputStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual size_t Read(void* buffer, size_t bytes);  // slot 5
-
-    uint64_t bytesRead;  // 08
-};
-
-// src: modding community (NiStream: its input stream at +0x398)
-struct AlphaStream {
-    uint8_t unk000[0x398];
-    AlphaInputStream* input;  // 398
-};
-
-// src: modding community (NiStreamLoadBinary, inlined)
-template <class T>
-inline void LoadBinaryValue(AlphaStream& stream, T& value)
-{
-    AlphaInputStream* input = stream.input;
-    input->bytesRead += input->Read(&value, sizeof(T));
-}
-
-void NiProperty_LoadBinary(NiAlphaProperty* property, AlphaStream& stream);  // NiProperty::LoadBinary
-
-// src: modding community (NiObject::LoadBinary, slot 27, overridden by NiAlphaProperty) and RTTI. Loads the base
-// property, then the flags and the alpha test reference.
-void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
-{
-    NiProperty_LoadBinary(property, stream);
-    LoadBinaryValue(stream, property->flags);
-    LoadBinaryValue(stream, property->testRef);
-}
-}   // namespace f4m_141bab080
-
 // @f4 0x141bab170
 // NiAlphaProperty::IsEqual   nialphaproperty.cpp:79
 namespace f4m_141bab180 {

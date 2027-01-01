@@ -4,69 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141c277f0
-// NiBlendAccumTransformInterpolator::CreateClone   niblendaccumtransforminterpolator.cpp:625
-namespace f4m_141c27800 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct ScopedMemoryContext_141c27800
-{
-    explicit ScopedMemoryContext_141c27800(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_141c27800() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class NiCloningProcess;
-class NiObject;
-
-// src: RTTI
-class NiBlendAccumTransformInterpolator
-{
-public:
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-
-    void CopyMembers(NiBlendAccumTransformInterpolator* pkDest, NiCloningProcess& kCloning) throw();
-
-protected:
-    NiBlendAccumTransformInterpolator() throw();
-
-    char data[0x78 - 8];
-};
-
-// src: PC_PDB_2019 0x141c27800
-NiObject* NiBlendAccumTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
-{
-    ScopedMemoryContext_141c27800 context(0x74);
-    NiBlendAccumTransformInterpolator* pkClone = new NiBlendAccumTransformInterpolator;
-    CopyMembers(pkClone, kCloning);
-    return (NiObject*)pkClone;
-}
-}   // namespace f4m_141c27800
-
 // @f4 0x141c278b0
 // NiBlendAccumTransformInterpolator::CopyMembers   niblendaccumtransforminterpolator.cpp:629
 namespace f4m_141c278c0 {

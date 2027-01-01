@@ -1,0 +1,106 @@
+#include "f4_common.h"
+#include <windows.h>
+#include "BSTArray.h"
+
+// @f4 0x140d43050
+// ArrayPartitionRecursive<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,TupleUtils::FirstObjectSortingFunctor<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArra   bstarrayalg.inl:49
+namespace f4m_140d43060 {
+class Actor;
+template <unsigned IndexBits, unsigned AgeBits>
+class BSUntypedPointerHandle {
+    unsigned handle;
+};
+template <class T, class Handle>
+class BSPointerHandle : public Handle {};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+template <class K, class V>
+struct BSTTuple {
+    K first;
+    V second;
+};
+
+namespace TupleUtils {
+    template <class K, class V>
+    struct FirstObjectSortingFunctor {
+        bool operator()(const BSTTuple<K, V>& value, const BSTTuple<K, V>& pivot) const {
+            return value.first > pivot.first;
+        }
+    };
+}
+
+template <class T, class A>
+class BSTArray : public A, public BSTArrayBase {
+public:
+    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
+};
+
+template <class T, class F, class A>
+unsigned ArrayPartitionRecursive(BSTArray<T, A>&, const F&, unsigned, unsigned);
+
+typedef BSTTuple<float, ActorHandle > ActorEntry;
+typedef TupleUtils::FirstObjectSortingFunctor<float, ActorHandle > ActorOrder;
+static_assert(sizeof(ActorEntry) == sizeof(uint64_t), "Actor entry swap size");
+
+template <>
+// src: PC_PDB_2019 0x140d43060
+unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& arArray,
+                                 const ActorOrder& arFunctor, unsigned aiLowIndex, unsigned aiHighIndex)
+{
+    unsigned left = aiLowIndex;
+    const ActorEntry& pivot = arArray[aiLowIndex];
+    unsigned last = aiHighIndex;
+    while (left < last) {
+        while (left < last && arFunctor(arArray[last], pivot))
+            --last;
+        while (left < last && !arFunctor(arArray[left], pivot))
+            ++left;
+        if (left < last) {
+            ActorEntry& lower = arArray[left];
+            ActorEntry& upper = arArray[last];
+            uint64_t temp;
+            memcpy(&temp, &lower, sizeof(lower));
+            memcpy(&lower, &upper, sizeof(lower));
+            memcpy(&upper, &temp, sizeof(upper));
+        }
+    }
+    ActorEntry& first = arArray[aiLowIndex];
+    ActorEntry& end = arArray[last];
+    uint64_t temp;
+    memcpy(&temp, &first, sizeof(first));
+    memcpy(&first, &end, sizeof(first));
+    memcpy(&end, &temp, sizeof(end));
+    return last;
+}
+}   // namespace f4m_140d43060
+
+// @f4 0x140d4d230
+// MenuCursor::HasCursorConstraints   menucursor.h:44
+namespace f4m_140d4d240 {
+struct FUN_140d4d240_Struct
+{
+    uint8_t unk00[0x3c];
+    float field_3c;
+    float field_40;
+    float field_44;
+    float field_48;
+};
+
+extern "C" bool MenuCursor_HasCursorConstraints(FUN_140d4d240_Struct* self)
+{
+    if (self->field_3c == 0.0f)
+    {
+        if (self->field_40 == 0.0f)
+        {
+            if (self->field_44 == 0.0f)
+            {
+                if (self->field_48 == 0.0f)
+                {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+}   // namespace f4m_140d4d240

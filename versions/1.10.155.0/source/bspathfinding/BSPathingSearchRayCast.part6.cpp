@@ -75,37 +75,6 @@ BSPathingSearchRayCast::BSPathingSearchRayCast(float afUpdateTime)
 }
 }   // namespace f4m_142555620
 
-// @f4 0x1425556c0
-// BSPathingSearchRayCast::~BSPathingSearchRayCast   bspathingsearchraycast.cpp:61
-namespace f4m_1425556d0 {
-uint64_t BSPathingLocation_dtor(uint64_t);
-class DispatchInterface1425556d0_2a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_143036138[];
-
-uint64_t BSPathingSearchRayCast_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_143036138);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    if (value2 == 0) {
-        const uint64_t callResult1 = BSPathingLocation_dtor(arg1 + 0x38);
-        return BSPathingLocation_dtor(arg1 + 0x8);
-    }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue3 != 0) {
-        const uint64_t callResult1 = BSPathingLocation_dtor(arg1 + 0x38);
-        return BSPathingLocation_dtor(arg1 + 0x8);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1425556d0_2a*>(value2)->Invoke(1);
-    BSPathingLocation_dtor(arg1 + 0x38);
-    return BSPathingLocation_dtor(arg1 + 0x8);
-}
-}   // namespace f4m_1425556d0
-
 // @f4 0x142555fa0
 // BSPathingSearchRayCast::InitRayCasts   bspathingsearchraycast.cpp:218
 namespace f4m_142555fb0 {
@@ -473,35 +442,6 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
 }
 }   // namespace f4m_142556d00
 
-// @f4 0x142556dd0
-// BSPathingSearchRayCast::UpdateAndAttachDebugGeometry   bspathingsearchraycast.cpp:402
-namespace f4m_142556de0 {
-extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
-extern "C" void* DAT_146593dc8;
-extern "C" void NiAVObject_Update(void* a, void* b);
-
-struct Cls_142556de0 {
-    float x;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-};
-
-extern "C" void BSPathingSearchRayCast_UpdateAndAttachDebugGeometry()
-{
-    Cls_142556de0 local;
-    local.x = 0.0f;
-    local.unk08 = 0;
-    local.unk10 = 0;
-    local.unk18 = 0;
-    NiAVObject_Update(BSPathingSearchRayCast_spRootDrawNode, &local);
-    void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(DAT_146593dc8) + 8);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*, uint8_t)>(vtbl[0x1d0 / 8])(obj, BSPathingSearchRayCast_spRootDrawNode, 1);
-}
-}   // namespace f4m_142556de0
-
 // @f4 0x142557110
 // BSTArray<BSPathingNode,BSTSmallArrayHeapAllocator<576> >::ConstructItems<BSPathingLocation>   bstarray.inl:1352
 namespace f4m_142557120 {
@@ -772,61 +712,6 @@ bool BSTArray<T, BSTSmallArrayHeapAllocator<N> >::CopyTo(BSTArray<T2, Allocator2
 template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::CopyTo<BSPathingNode, BSTArrayHeapAllocator>(
     BSTArray<BSPathingNode, BSTArrayHeapAllocator>& arDestArray) const;
 }   // namespace f4m_142557240
-
-// @f4 0x142557650
-// BSPathingSearchRayCast::`scalar deleting destructor'
-namespace f4m_142557660 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x2f];
-    unsigned char m38; // +0x38
-    uint8_t pad39[0x2f];
-    Object2* m68; // +0x68
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_143036138[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSPathingLocation_dtor(void*);
-
-void* BSPathingSearchRayCast_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_143036138;
-    if (apArg1->m68 != 0)
-    {
-        Object2* value = apArg1->m68;
-        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    BSPathingLocation_dtor(&apArg1->m38);
-    BSPathingLocation_dtor(&apArg1->m8);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142557660
 
 // @f4 0x1425576e0
 // bhkPickData::`scalar deleting destructor'

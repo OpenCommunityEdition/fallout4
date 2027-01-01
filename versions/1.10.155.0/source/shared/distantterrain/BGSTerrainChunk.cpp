@@ -1,4 +1,5 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsninode.h"
@@ -7,6 +8,7 @@
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
@@ -46,6 +48,10 @@ BSContainer::ForEachResult CountTerrainChunkFunc::operator()(const BSResource::I
 }
 
 }  // namespace
+
+BSLightingShaderProperty *BGSTerrainChunk::GetShadeProperty() {
+    return static_cast<BSLightingShaderProperty *>(spLandMesh->QShaderProperty());
+}
 
 void BGSTerrainChunk::AllocateStaticData() {
     if (!NoiseTextureHandle)
@@ -117,6 +123,15 @@ const BGSBtrDB::DBTraits::ArgsType &BGSBtrDB::DBTraits::ArgsType::operator=(cons
     Normal = aRhs.Normal;
     return *this;
 }
+
+namespace BGSBtrDB {
+
+void DBTraits::Destroy(BGSTerrainChunk *&arpChunk) {
+    delete arpChunk;
+    arpChunk = 0;
+}
+
+}  // namespace BGSBtrDB
 
 bool BGSBtrDB::DBTraits::IsReleasable(const BSResource::ID &, BGSTerrainChunk *const &) {
     return true;

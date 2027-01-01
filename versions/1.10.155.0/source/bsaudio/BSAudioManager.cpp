@@ -26,6 +26,7 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+namespace { extern BSAudio *_tPlatformInstanceS; }
 namespace BSAudioAPIInitializer {
 void InitSDM();
 void KillSDM();
@@ -40,7 +41,6 @@ volatile unsigned int uiRequestedKBytes = 0;
 volatile unsigned int uiNextID = 0;
 void OverrideCacheValues(const BSGameSound &arSourceSound, BSGameSound &arCacheSound);
 }
-namespace { extern BSAudio *_tPlatformInstanceS; }
 
 namespace {
 
@@ -508,11 +508,17 @@ void BSAudioManager::ClearMaps() {
     SoundMap.ClearEach([](unsigned int, BSGameSound *apValue) { _tPlatformInstanceS->ReleaseGameSound(apValue); }, false);
     BSContainer::ClearHashMap(SoundStateMap, false);
     BSContainer::ClearHashMap(MultisoundMap, false);
-    CallBackMap.Clear();
+    CallBackMap.Clear(true);
     MovingRefrMap.Clear(false);
     OutputOverrideMap.Clear(false);
     OPMFrequencyOverrideMap.Clear(false);
     LocationOverrideMap.Clear(false);
+}
+
+unsigned int BSAudioManager::GetAudioThreadSleepTime() const {
+    if (pUpdateThread)
+        return pUpdateThread->GetSleepTime();
+    return 0;
 }
 
 void BSAudioManager::SetPosition(unsigned int auiSoundID, const NiPoint3 &arPos) {
@@ -621,6 +627,18 @@ AudioLoadTask::AudioLoadTask(BSGameSound *apSound) :
 
 BSAudioManager::SyncedPlaybackManager::~SyncedPlaybackManager() {
     ClearArray(SyncFamilies, true);
+}
+
+void BSAudioManager::DoStartPlayback(BSGameSound &arSound) {
+    arSound.SetVolume(arSound.GetVolume());
+    if (!SyncManager.HandlePlayStart(arSound)) {
+        arSound.CalcInitialFrequency();
+        arSound.DoApplyFrequency();
+        arSound.Play();
+        if (arSound.QCategory() && arSound.QCategory()->CategoryPaused())
+            arSound.Pause(true);
+    }
+    arSound.SetHasPlayed(true);
 }
 
 void BSAudioManager::DoApplySeek(BSGameSound &arSound, unsigned int auiSeekMS) {

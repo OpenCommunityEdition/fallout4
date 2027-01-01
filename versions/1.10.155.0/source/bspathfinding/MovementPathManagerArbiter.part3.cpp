@@ -10,115 +10,6 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 
-// @f4 0x1424fee10
-// IMovementPathManagerAgent::AddRestrictionsForRepath   movementpathmanagerarbiter.cpp:49
-namespace f4m_1424fee20 {
-class IMovementPathManagerAgent;
-
-void IMovementPathManagerAgent_AddRestrictionsForRepath(IMovementPathManagerAgent*)
-{
-}
-}   // namespace f4m_1424fee20
-
-// @f4 0x1424fee20
-// IMovementPathManagerAgent::OnPathComplete   movementpathmanagerarbiter.cpp:55
-namespace f4m_1424fee30 {
-class IMovementPathManagerAgent;
-
-void IMovementPathManagerAgent_OnPathComplete(IMovementPathManagerAgent*)
-{
-}
-}   // namespace f4m_1424fee30
-
-// @f4 0x1424fee30
-// MovementPathManagerAgent::MovementPathManagerAgent   movementpathmanagerarbiter.cpp:60
-namespace f4m_1424fee40 {
-extern void* DAT_14302fdc8[];
-extern void* DAT_14302fe48[];
-void MovementAgent_ctor(void* apThis);
-
-void** MovementPathManagerAgent_ctor(void** apThis)
-{
-	MovementAgent_ctor(apThis);
-	apThis[0] = DAT_14302fdc8;
-	apThis[3] = DAT_14302fe48;
-	return apThis;
-}
-}   // namespace f4m_1424fee40
-
-// @f4 0x1424fee70
-// MovementPathManagerAgent::~MovementPathManagerAgent   movementpathmanagerarbiter.cpp:65
-namespace f4m_1424fee80 {
-// IMovementPathManagerAgent subobject of MovementPathManagerAgent: only its vtable is touched here
-struct MovementPathManagerAgent_IMovementPathManagerAgent {
-    const void* const* vtable;
-};
-
-// MovementPathManagerAgent: a MovementAgent (vtable at +0) implementing IMovementPathManagerAgent (vtable at +0x18).  src: RTTI
-struct MovementPathManagerAgent {
-    const void* const* vtable;
-    uint8_t unk08[0x10];
-    MovementPathManagerAgent_IMovementPathManagerAgent iface;
-};
-
-// vtables of MovementPathManagerAgent and of its IMovementPathManagerAgent subobject (src: RTTI)
-extern const void* const DAT_14302fdc8[];
-extern const void* const DAT_14302fe48[];
-// IMovementPathManagerAgent subobject destructor
-void IPipelineStageInterface_dtor(MovementPathManagerAgent_IMovementPathManagerAgent* iface);
-// MovementAgent base destructor
-void MovementAgent_dtor(MovementPathManagerAgent* agent);
-
-// src: RTTI: destructor of MovementPathManagerAgent
-void DestroyMovementPathManagerAgent(MovementPathManagerAgent* agent)
-{
-    agent->vtable = DAT_14302fdc8;
-    agent->iface.vtable = DAT_14302fe48;
-    IPipelineStageInterface_dtor(&agent->iface);
-    MovementAgent_dtor(agent);
-}
-}   // namespace f4m_1424fee80
-
-// @f4 0x1424feeb0
-// MovementPathManagerAgent::GetPathManagerAgentType   movementpathmanagerarbiter.cpp:70
-namespace f4m_1424feec0 {
-struct Virtual2
-{
-	virtual void F0();
-	virtual void F1();
-};
-
-void MovementPathManagerAgent_GetPathManagerAgentType(char* apThis)
-{
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
-}
-}   // namespace f4m_1424feec0
-
-// @f4 0x1424feed0
-// MovementPathManagerAgent::GetPipelineStageInterface   movementpathmanagerarbiter.cpp:78
-namespace f4m_1424feee0 {
-extern "C" {
-    extern const void* IMovementPathManagerAgent_StageString;
-}
-
-struct TargetObject
-{
-    uint8_t unk00[0x18];
-};
-
-extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject* self, void* ptr)
-{
-    if (*(void**)ptr == IMovementPathManagerAgent_StageString)
-    {
-        if (self != nullptr)
-        {
-            return (void*)((uint8_t*)self + 0x18);
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_1424feee0
-
 // @f4 0x1424feef0
 // MovementPathManagerArbiter::MovementPathManagerArbiter   movementpathmanagerarbiter.cpp:139
 namespace f4m_1424fef00 {
@@ -416,86 +307,6 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
 }
 }   // namespace f4m_1424ff000
 
-// @f4 0x1424ff170
-// MovementPathManagerArbiter::GetPipelineStage   movementpathmanagerarbiter.cpp:155
-namespace f4m_1424ff180 {
-extern char IMovementPathManagerAgent_StageString;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* MovementPathManagerArbiter_GetPipelineStage() const;
-};
-
-const void* BGSProcedureRangeExecState::MovementPathManagerArbiter_GetPipelineStage() const
-{
-    return &IMovementPathManagerAgent_StageString;
-}
-}   // namespace f4m_1424ff180
-
-// @f4 0x1424ff180
-// MovementPathManagerArbiter::GetArbiterType   movementpathmanagerarbiter.cpp:165
-namespace f4m_1424ff190 {
-extern int DAT_146594858;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementPathManagerArbiter_GetArbiterType()
-{
-    if ((DAT_146594858 & 1) == 0)
-    {
-        DAT_146594858 = DAT_146594858 | 1;
-        BSFixedString_ctor(typeString_f, "Path Manager Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424ff190
-
-// @f4 0x1424ff1e0
-// MovementPathManagerArbiter::QClassArbiterType   movementpathmanagerarbiter.cpp:175
-namespace f4m_1424ff1f0 {
-extern int DAT_146594858;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementPathManagerArbiter_QClassArbiterType()
-{
-    if ((DAT_146594858 & 1) == 0)
-    {
-        DAT_146594858 = DAT_146594858 | 1;
-        BSFixedString_ctor(typeString_f, "Path Manager Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424ff1f0
-
-// @f4 0x1424ff240
-// MovementPathManagerArbiter::GetArbiterSaveType   movementpathmanagerarbiter.cpp:184
-namespace f4m_1424ff250 {
-class MovementPathManagerArbiter;
-
-bool MovementPathManagerArbiter_GetArbiterSaveType(const MovementPathManagerArbiter*)
-{
-    return true;
-}
-}   // namespace f4m_1424ff250
-
-// @f4 0x1424ff250
-// MovementPathManagerArbiter::QClassArbiterSaveType   movementpathmanagerarbiter.cpp:192
-namespace f4m_1424ff260 {
-// Always true (a trivial override).
-bool MovementPathManagerArbiter_QClassArbiterSaveType()
-{
-    return true;
-}
-}   // namespace f4m_1424ff260
-
 // @f4 0x1424ff260
 // MovementPathManagerArbiter::Activate   movementpathmanagerarbiter.cpp:199
 namespace f4m_1424ff270 {
@@ -547,78 +358,6 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(Object_1424ff2
     vtable2->func08(obj, &IMovementQueryPathingState_TypeString, &self->unk20);
 }
 }   // namespace f4m_1424ff2a0
-
-// @f4 0x1424ff2e0
-// MovementPathManagerArbiter::UnregisterWithController   movementpathmanagerarbiter.cpp:224
-namespace f4m_1424ff2f0 {
-uint64_t BSReadWriteLock_LockForWrite(uint64_t);
-uint64_t BSReadWriteLock_UnlockWrite(uint64_t);
-class DispatchInterface1424ff2f0_2c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface1424ff2f0_3d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char IMovementSetGoal_TypeString[];
-extern unsigned char IMovementQueryPathingState_TypeString[];
-
-uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t arg1)
-{
-    const uint64_t callResult1 = BSReadWriteLock_LockForWrite(arg1 + 0x68);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (value2 == 0) {
-        if (arg1 + 0x68 == 0) {
-            return callResult1;
-        }
-        const uint64_t callResult2 = BSReadWriteLock_UnlockWrite(arg1 + 0x68);
-        return callResult2;
-    }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface1424ff2f0_2c*>(value2)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetGoal_TypeString));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface1424ff2f0_3d*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryPathingState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = 0;
-    if (arg1 + 0x68 == 0) {
-        return callResult3;
-    }
-    const uint64_t callResult4 = BSReadWriteLock_UnlockWrite(arg1 + 0x68);
-    return callResult4;
-}
-}   // namespace f4m_1424ff2f0
-
-// @f4 0x1424ff350
-// MovementPathManagerArbiter::UpdateSmallDelta   movementpathmanagerarbiter.cpp:254
-namespace f4m_1424ff360 {
-void MovementPathManagerArbiter_Update();
-
-void MovementPathManagerArbiter_UpdateSmallDelta(void)
-{
-    MovementPathManagerArbiter_Update();
-    return;
-}
-}   // namespace f4m_1424ff360
-
-// @f4 0x1424ff360
-// MovementPathManagerArbiter::UpdateLargeDelta   movementpathmanagerarbiter.cpp:264
-namespace f4m_1424ff370 {
-void MovementPathManagerArbiter_Update();
-
-void MovementPathManagerArbiter_UpdateLargeDelta(void)
-{
-    MovementPathManagerArbiter_Update();
-    return;
-}
-}   // namespace f4m_1424ff370
 
 // @f4 0x1424ff370
 // MovementPathManagerArbiter::AddAgent   movementpathmanagerarbiter.cpp:694
@@ -872,28 +611,6 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
     }
 }
 }   // namespace f4m_1424ff7d0
-
-// @f4 0x1424ffb20
-// MovementPathManagerArbiter::ForcePathFailure   movementpathmanagerarbiter.cpp:649
-namespace f4m_1424ffb30 {
-// Reasoned: the record that holds this part at 0x18.
-struct FUN_1424ffb30_Outer
-{
-    void MovementPathManagerArbiter_ClearPath(bool flag);
-    uint8_t unk00[0x18];
-};
-
-struct FUN_1424ffb30_Inner
-{
-    void MovementPathManagerArbiter_ForcePathFailure();
-};
-
-// Forwards to the record with the flag set.
-void FUN_1424ffb30_Inner::MovementPathManagerArbiter_ForcePathFailure()
-{
-    reinterpret_cast<FUN_1424ffb30_Outer*>(reinterpret_cast<char*>(this) - 0x18)->MovementPathManagerArbiter_ClearPath(true);
-}
-}   // namespace f4m_1424ffb30
 
 // @f4 0x1424ffcb0
 // MovementPathManagerArbiter::GetCurrentRequest   movementpathmanagerarbiter.cpp:778
@@ -1247,46 +964,6 @@ uint32_t MovementPathManagerArbiter_IsRequestBuilding(Object1424fff30* object, v
     return result;
 }
 }   // namespace f4m_1424fff30
-
-// @f4 0x1424fff90
-// MovementPathManagerArbiter::GetCurrentPathingState   movementpathmanagerarbiter.cpp:948
-namespace f4m_1424fffa0 {
-struct Record_1424fffa0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-};
-int MovementPathManagerArbiter_GetCurrentPathingState(const Record_1424fffa0* record)
-{
-    return record->unk28;
-}
-}   // namespace f4m_1424fffa0
-
-// @f4 0x1424fffa0
-// MovementPathManagerArbiter::GetRequestState   movementpathmanagerarbiter.cpp:956
-namespace f4m_1424fffb0 {
-class MovementPathManagerArbiter;
-
-// src: RTTI (slot 8 of MovementPathManagerArbiter's vtable); the function's name is not known. Returns the 32-bit value
-// at +0x28 when the key it is given matches the pointer at +0x30, otherwise -1.
-int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* object, void** key)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x30) == *key) {
-        return *reinterpret_cast<int*>(bytes + 0x28);
-    }
-    return -1;
-}
-}   // namespace f4m_1424fffb0
 
 // @f4 0x1424fffc0
 // MovementPathManagerArbiter::SaveGame   movementpathmanagerarbiter.cpp:1195
@@ -2230,26 +1907,6 @@ void MovementPathManagerArbiter_SetStaticPathState(Object* apThis, unsigned char
 }
 }   // namespace f4m_142500ac0
 
-// @f4 0x142501080
-// IStaticAvoidNodeManager::~IStaticAvoidNodeManager   movementpathmanagerarbiter.cpp:115
-namespace f4m_142501090 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern unsigned __int64 DAT_1459d75b8;
-extern void* DAT_142d49f50[];
-
-void IStaticAvoidNodeManager_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d49f50;
-	DAT_1459d75b8 = 0;
-}
-}   // namespace f4m_142501090
-
 // @f4 0x142501300
 // AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>::AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>   movementarbiter.h:157
 namespace f4m_142501310 {
@@ -2521,44 +2178,6 @@ void* MovementMessageNewPath_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_142501c50
 
-// @f4 0x142501d00
-// MovementPathManagerAgent::`scalar deleting destructor'
-namespace f4m_142501d10 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// MovementPathManagerAgent (src: RTTI)
-struct MovementPathManagerAgent {
-    const void* const* vtable;
-    char unknown08[0x10];
-    const void* const* vtableIMovementPathManagerAgent;
-};
-
-// src: RTTI vtable ??_7MovementPathManagerAgent@@6B@
-extern const void* const DAT_14302fdc8[];
-// src: RTTI vtable ??_7MovementPathManagerAgent@@6BIMovementPathManagerAgent@@@
-extern const void* const DAT_14302fe48[];
-void IPipelineStageInterface_dtor(void* object);
-void MovementAgent_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the MovementPathManagerAgent vtable)
-MovementPathManagerAgent* MovementPathManagerAgent_ScalarDeletingDestructor(MovementPathManagerAgent* object, uint32_t flags)
-{
-    object->vtable = DAT_14302fdc8;
-    object->vtableIMovementPathManagerAgent = DAT_14302fe48;
-    IPipelineStageInterface_dtor(&object->vtableIMovementPathManagerAgent);
-    MovementAgent_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_142501d10
-
 // @f4 0x142501de0
 // MovementPathManagerArbiter::`scalar deleting destructor'
 namespace f4m_142501df0 {
@@ -2742,14 +2361,3 @@ void destroy_autoRegisterPathManagerArbiter()
     DAT_146594848 = &DAT_14302ed88;
 }
 }   // namespace f4m_142c02770
-
-// @f4 0x142c02780
-// `MovementPathManagerArbiter::QClassArbiterType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c02790 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassArbiterType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c02790

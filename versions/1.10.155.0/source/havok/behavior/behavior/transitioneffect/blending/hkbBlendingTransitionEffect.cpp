@@ -1,5 +1,7 @@
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 
 bool hkbBlendingTransitionEffect::canRecycleOutput() const {
@@ -24,6 +26,10 @@ float hkbBlendingTransitionEffect::getTransitionDuration() const {
 
 void hkbBlendingTransitionEffect::update(const hkbContext &arHkbContext, float afValue) {
     update(arHkbContext, afValue, this);
+}
+
+hkbNode *hkbBlendingTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbBlendingTransitionEffect(*this);
 }
 
 float hkbBlendingTransitionEffect::getFromGeneratorBlendOutTime() {

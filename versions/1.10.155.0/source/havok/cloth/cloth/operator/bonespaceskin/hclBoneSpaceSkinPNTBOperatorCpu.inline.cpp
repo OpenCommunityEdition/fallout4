@@ -3,6 +3,7 @@
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;

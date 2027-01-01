@@ -22,6 +22,14 @@ class __declspec(dllexport) TESObjectCELL;
 #include "shared/nvflex/debrisnode.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSCRC32::CRC<TESObjectCELL *>(TESObjectCELL *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESObjectCELL *>(TESObjectCELL *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<NVFlex::DebrisNode>>(BSTScatterTableEntry<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESObjectCELL *const &, NiPointer<NVFlex::DebrisNode> &) const;
@@ -56,6 +64,7 @@ template NiPointer<NVFlex::DebrisNode> & NiPointer<NVFlex::DebrisNode>::operator
 template NiPointer<NVFlex::DebrisNode> & NiPointer<NVFlex::DebrisNode>::operator=(NVFlex::DebrisNode *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<NVFlex::DebrisNode> const &);
 template bool SettingT<INIPrefSettingCollection>::operator!() const;
+template struct EmitConversion<NiPointer<NVFlex::DebrisNode>, NVFlex::DebrisNode *>;
 template NVFlex::DebrisNode * NiPointer<NVFlex::DebrisNode>::operator->() const;
 template NVFlex::DebrisNode * NiPointer<NVFlex::DebrisNode>::Acquire(NVFlex::DebrisNode *);
 template BSTScatterTableEntry<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NVFlex::DebrisNode>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

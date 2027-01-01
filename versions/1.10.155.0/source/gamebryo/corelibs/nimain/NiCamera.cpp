@@ -39,6 +39,31 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiCamera
 
+void NiCamera::LinkObject(NiStream &kStream) {
+    NiAVObject::LinkObject(kStream);
+    NiObject *pObjectFromLinkID = kStream.GetObjectFromLinkID();
+    if (pObjectFromLinkID)
+        pObjectFromLinkID->IncRefCount();
+    unsigned int uiNumberOfLinkIDs = kStream.GetNumberOfLinkIDs();
+    for (unsigned int i = 0; i < uiNumberOfLinkIDs; ++i) {
+        NiObject *pObjectFromLinkID2 = kStream.GetObjectFromLinkID();
+        if (pObjectFromLinkID2) {
+            pObjectFromLinkID2->IncRefCount();
+            pObjectFromLinkID2->DecRefCount();
+        }
+    }
+    unsigned int uiNumberOfLinkIDs2 = kStream.GetNumberOfLinkIDs();
+    for (unsigned int j = 0; j < uiNumberOfLinkIDs2; ++j) {
+        NiObject *pObjectFromLinkID3 = kStream.GetObjectFromLinkID();
+        if (pObjectFromLinkID3) {
+            pObjectFromLinkID3->IncRefCount();
+            pObjectFromLinkID3->DecRefCount();
+        }
+    }
+    if (pObjectFromLinkID)
+        pObjectFromLinkID->DecRefCount();
+}
+
 bool NiCamera::RegisterStreamables(NiStream &kStream) {
     return NiAVObject::RegisterStreamables(kStream);
 }

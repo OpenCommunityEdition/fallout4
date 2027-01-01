@@ -6,10 +6,12 @@ class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) BSGeometryListCullingProcess;
 
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bscullingprocess.h"
+#include "bsmain/bsgeometrylistcullingprocess.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"

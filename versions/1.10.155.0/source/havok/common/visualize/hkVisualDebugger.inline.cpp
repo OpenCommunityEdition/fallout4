@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkVisualDebugger.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkStopwatch;
 class __declspec(dllexport) hkServerProcessHandler;
 class __declspec(dllexport) hkVisualDebugger;
-class __declspec(dllexport) hkStopwatch;
 class __declspec(dllexport) hkRemoteObjectProcess;
 class __declspec(dllexport) hkSocket;
 
@@ -11,6 +11,7 @@ class __declspec(dllexport) hkSocket;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/system/io/socket/hksocket.h"
@@ -115,6 +116,7 @@ template int hkArrayBase<hkVisualDebuggerClient>::getSize() const;
 template int hkArrayBase<hkVisualDebuggerTrackedObject>::getSize() const;
 template int hkArrayBase<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *)>::indexOf(void (*const &)(void *, hkClass const *, hkBool, unsigned __int64, void *), int, int) const;
 template int hkArrayBase<hkProcessContext *>::indexOf(hkProcessContext *const &, int, int) const;
+template int hkArrayBase<hkStringPtr>::indexOf(hkStringPtr const &, int, int) const;
 template void hkArray<hkProcess *, hkContainerHeapAllocator>::insertAt(int, hkProcess *const *, int);
 template void hkArray<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *), hkContainerHeapAllocator>::pushBack(void (*const &)(void *, hkClass const *, hkBool, unsigned __int64, void *));
 template void hkArray<hkProcessContext *, hkContainerHeapAllocator>::pushBack(hkProcessContext *const &);

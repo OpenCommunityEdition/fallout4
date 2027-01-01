@@ -26,6 +26,14 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkbGeneratorSyncInfo & hkbBehaviorGraph::accessSyncInfo<0>(hkbGenerator const *);
 template void hkArrayUtil::construct<hkbBlenderGenerator::ChildInternalState>(hkbBlenderGenerator::ChildInternalState *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbBlenderGeneratorChild *>(hkbBlenderGeneratorChild **, int, hkbBlenderGeneratorChild *const &, hkTrait::TraitBool<1>);
@@ -68,6 +76,7 @@ template hkRefPtr<hkbBoneWeightArray>::~hkRefPtr();
 template hkbBlenderGeneratorChild *& hkArrayBase<hkbBlenderGeneratorChild *>::operator[](int);
 template hkbGeneratorSyncInfo *& hkArrayBase<hkbGeneratorSyncInfo *>::operator[](int);
 template hkbBlenderGenerator::ChildInternalState & hkArrayBase<hkbBlenderGenerator::ChildInternalState>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkbBoneWeightArray>, hkbBoneWeightArray *>;
 template hkbBoneWeightArray * hkRefPtr<hkbBoneWeightArray>::operator->() const;
 template void hkArrayBase<hkbBlenderGeneratorChild *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbGenerator *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -112,7 +121,5 @@ template hkbBoneWeightArray * hkRefPtr<hkbBoneWeightArray>::val() const;
 template hkBool hkLocalArray<hkbGenerator *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbGeneratorSyncInfo *>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template void hkArrayBase<float>::_pushBack(hkMemoryAllocator &, float const &);
 template void hkArray<float, hkContainerHeapAllocator>::pushBack(float const &);
-#endif

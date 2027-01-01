@@ -4956,29 +4956,6 @@ extern "C" void* fl_gfx_IMEEventEx_ctor_4(Obj_14240f7f0* self)
 }
 }   // namespace f4m_14240f7f0
 
-// @f4 0x14240f890
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::InteractiveObjectEx::InteractiveObjectEx   as3_obj_gfx_interactiveobjectex.cpp:124
-namespace f4m_14240f8a0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142f175e0[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* fl_gfx_InteractiveObjectEx_ctor();
-};
-// Base class constructor.
-void fl_Object_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::fl_gfx_InteractiveObjectEx_ctor()
-{
-    fl_Object_ctor(this);
-    vftable = DAT_142f175e0;
-    return this;
-}
-}   // namespace f4m_14240f8a0
-
 // @f4 0x14240fa10
 // Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent::MouseCursorEvent   as3_obj_gfx_mousecursorevent.cpp:39
 namespace f4m_14240fa20 {
@@ -5011,29 +4988,6 @@ extern "C" Cls_14240fa20* fl_gfx_MouseCursorEvent_ctor_4(Cls_14240fa20* self)
     return self;
 }
 }   // namespace f4m_14240fa20
-
-// @f4 0x14240fc80
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::TextFieldEx::TextFieldEx   as3_obj_gfx_textfieldex.cpp:697
-namespace f4m_14240fc90 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142f17710[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* fl_gfx_TextFieldEx_ctor_2();
-};
-// Base class constructor.
-void fl_Object_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::fl_gfx_TextFieldEx_ctor_2()
-{
-    fl_Object_ctor(this);
-    vftable = DAT_142f17710;
-    return this;
-}
-}   // namespace f4m_14240fc90
 
 // @f4 0x142410160
 // Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>,double>::~UnboxArgV1<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_d
@@ -5553,43 +5507,6 @@ void GFx_ASStringNode_ReleaseNode(Shared18_142411070* p); void fl_events_Event_d
 void ReleaseSharedAndDestroy_142411070(Holder60_142411070* h) { Shared18_142411070* s = h->shared; if (--s->refCount == 0) GFx_ASStringNode_ReleaseNode(s); fl_events_Event_dtor(h); }
 }   // namespace f4m_142411070
 
-// @f4 0x142411100
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::InteractiveObjectEx::~InteractiveObjectEx
-namespace f4m_142411110 {
-// Object that holds a tagged handle at offset 0xc8.
-struct HandleOwner {
-    uint8_t leadingBytes[0xc8];
-    uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
-void AS3_Traits_dtor(HandleOwner* object);
-void AS3_RefCountBaseGC_ReleaseInternal(HandleTarget* target);
-
-// Releases the handle held by the object, then runs the object's follow-up routine.
-void fl_gfx_InteractiveObjectEx_dtor(HandleOwner* object) {
-    uintptr_t handle = object->handle;
-    if (handle != 0) {
-        if (handle & 1) {
-            object->handle = handle - 1;
-            AS3_Traits_dtor(object);
-            return;
-        }
-        HandleTarget* target = reinterpret_cast<HandleTarget*>(handle);
-        if ((target->refCount & 0x3fffff) != 0) {
-            target->refCount -= 1;
-            AS3_RefCountBaseGC_ReleaseInternal(target);
-        }
-    }
-    AS3_Traits_dtor(object);
-}
-}   // namespace f4m_142411110
-
 // @f4 0x142411270
 // Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent::~MouseCursorEvent
 namespace f4m_142411280 {
@@ -5598,43 +5515,6 @@ struct Holder60_142411280 { char pad[0x60]; Shared18_142411280* shared; };
 void GFx_ASStringNode_ReleaseNode(Shared18_142411280* p); void fl_events_Event_dtor(Holder60_142411280* h);
 void ReleaseSharedAndDestroy_142411280(Holder60_142411280* h) { Shared18_142411280* s = h->shared; if (--s->refCount == 0) GFx_ASStringNode_ReleaseNode(s); fl_events_Event_dtor(h); }
 }   // namespace f4m_142411280
-
-// @f4 0x142411490
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::TextFieldEx::~TextFieldEx
-namespace f4m_1424114a0 {
-// Object that holds a tagged handle at offset 0xc8.
-struct HandleOwner {
-    uint8_t leadingBytes[0xc8];
-    uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
-void AS3_Traits_dtor(HandleOwner* object);
-void AS3_RefCountBaseGC_ReleaseInternal(HandleTarget* target);
-
-// Releases the handle held by the object, then runs the object's follow-up routine.
-void fl_gfx_TextFieldEx_dtor(HandleOwner* object) {
-    uintptr_t handle = object->handle;
-    if (handle != 0) {
-        if (handle & 1) {
-            object->handle = handle - 1;
-            AS3_Traits_dtor(object);
-            return;
-        }
-        HandleTarget* target = reinterpret_cast<HandleTarget*>(handle);
-        if ((target->refCount & 0x3fffff) != 0) {
-            target->refCount -= 1;
-            AS3_RefCountBaseGC_ReleaseInternal(target);
-        }
-    }
-    AS3_Traits_dtor(object);
-}
-}   // namespace f4m_1424114a0
 
 // @f4 0x142411930
 // Scaleform::GFx::AS3::Classes::fl_gfx::GamePad::`scalar deleting destructor'
@@ -5720,62 +5600,6 @@ void* fl_gfx_IMEEventEx_scalar_deleting_destructor_3(StringHolder* object, uint3
 }
 }   // namespace f4m_142411c90
 
-// @f4 0x142411d80
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::InteractiveObjectEx::`scalar deleting destructor'
-namespace f4m_142411d90 {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
-struct Object {
-    char field_00[0xc8];
-    int64_t tagged;
-};
-
-struct Allocator {
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_0a();
-    virtual void slot_0b();
-    virtual void Free(void* memory);
-};
-
-void AS3_Traits_dtor(Object* object);
-void AS3_RefCountBaseGC_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-// Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* fl_gfx_InteractiveObjectEx_scalar_deleting_destructor(Object* object, uint32_t flags)
-{
-    int64_t tagged = object->tagged;
-    if (tagged != 0) {
-        if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
-        } else {
-            Counted* counted = reinterpret_cast<Counted*>(tagged);
-            uint32_t refs = counted->refs;
-            if ((refs & 0x3fffff) != 0) {
-                counted->refs = refs - 1;
-                AS3_RefCountBaseGC_ReleaseInternal(counted);
-            }
-        }
-    }
-    AS3_Traits_dtor(object);
-    if ((flags & 1) != 0)
-        Scaleform_Memory_pGlobalHeap->Free(object);
-    return object;
-}
-}   // namespace f4m_142411d90
-
 // @f4 0x142412010
 // Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent::`scalar deleting destructor'
 namespace f4m_142412020 {
@@ -5826,62 +5650,6 @@ void* fl_gfx_MouseCursorEvent_scalar_deleting_destructor_3(StringHolder* object,
     return object;
 }
 }   // namespace f4m_142412020
-
-// @f4 0x1424123b0
-// Scaleform::GFx::AS3::ClassTraits::fl_gfx::TextFieldEx::`scalar deleting destructor'
-namespace f4m_1424123c0 {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
-struct Object {
-    char field_00[0xc8];
-    int64_t tagged;
-};
-
-struct Allocator {
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_0a();
-    virtual void slot_0b();
-    virtual void Free(void* memory);
-};
-
-void AS3_Traits_dtor(Object* object);
-void AS3_RefCountBaseGC_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-// Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* fl_gfx_TextFieldEx_scalar_deleting_destructor(Object* object, uint32_t flags)
-{
-    int64_t tagged = object->tagged;
-    if (tagged != 0) {
-        if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
-        } else {
-            Counted* counted = reinterpret_cast<Counted*>(tagged);
-            uint32_t refs = counted->refs;
-            if ((refs & 0x3fffff) != 0) {
-                counted->refs = refs - 1;
-                AS3_RefCountBaseGC_ReleaseInternal(counted);
-            }
-        }
-    }
-    AS3_Traits_dtor(object);
-    if ((flags & 1) != 0)
-        Scaleform_Memory_pGlobalHeap->Free(object);
-    return object;
-}
-}   // namespace f4m_1424123c0
 
 // @f4 0x142412460
 // Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent::AS3Constructor   as3_obj_gfx_gamepadanalogevent.cpp:175

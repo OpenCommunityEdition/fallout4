@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace CreateNS_NiTextKeyExtraData {
 
@@ -20,9 +21,16 @@ void NiTextKeyExtraData::LinkObject(NiStream &stream) {
 bool NiTextKeyExtraData::RegisterStreamables(NiStream &stream) {
     if (!NiExtraData::RegisterStreamables(stream))
         return false;
-    for (unsigned int j = 0; j < m_uiNumKeys; ++j)
-        m_pKeys[j].RegisterStreamables(stream);
+    for (unsigned int uiI = 0; uiI < m_uiNumKeys; ++uiI)
+        m_pKeys[uiI].RegisterStreamables(stream);
     return true;
+}
+
+void NiTextKeyExtraData::SaveBinary(NiStream &stream) {
+    NiExtraData::SaveBinary(stream);
+    NiStreamSaveBinary(stream, m_uiNumKeys);
+    for (unsigned int i = 0; i < m_uiNumKeys; ++i)
+        m_pKeys[i].SaveBinary(stream);
 }
 
 bool NiTextKeyExtraData::IsEqual(NiObject *pObject) {

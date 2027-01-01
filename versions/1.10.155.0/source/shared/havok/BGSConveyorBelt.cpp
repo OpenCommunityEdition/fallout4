@@ -1,12 +1,18 @@
+#include <xmmintrin.h>
 #include "bsmain/bsutilities.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknplinearsurfacevelocity.h"
+#include "shared/extradata/extrainitactions.h"
 #include "shared/havok/bgsconveyorbelt.local.h"
 
 static BSFixedString ConveyorBeltsNodeNameSC;
 
 namespace BGSConveyorBelt {
+
+ConveyorBelt::ConveyorBelt(const BSFixedString &arTarget, const hkVector4f &arLinVelLS, bool aOn, bool aReverse) : Target(arTarget),
+                           LinVelLS(arLinVelLS), On(aOn), Reverse(aReverse) {}
 
 const hkVector4f &ConveyorBelt::QLinVelLS() const {
     return LinVelLS;
@@ -14,6 +20,10 @@ const hkVector4f &ConveyorBelt::QLinVelLS() const {
 
 bool ConveyorBelt::QOn() const {
     return On;
+}
+
+unsigned int ConveyorBelt::GetType() const {
+    return 2;
 }
 
 bool ContainsConveyorBelt(NiAVObject &ar3d) {

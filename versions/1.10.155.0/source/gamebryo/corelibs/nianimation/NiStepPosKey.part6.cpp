@@ -3,32 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c51540
-// NiStepPosKey::SaveToStream   nistepposkey.cpp:155
-namespace f4m_141c51550 {
-struct Element
-{
-    uint8_t unknown000[0x10];
-};
-
-extern "C" void NiPosKey_SaveBinary(void* object, void* element);
-
-void NiStepPosKey_SaveToStream(void* object, Element* elements, uint32_t count)
-{
-    if (count == 0)
-        return;
-
-    uint64_t remaining = count;
-    Element* current = elements;
-
-    do
-    {
-        NiPosKey_SaveBinary(object, current);
-        ++current;
-    } while (--remaining);
-}
-}   // namespace f4m_141c51550
-
 // @f4 0x141c515a0
 // NiStepPosKey::Copy   nistepposkey.cpp:43
 namespace f4m_141c515b0 {

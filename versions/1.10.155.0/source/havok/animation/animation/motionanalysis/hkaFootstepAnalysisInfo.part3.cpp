@@ -2,25 +2,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141fa0210
-// hkaFootstepAnalysisInfo::hkaFootstepAnalysisInfo   hkafootstepanalysisinfo.cpp:62
-namespace f4m_141fa0220 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ea9ef8[];
-
-Object* hkaFootstepAnalysisInfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ea9ef8;
-    return apArg1;
-}
-}   // namespace f4m_141fa0220
-
 // @f4 0x141fa0760
 // hkaFootstepAnalysisInfoContainer::~hkaFootstepAnalysisInfoContainer   hkafootstepanalysisinfo.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
@@ -165,39 +146,3 @@ hkaFootstepAnalysisInfoContainer::~hkaFootstepAnalysisInfoContainer() throw()
 }
 }   // namespace f4m_141fa0770
 #pragma pop_macro("HK_FORCE_INLINE")
-
-// @f4 0x141fa0d20
-// hkaFootstepAnalysisInfo::`scalar deleting destructor'
-namespace f4m_141fa0d30 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkaFootstepAnalysisInfo_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141fa0d30(hkObj* self, uint32_t flags) {
-    hkaFootstepAnalysisInfo_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141fa0d30

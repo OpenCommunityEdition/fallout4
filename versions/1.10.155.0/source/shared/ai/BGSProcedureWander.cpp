@@ -3,6 +3,7 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgsprocedurewander.h"
 #include "shared/ai/iaiworldlocation.h"
+#include "shared/pathfinding/pathing/pathingrequest.h"
 
 SettingT<INISettingCollection> iFramesBetweenClosePointRequests("iFramesBetweenClosePointRequests:AI", 10);
 
@@ -14,6 +15,13 @@ void BGSProcedureWanderExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuff
     const IAIWorldLocation *pIAIWorldLocation = pLocation;
     if (pIAIWorldLocation)
         const_cast<IAIWorldLocation *>(pIAIWorldLocation)->InitLoadGame(apLoadGameBuffer);
+}
+
+BGSProcedureWanderExecState::BGSProcedureWanderExecState() : pLocation(0), fMinDist(0.0f), FramesWaitedForSuccess(0),
+                                                         bPreferredOnly(false) {}
+
+BGSProcedureWanderExecState::~BGSProcedureWanderExecState() {
+    BGSProcedureWanderExecState::RecycleChildren();
 }
 
 void BGSProcedureWanderExecState::SetTimeRemaining(float afTime) {

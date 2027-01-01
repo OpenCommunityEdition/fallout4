@@ -98,22 +98,3 @@ void hkbProjectData::setStringData(hkbProjectStringData* stringData)
     m_stringData = stringData;
 }
 }   // namespace f4m_1418e2760
-
-// @f4 0x1418e27e0
-// hkbProjectData::hkbProjectData   hkbprojectdata.cpp:29
-namespace f4m_1418e27f0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd3200[];
-
-Object* hkbProjectData_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd3200;
-    return apArg1;
-}
-}   // namespace f4m_1418e27f0

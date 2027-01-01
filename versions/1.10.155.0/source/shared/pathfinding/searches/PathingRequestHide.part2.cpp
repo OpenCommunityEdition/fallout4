@@ -127,65 +127,6 @@ PathingRequestHide::PathingRequestHide(const PathingRequestHide& other)
 }
 }   // namespace f4m_140796620
 
-// @f4 0x140796680
-// PathingRequestHide::operator=   pathingrequesthide.cpp:43
-namespace f4m_140796690 {
-struct Virtual3
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apOut);
-};
-
-void* PathingRequestHide_op_assign(void* apOut, Virtual3* apObject)
-{
-	apObject->F2(apOut);
-	return apOut;
-}
-}   // namespace f4m_140796690
-
-// @f4 0x1407966b0
-// PathingRequestHide::CopyTo   pathingrequesthide.cpp:53
-namespace f4m_1407966c0 {
-struct Object;
-struct Arg1;
-
-struct Member140_Object
-{
-	char data[0x30];
-};
-
-struct Object
-{
-	char pad00[0x140];
-	Member140_Object k140;
-	unsigned int u170;
-};
-
-struct Member140_Arg1
-{
-	char data[0x30];
-};
-
-struct Arg1
-{
-	char pad00[0x140];
-	Member140_Arg1 k140;
-	unsigned int u170;
-};
-
-void BSPathingRequest_CopyTo();
-void BSPathingLocation_op_assign(void*, void*);
-
-void PathingRequestHide_CopyTo(Object* apThis, Arg1* apArg1)
-{
-	BSPathingRequest_CopyTo();
-	BSPathingLocation_op_assign(&apArg1->k140, &apThis->k140);
-	unsigned int v0 = apThis->u170;
-	apArg1->u170 = v0;
-}
-}   // namespace f4m_1407966c0
-
 // @f4 0x140796700
 // PathingRequestHide::GetType   pathingrequesthide.cpp:64
 namespace f4m_140796710 {

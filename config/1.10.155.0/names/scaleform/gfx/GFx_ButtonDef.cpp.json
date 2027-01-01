@@ -18,11 +18,8 @@
 "?Scaleform_GFx_SkipButtonSoundDef@GFx@Scaleform@@YAXPEAVLoadProcess@12@@Z": "Scaleform::GFx::SkipButtonSoundDef"
 },
 "4": {
-"??0GFx_ButtonDef_ctor@f4m_14231e250@@QEAA@XZ": "??0ButtonDef@GFx@Scaleform@@QEAA@XZ",
 "?AddObject@GFxObjectOwner14231e740@f4m_14231e740@@QEAAXPEAUGFxRefCounted14231e740@2@@Z": "?AddButtonAction@ButtonDef@GFx@Scaleform@@QEAAXPEAVButtonActionBase@23@@Z",
-"?DAT_142eafc20@f4m_14231e250@@3PAEA": "??_7Resource@GFx@Scaleform@@6B@",
 "?DAT_142eafc20@f4m_14231e5d0@@3PEAXEA": "??_7Resource@GFx@Scaleform@@6B@",
-"?DAT_142eeaa40@f4m_14231e250@@3PAEA": "??_7ButtonDef@GFx@Scaleform@@6B@",
 "?DAT_142eeaa40@f4m_14231e5d0@@3PEAXEA": "??_7ButtonDef@GFx@Scaleform@@6B@",
 "?GFx_ButtonDef_dtor@f4m_14231e5d0@@YAXPEAUObject_14231e5d0@1@@Z": "??1ButtonDef@GFx@Scaleform@@UEAA@XZ",
 "?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14231f7b0@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",

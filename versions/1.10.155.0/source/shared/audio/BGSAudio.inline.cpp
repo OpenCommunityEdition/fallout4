@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSSoundCategory;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"

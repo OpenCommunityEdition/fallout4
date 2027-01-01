@@ -20,17 +20,31 @@ class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hkIntSpaceUtil;
 class __declspec(dllexport) hkMatrix3f;
+class __declspec(dllexport) hknpShape;
 
 #include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
@@ -61,6 +75,8 @@ class __declspec(dllexport) hkMatrix3f;
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "sdk/nvidia/include/flex.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
 #include "shared/nvflex/utility.local.h"
@@ -78,6 +94,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+void (*phkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH)(const hkMxVectorf<4> &, const hkMxVectorf<4> &, hkMxVectorf<4> &) = &hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirectionH;
 template void ArrayQuickSortRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator> &, NVFlex::ArrayQuickSortFunctorNiPoint3 const &, unsigned int, unsigned int);
 template unsigned int BSCRC32::CRC<NiPoint3>(NiPoint3 const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPoint3, BSIntToType<12>>(NiPoint3 const &, unsigned int, BSIntToType<12>);
@@ -105,6 +122,7 @@ template void hkMxVectorf<4>::getVector<0>(hkVector4f &) const;
 template hkSimdFloat32 const hkVector4f::lengthInverse<3>() const;
 template int && std::move<int &>(int &);
 template NVFlex::Triangle && std::move<NVFlex::Triangle &>(NVFlex::Triangle &);
+template void hkMxVectorUtil::rotateDirection<4>(hkMxVectorf<4> const &, hkMxVectorf<4> const &, hkMxVectorf<4> &);
 template void hkVector4f::setBroadcast<1>(hkVector4f const &);
 template void hkVector4f::setBroadcast<2>(hkVector4f const &);
 template void hkVector4f::setBroadcast<0>(hkVector4f const &);
@@ -213,6 +231,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int
 template void BSTScatterTableDefaultKVStorage<NiPoint3, unsigned int>::SetValue(unsigned int const &);
 template void BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
 template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<NiPoint3, 12>::Swap(NiPoint3 *, NiPoint3 *);
 template void hkArrayBase<unsigned char>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<int>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkGeometry::Triangle>::_clearAndDeallocate(hkMemoryAllocator &);

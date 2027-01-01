@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/bspsysinheritvelocitymodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier() {}
 
@@ -44,6 +45,19 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_BSPSysInheritVelocityModifier
+
+void BSPSysInheritVelocityModifier::SaveBinary(NiStream &arStream) {
+    NiPSysModifier::SaveBinary(arStream);
+    arStream.SaveLinkID(pEmitter);
+    NiStreamSaveBinary(arStream, fChanceToInherit);
+    NiStreamSaveBinary(arStream, fVelocityMultiplier);
+    NiStreamSaveBinary(arStream, fVelocityVariation);
+}
+
+void BSPSysInheritVelocityModifier::LinkObject(NiStream &arStream) {
+    NiPSysModifier::LinkObject(arStream);
+    pEmitter = static_cast<NiAVObject *>(arStream.GetObjectFromLinkID());
+}
 
 bool BSPSysInheritVelocityModifier::RegisterStreamables(NiStream &arStream) {
     return NiPSysModifier::RegisterStreamables(arStream);

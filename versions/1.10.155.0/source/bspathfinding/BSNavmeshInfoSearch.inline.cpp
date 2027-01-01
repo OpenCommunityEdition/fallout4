@@ -5,6 +5,7 @@ class __declspec(dllexport) BSNavmeshInfo;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -129,6 +130,8 @@ template void AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, 
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSNavmeshInfo const *, 8>::Swap(BSNavmeshInfo const **, BSNavmeshInfo const **);
+template void BSTArrayInternal::SwapItems<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 8>::Swap(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> *);
 
 #ifdef BETAVERSION
 template BSTBTree<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> * AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::QAStarNodeMap();

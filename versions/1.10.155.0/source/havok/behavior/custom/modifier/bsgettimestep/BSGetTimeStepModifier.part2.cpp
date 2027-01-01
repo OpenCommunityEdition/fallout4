@@ -1,36 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141f67ac0
-// BSGetTimeStepModifier::BSGetTimeStepModifier   bsgettimestepmodifier.cpp:18
-namespace f4m_141f67ad0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    __int64 m30; // +0x30
-    uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x7];
-    int m58; // +0x58
-};
-
-extern unsigned char DAT_142ea4de8[];
-void hkbNode_ctor(void*, int);
-
-void* BSGetTimeStepModifier_ctor(Object* apArg1)
-{
-    hkbNode_ctor(apArg1, 0x6f);
-    apArg1->m50 = 1;
-    (&apArg1->m30)[0] |= 2;
-    (&apArg1->m58)[0] = 0;
-    (&apArg1->m0)[0] = DAT_142ea4de8;
-    return apArg1;
-}
-}   // namespace f4m_141f67ad0
-
 // @f4 0x141f67b00
 // BSGetTimeStepModifier::BSGetTimeStepModifier   bsgettimestepmodifier.cpp:26
 namespace f4m_141f67b10 {
@@ -83,32 +53,6 @@ GetTimeStepModifier_141f67b10* GetTimeStepModifier_141f67b10::BSGetTimeStepModif
 	return this;
 }
 }   // namespace f4m_141f67b10
-
-// @f4 0x141f67b40
-// BSGetTimeStepModifier::cloneNode   bsgettimestepmodifier.cpp:48
-namespace f4m_141f67b50 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSGetTimeStepModifier_ctor_3(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f67b50(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSGetTimeStepModifier_ctor_3(mem, arg) : 0;
-}
-}   // namespace f4m_141f67b50
 
 // @f4 0x141f67ba0
 // BSGetTimeStepModifier::BSGetTimeStepModifier   bsgettimestepmodifier.cpp:40

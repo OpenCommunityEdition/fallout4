@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -5,6 +6,11 @@
 #include "gamebryo/corelibs/niparticle/nipsysdragfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiPSysDragFieldModifier::NiPSysDragFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation,
+                                                 bool bUseMaxDistance, float fMaxDistance, bool bUseDirection, NiPoint3 kDirection) :
+                                                 NiPSysFieldModifier(pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance,
+                                                 fMaxDistance), m_bUseDirection(bUseDirection), m_kDirection(kDirection) {}
 
 NiPSysDragFieldModifier::NiPSysDragFieldModifier() {
     m_bUseDirection = false;

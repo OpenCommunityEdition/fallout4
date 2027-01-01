@@ -185,66 +185,6 @@ int LockpickingMenu::LockpickingMenu_ProcessMessage(LockMenuMessage_14129c700* m
 }
 }   // namespace f4m_14129c700
 
-// @f4 0x14129c8e0
-// LockpickingMenu::ShouldHandleEvent   lockpickingmenu.cpp:968
-namespace f4m_14129c8f0 {
-// src: RTTI (LockpickingMenu : IMenu : SWFToCodeFunctionHandler, BSInputEventUser; this is BSInputEventUser slot 1)
-// and modding community (BSInputEventUser slot 1 = ShouldHandleEvent). The lock-picking menu takes input only while
-// its menu flag 0x80000 is set, the menu passes IMenu_IsMenuDisplayEnabled, the pick is ready and neither break nor exit is pending.
-
-class InputEvent;
-
-// src: RTTI (SWFToCodeFunctionHandler)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-    void* unk08;
-};
-
-// src: RTTI (BSInputEventUser)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* event) = 0;
-
-    bool inputEventHandlingEnabled;   // 08
-};
-
-// src: RTTI (IMenu)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    bool IMenu_IsMenuDisplayEnabled();
-
-    char unk20[0x58 - 0x20];
-    uint32_t menuFlags;               // 58
-    uint32_t unk5c;                   // 5c
-};
-
-// src: RTTI (LockpickingMenu)
-class LockpickingMenu : public IMenu
-{
-public:
-    bool ShouldHandleEvent(const InputEvent* event);
-
-    char unk60[0x1b0 - 0x60];
-    bool pickReady;                   // 1b0
-    bool pickBreaking;                // 1b1
-    char unk1b2[0x1b4 - 0x1b2];
-    bool exiting;                     // 1b4
-};
-
-bool LockpickingMenu::ShouldHandleEvent(const InputEvent* event)
-{
-    if ((menuFlags & 0x80000) > 0 && IMenu_IsMenuDisplayEnabled() && pickReady && !pickBreaking && !exiting)
-        return true;
-    return false;
-}
-}   // namespace f4m_14129c8f0
-
 // @f4 0x14129c930
 // LockpickingMenu::HandleEvent   lockpickingmenu.cpp:1012
 namespace f4m_14129c940 {
@@ -430,75 +370,6 @@ bool LockpickingMenu_OnButtonEventRelease(char* arg0, char* arg1)
 }
 }   // namespace f4m_14129cae0
 
-// @f4 0x14129d2a0
-// LockpickingMenu::CleanupMenu   lockpickingmenu.cpp:403
-namespace f4m_14129d2b0 {
-struct Object;
-
-struct Member168_Object
-{
-	char data[0x8];
-};
-
-struct Member170_Object
-{
-	char data[0x28];
-};
-
-struct Member198_Object
-{
-	char data[0x18];
-};
-
-struct Object
-{
-	char pad00[0x168];
-	Member168_Object k168;
-	Member170_Object k170;
-	Member198_Object k198;
-	unsigned char u1b0;
-	char pad1b1[0x2];
-	unsigned char u1b3;
-};
-
-extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;
-extern unsigned int LockpickingMenu_uiRotateLockRumbleID_S;
-extern unsigned int LockpickingMenu_eLockLevel_S;
-void Rumble_ModifyContinuous(unsigned int, float);
-unsigned __int64 HUDMode_QLockpickingMode();
-void SendHUDMessage_PopHudMode(unsigned __int64);
-void BSSoundHandle_Release(void*, unsigned char);
-unsigned __int64 InterfaceStrings_QLockpickingMenu3D();
-unsigned __int64 Interface3D_Renderer_GetByName(unsigned __int64);
-void Interface3D_Renderer_Release(unsigned __int64);
-void BSResource_RHandleType_op_assign(void*, unsigned int);
-
-void LockpickingMenu_CleanupMenu(Object* apThis)
-{
-	if (!apThis->u1b3)
-	{
-	Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
-	Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
-	unsigned __int64 r2 = HUDMode_QLockpickingMode();
-	SendHUDMessage_PopHudMode(r2);
-	BSSoundHandle_Release(&apThis->k198, 1);
-	unsigned __int64 r5 = InterfaceStrings_QLockpickingMenu3D();
-	unsigned __int64 r6 = Interface3D_Renderer_GetByName(r5);
-	if (r6)
-	{
-	Interface3D_Renderer_Release(r6);
-	}
-	LockpickingMenu_eLockLevel_S = 9;
-	BSResource_RHandleType_op_assign(&apThis->k170, 0);
-	BSResource_RHandleType_op_assign(&apThis->k168, 0);
-	apThis->u1b0 = 0;
-	apThis->u1b3 = 1;
-	return;
-	}
-	apThis->u1b3 = 1;
-}
-}   // namespace f4m_14129d2b0
-
 // @f4 0x14129d360
 // LockpickingMenu::GetLockCenterOffset   lockpickingmenu.cpp:474
 namespace f4m_14129d370 {
@@ -528,30 +399,6 @@ NiPoint3 LockpickingMenu::LockpickingMenu_GetLockCenterOffset()
     return result;
 }
 }   // namespace f4m_14129d370
-
-// @f4 0x14129d7d0
-// LockpickingMenu::ResetLock   lockpickingmenu.cpp:883
-namespace f4m_14129d7e0 {
-void LockpickingMenu_PlayPickIntroAnimation(float);
-void LockpickingMenu_UpdateAnimations(char*);
-void LockpickingMenu_RotateLockpickModel(char*, float);
-void LockpickingMenu_SendLockInfoToMenu(char*);
-extern float DAT_142c4b7a8;
-extern float LockpickingMenu_fPickHealth_S;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LockpickingMenu_ResetLock(char* arg0)
-{
-    float value1 = DAT_142c4b7a8;
-    LockpickingMenu_fPickHealth_S = value1;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x1B2)) = 0;
-    LockpickingMenu_PlayPickIntroAnimation(value1);
-    LockpickingMenu_UpdateAnimations(arg0);
-    float value4 = *reinterpret_cast<float*>((arg0 + 0x188));
-    LockpickingMenu_RotateLockpickModel(arg0, value4);
-    LockpickingMenu_SendLockInfoToMenu(arg0);
-}
-}   // namespace f4m_14129d7e0
 
 // @f4 0x14129d840
 // LockpickingMenu::PlayPickIntroAnimation   lockpickingmenu.cpp:277
@@ -610,50 +457,6 @@ void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QLockpickingMenu(), 3);
 }
 }   // namespace f4m_14129d850
-
-// @f4 0x14129db50
-// LockpickingMenu::PlayAnimation   lockpickingmenu.cpp:486
-namespace f4m_14129db60 {
-extern float DAT_142c48d60;
-
-void NiControllerSequence_Activate(void* p, int a, bool b, float d, float e, long long f, bool g);
-
-struct ItemTarget
-{
-    char pad0[0x120];
-    void* p120;
-    char pad128[0x30];
-    void* p158;
-    void* p160;
-    char pad168[0x18];
-    int i180;
-    int i184;
-    char pad188[0x29];
-    bool b1b1;
-};
-
-void LockpickingMenu_PlayAnimation(ItemTarget* self, void* key, void* obj)
-{
-    if (!key)
-        return;
-    if (!obj)
-        return;
-
-    NiControllerSequence_Activate(obj, 0, true, DAT_142c48d60, 0.0f, 0, false);
-
-    if (key == self->p120)
-    {
-        self->p160 = obj;
-        self->i184 = 0;
-    }
-    else
-    {
-        self->p158 = obj;
-        self->i180 = 0;
-    }
-    self->b1b1 = true;
-}
-}   // namespace f4m_14129db60
 
 // @f4 0x14129ddc0
 // LockpickingMenu::OnAnimationFinished   lockpickingmenu.cpp:553
@@ -1066,19 +869,6 @@ void init_Identity()
 }
 }   // namespace f4m_142acced0
 
-// @f4 0x142accf40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142accf50 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142accf50
-
 // @f4 0x142accf50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142accf60 {
@@ -1192,16 +982,6 @@ void init_strRotatePick()
     atexit_f(destroy_strRotatePick);
 }
 }   // namespace f4m_142acda50
-
-// @f4 0x142bf4110
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bf4120 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bf4120
 
 // @f4 0x142bf4120
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

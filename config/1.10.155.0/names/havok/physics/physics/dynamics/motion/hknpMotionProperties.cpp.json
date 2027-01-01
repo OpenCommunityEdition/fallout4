@@ -5,7 +5,6 @@
 "?setSolverStabilization@hknpMotionProperties@f4m_1417bf1a0@@QEAAXW4SolverStabilizationType@12@M@Z": "?setSolverStabilization@hknpMotionProperties@@QEAAXW4SolverStabilizationType@1@M@Z"
 },
 "3": {
-"??$min2@EE@hkMath@f4m_1417bf560@@YAEEE@Z": "hkMath::min2<unsigned char,unsigned char>",
 "?mergeWith@hknpMotionProperties@f4m_1417bf3e0@@QEAAXAEBV12@@Z": "?mergeWith@hknpMotionProperties@@QEAAXAEBV1@@Z",
 "?setAdvancedDeactivationParameters@hknpMotionProperties@f4m_1417bf360@@QEAAXMMMEM@Z": "?setAdvancedDeactivationParameters@hknpMotionProperties@@QEAAXMMMEM@Z",
 "?setDeactivationParameters@hknpMotionProperties@f4m_1417bf070@@QEAAXMMW4DeactivationStrategy@12@@Z": "?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z",

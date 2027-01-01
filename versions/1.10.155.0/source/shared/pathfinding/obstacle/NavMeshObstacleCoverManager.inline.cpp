@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSNavmeshCoverEdge;
 class __declspec(dllexport) BSPathingStreamRead;
 class __declspec(dllexport) PathingStreamMasterFileRead;
+class __declspec(dllexport) BSNavmeshObstacleCoverData;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSNavmeshReferenceObstacleArray;
 #endif
@@ -27,6 +28,14 @@ class __declspec(dllexport) BSNavmeshReferenceObstacleArray;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclecovermanager.h"
 #include "shared/pathfinding/pathing/pathingstreammasterfile.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::Add<BSNavmeshObstacleCoverData *>(BSNavmeshObstacleCoverData *);
 template void BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::ConstructItems<BSNavmeshObstacleCoverData *>(unsigned int, unsigned int, BSNavmeshObstacleCoverData *);
@@ -66,6 +75,7 @@ template NiPointer<BSNavmeshObstacleCoverDataArray>::~NiPointer();
 template NiPointer<BSNavmeshObstacleCoverDataArray> & NiPointer<BSNavmeshObstacleCoverDataArray>::operator=(NiPointer<BSNavmeshObstacleCoverDataArray> const &);
 template NiPointer<BSNavmeshObstacleCoverDataArray> & NiPointer<BSNavmeshObstacleCoverDataArray>::operator=(BSNavmeshObstacleCoverDataArray *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<BSNavmeshObstacleCoverDataArray> const &);
+template struct EmitConversion<NiPointer<BSNavmeshObstacleCoverData>, BSNavmeshObstacleCoverData *>;
 template BSNavmeshObstacleCoverData * NiPointer<BSNavmeshObstacleCoverData>::operator->() const;
 template BSNavmeshObstacleCoverDataArray * NiPointer<BSNavmeshObstacleCoverDataArray>::operator->() const;
 template BSNavmeshObstacleCoverData * NiPointer<BSNavmeshObstacleCoverData>::Acquire(BSNavmeshObstacleCoverData *);

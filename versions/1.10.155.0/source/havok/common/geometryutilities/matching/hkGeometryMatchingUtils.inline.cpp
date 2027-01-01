@@ -1,18 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkGeometryMatchingUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::destruct<hkKeyPair>(hkKeyPair *, int, hkTrait::TraitBool<0>);
@@ -29,4 +27,3 @@ template hkKeyPair * hkArrayBase<hkKeyPair>::begin();
 template void hkArrayBase<hkKeyPair>::clear();
 template void hkArray<hkKeyPair, hkContainerTempAllocator>::clearAndDeallocate();
 template void hkArray<hkKeyPair, hkContainerTempAllocator>::setSize(int);
-#endif

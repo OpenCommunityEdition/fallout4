@@ -115,7 +115,6 @@
 "?Scaleform_RefCountImpl_Release@f4m_140bb7290@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_140bb7ee0@@YAXPEAD@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?ScopeMenuUtil_FadeCallback_Disable@f4m_140bb7290@@YAXPEAVFadeCallback@ScopeMenuUtil@1@@Z": "?Disable@FadeCallback@ScopeMenuUtil@@QEAAXXZ",
-"?ScopeMenuUtil_FadeCallback_Disable@f4m_140bb8130@@YAXPEAUSelf@1@@Z": "?Disable@FadeCallback@ScopeMenuUtil@@QEAAXXZ",
 "?ScopeMenuUtil_FadeCallback_Transition@f4m_140bb7290@@YAXPEAXH@Z": "?Transition@FadeCallback@ScopeMenuUtil@@QEAAXW4State@12@@Z",
 "?ScopeMenuUtil_FadeCallback_Transition@f4m_140bb8340@@YAXPEAUFadeCallback_140bb8340@1@H@Z": "?Transition@FadeCallback@ScopeMenuUtil@@QEAAXW4State@12@@Z",
 "?ScopeMenuUtil_FadeCallback_dtor@f4m_140bb7ee0@@YAXPEAD@Z": "??1FadeCallback@ScopeMenuUtil@@UEAA@XZ",

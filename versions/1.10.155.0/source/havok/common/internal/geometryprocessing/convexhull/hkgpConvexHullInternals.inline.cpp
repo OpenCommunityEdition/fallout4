@@ -32,6 +32,7 @@ int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithArray<hkgpConvexHullImpl::Vertex>(hkgpConvexHullImpl::Vertex *, int, hkgpConvexHullImpl::Vertex const *, hkTrait::TraitBool<0>);
 template float const * hkVector4f::getComponentAddress<0>() const;
 template void hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex>(hkgpConvexHullImpl::Vertex *, int);
+template void hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>(hkgpConvexHullImpl::Vertex *, int, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>);
 template void hkAlgorithm::quickSortRecursive<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>(hkgpConvexHullImpl::Vertex *, int, int, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>);
 template void hkMath::swap<hkgpConvexHullImpl::Vertex *>(hkgpConvexHullImpl::Vertex *&, hkgpConvexHullImpl::Vertex *&);
 template void hkgpConvexHullImpl::swapCoordinates<1, 2>();

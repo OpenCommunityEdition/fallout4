@@ -4,38 +4,6 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// @f4 0x14287bea0
-// BSSkyShaderProperty::CreateClone   bsskyshaderproperty.cpp:150
-namespace f4m_14287beb0 {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiCloningProcess;
-
-// src: RTTI (.?AVBSSkyShaderProperty@@); the fields this function copies
-struct BSSkyShaderPropertyCloneView {
-    uint8_t unk00[8];
-};
-
-BSSkyShaderPropertyCloneView* BSSkyShaderProperty_ctor(void* memory);   // the constructor; returns the object
-void BSSkyShaderProperty_CopyMembers(BSSkyShaderPropertyCloneView* object, BSSkyShaderPropertyCloneView* clone, NiCloningProcess& process);  // copies the members
-
-// src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
-BSSkyShaderPropertyCloneView* CreateClone(BSSkyShaderPropertyCloneView* object, NiCloningProcess& process)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    BSSkyShaderPropertyCloneView* clone = memory ? BSSkyShaderProperty_ctor(memory) : 0;
-    BSSkyShaderProperty_CopyMembers(object, clone, process);
-    return clone;
-}
-}   // namespace f4m_14287beb0
-
 // @f4 0x14287bf30
 // BSSkyShaderProperty::CopyMembers   bsskyshaderproperty.cpp:161
 namespace f4m_14287bf40 {
@@ -145,48 +113,6 @@ void LoadBinary(BSSkyShaderPropertyView* property, SkyShaderStream& stream)
     BSShaderMaterial_dtor(&data);
 }
 }   // namespace f4m_14287bfe0
-
-// @f4 0x14287c0a0
-// BSSkyShaderProperty::SaveBinary   bsskyshaderproperty.cpp:49
-namespace f4m_14287c0b0 {
-struct BinaryStream_14287c0b0 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual size_t Write(const void* data, uint32_t size);
-
-    size_t position;
-};
-
-struct SkyPropertyStream_14287c0b0 {
-    char unknown[0x3a0];
-    BinaryStream_14287c0b0* binary;
-};
-
-struct BSSkyShaderProperty {
-    char unknown0[0x98];
-    const char* name;
-    char unknown1[8];
-    uint32_t propertyValue;
-
-    void BSSkyShaderProperty_SaveBinary(SkyPropertyStream_14287c0b0* stream);
-};
-
-void BSShaderProperty_SaveBinary(BSSkyShaderProperty* property, SkyPropertyStream_14287c0b0* stream);
-const char* BSFixedString_QString(const char* const* name);
-void NiStream_SaveCString(SkyPropertyStream_14287c0b0* stream, const char* name);
-
-void BSSkyShaderProperty::BSSkyShaderProperty_SaveBinary(SkyPropertyStream_14287c0b0* stream)
-{
-    BSShaderProperty_SaveBinary(this, stream);
-    NiStream_SaveCString(stream, BSFixedString_QString(&name));
-    BinaryStream_14287c0b0* output = stream->binary;
-    output->position += output->Write(&propertyValue, sizeof(propertyValue));
-}
-}   // namespace f4m_14287c0b0
 
 // @f4 0x14287c250
 // BSSkyShaderProperty::BSSkyShaderProperty   bsskyshaderproperty.cpp:77

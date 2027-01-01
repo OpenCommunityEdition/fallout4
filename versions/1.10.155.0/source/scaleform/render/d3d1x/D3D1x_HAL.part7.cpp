@@ -365,22 +365,6 @@ bool RenderSync::SetDevice(ID3D11Device* device, ID3D11DeviceContext* context)
 }
 }   // namespace f4m_14214fd50
 
-// @f4 0x14214fe60
-// Scaleform::Render::HAL::SetDisplayPass   render_hal.h:400
-namespace f4m_14214fe70 {
-struct Obj_14214fe70
-{
-    char pad[20];
-    int f;
-    void Render_HAL_SetDisplayPass(int v);
-};
-
-void Obj_14214fe70::Render_HAL_SetDisplayPass(int v)
-{
-    f = v;
-}
-}   // namespace f4m_14214fe70
-
 // @f4 0x14214fe80
 // Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:1204
 namespace f4m_14214fe90 {

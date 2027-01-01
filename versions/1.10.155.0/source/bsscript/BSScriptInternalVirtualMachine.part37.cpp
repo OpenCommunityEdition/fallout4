@@ -370,34 +370,6 @@ extern "C" void Internal_VirtualMachine_Release(void* self)
 }
 }   // namespace f4m_142731680
 
-// @f4 0x142731740
-// BSScript::Internal::VirtualMachine::SetLinkedCallback   bsscriptinternalvirtualmachine.cpp:1607
-namespace f4m_142731750 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_142731750 {
-    uint8_t unk00[0xc0];
-    BSSpinLock lock;
-    uint8_t unkc8[0x20];
-    void* ptr_e8;
-};
-
-void Internal_VirtualMachine_SetLinkedCallback(Obj_142731750* self, void* val) {
-    LockGuard guard(&self->lock);
-    self->ptr_e8 = val;
-}
-}   // namespace f4m_142731750
-
 // @f4 0x142732080
 // BSScript::Internal::VirtualMachine::IsCompletelyFrozen   bsscriptinternalvirtualmachine.cpp:1817
 namespace f4m_142732090 {
@@ -943,74 +915,6 @@ bool BSScript::Internal::VirtualMachine::TypeIsValid(BSFixedString const& asObje
     return result;
 }
 }   // namespace f4m_142732c90
-
-// @f4 0x142733040
-// BSScript::Internal::VirtualMachine::GetScriptStructType   bsscriptinternalvirtualmachine.cpp:2009
-namespace f4m_142733050 {
-extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
-
-// Switches the thread's memory context for the scope.
-struct MemoryContextScope
-{
-    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = previous; }
-
-    uint32_t previous;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
-
-// Holds a spin lock until the scope ends.
-struct Locker_142733050
-{
-    Locker_142733050(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, NULL); }
-    ~Locker_142733050()
-    {
-        if (lock)
-        {
-            uint32_t count = lock->lockCount;
-            uint32_t remaining = count - 1;
-            if (remaining == 0)
-            {
-                lock->owningThread = remaining;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
-            }
-            else
-            {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-namespace BSScript
-{
-namespace Internal
-{
-// src: RTTI
-class VirtualMachine
-{
-public:
-    bool Internal_VirtualMachine_GetScriptStructType(void* a, void* b);
-    bool Internal_VirtualMachine_GetStructTypeImpl(void* a, void* b) throw();
-
-    uint8_t    unk00[0xC0];
-    BSSpinLock lock; // 0xC0
-};
-}
-}
-
-// Virtual slot 19: runs the request in memory context 0x12 under the machine's lock.
-bool BSScript::Internal::VirtualMachine::Internal_VirtualMachine_GetScriptStructType(void* a, void* b)
-{
-    MemoryContextScope context(0x12);
-    Locker_142733050 locker(&lock);
-    return Internal_VirtualMachine_GetStructTypeImpl(a, b);
-}
-}   // namespace f4m_142733050
 
 // @f4 0x1427333a0
 // BSScript::Internal::VirtualMachine::CreateObject   bsscriptinternalvirtualmachine.cpp:2057
@@ -14509,54 +14413,6 @@ uint64_t Internal_BuildReloadListFunctor_ctor(uint64_t arg1, uint64_t arg2, uint
 }
 }   // namespace f4m_14275a0a0
 
-// @f4 0x14275a200
-// BSScript::Internal::`anonymous namespace'::DeadlockedStacksCollectionFunctor::DeadlockedStacksCollectionFunctor   bsscriptinternalvirtualmachine.cpp:1108
-namespace f4m_14275a210 {
-// Internal_DeadlockedStacksCollectionFunctor_ctor: 43 bytes.
-// Constructor: the initializer list stores the incoming pointer in
-// the first field and constructs the middle block, whose own
-// constructor clears its two pointer fields and its counter field;
-// the body then constructs the trailing subobject at offset 0x20 by
-// calling its constructor function. Neither class is in the shared
-// headers yet, so only the layout this function touches is declared
-// here.
-
-struct TrailingSubobject
-{
-    char reserved[8];
-};
-
-void BSTArrayBase_ctor(TrailingSubobject* self) throw();
-
-struct MiddleFields
-{
-    void* field8;
-    void* field10;
-    unsigned int field18;
-    unsigned int padding1c;
-
-    MiddleFields()
-        : field8(0), field10(0), field18(0)
-    {
-    }
-};
-
-struct BlockWithTrailingSubobject
-{
-    void* storedPointer;
-    MiddleFields middle;
-    TrailingSubobject trailing;
-
-    BlockWithTrailingSubobject(void* value);
-};
-
-BlockWithTrailingSubobject::BlockWithTrailingSubobject(void* value)
-    : storedPointer(value), middle()
-{
-    BSTArrayBase_ctor(&trailing);
-}
-}   // namespace f4m_14275a210
-
 // @f4 0x14275a5d0
 // BSScript::Internal::VirtualMachine::PendingLatentReturn::PendingLatentReturn   bsscriptinternalvirtualmachine.h:888
 namespace f4m_14275a5e0 {
@@ -14629,52 +14485,6 @@ Object_14275a6a0* VirtualMachine_QueuedUnbindRefs_ctor_3(Object_14275a6a0* objec
 }
 }   // namespace f4m_14275a6a0
 
-// @f4 0x14275a770
-// BSScript::Internal::`anonymous namespace'::ScriptNode::ScriptNode   bsscriptinternalvirtualmachine.cpp:1210
-namespace f4m_14275a780 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
-namespace BSScript {
-namespace Internal {
-namespace  {
-// One script in the tree of loaded scripts.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ScriptNode {
-public:
-    ScriptNode(BSFixedString& name);
-
-    uint32_t state;
-    BSFixedString name;
-    BSTArray children;
-};
-
-// src: modding community (Buffout 4 PDB)
-ScriptNode::ScriptNode(BSFixedString& name) : state(0), name(name)
-{
-}
-}
-}
-}
-}   // namespace f4m_14275a780
-
 // @f4 0x14275a9e0
 // BSScrapArray<BSScript::Internal::CodeTasklet *>::~BSScrapArray<BSScript::Internal::CodeTasklet *>
 namespace f4m_14275a9f0 {
@@ -14706,19 +14516,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_14275a9f0
-
-// @f4 0x14275aa10
-// BSScrapArray<BSScript::Internal::SuspendedStack>::~BSScrapArray<BSScript::Internal::SuspendedStack>
-namespace f4m_14275aa20 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSScrapArray_dtor_2(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace f4m_14275aa20
 
 // @f4 0x14275c040
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_0333d0192dcba271222b8a769ecf64ba> >::~CachedErrorMessageImpl<<lambda_0333d0192dcba271222b8a769ecf64ba> >
@@ -15818,22 +15615,6 @@ int32_t BSTSetBase_SetForEachShimFunctor_op_call(void** owner)
     return true;
 }
 }   // namespace f4m_14275de50
-
-// @f4 0x14275e1c0
-// BSScript::Internal::`anonymous namespace'::CollectObjectTypesFunctor::operator()   bsscriptinternalvirtualmachine.cpp:1088
-namespace f4m_14275e1d0 {
-uint64_t BSFixedString_op_assign(uint64_t, uint64_t, uint64_t, uint32_t);
-
-uint32_t Internal_CollectObjectTypesFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    BSFixedString_op_assign(value3 + (static_cast<uint64_t>(value2) * 8), arg2, value3, value2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 1);
-    return 1;
-}
-}   // namespace f4m_14275e1d0
 
 // @f4 0x14275e1f0
 // BSScript::Internal::`anonymous namespace'::DeadlockedStacksCollectionFunctor::operator()   bsscriptinternalvirtualmachine.cpp:1115
@@ -18530,187 +18311,6 @@ void BuildReloadListFunctor::Internal_BuildReloadListFunctor_AddScriptToList(con
 }
 }   // namespace f4m_142761ff0
 
-// @f4 0x1427644b0
-// BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::DoTryPush   bstmessagequeue.h:489
-namespace f4m_1427644c0 {
-struct BSTSmartPointerIntrusiveRefCount;
-
-namespace BSScript {
-    // src: RTTI (intrusive count at +0x00, no vtable)
-    class Stack {
-    public:
-        long uiRefCount;
-    };
-
-    namespace Internal {
-        // src: PC_PDB_2019 (class name; intrusive count at +0x08)
-        class IFuncCallQuery {
-        public:
-            virtual ~IFuncCallQuery();
-
-            long uiRefCount;
-        };
-    }
-
-}
-
-// Intrusive smart pointer.  src: PC_PDB_2019
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
-    {
-        if (pPtr) {
-            _InterlockedIncrement(&pPtr->uiRefCount);
-        }
-    }
-    ~BSTSmartPointer();
-
-    T* pPtr;
-};
-
-namespace BSScript {
-    namespace Internal {
-        // src: PC_PDB_2019 (class name; members reasoned from the copy)
-        struct FunctionMessage {
-            unsigned int eType;
-            BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> pStack;
-            BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pFuncQuery;
-        };
-    }
-}
-
-// src: PC_PDB_2019 (class names)
-template <class T>
-struct BSTFreeListElem {
-    T elem;
-    BSTFreeListElem* next;
-};
-
-template <class T>
-class BSTFreeList {
-public:
-    template <class U>
-    bool Allocate(BSTFreeListElem<T>*& arElement, U aValue);
-};
-
-// src: PC_PDB_2019
-template <class T>
-class BSTCommonMessageQueue {
-public:
-    virtual ~BSTCommonMessageQueue();
-    virtual bool Push(const T& aMessage);
-    virtual bool TryPush(const T& aMessage);
-    virtual bool Pop(T& aMessage);
-    virtual bool TryPop(T& aMessage);
-    virtual bool DoTryPush(const T& aMessage);
-    virtual bool DoTryPop(T& aMessage);
-
-    long lock;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class BSTCommonLLMessageQueue : public BSTCommonMessageQueue<T> {
-public:
-    virtual bool DoTryPush(const T& aMessage);
-
-    BSTFreeList<T>* pFreeList;
-    BSTFreeListElem<T>* pHead;
-    BSTFreeListElem<T>** ppTail;
-};
-
-typedef BSScript::Internal::FunctionMessage FunctionMessage;
-
-// src: PC_PDB_2019 0x1427644c0
-template <>
-bool BSTCommonLLMessageQueue<FunctionMessage>::DoTryPush(const FunctionMessage& aMessage)
-{
-    BSTFreeListElem<FunctionMessage>* element = nullptr;
-    bool pushed = false;
-    if (pFreeList && pFreeList->Allocate(element, aMessage)) {
-        if (!pHead) {
-            ppTail = &pHead;
-        }
-        BSTFreeListElem<FunctionMessage>* added = element;
-        *ppTail = added;
-        pushed = true;
-        BSTFreeListElem<FunctionMessage>** next = &added->next;
-        *next = nullptr;
-        ppTail = next;
-    }
-    return pushed;
-}
-}   // namespace f4m_1427644c0
-
-// @f4 0x142764950
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSFixedString,BSTSmartPointer<BSScript::ObjectTypeInfo,B   bsthashmap.h:211
-namespace f4m_142764960 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_2(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(hash, key, 0);
-        return BSTScatterTableKernel_GetAt(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_142764960
-
-// @f4 0x1427649c0
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,B   bsthashmap.h:211
-namespace f4m_1427649d0 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_2(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_2(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_2(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_2(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_1427649d0
-
 // @f4 0x142764a20
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSScript::Variable,BSTDefaultScrapScatterTable<BSFixedString,BSScript::Variable> > >::GetAt   bsthashmap.h:388
 namespace f4m_142764a30 {
@@ -18726,40 +18326,6 @@ extern "C" void BSTHashMapBase_GetAt_3(void* self, void** ptrPtr, void* r8, void
     }
 }
 }   // namespace f4m_142764a30
-
-// @f4 0x142764a60
-// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSScript::Internal::VirtualMachine::LoadedArrayEntry,BSTDefaultScatterTable<unsigned __int64,BSScript::Internal::VirtualMachine::LoadedArrayEntry> > >:   bsthashmap.h:211
-namespace f4m_142764a70 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_2(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_9(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_9(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_4(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_142764a70
 
 // @f4 0x142765520
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_0333d0192dcba271222b8a769ecf64ba> >::GetErrorMsg   bsscripterrorlogger.h:164
@@ -20522,16 +20088,6 @@ void CachedErrorMessage_142766cc0::GetMessage(BSFixedString* out)
 }
 }   // namespace f4m_142766cc0
 
-// @f4 0x142768520
-// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSTSmartPointer<BSScript::Internal::EventRelay,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<unsigned __int64,BSTSmartPointer<BSScript::Inte   bsthashmap.h:309
-namespace f4m_142768530 {
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_7(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
-}   // namespace f4m_142768530
-
 // @f4 0x142769780
 // BSTArray<BSScript::Internal::VirtualMachine::QueuedUnbindRefs,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
 namespace f4m_142769790 {
@@ -20675,37 +20231,6 @@ void EntryArray_142769870::BSTArray_Remove_2(uint32_t index, uint32_t count)
 }
 }   // namespace f4m_142769870
 
-// @f4 0x142769a00
-// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSTSmartPointer<BSScript::Internal::EventRelay,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<unsigned __int64,BSTSmartPointer<BSScript::Inte   bsthashmap.h:238
-namespace f4m_142769a10 {
-struct UnkTable_142769a10
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_142769a10
-{
-    uint64_t unk00;
-    UnkTable_142769a10 table;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_5(UnkTable_142769a10* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_3(UnkOwner_142769a10* owner, uint64_t* key)
-{
-    UnkTable_142769a10* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_5(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_142769a10
-
 // @f4 0x142769ab0
 // BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
 namespace f4m_142769ac0 {
@@ -20746,42 +20271,6 @@ SuspendedStackIterator* BSTArray_RemoveAt(
     return result;
 }
 }   // namespace f4m_142769ac0
-
-// @f4 0x142769c20
-// BSTHashMapBase<BSTHashMapTraits<unsigned __int64,BSTSmartPointer<BSScript::Internal::EventRelay,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<unsigned __int64,BSTSmartPointer<BSScript::Inte   bsthashmap.h:228
-namespace f4m_142769c30 {
-// BSTHashMapBase_RemoveAt_5: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_142769c30
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_7(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner_142769c30
-{
-	void*           vtbl;   // 00
-	Table_142769c30 table;  // 08
-
-	void BSTHashMapBase_RemoveAt_5(void* const& a_key, void* a_value);
-};
-void Owner_142769c30::BSTHashMapBase_RemoveAt_5(void* const& a_key, void* a_value)
-{
-	Table_142769c30* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_7(t->entries, hash, a_key, value);
-}
-}   // namespace f4m_142769c30
 
 // @f4 0x14276cbc0
 // std::_Func_impl<std::_Callable_obj<<lambda_b16391e4ab5327cbdd6c720c787ed6c8>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239

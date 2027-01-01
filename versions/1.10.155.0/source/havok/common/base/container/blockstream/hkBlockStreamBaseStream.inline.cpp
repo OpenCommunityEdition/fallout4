@@ -13,14 +13,25 @@ namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void hkArrayUtil::construct<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithArray<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkBlockStreamBase::Block *const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block *>(hkBlockStreamBase::Block **, int, hkBlockStreamBase::Block *const &, hkTrait::TraitBool<1>);
 template hkBlockStreamBase::Block *& hkArrayBase<hkBlockStreamBase::Block *>::operator[](int);
 template hkBlockStreamBase::Block *const & hkArrayBase<hkBlockStreamBase::Block *>::operator[](int) const;
+template struct EmitConversion<hkPadSpu<hkBlockStreamAllocator *>, hkBlockStreamAllocator *>;
 template void hkArrayBase<hkBlockStreamBase::Block *>::_insertAt(hkMemoryAllocator &, int, hkBlockStreamBase::Block *const *, int);
 template void hkArrayBase<hkBlockStreamBase::Block *>::_pushBack(hkMemoryAllocator &, hkBlockStreamBase::Block *const &);
 template hkResult hkArrayBase<hkBlockStreamBase::Block *>::_reserve(hkMemoryAllocator &, int);

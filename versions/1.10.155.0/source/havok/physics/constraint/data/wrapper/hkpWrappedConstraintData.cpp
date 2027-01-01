@@ -3,6 +3,9 @@
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverresults.h"
 
+hkpWrappedConstraintData::hkpWrappedConstraintData(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                   hkpConstraintData(aFinishLoadedObjectFlag), m_constraintData(aFinishLoadedObjectFlag) {}
+
 void hkpWrappedConstraintData::getConstraintInfo(hkpConstraintData::ConstraintInfo &arConstraintInfo) const {
     m_constraintData->getConstraintInfo(arConstraintInfo);
 }

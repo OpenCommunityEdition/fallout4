@@ -9,13 +9,19 @@ class __declspec(dllexport) BGSLocation;
 #include "bsscript/bsscriptarraywrapper.h"
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptinternalvirtualmachine.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptnativefunctionimpl.inl"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/bgslocationreftype.h"
 
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocation)(const BGSLocation *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocation>;
 void (*pBSScript_Internal_BindCObject_BGSLocation)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocation *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocation>;
@@ -37,6 +43,18 @@ template BSTScatterTableDefaultKVStorage<BGSLocation *, bool>::BSTScatterTableDe
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *, BGSLocation *const &, bool const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSScript::NativeFunction0<BGSLocation, void>::NativeFunction0(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<BGSLocation, bool>::NativeFunction0(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::NativeFunction1(char const *, char const *, unsigned int (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocationRefType *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::NativeFunction1(char const *, char const *, float (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::NativeFunction1(char const *, char const *, BSScript::ArrayWrapper<BGSLocation *> (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, void, bool>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocationRefType *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::ArrayWrapper<BGSLocation *>::~ArrayWrapper();
 template BSTDefaultScatterTable<BGSLocation *, bool>::~BSTDefaultScatterTable();
 template BSTHashMap<BGSLocation *, bool, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSLocation *, bool, BSTDefaultScatterTable<BGSLocation *, bool>>>::~BSTHashMapBase();
@@ -45,20 +63,67 @@ template BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, ::BSTSca
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSScript::NativeFunction0<BGSLocation, void>::~NativeFunction0();
+template BSScript::NativeFunction0<BGSLocation, bool>::~NativeFunction0();
+template BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::~NativeFunction1();
+template BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::~NativeFunction1();
+template BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::~NativeFunction1();
+template BSScript::NativeFunction1<BGSLocation, void, bool>::~NativeFunction1();
+template BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::~NativeFunction1();
+template BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::~NativeFunction1();
+template BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::~NativeFunction2();
+template BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::~NativeFunction2();
+template BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::~NativeFunction2();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(bool const &);
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template bool BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::StubHandler<unsigned int, BGSLocationRefType *, 0, BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::DummyStruct>::CallStub(BSScript::Variable &, unsigned int (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocationRefType *), BGSLocationRefType *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::StubHandler<float, BGSKeyword *, 0, BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::DummyStruct>::CallStub(BSScript::Variable &, float (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *), BGSKeyword *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::StubHandler<BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *, 0, BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::DummyStruct>::CallStub(BSScript::Variable &, BSScript::ArrayWrapper<BGSLocation *> (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *), BGSKeyword *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction0<BGSLocation, void>::StubHandler<void, 0, BSScript::NativeFunction0<BGSLocation, void>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *), BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::StubHandler<void, BGSKeyword *, float, 0, BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSKeyword *, float), BGSKeyword *, float, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::StubHandler<void, BGSLocation *, BGSKeyword *, 0, BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *, BGSKeyword *), BGSLocation *, BGSKeyword *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction1<BGSLocation, void, bool>::StubHandler<void, bool, 0, BSScript::NativeFunction1<BGSLocation, void, bool>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, bool), bool, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction0<BGSLocation, bool>::StubHandler<bool, 0, BSScript::NativeFunction0<BGSLocation, bool>::DummyStruct>::CallStub(BSScript::Variable &, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *), BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::StubHandler<bool, BGSLocation *, 0, BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::DummyStruct>::CallStub(BSScript::Variable &, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *), BGSLocation *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::StubHandler<bool, BGSLocation *, BGSKeyword *, 0, BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::DummyStruct>::CallStub(BSScript::Variable &, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocation *, BGSKeyword *), BGSLocation *, BGSKeyword *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::StubHandler<bool, BGSLocationRefType *, 0, BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::DummyStruct>::CallStub(BSScript::Variable &, bool (*)(BSScript::IVirtualMachine *, unsigned int, BGSLocation *, BGSLocationRefType *), BGSLocationRefType *, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *, BGSLocation *const &, bool const &);
+template BSScript::Variable BSScript::TypeTraits<BSScript::ArrayWrapper<BGSLocation *>>::CreateVarFromValue(BSScript::ArrayWrapper<BGSLocation *>, BSScript::IVirtualMachine &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *);
+template BGSLocationRefType * BSScript::TypeTraits<BGSLocationRefType *>::ExtractFromVariable(BSScript::Variable const &, BSScript::IVirtualMachine &);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSLocation *, bool, BSTDefaultScatterTable<BGSLocation *, bool>>>::GetAt(BGSLocation *const &, bool &) const;
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSLocation *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSLocation *const &, bool &) const;
+template BGSLocationRefType * BSScript::TypeTraits<BGSLocationRefType *>::GetFromStackFrame(BSScript::StackFrame const &, unsigned int, unsigned int, BSScript::IVirtualMachine &);
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSScript::NativeFunction0<BGSLocation, void>::HasStub() const;
+template bool BSScript::NativeFunction0<BGSLocation, bool>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, void, bool>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::HasStub() const;
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::HasStub() const;
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::HasStub() const;
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::HasStub() const;
+template bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::HasStub() const;
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSScript::SelfTraits<BGSLocation>::IsValid(BGSLocation *&);
+template bool BSScript::NativeFunction0<BGSLocation, void>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction0<BGSLocation, bool>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, float, BGSKeyword *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation *>, BGSKeyword *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, void, bool>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocation *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSLocation *, BGSKeyword *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction2<BGSLocation, void, BGSKeyword *, float>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+template bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation *, BGSKeyword *>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSLocation *const &, bool const &);
 template BGSLocation *const & BSTScatterTableDefaultKVStorage<BGSLocation *, bool>::QKey() const;
 template BGSLocation *const & BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -66,6 +131,8 @@ template unsigned int BSTHashMapBase<BSTHashMapTraits<BGSLocation *, bool, BSTDe
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSScript::TypeInfo BSScript::ArrayWrapper<BGSLocation *>::QTypeInfo(BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::TypeTraits<BGSLocationRefType *>::QTypeInfo(BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::TypeTraits<BSScript::ArrayWrapper<BGSLocation *>>::QTypeInfo(BSScript::IVirtualMachine &);
 template bool const & BSTScatterTableDefaultKVStorage<BGSLocation *, bool>::QValue() const;
 template bool const & BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template BSScript::Variable BSScript::ArrayWrapper<BGSLocation *>::QVariable() const;
@@ -76,4 +143,5 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, ::B
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BGSLocation *, bool>::SetValue(bool const &);
 template void BSTScatterTableEntry<BGSLocation *, bool, ::BSTScatterTableDefaultKVStorage>::SetValue(bool const &);
+template bool BSScript::TypeTraits<BGSLocationRefType *>::TypeMatches(BSScript::Variable const &, BSScript::IVirtualMachine &);
 template BGSLocation * BSScript::SelfTraits<BGSLocation>::TypeToPointer(BGSLocation *&);

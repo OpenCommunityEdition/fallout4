@@ -13,10 +13,18 @@ class __declspec(dllexport) NiUpdateData;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<NiCollisionObject>::NiPointer();
 template NiTFlags<unsigned __int64, NiAVObject>::NiTFlags(unsigned __int64 const &);
 template NiTFlags<unsigned __int64, NiAVObject> & NiTFlags<unsigned __int64, NiAVObject>::operator=(unsigned __int64 const &);
-template NiTFlags<unsigned __int64, NiAVObject>::operator unsigned __int64() const;
+template struct EmitConversion<NiTFlags<unsigned __int64, NiAVObject>, unsigned __int64>;
 template NiCollisionObject * NiPointer<NiCollisionObject>::getPtr() const;
 
 #ifdef BETAVERSION

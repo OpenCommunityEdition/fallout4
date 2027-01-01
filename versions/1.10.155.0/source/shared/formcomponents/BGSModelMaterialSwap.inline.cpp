@@ -20,6 +20,7 @@ class __declspec(dllexport) BSGeometry;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
@@ -47,6 +48,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool TESFile::GetChunkData<float>(float &);
 template bool TESForm::InitItemT<BGSMaterialSwap>(BGSMaterialSwap *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSMaterialSwap, TESForm::DefaultFormIDResolver<BGSMaterialSwap>>(BGSMaterialSwap *&, unsigned int &, TESForm *);
@@ -57,7 +66,7 @@ template BSTArrayConstIterator<BGSMaterialSwap *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BGSMaterialSwap *>::~BSTArrayIterator();
 template BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::~RHandleType();
 template bool BSTArrayConstIterator<BGSMaterialSwap *>::operator!=(BSTArrayConstIterator<BGSMaterialSwap *> const &) const;
-template NiPointer<NiProperty>::operator NiProperty *() const;
+template struct EmitConversion<NiPointer<NiProperty>, NiProperty *>;
 template BSShaderTextureSet * NiPointer<BSShaderTextureSet>::operator->() const;
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::operator->() const;
 template BGSMaterialSwap *& BSTArrayIterator<BGSMaterialSwap *>::operator*() const;

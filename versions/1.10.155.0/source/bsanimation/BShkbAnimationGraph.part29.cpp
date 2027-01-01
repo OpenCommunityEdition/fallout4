@@ -1212,45 +1212,6 @@ unsigned short BShkbAnimationGraph::BlendPoses(float afPercent,hkbGeneratorOutpu
 }
 }   // namespace f4m_14161e410
 
-// @f4 0x14161eaf0
-// BShkbAnimationGraph::ResetGeneratingInternals   bshkbanimationgraph.cpp:1535
-namespace f4m_14161eb00 {
-struct Inner_14161eb00
-{
-    char pad00[0x20];
-    void* handle;                     // 0x20
-};
-
-struct Owner_14161eb00
-{
-    char pad00[0x240];
-    Inner_14161eb00* inner;           // 0x240
-    char pad248[0x350 - 0x248];
-    float minX;                       // 0x350
-    float minY;                       // 0x354
-    char pad358[0x390 - 0x358];
-    void* first;                      // 0x390
-    void* second;                     // 0x398
-    char pad3a0[0x3ac - 0x3a0];
-    uint32_t cleared[2];               // 0x3ac
-
-    void BShkbAnimationGraph_ResetGeneratingInternals();
-};
-
-void SetNumData(void* object, void* arg, void* handle);
-
-void Owner_14161eb00::BShkbAnimationGraph_ResetGeneratingInternals()
-{
-    cleared[0] = cleared[1] = 0;
-    minX = -3.402823466e+38f;
-    minY = -3.402823466e+38f;
-    if (first)
-        SetNumData(first, 0, inner->handle);
-    if (second)
-        SetNumData(second, 0, inner->handle);
-}
-}   // namespace f4m_14161eb00
-
 // @f4 0x141621370
 // BShkbAnimationGraph::BroadcastQueuedEventsImpl   bshkbanimationgraph.cpp:1134
 namespace f4m_141621380 {
@@ -2299,17 +2260,6 @@ void BShkbAnimationGraph::PublishChannelsImpl(ChannelArena& arChannelsA)
 }
 }   // namespace f4m_141621a50
 
-// @f4 0x141622170
-// BShkbAnimationGraph::GetTargetImpl   bshkbanimationgraph.cpp:2224
-namespace f4m_141622180 {
-struct Obj {
-    char m_pad_0x0[0x388];
-    void* m_value;
-};
-
-void* BShkbAnimationGraph_GetTargetImpl(Obj* self) { return self->m_value; }
-}   // namespace f4m_141622180
-
 // @f4 0x141622180
 // BShkbAnimationGraph::SyncFromTargetImpl   bshkbanimationgraph.cpp:3787
 #pragma push_macro("hkSse_floatHalf")
@@ -2691,17 +2641,6 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetWroteTransformToCharacterImpl()
     return flag.IsSet();
 }
 }   // namespace f4m_141626c40
-
-// @f4 0x141627170
-// BShkbAnimationGraph::SetPhysicsWorldImpl   bshkbanimationgraph.cpp:3774
-namespace f4m_141627180 {
-struct Obj {
-    char m_pad_0x0[0x3b8];
-    void* m_value;
-};
-
-void BShkbAnimationGraph_SetPhysicsWorldImpl(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141627180
 
 // @f4 0x1416277c0
 // BShkbAnimationGraph::RestoreOriginalMassInRagdollImpl   bshkbanimationgraph.cpp:3990
@@ -3163,72 +3102,6 @@ void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(const void* self, void** out
 }
 }   // namespace f4m_141627b30
 
-// @f4 0x141627ba0
-// BShkbAnimationGraph::RagdollInstanceCreatedImpl   bshkbanimationgraph.cpp:4035
-namespace f4m_141627bb0 {
-// src: reasoned layout from this function's three offsets
-struct Owner_141627bb0 {
-    char unk000[0x1c8];
-    char first[0xd8];    // 1c8
-    char second[0xe8];   // 2a0
-    void* value;         // 388
-};
-
-void* ReplaceRagdoll(void* first, void* value, void* second);
-
-// src: reasoned; ReplaceRagdoll on the +0x1c8 part with the +0x388 pointer and the +0x2a0 part. Name unknown.
-void* BShkbAnimationGraph_RagdollInstanceCreatedImpl(Owner_141627bb0* owner)
-{
-    return ReplaceRagdoll(owner->first, owner->value, owner->second);
-}
-}   // namespace f4m_141627bb0
-
-// @f4 0x141627bc0
-// BShkbAnimationGraph::IsPhysicsDrivenImpl   bshkbanimationgraph.cpp:3635
-namespace f4m_141627bd0 {
-struct Object;
-class Type1_210;
-
-struct Object
-{
-	char pad00[0x210];
-	Type1_210* p210;
-	char pad218[0x1a0];
-	unsigned __int64 u3b8;
-};
-
-class Type1_210
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual unsigned char V4();
-};
-
-unsigned __int64 BSRagdollUtils_GetNPRagdollInterface(Type1_210*);
-
-unsigned char BShkbAnimationGraph_IsPhysicsDrivenImpl(Object* apThis)
-{
-	if (apThis->u3b8)
-	{
-	unsigned __int64 r0 = BSRagdollUtils_GetNPRagdollInterface(apThis->p210);
-	if (r0)
-	{
-	unsigned char r1 = apThis->p210->V4();
-	unsigned __int64 v0 = r1;
-	if ((unsigned char)v0)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141627bd0
-
 // @f4 0x141627c10
 // BShkbAnimationGraph::ReleaseRagdollImpl   bshkbanimationgraph.cpp:4044
 namespace f4m_141627c20 {
@@ -3328,27 +3201,6 @@ void BShkbAnimationGraph::ReleaseRagdollImpl()
     }
 }
 }   // namespace f4m_141627c20
-
-// @f4 0x141627d50
-// BShkbAnimationGraph::SetRagdollInWorldCacheValueImpl   bshkbanimationgraph.cpp:4060
-namespace f4m_141627d60 {
-void* BSRagdollUtils_GetNPRagdollInterface(void* source);
-void hkbnpRagdollInterface_setAddedToWorld(void* item, bool flag);
-
-struct Object_141627d60 {
-    char unk000[0x210];
-    void* source;  // 210
-};
-
-// src: reasoned; hkbnpRagdollInterface_setAddedToWorld with the flag on what BSRagdollUtils_GetNPRagdollInterface finds for the +0x210 source. Name unknown.
-void BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl(const Object_141627d60* object, bool flag)
-{
-    void* item = BSRagdollUtils_GetNPRagdollInterface(object->source);
-    if (item) {
-        hkbnpRagdollInterface_setAddedToWorld(item, flag);
-    }
-}
-}   // namespace f4m_141627d60
 
 // @f4 0x141627d90
 // BShkbAnimationGraphHelpers::GetGraphFromContext   bshkbanimationgraph.cpp:4070
@@ -6848,33 +6700,6 @@ void* LoadedBehavior_op_assign(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_141639c90
-
-// @f4 0x14163a480
-// hkRefPtr<hkaSkeletonMapper const >::operator hkaSkeletonMapper const *   hkrefptr.inl:157
-namespace f4m_14163a490 {
-__int64 hkRefPtr_op_convert_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14163a490
-
-// @f4 0x14163a4c0
-// hkRefPtr<hkbHandIkDriverInfo>::operator hkbHandIkDriverInfo *   hkrefptr.inl:157
-namespace f4m_14163a4d0 {
-__int64 hkRefPtr_op_convert_6(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14163a4d0
-
-// @f4 0x14163a500
-// hkRefPtr<hknpPhysicsSystem>::operator hknpPhysicsSystem *   hkrefptr.inl:157
-namespace f4m_14163a510 {
-__int64 hkRefPtr_op_convert_10(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14163a510
 
 // @f4 0x14163aa70
 // NonTransControllerTargetFinder::operator()   bshkbanimationgraph.cpp:3407

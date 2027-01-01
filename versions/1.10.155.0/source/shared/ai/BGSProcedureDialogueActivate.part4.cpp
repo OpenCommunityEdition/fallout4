@@ -405,64 +405,6 @@ void RegisterProcedureDialogueActivateFactory() // src: RTTI
 }
 }   // namespace f4m_1406c99d0
 
-// @f4 0x1406c9af0
-// BGSProcedureDialogueActivateExecState::BGSProcedureDialogueActivateExecState   bgsproceduredialogueactivate.cpp:242
-namespace f4m_1406c9b00 {
-extern uint8_t DAT_142cf2d98[];
-void BGSTopicSubtypeUnion_ctor(uint64_t);
-
-uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *argument1)
-
-{
-  *argument1 = (uint64_t)DAT_142cf2d98;
-  argument1[1] = 0;
-  argument1[2] = 0;
-  argument1[3] = 0;
-  *(uint32_t *)(argument1 + 4) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x24) = 0xbf800000;
-  BGSTopicSubtypeUnion_ctor((uint64_t)(argument1 + 5));
-  argument1[6] = 0;
-  *(uint16_t *)(argument1 + 7) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x3a) = 0;
-  return argument1;
-}
-}   // namespace f4m_1406c9b00
-
-// @f4 0x1406c9c50
-// BGSProcedureDialogueActivateExecState::~BGSProcedureDialogueActivateExecState   bgsproceduredialogueactivate.cpp:678
-namespace f4m_1406c9c60 {
-uint64_t BGSProcedureDialogueActivateExecState_RecycleChildren();
-uint64_t BGSTopicSubtypeUnion_dtor(uint64_t);
-class DispatchInterface1406c9c60_38 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142cf2d98[];
-extern unsigned char DAT_142c49808[];
-
-uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cf2d98);
-    BGSProcedureDialogueActivateExecState_RecycleChildren();
-    BGSTopicSubtypeUnion_dtor(arg1 + 0x28);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-        return reinterpret_cast<uintptr_t>(DAT_142c49808);
-    }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue5 != 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-        return reinterpret_cast<uintptr_t>(DAT_142c49808);
-    }
-    reinterpret_cast<DispatchInterface1406c9c60_38*>(value4)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-    return reinterpret_cast<uintptr_t>(DAT_142c49808);
-}
-}   // namespace f4m_1406c9c60
-
 // @f4 0x1406c9e10
 // BGSProcedureDialogueActivateExecState::Process   bgsproceduredialogueactivate.cpp:250
 namespace f4m_1406c9e20 {
@@ -837,63 +779,6 @@ void DestroyNamedEntry_1406caf60() {
     }
 }
 }   // namespace f4m_1406caf60
-
-// @f4 0x1406cb7a0
-// BGSProcedureDialogueActivateExecState::`scalar deleting destructor'
-namespace f4m_1406cb7b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    Object2* m18; // +0x18
-    uint8_t pad20[0x8];
-    unsigned char m28; // +0x28
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49808[];
-extern unsigned char DAT_142cf2d98[];
-extern unsigned char DAT_1438cc980[];
-void* BGSTopicSubtypeUnion_dtor(void*);
-void* BGSProcedureDialogueActivateExecState_RecycleChildren(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureDialogueActivateExecState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cf2d98;
-    BGSProcedureDialogueActivateExecState_RecycleChildren(apArg1, apArg2);
-    BGSTopicSubtypeUnion_dtor(&apArg1->m28);
-    if (apArg1->m18 != 0)
-    {
-        Object2* value3 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
-        {
-            value3->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_142c49808;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406cb7b0
 
 // @f4 0x142a58bc0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

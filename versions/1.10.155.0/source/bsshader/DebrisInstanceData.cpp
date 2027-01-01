@@ -3,9 +3,13 @@
 
 namespace NVFlex {
 
+DebrisInstanceData::~DebrisInstanceData() {}
+
 bool DebrisInstanceData::QEmpty() const {
     return m_array.QSize() == 0;
 }
+
+DebrisInstanceDataOwner::DebrisInstanceDataOwner() {}
 
 DebrisInstanceDataOwner::~DebrisInstanceDataOwner() {}
 

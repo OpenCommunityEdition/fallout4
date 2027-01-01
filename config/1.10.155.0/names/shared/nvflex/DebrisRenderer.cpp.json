@@ -54,7 +54,6 @@
 "?NVFlex_DebrisNode_DetachRigidBody@f4m_140266760@@YAXPEAUSceneObject@1@PEAUObjectEvent@1@@Z": "?DetachRigidBody@DebrisNode@NVFlex@@QEAAXPEAVNiAVObject@@@Z",
 "?NVFlex_DebrisNode_ms_RTTI@f4m_140266760@@3URuntimeType@1@B": "?ms_RTTI@DebrisNode@NVFlex@@2VNiRTTI@@B",
 "?NVFlex_DebrisRenderer_BeginUpdateDebris@f4m_140266330@@YAXXZ": "?BeginUpdateDebris@DebrisRenderer@NVFlex@@QEAAXPEAVTESObjectCELL@@@Z",
-"?NVFlex_DebrisRenderer_EndUpdateDebris@f4m_1402667d0@@YAXXZ": "?EndUpdateDebris@DebrisRenderer@NVFlex@@QEAAXPEAVTESObjectCELL@@@Z",
 "?NVFlex_DebrisRenderer_RemoveDebris@f4m_140266760@@YAXPEAXPEAUObjectEvent@1@@Z": "?RemoveDebris@DebrisRenderer@NVFlex@@QEAAXPEAVNiAVObject@@@Z",
 "?NVFlex_DebrisRenderer_ctor@f4m_1402661c0@@YAPEAUDebrisRenderer@1@PEAU21@PEAX@Z": "??0DebrisRenderer@NVFlex@@QEAA@AEAVSimulation@1@@Z",
 "?NVFlex_DebrisRenderer_dtor@f4m_140266210@@YA_J_J@Z": "??1DebrisRenderer@NVFlex@@UEAA@XZ",

@@ -49,68 +49,6 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
 }
 }   // namespace f4m_1404e29b0
 
-// @f4 0x1404e2a50
-// Script::CompilePartialScript   tesscript.cpp:1825
-namespace f4m_1404e2a60 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-struct SCRIPT_HEADER {
-    uint32_t variableCount;
-    uint32_t refObjectCount;
-    uint32_t dataSize;
-    uint32_t lastID;
-    bool isQuestScript;
-    bool isMagicEffectScript;
-    bool isCompiled;
-};
-
-class Script;
-class TESObjectREFR;
-enum COMPILER_NAME : int;
-class ScriptCompiler {
-public:
-    bool CompilePartialScript(Script*, TESObjectREFR*, COMPILER_NAME, bool);
-};
-
-class Script : public TESForm {
-public:
-    bool CompilePartialScript(ScriptCompiler* compiler, COMPILER_NAME name, TESObjectREFR* ref);
-
-private:
-    SCRIPT_HEADER header;
-};
-
-enum MEM_CONTEXT { kScriptContext = 18 };
-class AutoMemContext {
-public:
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previousContext(etMemContextS) {
-        etMemContextS = context;
-    }
-    ~AutoMemContext() { etMemContextS = previousContext; }
-
-private:
-    uint32_t previousContext;
-};
-
-// src: PC_PDB_2019 0x1404e2a60
-bool Script::CompilePartialScript(ScriptCompiler* compiler, COMPILER_NAME name, TESObjectREFR* ref) {
-    AutoMemContext context(kScriptContext, false, __FILE__, __LINE__);
-    return compiler->CompilePartialScript(this, ref, name, false) && header.dataSize != 0;
-}
-}   // namespace f4m_1404e2a60
-
 // @f4 0x1404e2b50
 // Script::ExecConsoleBatch   tesscript.cpp:1702
 namespace f4m_1404e2b60 {

@@ -166,15 +166,6 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
 }
 }   // namespace f4m_140a06fb0
 
-// @f4 0x140a07180
-// HUDActiveEffectsDisplay::SetColor   hudactiveeffectsdisplay.cpp:71
-namespace f4m_140a07190 {
-// Does nothing (an empty override or callback).
-void HUDActiveEffectsDisplay_SetColor()
-{
-}
-}   // namespace f4m_140a07190
-
 // @f4 0x140a07190
 // HUDActiveEffectsDisplay::SetIconColor   hudactiveeffectsdisplay.cpp:80
 namespace f4m_140a071a0 {

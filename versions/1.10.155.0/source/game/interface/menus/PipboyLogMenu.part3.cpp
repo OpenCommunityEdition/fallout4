@@ -6,19 +6,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x140b85830
-// PipboyPrimitiveValue<BSFixedStringCS>::operator BSFixedStringCS   pipboyprimitivevalue.h:111
-namespace f4m_140b85840 {
-void BSFixedStringCS_ctor(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_op_convert(char* arg0, char* arg1)
-{
-    BSFixedStringCS_ctor(arg1, (arg0 + 0x18));
-    return arg1;
-}
-}   // namespace f4m_140b85840
-
 // @f4 0x142a86ef0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a86f00 {

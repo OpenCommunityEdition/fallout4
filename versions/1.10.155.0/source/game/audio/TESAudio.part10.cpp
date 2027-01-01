@@ -6910,23 +6910,6 @@ uint64_t DuckingMgmt_InstancedIni_ctor(uint64_t arg1, uint64_t arg2, uint64_t ar
 }
 }   // namespace f4m_140c979b0
 
-// @f4 0x140c97a70
-// `anonymous namespace'::NotInRegionFinder::NotInRegionFinder   tesaudio.cpp:188
-namespace f4m_140c97a80 {
-void BSTArrayBase_ctor(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* NotInRegionFinder_ctor(char* arg0, char* arg1)
-{
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = 0;
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x18) - 0x8)) = 0;
-    BSTArrayBase_ctor((arg0 + 0x18));
-    *reinterpret_cast<char**>((arg0 + 0x20)) = arg1;
-    return arg0;
-}
-}   // namespace f4m_140c97a80
-
 // @f4 0x140c97ad0
 // TESAudio::VoiceCategoryMgmt::SpeechEntry::SpeechEntry   tesaudio.cpp:2083
 namespace f4m_140c97ae0 {

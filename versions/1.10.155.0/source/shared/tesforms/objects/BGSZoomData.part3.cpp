@@ -368,40 +368,6 @@ bool BGSZoomData::Load(TESFile* file)
 }
 }   // namespace f4m_140309c20
 
-// @f4 0x140309df0
-// BGSZoomData::Copy   bgszoomdata.cpp:129
-namespace f4m_140309e00 {
-extern "C" void TESForm_CopyAllComponents(void* self);
-
-struct FUN_140309e00_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-};
-
-extern "C" void BGSZoomData_Copy(FUN_140309e00_Struct* self, FUN_140309e00_Struct* other)
-{
-    if (other != nullptr) {
-        self->unk20 = other->unk20;
-        self->unk24 = other->unk24;
-        self->unk28 = other->unk28;
-        self->unk2c = other->unk2c;
-        self->unk30 = other->unk30;
-        self->unk34 = other->unk34;
-        self->unk38 = other->unk38;
-        TESForm_CopyAllComponents(self);
-    }
-}
-}   // namespace f4m_140309e00
-
 // @f4 0x140309e30
 // BGSZoomData::Data::Data   bgszoomdata.cpp:28
 namespace f4m_140309e40 {

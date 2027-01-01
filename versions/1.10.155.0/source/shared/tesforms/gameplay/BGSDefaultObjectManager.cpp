@@ -1,9 +1,23 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bstevent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 
 extern DEFAULT_OBJECT_DATA pDefaultObjectData[394];
+namespace DefaultObjectsReadyEvent { namespace { BSTEventSource<Event> &QEventSource(); } }
+
+namespace DefaultObjectsReadyEvent {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+}  // namespace DefaultObjectsReadyEvent
 
 BGSDefaultObjectManager::~BGSDefaultObjectManager() {}
 

@@ -1,12 +1,16 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nibooldata.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiBoolInterpolator::NiBoolInterpolator(NiBoolData *pkBoolData) : m_bBoolValue(NiInterpolator::INVALID_BOOL), m_spBoolData(pkBoolData),
+                                       m_uiLastIdx(0) {}
 
 NiBoolInterpolator::NiBoolInterpolator(bool bPoseValue) : m_bBoolValue(bPoseValue) {
     m_spBoolData = 0;
@@ -65,6 +69,13 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiBoolInterpolator
+
+void NiBoolInterpolator::LoadBinary(NiStream &kStream) {
+    NiKeyBasedInterpolator::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_bBoolValue);
+    NiObject *pResolveLinkID = kStream.ResolveLinkID();
+    m_spBoolData = static_cast<NiBoolData *>(pResolveLinkID);
+}
 
 void NiBoolInterpolator::LinkObject(NiStream &kStream) {
     NiKeyBasedInterpolator::LinkObject(kStream);

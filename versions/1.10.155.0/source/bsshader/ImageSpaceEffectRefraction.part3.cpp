@@ -1,40 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1428d0310
-// ImageSpaceEffectRefraction::ImageSpaceEffectRefraction   imagespaceeffectrefraction.cpp:32
-namespace f4m_1428d0320 {
-#pragma pack(push, 1)
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	unsigned char ub0;
-	char padb1[0x7];
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned int uc8;
-	unsigned __int64 ucc;
-	unsigned char ud4;
-};
-#pragma pack(pop)
-void ImageSpaceEffect_ctor(Object* apThis);
-extern void* DAT_14309de08[];
-
-Object* ImageSpaceEffectRefraction_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_14309de08;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	apThis->ucc = 0;
-	apThis->ud4 = 0;
-	apThis->uc0 = 0xffffffffffffffff;
-	apThis->uc8 = 0xffffffff;
-	return apThis;
-}
-}   // namespace f4m_1428d0320
-
 // @f4 0x1428d0370
 // ImageSpaceEffectRefraction::~ImageSpaceEffectRefraction   imagespaceeffectrefraction.cpp:36
 namespace f4m_1428d0380 {
@@ -146,56 +112,6 @@ void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* a1, uint8_t* a2)
     ImageSpaceEffectRefraction_bActive = (uint8_t)0x0;
 }
 }   // namespace f4m_1428d0590
-
-// @f4 0x1428d0680
-// ImageSpaceEffectRefraction::UpdateParams   imagespaceeffectrefraction.cpp:68
-namespace f4m_1428d0690 {
-struct Settings_1428d0690 {
-    char pad00[0x50];
-    float a;  // 50
-    float b;  // 54
-    float c;  // 58
-    float d;  // 5C
-};
-extern Settings_1428d0690* ImageSpaceManager_pInstance;
-struct Object_1428d0690 {
-    char pad00[0x30];
-    void** target;  // 30
-};
-void ImageSpaceShaderParam_SetPixelConstant(void* shader, int index, float x, float y, float z, float w);
-
-// Sets constant 0 of the target from the four settings at +0x50 of 0x1467220e8; true.
-bool ImageSpaceEffectRefraction_UpdateParams(Object_1428d0690* object)
-{
-    Settings_1428d0690* settings = ImageSpaceManager_pInstance;
-    ImageSpaceShaderParam_SetPixelConstant(*object->target, 0, settings->a, settings->b, settings->c, settings->d);
-    return true;
-}
-}   // namespace f4m_1428d0690
-
-// @f4 0x1428d06c0
-// ImageSpaceEffectRefraction::`scalar deleting destructor'
-namespace f4m_1428d06d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectRefraction_dtor(void*, int);
-
-void* ImageSpaceEffectRefraction_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectRefraction_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d06d0
 
 // @f4 0x142b4fee0
 // `dynamic initializer for 'ImageSpaceEffectRefraction::kRenderNormalScreenSpaceBoundMax''   imagespaceeffectrefraction.cpp:26

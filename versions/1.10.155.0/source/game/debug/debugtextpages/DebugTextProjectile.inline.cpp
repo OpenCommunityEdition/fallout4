@@ -28,6 +28,14 @@ class __declspec(dllexport) BGSHazard;
 #include "shared/tesforms/objects/bgshazard.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &);
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &);
@@ -49,6 +57,9 @@ template bool BSTArrayConstIterator<BSPointerHandle<Explosion, BSUntypedPointerH
 template bool BSTArrayConstIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>::operator!=(BSTArrayConstIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> const &) const;
 template bool NiPointer<Explosion>::operator!=(Explosion *) const;
 template bool NiPointer<Hazard>::operator!=(Hazard *) const;
+template struct EmitConversion<NiPointer<Explosion>, Explosion *>;
+template struct EmitConversion<NiPointer<Hazard>, Hazard *>;
+template struct EmitConversion<NiPointer<Projectile>, Projectile *>;
 template Explosion * NiPointer<Explosion>::operator->() const;
 template Hazard * NiPointer<Hazard>::operator->() const;
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> & BSTArrayIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>::operator*() const;

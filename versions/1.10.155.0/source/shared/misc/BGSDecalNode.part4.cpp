@@ -9,45 +9,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x14018a5c0
-// BGSDecalNode::CreateClone   bgsdecalnode.cpp:239
-namespace f4m_14018a5d0 {
-extern void* DAT_1458d4660;
-void BGSDecalManager_CreateDecalNode(void*, int, int);
-
-void BGSDecalNode_CreateClone()
-{
-    BGSDecalManager_CreateDecalNode(DAT_1458d4660, 0, 0);
-}
-}   // namespace f4m_14018a5d0
-
-// @f4 0x14018a5e0
-// BGSDecalNode::CopyMembers   bgsdecalnode.cpp:255
-namespace f4m_14018a5f0 {
-// Does nothing (an empty override or callback).
-void BGSDecalNode_CopyMembers()
-{
-}
-}   // namespace f4m_14018a5f0
-
-// @f4 0x14018a8d0
-// BGSDecalNode::AttachChildEffect   bgsdecalnode.cpp:82
-namespace f4m_14018a8e0 {
-struct Obj
-{
-    void** m_pVt;
-};
-
-typedef void* (*VFunc)(Obj* self);
-
-extern "C" void NiNode_AttachChild(void* a1, void* a2, bool a3);
-
-void BGSDecalNode_AttachChildEffect(void* a1, Obj* a2, bool a3)
-{
-    NiNode_AttachChild(a1, ((VFunc)a2->m_pVt[0x2c])(a2), a3);
-}
-}   // namespace f4m_14018a8e0
-
 // @f4 0x14018a910
 // BGSDecalNode::RemoveTempDecals   bgsdecalnode.cpp:189
 namespace f4m_14018a920 {
@@ -391,15 +352,6 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* a1)
     }
 }
 }   // namespace f4m_14018ab00
-
-// @f4 0x14018ab90
-// BGSDecalNode::ProcessClone   bgsdecalnode.cpp:247
-namespace f4m_14018aba0 {
-// Does nothing (an empty override or callback).
-void BGSDecalNode_ProcessClone()
-{
-}
-}   // namespace f4m_14018aba0
 
 // @f4 0x14018aba0
 // BGSDecalNode::AddDecal   bgsdecalnode.cpp:68

@@ -3014,23 +3014,6 @@ uint32_t BSTArray_ForEach(const EntryArray* entries, Search* search)
 }
 }   // namespace f4m_141bdeae0
 
-// @f4 0x141bdece0
-// NiCollisionTraversals::`anonymous namespace'::InstalledIntersectionTests::InstalledIntersectionTests   nicollisiontraversals.cpp:64
-namespace f4m_141bdecf0 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// NiCollisionTraversals_InstalledIntersectionTests_ctor: construct the array allocator and base, then return it.
-void* NiCollisionTraversals_InstalledIntersectionTests_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_141bdecf0
-
 // @f4 0x141bdf2d0
 // NiCollisionTraversals::`anonymous namespace'::InstalledIntersectionTests::AddIntersectionTest   nicollisiontraversals.cpp:78
 namespace f4m_141bdf2e0 {

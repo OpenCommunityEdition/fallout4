@@ -43,6 +43,14 @@ class __declspec(dllexport) NiColorA;
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const &>(unsigned int, unsigned int, NVFlex::SpawnCreatureEvent const &);
 template void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnDebrisEvent const &>(unsigned int, unsigned int, NVFlex::SpawnDebrisEvent const &);
 template void BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnExplosionEvent const &>(unsigned int, unsigned int, NVFlex::SpawnExplosionEvent const &);
@@ -80,7 +88,7 @@ template bool BSTArrayConstIterator<NVFlex::SpawnCreatureEvent>::operator!=(BSTA
 template bool BSTArrayConstIterator<NVFlex::SpawnDebrisEvent>::operator!=(BSTArrayConstIterator<NVFlex::SpawnDebrisEvent> const &) const;
 template bool BSTArrayConstIterator<NVFlex::SpawnExplosionEvent>::operator!=(BSTArrayConstIterator<NVFlex::SpawnExplosionEvent> const &) const;
 template NVFlex::Simulation *& BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<NVFlex::DebrisInstanceManager>::operator NVFlex::DebrisInstanceManager *() const;
+template struct EmitConversion<NiPointer<NVFlex::DebrisInstanceManager>, NVFlex::DebrisInstanceManager *>;
 template NVFlex::Simulation *& BSTArrayIterator<NVFlex::Simulation *>::operator*() const;
 template NVFlex::SpawnCreatureEvent & BSTArrayIterator<NVFlex::SpawnCreatureEvent>::operator*() const;
 template NVFlex::SpawnDebrisEvent & BSTArrayIterator<NVFlex::SpawnDebrisEvent>::operator*() const;

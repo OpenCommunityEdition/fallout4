@@ -9,6 +9,7 @@ class __declspec(dllexport) WeightedRandomChildSelector;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -62,19 +63,27 @@ class __declspec(dllexport) WeightedRandomChildSelector;
 #include "game/ai/processlists.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>> CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>>::operator==<FLY_STATE>(FLY_STATE const &);
-template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>::operator FLY_STATE() const;
-template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>::operator bool() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>::operator bool() const;
-template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>::operator bool() const;
-template CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>::operator bool() const;
-template CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>::operator bool() const;
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE>;
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>, bool>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>, bool>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>, bool>;
+template struct EmitConversion<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, bool>;
+template struct EmitConversion<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>, bool>;
 template unsigned int BSTArray<Actor *, BSTSmallArrayHeapAllocator<1024>>::Add<CombatHandlePtr<Actor>>(CombatHandlePtr<Actor>);
 template unsigned int BSTArray<Actor *, BSTSmallArrayHeapAllocator<1024>>::Add<NiPointer<PlayerCharacter>>(NiPointer<PlayerCharacter>);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>(char const *, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>> const &);
@@ -254,6 +263,7 @@ template NiPointer<CombatTargetSelectorFixed>::~NiPointer();
 template NiPointer<CombatTargetSelectorFixed> & NiPointer<CombatTargetSelectorFixed>::operator=(CombatTargetSelectorFixed *);
 template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>> CombatBehaviorExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>>::operator!();
 template Actor *& BSTArray<Actor *, BSTSmallArrayHeapAllocator<1024>>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<CombatTargetSelectorFixed>, CombatTargetSelectorFixed *>;
 template CombatTargetSelectorFixed * NiPointer<CombatTargetSelectorFixed>::operator->() const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>::Abort(CombatBehaviorThread *) const;
@@ -336,6 +346,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::Save
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
 template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, 8>::Swap(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> *);
 template void CombatBehaviorFallbackSelector<WeightedRandomChildSelector>::Update();
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::Update(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>::Update(CombatBehaviorThread *) const;

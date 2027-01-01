@@ -7,39 +7,6 @@
 #include <emmintrin.h>
 #include <cstdint>
 
-// @f4 0x141a66190
-// hkbProceduralBlenderGenerator::hkbProceduralBlenderGenerator   hkbproceduralblendergenerator.cpp:19
-namespace f4m_141a661a0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    int8_t pad51[0x27];
-    void* m78; // +0x78
-    uint8_t pad80[8];
-    void* m88; // +0x88
-};
-
-extern unsigned char DAT_142dc2218[];
-extern unsigned char DAT_142dfec28[];
-void hkbGeneratorPartitionInfo_ctor(void*);
-void hkbNode_ctor(void*);
-
-void* hkbProceduralBlenderGenerator_ctor(Object* apArg1)
-{
-    hkbNode_ctor(apArg1);
-    apArg1->m0 = DAT_142dc2218;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
-    apArg1->m78 = 0;
-    apArg1->m0 = DAT_142dfec28;
-    (&apArg1->m88)[0] = 0;
-    return apArg1;
-}
-}   // namespace f4m_141a661a0
-
 // @f4 0x141a661e0
 // hkbProceduralBlenderGenerator::~hkbProceduralBlenderGenerator   hkbproceduralblendergenerator.cpp:22
 namespace f4m_141a661f0 {
@@ -586,39 +553,3 @@ void hkbProceduralBlenderGenerator::destroyBlender() {
     m_blender = 0;
 }
 }   // namespace f4m_141a66b30
-
-// @f4 0x141a66ee0
-// hkbProceduralBlenderGenerator::`scalar deleting destructor'
-namespace f4m_141a66ef0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbProceduralBlenderGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141a66ef0(hkObj* self, uint32_t flags) {
-    hkbProceduralBlenderGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x90 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141a66ef0

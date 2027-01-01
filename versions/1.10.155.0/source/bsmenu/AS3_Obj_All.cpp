@@ -3,13 +3,18 @@
 #include <string.h>
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_gc.h"
+#include "scaleform/gfx/as3/as3_instance.h"
+#include "scaleform/gfx/as3/as3_traits.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/obj/as3_obj_activation.h"
 #include "scaleform/gfx/as3/obj/as3_obj_array.h"
 #include "scaleform/gfx/as3/obj/as3_obj_boolean.h"
+#include "scaleform/gfx/as3/obj/as3_obj_catch.h"
 #include "scaleform/gfx/as3/obj/as3_obj_classclass.h"
 #include "scaleform/gfx/as3/obj/as3_obj_date.h"
+#include "scaleform/gfx/as3/obj/as3_obj_domain.h"
 #include "scaleform/gfx/as3/obj/as3_obj_error.h"
 #include "scaleform/gfx/as3/obj/as3_obj_function.h"
 #include "scaleform/gfx/as3/obj/as3_obj_global.h"
@@ -38,6 +43,8 @@ namespace Scaleform { namespace GFx { namespace AS3 { bool StrictEqual(const Val
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes {
 
+ClassClass::ClassClass(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
 ClassClass::~ClassClass() {}
 
 }}}}  // namespace Scaleform::GFx::AS3::Classes
@@ -47,6 +54,12 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 NamespaceArray::~NamespaceArray() {}
 
 }}}  // namespace Scaleform::GFx::AS3
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+Catch::Catch(InstanceTraits::Traits &arTraits) : Object(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes {
 
@@ -73,6 +86,12 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 void Boolean::MakeObject(Value &arValue, Traits &arTraits) {}
 
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+Object::Object(InstanceTraits::Traits &arTraits) : Instance(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits {
 
@@ -110,6 +129,13 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 void Number::MakeObject(Value &arValue, Traits &arTraits) {}
 
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+RegExp::RegExp(InstanceTraits::Traits &arTraits) : Object(arTraits), CompRegExp(0), MatchOffset(-1), MatchLength(0), IsGlobal(false),
+               LastIndex(0), OptionFlags(2048), HasNamedGroups(false) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 
@@ -155,19 +181,53 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 
 NamespaceInstanceFactory::NamespaceInstanceFactory(InstanceTraits::fl::Namespace *apNamespace) : pNamespaceInstanceTraits(apNamespace) {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Catch::Catch(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 NamespaceInstanceFactory::~NamespaceInstanceFactory() {}
 
 }}}  // namespace Scaleform::GFx::AS3
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
+GlobalObject::GlobalObject(InstanceTraits::Traits &arTraits) : Object(arTraits) {}
+
 void RegExp::lastIndexGet(long &arValue) {
     arValue = LastIndex;
 }
 
+XMLList::XMLList(InstanceTraits::Traits &arTraits) : Object(arTraits), TargetProperty(0) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Boolean::Boolean(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
 void RegExp::lastIndexSet(const Value &arValue, long aiValue) {
     LastIndex = aiValue;
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits {
+
+UserDefined::~UserDefined() {}
+
+}}}}  // namespace Scaleform::GFx::AS3::ClassTraits
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
 GlobalObject::~GlobalObject() {}
 
@@ -189,9 +249,22 @@ void XMLList::prototypeSet(const Value &arValue, const Value &arValue2) {}
 
 void GlobalObject::Execute() {}
 
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances {
+
+FunctionBase::~FunctionBase() {}
+
+}}}}  // namespace Scaleform::GFx::AS3::Instances
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
 void RegExp::dotallGet(bool &arValue) {
     arValue = (static_cast<unsigned int>(OptionFlags) & 4) ? true : false;
 }
+
+GlobalObjectScript::GlobalObjectScript(InstanceTraits::fl::GlobalObjectScript &arGlobalObjectScript) : GlobalObject(arGlobalObjectScript),
+                                       Initialized(false) {}
 
 }}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
@@ -202,6 +275,12 @@ unsigned int UserDefined::GetFixedMemSize() const {
 }
 
 }}}}  // namespace Scaleform::GFx::AS3::ClassTraits
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+Error::Error(VM &arVM, const ClassInfo &arClassInfo) : Object(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
@@ -242,6 +321,26 @@ void Number::AS3toLocaleString(const ThunkInfo &arThunkInfo, VM &arVM, const Val
 
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Error::Error(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+void int_::toLocaleStringProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                               const Value *apValue) {
+    toStringProto(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+void uint::toLocaleStringProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                               const Value *apValue) {
+    toStringProto(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances {
 
 void FunctionBase::ExecuteUnsafe(const Value &arValue, Value &arValue2, unsigned int auiValue, const Value *apValue) {}
@@ -252,8 +351,66 @@ void FunctionBase::Execute(const Value &arValue, unsigned int auiValue, const Va
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
+void Object::hasOwnPropertyProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                                 const Value *apValue) {
+    AS3hasOwnProperty(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+void Object::propertyIsEnumerableProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2,
+                                       unsigned int auiValue, const Value *apValue) {
+    AS3propertyIsEnumerable(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+void Number::toLocaleStringProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                                 const Value *apValue) {
+    toStringProto(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+Date::Date(InstanceTraits::Traits &arTraits) : Object(arTraits), LocalTZA(0), UseDST(false), TimeValue(0.0) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+Domain::Domain(VM &arVM, const ClassInfo &arClassInfo) : Object(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
 void Date::AS3valueOf(double &arValue) {
     arValue = TimeValue;
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits {
+
+CheckResult UserDefined::SetupSlotValues(Object &arObject) const {
+    return Traits::SetupSlotValues(*File, class_info.GetStaticInfo(), arObject);
+}
+
+}}}}  // namespace Scaleform::GFx::AS3::ClassTraits
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Domain::Domain(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void Object::isPrototypeOfProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                                const Value *apValue) {
+    AS3isPrototypeOf(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
 }
 
 void Date::AS3toLocaleString(ASString &arASString) {
@@ -273,6 +430,14 @@ VMAbcFile *UserDefined::GetFilePtr() const {
 }
 
 }}}}  // namespace Scaleform::GFx::AS3::ClassTraits
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+int_::int_(ClassTraits::Traits &arTraits) : Class(arTraits), MIN_VALUE(-2147483648), MAX_VALUE(0x7FFFFFFF) {}
+
+uint::uint(ClassTraits::Traits &arTraits) : Class(arTraits), MIN_VALUE(0), MAX_VALUE(0xFFFFFFFF) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
@@ -308,6 +473,16 @@ bool RegExp::hasOption(int aiValue) {
     return (OptionFlags & aiValue) != 0;
 }
 
+void Object::toLocaleStringProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                                 const Value *apValue) {
+    toStringProto(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+void Object::valueOfProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                          const Value *apValue) {
+    arValue2.Assign(arValue);
+}
+
 }}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl {
@@ -320,11 +495,120 @@ bool uint::Coerce(const Value &arValue, Value &arValue2) const {
     return CoerceValue(arValue, arValue2);
 }
 
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void XMLList::AS3hasComplexContent(bool &arValue) {
+    AS3hasSimpleContent(arValue);
+    arValue = !arValue;
+}
+
+void XMLList::AS3hasSimpleContent(bool &arValue) {
+    unsigned __int64 uiSize = List.GetSize();
+    switch (uiSize) {
+    case 1:
+        arValue = List[0]->HasSimpleContent();
+        break;
+    case 0:
+        arValue = true;
+        break;
+    default:
+        arValue = true;
+        for (unsigned __int64 i = 0; i < uiSize; ++i) {
+            if (List[i]->GetKind() == XML::kElement) {
+                arValue = false;
+                break;
+            }
+        }
+        break;
+    }
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+Object::Object(VM &arVM, const ClassInfo &arClassInfo) : CTraits(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl {
+
 bool Number::Coerce(const Value &arValue, Value &arValue2) const {
     return CoerceValue(arValue, arValue2);
 }
 
 }}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances {
+
+Function::~Function() {}
+
+}}}}  // namespace Scaleform::GFx::AS3::Instances
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+QName::QName(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void Date::AS3getTime(double &arValue) {
+    arValue = TimeValue;
+}
+
+void Date::AS3setFullYear(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyDateArgs(arValue, auiValue, aValueconstconst, Date_Year, static_cast<double>(GetLocalTZA()));
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+RegExp::RegExp(VM &arVM, const ClassInfo &arClassInfo) : Object(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void XMLList::AS3normalize(SPtr<XMLList> &arSPtr) {
+    arSPtr.SetPtr(this);
+    unsigned __int64 uiSize = List.GetSize();
+    for (unsigned __int64 i = 0; i < uiSize; ++i)
+        List[i]->Normalize();
+}
+
+void Date::AS3setMonth(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyDateArgs(arValue, auiValue, aValueconstconst, Date_Month, static_cast<double>(GetLocalTZA()));
+}
+
+void Date::AS3setDate(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyDateArgs(arValue, auiValue, aValueconstconst, Date_Day, static_cast<double>(GetLocalTZA()));
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Object::Object(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void Date::AS3setHours(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Hour, static_cast<double>(GetLocalTZA()));
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+RegExp::RegExp(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
 
@@ -333,6 +617,18 @@ void Namespace::MakeObject(Value &arValue, Traits &arTraits) {}
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+void Date::AS3setMinutes(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Minute, static_cast<double>(GetLocalTZA()));
+}
+
+void Date::AS3setSeconds(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Second, static_cast<double>(GetLocalTZA()));
+}
+
+void Date::AS3setMilliseconds(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
+    applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Ms, static_cast<double>(GetLocalTZA()));
+}
 
 void Date::AS3setUTCFullYear(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
     applyDateArgs(arValue, auiValue, aValueconstconst, Date_Year, 0.0);
@@ -376,6 +672,25 @@ void Date::AS3setUTCSeconds(Value &arValue, unsigned int auiValue, Value const *
     applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Second, 0.0);
 }
 
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl {
+
+RegExp::RegExp(VM &arVM, const ClassInfo &arClassInfo) : Object(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl {
+
+void Namespace::valueOfProto(const ThunkInfo &arThunkInfo, VM &arVM, const Value &arValue, Value &arValue2, unsigned int auiValue,
+                             const Value *apValue) {
+    toStringProto(arThunkInfo, arVM, arValue, arValue2, auiValue, apValue);
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
 void Date::AS3setUTCMilliseconds(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
     applyTimeArgs(arValue, auiValue, aValueconstconst, Time_Ms, 0.0);
 }
@@ -383,6 +698,18 @@ void Date::AS3setUTCMilliseconds(Value &arValue, unsigned int auiValue, Value co
 void Date::fullYearGet(double &arValue) {
     AS3getFullYear(arValue);
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl {
+
+Object::Object(VM &arVM, const ClassInfo &arClassInfo) : Traits(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
+
+GlobalObjectCPP::~GlobalObjectCPP() {}
 
 void Date::fullYearSet(const Value &arValue, double adValue) {
     applyDateArg(Date_Year, adValue, static_cast<double>(GetLocalTZA()));
@@ -445,6 +772,16 @@ void Date::minutesGet(double &arValue) {
 void Date::minutesSet(const Value &arValue, double adValue) {
     applyTimeArg(Time_Minute, adValue, static_cast<double>(GetLocalTZA()));
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Namespace::Namespace(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
 void Date::secondsGet(double &arValue) {
     AS3getSeconds(arValue);
@@ -611,9 +948,17 @@ void XMLParser::DefaultExpatCallback(void *apBuffer, const char *apString, int a
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
+EmptyCallBack::~EmptyCallBack() {}
+
+EmptyCallBack::EmptyCallBack(XMLElement &arXMLElement) : XMLElement::CallBack(arXMLElement) {}
+
 bool EmptyCallBack::Call(unsigned __int64 aiValue) {
     return false;
 }
+
+AttrGetFirst::~AttrGetFirst() {}
+
+AttrGetFirst::AttrGetFirst(XMLElement &arXMLElement) : XMLElement::CallBack(arXMLElement) {}
 
 void GlobalObjectCPP::print(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
     trace(arValue, auiValue, aValueconstconst);
@@ -623,12 +968,16 @@ const SPtr<XML> &AttrGetFirst::GetFirst() const {
     return First;
 }
 
+ChildGetFirst::~ChildGetFirst() {}
+
 double Date::HourFromTime(double adValue) {
     double dFmod = fmod(floor(adValue / 3600000.0), 24.0);
     if (0.0f > dFmod)
         return dFmod + 24.0;
     return dFmod;
 }
+
+ChildGetFirst::ChildGetFirst(XMLElement &arXMLElement) : XMLElement::CallBack(arXMLElement) {}
 
 bool ChildGetFirst::Call(unsigned __int64 aiValue) {
     if (!First)
@@ -660,6 +1009,10 @@ double Date::MsFromTime(double adValue) {
         return dFmod + 1000.0;
     return dFmod;
 }
+
+ChildGet::~ChildGet() {}
+
+AttrGet::~AttrGet() {}
 
 XML::Kind XMLElement::GetKind() const {
     return XML::kElement;
@@ -693,6 +1046,14 @@ void Array::lengthSet(const Value &arValue, unsigned long aiValue) {
     SA.Resize(aiValue);
 }
 
+void Array::AS3pop(Value &arValue) {
+    if (SA.GetSize() != 0) {
+        arValue.Assign(SA.At(SA.GetSize() - 1));
+        if (SA.GetSize() != 0)
+            SA.RemoveMultipleAt(SA.GetSize() - 1, 1, Impl::SparseArray::opCut);
+    }
+}
+
 void XMLElement::ToString(StringBuffer &arStringBuffer, long aiValue) {
     if (XMLElement::HasSimpleContent()) {
         unsigned __int64 uiSize = Children.GetSize();
@@ -704,6 +1065,11 @@ void XMLElement::ToString(StringBuffer &arStringBuffer, long aiValue) {
     } else {
         ToXMLString(arStringBuffer, aiValue, 0, 0);
     }
+}
+
+void Array::AS3reverse(SPtr<Array> &arSPtr) {
+    SA.Reverse();
+    arSPtr.SetPtr(this);
 }
 
 }}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
@@ -719,6 +1085,8 @@ bool GlobalObject::IsGlobal() const {
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+String::String(ClassTraits::Traits &arTraits) : Class(arTraits) {}
 
 void String::fromCharCode(Value &arValue, unsigned int auiValue, Value const *const aValueconstconst) {
     AS3fromCharCode(arValue, auiValue, aValueconstconst);
@@ -738,6 +1106,12 @@ VMAbcFile *GlobalObjectScript::GetFilePtr() const {
 
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Date::Date(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
 bool XMLElement::HasSimpleContent() const {
@@ -754,6 +1128,16 @@ void Array::ForEachChild_GC(RefCountCollector<328> *apRefCountCollector,
     Object::ForEachChild_GC(apRefCountCollector, apValue);
     SA.ForEachChild_GC(apRefCountCollector, apValue);
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+XMLList::XMLList(ClassTraits::Traits &arTraits) : Class(arTraits) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
 CheckResult Array::SetProperty(const Multiname &arMultiname, const Value &arValue) {
     unsigned long ulValue;
@@ -783,6 +1167,17 @@ CheckResult Array::DeleteProperty(const Multiname &arMultiname) {
     }
     return Object::DeleteProperty(arMultiname);
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+Array::Array(ClassTraits::Traits &arTraits) : Class(arTraits), CASEINSENSITIVE(1), DESCENDING(2), UNIQUESORT(4), RETURNINDEXEDARRAY(8),
+             NUMERIC(16) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Classes::fl
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
 
 const Namespace &XMLElement::GetNamespace() const {
     return *Ns;
@@ -850,9 +1245,45 @@ void XMLComment::ToString(StringBuffer &arStringBuffer, long aiValue) {
 
 void XML::prototypeSet(const Value &arValue, const Value &arValue2) {}
 
+void XML::AS3hasOwnProperty(bool &arValue, const ASString &arASString) {
+    arValue = HasOwnProperty(arASString);
+}
+
+void XML::AS3appendChild(SPtr<XML> &arSPtr, const Value &arValue) {
+    AppendChild(arValue);
+}
+
+void XML::AS3hasComplexContent(bool &arValue) {
+    arValue = !HasSimpleContent();
+}
+
+void XML::AS3hasSimpleContent(bool &arValue) {
+    arValue = HasSimpleContent();
+}
+
+void XML::AS3length(long &arValue) {
+    arValue = 1;
+}
+
+void XML::AS3normalize(SPtr<XML> &arSPtr) {
+    Normalize();
+    arSPtr.SetPtr(this);
+}
+
+void XML::AS3removeNamespace(SPtr<XML> &arSPtr, const Value &arValue) {
+    arSPtr.SetPtr(RemoveNamespace(arValue));
+}
+
+void XML::AS3setChildren(SPtr<XML> &arSPtr, const Value &arValue) {
+    SetChildren(arValue);
+    arSPtr.SetPtr(this);
+}
+
 void XML::AS3valueOf(SPtr<XML> &arSPtr) {
     arSPtr.SetPtr(this);
 }
+
+XML::~XML() {}
 
 XML::Kind XML::GetKind() const {
     return kNone;
@@ -936,6 +1367,10 @@ CheckResult XML::Replace(const Multiname &arMultiname, const Value &arValue) {
     return CheckResult(true);
 }
 
+CheckResult XML::AS3Replace(const Multiname &arMultiname, const Value &arValue) {
+    return CheckResult(true);
+}
+
 void XML::SetChildren(const Value &arValue) {}
 
 CheckResult XML::DeleteProperty(const Multiname &arMultiname) {
@@ -949,6 +1384,9 @@ void XML::SetNamespace2(Namespace &arNamespace) {}
 }}}}}  // namespace Scaleform::GFx::AS3::Instances::fl
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl {
+
+XML::XML(ClassTraits::Traits &arTraits) : Class(arTraits), ignoreComments(true), ignoreProcessingInstructions(true),
+         ignoreWhitespace(true), prettyPrinting(true), prettyIndent(2) {}
 
 void XML::settings(SPtr<Instances::fl::Object> &arSPtr) {
     AS3settings(arSPtr);

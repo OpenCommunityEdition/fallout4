@@ -151,30 +151,6 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
 }
 }   // namespace f4m_1403963c0
 
-// @f4 0x140396510
-// ImageSpaceModifierInstanceForm::IsExpired   imagespacemodifierinstance.cpp:104
-namespace f4m_140396520 {
-struct FUN_140396520_Object
-{
-    uint8_t unk00[0x20];
-    float unk20;
-    void* unk28;
-};
-
-extern "C" void TESImageSpaceModifier_IsExpired(void* rcx, float xmm1);
-
-extern "C" void ImageSpaceModifierInstanceForm_IsExpired(FUN_140396520_Object* rcx)
-{
-    void* obj = rcx->unk28;
-
-    if (obj != nullptr)
-    {
-        float val = rcx->unk20;
-        TESImageSpaceModifier_IsExpired(obj, val);
-    }
-}
-}   // namespace f4m_140396520
-
 // @f4 0x140396570
 // ImageSpaceModifierInstanceForm::PrintInfo   imagespacemodifierinstance.cpp:417
 namespace f4m_140396580 {
@@ -938,29 +914,6 @@ ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp(float s, ImageSpa
 }
 }   // namespace f4m_1403972e0
 
-// @f4 0x140397370
-// ImageSpaceModifierInstanceTemp::PrintInfo   imagespacemodifierinstance.cpp:626
-namespace f4m_140397380 {
-// Prints what this image space modifier instance is: "  Temp".
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);   // name from the shared symbol map
-
-// src: RTTI (ImageSpaceModifierInstanceTemp)
-class ImageSpaceModifierInstanceTemp
-{
-public:
-    void ImageSpaceModifierInstanceTemp_PrintInfo(char* buffer);
-};
-
-void ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp_PrintInfo(char* buffer)
-{
-    FormatTextBuffer(buffer, 0x800, "  Temp");
-}
-}   // namespace f4m_140397380
-
 // @f4 0x140397390
 // ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF   imagespacemodifierinstance.cpp:438
 namespace f4m_1403973a0 {
@@ -1053,34 +1006,6 @@ ImageSpaceModifierInstanceDOF_1403973a0* ImageSpaceModifierInstanceDOF_ctor(Imag
     return apThis;
 }
 }   // namespace f4m_1403973a0
-
-// @f4 0x140397530
-// ImageSpaceModifierInstanceDOF::PrintInfo   imagespacemodifierinstance.cpp:525
-namespace f4m_140397540 {
-int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
-
-// src: RTTI (ImageSpaceModifierInstanceDOF vtable slot 42)
-class ImageSpaceModifierInstanceDOF
-{
-public:
-    void* vtable;
-    uint64_t unk08;
-    float strength;
-    uint8_t unk14[0x54];
-    float distance;
-    float range;
-    float vignetteRadius;
-    float vignetteStrength;
-
-    void ImageSpaceModifierInstanceDOF_PrintInfo(char* buffer);
-};
-
-void ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF_PrintInfo(char* buffer)
-{
-    FormatTextBuffer(buffer, 0x800, "  DOF  Distance: %f  Range: %f  Str: %f  Vignette Radius: %f  Vignette Strength %f, ",
-        distance, range, strength, vignetteRadius, vignetteStrength);
-}
-}   // namespace f4m_140397540
 
 // @f4 0x1403975a0
 // ImageSpaceModifierInstanceDOF::Trigger   imagespacemodifierinstance.cpp:496
@@ -1333,28 +1258,6 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject
     return instance;
 }
 }   // namespace f4m_1403977f0
-
-// @f4 0x140397af0
-// ImageSpaceModifierInstanceRB::PrintInfo   imagespacemodifierinstance.cpp:603
-namespace f4m_140397b00 {
-extern "C" const char DAT_142c84fb0[];
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-
-struct TransformInfo {
-    uint8_t unk00[0x10];
-    float x10;              // +0x10
-    uint8_t unk14[0x4c - 0x14];
-    float x4c;              // +0x4c
-    float x50;              // +0x50
-    float x54;              // +0x54
-    float x58;              // +0x58
-};
-
-int ImageSpaceModifierInstanceRB_PrintInfo(TransformInfo* info, char* buffer)
-{
-    return FormatTextBuffer(buffer, 0x800, DAT_142c84fb0, info->x4c, info->x50, info->x54, info->x58, info->x10);
-}
-}   // namespace f4m_140397b00
 
 // @f4 0x140397d60
 // ImageSpaceModifierInstanceRB::Trigger   imagespacemodifierinstance.cpp:592

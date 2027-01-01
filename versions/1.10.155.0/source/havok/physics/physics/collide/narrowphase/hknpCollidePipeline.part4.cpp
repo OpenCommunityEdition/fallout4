@@ -30,30 +30,6 @@ void hknpCvxCvxCdDetector_buildJacobians_f(int64_t argument1,int64_t argument2,u
 }
 }   // namespace f4m_1418f3330
 
-// @f4 0x1418f34b0
-// hknpJacobianConsumer::~hknpJacobianConsumer
-namespace f4m_1418f34c0 {
-struct PointerHolder_1418f3480;
-
-struct PointerHolder_1418f34c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* pointer;
-};
-void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(PointerHolder_1418f3480*);
-
-void hknpJacobianConsumer_dtor(PointerHolder_1418f34c0* holder)
-{
-    if (holder->pointer != 0) {
-        hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock((PointerHolder_1418f3480*)holder);
-        holder->pointer = 0;
-    } else {
-        holder->pointer = 0;
-    }
-}
-}   // namespace f4m_1418f34c0
-
 // @f4 0x1418f3d00
 // hknpCollidePipeline_exportActivePair   hknpcollidepipeline.cpp:149
 namespace f4m_1418f3d10 {

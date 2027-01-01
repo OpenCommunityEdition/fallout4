@@ -509,38 +509,6 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 }
 }   // namespace f4m_1406854b0
 
-// @f4 0x140685550
-// BSFaceGenNiNode::SetAnimationData   bsfacegenninode.cpp:105
-namespace f4m_140685560 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x170.  src: reasoned name
-struct Holder {
-    char unknown000[0x170];
-    RefObject* object;
-
-    void BSFaceGenNiNode_SetAnimationData(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSFaceGenNiNode_SetAnimationData(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_140685560
-
 // @f4 0x140685860
 // BSFaceGenNiNode::FixSkinInstances   bsfacegenninode.cpp:569
 namespace f4m_140685870 {
@@ -1372,21 +1340,6 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
                                                                           DoClearMorphingData& visitor);
 }
 }   // namespace f4m_1406869b0
-
-// @f4 0x140686f10
-// DoClearMorphingData::operator()   bsfacegenninode.cpp:629
-namespace f4m_140686f20 {
-extern unsigned char BSFaceGenModelExtraData_sTag[];
-extern unsigned char BSFaceGenBaseMorphExtraData_sTag[];
-void NiObjectNET_RemoveExtraData(void*, void*);
-
-int DoClearMorphingData_op_call(void* apArg1, void* apArg2)
-{
-    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenBaseMorphExtraData_sTag);
-    NiObjectNET_RemoveExtraData(apArg2, BSFaceGenModelExtraData_sTag);
-    return 0;
-}
-}   // namespace f4m_140686f20
 
 // @f4 0x140686fa0
 // BSFaceGenNiNode::`scalar deleting destructor'

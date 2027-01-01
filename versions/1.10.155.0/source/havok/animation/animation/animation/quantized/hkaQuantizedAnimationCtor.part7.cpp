@@ -30,54 +30,6 @@ Object* hkaQuantizedAnimation_TrackCompressionParams_ctor(Object* apArg1)
 }
 }   // namespace f4m_141fa8040
 
-// @f4 0x141fa86b0
-// hkaQuantizedAnimation::getSizeInBytes   hkaquantizedanimationctor.cpp:907
-namespace f4m_141fa86c0 {
-class hkaSkeleton;
-
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int getSize() const { return m_size; }
-};
-
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation();
-    virtual int getSizeInBytes() const;
-
-    unsigned int m_memSizeAndRefCount;
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    void* m_extractedMotion;
-    hkArray<void*> m_annotationTracks;
-};
-
-class hkaQuantizedAnimation : public hkaAnimation
-{
-public:
-    virtual int getSizeInBytes() const;
-
-    hkArray<unsigned char> m_data;
-    unsigned int m_endian;
-    const hkaSkeleton* m_skeleton;
-};
-
-// Size of the object plus its quantized data block.
-// src: PC_PDB_2019 0x141fa86c0
-int hkaQuantizedAnimation::getSizeInBytes() const
-{
-    return (int)(sizeof(hkaQuantizedAnimation) + (unsigned int)m_data.getSize());
-}
-}   // namespace f4m_141fa86c0
-
 // @f4 0x141fa86c0
 // hkaQuantizedAnimation::handleEndian   hkaquantizedanimationctor.cpp:781
 namespace f4m_141fa86d0 {
@@ -472,18 +424,6 @@ void hkaQuantizedAnimationBuilder::appendData(const void* data, int size)
     hkString_memCpy(m_data.end() - size, data, size);
 }
 }   // namespace f4m_141fa9fa0
-
-// @f4 0x141faa080
-// hkaQuantizedAnimationBuilder::appendData   hkaquantizedanimationctor.cpp:758
-namespace f4m_141faa090 {
-void hkaQuantizedAnimationBuilder_appendData(void* target, float* value, int count);
-
-void hkaQuantizedAnimationBuilder_appendData_4(void* target, const float* source)
-{
-    float value = *source;
-    hkaQuantizedAnimationBuilder_appendData(target, &value, 4);
-}
-}   // namespace f4m_141faa090
 
 // @f4 0x141faa0b0
 // hkaQuantizedAnimationBuilder::appendData   hkaquantizedanimationctor.cpp:591

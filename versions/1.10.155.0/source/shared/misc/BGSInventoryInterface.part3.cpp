@@ -94,103 +94,6 @@ void TableId_Lookup(TableId* self)
 }
 }   // namespace f4m_1401a3530
 
-// @f4 0x1401a3720
-// BGSInventoryInterface::IsValidHandle   bgsinventoryinterface.cpp:226
-namespace f4m_1401a3730 {
-bool BGSInventoryInterface_IsValidHandle(const int* value)
-{
-    return *value != -1;
-}
-}   // namespace f4m_1401a3730
-
-// @f4 0x1401a3730
-// BGSInventoryInterface::GetObjectA   bgsinventoryinterface.cpp:232
-namespace f4m_1401a3740 {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem();
-
-extern "C" void* BGSInventoryInterface_GetObjectA()
-{
-    void* ptr = BGSInventoryInterface_RequestInventoryItem();
-
-    if (ptr != nullptr)
-    {
-        return *(void**)ptr;
-    }
-
-    return nullptr;
-}
-}   // namespace f4m_1401a3740
-
-// @f4 0x1401a3760
-// BGSInventoryInterface::GetInstanceData   bgsinventoryinterface.cpp:239
-namespace f4m_1401a3770 {
-extern "C" {
-    void* BGSInventoryInterface_RequestInventoryItem(void* param1, void* param2, uint32_t param3);
-    void BGSInventoryItem_GetInstanceData(void* param1, uint32_t param2);
-}
-
-void BGSInventoryInterface_GetInstanceData(void* param1, void* param2, uint32_t param3) {
-    uint32_t arg_ebx = param3;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(param1, param2, arg_ebx);
-
-    if (arg_rax != nullptr) {
-        BGSInventoryItem_GetInstanceData(arg_rax, arg_ebx);
-    }
-}
-}   // namespace f4m_1401a3770
-
-// @f4 0x1401a3790
-// BGSInventoryInterface::GetDisplayFullName   bgsinventoryinterface.cpp:247
-namespace f4m_1401a37a0 {
-extern "C" {
-    void* BGSInventoryInterface_RequestInventoryItem(void* param1, void* param2, uint32_t param3);
-    void BGSInventoryItem_GetDisplayFullName(void* param1, uint32_t param2);
-}
-
-void BGSInventoryInterface_GetDisplayFullName(void* param1, void* param2, uint32_t param3) {
-    uint32_t arg_ebx = param3;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(param1, param2, arg_ebx);
-
-    if (arg_rax != nullptr) {
-        BGSInventoryItem_GetDisplayFullName(arg_rax, arg_ebx);
-    }
-}
-}   // namespace f4m_1401a37a0
-
-// @f4 0x1401a37c0
-// BGSInventoryInterface::GetItemCount   bgsinventoryinterface.cpp:255
-namespace f4m_1401a37d0 {
-void* BGSInventoryInterface_RequestInventoryItem(void);
-void BGSInventoryItem_SumStackCounts(void*);
-
-void BGSInventoryInterface_GetItemCount(void)
-{
-    void* result = BGSInventoryInterface_RequestInventoryItem();
-    if (result != 0)
-    {
-        BGSInventoryItem_SumStackCounts(result);
-    }
-}
-}   // namespace f4m_1401a37d0
-
-// @f4 0x1401a37f0
-// BGSInventoryInterface::GetItemHasExtra   bgsinventoryinterface.cpp:262
-namespace f4m_1401a3800 {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
-extern "C" bool BGSInventoryItem_HasExtra(void* self, uint32_t arg1, uint32_t arg2);
-
-extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arg2, uint32_t arg3, uint32_t arg4)
-{
-    void* result = BGSInventoryInterface_RequestInventoryItem(self);
-    if (result != nullptr) {
-        if (BGSInventoryItem_HasExtra(result, arg3, arg4)) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1401a3800
-
 // @f4 0x1401a3840
 // BGSInventoryInterface::GetFirstExtra   bgsinventoryinterface.cpp:269
 namespace f4m_1401a3850 {
@@ -207,38 +110,6 @@ uint64_t BGSInventoryInterface_GetFirstExtra()
     return callResult1;
 }
 }   // namespace f4m_1401a3850
-
-// @f4 0x1401a3870
-// BGSInventoryInterface::IsItemQuestObject   bgsinventoryinterface.cpp:276
-namespace f4m_1401a3880 {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
-extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
-
-extern "C" bool BGSInventoryInterface_IsItemQuestObject(void* self, uint32_t a2, uint32_t a3)
-{
-    void* result = BGSInventoryInterface_RequestInventoryItem(self);
-    if (result != nullptr && BGSInventoryItem_IsQuestObject(result, a3)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1401a3880
-
-// @f4 0x1401a38b0
-// BGSInventoryInterface::GetItemOwnership   bgsinventoryinterface.cpp:283
-namespace f4m_1401a38c0 {
-void* BGSInventoryInterface_RequestInventoryItem(void);
-void BGSInventoryItem_GetOwnerForm(void*);
-
-void BGSInventoryInterface_GetItemOwnership(void)
-{
-    void* result = BGSInventoryInterface_RequestInventoryItem();
-    if (result != 0)
-    {
-        BGSInventoryItem_GetOwnerForm(result);
-    }
-}
-}   // namespace f4m_1401a38c0
 
 // @f4 0x1401a38e0
 // BGSInventoryInterface::GetStealValue   bgsinventoryinterface.cpp:295
@@ -284,43 +155,6 @@ int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const Inventor
     return result;
 }
 }   // namespace f4m_1401a38f0
-
-// @f4 0x1401a3980
-// BGSInventoryInterface::GetQuickkeyIndex   bgsinventoryinterface.cpp:315
-namespace f4m_1401a3990 {
-unsigned __int64 BGSInventoryInterface_RequestInventoryItem();
-unsigned char BGSInventoryItem_GetQuickkeyIndex(unsigned __int64, unsigned int);
-
-unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int auiArg2)
-{
-	unsigned __int64 r0 = BGSInventoryInterface_RequestInventoryItem();
-	unsigned __int64 v0 = r0;
-	if (v0)
-	{
-	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiArg2);
-
-	}
-	return 0xfe;
-}
-}   // namespace f4m_1401a3990
-
-// @f4 0x1401a39b0
-// BGSInventoryInterface::IsFavorite   bgsinventoryinterface.cpp:324
-namespace f4m_1401a39c0 {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
-extern "C" uint8_t BGSInventoryItem_GetQuickkeyIndex(void* self, uint32_t index);
-
-extern "C" bool BGSInventoryInterface_IsFavorite(void* self, uint32_t a2, uint32_t a3)
-{
-    void* p = BGSInventoryInterface_RequestInventoryItem(self);
-    if (p != nullptr) {
-        if (BGSInventoryItem_GetQuickkeyIndex(p, a3) != 0xFE) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1401a39c0
 
 // @f4 0x1401a39f0
 // BGSInventoryInterface::FindFeaturedItemStack   bgsinventoryinterface.cpp:335

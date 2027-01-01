@@ -6,6 +6,8 @@ unsigned int BGSProcedureLock::GetNumParamsExpected() const {
     return 2;
 }
 
+BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState() : pLocation(0), bLock(true), bDone(false), bWarnBeforeLocking(true) {}
+
 unsigned int BGSProcedureUnlock::GetNumParamsExpected() const {
     return 1;
 }

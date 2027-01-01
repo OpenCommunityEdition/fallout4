@@ -13,60 +13,6 @@ void Render_Color_GetRGBAFloat_2(uint64_t argument1,int64_t argument2)
 }
 }   // namespace f4m_14214d080
 
-// @f4 0x14214d100
-// Scaleform::Render::HAL::GetRQCacheInterface   render_hal.h:617
-namespace f4m_14214d110 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb0];
-    unsigned char mb0; // +0xb0
-};
-
-
-void* Render_HAL_GetRQCacheInterface(Object* apArg1)
-{
-    return &apArg1->mb0;
-}
-}   // namespace f4m_14214d110
-
-// @f4 0x14214d110
-// Scaleform::Render::HAL::GetRQProcessor   render_hal.h:618
-namespace f4m_14214d120 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
-};
-
-
-void* Render_HAL_GetRQProcessor(Object* apArg1)
-{
-    return &apArg1->ma8;
-}
-}   // namespace f4m_14214d120
-
-// @f4 0x14214d190
-// Scaleform::Render::HAL::GetRenderBufferManager   render_hal.h:348
-namespace f4m_14214d1a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa0];
-    void* ma0; // +0xa0
-};
-
-
-void* Render_HAL_GetRenderBufferManager(Object* apArg1)
-{
-    return apArg1->ma0;
-}
-}   // namespace f4m_14214d1a0
-
 // @f4 0x14214d1a0
 // Scaleform::Render::D3D1x::HAL::GetRenderSync   d3d1x_hal.h:190
 namespace f4m_14214d1b0 {
@@ -84,20 +30,6 @@ void* D3D1x_HAL_GetRenderSync(Object* apArg1)
     return &apArg1->m388c8;
 }
 }   // namespace f4m_14214d1b0
-
-// @f4 0x14214d1b0
-// Scaleform::Render::HAL::GetRenderSync   render_hal.h:622
-namespace f4m_14214d1c0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int Render_HAL_GetRenderSync();
-};
-
-int BGSActionData::Render_HAL_GetRenderSync() {
-    return 0;
-}
-}   // namespace f4m_14214d1c0
 
 // @f4 0x14214d2d0
 // Scaleform::Render::D3D1x::HAL::GetTextureManager   d3d1x_hal.h:176

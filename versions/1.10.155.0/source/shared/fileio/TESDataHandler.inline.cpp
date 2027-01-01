@@ -75,6 +75,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstaticarray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -117,7 +118,6 @@ class __declspec(dllexport) NiBinaryStream;
 #include "game/ai/combat/projectile.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/playerregionstate.h"
-#include "game/magic/referenceeffect.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "game/misc/calendar.h"
 #include "game/misc/main.h"
@@ -209,7 +209,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> &);
+template BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::operator=<Projectile>(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::Add<TESWorldSpace *>(TESWorldSpace *);
 template unsigned int AddUnique<unsigned int, BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> &, unsigned int const &);
@@ -357,6 +364,7 @@ template BSTSingletonSDMOpStaticBuffer<TESDataHandler>::BSTSingletonSDMOpStaticB
 template BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(ExtraDataList *);
 template BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(NavMesh *);
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::NiTArray(unsigned int, unsigned int);
@@ -848,6 +856,7 @@ template void BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPoint
 template void BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESForm *const &);
 template void BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<TESForm *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESForm *, 8>::Swap(TESForm **, TESForm **);
 template unsigned int BSResource::EntryBucketQueue<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, 32>::UpdateStep();
 template void std::unique_ptr<InitJL, std::default_delete<InitJL>>::_Delete();
 template BSTArrayIterator<BSTEventSink<AnimationDataCleanupEvent> *> BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::begin();

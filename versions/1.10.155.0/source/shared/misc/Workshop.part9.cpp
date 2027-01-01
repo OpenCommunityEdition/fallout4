@@ -386,37 +386,6 @@ Ret_1401f3100 Workshop_GetNavmeshLayer(TestObject_1401f3100* self)
 }
 }   // namespace f4m_1401f3100
 
-// @f4 0x1401f5810
-// Workshop::ShouldHideHappinessBar   workshop.cpp:16594
-namespace f4m_1401f5820 {
-struct Callback
-{
-    virtual void unknown000();
-    virtual float unknown008(void* value);
-};
-
-struct Object
-{
-    uint8_t unknown000[0x58];
-    Callback unknown058;
-};
-
-extern void* DAT_1458e0560;
-
-bool Workshop_ShouldHideHappinessBar(Object* object)
-{
-    void* value = DAT_1458e0560;
-    if (value != NULL)
-    {
-        if (object->unknown058.unknown008(value) != 0.0f)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1401f5820
-
 // @f4 0x1401f6280
 // Workshop::CanProduce   workshop.cpp:6519
 namespace f4m_1401f6290 {
@@ -1049,37 +1018,6 @@ namespace SoundUtils {
     }
 }
 }   // namespace f4m_140203f40
-
-// @f4 0x140204e20
-// Workshop::ItemStacksWhenSnapped   workshop.cpp:4622
-namespace f4m_140204e30 {
-struct Callback
-{
-    virtual void unknown000();
-    virtual float unknown008(void* value);
-};
-
-struct Object
-{
-    uint8_t unknown000[0x58];
-    Callback unknown058;
-};
-
-extern void* DAT_1458dfd58;
-
-bool Workshop_ItemStacksWhenSnapped(Object* object)
-{
-    void* value = DAT_1458dfd58;
-    if (value != NULL)
-    {
-        if (object->unknown058.unknown008(value) != 0.0f)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140204e30
 
 // @f4 0x14020a090
 // Workshop::IsPlacementLocationInsideFrustum   workshop.cpp:11823
@@ -1886,69 +1824,6 @@ bool GroundInfo::ClampToGround(const PlacementItemData& item, NiPoint3& position
 }
 }   // namespace f4m_140240360
 
-// @f4 0x1402419a0
-// Workshop::GroundInfo::CorrectZLocation   workshop.cpp:5440
-namespace f4m_1402419b0 {
-// The timing block of a timed event (from offset 0x38 of the event).
-struct EventTiming
-{
-    float duration;
-    float elapsed;
-    float delay;
-    float rate;
-    float windowStart;
-    float windowEnd;
-    float fadeIn;
-    float fadeOut;
-    bool fired;
-    bool leadEnabled;
-};
-
-// The clock block of an event's source (from offset 0x80 of the source).
-struct SourceClock
-{
-    float lead;
-    float startTime;
-    float values[11];
-    bool stopped;
-    bool paused;
-};
-
-class TimedEvent
-{
-public:
-    void Workshop_GroundInfo_CorrectZLocation(const void* source, float* time);
-};
-
-// Moves the event's time so that it ends a duration after the source's start; with a lead, schedules the event once,
-// a lead earlier, when its window is not longer than its duration.
-void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float* time)
-{
-    EventTiming* timing = (EventTiming*)((char*)this + 0x38);
-    const SourceClock* clock = (const SourceClock*)((const char*)source + 0x80);
-    if (clock->paused)
-        return;
-    float lead = clock->lead;
-    if (lead != 0.0f && timing->leadEnabled)
-    {
-        float duration = timing->duration;
-        if (duration > -FLT_MAX && !timing->fired && !(timing->windowEnd - timing->windowStart > duration))
-        {
-            *time = duration - lead + clock->startTime;
-            timing->fired = true;
-        }
-        return;
-    }
-    float duration = timing->duration;
-    if (duration > -FLT_MAX)
-    {
-        float startTime = clock->startTime;
-        if (*time - startTime < duration)
-            *time = startTime + duration;
-    }
-}
-}   // namespace f4m_1402419b0
-
 // @f4 0x140244a90
 // Workshop::FindCurrentPowerGenerator::IsValid   workshop.cpp:8742
 namespace f4m_140244aa0 {
@@ -2150,35 +2025,6 @@ bool FindCurrentPowerGenerator::IsValid(TESObjectREFR &arRefr) const {
 }
 }
 }   // namespace f4m_140244aa0
-
-// @f4 0x140251220
-// Workshop::CheckBuildRadiusCollector::addHit   workshop.cpp:5355
-namespace f4m_140251230 {
-extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
-extern "C" float Workshop_GetRestrictedBuildRadius(void* self);
-extern "C" void hknpAnyHitCollector_addHit(void* self, void* arg);
-
-struct Cls_140251230 {
-    uint8_t unk00[0x90];
-    void* ptr90;
-    void* ptr98;
-};
-
-struct Arg_140251230 {
-    uint8_t unk00[0x40];
-    uint32_t id40;
-};
-
-extern "C" void Workshop_CheckBuildRadiusCollector_addHit(Cls_140251230* self, Arg_140251230* arg)
-{
-    void* result = TESHavokUtilities_FindBodyIdRef(self->ptr98, arg->id40);
-    if (result != nullptr && result != self->ptr90) {
-        if (Workshop_GetRestrictedBuildRadius(result) != 0.0f) {
-            hknpAnyHitCollector_addHit(self, arg);
-        }
-    }
-}
-}   // namespace f4m_140251230
 
 // @f4 0x140253ef0
 // Workshop::hknpClosestConnectPointCollector::getClosestSnapPointTransf   workshop.cpp:9407

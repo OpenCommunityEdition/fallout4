@@ -94,15 +94,12 @@
 "DirectX_GetMetadataFromWICFile": "?GetMetadataFromWICFile@DirectX@@YAJPEB_WKAEAUTexMetadata@1@@Z"
 },
 "6": {
-"?Allocate@?$TLockingUserPool@$0EA@UResourceCacheAllocator@BSGraphics@f4m_141d1f6f0@@VBSNonReentrantSpinLock@3@@BSSmallBlockAllocatorUtil@f4m_141d1f6f0@@QEAAPEAXXZ": "?Allocate@?$TLockingUserPool@$0EA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@QEAAPEAXXZ",
 "?BSGraphics_RendererShadowState_Invalidate@f4m_141d1ffd0@@YAX_K@Z": "?Invalidate@RendererShadowState@BSGraphics@@QEAAXXZ",
 "?BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal@f4m_141d1f490@@YA_KPEAUArenaBlock@1@@Z": "?QBlockStartAddressExternal@BlockPage@BSSmallBlockAllocatorUtil@@QEAAPEADXZ",
 "?BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc@f4m_141d1f490@@YA_NPEAX_KPEAUArena@1@@Z": "?ExternalDealloc@?$ExternalAllocHelper@UResourceCacheAllocator@BSGraphics@@@BSSmallBlockAllocatorUtil@@QEAA_NPEAXAEAUPool@2@@Z",
 "?BSSmallBlockAllocatorUtil_Pool_DeallocateToPage@f4m_141d1f490@@YA_NPEAUArena@1@PEAUArenaBlock@1@_K@Z": "?DeallocateToPage@Pool@BSSmallBlockAllocatorUtil@@QEAA_NPEAUBlockPage@2@PEAX@Z",
 "?BSSmallBlockAllocatorUtil_Pool_RemovePage@f4m_141d1f490@@YAXPEAUArena@1@PEAUArenaBlock@1@@Z": "?RemovePage@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@@Z",
-"?DAT_146541f88@f4m_141d1f6f0@@3IA": "?gState@BSGraphics@@3VState@1@A+0x98",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Get@?$ResourceCache@VTexture@BSGraphics@f4m_141d1f6f0@@@BSGraphics@f4m_141d1f6f0@@QEBAPEAVTexture@23@XZ": "?Get@?$ResourceCache@VTexture@BSGraphics@@@BSGraphics@@QEBAPEAVTexture@2@XZ",
 "?MemoryManager_UpdateInitState@f4m_141d1f490@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "BSGraphics_ResourceCache_Get": "?Get@?$ResourceCache@VDynamicLineShape@BSGraphics@@@BSGraphics@@QEBAPEAVDynamicLineShape@2@XZ",
 "BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc": "?ExternalAlloc@?$ExternalAllocHelper@UResourceCacheAllocator@BSGraphics@@@BSSmallBlockAllocatorUtil@@QEAAPEAXAEAUPool@2@@Z",

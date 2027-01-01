@@ -10,29 +10,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x1401e4ae0
-// BSSplatterExtraData::KillSDM   screensplatter.cpp:55
-namespace f4m_1401e4af0 {
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
-
-
-
-extern char BSSplatterExtraData_sTag[];
-void BSFixedString_op_assign(void*, const BSFixedString&);
-
-void BSSplatterExtraData_KillSDM()
-{
-	BSFixedString_op_assign(BSSplatterExtraData_sTag, BSFixedString((const char*)0));
-}
-}   // namespace f4m_1401e4af0
-
 // @f4 0x1401e4b20
 // ScreenSplatter::Update   screensplatter.cpp:136
 namespace f4m_1401e4b30 {

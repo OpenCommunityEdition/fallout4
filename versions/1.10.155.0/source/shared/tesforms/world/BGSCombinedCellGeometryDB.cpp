@@ -3,10 +3,14 @@
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bspackedcombinedgeomdataextra.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
@@ -28,6 +32,11 @@ SettingT<INISettingCollection> bWarnFinishedCombinationNoCell("bWarnFinishedComb
 CDXHeader::CDXHeader() : Magic(0), Count(0) {}
 
 CDXInfoKey::CDXInfoKey() : HighBits(0), LowBits(0) {}
+
+CDXInfoKey::CDXInfoKey(const CDXInfoKey &aCellKey, const BSResource::ID &aResourceID) {
+    HighBits = ExtToType(aResourceID.QExt()) | (aCellKey.HighBits & ~0x7F);
+    LowBits = static_cast<unsigned __int64>(aResourceID.QDir()) << 32 | aResourceID.QFile();
+}
 
 CDXInfoKey::CDXInfoKey(const CDXInfoKey &aCellKey, CDXInfoKey::ResourceType aeType, unsigned int aDir, unsigned int aFile) :
                        HighBits((aCellKey.HighBits & ~0x7F) | aeType), LowBits(static_cast<unsigned __int64>(aDir) << 32 | aFile) {}
@@ -52,12 +61,20 @@ unsigned int CDXInfoKey::QFormID() const {
     return HighBits >> 32;
 }
 
+unsigned int CDXInfoKey::QCellXYInterior() const {
+    return HighBits & 0xFFFFFF80;
+}
+
 bool CDXInfoKey::QCellMatch(const CDXInfoKey &aRhs) const {
     return ((aRhs.HighBits ^ HighBits) & ~0x7F) == 0;
 }
 
 bool CDXInfoKey::QHighMatch(const CDXInfoKey &aRhs) const {
     return HighBits == aRhs.HighBits;
+}
+
+unsigned int CDXInfoKey::QFile() const {
+    return static_cast<unsigned int>(LowBits);
 }
 
 unsigned int CDXInfoKey::QDir() const {
@@ -72,8 +89,31 @@ CDX::PsgBatchIter::~PsgBatchIter() {
     BSResource::EnableSignalOnPrefetch(bRestore);
 }
 
+CDX::~CDX() {}
+
+Data::~Data() {}
+
 void DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer, const char *apString,
                       const DBTraits::ArgsType &arArgsType, Data *&arValue) {}
+
+bool DBTraits::IsReleasable(const BSResource::ID &arID, Data *const &arDataconst) {
+    return true;
+}
+
+}  // namespace BGSCombinedCellGeometryDB
+
+namespace BGSCombinedCellGeometryDB { namespace ModelDB {
+
+QueuedHandles::~QueuedHandles() {}
+
+void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<DBTraits::StorageType,
+                                BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
+                                BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,
+                                BSResource::ErrorCode aeErrorCode) {}
+
+}}  // namespace BGSCombinedCellGeometryDB::ModelDB
+
+namespace BGSCombinedCellGeometryDB {
 
 void LoadTask::PostProcess() {
     if (!TryFinish())
@@ -84,6 +124,10 @@ bool LoadTask::GetDescription(char *apDescription, unsigned int aiSize) const {
     BSsprintf(apDescription, aiSize, "CombineObjectLoadTask(%08X)-%u NIFs", CellID, KeyA.QSize());
     return true;
 }
+
+PreloadTask::PreloadRequest::PreloadRequest() {}
+
+PreloadTask::PreloadRequest::PreloadRequest(const CDXInfoKey &aCellKey, LoadTask *apLoadTask) : CellKey(aCellKey), spLoadTask(apLoadTask) {}
 
 PreloadTask::~PreloadTask() {}
 
@@ -134,7 +178,11 @@ void PostBuildTriShape(BSTriShape *apShape, BSGeometry *apGeom, BSFadeNode *apFa
 
 namespace BGSCombinedCellGeometryDB { namespace ModelDB {
 
+DBTraits::ArgsType::~ArgsType() {}
+
 DBTraits::StorageType::StorageType() {}
+
+DBTraits::StorageType::~StorageType() {}
 
 const DBTraits::StorageType &DBTraits::StorageType::operator=(DBTraits::StorageType &arRhs) {
     spNode = arRhs.spNode;
@@ -145,6 +193,10 @@ const DBTraits::StorageType &DBTraits::StorageType::operator=(DBTraits::StorageT
 void DBTraits::Destroy(DBTraits::StorageType &arStorage) {
     arStorage.spNode = 0;
     arStorage.spOwner = 0;
+}
+
+bool DBTraits::IsReleasable(const BSResource::ID &arID, const DBTraits::StorageType &arStorageType) {
+    return true;
 }
 
 }}  // namespace BGSCombinedCellGeometryDB::ModelDB

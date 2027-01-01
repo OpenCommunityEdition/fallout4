@@ -8,6 +8,7 @@
 #include "gamebryo/corelibs/niparticle/bsstrippsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSPSysStripUpdateModifier::BSPSysStripUpdateModifier() {}
 
@@ -29,10 +30,21 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSPSysStripUpdateModifier
 
+void BSPSysStripUpdateModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    m_uiOrder = 8000;
+    NiStreamLoadBinary(kStream, fUpdateDeltaTime);
+}
+
 void BSPSysStripUpdateModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
 }
 
 bool BSPSysStripUpdateModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
+}
+
+void BSPSysStripUpdateModifier::SaveBinary(NiStream &kStream) {
+    NiPSysModifier::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, fUpdateDeltaTime);
 }

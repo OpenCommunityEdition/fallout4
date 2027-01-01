@@ -1,30 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1421e3380
-// Scaleform::GFx::PathAllocator::PathAllocator   gfx_shape.cpp:29
-namespace f4m_1421e3390 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned short m10; // +0x10
-    unsigned short m12; // +0x12
-};
-
-
-Object* GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
-{
-    apArg1->m12 = apArg2;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421e3390
-
 // @f4 0x1421e33a0
 // Scaleform::GFx::PathAllocator::~PathAllocator   gfx_shape.cpp:33
 namespace f4m_1421e33b0 {
@@ -250,17 +226,6 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 } // GFx
 } // Scaleform
 }   // namespace f4m_1421e34c0
-
-// @f4 0x1421e3590
-// Scaleform::GFx::PathAllocator::AllocRawPath   gfx_shape.cpp:94
-namespace f4m_1421e35a0 {
-void GFx_PathAllocator_AllocMemoryBlock(void*, int, int);
-
-void GFx_PathAllocator_AllocRawPath(void* apArg1, int apArg2)
-{
-    GFx_PathAllocator_AllocMemoryBlock(apArg1, apArg2, apArg2);
-}
-}   // namespace f4m_1421e35a0
 
 // @f4 0x1421e35a0
 // Scaleform::GFx::PathAllocator::Clear   gfx_shape.cpp:38

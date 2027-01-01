@@ -114,31 +114,6 @@ Link_1402f7b50* Link_1402f7b50::BGSObjectInstance_ctor(Target_1402f7b50* t, RefO
 }
 }   // namespace f4m_1402f7b50
 
-// @f4 0x1402f7be0
-// BGSObjectInstance::BGSObjectInstance   bgsobjectinstance.cpp:37
-namespace f4m_1402f7bf0 {
-struct FUN_1402f7bf0_Object
-{
-    uint64_t      unk00;
-    volatile long refCount; // 0x08
-};
-
-// Reasoned: copy constructor; copies the key and takes a reference to the object.
-struct FUN_1402f7bf0_Ref
-{
-    FUN_1402f7bf0_Ref(const FUN_1402f7bf0_Ref& other);
-
-    void*                 key;    // 0x00
-    FUN_1402f7bf0_Object* object; // 0x08
-};
-
-FUN_1402f7bf0_Ref::FUN_1402f7bf0_Ref(const FUN_1402f7bf0_Ref& other) : key(other.key), object(other.object)
-{
-    if (other.object)
-        _InterlockedIncrement(&other.object->refCount);
-}
-}   // namespace f4m_1402f7bf0
-
 // @f4 0x1402f7ce0
 // BGSObjectInstance::LoadGame   bgsobjectinstance.cpp:63
 namespace f4m_1402f7cf0 {

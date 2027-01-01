@@ -24,6 +24,19 @@ void NiPSysColorModifier::LoadBinary(NiStream &kStream) {
     kStream.ReadLinkID();
 }
 
+bool NiPSysColorModifier::RegisterStreamables(NiStream &kStream) {
+    if (!NiPSysModifier::RegisterStreamables(kStream))
+        return false;
+    if (m_spColorData)
+        m_spColorData->RegisterStreamables(kStream);
+    return true;
+}
+
+void NiPSysColorModifier::SaveBinary(NiStream &kStream) {
+    NiPSysModifier::SaveBinary(kStream);
+    kStream.SaveLinkID(m_spColorData);
+}
+
 bool NiPSysColorModifier::IsEqual(NiObject *pkObject) {
     if (!NiPSysModifier::IsEqual(pkObject))
         return false;

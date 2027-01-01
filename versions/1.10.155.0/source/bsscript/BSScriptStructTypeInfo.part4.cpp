@@ -1367,25 +1367,6 @@ bool BSScript_StructTypeInfo_GetNameForVariable(FinderOwner* owner, const void* 
 }
 }   // namespace f4m_14271a210
 
-// @f4 0x14271a250
-// BSScript::StructTypeInfo::GetVariableHash   bsscriptstructtypeinfo.cpp:188
-namespace f4m_14271a260 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x38];
-    unsigned char m38; // +0x38
-};
-
-void BSTHashMapBase_CopyTo(void*);
-
-void BSScript_StructTypeInfo_GetVariableHash(Object* apArg1)
-{
-    BSTHashMapBase_CopyTo(&apArg1->m38);
-}
-}   // namespace f4m_14271a260
-
 // @f4 0x14271a3c0
 // BSScript::StructTypeInfo::Clear   bsscriptstructtypeinfo.cpp:212
 namespace f4m_14271a3d0 {

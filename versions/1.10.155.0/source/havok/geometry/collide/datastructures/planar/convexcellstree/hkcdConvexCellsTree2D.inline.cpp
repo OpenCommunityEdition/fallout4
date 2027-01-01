@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdConvexCellsTree2D;
 
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/largeint/hksimdint.h"
 #include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h"
 #include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree2d.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h"

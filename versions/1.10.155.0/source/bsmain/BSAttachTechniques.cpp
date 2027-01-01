@@ -4,6 +4,8 @@
 
 namespace BSAttachTechniques {
 
+AttachTechniqueInput::~AttachTechniqueInput() {}
+
 void AttachTechniqueInput::Clear() {
     spRoot = 0;
     spAttaching = 0;

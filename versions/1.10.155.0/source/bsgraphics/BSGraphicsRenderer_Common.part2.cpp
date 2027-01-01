@@ -7,97 +7,6 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 
-// @f4 0x141d356f0
-// BSGraphics::Renderer::SetVertexBuffer   bsgraphicsrenderer_common.cpp:107
-namespace f4m_141d35700 {
-// src: intrusive handle reassignment in the Fallout 4 engine.  The holder at the
-// second argument keeps a ref-counted pointer at offset 8; replacing it retains
-// the incoming pointer before releasing the old one.
-void BSGraphics_Renderer_IncRef(void* owner, void* ptr);
-void BSGraphics_Renderer_DecRef(void* owner, void* ptr);
-
-struct RefCountedHolder
-{
-    void* field0;
-    void* ptr;
-};
-
-void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* holder, void* ptr)
-{
-    if (ptr == holder->ptr)
-        return;
-
-    if (ptr)
-        BSGraphics_Renderer_IncRef(owner, ptr);
-
-    void* oldPtr = holder->ptr;
-    if (oldPtr)
-        BSGraphics_Renderer_DecRef(owner, oldPtr);
-
-    holder->ptr = ptr;
-}
-}   // namespace f4m_141d35700
-
-// @f4 0x141d35750
-// BSGraphics::Renderer::Create3DTextureFrom2D   bsgraphicsrenderer_common.cpp:98
-namespace f4m_141d35760 {
-namespace BSGraphics
-{
-
-class Texture;
-
-}
-
-namespace BSResource
-{
-
-class Location;
-
-}
-
-class BSResourceNiBinaryStream
-{
-public:
-    BSResourceNiBinaryStream(const char* filename, bool write, BSResource::Location* location, bool fullReadHint);
-    virtual ~BSResourceNiBinaryStream();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
-namespace BSGraphics
-{
-
-class Renderer
-{
-public:
-    Texture* BSGraphics_Renderer_Create3DTextureFrom2D(const char* apFilename);
-    Texture* Create3DTextureFrom2D(BSResourceNiBinaryStream& stream);
-};
-
-}
-
-// src: PC_PDB_2019 0x141d35760
-BSGraphics::Texture* BSGraphics::Renderer::BSGraphics_Renderer_Create3DTextureFrom2D(const char* apFilename)
-{
-    BSResourceNiBinaryStream stream(apFilename, false, nullptr, false);
-    return Create3DTextureFrom2D(stream);
-}
-}   // namespace f4m_141d35760
-
-// @f4 0x141d357b0
-// BSGraphics::Renderer::GetTextureMaxDegradeLevel   bsgraphicsrenderer_common.cpp:28
-namespace f4m_141d357c0 {
-uint32_t BSGraphics_Renderer_GetTextureMaxDegradeLevel()
-{
-    return 3;
-}
-}   // namespace f4m_141d357c0
-
 // @f4 0x141d357c0
 // BSGraphics::Renderer::RasterStateSetScissorRect   bsgraphicsrenderer_common.cpp:128
 namespace f4m_141d357d0 {
@@ -296,47 +205,6 @@ void BSGraphics_init_Timer_FrameDurationC()
 }
 }   // namespace f4m_142af6f30
 
-// @f4 0x142af6f50
-// BSGraphics::`dynamic initializer for 'iUseDXDeviceDebug''   bsgraphicsrenderer_common.cpp:22
-namespace f4m_142af6f60 {
-// src: placeholder name BSGraphics_init_iUseDXDeviceDebug (dynamic initializer for 'iUseDXDeviceDebug', PC_PDB_2019 0x142af6f60)
-
-extern SettingT<INISettingCollection> BSGraphics_iUseDXDeviceDebug;
-extern void BSGraphics_destroy_iUseDXDeviceDebug();
-
-struct IniSettingAccess : SettingT<INISettingCollection> {
-    static void AddToCollection(Setting *setting)
-    {
-        InitCollection();
-        pCollection->Add(setting);
-    }
-};
-
-struct ContextScope {
-    uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
-    ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
-
-struct SettingInit : SettingLifetime {
-    __forceinline SettingInit()
-    {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&BSGraphics_iUseDXDeviceDebug);
-    }
-};
-
-int BSGraphics_init_iUseDXDeviceDebug()
-{
-    reinterpret_cast<SettingInit &>(BSGraphics_iUseDXDeviceDebug).SettingInit::SettingInit();
-    return atexit(BSGraphics_destroy_iUseDXDeviceDebug);
-}
-}   // namespace f4m_142af6f60
-
 // @f4 0x142bff850
 // BSGraphics::`dynamic atexit destructor for 'Timer_FrameDurationC''
 namespace f4m_142bff860 {
@@ -347,16 +215,3 @@ void BSFixedString_dtor(void *object);
 
 void BSGraphics_destroy_Timer_FrameDurationC() { BSFixedString_dtor(&Timer_FrameDurationC_f); }
 }   // namespace f4m_142bff860
-
-// @f4 0x142bff860
-// BSGraphics::`dynamic atexit destructor for 'iUseDXDeviceDebug''
-namespace f4m_142bff870 {
-// src: placeholder name BSGraphics_destroy_iUseDXDeviceDebug (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff870)
-
-extern SettingT<INISettingCollection> BSGraphics_iUseDXDeviceDebug;
-
-void BSGraphics_destroy_iUseDXDeviceDebug()
-{
-    BSGraphics_iUseDXDeviceDebug.~SettingT();
-}
-}   // namespace f4m_142bff870

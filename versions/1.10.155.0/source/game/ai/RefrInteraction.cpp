@@ -1,10 +1,14 @@
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/refrinteraction.h"
 #include "game/ai/tesactiondata.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 SyncQueueObj::~SyncQueueObj() {}
@@ -35,6 +39,11 @@ bool RefrInteraction::operator==(const BSTSmartPointer<RefrInteraction> &arspInt
     RefrInteraction *other = arspInteraction.GetPtr();
     return hActor == other->hActor && hTargetRefr == other->hTargetRefr
         && const_cast<RefrInteraction *>(this)->QInteractMethod() == other->QInteractMethod();
+}
+
+bool RefrInteraction::IsInteractionTarget(const TESObjectREFR *apTargetRefr) const {
+    return apTargetRefr && apTargetRefr == BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+        HandleManager> >(hTargetRefr);
 }
 
 bool RefrInteraction::IsInteractionTarget(const BSPointerHandle<TESObjectREFR> &arhTargetRefr) const {

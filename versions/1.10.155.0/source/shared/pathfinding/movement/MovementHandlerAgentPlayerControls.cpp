@@ -1,3 +1,4 @@
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -49,6 +50,14 @@ MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() : LastS
     TimeSinceRun = fFloat;
 }
 
+MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(IMovementSetPlayerControls::TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementQueryDesiredDeltas::TypeString);
+        pRegisterInterface = 0;
+    }
+}
+
 void MovementHandlerAgentPlayerControls::UnregisterWithController() {
     if (pRegisterInterface) {
         pRegisterInterface->UnregisterInterface(IMovementSetPlayerControls::TypeString);
@@ -75,7 +84,20 @@ unsigned char MovementHandlerAgentPlayerControls::QClassAgentSaveType() {
     return 128;
 }
 
+const BSFixedString &MovementHandlerAgentPlayerControls::GetTweenerAgentType() const {
+    return GetAgentType();
+}
+
 void MovementHandlerAgentPlayerControls::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}
+
+void MovementHandlerAgentPlayerControls::SetDampenAccelerationMultiplier(float aDampenAccelerationMultiplier) {
+    DampenAccelerationMultiplier = aDampenAccelerationMultiplier;
+}
+
+void MovementHandlerAgentPlayerControls::SetInputType(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT aeInputType) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoLock(Lock);
+    eInputType = aeInputType;
+}
 
 void MovementHandlerAgentPlayerControls::GetDesiredAngle(NiPoint3 &arOutEuler) const {
     arOutEuler = NiPoint3::ZERO;

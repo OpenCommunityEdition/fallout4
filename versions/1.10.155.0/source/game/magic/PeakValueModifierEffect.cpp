@@ -15,6 +15,10 @@ PeakValueModifierEffect::PeakValueModifierEffect(Actor *apCaster, MagicItem *apS
     spNext = 0;
 }
 
+PeakValueModifierEffect::~PeakValueModifierEffect() {
+    ClearTarget();
+}
+
 BGSKeyword *PeakValueModifierEffect::GetKeyword() {
     return QEffectSetting()->GetAssociatedKeyword();
 }

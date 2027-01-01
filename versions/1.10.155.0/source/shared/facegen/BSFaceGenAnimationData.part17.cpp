@@ -327,142 +327,6 @@ void BSFaceGenAnimationData_UpdateBlinking(BSFaceGenAnimationData *face, float d
 }
 }   // namespace f4m_140668170
 
-// @f4 0x1406685e0
-// BSFaceGenAnimationData::~BSFaceGenAnimationData   bsfacegenanimationdata.cpp:175
-namespace f4m_1406685f0 {
-// src: RTTI vtable ??_7BSFaceGenAnimationData@@6B@
-extern const void* DAT_142ce9c58[];
-
-struct FaceGenResource;
-
-// Locked list of resources waiting to be released.
-struct ResourceReleaseQueue
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-// The two release queues the resource manager alternates between.
-struct ResourceReleaseQueues
-{
-    ResourceReleaseQueue queues[2];  // 00
-    uint32_t current;                // 30
-};
-
-struct ResourceManager
-{
-    ResourceReleaseQueues& ReleaseQueues() { return *reinterpret_cast<ResourceReleaseQueues*>(reinterpret_cast<uint8_t*>(this) + 0x2700); }
-};
-
-extern ResourceManager* DAT_1458d0790;
-
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(FaceGenResource* resource);
-void BSResource_EntryQueue_Push(ResourceReleaseQueue* queue, FaceGenResource* resource);
-
-struct AnimationHandle
-{
-    uint32_t id;
-    void FaceEmotionalIdles_InstanceData_dtor();
-};
-
-struct StringHandle
-{
-    const char* data;
-    void BSFixedString_dtor();
-};
-
-struct BSFaceGenAnimationData
-{
-    const void* const* vtable;
-
-    AnimationHandle& Handle() { return *reinterpret_cast<AnimationHandle*>(reinterpret_cast<uint8_t*>(this) + 0x2a4); }
-    FaceGenResource*& Resource() { return *reinterpret_cast<FaceGenResource**>(reinterpret_cast<uint8_t*>(this) + 0x2c0); }
-    StringHandle& Name() { return *reinterpret_cast<StringHandle*>(reinterpret_cast<uint8_t*>(this) + 0x2d0); }
-
-    void BSFaceGenAnimationData_dtor();
-};
-
-// Base class destructor.
-void NiExtraData_dtor(BSFaceGenAnimationData* data);
-
-// Destructor body: releases the name, hands the resource to the deferred release queue, frees the handle.
-void BSFaceGenAnimationData::BSFaceGenAnimationData_dtor()
-{
-    vtable = DAT_142ce9c58;
-    Name().BSFixedString_dtor();
-    FaceGenResource* resource = Resource();
-    if (resource)
-    {
-        ResourceManager* manager = DAT_1458d0790;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource))
-        {
-            ResourceReleaseQueues& queues = manager->ReleaseQueues();
-            uint32_t next = queues.current + 1;
-            const uint32_t* nextIndex = &next;
-            BSResource_EntryQueue_Push(&queues.queues[*nextIndex & 1], resource);
-        }
-    }
-    Handle().FaceEmotionalIdles_InstanceData_dtor();
-    NiExtraData_dtor(this);
-}
-}   // namespace f4m_1406685f0
-
-// @f4 0x140668680
-// BSFaceGenAnimationData::Tag   bsfacegenanimationdata.cpp:135
-namespace f4m_140668690 {
-extern int DAT_1459de7f8;
-extern unsigned char tag_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void Tag_2_destroy_tag();
-
-void* BSFaceGenAnimationData_Tag()
-{
-    if ((DAT_1459de7f8 & 1) == 0)
-    {
-        DAT_1459de7f8 = DAT_1459de7f8 | 1;
-        BSFixedString_ctor(tag_f, "FAD");
-        atexit_f(Tag_2_destroy_tag);
-    }
-    return tag_f;
-}
-}   // namespace f4m_140668690
-
-// @f4 0x140668760
-// BSFaceGenAnimationData::GetSpeechDelay   bsfacegenanimationdata.cpp:130
-namespace f4m_140668770 {
-extern float DAT_143733350;
-
-float BSFaceGenAnimationData_GetSpeechDelay()
-{
-    return DAT_143733350;
-}
-}   // namespace f4m_140668770
-
-// @f4 0x1406687f0
-// BSFaceGenAnimationData::ResetCurrentMorphsForDeath   bsfacegenanimationdata.cpp:269
-namespace f4m_140668800 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x2a8];
-	unsigned int u2a8;
-	float f2ac;
-};
-
-unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
-
-void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(Object* apThis, float afArg1)
-{
-	unsigned __int64 r0 = BSFaceGenAnimationData_ResetCurrentMorphs();
-	unsigned __int64 v0 = r0;
-	apThis->u2a8 = 5;
-	apThis->f2ac = afArg1;
-}
-}   // namespace f4m_140668800
-
 // @f4 0x1406688f0
 // BSFaceGenAnimationData::TransitionToExpression   bsfacegenanimationdata.cpp:767
 namespace f4m_140668900 {
@@ -498,25 +362,6 @@ bool BSFaceGenAnimationData_TransitionToExpression(Owner_140668900* owner, void*
     return true;
 }
 }   // namespace f4m_140668900
-
-// @f4 0x140668970
-// BSFaceGenAnimationData::GetEmotionalExpression   bsfacegenanimationdata.cpp:795
-namespace f4m_140668980 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x2a4];
-    unsigned char m8; // +0x8
-};
-
-void FaceEmotionalIdles_GetCurrentExpression(void*);
-
-void BSFaceGenAnimationData_GetEmotionalExpression(Object* apArg1)
-{
-    FaceEmotionalIdles_GetCurrentExpression(&apArg1->m8);
-}
-}   // namespace f4m_140668980
 
 // @f4 0x140668e60
 // BSFaceGenAnimationData::SetLipSynchAnimResource   bsfacegenanimationdata.cpp:588
@@ -781,31 +626,6 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
 }
 }   // namespace f4m_140669050
 
-// @f4 0x140669c80
-// BSFaceGenAnimationData::`scalar deleting destructor'
-namespace f4m_140669c90 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSFaceGenAnimationData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSFaceGenAnimationData_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSFaceGenAnimationData_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140669c90
-
 // @f4 0x142a51aa0
 // `dynamic initializer for 'BSFaceGenAnimationData::ms_RTTI''   bsfacegenanimationdata.cpp:39
 namespace f4m_142a51ab0 {
@@ -821,14 +641,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(BSFaceGenAnimationData_ms_RTTI, "BSFaceGenAnimationData", NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142a51ab0
-
-// @f4 0x142bb6e80
-// `BSFaceGenAnimationData::Tag'::`2'::`dynamic atexit destructor for 'tag''
-namespace f4m_142bb6e90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char tag_f;
-void BSFixedString_dtor(void *object);
-
-void Tag_2_destroy_tag() { BSFixedString_dtor(&tag_f); }
-}   // namespace f4m_142bb6e90

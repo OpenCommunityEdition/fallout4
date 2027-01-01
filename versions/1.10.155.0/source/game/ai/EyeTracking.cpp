@@ -3,8 +3,16 @@
 #include "bscore/bsrandom.h"
 #include "bscore/bsspinlock.h"
 #include "bsmain/setting.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/misc/xgamesetting.h"
 
@@ -83,6 +91,14 @@ void UpdateUpDownEyeSaccadePositions(const Setting &arSetting) {
     for (unsigned int i = 0; i < 16; ++i) {
         fRandomUpDownPositionsA[i] = fValue;
         fValue += (fFloat - fFloat2) * 0.06666667f;
+    }
+}
+
+void GetEyeWorldSpaceTransforms(const NiPointer<BSGeometry> *apNodes, const NiPointer<NiNode> *pEyeRotationParents,
+    unsigned int uiNumNodes, NiPoint3 *apEyeWorldTranslations, const NiMatrix3 **apEyeParentWorldMatrices) {
+    for (unsigned int i = 0; i < uiNumNodes; ++i) {
+        apEyeWorldTranslations[i] = apNodes[i]->GetWorldBound().GetCenter();
+        apEyeParentWorldMatrices[i] = &pEyeRotationParents[i]->GetWorldRotate();
     }
 }
 

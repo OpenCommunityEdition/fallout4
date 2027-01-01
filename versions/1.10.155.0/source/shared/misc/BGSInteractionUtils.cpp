@@ -1,3 +1,4 @@
+#include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bssystem/bsfixedstring.h"
@@ -50,6 +51,11 @@ bool InteractionCombatDataCollectFunctor::QSuccess() const {
 }
 
 namespace InteractionUtils {
+
+InteractionCombatData::InteractionCombatData(const AnimationClipDataSingleton::AnimationClipData &arClipData,
+                                             const SubgraphIdentifier &arIdentifier, const BSFixedString &arEventName,
+                                             bool abMotionDriven) : ClipData(arClipData), Identifier(arIdentifier), EventName(arEventName),
+                                             bMotionDriven(abMotionDriven) {}
 
 bool CollectQualifyingSubgraphsForRace(const TESRace &arRace, BGSAnimationSubGraphDataSingleton::Role aeRole, bool abFirst,
                                        const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arTargetA,

@@ -10,7 +10,9 @@ class __declspec(dllexport) BGSInventoryItem;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhkconvert.h"
@@ -125,6 +127,9 @@ template void BSTArray<BSTEventSink<TutorialEvent> *, BSTArrayHeapAllocator>::Re
 template void BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSConstructibleObject *, 8>::Swap(BGSConstructibleObject **, BGSConstructibleObject **);
+template void BSTArrayInternal::SwapItems<BSTTuple<NiAVObject *, BGSKeyword const *>, 16>::Swap(BSTTuple<NiAVObject *, BGSKeyword const *> *, BSTTuple<NiAVObject *, BGSKeyword const *> *);
+template void BSTArrayInternal::SwapItems<WorkbenchMenuBase::ModChoiceData, 56>::Swap(WorkbenchMenuBase::ModChoiceData *, WorkbenchMenuBase::ModChoiceData *);
 template BSTArrayIterator<BSTEventSink<TutorialEvent> *> BSTArray<BSTEventSink<TutorialEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSConstructibleObject *> BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSTTuple<BGSPerk *, unsigned int>> BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::begin() const;

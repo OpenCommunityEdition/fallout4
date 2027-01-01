@@ -389,19 +389,6 @@ Object* BSiStateTaggingGenerator_ctor(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_14171c890
 
-// @f4 0x14171c930
-// BSiStateTaggingStateListener::BSiStateTaggingStateListener   bsistatetagginggenerator.cpp:147
-namespace f4m_14171c940 {
-struct DispatchObject14171c940 { const void* dispatch; };
-extern const char DAT_142dc2468[];
-
-DispatchObject14171c940* BSiStateTaggingStateListener_ctor_2(DispatchObject14171c940* self)
-{
-    self->dispatch = DAT_142dc2468;
-    return self;
-}
-}   // namespace f4m_14171c940
-
 // @f4 0x14171c9c0
 // BSiStateTaggingStateListener::onEnterImplementation   bsistatetagginggenerator.cpp:181
 namespace f4m_14171c9d0 {

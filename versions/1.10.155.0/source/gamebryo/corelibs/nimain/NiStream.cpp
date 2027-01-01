@@ -1,5 +1,9 @@
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
+#include "bscore/bscriticalsection.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -13,6 +17,9 @@
 #include "gamebryo/corelibs/nisystem/nimemstream.h"
 #include "gamebryo/corelibs/nisystem/nipath.h"
 #include "gamebryo/corelibs/nisystem/nisearchpath.h"
+
+extern __declspec(thread) BSScrapArray<unsigned int> *pLinkIDAS;
+extern __declspec(thread) BSScrapArray<unsigned int> *pLinkIDBlocksAS;
 
 BSStreamHeader::BSStreamHeader() : uiVersion(130) {
     pAuthor[0] = 0;
@@ -46,6 +53,20 @@ NiObject *NiStream::ResolveLinkID() {
     return m_kObjects.GetBase()[uiValue];
 }
 
+NiObject *NiStream::GetObjectFromLinkID() {
+    unsigned int uiLinkIndex = m_uiLinkIndex;
+    m_uiLinkIndex = uiLinkIndex + 1;
+    if ((*pLinkIDAS)[uiLinkIndex] == 0xFFFFFFFF)
+        return 0;
+    return m_kObjects.GetBase()[(*pLinkIDAS)[uiLinkIndex]];
+}
+
+unsigned int NiStream::GetNumberOfLinkIDs() {
+    unsigned int uiLinkBlockIndex = m_uiLinkBlockIndex;
+    m_uiLinkBlockIndex = uiLinkBlockIndex + 1;
+    return (*pLinkIDBlocksAS)[uiLinkBlockIndex];
+}
+
 void NiStream::RTTIError(const char *pcRTTI) {
     m_uiLastError = 5;
     strcpy_s(m_acLastErrorMessage, 260, pcRTTI);
@@ -69,6 +90,13 @@ void NiStream::UnregisterLoader(const char *pcClassName) {
 void NiStream::SetSelectiveUpdateFlagsForOldVersions() {
 }
 
+void NiStream::SaveTopLevelObjects() {
+    unsigned int uiSize = m_kTopObjects.GetSize();
+    NiStreamSaveBinary(*this, uiSize);
+    for (unsigned int i = 0; i < uiSize; ++i)
+        SaveLinkID(m_kTopObjects.GetBase()[i]);
+}
+
 unsigned __int64 NiStream::PreSaveObjectSizeTable() {
     unsigned __int64 uiOffset = Ostr().GetPosition();
     unsigned int uiStandInValue = 0;
@@ -88,6 +116,34 @@ bool NiStream::SaveObjectSizeTable(unsigned __int64 auiStartOffset) {
         s->Write(&uiObjectSize, 4);
     }
     return true;
+}
+
+void NiStream::RegisterObjects() {
+    for (unsigned int i = 0; i < m_kTopObjects.GetSize(); ++i)
+        m_kTopObjects.GetBase()[i]->RegisterStreamables(*this);
+}
+
+bool NiStream::Save(char *&apcBuffer, unsigned __int64 &auiBufferSize) {
+    NiMemStream kMemStream;
+    bool bSave = Save(&kMemStream);
+    auiBufferSize = kMemStream.GetSize();
+    apcBuffer = static_cast<char *>(kMemStream.Str());
+    return bSave;
+}
+
+bool NiStream::Save(NiBinaryStream *pcFileName) {
+    m_pkOstr = pcFileName;
+    bool bSaveStream = SaveStream();
+    m_pkOstr = 0;
+    return bSaveStream;
+}
+
+void NiStream::FreeLoadData() {
+    ms_kCleanupCriticalSection.Lock();
+    m_kObjects.RemoveAll();
+    m_uiLinkIndex = 0;
+    m_uiLinkBlockIndex = 0;
+    ms_kCleanupCriticalSection.Unlock();
 }
 
 unsigned int NiStream::GetVersionFromString(const char *pcVersionString) {

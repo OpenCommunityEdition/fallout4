@@ -780,31 +780,6 @@ void TES_HideUnneededLandPasses(__int64 a1)
 }
 }   // namespace f4m_140100b60
 
-// @f4 0x140100cb0
-// TES::SetHideLandBlendPassForGridCell   tes.cpp:9713
-namespace f4m_140100cc0 {
-extern "C" {
-void** GridCellArray_Get(void* owner, void* context, void* argument);
-void* TESObjectCELL_GetLand(void* object);
-unsigned char* TESObjectLAND_GetGeometry(void* collection, int index);
-void BSShaderProperty_SetFlag(void* object, int flag, bool value);
-}
-
-// src: reasoned name
-void UpdateFlagAcrossFourEntries(unsigned char* self, void* context, void* argument, uint8_t enabled)
-{
-    void** handle = GridCellArray_Get(*reinterpret_cast<void**>(self + 0x18), context, argument);
-    if (handle && *handle) {
-        for (int index = 0; index < 4; ++index) {
-            unsigned char* entry = TESObjectLAND_GetGeometry(TESObjectCELL_GetLand(*handle), index);
-            if (entry) {
-                BSShaderProperty_SetFlag(*reinterpret_cast<void**>(entry + 0x138), 0x2e, enabled == 0);
-            }
-        }
-    }
-}
-}   // namespace f4m_140100cc0
-
 // @f4 0x140100e80
 // LoadingStatusChanged::QEventSource   tes.cpp:481
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")

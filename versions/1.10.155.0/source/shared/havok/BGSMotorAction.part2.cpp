@@ -138,64 +138,6 @@ bool Owner_140059df0::BGSMotorAction_IsOn()
 }
 }   // namespace f4m_140059df0
 
-// @f4 0x14005a250
-// BGSMotorAction::FanMotor::FanMotor   bgsmotoraction.cpp:179
-namespace f4m_14005a250 {
-// src: PC_PDB_2019 0x14005a250 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class InitActionI
-{
-public:
-    InitActionI() : unk08(0) {}
-    virtual ~InitActionI();
-
-    uint64_t unk08;   // 08
-};
-
-struct hkRefPtr_BGSMotorAction_Action
-{
-    hkRefPtr_BGSMotorAction_Action() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString const&);
-    ~BSFixedString();
-
-    uint8_t data[0x8];
-};
-
-struct hkVector4f
-{
-    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
-
-    __m128 unk00;   // 00
-};
-
-namespace BGSMotorAction {
-class FanMotor : public InitActionI
-{
-public:
-    FanMotor(BSFixedString const&, hkVector4f const&, bool);
-
-    hkRefPtr_BGSMotorAction_Action spAction;   // 10 hkRefPtr<BGSMotorAction::Action>
-    BSFixedString Target;   // 18
-    hkVector4f VelForce;   // 20 hkVector4f
-    bool bOn;   // 30
-};
-}
-
-
-BGSMotorAction::FanMotor::FanMotor(BSFixedString const& arTarget, hkVector4f const& arVelForce, bool abOn)
-    : spAction(), Target(arTarget), VelForce(*(const __m128*)((const uint8_t*)&arVelForce + 0x0)), bOn(abOn)
-{
-}
-}   // namespace f4m_14005a250
-
 // @f4 0x14005aaa0
 // BSTDerivedCreator<BGSMotorAction::FanMotor,InitActionI>::Create   bstcreatefactory.h:110
 namespace f4m_14005aaa0 {

@@ -1,7 +1,19 @@
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.local.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h"
 #include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
+
+hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase() {
+    clear();
+}
+
+hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase(const hkcdVertexGeometry::VPolygonCollectionBase &arVPolygonCollectionBase) {
+    copy(arVPolygonCollectionBase);
+}
 
 namespace hkcdVertexGeometryImpl {
 

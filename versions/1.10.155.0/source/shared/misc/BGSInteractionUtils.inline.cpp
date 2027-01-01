@@ -3,9 +3,9 @@
 class __declspec(dllexport) IAnimationEventDataForEachFunctor;
 class __declspec(dllexport) IRaceSubGraphDataFunctor;
 class __declspec(dllexport) NiTransform;
-class __declspec(dllexport) hknpSphereShape;
 class __declspec(dllexport) hknpConvexShape;
 class __declspec(dllexport) hknpShape;
+class __declspec(dllexport) hknpSphereShape;
 class __declspec(dllexport) hkcdVertex;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BSFurnitureMarker;

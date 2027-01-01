@@ -4,20 +4,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x1401082d0
-// `anonymous namespace'::CollectReferences::operator()   tes.cpp:10702
-namespace f4m_1401082e0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int CollectReferences_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_1401082e0
-
 // @f4 0x1401082f0
 // `anonymous namespace'::FindClosestReference::operator()   tes.cpp:10735
 namespace f4m_140108300 {
@@ -396,43 +382,6 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_op_call(const ReferencePtr& ta
     return 1;
 }
 }   // namespace f4m_140108650
-
-// @f4 0x140108720
-// `anonymous namespace'::SetCullMarkersMultiBoundFunctor::operator()   tes.cpp:1064
-namespace f4m_140108730 {
-// addr: 0x140108730
-// src: PC_PDB_2019 0x140108730
-// src: public symbol name, PC_PDB_2019 0x140108730
-
-struct Markers_140108730;
-struct Ref_140108730 {
-    char pad0[0xE0];
-    void* bound;
-};
-
-struct Functor_140108730 {
-    void* key;
-    unsigned char flag;
-};
-
-struct RefHolder_140108730 {
-    Ref_140108730* ref;
-};
-
-typedef Markers_140108730* (*GetFn)(Ref_140108730*);
-typedef void (*SetFn)(Markers_140108730*, unsigned char);
-
-int SetCullMarkersMultiBoundFunctor_op_call(Functor_140108730* self, RefHolder_140108730* h);
-int SetCullMarkersMultiBoundFunctor_op_call(Functor_140108730* self, RefHolder_140108730* h)
-{
-    Ref_140108730* r = h->ref;
-    if (r && (*(GetFn**)r)[140](r) && h->ref->bound == self->key) {
-        Markers_140108730* m = (*(GetFn**)h->ref)[140](h->ref);
-        (*(SetFn**)m)[45](m, self->flag);
-    }
-    return 1;
-}
-}   // namespace f4m_140108730
 
 // @f4 0x140108db0
 // TES::ParticleObjectCache::`scalar deleting destructor'

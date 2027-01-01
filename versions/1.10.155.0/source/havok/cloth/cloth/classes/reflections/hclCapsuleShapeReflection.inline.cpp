@@ -7,6 +7,7 @@ class __declspec(dllexport) hkVector4f;
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/collide/shape/capsule/hclcapsuleshape.h"
 #include "havok/cloth/cloth/collide/shape/hclshape.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"

@@ -12,6 +12,10 @@
 
 extern SettingT<GameSettingCollection> fDefaultAngleTolerance;
 
+BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius() : Point(NiPoint3::INFINITY_POINT3), pParentCell(0), pWorldSpace(0),
+                                                             fRadius(0.0f), fOrientation(0.0f), bShouldOrient(false),
+                                                             bPreferSoftPathing(true) {}
+
 float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR *apThatRef) const {
     float fdistance = FLT_MAX;
     if (IsInSameSpaceAs(apThatRef)) {

@@ -4,15 +4,6 @@
 #include "havok_base.h"
 #include <string.h>
 
-// @f4 0x1417f1060
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_1417f1070 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_1417f1070
-
 // @f4 0x1417f1cb0
 // hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::HandleOps>::hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::HandleOps>   hkmap.cxx:33
 namespace f4m_1417f1cc0 {

@@ -544,44 +544,6 @@ void Scaleform__Mutex__dtor(Scaleform__Mutex *pThis) // src: PC_PDB_2019 0x14203
 }
 }   // namespace f4m_14203ee80
 
-// @f4 0x14203f020
-// Scaleform::WaitCondition::~WaitCondition   sf_threadswinapi.cpp:577
-namespace f4m_14203f030 {
-struct Object_14203f030;
-
-void Scaleform_WaitConditionImpl_dtor(Object_14203f030* object);
-
-struct Holder_14203f030 {
-    Object_14203f030* object;
-};
-
-struct Manager_14203f030 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(Object_14203f030* object);
-};
-
-extern Manager_14203f030* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_WaitCondition_dtor(Holder_14203f030* holder) {
-    Object_14203f030* object = holder->object;
-    if (object != 0) {
-        Scaleform_WaitConditionImpl_dtor(object);
-        Scaleform_Memory_pGlobalHeap->unk60(object);
-    }
-}
-}   // namespace f4m_14203f030
-
 // @f4 0x14203f060
 // Scaleform::WaitConditionImpl::~WaitConditionImpl   sf_threadswinapi.cpp:324
 namespace f4m_14203f070 {
@@ -757,63 +719,6 @@ void* Scaleform_ThreadList_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14203f2e0
-
-// @f4 0x14203f310
-// Scaleform::WaitConditionImpl::`scalar deleting destructor'
-namespace f4m_14203f320 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_WaitConditionImpl_dtor(void*, int);
-
-void* Scaleform_WaitConditionImpl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_WaitConditionImpl_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14203f320
-
-// @f4 0x14203f5a0
-// Scaleform::Mutex::DoLock   sf_threadswinapi.cpp:220
-namespace f4m_14203f5b0 {
-extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
-
-void Scaleform_Mutex_DoLock(int64_t argument1)
-{
-  int *value1;
-  uint64_t *value2;
-  int value3;
-
-  value2 = *(uint64_t **)(argument1 + 0x20);
-  value3 = WaitForSingleObject((void *)(*value2), (uint32_t)(0xffffffff));
-  if (value3 == 0) {
-    value1 = (int *)((int64_t)value2 + 0xc);
-    *value1 = *value1 + 1;
-  }
-  return;
-}
-}   // namespace f4m_14203f5b0
 
 // @f4 0x14203f640
 // Scaleform::Thread::Exit   sf_threadswinapi.cpp:999
@@ -1183,55 +1088,6 @@ bool Scaleform::Mutex::IsLockedByAnotherThread() {
     return pImpl->IsLockedByAnotherThread(this);
 }
 }   // namespace f4m_14203fa80
-
-// @f4 0x14203fb10
-// Scaleform::Mutex::IsSignaled   sf_threadswinapi.cpp:236
-namespace f4m_14203fb20 {
-namespace Scaleform {
-
-// The platform mutex behind the kernel object: the handle and its lock count.
-class MutexImpl
-{
-public:
-    uint8_t Header[0x0c];       // 0x00 the handle and the owning thread
-    volatile int Count;         // 0x0c how often the mutex is held
-};
-
-// Something that can be waited on.
-class Waitable
-{
-public:
-    virtual ~Waitable();
-
-private:
-    uint8_t State[0x10];        // 0x08
-};
-
-// The interface a lockable object implements.
-class AcquireInterface
-{
-public:
-    virtual ~AcquireInterface();
-};
-
-// A mutual-exclusion lock; it is signaled while nobody holds it.
-class Mutex : public Waitable, public AcquireInterface
-{
-public:
-    virtual bool IsSignaled() const;
-
-private:
-    MutexImpl* pImpl;           // 0x20
-};
-
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x14203fb20
-bool Scaleform::Mutex::IsSignaled() const
-{
-    return pImpl->Count == 0;
-}
-}   // namespace f4m_14203fb20
 
 // @f4 0x14203fb50
 // Scaleform::Thread::MSleep   sf_threadswinapi.cpp:1038
@@ -2054,47 +1910,6 @@ bool Thread::Suspend() {
 
 } // namespace Scaleform
 }   // namespace f4m_142040090
-
-// @f4 0x142040240
-// Scaleform::Mutex::TryAcquireCancel   sf_threadswinapi.cpp:260
-namespace f4m_142040250 {
-extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
-
-uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t argument1)
-{
-  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument1 + -0x18));
-  return 1;
-}
-}   // namespace f4m_142040250
-
-// @f4 0x142040290
-// Scaleform::Mutex::TryLock   sf_threadswinapi.cpp:224
-namespace f4m_1420402a0 {
-struct LockObject_1420402a0
-{
-    HANDLE handle;      
-    uint32_t unk08;     
-    uint32_t count;     
-};
-
-struct Owner_1420402a0
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    uint64_t unk18;                 
-    LockObject_1420402a0* lock;     
-};
-
-bool Scaleform_Mutex_TryLock(Owner_1420402a0* owner)
-{
-    LockObject_1420402a0* lock = owner->lock;
-    if (WaitForSingleObject(lock->handle, 0) != WAIT_OBJECT_0)
-        return false;
-    ++lock->count;
-    return true;
-}
-}   // namespace f4m_1420402a0
 
 // @f4 0x142040470
 // Scaleform::WaitConditionImpl::Wait   sf_threadswinapi.cpp:458

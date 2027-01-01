@@ -162,15 +162,6 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
 }
 }   // namespace f4m_140ba2ef0
 
-// @f4 0x140ba2fa0
-// PowerArmorModMenu::BuildCanceled   powerarmormodmenu.cpp:78
-namespace f4m_140ba2fb0 {
-// src: REASONED sets the field to the observed constant.
-void SetByteAt2F0To0(uint8_t* fields) {
-    fields[752] = 0x0;
-}
-}   // namespace f4m_140ba2fb0
-
 // @f4 0x140ba2fb0
 // PowerArmorModMenu::BuildConfirmed   powerarmormodmenu.cpp:85
 namespace f4m_140ba2fc0 {
@@ -417,117 +408,6 @@ void PowerArmorModMenu::BuildConfirmed(bool) {
   }
 }
 }   // namespace f4m_140ba2fc0
-
-// @f4 0x140ba32f0
-// PowerArmorModMenu::CreateModdedInventoryItem   powerarmormodmenu.cpp:142
-namespace f4m_140ba3300 {
-struct Object_140ba3300
-{
-    void PowerArmorModMenu_CreateModdedInventoryItem();
-    void ExamineMenu_CreateModdedInventoryItem(); // the base class step
-
-    uint8_t unk000[0x848];
-    bool    done; // 0x848
-};
-
-// Runs the base step and marks the object done.
-void Object_140ba3300::PowerArmorModMenu_CreateModdedInventoryItem()
-{
-    ExamineMenu_CreateModdedInventoryItem();
-    done = true;
-}
-}   // namespace f4m_140ba3300
-
-// @f4 0x140ba3320
-// PowerArmorModMenu::GetBuildConfirmButtonLabel   powerarmormodmenu.cpp:669
-namespace f4m_140ba3330 {
-char* ExamineMenu_GetBuildConfirmButtonLabel();
-extern char* DAT_143781ec8;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x2F0));
-    if (value1 != 0) {
-        char* value2 = DAT_143781ec8;
-        return value2;
-    }
-    return ExamineMenu_GetBuildConfirmButtonLabel();
-}
-}   // namespace f4m_140ba3330
-
-// @f4 0x140ba3340
-// PowerArmorModMenu::GetBuildConfirmQuestion   powerarmormodmenu.cpp:657
-namespace f4m_140ba3350 {
-// PowerArmorModMenu::GetBuildConfirmQuestion (PDB 1.10.155)
-
-class TESForm;
-
-struct TESFullName
-{
-    static const char* __cdecl GetFullName(const TESForm* form);
-};
-
-int __cdecl FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
-
-struct EquippedItem
-{
-    unsigned char unk0[0x60];
-    TESForm* form;
-};
-
-struct EquipResult
-{
-    unsigned char unk0[8];
-    EquippedItem* item;
-};
-
-struct PowerArmorModMenu
-{
-    virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual void Virtual02() = 0;
-    virtual void Virtual03() = 0;
-    virtual void Virtual04() = 0;
-    virtual void Virtual05() = 0;
-    virtual void Virtual06() = 0;
-    virtual void Virtual07() = 0;
-    virtual void Virtual08() = 0;
-    virtual void Virtual09() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
-    virtual void Virtual18() = 0;
-    virtual void Virtual19() = 0;
-    virtual void Virtual20() = 0;
-    virtual void Virtual21() = 0;
-    virtual void Virtual22() = 0;
-    virtual void Virtual23() = 0;
-    virtual void Virtual24() = 0;
-    virtual EquipResult* GetEquipped() = 0;
-
-    unsigned char unk0[0x2e8];
-    bool repair;
-};
-
-void PowerArmorModMenu_GetBuildConfirmQuestion(PowerArmorModMenu* self, char* buffer, unsigned int size)
-{
-    EquipResult* equipped = self->GetEquipped();
-    if (equipped->item != 0)
-    {
-        EquippedItem* item = self->GetEquipped()->item;
-        TESForm* form = item->form;
-        const char* name = TESFullName::GetFullName(form);
-        const char* verb = self->repair ? "$$Repair" : "$$Make";
-        FormatTextBuffer(buffer, size, "%s %s?", verb, name);
-    }
-}
-}   // namespace f4m_140ba3350
 
 // @f4 0x140ba33d0
 // PowerArmorModMenu::GetCanRepairSelectedItem   powerarmormodmenu.cpp:166
@@ -932,89 +812,6 @@ bool PowerArmorModMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, 
     return bValid;
 }
 }   // namespace f4m_140ba34e0
-
-// @f4 0x140ba3570
-// PowerArmorModMenu::GetMenuName   powerarmormodmenu.cpp:198
-namespace f4m_140ba3580 {
-struct Arg;
-struct Result;
-Result* InterfaceStrings_QPowerArmorModMenu(Arg* arg);
-void BSFixedString_QString(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void PowerArmorModMenu_GetMenuName(Arg* arg)
-{
-    BSFixedString_QString(InterfaceStrings_QPowerArmorModMenu(arg));
-}
-}   // namespace f4m_140ba3580
-
-// @f4 0x140ba3590
-// PowerArmorModMenu::GetWorkbenchHasInventory   powerarmormodmenu.cpp:204
-namespace f4m_140ba35a0 {
-class PowerArmorModMenu;
-
-bool PowerArmorModMenu_GetWorkbenchHasInventory(const PowerArmorModMenu*)
-{
-    return true;
-}
-}   // namespace f4m_140ba35a0
-
-// @f4 0x140ba36b0
-// PowerArmorModMenu::ResetHighlight   powerarmormodmenu.cpp:676
-namespace f4m_140ba36c0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-};
-
-
-void PowerArmorModMenu_ResetHighlight(Object* apArg1)
-{
-    apArg1->vf40();
-}
-}   // namespace f4m_140ba36c0
 
 // @f4 0x140ba36c0
 // PowerArmorModMenu::OnSwitchBaseItem   powerarmormodmenu.cpp:254
@@ -1422,22 +1219,6 @@ void PowerArmorModMenu_PreDisplay(PowerArmorModMenuUpdateView* menu)
     }
 }
 }   // namespace f4m_140ba3870
-
-// @f4 0x140ba38f0
-// PowerArmorModMenu::QCurrentModChoiceData   powerarmormodmenu.cpp:314
-namespace f4m_140ba3900 {
-char* WorkbenchMenuBase_QCurrentModChoiceData();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_QCurrentModChoiceData(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x2F0));
-    if (value1 != 0) {
-        return (arg0 + 0x810);
-    }
-    return WorkbenchMenuBase_QCurrentModChoiceData();
-}
-}   // namespace f4m_140ba3900
 
 // @f4 0x140ba3a70
 // PowerArmorModMenu::RepairSelectedItem   powerarmormodmenu.cpp:589

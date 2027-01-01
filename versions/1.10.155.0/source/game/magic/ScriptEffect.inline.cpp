@@ -29,6 +29,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<FindExplosionFunctor>(FindExplosionFunctor &);
 template void Explosion::Manager::ForEach<FindExplosionFunctor>(FindExplosionFunctor &);
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &);
@@ -43,6 +51,7 @@ template NiPointer<Explosion> & NiPointer<Explosion>::operator=(NiPointer<Explos
 template NiPointer<Explosion> & NiPointer<Explosion>::operator=(Explosion *);
 template bool BSTArrayConstIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>::operator!=(BSTArrayConstIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>> const &) const;
 template bool NiPointer<Explosion>::operator!=(Explosion *) const;
+template struct EmitConversion<NiPointer<Explosion>, Explosion *>;
 template Explosion * NiPointer<Explosion>::operator->() const;
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> & BSTArrayIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>::operator*() const;
 template BSTArrayIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>> & BSTArrayIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>::operator++();

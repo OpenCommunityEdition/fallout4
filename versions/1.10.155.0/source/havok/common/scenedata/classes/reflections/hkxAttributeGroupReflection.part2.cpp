@@ -28,18 +28,6 @@ void cleanupLoadedObjecthkxAttributeGroup_f(void)
 }
 }   // namespace f4m_141a9b640
 
-// @f4 0x141a9b660
-// hkxAttributeGroup::hkxAttributeGroup   hkxattributegroup.h:34
-namespace f4m_141a9b670 {
-void hkStringPtr_ctor(void*);
-
-void* hkxAttributeGroup_ctor(void* apArg1)
-{
-    hkStringPtr_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141a9b670
-
 // @f4 0x142aea160
 // `dynamic initializer for 'hkxAttributeGroupClass''   hkxattributegroupreflection.cpp:59
 namespace f4m_142aea170 {

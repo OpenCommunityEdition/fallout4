@@ -1,10 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpVehicleInstance.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hkpVehicleFrictionStatus;
+class __declspec(dllexport) hkContactPoint;
+
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -18,6 +22,7 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"
 
 template <class Function, Function pFunction>
 struct Emit {

@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VATSCameraStates.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) State; }
+
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"

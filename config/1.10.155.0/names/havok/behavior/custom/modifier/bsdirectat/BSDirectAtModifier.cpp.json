@@ -10,7 +10,6 @@
 "??_7BSDirectAtModifier@f4m_141f659e0@@6B@": "??_7BSDirectAtModifier@@6B@",
 "??_7BSDirectAtModifier@f4m_141f65f80@@6B@": "??_7BSDirectAtModifier@@6B@",
 "??_7hkbModifier@f4m_141f65f80@@6B@": "??_7hkbModifier@@6B@",
-"?AllocAndConstruct_141f65b60@f4m_141f65b60@@YAPEAXPEAX@Z": "?cloneNode@BSDirectAtModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSDirectAtModifier_activate@f4m_141f65ad0@@YAM_K@Z": "?activate@BSDirectAtModifier@@UEAAXAEBVhkbContext@@@Z",
 "?BSDirectAtModifier_dtor@f4m_141f66250@@YAXPEAULargeValueBuffer_141f66250@1@@Z": "??1BSDirectAtModifier@@UEAA@XZ",
 "?BSDirectAtModifier_getActiveEvents@f4m_141f65bb0@@YAXPEAUObject@1@_K@Z": "?getActiveEvents@BSDirectAtModifier@@UEBAXAEAV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@@Z",

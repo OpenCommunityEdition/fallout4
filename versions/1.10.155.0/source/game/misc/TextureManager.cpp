@@ -1,10 +1,14 @@
 #include "bsmain/bstexturestreamer.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/playercharacter.h"
 #include "game/misc/main.h"
 #include "game/misc/texturemanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/gamebryoenums.h"
 
 namespace BSTextureStreamer { void CreateTextureModifyBatchNoLimit(TextureModifyBatch *&); }
 extern volatile unsigned int LocalTag;
@@ -13,6 +17,7 @@ namespace BSTextureStreamer { void ReleaseBatch(TextureModifyBatch &); }
 namespace { void ResetAllToggles(); }
 namespace BSTextureStreamer { bool SubmitBatch(TextureModifyBatch &); }
 namespace BSTextureStreamer { bool TryAddToBatch(TextureModifyBatch &, NiTexture *, volatile unsigned int *, unsigned int &, unsigned int); }
+extern NiPointer<PlayerCharacter> pPlayer;
 
 namespace {
 
@@ -107,6 +112,30 @@ void TextureUpdateStage::ResetFrame() {}
 
 SettingT<INISettingCollection> TextureUpdateStage::bUseTextureUpgrade("bUseTextureUpgrade:LOD", true);
 
+ProcessObjects::~ProcessObjects() {}
+
+void ProcessObjects::ResetFrame() {
+    uiWantState = 0;
+    pPlayer3d = pPlayer->Get3D(false);
+    pPlayer3d1stPerson = pPlayer->Get3D(true);
+}
+
+ProcessObjects1::~ProcessObjects1() {}
+
+BSVisit::BSVisitControl ProcessObjects1::Run() {
+    return UpdateRec(Main::ObjectLODNode());
+}
+
+ProcessObjects2::~ProcessObjects2() {}
+
+ProcessObjects3::~ProcessObjects3() {}
+
+ProcessObjects4::~ProcessObjects4() {}
+
+ProcessObjectsLOD::~ProcessObjectsLOD() {}
+
+ProcessObjectsGrass::~ProcessObjectsGrass() {}
+
 void TextureUpdateStage::NextStage() {
     ++uiUpdateStageS;
     if (uiFuncCountS != 0 && uiUpdateStageS >= uiFuncCountS)
@@ -148,4 +177,10 @@ bool ProcessObjectsCheck::QReady() const {
 void ProcessObjectsCheck::Run() {
     bRunning = true;
     pProcess->Run();
+}
+
+void ProcessObjectsCheck::Set(NiAVObject *apObject) {
+    if (pProcess)
+        pProcess->pRoot = apObject;
+    bRunning = false;
 }

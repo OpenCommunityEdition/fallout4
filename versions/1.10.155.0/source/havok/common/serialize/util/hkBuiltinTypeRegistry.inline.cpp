@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkBuiltinTypeRegistry.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkVtableClassRegistry;
 class __declspec(dllexport) hkBuiltinTypeRegistry;
 class __declspec(dllexport) hkDefaultClassNameRegistry;
 class __declspec(dllexport) hkTypeInfoRegistry;
-class __declspec(dllexport) hkVtableClassRegistry;
 class __declspec(dllexport) hkClassNameRegistry;
 class __declspec(dllexport) hkDynamicClassNameRegistry;
 class __declspec(dllexport) hkTypeInfo;

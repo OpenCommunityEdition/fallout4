@@ -2,9 +2,15 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bsscript/bsscriptiobjectprocessor.h"
 #include "bsscript/bsscriptlinkerprocessor.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript {
 
@@ -13,6 +19,13 @@ LinkerProcessor::LinkerProcessor(ErrorLogger &arErrorHandler, BSTHashMap<BSFixed
                                  BSTHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount>,
                                  BSTDefaultScatterTable> &arStructMap) : pVM(0), rErrorHandler(arErrorHandler), pLoader(0),
                                  pTypeLinkedCallback(0), bForceReload(false), rClassMap(arClassMap), rStructMap(arStructMap) {}
+
+IObjectProcessor *LinkerProcessor::Clone() const {
+    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    LinkerProcessor *pLinkerProcessor = new LinkerProcessor(rErrorHandler, rClassMap, rStructMap);
+    pLinkerProcessor->pLoader = pLoader;
+    return pLinkerProcessor;
+}
 
 void LinkerProcessor::SetLoader(ILoader *apNewLoader) {
     pLoader = apNewLoader;

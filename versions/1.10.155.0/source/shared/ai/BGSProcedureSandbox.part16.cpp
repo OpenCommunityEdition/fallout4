@@ -10,32 +10,6 @@
 #include <string.h>
 #include "BSSpinLock.h"
 
-// @f4 0x1406f3360
-// SandboxFurnitureInfo::SandboxFurnitureInfo   bgsproceduresandbox.cpp:344
-namespace f4m_1406f3370 {
-struct Obj_1406f3370 {
-    int32_t a;        // 0x00
-    int64_t b;        // 0x08
-    char pad[0x28 - 0x10];
-    char sub[0x40 - 0x28];   // 0x28
-    int32_t index;    // 0x40
-    char pad2[4];
-    uint8_t flag;     // 0x48
-};
-
-void SubgraphIdentifier_ctor(void* p);
-
-Obj_1406f3370* SandboxFurnitureInfo_ctor(Obj_1406f3370* self)
-{
-    self->a = 0;
-    self->b = 0;
-    SubgraphIdentifier_ctor(self->sub);
-    self->index = -1;
-    self->flag = 0;
-    return self;
-}
-}   // namespace f4m_1406f3370
-
 // @f4 0x1406f33e0
 // SandboxFurnitureInfo::SaveGame   bgsproceduresandbox.cpp:352
 namespace f4m_1406f33f0 {

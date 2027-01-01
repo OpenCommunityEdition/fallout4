@@ -441,71 +441,6 @@ void GameScript_LogFormError_2(const Object_1413591a0* form, uint16_t uniqueId, 
 }
 }   // namespace f4m_1413591a0
 
-// @f4 0x141359250
-// GameScript::LogFormError   bgsgamescriptutils.cpp:476
-namespace f4m_141359260 {
-extern "C" void GameScript_LogFormError(void* self, void* a, void* b, uint32_t c, uint32_t d);
-extern "C" void GameScript_LogFormError_2(void* a, uint16_t b, void* c, void* d, uint32_t e, uint32_t f);
-
-struct Obj_141359260 {
-    void* unk00;
-    void* unk08;
-    uint16_t unk10;
-};
-
-extern "C" void GameScript_LogFormError_3(Obj_141359260* self, void* a, void* b, uint32_t c, uint32_t d)
-{
-    void* p = self->unk00;
-    if (p != nullptr) {
-        GameScript_LogFormError(p, a, b, c, d);
-        return;
-    }
-    GameScript_LogFormError_2(self->unk08, self->unk10, a, b, c, d);
-}
-}   // namespace f4m_141359260
-
-// @f4 0x1413592a0
-// GameScript::LogFormError   bgsgamescriptutils.cpp:491
-namespace f4m_1413592b0 {
-class TESForm;
-class TESObjectREFR;
-
-namespace BSScript {
-class IVirtualMachine;
-namespace ErrorLogger {
-enum Severity { kInfo, kWarning, kError, kFatal };
-}
-}
-
-namespace GameScript {
-
-class FormOrInventoryObj
-{
-public:
-    TESForm* GetForm() const;
-    TESObjectREFR* GetContainer() const;
-    uint16_t GetUniqueID() const;
-
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-void LogFormError(const TESForm* aForm, const char* asError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
-void LogFormError(const TESForm* aForm, uint16_t aUniqueID, const char* asError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
-
-// src: PC_PDB_2019 0x1413592b0
-void LogFormError(const FormOrInventoryObj& aObj, const char* asError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity)
-{
-    TESForm* form = aObj.GetForm();
-    if (form)
-        LogFormError(form, asError, apVM, auiStackID, aeSeverity);
-    else
-        LogFormError((const TESForm*)aObj.GetContainer(), aObj.GetUniqueID(), asError, apVM, auiStackID, aeSeverity);
-}
-
-}
-}   // namespace f4m_1413592b0
-
 // @f4 0x141359340
 // GameScript::LogAliasError   bgsgamescriptutils.cpp:507
 namespace f4m_141359350 {
@@ -1707,20 +1642,6 @@ bool Visitor14135c540::lambda_02b7b793_op_call(void* const* object)
 }
 }   // namespace f4m_14135c540
 
-// @f4 0x14135c5b0
-// <lambda_4d51ef46731fb33eca67adb869f6b612>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14135c5c0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_4d51ef46_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14135c5c0
-
 // @f4 0x14135c620
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
 namespace f4m_14135c630 {
@@ -2179,61 +2100,6 @@ bool lambda_20fdb143(void* entry)
     return true;
 }
 }   // namespace f4m_14135cf30
-
-// @f4 0x14135cf70
-// <lambda_13ab586e6483dd4c018347a75c26a9b4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14135cf80 {
-struct ScriptObjectEntry
-{
-    char unk00[0xc];
-    volatile unsigned int uiFlags;  // 0C, state in bits 28-30
-};
-
-struct ScriptObjectManager;
-extern ScriptObjectManager* DAT_1438ccfd0;
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* pkList, ScriptObjectEntry* pkEntry);
-
-bool lambda_13ab586e_op_call(void*, ScriptObjectEntry* const& pkEntry)
-{
-    ScriptObjectEntry* pkObj = pkEntry;
-    char* pkMgr = (char*)DAT_1438ccfd0;
-    unsigned int uiState = pkObj->uiFlags & 0x70000000;
-    if (uiState == 0x10000000 || uiState == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(pkMgr + 0x100, pkObj);
-        uiState = pkObj->uiFlags;  // the state is re-read after the call; the value goes unused
-    }
-    return true;
-}
-}   // namespace f4m_14135cf80
-
-// @f4 0x14135cfc0
-// <lambda_13ab586e6483dd4c018347a75c26a9b4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14135cfd0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_13ab586e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14135cfd0
 
 // @f4 0x14135d480
 // <lambda_47dd0e5f5fa3efb6e5469630a358728e>::operator()   bgsgamescriptutils.cpp:324
@@ -17192,18 +17058,6 @@ void GameScript_init_ConverterLock()
     DAT_145add294 = 0;
 }
 }   // namespace f4m_142ad4960
-
-// @f4 0x142ad49a0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad49b0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad49b0
 
 // @f4 0x142ad49b0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

@@ -3,91 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x140644850
-// Atmosphere::Atmosphere   atmosphere.cpp:46
-namespace f4m_140644860 {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-class RefObject_140644860
-{
-public:
-    virtual void v0();
-    virtual void DeleteThis();
-    volatile long refCount;     // 0x08
-};
-
-class Base_FUN_140658b80
-{
-public:
-    Base_FUN_140658b80() throw();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    char pad[8];                // 0x08
-};
-
-struct Ptr_140644860
-{
-    RefObject_140644860* p;
-    Ptr_140644860() throw() : p(0) {}
-    void Reset() throw()
-    {
-        RefObject_140644860* old = p;
-        if (old)
-        {
-            p = 0;
-            if (AtomicDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-    }
-};
-
-class Atmosphere : public Base_FUN_140658b80
-{
-public:
-    Atmosphere() throw();
-
-    Ptr_140644860 a;            // 0x10
-    Ptr_140644860 b;            // 0x18
-    Ptr_140644860 c;            // 0x20
-    Ptr_140644860 d;            // 0x28
-    bool flag;                  // 0x30
-};
-
-Atmosphere::Atmosphere() throw()
-{
-    a.Reset();
-    d.Reset();
-    c.Reset();
-    b.Reset();
-    flag = true;
-}
-}   // namespace f4m_140644860
-
 // @f4 0x140644910
 // Atmosphere::~Atmosphere   atmosphere.cpp:57
 namespace f4m_140644920 {
@@ -214,31 +129,6 @@ void Atmosphere_dtor(Atmosphere* apThis)
     SkyObject_dtor(apThis);
 }
 }   // namespace f4m_140644920
-
-// @f4 0x140645560
-// Atmosphere::`scalar deleting destructor'
-namespace f4m_140645570 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void Atmosphere_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* Atmosphere_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    Atmosphere_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140645570
 
 // @f4 0x1429da0d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162

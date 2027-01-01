@@ -585,34 +585,6 @@ void SoundOwner140b398d0::LevelUpMenu_PlayPerkSound(uint32_t formID)
 }
 }   // namespace f4m_140b398d0
 
-// @f4 0x140b39ad0
-// PerkAccumulatorFunc::PerkAccumulatorFunc   levelupmenu.cpp:618
-namespace f4m_140b39ae0 {
-struct Task
-{
-    uint8_t unknown000[0x10];
-    uint64_t state;
-};
-
-struct Object
-{
-    void* unknown000;
-    Task task;
-};
-
-void BSTArrayHeapAllocator_ctor(Task* task);
-void BSTArrayBase_ctor(uint64_t* state);
-
-Object* PerkAccumulatorFunc_ctor(Object* object, void* source)
-{
-    Task* task = &object->task;
-    object->unknown000 = source;
-    BSTArrayHeapAllocator_ctor(task);
-    BSTArrayBase_ctor(&task->state);
-    return object;
-}
-}   // namespace f4m_140b39ae0
-
 // @f4 0x140b39b10
 // PerkAccumulatorFunc::operator()   levelupmenu.cpp:622
 namespace f4m_140b39b20 {

@@ -258,34 +258,6 @@ bool TESFlora::TESFlora_GetActivateText(ObjectReference* reference, BSString& te
 }
 }   // namespace f4m_140313900
 
-// @f4 0x1403139c0
-// TESFlora::CalculateDoFavor   tesflora.cpp:170
-namespace f4m_1403139d0 {
-struct Source
-{
-    uint8_t unknown000[0x300];
-    void* unknown300;
-};
-
-extern float DAT_142c49180;
-extern void* pPlayer;
-
-void AIProcess_ProcessGreet(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
-
-uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled, uint32_t mode, float value)
-{
-    if (enabled != 0)
-    {
-        if (value > DAT_142c49180)
-        {
-            AIProcess_ProcessGreet(source->unknown300, source, 4, 0x16, pPlayer, nullptr, 0, 0, 1, 0);
-            return 3;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1403139d0
-
 // @f4 0x140313aa0
 // `anonymous namespace'::GetComponentsFLOR   tesflora.cpp:41
 namespace f4m_140313ab0 {

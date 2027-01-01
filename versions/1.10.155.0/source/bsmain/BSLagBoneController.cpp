@@ -3,6 +3,7 @@
 #include "bscore/memorymanager.h"
 #include "bsmain/bslagbonecontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -10,11 +11,19 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSLagBoneController::BSLagBoneController() : LocalRotation(NiQuaternion::IDENTITY), LocalPosition(NiPoint3::ZERO), fLinVelocity(10.0f),
                                          fRotVelocity(1.57f), fMaxDistance(-1.0f) {}
+
+NiObject *BSLagBoneController::CreateClone(NiCloningProcess &arCloneData) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    BSLagBoneController *pLagBoneController = new BSLagBoneController;
+    CopyMembers(pLagBoneController, arCloneData);
+    return pLagBoneController;
+}
 
 void BSLagBoneController::LinkObject(NiStream &arStream) {
     NiTimeController::LinkObject(arStream);
@@ -23,6 +32,13 @@ void BSLagBoneController::LinkObject(NiStream &arStream) {
 
 bool BSLagBoneController::RegisterStreamables(NiStream &arStream) {
     return NiTimeController::RegisterStreamables(arStream);
+}
+
+void BSLagBoneController::SaveBinary(NiStream &arStream) {
+    NiTimeController::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, fLinVelocity);
+    NiStreamSaveBinary(arStream, fRotVelocity);
+    NiStreamSaveBinary(arStream, fMaxDistance);
 }
 
 NiObject *BSLagBoneController::CreateObject() {

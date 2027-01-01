@@ -45,6 +45,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<int, BSScrapArrayAllocator>::Add<unsigned short>(unsigned short);
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>::Add<BSNavmeshObstacleUndoData *>(BSNavmeshObstacleUndoData *);
 template unsigned int AddUnique<unsigned short, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator> &, unsigned short const &);
@@ -234,6 +242,7 @@ template BSNavmeshEdge & BSTArray<BSNavmeshEdge, BSTArrayHeapAllocator>::operato
 template BSNavmeshTriangleDoorPortal const & BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSNavmeshWaypoint const & BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSNavmeshCoverEdge const & BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BSNavmeshObstacleUndoData>, BSNavmeshObstacleUndoData *>;
 template BSNavmeshObstacleUndoData & NiPointer<BSNavmeshObstacleUndoData>::operator*() const;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();

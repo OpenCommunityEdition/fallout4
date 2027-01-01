@@ -766,31 +766,6 @@ void BSDynamicObjectQueryManager::ProcessDeferredTasks()
 }
 }   // namespace f4m_14286ee90
 
-// @f4 0x14286f050
-// BSDynamicObjectQueryManager::UpdateTrackVisibility   bsdynamicobjectquerymanager.cpp:459
-namespace f4m_14286f060 {
-struct Entry_14286f060
-{
-    void* object;       // 0x00
-    uint8_t active;     // 0x08
-    char pad09[0x1f];
-};
-
-extern Entry_14286f060* DAT_146732718;
-extern uint32_t DAT_146732728;
-
-void BSPreCulledObjects_TrackVisibility(void* object);
-
-void BSDynamicObjectQueryManager_UpdateTrackVisibility()
-{
-    for (uint32_t i = 0; i < DAT_146732728; ++i) {
-        Entry_14286f060* e = &DAT_146732718[i];
-        if (e->active)
-            BSPreCulledObjects_TrackVisibility(e->object);
-    }
-}
-}   // namespace f4m_14286f060
-
 // @f4 0x14286f0b0
 // BSDynamicObjectQueryManager::ApplyQueryOutput   bsdynamicobjectquerymanager.cpp:477
 namespace f4m_14286f0c0 {
@@ -1964,23 +1939,6 @@ void PopFrontPage_1428705d0(ChunkQueue_1428705d0* q, bool freePages)
     q->count -= 1;
 }
 }   // namespace f4m_1428705d0
-
-// @f4 0x142870690
-// BSDynamicObjectQueryManager::RemoveFencedLightsTask::Execute   bsdynamicobjectquerymanager.cpp:70
-namespace f4m_1428706a0 {
-struct Inner_1428706a0 {
-    char pad00[0x140];
-    char member[1];  // 140
-};
-void BSShaderPropertyLightData_RemoveFencedLights(void* member, Inner_1428706a0* inner);
-
-// Calls BSShaderPropertyLightData_RemoveFencedLights with the member at +0x140 of the inner object and the inner object.
-void BSDynamicObjectQueryManager_RemoveFencedLightsTask_Execute(Inner_1428706a0** holder)
-{
-    Inner_1428706a0* inner = *holder;
-    BSShaderPropertyLightData_RemoveFencedLights(inner->member, inner);
-}
-}   // namespace f4m_1428706a0
 
 // @f4 0x1428706a0
 // BSDynamicObjectQueryManager::JobData::Init   bsdynamicobjectquerymanager.cpp:121

@@ -77,54 +77,6 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 }
 }   // namespace f4m_141c7ad10
 
-// @f4 0x141c7af20
-// NiPSysTurbulenceFieldModifier::SaveBinary   nipsysturbulencefieldmodifier.cpp:268
-namespace f4m_141c7af30 {
-struct BinaryStream
-{
-    virtual void Destroy();
-    virtual bool IsValid() const;
-    virtual void Seek(int32_t distance);
-    virtual size_t Position() const;
-    virtual void SetEndianSwap(bool enabled);
-    virtual size_t Read(void* data, size_t size);
-    virtual size_t Write(const void* data, size_t size);
-
-    size_t bytesTransferred;
-};
-
-struct NiStream
-{
-    BinaryStream* Output() const
-    {
-        const size_t outputOffset = 0x3a0;
-        const char* storage = reinterpret_cast<const char*>(this);
-        return *reinterpret_cast<BinaryStream* const*>(storage + outputOffset);
-    }
-};
-
-struct NiPSysTurbulenceFieldModifier
-{
-    const float& Frequency() const
-    {
-        const size_t frequencyOffset = 0x50;
-        const char* storage = reinterpret_cast<const char*>(this);
-        return *reinterpret_cast<const float*>(storage + frequencyOffset);
-    }
-
-    void NiPSysTurbulenceFieldModifier_SaveBinary(NiStream* stream);
-};
-
-void NiPSysFieldModifier_SaveBinary(NiPSysTurbulenceFieldModifier* modifier, NiStream* stream);
-
-void NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_SaveBinary(NiStream* stream)
-{
-    NiPSysFieldModifier_SaveBinary(this, stream);
-    BinaryStream* output = stream->Output();
-    output->bytesTransferred += output->Write(&Frequency(), sizeof(float));
-}
-}   // namespace f4m_141c7af30
-
 // @f4 0x141c7afc0
 // NiPSysTurbulenceFieldModifier::CreateObject   nipsysturbulencefieldmodifier.cpp:236
 namespace f4m_141c7afd0 {

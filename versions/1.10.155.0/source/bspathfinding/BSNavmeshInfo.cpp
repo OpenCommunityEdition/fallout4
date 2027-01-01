@@ -4,6 +4,11 @@
 #include "bspathfinding/bspathingdoor.h"
 #include "bspathfinding/bspathingnumericidvisitor.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+BSNavmeshInfo::BSNavmeshInfo() : NavMeshID(0), ApproxLocation(NiPoint3::ZERO), pConnectedDoorsA(0), pAdjacentMeshesA(0),
+                             usConnectedDoorCount(0), usAdjacentMeshCount(0), fPreferredPercent(0.0f), pNavMesh(0), pBounds(0),
+                             usPreferredStartIndex(0), uiFlags(0) {}
 
 bool BSNavmeshInfo::GetNavMesh(BSNavmesh *&aReturnNavMeshPtr) const {
     aReturnNavMeshPtr = pNavMesh;

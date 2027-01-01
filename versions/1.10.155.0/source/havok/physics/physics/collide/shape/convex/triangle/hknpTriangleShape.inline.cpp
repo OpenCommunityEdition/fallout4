@@ -5,6 +5,7 @@ class __declspec(dllexport) hknpTriangleShape;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/relarray/hkrelarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"

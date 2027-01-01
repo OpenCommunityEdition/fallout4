@@ -1,9 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDeepCopier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkOstream;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkRelocationInfo;
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -17,9 +15,7 @@ class __declspec(dllexport) hkRelocationInfo;
 #include "havok/common/serialize/copier/hkdeepcopier.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
-#ifdef BETAVERSION
 #include "havok/common/serialize/serialize/hkrelocationinfo.h"
-#endif
 
 template unsigned __int64 hkPointerMap<void const *, void *, hkContainerHeapAllocator>::StoreCast<void *>(void *);
 template unsigned __int64 hkPointerMap<void const *, void *, hkContainerHeapAllocator>::StoreCast<void const *>(void const *);
@@ -41,7 +37,6 @@ template void * hkPointerMap<void const *, void *, hkContainerHeapAllocator>::ge
 template unsigned int hkPointerMap<void const *, void *, hkContainerHeapAllocator>::insert(void const *, void *);
 template void hkArray<Copy, hkContainerHeapAllocator>::pushBack(Copy const &);
 
-#ifdef BETAVERSION
 template int hkPointerMap<void *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<void *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<void *, int, hkContainerHeapAllocator>::StoreCast<void *>(void *);
@@ -88,4 +83,3 @@ template int hkArrayBase<hkRelocationInfo::Global>::getSize() const;
 template int hkArrayBase<hkRelocationInfo::Local>::getSize() const;
 template int hkPointerMap<void *, int, hkContainerHeapAllocator>::getWithDefault(void *, int) const;
 template unsigned int hkPointerMap<void *, int, hkContainerHeapAllocator>::insert(void *, int);
-#endif

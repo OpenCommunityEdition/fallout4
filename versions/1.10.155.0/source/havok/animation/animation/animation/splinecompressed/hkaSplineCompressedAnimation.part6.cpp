@@ -948,18 +948,6 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
 }
 }   // namespace f4m_141ec4fb0
 
-// @f4 0x141ec5440
-// hkaSplineCompressedAnimation::getSizeInBytes   hkasplinecompressedanimation.cpp:172
-namespace f4m_141ec5450 {
-int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t argument1)
-{
-  return (uint64_t)*(uint32_t *)(argument1 + 0xa0) +
-         (uint64_t)
-         (uint32_t)(*(int *)(argument1 + 0x90) + *(int *)(argument1 + 0x80) + *(int *)(argument1 + 0x60)) * 4
-         + 0xb0;
-}
-}   // namespace f4m_141ec5450
-
 // @f4 0x141ec55e0
 // hkaSplineCompressedAnimation::readKnots   hkasplinecompressedanimation.cpp:616
 namespace f4m_141ec55f0 {

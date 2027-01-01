@@ -8,6 +8,7 @@ class __declspec(dllexport) hkaDefaultAnimationControlMapperData;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
@@ -15,9 +16,16 @@ class __declspec(dllexport) hkaDefaultAnimationControlMapperData;
 #include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/common/base/types/hkbasetypes.h"
-#endif
+#include "havok/source/common/base/types/hkbasetypes.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -35,7 +43,6 @@ template void hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAlloc
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getCapacity() const;
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getSize() const;
 
-#ifdef BETAVERSION
+template struct EmitConversion<hkEnum<hkaAnimationBinding::BlendHint, signed char>, hkaAnimationBinding::BlendHint>;
 template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
 template short * hkArrayBase<short>::begin();
-#endif

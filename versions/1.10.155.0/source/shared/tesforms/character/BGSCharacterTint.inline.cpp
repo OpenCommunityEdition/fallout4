@@ -18,7 +18,9 @@ class __declspec(dllexport) BGSColorForm;
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
@@ -203,6 +205,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSCharacterTint::Entr
 template void BSTScatterTableDefaultKVStorage<BGSCharacterTint::Entry *, unsigned int>::SetValue(unsigned int const &);
 template void BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
 template void BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSCharacterTint::Entry *, 8>::Swap(BGSCharacterTint::Entry **, BGSCharacterTint::Entry **);
 template BSTArrayIterator<BGSCharacterTint::Entry *> BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BGSCharacterTint::Entry *> BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BGSCharacterTint::Template::Entry *> BSTArray<BGSCharacterTint::Template::Entry *, BSTArrayHeapAllocator>::begin();

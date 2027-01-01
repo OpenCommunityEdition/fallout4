@@ -30,6 +30,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_
 namespace Scaleform { namespace Render { struct __declspec(dllexport) Interfaces; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImageContext; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) HAL; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
@@ -43,6 +44,7 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_drawableimage.local.h"
 #include "scaleform/render/render_drawableimage_queue.h"
 #include "scaleform/render/render_filters.h"
+#include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_shapedatafloatmp.h"
@@ -51,9 +53,17 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Ptr<Scaleform::Render::ImageBase> &);
-template Scaleform::Render::Rect<long>::operator Scaleform::Render::Rect<int>() const;
-template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<long>() const;
+template struct EmitConversion<Scaleform::Render::Rect<long>, Scaleform::Render::Rect<int>>;
+template struct EmitConversion<Scaleform::Render::Size<unsigned long>, Scaleform::Render::Size<long>>;
 template bool Scaleform::Render::DICommandQueue::AddCommand<Scaleform::Render::DICommand_ColorTransform>(Scaleform::Render::DICommand_ColorTransform const &);
 template bool Scaleform::Render::DICommandQueue::AddCommand<Scaleform::Render::DICommand_Threshold>(Scaleform::Render::DICommand_Threshold const &);
 template Scaleform::Render::DICommand_ApplyFilter * Scaleform::Construct<Scaleform::Render::DICommand_ApplyFilter>(void *, Scaleform::Render::DICommand_ApplyFilter const &);
@@ -198,9 +208,11 @@ template bool Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator==(Scale
 template bool Scaleform::Ptr<Scaleform::Render::Fence>::operator!=(Scaleform::Render::Fence *) const;
 template bool Scaleform::Ptr<Scaleform::Render::RenderTarget>::operator!=(Scaleform::Render::RenderTarget *) const;
 template Scaleform::Render::TreeRoot *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator Scaleform::Render::DICommandQueue *() const;
-template Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator Scaleform::Render::DrawableImage *() const;
-template Scaleform::Ptr<Scaleform::Render::Fence>::operator Scaleform::Render::Fence *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::DICommandQueue>, Scaleform::Render::DICommandQueue *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::DestroyDrawableImageThreadCommand>, Scaleform::Render::DestroyDrawableImageThreadCommand *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::DrawableImage>, Scaleform::Render::DrawableImage *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Fence>, Scaleform::Render::Fence *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ShapeDataFloatMP>, Scaleform::Render::ShapeDataFloatMP *>;
 template Scaleform::Render::DICommandQueue * Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator->() const;
 template Scaleform::Render::DrawableImage * Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator->() const;
 template Scaleform::Render::Fence * Scaleform::Ptr<Scaleform::Render::Fence>::operator->() const;

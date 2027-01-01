@@ -200,18 +200,6 @@ void hkMatrix4f::get4x4RowMajor(hkFloat32* d) const
 }
 }   // namespace f4m_14197da90
 
-// @f4 0x14197dc30
-// hkMatrix4f::setInverse   hkmatrix4f.cpp:34
-namespace f4m_14197dc40 {
-void hkMatrix4UtilAlgo_setInverse(void*, void*, void*);
-
-void* hkMatrix4f_setInverse(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkMatrix4UtilAlgo_setInverse(apArg2, apArg3, apArg1);
-    return apArg2;
-}
-}   // namespace f4m_14197dc40
-
 // @f4 0x14197dc60
 // hkMatrix4f::transpose   hkmatrix4f.cpp:39
 namespace f4m_14197dc70 {

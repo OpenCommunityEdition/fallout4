@@ -5,6 +5,7 @@ class __declspec(dllexport) NavMeshObstacleManager;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
@@ -24,6 +25,13 @@ class __declspec(dllexport) NavMeshObstacleManager;
 #include "shared/pathfinding/obstacle/navmeshobstacletask.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &);
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingDoor *);
 template unsigned int ArrayPartitionRecursive<ObstacleTaskNavMeshOperation, int (ObstacleTaskNavMeshOperation const &, ObstacleTaskNavMeshOperation const &), BSTArrayHeapAllocator>(BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator> &, int (&)(ObstacleTaskNavMeshOperation const &, ObstacleTaskNavMeshOperation const &), unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<ObstacleTaskNavMeshOperation, int (ObstacleTaskNavMeshOperation const &, ObstacleTaskNavMeshOperation const &), BSTArrayHeapAllocator>(BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator> &, int (&)(ObstacleTaskNavMeshOperation const &, ObstacleTaskNavMeshOperation const &), unsigned int, unsigned int);
@@ -43,6 +51,7 @@ template void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Des
 template void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<ObstacleTaskNavMeshOperation, 24>::Swap(ObstacleTaskNavMeshOperation *, ObstacleTaskNavMeshOperation *);
 
 #ifdef BETAVERSION
 template bool BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> const &) const;

@@ -2595,38 +2595,6 @@ void* SubgraphAndOffsetDBData_scalar_deleting_destructor(Object* apArg1, int apA
 }
 }   // namespace f4m_141617a50
 
-// @f4 0x141618820
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTTuple<float,bool>,BSTDefaultScrapScatterTable<BSFixedString,BSTTuple<float,bool> > > >::GetAt   bsthashmap.h:388
-namespace f4m_141618830 {
-#pragma pack(push,1)
-
-
-struct Obj;
-struct Sub
-{
-    int m_i0;
-    unsigned char m_u4;
-};
-
-struct Obj
-{
-    char pad000[8];
-    Sub m_sub;
-};
-
-extern "C" void BSFixedString_op_assign(void* a1, void* a2);
-
-void BSTHashMapBase_GetAt(void* self, Obj** a2, void* a3, Sub* a4)
-{
-    if (*a2 == NULL)
-        return;
-    BSFixedString_op_assign(a3, *a2);
-    if (&(*a2)->m_sub == a4)
-        return;
-    *a4 = (*a2)->m_sub;
-}
-}   // namespace f4m_141618830
-
 // @f4 0x1416194c0
 // SubgraphAndOffsetDBData::LoadImpl   animationclipdatasingleton.cpp:1373
 namespace f4m_1416194d0 {
@@ -2694,80 +2662,6 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *a1, uint8_t *a2)
     return v1;
 }
 }   // namespace f4m_1416194d0
-
-// @f4 0x141619670
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,LoadedGraphData const *,BSTDefaultScatterTable<BSFixedString,LoadedGraphData const *> > >::QContainsKey   bsthashmap.h:216
-namespace f4m_141619680 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl(void*);
-
-void BSTHashMapBase_QContainsKey(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl(&apArg1->m8);
-}
-}   // namespace f4m_141619680
-
-// @f4 0x141619680
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTTuple<float,bool>,BSTDefaultScrapScatterTable<BSFixedString,BSTTuple<float,bool> > > >::QContainsKey   bsthashmap.h:216
-namespace f4m_141619690 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_2(void*);
-
-void BSTHashMapBase_QContainsKey_2(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_2(&apArg1->m8);
-}
-}   // namespace f4m_141619690
-
-// @f4 0x14161a0f0
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BoundAnimationData *,BSTDefaultScatterTable<BSFixedString,BoundAnimationData *> > >::RemoveAt   bsthashmap.h:228
-namespace f4m_14161a100 {
-// BSTHashMapBase_RemoveAt: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_14161a100
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner_14161a100
-{
-	void*           vtbl;   // 00
-	Table_14161a100 table;  // 08
-
-	void BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value);
-};
-void Owner_14161a100::BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value)
-{
-	Table_14161a100* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
-}
-}   // namespace f4m_14161a100
 
 // @f4 0x142adff00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162

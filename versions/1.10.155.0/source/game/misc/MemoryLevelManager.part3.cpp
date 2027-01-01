@@ -307,35 +307,6 @@ finish:
 }
 }   // namespace f4m_140d54490
 
-// @f4 0x140d54500
-// MemoryLevelManager::EndMemoryFree   memorylevelmanager.cpp:291
-namespace f4m_140d54510 {
-// Two flag bytes that select which globals get refreshed.  src: reasoned name
-struct RefreshFlags {
-    uint8_t refreshFirst;   // +0x00
-    uint8_t refreshSecond;  // +0x01
-};
-
-// The first registration table.  src: reasoned name
-extern "C" char BSGraphics_gRenderer[];
-
-// The second registration table pointer.  src: reasoned name
-extern "C" void* pIOManager;
-
-extern "C" void BSGraphics_Renderer_Unlock(void* table);
-extern "C" void IOManager_Resume(void* table);
-
-// Applies the requested registration refreshes.  src: reasoned name
-void RefreshRegistrations(void* unused, RefreshFlags* flags)
-{
-    if (flags->refreshFirst != 0)
-        BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-
-    if (flags->refreshSecond != 0)
-        IOManager_Resume(pIOManager);
-}
-}   // namespace f4m_140d54510
-
 // @f4 0x140d54540
 // <lambda_4f90e8c4255e9f274f25e3cef4f53f66>::operator()   memorylevelmanager.cpp:323
 namespace f4m_140d54550 {

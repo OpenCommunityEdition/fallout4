@@ -6,94 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1408216d0
-// SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder   simpleanimationgraphmanagerholder.cpp:65
-namespace f4m_1408216e0 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-extern void* DAT_142d05f38[];
-void IAnimationGraphManagerHolder_ctor(Object* apThis);
-
-Object* SimpleAnimationGraphManagerHolder_ctor(Object* apThis)
-{
-	IAnimationGraphManagerHolder_ctor(apThis);
-	apThis->pVtable = DAT_142d05f38;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_1408216e0
-
-// @f4 0x140821710
-// SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder   simpleanimationgraphmanagerholder.cpp:70
-namespace f4m_140821720 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    Object2* m8; // +0x8
-    Object3* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-    int m8; // +0x8
-};
-
-struct Object3
-{
-    virtual void vf0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-
-extern unsigned char DAT_142d05f38[];
-void IAnimationGraphManagerHolder_dtor(void*);
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object*);
-
-void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142d05f38;
-    SimpleAnimationGraphManagerHolder_ClearLoadingTask(apArg1);
-    if (apArg1->m8 != 0)
-    {
-        Object2* value2 = apArg1->m8;
-        apArg1->m8 = 0;
-        long count0 = _InterlockedDecrement((long*)&value2->m8);
-        if (count0 == 0)
-        {
-            value2->vf0(1);
-        }
-    }
-    if (apArg1->m10 != 0)
-    {
-        Object3* value4 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m30) == 0)
-        {
-            value4->vf0(1);
-        }
-    }
-    if (apArg1->m8 != 0)
-    {
-        Object2* value6 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
-        {
-            value6->vf0(1);
-        }
-    }
-    IAnimationGraphManagerHolder_dtor(apArg1);
-}
-}   // namespace f4m_140821720
-
 // @f4 0x140821ab0
 // SimpleAnimationGraphManagerHolder::GetAnimationGraphManagerImpl   simpleanimationgraphmanagerholder.cpp:140
 namespace f4m_140821ac0 {
@@ -381,30 +293,6 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_2(Group141c9e280* self, u
     return self->count;
 }
 }   // namespace f4m_140821f10
-
-// @f4 0x1408221f0
-// SimpleAnimationGraphManagerHolder::`scalar deleting destructor'
-namespace f4m_140822200 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void SimpleAnimationGraphManagerHolder_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* SimpleAnimationGraphManagerHolder_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    SimpleAnimationGraphManagerHolder_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140822200
 
 // @f4 0x140822340
 // SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished   simpleanimationgraphmanagerholder.cpp:53

@@ -15,52 +15,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x141c95c10
-// BSTextureDB::DBTraits::IsReleasable   bstexturedb.cpp:143
-namespace f4m_141c95c20 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-    uint8_t padc[0x2c];
-    Object3* m38; // +0x38
-};
-
-struct Object3
-{
-    uint8_t pad0[0x34];
-    int m34; // +0x34
-};
-
-extern __declspec(thread) unsigned char BSTextureDB_bForceRelease;
-
-bool BSTextureDB_DBTraits_IsReleasable(void* __formal, Object* arpTexture)
-{
-    if (BSTextureDB_bForceRelease == 0 && arpTexture->m0 != 0)
-    {
-        if (arpTexture->m0->m8 == 1)
-        {
-            if (!(arpTexture->m0->m38 != 0 && arpTexture->m0->m38->m34 != 1))
-            {
-                goto L_40;
-            }
-        }
-        return false;
-    }
-    L_40: ;
-    return true;
-}
-}   // namespace f4m_141c95c20
-
 // @f4 0x141c95d00
 // BSTextureDB::NameContext::NameContext   bstexturedb.cpp:26
 namespace f4m_141c95d10 {
@@ -407,17 +361,6 @@ BSResource::ErrorCode BSTextureDB::Request(const char* apNameText, HandleType& a
     return eResult;
 }
 }   // namespace f4m_141c96040
-
-// @f4 0x141c96370
-// BSTextureDB::RequestStreamerPrefetch   bstexturedb.cpp:644
-namespace f4m_141c96380 {
-void BSTextureDB_StreamerRequest(void* b, void* a, bool f, void* d, void* e, bool g);
-
-void BSTextureDB_RequestStreamerPrefetch(void* a, void* b, void* c, void* d, void* e, bool f, bool g)
-{
-    BSTextureDB_StreamerRequest(b, a, f, d, e, g);
-}
-}   // namespace f4m_141c96380
 
 // @f4 0x141c96fa0
 // BSTextureDB::GetDBID   bstexturedb.cpp:884
@@ -1088,43 +1031,6 @@ void BSTextureDB::SetTexture(NiTexture* apTexture)
 }
 }   // namespace f4m_141c97510
 
-// @f4 0x141c977f0
-// BSTextureDB::GetTexture   bstexturedb.cpp:272
-namespace f4m_141c97800 {
-class Counted_141c97800 {
-public:
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long refCount;  // 08
-};
-
-// src: reasoned; releases the held reference (a smart-pointer reset) and returns false. Name unknown.
-bool BSTextureDB_GetTexture(void* unused, Counted_141c97800** pointer)
-{
-    Counted_141c97800* object = *pointer;
-    if (object) {
-        *pointer = 0;
-        if (_InterlockedDecrement(&object->refCount) == 0) {
-            object->DeleteThis();
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141c97800
-
-// @f4 0x141c97830
-// BSTextureDB::PurgeUnusedTextures   bstexturedb.cpp:282
-namespace f4m_141c97840 {
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_FlushReleases(void*, uint32_t);
-
-void BSTextureDB_PurgeUnusedTextures(uint8_t value)
-{
-    BSResource_EntryDB_FlushReleases(DAT_1458d0800, value);
-}
-}   // namespace f4m_141c97840
-
 // @f4 0x141c97850
 // BSTextureDB::CacheClear   bstexturedb.cpp:288
 namespace f4m_141c97860 {
@@ -1144,18 +1050,6 @@ void BSTextureDB_CacheClear(uint8_t flag)
     BSTextureDB_bForceRelease = saved;
 }
 }   // namespace f4m_141c97860
-
-// @f4 0x141c97900
-// BSTextureDB::IsNameCubeMap   bstexturedb.cpp:77
-namespace f4m_141c97910 {
-extern "C" __declspec(dllimport) const char* __cdecl strstr(const char* text, const char* pattern);
-
-// src: a string in the executable ("_e.dd"); true when the name contains it. Name unknown.
-bool BSTextureDB_IsNameCubeMap(const char* name)
-{
-    return strstr(name, "_e.dd") != 0;
-}
-}   // namespace f4m_141c97910
 
 // @f4 0x141c97930
 // BSTextureDB::CreateNullTexture   bstexturedb.cpp:498
@@ -1316,71 +1210,6 @@ BSTextureDB_QueuedHandles* ConstructBSTextureDB_QueuedHandles(BSTextureDB_Queued
     return handles;
 }
 }   // namespace f4m_141c97a50
-
-// @f4 0x141c97ab0
-// BSTextureDB::QueuedHandles::~QueuedHandles   bstexturedb.cpp:370
-namespace f4m_141c97ac0 {
-// The queue's vtables (primary, then the lock base's).  src: RTTI BSTextureDB::QueuedHandles
-extern void* DAT_142e2dfb8[];
-extern void* DAT_142e2e070[];
-
-struct QueueBase;
-struct LockBase;
-struct HandleArray;
-struct ArrayBase;
-void QueuedFile_dtor(QueueBase* base) throw();
-void IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear(HandleArray* array, bool freeMemory) throw();
-void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// src: RTTI QueuedFile
-struct QueueBase {
-    ~QueueBase() { QueuedFile_dtor(this); }
-    void** vtable;
-    char unknown008[0x58];
-};
-
-// src: reasoned name
-struct LockBase {
-    ~LockBase() { IEntryDB_PostFlushNotify_dtor(this); }
-    void** vtable;
-    char unknown008[0x20];
-};
-
-// The count half of an array.  src: BSTArray.h note
-struct ArrayBase {
-    ~ArrayBase() { BSTArrayBase_dtor(this); }
-    uint32_t size;
-    char unknown004[4];
-};
-
-// The inline-storage half.  src: reasoned name
-struct SmallAllocator {
-    char unknown000[0x38];
-};
-
-// A small array of handles.  src: reasoned name
-struct HandleArray {
-    ~HandleArray() { BSTArray_Clear(this, true); }
-    SmallAllocator allocator;
-    ArrayBase base;
-};
-
-// src: RTTI BSTextureDB::QueuedHandles
-struct QueuedHandles : QueueBase, LockBase {
-    __forceinline ~QueuedHandles()
-    {
-        QueueBase::vtable = DAT_142e2dfb8;
-        LockBase::vtable = DAT_142e2e070;
-    }
-    HandleArray handles;
-};
-
-void BSTextureDB_QueuedHandles_dtor(QueuedHandles* self)
-{
-    self->~QueuedHandles();
-}
-}   // namespace f4m_141c97ac0
 
 // @f4 0x141c98160
 // BSTextureDB::QueuedHandles::GetDescription   bstexturedb.cpp:453
@@ -2185,135 +2014,6 @@ ResourceEntry *Cache::Acquire<lambda_e172693833dabca52a34d69e587c0514>(
 } // namespace BSResource
 }   // namespace f4m_141c987d0
 
-// @f4 0x141c98b70
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> > >::CachedForEach<BSTextureDB::`anonymous namespace'::OnShutdownFunctor>   bsresourceentrydb.h:1143
-namespace f4m_141c98b80 {
-struct EntryNode_141c98b80 {
-    uint64_t fields[4];
-};
-
-extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode_141c98b80* apEntry);
-extern "C" void BSResource_EntryQueue_Push(void* apQueue, EntryNode_141c98b80* apEntry);
-
-struct QueueSlot_141c98b80 {
-    EntryNode_141c98b80* pHead;
-    EntryNode_141c98b80** ppTail;
-    uint64_t uiLock;
-
-    void Push(EntryNode_141c98b80* apEntry) {
-        BSResource_EntryQueue_Push(this, apEntry);
-    }
-};
-
-struct BucketQueue_141c98b80 {
-    QueueSlot_141c98b80 Buckets[64];
-    volatile uint32_t uiStep;
-
-    __forceinline void Push(EntryNode_141c98b80* apEntry) {
-        uint32_t s = uiStep + (64U - 1U);
-        Buckets[s & (64U - 1U)].Push(apEntry);
-    }
-};
-
-struct EntryDBMgr_141c98b80 {
-    uint64_t aHeader[17632];
-    BucketQueue_141c98b80 ReleaseQueue;
-
-    void Release(EntryNode_141c98b80* apEntry) {
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) {
-            ReleaseQueue.Push(apEntry);
-        }
-    }
-};
-
-extern "C" EntryDBMgr_141c98b80* DAT_1458d0800;
-
-struct LockCtx_141c98b80 {
-    void* pArg;
-    EntryNode_141c98b80** ppOutEntry;
-};
-
-extern "C" void BSResource_REntryCache_ForEach(void* apLock, LockCtx_141c98b80* apCtx);
-
-struct CacheOwner_141c98b80 {
-    uint64_t aState[16];
-    uint64_t uiLock;
-
-    void CachedForEach(void* apArg);
-};
-
-// src: PC_PDB_2019 0x141c98b80
-void CacheOwner_141c98b80::CachedForEach(void* apArg) {
-    EntryNode_141c98b80* pEntry = 0;
-    LockCtx_141c98b80 ctx;
-    ctx.pArg = apArg;
-    ctx.ppOutEntry = &pEntry;
-    BSResource_REntryCache_ForEach(&uiLock, &ctx);
-    if (pEntry) {
-        DAT_1458d0800->Release(pEntry);
-    }
-}
-}   // namespace f4m_141c98b80
-
-// @f4 0x141c98bf0
-// BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::For   bsresourceentrycache.h:388
-namespace f4m_141c98c00 {
-struct _141c98c00_VolInt {
-    volatile long v;
-    _141c98c00_VolInt() {}
-    explicit _141c98c00_VolInt(long x) : v(x) {}
-};
-
-static __forceinline long _141c98c00_Cas(volatile long* p, volatile long d, volatile long e) {
-    return _InterlockedCompareExchange(p, d, e);
-}
-
-
-struct _141c98c00_Lock;
-
-
-extern "C" {
-    __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl(_141c98c00_Lock* self, void* arg);
-}
-
-
-struct _141c98c00_Lock {
-    _141c98c00_VolInt lock;
-
-    __forceinline void LockRead() {
-        uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = _141c98c00_Cas(&lock.v, cur + 1, cur);
-        while (prev != cur) {
-            if (prev < 0) {
-                if (spins < 10000) {
-                    ++spins;
-                    Sleep(0);
-                } else {
-                    Sleep(1);
-                }
-                cur = lock.v & 0x7FFFFFFF;
-            } else {
-                cur = prev & 0x7FFFFFFF;
-            }
-            prev = _141c98c00_Cas(&lock.v, cur + 1, cur);
-        }
-    }
-
-    // Acquires shared read spin lock, invokes helper, and releases lock.
-    // src: reasoned name
-    void WithReadLock_141c98c00(void* arg);
-};
-
-
-void _141c98c00_Lock::WithReadLock_141c98c00(void* arg) {
-    LockRead();
-    BSResource_REntryCache_ForEachImpl(this, arg);
-    _InterlockedDecrement(&lock.v);
-}
-}   // namespace f4m_141c98c00
-
 // @f4 0x141c98ca0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::For   bsresourceentrycache.h:218
 namespace f4m_141c98cb0 {
@@ -2626,55 +2326,6 @@ uint32_t QueuedResourceList_141c99170::DrainPending_141c99170() {
 }
 }   // namespace f4m_141c99170
 
-// @f4 0x141c99540
-// BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::NativeDesc<BSGraphics::TextureHeader>   bstexturestreamertypes.h:126
-namespace f4m_141c99550 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-// One 0x18-byte slot.
-struct Slot
-{
-    uint64_t data[3];
-};
-
-void BSTextureStreamer_TextureDescHeader_ctor(void* base, uint32_t mode);
-void BSTextureStreamer_ChunkDesc_ctor(Slot* slot);
-void BSFixedString_ctor_2(FixedString* string);
-
-// Four slots and a name on top of the base part.
-struct SlotOwner
-{
-    uint64_t unknown00;
-    uint16_t unknown08[3];
-    uint16_t entrySize;  // 0x0e
-    void* current;       // 0x10
-    Slot slots[4];       // 0x18
-    FixedString name;    // 0x78
-
-    SlotOwner* BSTextureStreamer_NativeDesc_ctor();
-};
-
-// Constructor: builds the base part, the four slots and the name, then sets the entry size.
-SlotOwner* SlotOwner::BSTextureStreamer_NativeDesc_ctor()
-{
-    BSTextureStreamer_TextureDescHeader_ctor(this, 0);
-    current = 0;
-    Slot* slot = slots;
-    for (int i = 3; i >= 0; --i)
-    {
-        BSTextureStreamer_ChunkDesc_ctor(slot);
-        ++slot;
-    }
-    BSFixedString_ctor_2(&name);
-    entrySize = 0x18;
-    return this;
-}
-}   // namespace f4m_141c99550
-
 // @f4 0x141c995d0
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTra   bstlocklessqueue.h:386
 namespace f4m_141c995e0 {
@@ -2761,61 +2412,6 @@ void* ITextureDB::BSTextureDB_NiTextureDBForwarded_scalar_deleting_destructor(un
 	return this;
 }
 }   // namespace f4m_141c9a000
-
-// @f4 0x141c9a040
-// BSTextureDB::QueuedHandles::`scalar deleting destructor'
-namespace f4m_141c9a050 {
-// Vtables (from .rdata)
-extern "C" const unsigned char DAT_142e2dfb8[];
-extern "C" const unsigned char DAT_142e2e070[];
-
-// MemoryManager globals (from .data)
-extern "C" unsigned char DAT_1438cc980[];
-extern "C" unsigned int DAT_1438cce00;
-
-// Callees
-extern "C" void BSTArray_Clear(void* a1, bool a2);
-extern "C" void BSTArrayBase_dtor(void* a1);
-extern "C" void IEntryDB_PostFlushNotify_dtor(void* a1);
-extern "C" void QueuedFile_dtor(void* a1);
-extern "C" void MemoryManager_UpdateInitState(void* a1, void* a2);
-extern "C" void MemoryManager_Deallocate(void* a1, void* a2, bool a3);
-
-// BSTextureDB::QueuedHandles layout (from PDB 1.10.155)
-// vtable at +0x00, second vtable at +0x60, queue at +0x88, BSTArrayBase at +0xC0
-struct QueuedHandles
-{
-    void* vftable;           // +0x00
-    char pad08[0x58];        // +0x08
-    void* secondVftable;     // +0x60
-    char pad68[0x20];        // +0x68
-    char queue[0x38];        // +0x88
-    BSTArrayBase handles;    // +0xC0
-};
-
-// BSTextureDB::QueuedHandles::`scalar deleting destructor'  // src: PDB 1.10.155
-QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_destructor(QueuedHandles* pQueuedHandles, int flags)
-{
-    void* pVftable = (void*)DAT_142e2dfb8;
-    void* pSecondVftable = (void*)DAT_142e2e070;
-    pQueuedHandles->vftable = pVftable;
-    char* pQueue = (char*)pQueuedHandles + 0x88;
-    *(void**)(pQueue - 0x28) = pSecondVftable;
-    BSTArray_Clear(pQueue, true);
-    BSTArrayBase_dtor(pQueue + 0x38);
-    IEntryDB_PostFlushNotify_dtor(pQueue - 0x28);
-    QueuedFile_dtor(pQueuedHandles);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, pQueuedHandles, false);
-    }
-    return pQueuedHandles;
-}
-}   // namespace f4m_141c9a050
 
 // @f4 0x141c9a4e0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acq   bsresourceentrycache.h:254
@@ -2904,32 +2500,6 @@ void BSTextureDB_NiTextureDBForwarded_GetTexture(void* apArg1, void* apArg2, voi
     BSTextureDB_GetTexture_2(apArg2, apArg3, apArg3);
 }
 }   // namespace f4m_141c9b1e0
-
-// @f4 0x141c9b1e0
-// BSTextureDB::GetTextureRefCount   bstexturedb.cpp:131
-namespace f4m_141c9b1f0 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-int BSTextureDB_GetTextureRefCount(const UnknownRecord* record)
-{
-    return record->unk34;
-}
-}   // namespace f4m_141c9b1f0
 
 // @f4 0x141c9b460
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Pol   bsresourceentrycache.h:313

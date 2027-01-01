@@ -74,4 +74,6 @@ template void BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, B
 #ifdef BETAVERSION
 template unsigned int Find<CombatBehaviorThread *, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread const *>, BSTArrayHeapAllocator, CombatBehaviorThread const *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread const *const &, unsigned int, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread const *> const &);
 template unsigned int Find<CombatBehaviorThread *, BSTArrayHeapAllocator, CombatBehaviorThread const *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread const *const &);
+template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorContextBase>();
+template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorContextBase>();
 #endif

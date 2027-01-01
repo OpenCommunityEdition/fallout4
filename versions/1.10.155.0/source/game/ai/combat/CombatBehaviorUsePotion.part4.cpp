@@ -192,39 +192,6 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 }
 }   // namespace f4m_1411d7400
 
-// @f4 0x1411d7510
-// CombatBehaviorContextUsePotion::LoadGame   combatbehaviorusepotion.cpp:101
-namespace f4m_1411d7520 {
-// The object whose +0x20 slot receives the cast form.  src: reasoned name
-struct Owner {
-    char pad00[0x20];
-    void* item;          // +0x20
-};
-
-// RTTI descriptors for the cast.  src: RTTI
-extern "C" char DAT_1436cec70[];   // AlchemyItem
-extern "C" char DAT_1436cb140[];   // TESForm
-
-extern "C" void CombatBehaviorContextMagic_LoadGame(Owner* self);
-extern "C" void BGSLoadGameBuffer_LoadFormID(void* reader, uint32_t* id);
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-extern "C" void* RTDynamicCast(void* object, int32_t offset, void* sourceType, void* targetType, int32_t isReference);
-
-// Reads the form id, resolves it and stores the alchemy item cast.
-// src: RTTI
-void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* reader)
-{
-    CombatBehaviorContextMagic_LoadGame(self);
-
-    uint32_t id = 0;
-    BGSLoadGameBuffer_LoadFormID(reader, &id);
-    void* form = TESForm_GetFormByNumericID(id);
-    void* item = RTDynamicCast(form, 0, DAT_1436cb140, DAT_1436cec70, 0);
-
-    self->item = item;
-}
-}   // namespace f4m_1411d7520
-
 // @f4 0x1411d7580
 // CombatBehaviorUsePotion::Enter   combatbehaviorusepotion.cpp:112
 namespace f4m_1411d7590 {

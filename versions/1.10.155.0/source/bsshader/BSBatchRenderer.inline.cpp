@@ -67,12 +67,15 @@ template BSTArrayIterator<BSBatchRenderer::PassGroup> & BSTArrayIterator<BSBatch
 template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (BSBatchRenderer::PassGroup::*)(BSRenderPass *), &BSBatchRenderer::PassGroup::AddUnsorted>;
+template bool BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::BaseInsert(unsigned int, BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> const &);
 template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Clear(bool);
 template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::GetFirst(unsigned int) const;
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::GetFirst(unsigned int) const;
+template struct Emit<BSGeometry * (BSBatchRenderer::GeometryGroup::*)(), &BSBatchRenderer::GeometryGroup::GetGeom>;
 template struct Emit<BSRenderPass * (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::GetHead>;
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::GetNext(unsigned int) const;
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::GetNext(unsigned int) const;
@@ -84,6 +87,8 @@ template struct Emit<float (BSBatchRenderer::GeometryGroup::*)() const, &BSBatch
 template struct Emit<unsigned int (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::QNextPassGroup>;
 template struct Emit<unsigned int (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::QPassEnum>;
 template void BSSimpleList<unsigned int>::RemoveAll(void (*)(BSSimpleList<unsigned int> *, void *), void *);
+template struct Emit<void (BSBatchRenderer::GeometryGroup::*)(), &BSBatchRenderer::GeometryGroup::RemoveHead>;
+template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Resize(BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> const &);
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(unsigned int), &BSBatchRenderer::PassGroup::SetCommandBufferPasses>;
 template struct Emit<void (BSBatchRenderer::GeometryGroup::*)(float), &BSBatchRenderer::GeometryGroup::SetDepth>;
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(unsigned int), &BSBatchRenderer::PassGroup::SetNextPassGroup>;

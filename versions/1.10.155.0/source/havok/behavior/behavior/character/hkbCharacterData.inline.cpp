@@ -4,13 +4,12 @@ struct __declspec(dllexport) hkbCharacterControllerSetup;
 struct __declspec(dllexport) hkbRigidBodySetup;
 struct __declspec(dllexport) hkbShapeSetup;
 class __declspec(dllexport) hkbCharacterData;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkMatrix4f;
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -82,7 +81,6 @@ template void hkArray<hkbVariableInfo, hkContainerHeapAllocator>::clearAndDeallo
 template int hkArrayBase<hkMatrix4f>::getCapacity() const;
 template int hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::getSize() const;
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkbVariableInfo>(hkbVariableInfo *, int, hkbVariableInfo const &, hkTrait::TraitBool<0>);
 template hkbVariableInfo const * hkAddByteOffsetConst<hkbVariableInfo>(hkbVariableInfo const *, __int64);
 template hkArray<short, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -90,4 +88,3 @@ template hkArrayBase<short>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkFlags<hkbRoleAttribute::RoleFlags, short>::hkFlags(short);
 template void hkArrayBase<hkbVariableInfo>::_pushBack(hkMemoryAllocator &, hkbVariableInfo const &);
 template void hkArray<hkbVariableInfo, hkContainerHeapAllocator>::pushBack(hkbVariableInfo const &);
-#endif

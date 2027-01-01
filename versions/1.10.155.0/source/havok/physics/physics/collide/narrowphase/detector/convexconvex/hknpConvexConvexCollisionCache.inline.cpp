@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConvexConvexCollisionCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMaterial;
+struct __declspec(dllexport) hknpManifoldCollisionCache;
 class __declspec(dllexport) hknpSignedDistanceFieldChildCollisionCache;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpsigneddistancecollisioncache.h"

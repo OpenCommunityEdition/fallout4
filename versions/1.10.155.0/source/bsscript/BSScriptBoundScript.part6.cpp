@@ -225,26 +225,6 @@ void BoundScript_SimpleValue_FromBool(TaggedObject* object, unsigned char flag)
 }
 }   // namespace f4m_1426fd7c0
 
-// @f4 0x1426fdc40
-// BSScript::BoundScript::SimpleValue::AsInt   bsscriptboundscript.cpp:449
-namespace f4m_1426fdc50 {
-struct Variant_1426fdc50 {
-    uint16_t type;   // 00
-    char pad02[6];
-    uint32_t value;  // 08
-};
-
-// The value when the variant holds type 3, otherwise 0.
-void BoundScript_SimpleValue_AsInt(const Variant_1426fdc50* variant, uint32_t* result)
-{
-    if (variant->type == 3) {
-        *result = variant->value;
-        return;
-    }
-    *result = 0;
-}
-}   // namespace f4m_1426fdc50
-
 // @f4 0x1426fdc60
 // BSScript::BoundScript::SimpleValue::AsFloat   bsscriptboundscript.cpp:456
 namespace f4m_1426fdc70 {
@@ -1651,33 +1631,6 @@ void NamedEntry142700c40::BoundScript_PropertySetting_dtor()
     BSFixedString_dtor(&name);
 }
 }   // namespace f4m_142700c40
-
-// @f4 0x142700c50
-// BSScript::`anonymous namespace'::StructElement::~StructElement   bsscriptboundscript.cpp:78
-namespace f4m_142700c60 {
-struct FixedString142700c60 {
-    const char* data;
-};
-// BSFixedString destructor.
-void BSFixedString_dtor(FixedString142700c60* string);
-// Destructor of the member at +8.
-void BoundScript_SimpleValue_DestructValue(void* member);
-
-// A named entry: the name, then its data.
-struct NamedEntry142700c60 {
-    FixedString142700c60 name;  // 00
-    char data[8];               // 08
-
-    void BSScript_StructElement_dtor();
-};
-
-// Destructor: destroy the data, then the name.
-void NamedEntry142700c60::BSScript_StructElement_dtor()
-{
-    BoundScript_SimpleValue_DestructValue(data);
-    BSFixedString_dtor(&name);
-}
-}   // namespace f4m_142700c60
 
 // @f4 0x142700d40
 // BSScript::BoundScript::PropertySetting::operator=

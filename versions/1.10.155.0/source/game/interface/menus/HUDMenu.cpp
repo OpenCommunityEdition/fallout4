@@ -1,17 +1,33 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bsdevices/bsinputenablemanager.h"
+#include "bsdevices/usereventdefines.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
+#include "bsmenu/imenu.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/interface3drenderer.h"
+#include "game/interface/menus/gamemenubase.h"
 #include "game/interface/menus/hudmenu.h"
 #include "game/interface/menus/hudmenu.local.h"
 #include "game/misc/mainstatus.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/tesrace.h"
 
 extern SettingT<INIPrefSettingCollection> iHUDColorR;
 extern SettingT<INIPrefSettingCollection> iHUDColorG;
@@ -30,6 +46,14 @@ namespace MainStatus { void UnregisterForStageEvents(BSTEventSink<StageEvent> *)
 namespace PowerArmorHUDUtils { void InitPAHUDActorValuePointers(); }
 namespace PreloadPowerArmor { namespace { BSTEventSource<Event> &QEventSource(); } }
 namespace ExitPowerArmor { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern NiPointer<PlayerCharacter> pPlayer;
+namespace PowerArmor { TESRace *GetPowerArmorRace(); }
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace HUDMode { const HUDModeType &QMovementDisabled(); }
+namespace SendHUDMessage { void PushHudMode(const HUDModeType &); }
+namespace SendHUDMessage { void PopHudMode(const HUDModeType &); }
+extern SettingT<INIPrefSettingCollection> fHUDOpacity;
+extern SettingT<GameSettingCollection> sPANoPowerExitPrompt;
 
 SettingT<INISettingCollection> sPowerArmorGeometryNif("sPowerArmorGeometryNif:Interface", "Interface/Objects/PADashDials01.nif");
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateX("fUIPowerArmorGeometry_TranslateX:Interface", 0.0f);
@@ -252,8 +276,77 @@ void ResetModEquippedState() {}
 
 }  // namespace PowerArmorHUDUtils
 
+void HUDMenu::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("GetButtonFromUserEvent", 0);
+    MapCodeMethodToASFunction("PlaySound", 1);
+}
+
+bool PowerArmorGeometry::GetPowerArmorShouldBeVisible() const {
+    return pPlayer->GetVisualsRace() == PowerArmor::GetPowerArmorRace() && ValidHUDModes.QCanBeVisible();
+}
+
+void HUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
+    AutoMemContext memContext(MC_UI_SCALEFORM, true, __FILE__, __LINE__);
+    UpdateHUD();
+    IMenu::AdvanceMovie(afTimeDelta, auiTime);
+}
+
+BSEventNotifyControl HUDMenu::ProcessEvent(const UserEventEnabledEvent &arUserEventEnabledEvent,
+                                           BSTEventSource<UserEventEnabledEvent> *apTEventSource) {
+    if (arUserEventEnabledEvent.QSenderID() != UserEvents::SENDER_MENU) {
+        if ((arUserEventEnabledEvent.QUserEventFlag() & 1) == 0 && (arUserEventEnabledEvent.QOldUserEventFlag() & 1) != 0)
+            SendHUDMessage::PushHudMode(HUDMode::QMovementDisabled());
+        else if ((arUserEventEnabledEvent.QUserEventFlag() & 1) != 0)
+            SendHUDMessage::PopHudMode(HUDMode::QMovementDisabled());
+    }
+    return Continue;
+}
+
+void HUDMenu::UpdateHUDOpacity() {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(Get3DRendererName());
+    if (pByName)
+        pByName->MainScreen_SetOpacityAlpha(fHUDOpacity.Float());
+}
+
+void HUDLocationText::UpdateDisplayObject() {
+    if (CanBeVisible()) {
+        auto tickTimersFunc = [](ThrottleMessageData &arData) -> BSContainer::ForEachResult {
+            arData.ThrottleTimer.TickTimerRealTime();
+            return BSContainer::Continue;
+        };
+        ThrottleA.ForEach(tickTimersFunc);
+
+        while (!ThrottleA.QEmpty() && ThrottleA.QFront().ThrottleTimer.QIsActiveAndCountdownComplete())
+            ThrottleA.ClearFront();
+    }
+
+    FlashLocationText::UpdateDisplayObject();
+}
+
+bool HUDLocationText::IsThrottled(const BSFixedString &arLocationText) const {
+    bool isThrottled = MostRecentLocationText == arLocationText;
+    if (!isThrottled) {
+        auto testFunc = [&](const ThrottleMessageData &arThrottleData) -> BSContainer::ForEachResult {
+            isThrottled = arThrottleData.MessageText == arLocationText;
+            return isThrottled ? BSContainer::Stop : BSContainer::Continue;
+        };
+        ThrottleA.ForEach(testFunc);
+    }
+    return isThrottled;
+}
+
 void PowerArmorHUDMenu::UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arHUDModesA) {
     spPowerArmorCompass->UpdateHUDMode(arHUDModesA);
+}
+
+void PowerArmorHUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
+    spPowerArmorCompass->UpdateDisplayObject();
+    IMenu::AdvanceMovie(afTimeDelta, auiTime);
+}
+
+BSEventNotifyControl PowerArmorHUDMenu::ProcessEvent(const HUDModeEvent &arHUDModeEvent, BSTEventSource<HUDModeEvent> *apTEventSource) {
+    spPowerArmorCompass->UpdateHUDMode(*arHUDModeEvent.pCurrentHUDModes);
+    return Continue;
 }
 
 namespace PreloadPowerArmor {
@@ -292,6 +385,11 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace ExitPowerArmor
 
+void PowerArmorGeometry::BackgroundTaskFinishedLoading() {
+    if (spPADashDials)
+        SetAnimationGraphTargets(*spPADashDials, true);
+}
+
 void PowerArmorGeometry::UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA) {
     ValidHUDModes.OnHUDModesChanged(arModesA);
 }
@@ -299,4 +397,38 @@ void PowerArmorGeometry::UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapA
 void PowerArmorGeometry::SetSpotLightIndicator(bool abOn) {
     if (pPADashLightSpot)
         pPADashLightSpot->SetAppCulled(!abOn);
+}
+
+NiPointer<NiNode> &PowerArmorGeometry::GetPipboyPAGeometry() {
+    return spPipboyPAGlass;
+}
+
+BSEventNotifyControl PowerArmorGeometry::ProcessEvent(const PreloadPowerArmor::Event &arEvent,
+                                                      BSTEventSource<PreloadPowerArmor::Event> *apTEventSource) {
+    RequestPowerArmorGeometry();
+    return Continue;
+}
+
+HUDPowerArmorLowBatterWarningText::~HUDPowerArmorLowBatterWarningText() {
+    if (&BSTGlobalEvent::EventSource<PowerArmorLightData>::QInstance())
+        BSTGlobalEvent::EventSource<PowerArmorLightData>::QInstance().UnregisterSink(this);
+}
+
+void HUDPowerArmorLowBatterWarningText::UpdateDisplayObject() {
+    bool bShown2 = bShown;
+    if (bShown2 != IsWidgetDisplayEnabled()) {
+        if (bShown2) {
+            WarningText_mc.SetMemberString("warningText", sPANoPowerExitPrompt.String());
+            EnableWidgetDisplay();
+        } else {
+            DisableWidgetDisplay();
+        }
+    }
+    HUDComponentBase::UpdateDisplayObject();
+}
+
+BSEventNotifyControl HUDPowerArmorLowBatterWarningText::ProcessEvent(const PowerArmorLightData &arPowerArmorLightData,
+                                                                     BSTEventSource<PowerArmorLightData> *apTEventSource) {
+    bShown = arPowerArmorLightData.LightOn;
+    return Continue;
 }

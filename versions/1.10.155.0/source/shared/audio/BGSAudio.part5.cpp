@@ -1948,37 +1948,6 @@ void QuickSort_f(SortList* list, void* context)
 }
 }   // namespace f4m_140831560
 
-// @f4 0x140831690
-// `anonymous namespace'::KeywordStringSearchNode::KeywordStringSearchNode   bgsaudio.cpp:147
-namespace f4m_1408316a0 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-
-void BSTArrayHeapAllocator_ctor();
-void BSTArrayBase_ctor(void*);
-
-Object* KeywordStringSearchNode_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSTArrayHeapAllocator_ctor();
-	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = auiArg1;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_1408316a0
-
 // @f4 0x1408316d0
 // `anonymous namespace'::KeywordStringSearchTree::KeywordStringSearchTree   bgsaudio.cpp:197
 namespace f4m_1408316e0 {

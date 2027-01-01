@@ -68,55 +68,6 @@ extern "C" void nsButtonBarMenu_HideButtons(void* self)
 }
 }   // namespace f4m_140b04d30
 
-// @f4 0x140b04d80
-// ButtonHintData::ReadValues   buttonbarmenu.cpp:274
-namespace f4m_140b04d90 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x51];
-};
-
-struct Object
-{
-	char pad00[0x40];
-	Member40_Object k40;
-	unsigned char u91;
-	unsigned char u92;
-	unsigned char u93;
-	unsigned char u94;
-};
-
-extern char DAT_142d1ad68[];
-extern char DAT_142d1ae18[];
-extern char DAT_142d1ae28[];
-extern char DAT_142d1ae40[];
-extern char DAT_142d1ae50[];
-unsigned __int64 BSGFxObject_GetMemberString(Object*, void*);
-unsigned __int64 BSFixedStringCS_op_shift_left(void*, unsigned __int64);
-unsigned char BSGFxObject_GetMemberBool(Object*, void*);
-
-void ButtonHintData_ReadValues(Object* apThis)
-{
-	unsigned __int64 r0 = BSGFxObject_GetMemberString(apThis, DAT_142d1ad68);
-	unsigned __int64 r1 = BSFixedStringCS_op_shift_left(&apThis->k40, r0);
-	unsigned __int64 v0 = r1;
-	unsigned char r2 = BSGFxObject_GetMemberBool(apThis, DAT_142d1ae18);
-	apThis->u91 = (unsigned char)r2;
-	unsigned __int64 v1 = r2;
-	unsigned char r3 = BSGFxObject_GetMemberBool(apThis, DAT_142d1ae28);
-	apThis->u92 = (unsigned char)r3;
-	unsigned __int64 v2 = r3;
-	unsigned char r4 = BSGFxObject_GetMemberBool(apThis, DAT_142d1ae40);
-	apThis->u93 = (unsigned char)r4;
-	unsigned __int64 v3 = r4;
-	unsigned char r5 = BSGFxObject_GetMemberBool(apThis, DAT_142d1ae50);
-	unsigned __int64 v4 = r5;
-	apThis->u94 = (unsigned char)v4;
-}
-}   // namespace f4m_140b04d90
-
 // @f4 0x140b04e10
 // ButtonHintData::ButtonHintData   buttonbarmenu.cpp:225
 namespace f4m_140b04e20 {
@@ -164,20 +115,6 @@ char* ButtonHintData_ctor(char* arg0)
     return arg0;
 }
 }   // namespace f4m_140b04e20
-
-// @f4 0x140b05380
-// ButtonHintDataWithClone::onAnnounceDataChange   buttonbarmenu.cpp:332
-namespace f4m_140b05390 {
-void ButtonHintData_ReadValues(char*);
-void ButtonHintData_ImportValues(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintDataWithClone_onAnnounceDataChange(char* p0)
-{
-    ButtonHintData_ReadValues(p0);
-    ButtonHintData_ImportValues((p0 + 0x98), p0);
-}
-}   // namespace f4m_140b05390
 
 // @f4 0x140b056c0
 // ButtonHintDataVector::ButtonHintDataVector   buttonbarmenu.cpp:346

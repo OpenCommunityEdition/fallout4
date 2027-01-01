@@ -2,7 +2,10 @@
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementhandleragentstandard.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
+#include "bspathfinding/movementhandleroutputdata.h"
+#include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 namespace {
 
@@ -38,6 +41,14 @@ unsigned char MovementHandlerAgentStandard::QClassAgentSaveType() {
     return 22;
 }
 
+const BSFixedString &MovementHandlerAgentStandard::GetHandlerAgentType() const {
+    return GetAgentType();
+}
+
+const BSFixedString &MovementHandlerAgentStandard::GetTweenerAgentType() const {
+    return GetAgentType();
+}
+
 void MovementHandlerAgentStandard::RegisterWithController(IMovementControllerRegisterInterface &arRegisterInterface) {
     pRegisterInterface = &arRegisterInterface;
 }
@@ -48,3 +59,11 @@ void MovementHandlerAgentStandard::UnregisterWithController() {
 }
 
 void MovementHandlerAgentStandard::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}
+
+void MovementHandlerAgentStandard::Update(const MovementHandlerOutputDataSmallDelta &arMovementHandlerOutputDataSmallDelta,
+                                          MovementTweenerAgentOutputData &arMovementTweenerAgentOutputData) {
+    arMovementTweenerAgentOutputData.DeltaRotation.x = State.TweenedRotationDelta.x;
+    arMovementTweenerAgentOutputData.DeltaRotation.y = State.TweenedRotationDelta.y;
+    arMovementTweenerAgentOutputData.DeltaRotation.z = State.TweenedRotationDelta.z;
+    arMovementTweenerAgentOutputData.DeltaVector = NiPoint3::ZERO;
+}

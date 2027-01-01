@@ -22,6 +22,11 @@ void hkMemorySystem::garbageCollectThread(hkMemoryRouter &arMemoryRouter) {}
 
 void hkMemorySystem::garbageCollectShared() {}
 
+void hkMemorySystem::garbageCollect() {
+    garbageCollectThread(*hkMemoryRouter::getInstancePtr());
+    garbageCollectShared();
+}
+
 hkResult hkMemorySystem::setHeapSoftLimit(int aiValue) {
     return hkResult(HK_FAILURE);
 }

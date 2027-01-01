@@ -539,59 +539,6 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
 }
 }   // namespace f4m_1406c3f40
 
-// @f4 0x1406c3fd0
-// BGSProcedureActivateExecState::SetPathRequest   bgsprocedureactivate.cpp:1599
-namespace f4m_1406c3fe0 {
-struct RefCounted_1406c3fe0 {
-    void** vtable;
-    long refCount;
-};
-
-extern "C" void BGSProcedureActivateExecState_SetPathRequest(uint8_t* self, RefCounted_1406c3fe0** src)
-{
-    RefCounted_1406c3fe0* incoming = *src;
-    RefCounted_1406c3fe0* current = *reinterpret_cast<RefCounted_1406c3fe0**>(self + 0x48);
-    if (incoming == current) {
-        return;
-    }
-    if (incoming != nullptr) {
-        _InterlockedIncrement(&incoming->refCount);
-    }
-    *reinterpret_cast<RefCounted_1406c3fe0**>(self + 0x48) = incoming;
-    if (current != nullptr) {
-        if (_InterlockedDecrement(&current->refCount) == 0) {
-            void (*dtor)(RefCounted_1406c3fe0*, int) = reinterpret_cast<void (*)(RefCounted_1406c3fe0*, int)>(current->vtable[0]);
-            dtor(current, 1);
-        }
-    }
-}
-}   // namespace f4m_1406c3fe0
-
-// @f4 0x1406c4010
-// BGSProcedureActivateExecState::GetPathingRequest   bgsprocedureactivate.cpp:1607
-namespace f4m_1406c4020 {
-class CopiedReferencedObject {
-public:
-  virtual ~CopiedReferencedObject();
-  long referenceCount;
-};
-// src: reasoned — copies an intrusive reference, releasing the previous output
-// value.
-void CopyObjectReference(const void *owner, CopiedReferencedObject **output) {
-  CopiedReferencedObject *value =
-      *reinterpret_cast<CopiedReferencedObject *const *>(
-          static_cast<const uint8_t *>(owner) + 0x48);
-  CopiedReferencedObject *previous = *output;
-  if (value != previous) {
-    if (value)
-      _InterlockedIncrement(&value->referenceCount);
-    *output = value;
-    if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-      delete previous;
-  }
-}
-}   // namespace f4m_1406c4020
-
 // @f4 0x1406c4050
 // BGSProcedureActivateExecState::SaveGame   bgsprocedureactivate.cpp:1457
 namespace f4m_1406c4060 {

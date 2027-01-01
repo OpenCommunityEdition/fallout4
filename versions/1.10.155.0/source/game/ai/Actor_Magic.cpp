@@ -6,6 +6,7 @@
 #include "bscore/memorymanager.h"
 #include "bsshader/bslight.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bsshader/shadowscenenode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actor_magic.local.h"
@@ -15,6 +16,9 @@
 #include "game/magic/actormagiccaster.h"
 #include "game/magic/magiccaster.h"
 #include "game/magic/magictarget.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/actorvalueowner.h"
@@ -31,6 +35,7 @@
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/enchantmentitem.h"
 #include "shared/magic/magicitem.h"
+#include "shared/magic/magicitemtraversalfunctor.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryitem.h"
@@ -89,6 +94,13 @@ unsigned int CastPowerItem::GetCount() const {
     return icnt;
 }
 
+void CastPowerItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    for (const CastPowerItem *pcurrent = this; pcurrent; pcurrent = pcurrent->pNext) {
+        apSaveGameBuffer->SaveFormID(pPower, 0);
+        apSaveGameBuffer->SaveData(&fTimeRemaining, 4, 0);
+    }
+}
+
 MagicCaster *Actor::GetMagicCaster(MagicSystem::CastingSource aeSource) {
     AutoMemContext tempMemContext(MC_GAME_EFFECTS, false, __FILE__, __LINE__);
     ActorMagicCaster *presult;
@@ -136,6 +148,9 @@ bool InterruptCastMagicCasterVisitor::operator()(ActorMagicCaster *apCaster) {
     return true;
 }
 
+CheckCastMagicCasterVisitor::CheckCastMagicCasterVisitor(MagicItem *apSpell, bool abDualCast, MagicSystem::CannotCastReason *apReason) :
+                                                         pSpell(apSpell), bCastOK(false), bDualCast(abDualCast), pReason(apReason) {}
+
 bool CheckCastMagicCasterVisitor::QCastOK() const {
     return bCastOK;
 }
@@ -153,6 +168,8 @@ bool Actor::CheckCast(MagicItem *apSpell, bool abDualCast, MagicSystem::CannotCa
 }
 
 namespace {
+
+CanCastWornEnchantmentVisitor::CanCastWornEnchantmentVisitor(EffectItem *apEffectToEquip) : pToEquip(apEffectToEquip), bCanCast(true) {}
 
 MagicItem *GetEnchantmentFromInventoryItem(const BGSObjectInstance &arItem, const BGSInventoryItem::Stack &arStack) {
     return TESEnchantableForm::GetFormEnchanting(arItem.QObject(), &arStack.QExtra());
@@ -177,11 +194,19 @@ bool Actor::RefreshItemCharge(TESBoundObject *) {
 
 namespace {
 
+CastAliasSpellVisitor::CastAliasSpellVisitor(CastPermanentMagicFunctor &arSpellFunc) : SpellFunc(arSpellFunc) {}
+
+DispelAliasSpellVisitor::DispelAliasSpellVisitor(Actor *apActor) : pActor(apActor) {}
+
+DispelWornItemEnchantsVisitor::DispelWornItemEnchantsVisitor(MagicTarget &arDispeller, bool abNow) : rDispeller(arDispeller), bNow(abNow) {}
+
 PreloadWornItemEnchantsVisitor::PreloadWornItemEnchantsVisitor() {}
 
 UnloadWornItemEnchantsVisitor::UnloadWornItemEnchantsVisitor() {}
 
 }  // namespace
+
+HasSpellVisitor::HasSpellVisitor(SpellItem *apSearch) : pSearch(apSearch), bFound(false) {}
 
 bool HasSpellVisitor::QFound() const {
     return bFound;
@@ -418,10 +443,20 @@ bool Actor::IsRefractive() {
     return QExtra().HasExtra(EXTRA_REFRACTION_PROPERTY);
 }
 
+namespace {
+
+CheckSummonedActorEffect::CheckSummonedActorEffect(Actor *apTarget, bool abDispel) : pFoundEffect(0), pTarget(apTarget),
+                                                   bDispel(abDispel) {}
+
+}  // namespace
+
 void Actor::InvalidateCommandedActorEffect(ActiveEffect *apEffect) {
     if (pCurrentProcess)
         pCurrentProcess->InvalidateCommandedActorEffect(apEffect);
 }
+
+IsCastingMagicCasterVisitor::IsCastingMagicCasterVisitor(MagicItem *apSpell) : pSpell(apSpell), bIgnoreReadyState(false),
+                                                         bFindAllCasters(false), ucCastersCasting(0) {}
 
 void IsCastingMagicCasterVisitor::DefaultInit(MagicItem *apSpell) {
     pSpell = apSpell;
@@ -474,6 +509,32 @@ bool Actor::IsCasting(MagicItem *apSpell) {
     return mask != 0;
 }
 
+void Actor::SetDualCasting(bool abVal) {
+    if (!pCurrentProcess)
+        return;
+    MagicItem *pMagicItem = pSelectedSpell[0];
+    if (!pMagicItem)
+        return;
+    if (pMagicItem->GetNoDualCastModifications())
+        return;
+    pCurrentProcess->SetDualCasting(abVal);
+}
+
+bool Actor::GetIsDualCasting() const {
+    AIProcess *pObject = pCurrentProcess;
+    if (pObject)
+        return pObject->GetIsDualCasting();
+    return false;
+}
+
+namespace {
+
+DispelFirstOnlyFunctor::DispelFirstOnlyFunctor(Actor &arTarget, MagicItem *apSpell) : rTarget(arTarget), pSpell(apSpell) {}
+
+StopStartEquipabilityFunctor::StopStartEquipabilityFunctor(Actor &arTarget, bool abStart) : rTarget(arTarget), bStart(abStart) {}
+
+}  // namespace
+
 bool Actor::HasCastableSpell(MagicSystem::CastingSource aeWhichHand) const {
     MagicItem *pMagicItem = pSelectedSpell[aeWhichHand];
     if (pMagicItem) {
@@ -513,6 +574,16 @@ SpellItem *Actor::GetSelectedSpellPower() const {
         return static_cast<SpellItem *>(f);
     return 0;
 }
+
+FindCasterBySpellFunctor::FindCasterBySpellFunctor(MagicItem *apSpell) : pSpell(apSpell), pCaster(0) {}
+
+bool FindCasterBySpellFunctor::operator()(ActorMagicCaster *apCaster) {
+    if (apCaster && pSpell && apCaster->QCurrentSpell() == pSpell)
+        pCaster = apCaster;
+    return !pCaster;
+}
+
+ReAddCasterLightsVisitor::ReAddCasterLightsVisitor(ShadowSceneNode &arShadowSceneNode) : pShadowSceneNode(&arShadowSceneNode) {}
 
 bool ReAddCasterLightsVisitor::operator()(ActorMagicCaster *apCaster) {
     if (apCaster)

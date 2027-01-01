@@ -13,18 +13,13 @@
 "?Update@BSPSysInheritVelocityModifier@f4m_141c5cbb0@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@BSPSysInheritVelocityModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z"
 },
 "5": {
-"?BSPSysInheritVelocityModifier_LinkObject@f4m_141c5c850@@YAXPEAUObject@1@_K@Z": "?LinkObject@BSPSysInheritVelocityModifier@@UEAAXAEAVNiStream@@@Z",
-"?BSPSysInheritVelocityModifier_SaveBinary@f4m_141c5c8a0@@YA_K_K0@Z": "?SaveBinary@BSPSysInheritVelocityModifier@@UEAAXAEAVNiStream@@@Z",
 "?BSPSysInheritVelocityModifier_ctor@f4m_141c5caa0@@YAPEAUInheritVelocityModifier141c5caa0@1@PEAU21@@Z": "??0BSPSysInheritVelocityModifier@@QEAA@XZ",
 "?BSPSysInheritVelocityModifier_ms_RTTI@f4m_142af2470@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysInheritVelocityModifier@@2VNiRTTI@@B",
 "?BSRandom_Float@f4m_141c5cc70@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
 "?GenerateCRC@BSCRC32@f4m_141c5cd70@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?Initialize@f4m_141c5cc70@@YAXPEAVBSPSysInheritVelocityModifier@1@PEAUInheritVelocityParticleData@1@G@Z": "?Initialize@BSPSysInheritVelocityModifier@@UEAAXPEAVNiPSysData@@GPEAVNiPoint3@@@Z",
-"?NiPSysModifier_LinkObject@f4m_141c5c850@@YA_KXZ": "?LinkObject@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
-"?NiPSysModifier_SaveBinary@f4m_141c5c8a0@@YA_KXZ": "?SaveBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_ms_RTTI@f4m_142af2470@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af2470@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiStream_GetObjectFromLinkID@f4m_141c5c850@@YA_K_K@Z": "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
 "?ProcessClone@BSPSysInheritVelocityModifier@f4m_141c5cd70@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@BSPSysInheritVelocityModifier@@UEAAXAEAVNiCloningProcess@@@Z",
 "?ProcessClone@NiPSysModifier@f4m_141c5cd70@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiPSysModifier@@UEAAXAEAVNiCloningProcess@@@Z",
 "?init_ms_RTTI@f4m_142af2470@@YAXXZ": "`dynamic initializer for 'BSPSysInheritVelocityModifier::ms_RTTI''",

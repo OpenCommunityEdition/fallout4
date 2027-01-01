@@ -42,9 +42,24 @@ void BlendModeBundle::RemoveEntries(unsigned __int64 aiValue, unsigned __int64 a
     Bundle::RemoveEntries(aiValue, aiValue2);
 }
 
+SKI_MaskStart::SKI_MaskStart(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}
+
+SKI_MaskEnd::SKI_MaskEnd(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}
+
 void SKI_MaskEnd::DrawBundleEntry(void *apBuffer, BundleEntry *apBundleEntry, Renderer2DImpl *apRenderer2DImpl) {
     RenderQueueItem kRenderQueueItem(&RQII_Instance, apBuffer);
     apRenderer2DImpl->GetHAL()->Draw(kRenderQueueItem);
 }
+
+SKI_BlendMode::SKI_BlendMode(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}
+
+SKI_Filter::SKI_Filter(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface_RefCountImpl(aeSortKeyType, auiValue) {}
+
+SKI_ViewMatrix3D::SKI_ViewMatrix3D(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}
+
+SKI_ProjectionMatrix3D::SKI_ProjectionMatrix3D(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType,
+                                               auiValue) {}
+
+SKI_UserData::SKI_UserData(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface_RefCountImpl(aeSortKeyType, auiValue) {}
 
 }}  // namespace Scaleform::Render

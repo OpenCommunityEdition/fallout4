@@ -1,13 +1,20 @@
+#include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
+#include "bsmain/setting.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/spellitem.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/objects/tesobjectbook.h"
 #include "shared/tesforms/objects/tesobjectbook.local.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace BooksRead { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern SettingT<GameSettingCollection> sTake;
+extern SettingT<GameSettingCollection> sSteal;
+extern SettingT<GameSettingCollection> sRead;
 
 BaseFormComponent *GetComponentsBOOK(TESForm *apForm, unsigned int auiType) {
     if (auiType == 0x4D494546 && apForm)
@@ -26,6 +33,10 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 }  // namespace BooksRead
+
+void TESObjectBOOK::ClearData() {
+    TESForm::ClearData();
+}
 
 bool OLD_DATA::IsFlagSet(OBJ_BOOK::Flag aeFlag) const {
     return (cFlags & (1 << aeFlag)) != 0;
@@ -47,6 +58,15 @@ BGSPerk *TESObjectBOOK::GetPerkToAdd() const {
     if ((Data.cFlags & 0x10) != 0)
         return reinterpret_cast<BGSPerk *>(Data.uTeaches.pActorValueToAdvance);
     return 0;
+}
+
+bool TESObjectBOOK::GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString) {
+    if ((Data.cFlags & OBJ_BOOK::BOOKFLAG_ADDS_PERK) != 0 && Data.uTeaches.pActorValueToAdvance)
+        arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(),
+            apItemActivated->IsCrimeToActivate() ? sSteal.String() : sTake.String());
+    else
+        arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sRead.String());
+    return true;
 }
 
 namespace {

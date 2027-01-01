@@ -504,28 +504,6 @@ bool hkbHandIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 }   // namespace f4m_141ee22a0
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee2580
-// hkbHandIkModifier::cloneNode   hkbhandikmodifier.cpp:400
-namespace f4m_141ee2590 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbHandIkModifier_ctor(uint64_t, uint64_t);
-
-void hkbHandIkModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x80));
-  if (value1 == 0) {
-    return;
-  }
-  hkbHandIkModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ee2590
-
 // @f4 0x141ee31c0
 // hkbHandIkModifier::doArmIKModelSpace   hkbhandikmodifier.cpp:412
 namespace f4m_141ee31d0 {

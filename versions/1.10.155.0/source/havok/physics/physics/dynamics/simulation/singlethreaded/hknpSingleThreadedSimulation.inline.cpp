@@ -1,15 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSingleThreadedSimulation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpCsAbstractJacGrid;
+class __declspec(dllexport) hknpCsAtomJacRange;
+class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 class __declspec(dllexport) hknpCollideTimers;
 class __declspec(dllexport) hknpDeactivationStepInfo;
 class __declspec(dllexport) hknpSingleThreadedSolverData;
 class __declspec(dllexport) hknpConstraintManager;
 class __declspec(dllexport) hknpWorld;
 namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
-#ifdef BETAVERSION
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/blockstream/allocator/hkthreadlocalblockstreamallocator.h"
@@ -31,7 +32,6 @@ namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -46,13 +46,12 @@ namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -61,10 +60,12 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template void hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter, hknpCsAtomJacRange>(hknpCsAtomJacWriter &, int, hknpCsAtomJacRange const &);
 template void hkBlockStreamBase::LinkedRange::appendPersistentRange<hknpCsAtomJacRange>(hknpCsAtomJacRange *);
 template hknpCsAtomJacRange * hkBlockStream<unsigned char>::Writer::reserve<hknpCsAtomJacRange>();
 template hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::hkFlags();
 template hknpCsAtomJacRange & hkArrayBase<hknpCsAtomJacRange>::operator[](int);
+template hknpCsContactJacRange & hknpGrid<hknpCsContactJacRange>::operator[](int);
 template hknpDeactivationThreadData * hkPadSpu<hknpDeactivationThreadData *>::operator->() const;
 template hkAabb16 const * hkArrayBase<hkAabb16>::begin() const;
 template void hkBlockStream<hknpCollisionCache>::clearAndSteal(hkThreadLocalBlockStreamAllocator *, hkBlockStream<hknpCollisionCache> *);
@@ -73,6 +74,4 @@ template struct Emit<const hkArray<hkAabb16, hkContainerHeapAllocator> & (hknpBo
 template int hkArrayBase<hknpSolverVelocity>::getSize() const;
 template hkBool hkArrayBase<hknpDeactivatedIsland *>::isEmpty() const;
 
-#ifdef BETAVERSION
 template hkBlockStreamBase::Block *const & hkArrayBase<hkBlockStreamBase::Block *>::operator[](int) const;
-#endif

@@ -10,6 +10,7 @@ class __declspec(dllexport) AIWorldLocationContext;
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -34,7 +35,9 @@ class __declspec(dllexport) AIWorldLocationContext;
 template bool CompareArrays<ObjectListItem, ArrayEqualFunctor<ObjectListItem, ObjectListItem>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<ObjectListItem, ObjectListItem> const &);
 template bool CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &);
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructItems<ObjectListItem const &>(unsigned int, unsigned int, ObjectListItem const &);
+template unsigned int FindFirstGreaterEqualSorted<ObjectListItem, ArrayQuickSortFunctor<ObjectListItem>, BSTArrayHeapAllocator, ObjectListItem>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, ObjectListItem const &, ArrayQuickSortFunctor<ObjectListItem> const &);
 template bool TESFile::GetChunkDataStruct<BGSPackageDataObjectList::OBJECT_LIST_RADIUS_DATA>(BGSPackageDataObjectList::OBJECT_LIST_RADIUS_DATA &);
+template unsigned int SortedInsert<ObjectListItem, ArrayQuickSortFunctor<ObjectListItem>, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> &, ObjectListItem const &, ArrayQuickSortFunctor<ObjectListItem> const &);
 template AutoRegisterCreator<BGSPackageDataObjectList, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BSTArray<ObjectListItem, BSTArrayHeapAllocator>::BSTArray();

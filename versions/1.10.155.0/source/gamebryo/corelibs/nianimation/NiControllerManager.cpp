@@ -1,7 +1,11 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -10,6 +14,8 @@
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitset.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 bool NiControllerManager::CrossFade(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName, float fDuration,
                                     int iPriority, bool bStartOver, float fWeight, NiControllerSequence *kTimeSyncSeqName) {
@@ -89,6 +95,13 @@ bool NiControllerManager::TargetIsRequiredType() const {
     return false;
 }
 
+NiObject *NiControllerManager::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiControllerManager *pControllerManager = new NiControllerManager;
+    CopyMembers(pControllerManager, kCloning);
+    return pControllerManager;
+}
+
 namespace CreateNS_NiControllerManager {
 
 NiObject *Create() {
@@ -96,6 +109,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiControllerManager
+
+NiObject *NiControllerManager::CreateObject() {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    return new NiControllerManager;
+}
 
 void NiControllerManager::PostLinkObject(NiStream &kStream) {
     NiObject::PostLinkObject(kStream);

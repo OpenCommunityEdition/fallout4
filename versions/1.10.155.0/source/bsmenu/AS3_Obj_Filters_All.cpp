@@ -2,8 +2,16 @@
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilterquality.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfiltertype.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_convolutionfilter.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfiltermode.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_gradientbevelfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_gradientglowfilter.h"
+#include "scaleform/gfx/as3/obj/filters/as3_obj_filters_shaderfilter.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_filterparams.h"
 #include "scaleform/render/render_filters.h"
@@ -35,6 +43,8 @@ BitmapFilterType::BitmapFilterType(VM &arVM, const ClassInfo &arClassInfo) : fl:
 
 DisplacementMapFilterMode::DisplacementMapFilterMode(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(arVM, arClassInfo) {}
 
+ShaderFilter::ShaderFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
 }}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
@@ -45,7 +55,13 @@ BitmapFilter::BitmapFilter(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters {
 
+ConvolutionFilter::ConvolutionFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
 BitmapFilter::BitmapFilter(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(arVM, arClassInfo) {}
+
+GradientBevelFilter::GradientBevelFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+GradientGlowFilter::GradientGlowFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
 
 }}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters
 
@@ -87,12 +103,32 @@ void BevelFilter::highlightColorGet(unsigned long &arValue) {
     arValue = GetBevelFilterData()->GetParams().Colors[1].Raw & 0xFFFFFF;
 }
 
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
+
+BlurFilter::BlurFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters {
+
 void BevelFilter::highlightColorSet(const Value &arValue, unsigned long aiValue) {
     Render::BevelFilter *pBevelFilterData = GetBevelFilterData();
     unsigned char ucAlpha = pBevelFilterData->GetParams().Colors[1].Channels.Alpha;
     pBevelFilterData->GetParams().Colors[1].Raw = aiValue;
     pBevelFilterData->GetParams().Colors[1].Channels.Alpha = ucAlpha;
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
+
+ColorMatrixFilter::ColorMatrixFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters {
 
 void BevelFilter::knockoutGet(bool &arValue) {
     arValue = (GetBevelFilterData()->GetParams().Mode & Render::BlurFilterParams::Mode_Knockout) ? true : false;
@@ -105,6 +141,18 @@ void BevelFilter::knockoutSet(const Value &arValue, bool abValue) {
 void BevelFilter::qualityGet(long &arValue) {
     arValue = GetBevelFilterData()->GetParams().Passes;
 }
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters {
+
+BlurFilter::BlurFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+ColorMatrixFilter::ColorMatrixFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters {
 
 void BevelFilter::shadowAlphaGet(double &arValue) {
     arValue = static_cast<double>(GetBevelFilterData()->GetParams().Colors[0].Channels.Alpha) / 255.0;
@@ -134,3 +182,43 @@ void BevelFilter::strengthSet(const Value &arValue, double adValue) {
 }
 
 }}}}}  // namespace Scaleform::GFx::AS3::Instances::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
+
+GlowFilter::GlowFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters {
+
+GlowFilter::GlowFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
+
+DropShadowFilter::DropShadowFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters {
+
+DropShadowFilter::DropShadowFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_filters {
+
+DisplacementMapFilter::DisplacementMapFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+BevelFilter::BevelFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_filters
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters {
+
+DisplacementMapFilter::DisplacementMapFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+BevelFilter::BevelFilter(VM &arVM, const ClassInfo &arClassInfo) : BitmapFilter(arVM, arClassInfo) {}
+
+}}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_filters

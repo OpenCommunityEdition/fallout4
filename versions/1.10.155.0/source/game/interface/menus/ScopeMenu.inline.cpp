@@ -28,6 +28,14 @@ class __declspec(dllexport) BSFadeNode;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTSmartPointer<ScopeMenuUtil::FadeCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template NiPointer<ImageSpaceModifierInstance>::NiPointer();
 template Scaleform::Ptr<ScopeMenu>::Ptr(ScopeMenu *);
@@ -37,6 +45,7 @@ template Scaleform::Ptr<ScopeMenu>::~Ptr();
 template BSTSmartPointer<ScopeMenuUtil::FadeCallback, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<ScopeMenuUtil::FadeCallback, ::BSTSmartPointerIntrusiveRefCount>::operator=(ScopeMenuUtil::FadeCallback *);
 template Scaleform::Ptr<ScopeMenu> const & Scaleform::Ptr<ScopeMenu>::operator=(ScopeMenu *);
 template bool BSTSmartPointer<ScopeMenuUtil::FadeCallback, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template struct EmitConversion<Scaleform::Ptr<ScopeMenu>, ScopeMenu *>;
 template ScopeMenuUtil::FadeCallback * BSTSmartPointer<ScopeMenuUtil::FadeCallback, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template ScopeMenu * Scaleform::Ptr<ScopeMenu>::operator->() const;
 template ScopeMenuUtil::FadeCallback * BSTSmartPointerIntrusiveRefCount<ScopeMenuUtil::FadeCallback>::Acquire(ScopeMenuUtil::FadeCallback *);

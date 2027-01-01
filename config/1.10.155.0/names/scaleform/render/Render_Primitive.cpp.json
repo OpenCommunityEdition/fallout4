@@ -202,7 +202,6 @@
 "?Scaleform_HashSetBase_setRawCapacity_2@f4m_142329ad0@@YAXPEAX0_K@Z": "?setRawCapacity@?$HashSetBase@PEAVPrimitiveFill@Render@Scaleform@@UPtrHashFunctor@123@U4123@U?$AllocatorLH@PEAVPrimitiveFill@Render@Scaleform@@$01@3@V?$HashsetCachedEntry@PEAVPrimitiveFill@Render@Scaleform@@UPtrHashFunctor@123@@3@@Scaleform@@AEAAXPEAX_K@Z",
 "?Scaleform_Memory_pGlobalHeap@f4m_14232f110@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?add@HashSetBase_142329ad0@Scaleform@f4m_142329ad0@@QEAAXPEAXAEB_K_K@Z": "??$add@PEAVPrimitiveFill@Render@Scaleform@@@?$HashSetBase@PEAVPrimitiveFill@Render@Scaleform@@UPtrHashFunctor@123@U4123@U?$AllocatorLH@PEAVPrimitiveFill@Render@Scaleform@@$01@3@V?$HashsetCachedEntry@PEAVPrimitiveFill@Render@Scaleform@@UPtrHashFunctor@123@@3@@Scaleform@@AEAAXPEAXAEBQEAVPrimitiveFill@Render@1@_K@Z",
-"?operator_Scaleform_Render_Mesh@f4m_14232b790@@YA_JPEB_J@Z": "??B?$Ptr@VMesh@Render@Scaleform@@@Scaleform@@QEBAPEAVMesh@Render@1@XZ",
 "ComplexMesh_FillRecord_scalar_deleting_destructor": "??_GFillRecord@ComplexMesh@Render@Scaleform@@QEAAPEAXI@Z",
 "DAT_142eeb040": "??_7MeshStagingNode@Render@Scaleform@@6B@",
 "DAT_142eeb0a8": "??_7Interface@RenderQueueItem@Render@Scaleform@@6B@",

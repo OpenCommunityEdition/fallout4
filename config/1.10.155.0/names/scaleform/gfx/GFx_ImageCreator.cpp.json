@@ -4,7 +4,6 @@
 "?DAT_142eb8ff8@f4m_1422fce20@@3PAEA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142ee9150@f4m_1422fce20@@3PAEA": "??_7ImageFileHandlerRegistry@Render@Scaleform@@6B@",
 "?GFx_ImageCreator_CreateImage@f4m_1422fcea0@@YAXPEAUHolder_1422fcea0@1@PEAUSourceData_1422fcea0@1@PEAUTarget_1422fcea0@1@@Z": "?CreateImage@ImageCreator@GFx@Scaleform@@UEAAPEAVImage@Render@3@AEBVImageCreateInfo@23@PEAVImageSource@53@@Z",
-"?GFx_ImageCreator_LoadProtocolImage@f4m_1422fd360@@YAHXZ": "?LoadProtocolImage@ImageCreator@GFx@Scaleform@@UEAAPEAVImage@Render@3@AEBVImageCreateInfo@23@AEBVString@3@@Z",
 "?GFx_ImageCreator_scalar_deleting_destructor@f4m_1422fcdc0@@YAPEAXPEAUObject@1@H@Z": "??_EImageCreator@GFx@Scaleform@@UEAAPEAXI@Z",
 "?GFx_ImageFileHandlerRegistry_scalar_deleting_destructor@Object@f4m_1422fce20@@QEAAPEAXH@Z": "??_EImageFileHandlerRegistry@GFx@Scaleform@@UEAAPEAXI@Z",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422fcdc0@@3PEAUObject2@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",

@@ -10,6 +10,14 @@
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+NiObject *NiPSysAirFieldModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysAirFieldModifier *pPSysAirFieldModifier = new NiPSysAirFieldModifier;
+    NiPSysFieldModifier::CopyMembers(pPSysAirFieldModifier, kCloning);
+    pPSysAirFieldModifier->SetDirection(m_kDirection);
+    return pPSysAirFieldModifier;
+}
+
 void NiPSysAirFieldModifier::CopyMembers(NiPSysAirFieldModifier *pkDest, NiCloningProcess &kCloning) {
     NiPSysFieldModifier::CopyMembers(pkDest, kCloning);
     pkDest->SetDirection(m_kDirection);

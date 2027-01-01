@@ -68,133 +68,6 @@ void IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour_Lo
 }
 }   // namespace f4m_1416ef400
 
-// @f4 0x1416ef480
-// SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:216
-namespace f4m_1416ef490 {
-// The speed-contour base.  src: PC_PDB_2019
-class AnimationSpeedContour
-{
-public:
-    AnimationSpeedContour();
-    virtual void Unknown00();
-    char pad008[0x50];
-};
-
-// The stored speed-sample state.  src: PC_PDB_2019
-class BSSpeedSampleStateData
-{
-public:
-    BSSpeedSampleStateData();
-    char pad000[0x30];
-};
-
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-extern "C" void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// The optimal-direction array.  src: PC_PDB_2019
-struct SpeedArray
-{
-    BSTArrayHeapAllocator m_alloc;   // 0x00
-    BSTArrayBase m_base;             // 0x10
-    char pad014[4];                  // 0x14
-
-    SpeedArray()
-    {
-        BSTArrayHeapAllocator_ctor(&m_alloc);
-        BSTArrayBase_ctor(&m_base);
-    }
-};
-
-// The sampled animation speed contour.  src: PC_PDB_2019
-class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour
-{
-public:
-    BSSpeedSampleStateData StoredSpeedData;   // 0x58
-    SpeedArray OptimalDirectionAndSpeedA;     // 0x88
-    bool DataZeroCentered;                    // 0xa0
-
-    SpeedSampledAnimationSpeedContour();
-};
-
-// src: PC_PDB_2019 0x1416ef490
-SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour()
-{
-    DataZeroCentered = true;
-}
-}   // namespace f4m_1416ef490
-
-// @f4 0x1416ef4e0
-// SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:220
-namespace f4m_1416ef4f0 {
-// The array base and allocator teardown routines.  src: traced callees
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
-extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
-// Tears down the array of arrays at +0x58.  src: traced callee
-extern "C" void BSTArray_dtor(void* array);
-// Runs the base class destructor.  src: traced callee
-extern "C" void AnimationSpeedContour_dtor(void* self);
-
-// The derived contour's vtable.  src: RTTI
-extern "C" uint8_t DAT_142dc14c8[];
-
-// The base part of the contour, destroyed last; it defers to the engine's base
-// destructor.  src: reasoned name
-struct AnimationSpeedContourBase {
-    uint8_t m_pad00[0x58];
-
-    ~AnimationSpeedContourBase() throw()
-    {
-        AnimationSpeedContour_dtor(this);
-    }
-};
-
-// The array of element arrays at +0x58.  src: reasoned name
-struct Array58 {
-    uint8_t m_data[0x14];
-
-    ~Array58() throw()
-    {
-        BSTArray_dtor(this);
-    }
-};
-
-// The flat array at +0x88: the heap allocator followed by the element count.
-// src: reasoned name (layout from the teardown code)
-struct Array88 {
-    BSTArrayHeapAllocator alloc;  // +0x00
-    BSTArrayBase base;            // +0x10
-
-    ~Array88() throw()
-    {
-        if (alloc.data) {
-            alloc.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&alloc);
-    }
-};
-
-// The contour object; the base part is the first member so its address is the
-// object address.  src: reasoned name
-class SpeedSampledAnimationSpeedContour {
-public:
-    ~SpeedSampledAnimationSpeedContour();
-
-    AnimationSpeedContourBase m_base;  // +0x00
-    Array58 m_array58;                 // +0x58
-    uint8_t m_pad6c[0x1c];
-    Array88 m_array88;                 // +0x88
-};
-
-// Installs the derived vtable and releases the members in reverse order.
-// src: reasoned name
-SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
-{
-    *(void**)this = DAT_142dc14c8;
-}
-}   // namespace f4m_1416ef4f0
-
 // @f4 0x1416efc20
 // SpeedSampledAnimationSpeedContour::LoadBinaryImpl   animationspeedinformationconcreteclasses.cpp:353
 namespace f4m_1416efc30 {
@@ -288,54 +161,6 @@ void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream,
 }
 }   // namespace f4m_1416efc30
 
-// @f4 0x1416efd20
-// CollectionAnimationSpeedContour::CollectionAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:404
-namespace f4m_1416efd30 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-template <class T>
-class BSTArray_1416efd30 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00
-{
-public:
-    BSTArray_1416efd30() throw() {}
-};
-
-class AnimationSpeedContour_FUN_1416eb510
-{
-public:
-    AnimationSpeedContour_FUN_1416eb510() throw();
-    virtual void Dummy0();
-
-    char pad08[0x58 - 8];
-};
-
-// src: RTTI (class name)
-class CollectionAnimationSpeedContour : public AnimationSpeedContour_FUN_1416eb510
-{
-public:
-    CollectionAnimationSpeedContour() throw();
-
-    virtual void Dummy0();
-
-    BSTArray_1416efd30<void*> contours;     // 0x58
-    char flag;                      // 0x70
-};
-
-CollectionAnimationSpeedContour::CollectionAnimationSpeedContour() throw()
-    : flag(0)
-{
-}
-}   // namespace f4m_1416efd30
-
 // @f4 0x1416efdf0
 // CollectionAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl   animationspeedinformationconcreteclasses.cpp:454
 namespace f4m_1416efe00 {
@@ -388,45 +213,6 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float time, void* con
     return result;
 }
 }   // namespace f4m_1416efe00
-
-// @f4 0x1416f02d0
-// CollectionAnimationSpeedContour::LoadBinaryImpl   animationspeedinformationconcreteclasses.cpp:532
-namespace f4m_1416f02e0 {
-struct SpeedContourStream_1416f02e0 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual size_t Read(void* data, uint32_t size);
-
-    size_t position;
-};
-
-struct SpeedContourArray_1416f02e0 {
-    BSTArrayHeapAllocator storage;
-    BSTArrayBase elements;
-};
-
-struct CollectionAnimationSpeedContour {
-    char unknown[0x58];
-    SpeedContourArray_1416f02e0 contours;
-    uint8_t option;
-
-    void CollectionAnimationSpeedContour_LoadBinaryImpl(SpeedContourStream_1416f02e0* stream, uint32_t version);
-};
-
-void SaveLoadBinaryHelpers_LoadContourArray(SpeedContourStream_1416f02e0* stream, uint32_t version,
-                   SpeedContourArray_1416f02e0* contours);
-
-void CollectionAnimationSpeedContour::CollectionAnimationSpeedContour_LoadBinaryImpl(SpeedContourStream_1416f02e0* stream, uint32_t version)
-{
-    SaveLoadBinaryHelpers_LoadContourArray(stream, version, &contours);
-    if (version >= 2) {
-        stream->position += stream->Read(&option, sizeof(option));
-    }
-}
-}   // namespace f4m_1416f02e0
 
 // @f4 0x1416f1470
 // FindFirstGreaterEqualSorted<BSSpeedSampleStateData::DirectionSampleData,<lambda_0c7bcf7f909f67bbebedcefc82dc89ad>,BSTArrayHeapAllocator,float>   bstarrayalg.inl:210
@@ -594,30 +380,6 @@ unsigned int FindFirstGreaterEqualSorted_2(const BSTArray<NiPoint2, BSTArrayHeap
     return (unsigned int)iLow;
 }
 }   // namespace f4m_1416f15b0
-
-// @f4 0x1416f2490
-// SpeedSampledAnimationSpeedContour::`scalar deleting destructor'
-namespace f4m_1416f24a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void SpeedSampledAnimationSpeedContour_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* SpeedSampledAnimationSpeedContour_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    SpeedSampledAnimationSpeedContour_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1416f24a0
 
 // @f4 0x1416f27f0
 // BSTDerivedCreator<CollectionAnimationSpeedContour,AnimationSpeedContour>::Create   bstcreatefactory.h:110

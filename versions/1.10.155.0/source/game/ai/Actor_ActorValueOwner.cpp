@@ -151,6 +151,11 @@ void Actor::BlockFlyingModifiedCallback(Actor *apActor, const ActorValueInfo &, 
         apActor->SetFlightBlocked(false);
 }
 
+void Actor::TelekinesisModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOriginalValue, float afDelta, Actor *) {
+    if (apActor && apActor->QIsPlayer())
+        pPlayer->SetTelekinesis(afOriginalValue + afDelta);
+}
+
 void Actor::ClearCachedActorValues(bool abResetBaseValues) {
     AIProcess *pAIProcess = pCurrentProcess;
     if (pAIProcess)

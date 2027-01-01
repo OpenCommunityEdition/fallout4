@@ -6,54 +6,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141f807a0
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f807b0 {
-extern "C" {
-    extern __m128 hkMath_hkSse_floatThree; 
-    extern __m128 hkMath_hkSse_floatHalf; 
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-__m128 hkMath_quadReciprocalSquareRoot(__m128 input)
-{
-    __m128 three = hkMath_hkSse_floatThree;
-    __m128 half = hkMath_hkSse_floatHalf;
-
-    __m128 rsqrt_val = _mm_rsqrt_ps(input);
-    
-    
-    __m128 inv_input = _mm_mul_ps(input, rsqrt_val);
-    inv_input = _mm_mul_ps(inv_input, rsqrt_val);
-
-    
-    __m128 diff = _mm_sub_ps(three, inv_input);
-
-    
-    __m128 scale = _mm_mul_ps(half, rsqrt_val);
-    __m128 result = _mm_mul_ps(diff, scale);
-
-    return result;
-}
-}   // namespace f4m_141f807b0
-
 // @f4 0x141f807d0
 // hclCapsuleShape::hclCapsuleShape   hclcapsuleshape.cpp:19
 namespace f4m_141f807e0 {

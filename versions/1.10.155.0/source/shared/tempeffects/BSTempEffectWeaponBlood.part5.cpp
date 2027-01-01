@@ -7,52 +7,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x140738e30
-// BSTempEffectWeaponBlood::BSTempEffectWeaponBlood   bstempeffectweaponblood.cpp:108
-namespace f4m_140738e40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    void* m30; // +0x30
-    int m38; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-
-extern unsigned char DAT_142cfde18[];
-extern void* DAT_1458cee98;
-void BSTempEffect_ctor(void*, int, float);
-void ProcessLists_AddTempEffect(void*, void*);
-void BSShaderUtil_EnableBloodDecalGeometry(void*, unsigned char);
-void BSShaderUtil_SetWeaponBloodAmount(void*, float);
-
-void* BSTempEffectWeaponBlood_ctor(Object* apArg1, float apArg2, Object2* apArg3)
-{
-    BSTempEffect_ctor(apArg1, 0, apArg2);
-    apArg1->m0 = DAT_142cfde18;
-    (&apArg1->m30)[0] = apArg3;
-    if (apArg3 != 0)
-    {
-        _InterlockedIncrement((long*)&apArg3->m8);
-    }
-    void* value = apArg1->m30;
-    apArg1->m38 = 0;
-    BSShaderUtil_EnableBloodDecalGeometry(value, 1);
-    BSShaderUtil_SetWeaponBloodAmount(apArg1->m30, 0.0f);
-    ProcessLists_AddTempEffect(DAT_1458cee98, apArg1);
-    return apArg1;
-}
-}   // namespace f4m_140738e40
-
 // @f4 0x1407390c0
 // BSTempEffectWeaponBlood::ClearEffectForWeapon   bstempeffectweaponblood.cpp:63
 namespace f4m_1407390d0 {
@@ -346,57 +300,6 @@ void BSTempEffectWeaponBlood::ClearAllEffects()
 }
 }   // namespace f4m_1407391d0
 
-// @f4 0x140739390
-// BSTempEffectWeaponBlood::~BSTempEffectWeaponBlood   bstempeffectweaponblood.cpp:122
-namespace f4m_1407393a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern unsigned char DAT_142cfde18[];
-void BSTempEffect_dtor(void*);
-void BSShaderUtil_EnableBloodDecalGeometry(void*, int);
-
-void BSTempEffectWeaponBlood_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142cfde18;
-    BSShaderUtil_EnableBloodDecalGeometry(apArg1->m30, 0);
-    if (apArg1->m30 != 0)
-    {
-        Object2* value2 = apArg1->m30;
-        apArg1->m30 = 0;
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
-        {
-            value2->vf1();
-        }
-    }
-    if (apArg1->m30 != 0)
-    {
-        Object2* value4 = apArg1->m30;
-        long count1 = _InterlockedDecrement((long*)&apArg1->m30->m8);
-        if (count1 == 0)
-        {
-            value4->vf1();
-        }
-    }
-    BSTempEffect_dtor(apArg1);
-}
-}   // namespace f4m_1407393a0
-
 // @f4 0x140739510
 // RemoveEffectAt   bstempeffectweaponblood.cpp:82
 namespace f4m_140739520 {
@@ -409,30 +312,6 @@ int RemoveEffectAt_f()
     return 1;
 }
 }   // namespace f4m_140739520
-
-// @f4 0x140739fb0
-// BSTempEffectWeaponBlood::`scalar deleting destructor'
-namespace f4m_140739fc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSTempEffectWeaponBlood_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSTempEffectWeaponBlood_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTempEffectWeaponBlood_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140739fc0
 
 // @f4 0x142a642b0
 // `dynamic initializer for 'BSTempEffectWeaponBlood::EffectMap''   bstempeffectweaponblood.cpp:30

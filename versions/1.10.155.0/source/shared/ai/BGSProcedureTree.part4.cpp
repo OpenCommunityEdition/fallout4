@@ -116,54 +116,6 @@ L5810Object* LoadProcedureTreeItem_f(L5810Loader* loader)
 }
 }   // namespace f4m_140705810
 
-// @f4 0x140705980
-// BGSProcedureTreeConditionalItem::CreateExecState   bgsproceduretree.cpp:156
-namespace f4m_140705990 {
-extern "C" void* BSTSingletonImplicit_QInstance_2();
-extern "C" void* BSTFactoryManager_GetFactory(void* self, void* arg);
-
-extern "C" void BGSProcedureTreeConditionalItem_CreateExecState(void* self)
-{
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef void* (__fastcall *Fn30)(void*);
-    void* r = reinterpret_cast<Fn30>(vtable[6])(self);
-    void* a = BSTSingletonImplicit_QInstance_2();
-    void* obj = BSTFactoryManager_GetFactory(a, r);
-    if (obj != nullptr) {
-        void** vt = *reinterpret_cast<void***>(obj);
-        typedef void (__fastcall *Fn8)(void*);
-        reinterpret_cast<Fn8>(vt[1])(obj);
-    }
-}
-}   // namespace f4m_140705990
-
-// @f4 0x1407059c0
-// BGSProcedureTreeConditionalItem::ValidateExecState   bgsproceduretree.cpp:161
-namespace f4m_1407059d0 {
-struct Value
-{
-    uint64_t unknown000;
-};
-
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Value* unknown028();
-    virtual Value* unknown030();
-};
-
-bool BGSProcedureTreeConditionalItem_ValidateExecState(Object* object, Object* other)
-{
-    Value* otherValue = other->unknown028();
-    Value* objectValue = object->unknown030();
-    return objectValue->unknown000 == otherValue->unknown000;
-}
-}   // namespace f4m_1407059d0
-
 // @f4 0x140705a90
 // BGSProcedureTreeProcedure::Copy   bgsproceduretree.cpp:177
 namespace f4m_140705aa0 {
@@ -755,90 +707,6 @@ void BGSProcedureTreeBranch::Load(TESFile* apFile)
 }
 }   // namespace f4m_140706260
 
-// @f4 0x140706360
-// BGSProcedureTreeBranch::InitItem   bgsproceduretree.cpp:488
-namespace f4m_140706370 {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-void TESCondition_InitItem(uint64_t);
-
-void BGSProcedureTreeBranch_InitItem(int64_t argument1,uint64_t argument2)
-
-
-
-{
-
-  int64_t *value1;
-
-  int64_t value2;
-
-  uint64_t value3;
-
-  
-
-  TESCondition_InitItem((uint64_t)(argument1 + 8));
-
-  if (*(uint32_t *)(argument1 + 0x20) != 0) {
-
-    value3 = (uint64_t)*(uint32_t *)(argument1 + 0x20);
-
-    value2 = 0;
-
-    do {
-
-      value1 = *(int64_t **)(value2 + *(int64_t *)(argument1 + 0x10));
-
-      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value1), (uint64_t)(argument2));
-
-      value2 = value2 + 8;
-
-      value3 = value3 - 1;
-
-    } while (value3 != 0);
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_140706370
-
-// @f4 0x1407063d0
-// BGSProcedureTreeBranch::SetParameterListToPointerMode   bgsproceduretree.cpp:498
-namespace f4m_1407063e0 {
-struct Entry
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028(void* value, uint8_t flag) = 0;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x10];
-    Entry** entries;
-    uint8_t unknown018[0x8];
-    uint32_t count;
-};
-
-void BGSProcedureTreeBranch_SetParameterListToPointerMode(Object* object, void* value, uint8_t flag)
-{
-    uint32_t count = object->count;
-    if (count == 0)
-        return;
-    uint64_t index = 0;
-    uint64_t remaining = count;
-    do
-    {
-        Entry* entry = object->entries[index];
-        entry->unknown028(value, flag);
-        ++index;
-    } while (--remaining != 0);
-}
-}   // namespace f4m_1407063e0
-
 // @f4 0x140706440
 // BGSProcedureTreeBranch::GetCanSucceed   bgsproceduretree.cpp:536
 namespace f4m_140706450 {
@@ -975,63 +843,6 @@ bool BGSProcedureTreeBranch_1407064b0::BGSProcedureTreeBranch_ValidateExecState(
 }
 }   // namespace f4m_1407064b0
 
-// @f4 0x140706550
-// BGSProcedureTreeBranch::ReceiveVisitor   bgsproceduretree.cpp:549
-namespace f4m_140706560 {
-struct BehaviorGroup;
-struct BehaviorVisitor;
-struct BehaviorNode;
-
-struct BehaviorNodeDispatch
-{
-    std::aligned_storage<0x68, 8>::type nodeMethods;
-    void (*visit)(BehaviorNode* node, BehaviorVisitor* visitor);
-};
-
-struct BehaviorNode
-{
-    const BehaviorNodeDispatch* dispatch;
-};
-
-struct BehaviorVisitorDispatch
-{
-    void (*enterGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
-    void (*leaveGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
-    void (*visitNode)(BehaviorVisitor* visitor, BehaviorNode* node);
-    bool (*shouldStop)(BehaviorVisitor* visitor);
-};
-
-struct BehaviorVisitor
-{
-    const BehaviorVisitorDispatch* dispatch;
-};
-
-struct BehaviorGroup : BehaviorNode
-{
-    void* groupState;
-    BehaviorNode** children;
-    size_t capacity;
-    uint32_t childCount;
-
-    void BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor);
-};
-
-void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor)
-{
-    visitor->dispatch->enterGroup(visitor, this);
-    const uint32_t count = childCount;
-    for (uint32_t index = 0; index < count; ++index)
-    {
-        if (visitor->dispatch->shouldStop(visitor))
-            break;
-
-        BehaviorNode* child = children[index];
-        child->dispatch->visit(child, visitor);
-    }
-    visitor->dispatch->leaveGroup(visitor, this);
-}
-}   // namespace f4m_140706560
-
 // @f4 0x1407065f0
 // BGSProcedureTreeOneChildExecState::SetChildState   bgsproceduretree.cpp:635
 namespace f4m_140706600 {
@@ -1101,49 +912,6 @@ void Owner_140706600::BGSProcedureTreeOneChildExecState_SetChildState(Listener_1
     listener = newListener;
 }
 }   // namespace f4m_140706600
-
-// @f4 0x140706690
-// BGSProcedureTreeOneChildExecState::SaveGame   bgsproceduretree.cpp:653
-namespace f4m_1407066a0 {
-uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
-class DispatchInterface1407066a0_24 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t BSFixedString_QString(uint64_t);
-class DispatchInterface1407066a0_59 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
-};
-
-extern unsigned char DAT_142c4bb83[];
-
-uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface1407066a0_24*>(value1)->Invoke();
-        const uint64_t callResult2 = BSFixedString_QString(callResult1);
-        BGSSaveGameBuffer_SaveString(arg2, callResult2, 0);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-        return reinterpret_cast<DispatchInterface1407066a0_59*>(value6)->Invoke(arg2, arg3);
-    }
-    return BGSSaveGameBuffer_SaveString(arg2, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-}
-}   // namespace f4m_1407066a0
 
 // @f4 0x140706830
 // BGSProcedureTreeSequence::Process   bgsproceduretree.cpp:695
@@ -2486,34 +2254,6 @@ void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneous
     }
 }
 }   // namespace f4m_140707780
-
-// @f4 0x140707860
-// BGSProcedureTreeSimultaneousExecState::LoadGame   bgsproceduretree.cpp:1341
-namespace f4m_140707870 {
-struct Entry_140707870 {
-    uint8_t unk00[0x10];
-};
-
-struct Owner_140707870 {
-    uint8_t unk00[8];
-    Entry_140707870* entries;
-};
-
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
-void BSTArray_SetSize(Entry_140707870** array, uint32_t count);
-void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(Entry_140707870* entry, void* stream, void* context);
-
-void BGSProcedureTreeSimultaneousExecState_LoadGame(Owner_140707870* owner, void* stream, void* context)
-{
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    BSTArray_SetSize(&owner->entries, count);
-    for (uint32_t i = 0; i < count; i++)
-    {
-        Entry_140707870* entry = &owner->entries[i];
-        BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(entry, stream, context);
-    }
-}
-}   // namespace f4m_140707870
 
 // @f4 0x1407078e0
 // BGSProcedureTreeSimultaneousExecState::InitLoadGame   bgsproceduretree.cpp:1350

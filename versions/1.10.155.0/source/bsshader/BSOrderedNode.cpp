@@ -1,11 +1,14 @@
 #include "bsmain/bsninode.h"
 #include "bsshader/bsorderednode.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSOrderedNode::~BSOrderedNode() {}
 
@@ -35,6 +38,19 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSOrderedNode
 
+void BSOrderedNode::LoadBinary(NiStream &kStream) {
+    NiNode::LoadBinary(kStream);
+    StaticBound.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, bHasStaticBound);
+    SetFixedBound(bHasStaticBound && 0.0f != StaticBound.m_fRadius);
+}
+
 void BSOrderedNode::LinkObject(NiStream &kStream) {
     NiNode::LinkObject(kStream);
+}
+
+void BSOrderedNode::SaveBinary(NiStream &kStream) {
+    NiNode::SaveBinary(kStream);
+    StaticBound.SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, bHasStaticBound);
 }

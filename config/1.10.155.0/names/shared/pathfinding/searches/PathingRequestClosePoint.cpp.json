@@ -59,7 +59,6 @@
 "?PathingRequestClosePoint_GetClassType@f4m_14078e840@@YAHXZ": "?GetClassType@PathingRequestClosePoint@@SAIXZ",
 "?PathingRequestClosePoint_GetType@f4m_14078e800@@YAHXZ": "?GetType@PathingRequestClosePoint@@UEBAIXZ",
 "?PathingRequestClosePoint_Read@f4m_14078e920@@YAXPEAUObject@1@PEAVArg1@1@@Z": "?Read@PathingRequestClosePoint@@UEAAXAEAVBSPathingStreamRead@@@Z",
-"?PathingRequestClosePoint_ValidateGoal@FUN_14078e7e0_Owner@f4m_14078e7e0@@QEAA_NXZ": "?ValidateGoal@PathingRequestClosePoint@@QEAA_NAEBVBSPathingLocation@@0@Z",
 "?PathingRequestClosePoint_Write@f4m_14078e880@@YA_K_K0@Z": "?Write@PathingRequestClosePoint@@UEBAXAEAVBSPathingStreamWrite@@@Z",
 "?PathingRequest_Read@f4m_14078e920@@YAXXZ": "?Read@PathingRequest@@UEAAXAEAVBSPathingStreamRead@@@Z",
 "?PathingRequest_Write@f4m_14078e880@@YA_KXZ": "?Write@PathingRequest@@UEBAXAEAVBSPathingStreamWrite@@@Z",

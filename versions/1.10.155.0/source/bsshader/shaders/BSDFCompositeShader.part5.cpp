@@ -3,38 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x142876360
-// BSDFCompositeShader::~BSDFCompositeShader   bsdfcompositeshader.cpp:125
-namespace f4m_142876370 {
-uint64_t BSShader_dtor(uint64_t);
-class DispatchInterface142876370_3e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_143098da8[];
-extern unsigned char DAT_143098e18[];
-extern uint64_t BSDFCompositeShader_pInstance;
-
-uint64_t BSDFCompositeShader_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_143098da8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(DAT_143098e18);
-    BSDFCompositeShader_pInstance = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x120);
-    if (value4 == 0) {
-        return BSShader_dtor(arg1);
-    }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue5 != 0) {
-        return BSShader_dtor(arg1);
-    }
-    reinterpret_cast<DispatchInterface142876370_3e*>(value4)->Invoke();
-    return BSShader_dtor(arg1);
-}
-}   // namespace f4m_142876370
-
 // @f4 0x1428763c0
 // BSDFCompositeShader::RestoreTechnique   bsdfcompositeshader.cpp:394
 namespace f4m_1428763d0 {
@@ -1040,61 +1008,3 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
         strcat_s(apBuffer, auiBufferSize, "ApplyAO");
 }
 }   // namespace f4m_1428781c0
-
-// @f4 0x1428783e0
-// BSDFCompositeShader::`scalar deleting destructor'
-namespace f4m_1428783f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    uint8_t pad18[0x108];
-    Object2* m120; // +0x120
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_143098da8[];
-extern unsigned char DAT_143098e18[];
-extern unsigned char DAT_1438cc980[];
-extern void* BSDFCompositeShader_pInstance;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSShader_dtor(void*);
-
-void* BSDFCompositeShader_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_143098da8;
-    apArg1->m10 = DAT_143098e18;
-    BSDFCompositeShader_pInstance = 0;
-    if (apArg1->m120 != 0)
-    {
-        Object2* value = apArg1->m120;
-        if (_InterlockedDecrement((long*)&apArg1->m120->m8) == 0)
-        {
-            value->vf1(apArg2);
-        }
-    }
-    BSShader_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428783f0

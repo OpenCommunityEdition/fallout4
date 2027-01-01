@@ -3,58 +3,6 @@
 #include <string.h>
 #include <d3d11.h>
 
-// @f4 0x14233b3f0
-// Scaleform::Render::D3D1x::ShaderConstantRange::Finish   d3d1x_shader.cpp:208
-namespace f4m_14233b400 {
-class Manager
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038(int zero, int one, void** entry);
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078(void* entry, int zero);
-    virtual void unknown080(int zero, int one, void** entry);
-};
-
-struct Inner
-{
-    uint8_t unknown000[0x38690];
-    Manager* unknown38690;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x18];
-    void* unknown018;
-    Inner* unknown020;
-};
-
-void D3D1x_ShaderConstantRange_Finish(Object* object, bool release)
-{
-    void* entry = object->unknown018;
-    if (entry != NULL)
-    {
-        object->unknown020->unknown38690->unknown078(entry, 0);
-        if (release)
-            object->unknown020->unknown38690->unknown080(0, 1, &object->unknown018);
-        else
-            object->unknown020->unknown38690->unknown038(0, 1, &object->unknown018);
-    }
-}
-}   // namespace f4m_14233b400
-
 // @f4 0x14233b470
 // Scaleform::Render::D3D1x::ShaderInterface::Finish   d3d1x_shader.cpp:226
 namespace f4m_14233b480 {
@@ -353,24 +301,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14233b8f0
-
-// @f4 0x14233b960
-// Scaleform::Render::D3D1x::ShaderManager::HasInstancingSupport   d3d1x_shader.cpp:299
-namespace f4m_14233b970 {
-// Reasoned: whether the stage counter at 0x37168 has reached 2.
-struct FUN_14233b970_Object
-{
-    bool D3D1x_ShaderManager_HasInstancingSupport() const;
-
-    uint8_t unk00000[0x37168];
-    int32_t stage; // 0x37168
-};
-
-bool FUN_14233b970_Object::D3D1x_ShaderManager_HasInstancingSupport() const
-{
-    return stage >= 2;
-}
-}   // namespace f4m_14233b970
 
 // @f4 0x14233b970
 // Scaleform::Render::D3D1x::FragShader::Init   d3d1x_shader.cpp:71

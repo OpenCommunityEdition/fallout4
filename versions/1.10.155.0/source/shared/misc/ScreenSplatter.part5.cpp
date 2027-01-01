@@ -9,54 +9,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x1401e4aa0
-// BSSplatterExtraData::InitSDM   screensplatter.cpp:47
-namespace f4m_1401e4ab0 {
-// The engine's fixed string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const char* pString);
-    ~BSFixedString();
-    void* m_pData;   // +0x00
-};
-
-// The global fixed string.  src: data in the executable
-extern "C" BSFixedString BSSplatterExtraData_sTag;
-
-// The new string contents.  src: data in the executable
-extern "C" char DAT_142c60f48[];
-
-// Swaps the two fixed strings.  src: traced callee
-extern "C" void BSFixedString_op_assign(BSFixedString* pFirst, BSFixedString* pSecond);
-
-// Replaces the global fixed string with a new one.  src: reasoned name
-//
-// Taking the address of the temporary uses the constructor's return value
-// (`mov rdx,rax`), which is what the game does.
-void BSSplatterExtraData_InitSDM()
-{
-    BSFixedString_op_assign(&BSSplatterExtraData_sTag, &BSFixedString(DAT_142c60f48));
-}
-}   // namespace f4m_1401e4ab0
-
-// @f4 0x1401e4ed0
-// ScreenSplatter::Clear   screensplatter.cpp:302
-namespace f4m_1401e4ee0 {
-extern int ScreenSplatter_uiCount;
-extern unsigned char ScreenSplatter_bEnabled;
-extern void* ScreenSplatter_spRoot;
-void NiNode_DetachAllChildren(void*);
-
-void ScreenSplatter_Clear()
-{
-    if (ScreenSplatter_bEnabled != 0)
-    {
-        NiNode_DetachAllChildren(ScreenSplatter_spRoot);
-        ScreenSplatter_uiCount = 0;
-    }
-}
-}   // namespace f4m_1401e4ee0
-
 // @f4 0x1401e51b0
 // ScreenSplatter::Shutdown   screensplatter.cpp:280
 namespace f4m_1401e51c0 {

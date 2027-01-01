@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkaSkinningUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkxMeshSection;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -12,19 +9,12 @@ class __declspec(dllexport) hkxMeshSection;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/common/geometryutilities/mesh/indexedtransformset/hkindexedtransformset.h"
 #include "havok/common/scenedata/mesh/hkxmeshsection.h"
 #include "havok/source/animation/animation/deform/skinning/hkameshbinding.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/scenedata/material/hkxmaterial.h"
-#include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
-#include "havok/source/common/scenedata/mesh/hkxvertexanimation.h"
-#include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>(hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<short, hkContainerHeapAllocator> *>(hkArray<short, hkContainerHeapAllocator> **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>(hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
@@ -56,4 +46,3 @@ template int hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::getSize() 
 template int hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>::getSize() const;
 template void hkArray<short, hkContainerHeapAllocator>::insertAt(int, short const *, int);
 template void hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

@@ -3,6 +3,8 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/imovementinterface.h"
+#include "bspathfinding/imovementqueryanimdeltas.h"
+#include "bspathfinding/imovementquerydesireddeltas.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/ipipelinestageinterface.h"
 #include "bspathfinding/movementagent.h"
@@ -16,6 +18,10 @@
 IMovementInterface::~IMovementInterface() {}
 
 IPipelineStageInterface::~IPipelineStageInterface() {}
+
+IMovementQueryAnimDeltas::~IMovementQueryAnimDeltas() {}
+
+IMovementQueryDesiredDeltas::~IMovementQueryDesiredDeltas() {}
 
 MovementControllerAI::~MovementControllerAI() {
     DestroyAllAgents();

@@ -52,63 +52,6 @@ uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_1424f7f00
 
-// @f4 0x1424f8050
-// MovementTweenerAgentFixedDelta::~MovementTweenerAgentFixedDelta   movementtweeneragentfixeddelta.cpp:82
-namespace f4m_1424f8060 {
-uint64_t IMovementInterface_dtor(uint64_t);
-uint64_t MovementTweenerAgent_dtor(uint64_t);
-class DispatchInterface1424f8060_53 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface1424f8060_67 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char DAT_14302f8c8[];
-extern unsigned char DAT_14302f940[];
-extern unsigned char DAT_14302f960[];
-extern unsigned char DAT_14302f978[];
-extern unsigned char DAT_14302f8a8[];
-extern unsigned char DAT_14302f890[];
-extern unsigned char IMovementSetCorrectionData_TypeString[];
-extern unsigned char IMovementQueryTweenerState_TypeString[];
-
-uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14302f8c8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(DAT_14302f940);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_14302f960);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(DAT_14302f978);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    if (value5 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(DAT_14302f8a8);
-        const uint64_t callResult1 = IMovementInterface_dtor(arg1 + 0x28);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_14302f890);
-        const uint64_t callResult2 = IMovementInterface_dtor(arg1 + 0x20);
-        return MovementTweenerAgent_dtor(arg1);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1424f8060_53*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface1424f8060_67*>(value8)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(DAT_14302f8a8);
-    IMovementInterface_dtor(arg1 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_14302f890);
-    IMovementInterface_dtor(arg1 + 0x20);
-    return MovementTweenerAgent_dtor(arg1);
-}
-}   // namespace f4m_1424f8060
-
 // @f4 0x1424f8110
 // MovementTweenerAgentFixedDelta::Activate   movementtweeneragentfixeddelta.cpp:89
 namespace f4m_1424f8120 {
@@ -400,60 +343,6 @@ void MovementTweenerAgentFixedDelta::LoadGame(BSPathingStreamRead& arStream)
 }
 }   // namespace f4m_1424f8840
 
-// @f4 0x1424f89b0
-// MovementTweenerAgentFixedDelta::SetCorrectionData   movementtweeneragentfixeddelta.cpp:254
-namespace f4m_1424f89c0 {
-struct MovementCorrectionData
-{
-    NiPoint3 TargetLocation;
-    NiPoint3 TargetRotation;
-    NiPoint3 TranslationCorrection;
-    NiPoint3 RotationCorrection;
-    NiPoint3 StartVelocity;
-    NiPoint3 EndVelocity;
-    NiPoint3 StartRotSpeed;
-    NiPoint3 EndRotSpeed;
-    float fCorrectionStartTime;
-    float fCorrectionEndTime;
-    float fCorrectionStartRotateTime;
-    float fCorrectionEndRotateTime;
-    float fTotalTime;
-};
-
-// MovementTweenerAgentFixedDelta::SetCorrection // src: PDB 1.10.155
-extern "C" void MovementTweenerAgentFixedDelta_SetCorrection(
-    void* agent,
-    const NiPoint3* translationCorrection,
-    const NiPoint3* rotationCorrection,
-    const NiPoint3* startVelocity,
-    const NiPoint3* endVelocity,
-    const NiPoint3* startRotSpeed,
-    const NiPoint3* endRotSpeed,
-    float correctionStartTime,
-    float correctionEndTime,
-    float correctionStartRotateTime,
-    float correctionEndRotateTime,
-    float totalTime);
-
-// MovementTweenerAgentFixedDelta::SetCorrectionData // src: PDB 1.10.155
-extern "C" void MovementTweenerAgentFixedDelta_SetCorrectionData(void* thisPtr, const MovementCorrectionData* arCorrection)
-{
-    MovementTweenerAgentFixedDelta_SetCorrection(
-        (char*)thisPtr - 32,
-        &arCorrection->TranslationCorrection,
-        &arCorrection->RotationCorrection,
-        &arCorrection->StartVelocity,
-        &arCorrection->EndVelocity,
-        &arCorrection->StartRotSpeed,
-        &arCorrection->EndRotSpeed,
-        arCorrection->fCorrectionStartTime,
-        arCorrection->fCorrectionEndTime,
-        arCorrection->fCorrectionStartRotateTime,
-        arCorrection->fCorrectionEndRotateTime,
-        arCorrection->fTotalTime);
-}
-}   // namespace f4m_1424f89c0
-
 // @f4 0x1424f8a70
 // MovementTweenerAgentFixedDelta::GetTweenerTimeRemaining   movementtweeneragentfixeddelta.cpp:270
 namespace f4m_1424f8a80 {
@@ -474,30 +363,6 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     return 0.0f;
 }
 }   // namespace f4m_1424f8a80
-
-// @f4 0x1424f9210
-// MovementTweenerAgentFixedDelta::`scalar deleting destructor'
-namespace f4m_1424f9220 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementTweenerAgentFixedDelta_dtor(void*, int);
-
-void* MovementTweenerAgentFixedDelta_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementTweenerAgentFixedDelta_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1424f9220
 
 // @f4 0x142b3a2d0
 // `dynamic initializer for 'IMovementQueryTweenerState::TypeString''   movementtweeneragentfixeddelta.cpp:48

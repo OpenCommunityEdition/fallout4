@@ -60,7 +60,9 @@ class __declspec(dllexport) hkbStateMachine;
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/modifier/eventdriven/hkbeventdrivenmodifier.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+#include "havok/source/behavior/behavior/utils/hkbblendcurveutils.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgstypeditem.h"
@@ -78,6 +80,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
 template unsigned int Find<BGSBehaviorRootData, ArrayEqualFunctor<BGSBehaviorRootData, BGSBehaviorRootData>, BSScrapArrayAllocator, BGSBehaviorRootData>(BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator> const &, BGSBehaviorRootData const &, unsigned int, ArrayEqualFunctor<BGSBehaviorRootData, BGSBehaviorRootData> const &);
@@ -112,6 +122,8 @@ template BSTTuple<BSFixedString, float> & BSTArray<BSTTuple<BSFixedString, float
 template BSAnimationGraphManager::DependentManagerSmartPtr const & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hkbStateMachine::ActiveTransitionInfo const & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::operator[](int) const;
 template hkbEventProperty & hkArrayBase<hkbEventProperty>::operator[](int);
+template struct EmitConversion<hkEnum<hkbBlendCurveUtils::BlendCurve, signed char>, hkbBlendCurveUtils::BlendCurve>;
+template struct EmitConversion<hkRefPtr<hkbStateMachine::EventPropertyArray>, hkbStateMachine::EventPropertyArray *>;
 template BSAnimationGraphManager * BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator->() const;
 template AnimationObject * BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template hkbStateMachine::EventPropertyArray * hkRefPtr<hkbStateMachine::EventPropertyArray>::operator->() const;

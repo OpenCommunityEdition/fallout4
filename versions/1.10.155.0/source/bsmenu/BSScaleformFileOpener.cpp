@@ -23,6 +23,8 @@ bool DBTraits::IsReleasable(const BSResource::ID &arID, FileData *const &arFileD
     return true;
 }
 
+MemoryFile::~MemoryFile() {}
+
 }  // namespace ScaleformFile
 
 BSScaleformFileOpener::~BSScaleformFileOpener() {}

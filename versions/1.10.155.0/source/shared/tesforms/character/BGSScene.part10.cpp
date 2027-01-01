@@ -11,27 +11,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14058a530
-// SCENE_QUESTSTAGEDATA::SCENE_QUESTSTAGEDATA   bgsscene.cpp:184
-namespace f4m_14058a540 {
-struct Object;
-
-struct Object
-{
-	unsigned short u0;
-	unsigned short u2;
-};
-
-extern unsigned short TESQuestStage_usInvalidStageIndexC;
-
-Object* SCENE_QUESTSTAGEDATA_ctor(Object* apThis)
-{
-	apThis->u0 = (unsigned short)TESQuestStage_usInvalidStageIndexC;
-	apThis->u2 = (unsigned short)TESQuestStage_usInvalidStageIndexC;
-	return apThis;
-}
-}   // namespace f4m_14058a540
-
 // @f4 0x14058a680
 // BGSScene::~BGSScene   bgsscene.cpp:227
 namespace f4m_14058a690 {
@@ -2801,29 +2780,6 @@ void Quest::BGSScene_CompleteActionforRef(WorldReference* reference)
 }
 }   // namespace f4m_14058d820
 
-// @f4 0x14058d880
-// BGSScene::EvaluateOutsideActorAction   bgsscene.cpp:2560
-namespace f4m_14058d890 {
-extern "C" int32_t BGSScene_GetReferencesSceneID(void* self, void* pData);
-extern "C" int32_t BGSScene_GetSceneProgressionType(void* self, int32_t iIndex, uint32_t uiFlags);
-extern "C" void    BGSScene_EvaluateProgressionFlag(void* self, int32_t iIndex, bool bFlag, uint32_t uiFlags);
-
-// Maps the data block into the object's storage and stamps the entry with the
-// caller's flags.  src: reasoned name
-void BGSScene_EvaluateOutsideActorAction(void* self, void* pData, uint32_t uiFlags, bool bFlag)
-{
-    if (pData == 0)
-        return;
-
-    int32_t iIndex = BGSScene_GetReferencesSceneID(self, pData);
-    if (iIndex == -1)
-        return;
-
-    int32_t iSlot = BGSScene_GetSceneProgressionType(self, iIndex, uiFlags);
-    BGSScene_EvaluateProgressionFlag(self, iSlot, bFlag, uiFlags);
-}
-}   // namespace f4m_14058d890
-
 // @f4 0x14058e440
 // BGSScene::SetCurrentActionComplete   bgsscene.cpp:1419
 namespace f4m_14058e450 {
@@ -2919,39 +2875,6 @@ void BGSScene_ScriptCallback()
 }
 }   // namespace f4m_14058e530
 
-// @f4 0x14058e550
-// BGSScene::GetLastSpeaker   bgsscene.cpp:1126
-namespace f4m_14058e560 {
-extern uint32_t hPlayer;
-
-struct Result_14058e560
-{
-    uint32_t value;
-};
-
-void TESQuest_GetAliasedRef(void* source, Result_14058e560* out, int index);
-
-class Holder_14058e560
-{
-public:
-    Result_14058e560* BGSScene_GetLastSpeaker(Result_14058e560* out);
-
-    char pad00[0xa8];
-    void* source;           // 0xa8
-    char padb0[0x18];
-    int index;              // 0xc8
-};
-
-Result_14058e560* Holder_14058e560::BGSScene_GetLastSpeaker(Result_14058e560* out)
-{
-    if (index == -2)
-        out->value = hPlayer;
-    else
-        TESQuest_GetAliasedRef(source, out, index);
-    return out;
-}
-}   // namespace f4m_14058e560
-
 // @f4 0x14058e5a0
 // BGSScene::SetLastSpeakerID   bgsscene.cpp:1135
 namespace f4m_14058e5b0 {
@@ -2998,57 +2921,6 @@ void BGSScene_SetLastSpeakerID(StateObject_14058e5b0* self, uint32_t value)
         self->value = value;
 }
 }   // namespace f4m_14058e5b0
-
-// @f4 0x14058e630
-// BGSScene::GetLastTarget   bgsscene.cpp:1142
-namespace f4m_14058e640 {
-// BGSScene_GetLastTarget: returns the 32-bit handle at +0xDC by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_14058e640 {
-    Handle_14058e640(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_14058e640 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint32_t unkD8;  // D8
-    uint32_t handle;  // DC
-
-    Handle_14058e640 BGSScene_GetLastTarget();
-};
-
-Handle_14058e640 Object_14058e640::BGSScene_GetLastTarget()
-{
-    return Handle_14058e640(handle);
-}
-}   // namespace f4m_14058e640
 
 // @f4 0x14058e650
 // BGSScene::IsScenePackageActionActive   bgsscene.cpp:1621
@@ -3201,90 +3073,6 @@ void BGSScene_Revert(BGSScene* apThis, void* apLoadGameBuffer)
     apThis->m28 &= 0xfffffffb;
 }
 }   // namespace f4m_14058ec40
-
-// @f4 0x14058ed20
-// BGSScene::InitLoadGame   bgsscene.cpp:2550
-namespace f4m_14058ed30 {
-// BGSScene virtual slot 19: broadcast to the scene's object list.
-// src: reasoned name (BGSScene method, virtual slot 19 from RTTI)
-
-class BGSScene;
-
-class SceneObject {
-public:
-    virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
-    virtual void slot08() = 0;
-    virtual void slot09() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void visit(BGSScene* scene, void* arg) = 0;
-};
-
-class SceneArg;
-
-class BGSScene {
-public:
-    void broadcast(void* arg);
-
-private:
-    char reserved[0x90];
-    SceneObject** objects;
-    char reserved2[8];
-    unsigned int objectCount;
-};
-
-void BGSScene::broadcast(void* arg)
-{
-    for (unsigned int i = 0; i < objectCount; ++i) {
-        objects[i]->visit(this, arg);
-    }
-}
-}   // namespace f4m_14058ed30
-
-// @f4 0x14058ee70
-// BGSScene::StartWalkAway   bgsscene.cpp:2878
-namespace f4m_14058ee80 {
-// Advance the cursor past entries whose low flag bit is clear, stopping at the
-// first flagged one or at the end of the list. src: reasoned name
-
-struct Entry14058ee80 {
-    uint64_t u00;    // 0x00
-    uint64_t u08;    // 0x08
-    uint8_t  flags;  // 0x10
-};
-
-struct Self14058ee80 {
-    uint64_t u00, u08, u10, u18, u20, u28;
-    Entry14058ee80** entries;   // 0x30
-    uint64_t u38;               // 0x38
-    uint32_t limit;             // 0x40
-};
-
-void BGSScene_StartWalkAway(Self14058ee80* self)
-{
-    uint32_t* cursor = (uint32_t*)((char*)self + 0xcc);
-    uint32_t limit = self->limit;
-
-    if (*cursor >= limit)
-        return;
-
-    Entry14058ee80** entries = self->entries;
-    do {
-        if (entries[*cursor]->flags & 1)
-            return;
-        ++*cursor;
-    } while (*cursor < limit);
-}
-}   // namespace f4m_14058ee80
 
 // @f4 0x14058eec0
 // BGSScene::ResetSpeechChallengeInfos   bgsscene.cpp:1504
@@ -6851,18 +6639,6 @@ public:
 template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>;
 }   // namespace f4m_1405950d0
 
-// @f4 0x140595880
-// `anonymous namespace'::SceneResultsCallBack::GetType   bgsscene.cpp:123
-namespace f4m_140595890 {
-extern void* DAT_1459da8e0;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da8e0.
-void* SceneResultsCallBack_GetType()
-{
-    return &DAT_1459da8e0;
-}
-}   // namespace f4m_140595890
-
 // @f4 0x140595b00
 // `anonymous namespace'::SceneResultsCallBack::Load   bgsscene.cpp:126
 namespace f4m_140595b10 {
@@ -6907,58 +6683,6 @@ bool SceneResultsCallBack::Load(const BSStorage& akStorage)
     return bResult;
 }
 }   // namespace f4m_140595b10
-
-// @f4 0x140596570
-// `anonymous namespace'::SceneResultsCallBack::Save   bgsscene.cpp:110
-namespace f4m_140596580 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual int vf5(int, void*);
-};
-
-struct StackObj30
-{
-    uint8_t m0;
-    uint8_t m0_hi; // +0x0
-    unsigned char m2; // +0x2
-};
-
-unsigned char REFREventCallbacks_IEventCallback_Save(void*, void*);
-void* BGSNumericIDIndex_SetNumericID(void*, int);
-
-bool SceneResultsCallBack_Save(Object* apArg1, Object2* apArg2)
-{
-    StackObj30 tmp;
-    unsigned char result = REFREventCallbacks_IEventCallback_Save(apArg1, apArg2);
-    int value2 = apArg1->m10;
-    tmp.m0 = 0x0; tmp.m0_hi = 0x0;
-    tmp.m2 = 0;
-    BGSNumericIDIndex_SetNumericID(&tmp, value2);
-    if (result != 0)
-    {
-        int result3 = apArg2->vf5(3, &tmp);
-        if (result3 == 0)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140596580
 
 // @f4 0x1429d4bc0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

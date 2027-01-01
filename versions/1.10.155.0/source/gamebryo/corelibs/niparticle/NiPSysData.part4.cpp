@@ -79,20 +79,6 @@ NiPSysData* NiPSysData_CreateObject()
 }
 }   // namespace f4m_141c640b0
 
-// @f4 0x141c64380
-// NiPSysData::ReplaceRotationSpeeds   nipsysdata.cpp:69
-namespace f4m_141c64390 {
-uint64_t NiFree(uint64_t);
-
-uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    const uint64_t callResult1 = NiFree(value1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = arg2;
-    return callResult1;
-}
-}   // namespace f4m_141c64390
-
 // @f4 0x141c643c0
 // NiPSysData::RemoveParticle   nipsysdata.cpp:75
 namespace f4m_141c643d0 {

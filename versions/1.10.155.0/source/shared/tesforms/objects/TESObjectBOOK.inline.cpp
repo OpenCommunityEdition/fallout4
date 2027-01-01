@@ -7,6 +7,7 @@ struct __declspec(dllexport) OBJ_BOOK;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -26,6 +27,14 @@ struct __declspec(dllexport) OBJ_BOOK;
 #include "shared/tesforms/objects/tesobjectbook.local.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BooksRead::Event> *const &>(unsigned int, unsigned int, BSTEventSink<BooksRead::Event> *const &);
 template unsigned int Find<BSTEventSink<BooksRead::Event> *, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BooksRead::Event> *>(BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BooksRead::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *> const &);
@@ -50,6 +59,7 @@ template ConcreteFormFactory<TESObjectBOOK, 30>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<TESObjectBOOK, 30, 2, 1>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<BSTEventSink<BooksRead::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BooksRead::Event> *> const &) const;
 template BSTEventSink<BooksRead::Event> *const & BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, -1, ::DynamicMemoryManagementPol>, char const *>;
 template BSTEventSink<BooksRead::Event> *& BSTArrayIterator<BSTEventSink<BooksRead::Event> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BooksRead::Event> *> & BSTArrayIterator<BSTEventSink<BooksRead::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *>::operator()(BSTEventSink<BooksRead::Event> *const &, BSTEventSink<BooksRead::Event> *const &) const;

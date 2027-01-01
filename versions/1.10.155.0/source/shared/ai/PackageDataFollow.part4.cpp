@@ -5,30 +5,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x140723510
-// TESFollowPackageData::TESFollowPackageData   packagedatafollow.cpp:43
-namespace f4m_140723520 {
-class TESFollowPackageData {
-public:
-    TESFollowPackageData(float v)
-    {
-        value = v;
-        field08 = 0;
-    }
-    virtual void Reset() {}
-    uint64_t field08;
-    float value;
-};
-
-TESFollowPackageData* TESFollowPackageData_ctor_2(TESFollowPackageData* rcx, int32_t edx)
-{
-    __assume(rcx != 0);
-    float v = *(float*)&edx;
-    new (rcx) TESFollowPackageData(v);
-    return rcx;
-}
-}   // namespace f4m_140723520
-
 // @f4 0x1407236e0
 // TESFollowPackageData::SaveGame   packagedatafollow.cpp:147
 namespace f4m_1407236f0 {

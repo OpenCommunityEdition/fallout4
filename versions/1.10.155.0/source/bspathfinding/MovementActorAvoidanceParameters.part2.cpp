@@ -7,53 +7,6 @@
 #include "BSTSmallArrayHeapAllocator_4.h"
 #include <float.h>
 
-// @f4 0x142562500
-// MovementActorAvoidanceParameters::MovementActorAvoidanceParameters   movementactoravoidanceparameters.cpp:27
-namespace f4m_142562510 {
-void BSTArrayBase_ctor(void* array);  // the array base's constructor
-
-// Sets the first field to 0x80000000, constructs the array at +0x10 and sets the 32-bit value at +0x18 to 12.
-char* MovementActorAvoidanceParameters_ctor(char* object)
-{
-    *reinterpret_cast<uint32_t*>(object) = 0x80000000;
-    BSTArrayBase_ctor(object + 0x10);
-    *reinterpret_cast<uint32_t*>(object + 0x18) = 0xC;
-    return object;
-}
-}   // namespace f4m_142562510
-
-// @f4 0x142562530
-// MovementActorAvoidanceParameters::~MovementActorAvoidanceParameters   movementactoravoidanceparameters.cpp:34
-namespace f4m_142562540 {
-// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
-struct SmallArray {
-    uint32_t capacity;
-    uint32_t unknown004;
-    union {
-        void* heap;
-        char local[8];
-    } storage;
-    BSTArrayBase base;
-
-    void MovementActorAvoidanceParameters_dtor();
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
-// The count's destructor.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// Frees the storage if there is any, empties the array and destroys the count.
-void SmallArray::MovementActorAvoidanceParameters_dtor()
-{
-    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
-    if (data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_142562540
-
 // @f4 0x142562570
 // MovementActorAvoidanceParameters::ShouldAvoidActor   movementactoravoidanceparameters.cpp:41
 namespace f4m_142562580 {
@@ -514,35 +467,3 @@ bool BSTArray<uint32_t, BSTSmallArrayHeapAllocator<4> >::CopyTo<uint32_t, BSTSma
     return bResult;
 }
 }   // namespace f4m_142562a70
-
-// @f4 0x142562e40
-// BSTSmallArray<unsigned int,1>::~BSTSmallArray<unsigned int,1>
-namespace f4m_142562e50 {
-// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
-struct SmallArray {
-    uint32_t capacity;
-    uint32_t unknown004;
-    union {
-        void* heap;
-        char local[8];
-    } storage;
-    BSTArrayBase base;
-
-    void BSTSmallArray_dtor();
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
-// The count's destructor.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// Frees the storage if there is any, empties the array and destroys the count.
-void SmallArray::BSTSmallArray_dtor()
-{
-    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
-    if (data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_142562e50

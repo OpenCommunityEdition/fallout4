@@ -1,6 +1,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/imagespaceeffectmodmenu.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 SettingT<INISettingCollection> fModMenuEffectScanlineFrequency("fModMenuEffectScanlineFrequency:VATS", 180.0f);
 SettingT<INIPrefSettingCollection> fModMenuEffectColorR("fModMenuEffectColorR:VATS", 0.49f);
@@ -15,5 +16,7 @@ SettingT<INIPrefSettingCollection> fModMenuEffectPAColorB("fModMenuEffectPAColor
 SettingT<INIPrefSettingCollection> fModMenuEffectHighlightPAColorR("fModMenuEffectHighlightPAColorR:VATS", 1.0f);
 SettingT<INIPrefSettingCollection> fModMenuEffectHighlightPAColorG("fModMenuEffectHighlightPAColorG:VATS", 0.82f);
 SettingT<INIPrefSettingCollection> fModMenuEffectHighlightPAColorB("fModMenuEffectHighlightPAColorB:VATS", 0.41f);
+
+ImageSpaceEffectModMenu::ImageSpaceEffectModMenu() {}
 
 void ImageSpaceEffectModMenu::ReturnTextures() {}

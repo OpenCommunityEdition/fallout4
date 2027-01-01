@@ -100,6 +100,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void BSSwap<SubgraphHandle>(SubgraphHandle &, SubgraphHandle &);
@@ -173,8 +181,9 @@ template bool BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIde
 template bool BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
 template hkRefPtr<hkReferencedObject const> const & hkArrayBase<hkRefPtr<hkReferencedObject const>>::operator[](int) const;
-template hkRefPtr<hkbRagdollInterface>::operator hkbRagdollInterface *() const;
-template hkRefPtr<hknpRagdoll>::operator hknpRagdoll *() const;
+template struct EmitConversion<hkRefPtr<hkReferencedObject const>, hkReferencedObject const *>;
+template struct EmitConversion<hkRefPtr<hkbRagdollInterface>, hkbRagdollInterface *>;
+template struct EmitConversion<hkRefPtr<hknpRagdoll>, hknpRagdoll *>;
 template hkReferencedObject const * hkRefPtr<hkReferencedObject const>::operator->() const;
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();

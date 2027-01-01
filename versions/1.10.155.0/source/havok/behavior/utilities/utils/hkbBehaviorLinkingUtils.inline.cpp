@@ -42,6 +42,14 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned __int64 hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator>::StoreCast<hkbBehaviorGraph *>(hkbBehaviorGraph *);
 template int hkbVariableValueSet::addQuad<hkVector4f>(hkVector4f const &);
@@ -86,7 +94,7 @@ template hkbVariableBounds const & hkArrayBase<hkbVariableBounds>::operator[](in
 template hkRefPtr<hkbAssetBundle> & hkArrayBase<hkRefPtr<hkbAssetBundle>>::operator[](int);
 template hkBool const & hkArrayBase<hkBool>::operator[](int) const;
 template hkRefVariant const & hkArrayBase<hkRefVariant>::operator[](int) const;
-template hkRefPtr<hkbSequenceStringData>::operator hkbSequenceStringData *() const;
+template struct EmitConversion<hkRefPtr<hkbSequenceStringData>, hkbSequenceStringData *>;
 template void hkArrayBase<hkbBehaviorGraph *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbBehaviorLinkingUtils::BundleBindingInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkbAnimationBindingWithTriggers ** hkArrayBase<hkbAnimationBindingWithTriggers *>::_expandBy(hkMemoryAllocator &, int);

@@ -1418,27 +1418,6 @@ void Owner_14032f810::TESObjectARMA_UpdateRangeValues()
 }
 }   // namespace f4m_14032f810
 
-// @f4 0x14032f900
-// TESObjectARMA::GetTextureCount   tesobjectarma.cpp:739
-namespace f4m_14032f910 {
-void* BGSListForm_QSizeOfArray(void* entry);
-
-class Owner {
-public:
-    void* TESObjectARMA_GetTextureCount(int index);
-};
-
-void* Owner::TESObjectARMA_GetTextureCount(int index)
-{
-    void* entry = ((void**)((uint8_t*)this + 0x1e0))[index];
-    if (entry != nullptr)
-    {
-        return BGSListForm_QSizeOfArray(entry);
-    }
-    return nullptr;
-}
-}   // namespace f4m_14032f910
-
 // @f4 0x14032f920
 // <lambda_5bbfc2ca2213cd11744c5fe683b51275>::<lambda_5bbfc2ca2213cd11744c5fe683b51275>   tesobjectarma.cpp:582
 namespace f4m_14032f930 {

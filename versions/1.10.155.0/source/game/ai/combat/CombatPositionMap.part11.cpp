@@ -10,52 +10,6 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-// @f4 0x1408bf890
-// CombatPosition::SaveGame   combatpositionmap.cpp:53
-namespace f4m_1408bf8a0 {
-struct Vector4_1408bf8a0 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct Writer_1408bf8a0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
-
-void CombatPosition_SaveGame(Vector4_1408bf8a0* value, Writer_1408bf8a0* writer)
-{
-    float x = value->x;
-    float y = value->y;
-    float z = value->z;
-
-    uint32_t end = writer->used + 12;
-    if (end > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, end);
-
-    float* at = (float*)&writer->data[writer->used];
-    at[0] = x;
-    at[1] = y;
-    at[2] = z;
-    writer->used = end;
-
-    float w = value->w;
-    end = writer->used + 4;
-    if (end > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, end);
-
-    *(float*)&writer->data[writer->used] = w;
-    writer->used = end;
-}
-}   // namespace f4m_1408bf8a0
-
 // @f4 0x1408bf990
 // CombatPositionMap::CombatPositionMap   combatpositionmap.cpp:68
 namespace f4m_1408bf9a0 {
@@ -674,68 +628,6 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_1408c1790
-
-// @f4 0x1408c2080
-// CombatPositionTracker::SaveGame   combatpositionmap.cpp:689
-namespace f4m_1408c2090 {
-struct HandleObject
-{
-    virtual ~HandleObject();
-    virtual void DeleteThis();
-    long referenceCountAndFlags;
-
-    void Release()
-    {
-        const unsigned referenceMask = 0x3ff;
-        if ((_InterlockedDecrement(&referenceCountAndFlags) & referenceMask) == 0)
-            DeleteThis();
-    }
-};
-
-struct Actor
-{
-    void* formDispatch;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint64_t formState;
-    HandleObject handleObject;
-};
-
-struct ActorHandle
-{
-    uint32_t id;
-};
-
-struct SaveWriter;
-struct PositionTracker;
-
-bool BSPointerHandleManagerInterface_GetSmartPointer(const ActorHandle* handle, Actor** actor);
-void BGSSaveGameBuffer_SaveFormID(SaveWriter* writer, Actor* actor, unsigned flags);
-void CombatObjectT_SaveGame(PositionTracker* tracker, SaveWriter* writer);
-
-struct PositionTracker
-{
-    void* dispatch;
-    uint64_t trackerState;
-    ActorHandle actorHandle;
-
-    void CombatPositionTracker_SaveGame(SaveWriter* writer);
-};
-
-void PositionTracker::CombatPositionTracker_SaveGame(SaveWriter* writer)
-{
-    CombatObjectT_SaveGame(this, writer);
-    ActorHandle handle = actorHandle;
-    Actor* resolvedActor = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&handle, &resolvedActor);
-
-    Actor* actor = resolvedActor;
-    BGSSaveGameBuffer_SaveFormID(writer, actor, 0);
-    if (actor)
-        actor->handleObject.Release();
-}
-}   // namespace f4m_1408c2090
 
 // @f4 0x1408c2100
 // CombatPositionTracker::LoadGame   combatpositionmap.cpp:698

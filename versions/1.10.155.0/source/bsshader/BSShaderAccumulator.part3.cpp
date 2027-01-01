@@ -90,20 +90,6 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 }
 }   // namespace f4m_14282cdd0
 
-// @f4 0x14282ceb0
-// BSShaderAccumulator::StartAccumulating   bsshaderaccumulator.cpp:187
-namespace f4m_14282cec0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void BSShaderAccumulator_StartAccumulating(UnkObject* self, void* value) {
-    self->unk10 = value;
-}
-}   // namespace f4m_14282cec0
-
 // @f4 0x14282cec0
 // BSShaderAccumulator::RegisterObject   bsshaderaccumulator.cpp:225
 namespace f4m_14282ced0 {
@@ -205,69 +191,6 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* apGeometry) {
     return true;
 }
 }   // namespace f4m_14282ced0
-
-// @f4 0x14282cfc0
-// BSShaderAccumulator::FinishAccumulating   bsshaderaccumulator.cpp:1121
-namespace f4m_14282cfd0 {
-class Object_14282cfd0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void First();   // slot 46
-    virtual void Second();  // slot 47
-};
-
-// Calls slots 46 and 47.
-void BSShaderAccumulator_FinishAccumulating(Object_14282cfd0* object)
-{
-    object->First();
-    object->Second();
-}
-}   // namespace f4m_14282cfd0
 
 // @f4 0x14282cff0
 // BSShaderAccumulator::RegisterObject_Standard   bsshaderaccumulator.cpp:397
@@ -765,17 +688,6 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t arg1, uint64_t arg
     return 1;
 }
 }   // namespace f4m_14282d670
-
-// @f4 0x14282d6d0
-// BSShaderAccumulator::RegisterObject_Frozen   bsshaderaccumulator.cpp:330
-namespace f4m_14282d6e0 {
-// Same code as 0x1418d1c10 (matched). Original name unknown.
-
-bool BSShaderAccumulator_RegisterObject_Frozen()
-{
-    return true;
-}
-}   // namespace f4m_14282d6e0
 
 // @f4 0x14282d6e0
 // BSShaderAccumulator::RegisterObject_ScreenSplatter   bsshaderaccumulator.cpp:358
@@ -1422,73 +1334,6 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 }
 }   // namespace f4m_14282daf0
 
-// @f4 0x14282dc10
-// BSShaderAccumulator::FinishAccumulating_Standard   bsshaderaccumulator.cpp:1197
-namespace f4m_14282dc20 {
-void BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(void*);
-void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(void*);
-
-void BSShaderAccumulator_FinishAccumulating_Standard(void* apArg1)
-{
-    BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(apArg1);
-    BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(apArg1);
-}
-}   // namespace f4m_14282dc20
-
-// @f4 0x14282dc40
-// BSShaderAccumulator::FinishAccumulatingPreResolveDepth   bsshaderaccumulator.cpp:1127
-namespace f4m_14282dc50 {
-struct BSShaderAccumulator {
-    char base[0x560];
-    int renderMode;
-};
-
-typedef void (*RenderPass)(BSShaderAccumulator*);
-extern RenderPass BSShaderAccumulator_pFinishAccumulatingFunc[];
-
-void BSShaderManager_SetRenderMode(int mode);
-void BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(BSShaderAccumulator* accumulator);
-
-void BSShaderAccumulator_FinishAccumulatingPreResolveDepth(BSShaderAccumulator* accumulator) {
-    BSShaderManager_SetRenderMode(accumulator->renderMode);
-    const int mode = accumulator->renderMode;
-    if (mode == 0) {
-        BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(accumulator);
-        return;
-    }
-    const RenderPass pass = BSShaderAccumulator_pFinishAccumulatingFunc[mode];
-    if (pass) {
-        pass(accumulator);
-        return;
-    }
-    BSShaderAccumulator_pFinishAccumulatingFunc[0](accumulator);
-}
-}   // namespace f4m_14282dc50
-
-// @f4 0x14282dca0
-// BSShaderAccumulator::FinishAccumulatingPostResolveDepth   bsshaderaccumulator.cpp:1179
-namespace f4m_14282dcb0 {
-struct Object_14282dcb0 {
-    char pad00[0xc8];
-    char member[0x498];  // C8
-    int32_t mode;        // 560
-};
-void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(Object_14282dcb0* object);
-void BSBatchRenderer_ResetGroupingAlphaGroups(void* member);
-void NiAccumulator_FinishAccumulating(Object_14282dcb0* object);
-
-// Runs BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth in mode 0, else BSBatchRenderer_ResetGroupingAlphaGroups on +0xc8; then NiAccumulator_FinishAccumulating.
-void BSShaderAccumulator_FinishAccumulatingPostResolveDepth(Object_14282dcb0* object)
-{
-    if (object->mode == 0) {
-        BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(object);
-    } else {
-        BSBatchRenderer_ResetGroupingAlphaGroups(object->member);
-    }
-    NiAccumulator_FinishAccumulating(object);
-}
-}   // namespace f4m_14282dcb0
-
 // @f4 0x14282dcf0
 // BSShaderAccumulator::FinishAccumulating_Standard_PreResolveDepth   bsshaderaccumulator.cpp:1207
 namespace f4m_14282dd00 {
@@ -1901,19 +1746,6 @@ void BSShaderAccumulator::RenderBlendedDecals()
 }
 }   // namespace f4m_14282e300
 
-// @f4 0x14282e450
-// BSShaderAccumulator::FinishAccumulating_ScreenSplatter   bsshaderaccumulator.cpp:1614
-namespace f4m_14282e460 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSShaderAccumulator_RenderAllBatches();
-
-void BSShaderAccumulator_FinishAccumulating_ScreenSplatter(void)
-{
-    BSShaderAccumulator_RenderAllBatches();
-    return;
-}
-}   // namespace f4m_14282e460
-
 // @f4 0x14282e460
 // BSShaderAccumulator::FinishAccumulating_ShadowMapOrMask   bsshaderaccumulator.cpp:1622
 namespace f4m_14282e470 {
@@ -1958,28 +1790,6 @@ void BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask(BSShaderAccumulator*
     self->RenderGeometryGroup(9, false);
 }
 }   // namespace f4m_14282e470
-
-// @f4 0x14282e4d0
-// BSShaderAccumulator::FinishAccumulating_LODOnly   bsshaderaccumulator.cpp:1767
-namespace f4m_14282e4e0 {
-extern bool BSShaderManager_bLODLandscapeNoise;
-struct Object_14282e6b0 {
-    char pad00[0x4a0];
-    void* child;  // 4A0
-};
-void BSShaderAccumulator_RenderGeometryGroup(Object_14282e6b0* object, uint32_t a, uint32_t b);
-
-// When the object has its +0x10 data, runs BSShaderAccumulator_RenderGeometryGroup for 0 and 1 with the flag at 0x1438c50a6 cleared.
-void BSShaderAccumulator_FinishAccumulating_LODOnly(Object_14282e6b0* object)
-{
-    if (*reinterpret_cast<void**>(object->pad00 + 0x10)) {
-        BSShaderManager_bLODLandscapeNoise = false;
-        BSShaderAccumulator_RenderGeometryGroup(object, 0, 0);
-        BSShaderAccumulator_RenderGeometryGroup(object, 1, 0);
-        BSShaderManager_bLODLandscapeNoise = true;
-    }
-}
-}   // namespace f4m_14282e4e0
 
 // @f4 0x14282e520
 // BSShaderAccumulator::FinishAccumulating_VatsMask   bsshaderaccumulator.cpp:1721
@@ -2139,15 +1949,6 @@ void Owner_14282e6f0::BSShaderAccumulator_FinishAccumulating_OcclusionMap()
     }
 }
 }   // namespace f4m_14282e6f0
-
-// @f4 0x14282e780
-// BSShaderAccumulator::ClearDebugStats   bsshaderaccumulator.cpp:1973
-namespace f4m_14282e790 {
-// Does nothing (an empty override or callback).
-void BSShaderAccumulator_ClearDebugStats()
-{
-}
-}   // namespace f4m_14282e790
 
 // @f4 0x14282e790
 // BSShaderAccumulator::ClearRenderPasses   bsshaderaccumulator.cpp:1980
@@ -2370,45 +2171,6 @@ void Object14282ead0::BSShaderAccumulator_ClearGroupPasses(int32_t index, bool o
 }
 }   // namespace f4m_14282ead0
 
-// @f4 0x14282eaf0
-// BSShaderAccumulator::StartGroupingAlphas   bsshaderaccumulator.cpp:2027
-namespace f4m_14282eb00 {
-struct Object_14282eb00 {
-    char pad00[0x10];
-    void* source;   // 10
-    char pad18[0x39];
-    bool flag;      // 51
-    char pad52[0x76];
-    char member[1]; // C8
-};
-void* BSBatchRenderer_StartGroupingAlphas(void* member, void* a, void* b, void* source, bool flag);
-
-// Calls BSBatchRenderer_StartGroupingAlphas on the member at +0xc8 with the source (+0x10) and flag (+0x51).
-void* BSShaderAccumulator_StartGroupingAlphas(Object_14282eb00* object, void* a, void* b)
-{
-    return BSBatchRenderer_StartGroupingAlphas(object->member, a, b, object->source, object->flag);
-}
-}   // namespace f4m_14282eb00
-
-// @f4 0x14282eb20
-// BSShaderAccumulator::StopGroupingAlphas   bsshaderaccumulator.cpp:2032
-namespace f4m_14282eb30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
-};
-
-void BSBatchRenderer_StopGroupingAlphas(void*);
-
-void BSShaderAccumulator_StopGroupingAlphas(Object* apArg1)
-{
-    BSBatchRenderer_StopGroupingAlphas(&apArg1->mc8);
-}
-}   // namespace f4m_14282eb30
-
 // @f4 0x14282eb40
 // BSShaderAccumulator::IsGroupingAlphas   bsshaderaccumulator.cpp:2036
 namespace f4m_14282eb50 {
@@ -2496,75 +2258,6 @@ void BSShaderAccumulator_ResetSunOcclusion(MetricTracker* self)
     }
 }
 }   // namespace f4m_14282ed50
-
-// @f4 0x14282ee30
-// BSShaderAccumulator::ClearSunQueries   bsshaderaccumulator.cpp:2168
-namespace f4m_14282ee40 {
-extern int BSGraphics_gRenderer;
-
-void BSGraphics_Renderer_DestroyOcclusionQuery(void* manager, void* handle);
-
-struct HandleSlot_14282ee40 {
-    void* handle;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t flag;
-    uint8_t unk15;
-    uint16_t unk16;
-};
-
-struct HandleOwner_14282ee40 {
-    uint8_t unk00[0x68];
-    HandleSlot_14282ee40 slots[3];
-};
-
-void BSShaderAccumulator_ClearSunQueries(HandleOwner_14282ee40* owner)
-{
-    for (int i = 0; i < 3; ++i)
-    {
-        HandleSlot_14282ee40* slot = &owner->slots[i];
-        if (slot->handle != 0)
-        {
-            BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, slot->handle);
-            slot->handle = 0;
-            slot->flag = 0;
-        }
-    }
-    owner->unk00[0x5c] = 0;
-}
-}   // namespace f4m_14282ee40
-
-// @f4 0x14282eea0
-// BSShaderAccumulator::ClearBloodSplatter   bsshaderaccumulator.cpp:2184
-namespace f4m_14282eeb0 {
-struct Object_14282eeb0 {
-    char pad00[0xc8];
-    char member[1];  // C8
-};
-void BSBatchRenderer_ClearRenderPasses(void* member, void* a, void* b, void* c);
-
-// Calls BSBatchRenderer_ClearRenderPasses on the member at +0xc8 with kind 9.
-void BSShaderAccumulator_ClearBloodSplatter(Object_14282eeb0* object)
-{
-    BSBatchRenderer_ClearRenderPasses(object->member, reinterpret_cast<void*>(9), 0, 0);
-}
-}   // namespace f4m_14282eeb0
-
-// @f4 0x14282eec0
-// BSShaderAccumulator::ClearEffectPasses   bsshaderaccumulator.cpp:2189
-namespace f4m_14282eed0 {
-struct Object_14282eed0 {
-    char pad00[0xc8];
-    char member[1];  // C8
-};
-void BSBatchRenderer_ClearRenderPasses(void* member, void* a, void* b, void* c);
-
-// Calls BSBatchRenderer_ClearRenderPasses on the member at +0xc8 with three null arguments.
-void BSShaderAccumulator_ClearEffectPasses(Object_14282eed0* object)
-{
-    BSBatchRenderer_ClearRenderPasses(object->member, 0, 0, 0);
-}
-}   // namespace f4m_14282eed0
 
 // @f4 0x14282eee0
 // BSShaderAccumulator::RenderAllBatches   bsshaderaccumulator.cpp:2194
@@ -2810,45 +2503,6 @@ void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsign
 }
 }   // namespace f4m_14282f110
 
-// @f4 0x14282f190
-// BSShaderAccumulator::SortAlphaPasses   bsshaderaccumulator.cpp:2356
-namespace f4m_14282f1a0 {
-struct Object_14282f1a0 {
-    char pad00[0x10];
-    void* source;   // 10
-    char pad18[0x39];
-    bool flag;      // 51
-    char pad52[0x76];
-    char member[1]; // C8
-};
-void BSBatchRenderer_SortAlphaPasses(void* member, void* source, bool flag);
-
-// Calls BSBatchRenderer_SortAlphaPasses on the member at +0xc8 with the source (+0x10) and the flag (+0x51).
-void BSShaderAccumulator_SortAlphaPasses(Object_14282f1a0* object)
-{
-    BSBatchRenderer_SortAlphaPasses(object->member, object->source, object->flag);
-}
-}   // namespace f4m_14282f1a0
-
-// @f4 0x14282f1b0
-// BSShaderAccumulator::QPassesWithinRange   bsshaderaccumulator.cpp:2362
-namespace f4m_14282f1c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
-};
-
-void BSBatchRenderer_QPassesWithinRange(void*);
-
-void BSShaderAccumulator_QPassesWithinRange(Object* apArg1)
-{
-    BSBatchRenderer_QPassesWithinRange(&apArg1->mc8);
-}
-}   // namespace f4m_14282f1c0
-
 // @f4 0x14282f1d0
 // BSShaderAccumulator::GetPassesInGroup   bsshaderaccumulator.cpp:2367
 namespace f4m_14282f1e0 {
@@ -2867,84 +2521,6 @@ bool BSShaderAccumulator_GetPassesInGroup(Object_14282f1e0* object, int32_t inde
     return object->entries[index]->count > 0;
 }
 }   // namespace f4m_14282f1e0
-
-// @f4 0x14282f1f0
-// BSShaderAccumulator::SetShadowLight   bsshaderaccumulator.cpp:2393
-namespace f4m_14282f200 {
-class RefObject_14282f200 {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long refCount;     // 08
-};
-struct Owner_14282f200 {
-    char pad00[0x568];
-    RefObject_14282f200* object;  // 568
-};
-
-// Sets the reference-counted object at +0x568.
-void BSShaderAccumulator_SetShadowLight(Owner_14282f200* owner, RefObject_14282f200* object)
-{
-    RefObject_14282f200* old = owner->object;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
-        }
-        owner->object = object;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_14282f200
-
-// @f4 0x14282f230
-// BSShaderAccumulator::EvaluateSunOcclusionResults   bsshaderaccumulator.cpp:2142
-namespace f4m_14282f240 {
-// BSShaderAccumulator_EvaluateSunOcclusionResults: polls one of three pending requests; when it finishes, stores the
-// result code and a weight that falls with the code (1.0 for a zero code).
-
-extern char BSGraphics_gRenderer;
-extern const float DAT_142c48d60;
-extern const float DAT_143096a7c;
-
-int32_t BSGraphics_Renderer_GetOcclusionQueryResults(void* manager, void* handle, uint32_t flags, bool wait);
-
-struct PendingRequest
-{
-	void* handle;
-	float weight;
-	uint32_t result;
-	uint32_t unk10;
-	bool pending;
-};
-
-struct RequestOwner
-{
-	uint8_t pad00[0x68];
-	PendingRequest requests[3];
-
-	void BSShaderAccumulator_EvaluateSunOcclusionResults(uint32_t a_index);
-};
-
-void RequestOwner::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32_t a_index)
-{
-	if (a_index < 3) {
-		PendingRequest& request = requests[a_index];
-		if (request.pending && request.handle) {
-			uint32_t code = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, request.handle, 0, true);
-			if (code != (uint32_t)-1) {
-				if (code == 0)
-					request.weight = 1.0f;
-				else
-					request.weight = DAT_142c48d60 - (float)(code > 1500 ? 1500 : code) * DAT_143096a7c;
-				request.result = code;
-				request.pending = false;
-			}
-		}
-	}
-}
-}   // namespace f4m_14282f240
 
 // @f4 0x14282f2d0
 // BSShaderAccumulator::RenderAlphaGeometry   bsshaderaccumulator.cpp:1822

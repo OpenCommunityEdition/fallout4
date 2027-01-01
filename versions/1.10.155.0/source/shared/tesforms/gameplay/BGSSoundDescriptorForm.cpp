@@ -20,7 +20,9 @@ BGSSoundDescriptorForm::~BGSSoundDescriptorForm() {
     BGSSoundDescriptorForm::ClearData();
 }
 
+#ifndef BETAVERSION
 bool BGSSoundDescriptorForm::SetFormEditorID(const char *apString) {
     BGSAudio::RegisterSoundForm(apString, this);
     return true;
 }
+#endif

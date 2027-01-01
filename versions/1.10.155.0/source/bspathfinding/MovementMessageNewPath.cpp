@@ -13,8 +13,15 @@ IPathFollowerAction *MovementMessage::GetPathFollowerActionInterface() {
     return 0;
 }
 
-MovementMessagePathEvent::MovementMessagePathEvent() {
-    spRequest = 0;
-}
+MovementMessagePathEvent::MovementMessagePathEvent(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest) :
+                                                   spRequest(aspRequest) {}
+
+MovementMessagePathEvent::~MovementMessagePathEvent() {}
 
 void MovementMessagePathEvent::FixupNumericID(BSPathingNumericIDVisitor &arPathingNumericIDVisitor) {}
+
+MovementMessagePathComplete::~MovementMessagePathComplete() {}
+
+MovementMessagePathFailed::~MovementMessagePathFailed() {}
+
+MovementMessagePathCleared::~MovementMessagePathCleared() {}

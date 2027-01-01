@@ -115,69 +115,6 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
 }
 }   // namespace f4m_1412b8390
 
-// @f4 0x1412b83e0
-// UIBlurManager::StartSaveGame   uiblurmanager.cpp:82
-namespace f4m_1412b83f0 {
-extern "C" void ImageSpaceModifierInstanceForm_Stop(void*);
-
-struct Self1412b83f0 {
-    long long f0;
-    long long f1;
-    long long f2;
-    void* ptr;
-};
-
-void UIBlurManager_StartSaveGame(Self1412b83f0* self)
-{
-    ImageSpaceModifierInstanceForm_Stop(self->ptr);
-}
-}   // namespace f4m_1412b83f0
-
-// @f4 0x1412b83f0
-// UIBlurManager::EndSaveGame   uiblurmanager.cpp:89
-namespace f4m_1412b8400 {
-struct Source {
-    char prefix[0x18];
-    void* handle;
-    uint32_t count;
-};
-
-struct Node;
-Node* ImageSpaceModifierInstanceForm_Trigger(void* handle, float scale, void* argument);
-
-void UIBlurManager_EndSaveGame(const Source* source)
-{
-    if (source->count > 0)
-        ImageSpaceModifierInstanceForm_Trigger(source->handle, 1.0f, 0);
-}
-}   // namespace f4m_1412b8400
-
-// @f4 0x1412b8420
-// UIBlurManager::IncrementBlurCount   uiblurmanager.cpp:60
-namespace f4m_1412b8430 {
-extern float DAT_142c48d60;
-
-void ImageSpaceModifierInstanceForm_Trigger(void* target, float a, bool b);
-
-struct NestedCounterOwner_1412b8430
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* target;
-    uint32_t depth;
-};
-
-void UIBlurManager_IncrementBlurCount(NestedCounterOwner_1412b8430* owner)
-{
-    if (owner->depth == 0)
-    {
-        ImageSpaceModifierInstanceForm_Trigger(owner->target, DAT_142c48d60, false);
-    }
-    owner->depth++;
-}
-}   // namespace f4m_1412b8430
-
 // @f4 0x1412b8c00
 // UIBlurManager::`scalar deleting destructor'
 namespace f4m_1412b8c10 {

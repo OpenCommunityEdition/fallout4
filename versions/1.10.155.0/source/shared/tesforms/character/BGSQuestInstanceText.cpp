@@ -11,6 +11,12 @@
 
 extern MEM_CONTEXT etMemContextS;
 
+BGSQuestInstanceText::BGSQuestInstanceText() : uiID(0), usJournalStage(0), ucJournalStageItem(0) {}
+
+BGSQuestInstanceText::BGSQuestInstanceText(unsigned int auiID) : uiID(auiID), usJournalStage(0), ucJournalStageItem(0) {}
+
+BGSQuestInstanceText::~BGSQuestInstanceText() {}
+
 QuestInstanceDataCollectFunc::QuestInstanceDataCollectFunc(const TESQuest *apQuest, unsigned int auiID) : pQuest(apQuest),
                                                            uiInstanceID(auiID), pData(0) {}
 

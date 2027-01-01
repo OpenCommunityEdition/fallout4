@@ -58,35 +58,6 @@ BSFadeNodeCloneView* CreateClone(BSFadeNodeCloneView* object, NiCloningProcess& 
 }
 }   // namespace f4m_1427d0380
 
-// @f4 0x1427d0440
-// BSFadeNode::CopyMembers   bsfadenode.cpp:384
-namespace f4m_1427d0450 {
-// src: PC_PDB_2019 0x1427d0450
-void NiNode_CopyMembers(void* self, void* dest, void* clone);
-
-struct Node
-{
-    uint8_t pad[0x108];
-    volatile uint64_t flags;
-    uint8_t pad2[0xc];
-    uint8_t f11c;
-    uint8_t pad3[0x79];
-    uint32_t f198;
-    uint32_t f19c;
-    void CopyMembers(Node* dest, void* clone);
-};
-
-void Node::CopyMembers(Node* pDest, void* arCloneData)
-{
-    NiNode_CopyMembers(this, pDest, arCloneData);
-    pDest->flags &= 0xfffdffdfffff7fffULL;
-    pDest->f198 = this->f198;
-    pDest->f19c = this->f19c;
-    pDest->f11c = this->f11c;
-    pDest->flags |= 0x20004000ULL;
-}
-}   // namespace f4m_1427d0450
-
 // @f4 0x1427d09f0
 // BSFadeNode::~BSFadeNode   bsfadenode.cpp:230
 namespace f4m_1427d0a00 {
@@ -260,23 +231,6 @@ void ResetSettingsDefaults(Settings* self)
     self->flags |= 0x100000000ULL | 0x4000ULL;
 }
 }   // namespace f4m_1427d0ab0
-
-// @f4 0x1427d12e0
-// BSFadeNode::OnVisibleFrameOnly   bsfadenode.cpp:793
-namespace f4m_1427d12f0 {
-extern "C" int BSFadeNode_iFadeCounter;
-
-struct Self1427d12f0 {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
-    int value; // 0x1B0
-};
-
-// src: reasoned - copies the global int into the member at +0x1B0.
-void BSFadeNode_OnVisibleFrameOnly(Self1427d12f0* self)
-{
-    self->value = BSFadeNode_iFadeCounter;
-}
-}   // namespace f4m_1427d12f0
 
 // @f4 0x1427d1300
 // BSFadeNode::OnVisibleFadeInOnly   bsfadenode.cpp:474
@@ -465,127 +419,6 @@ void BSFadeNode::UpdateTransformAndBounds(NiUpdateData& arUpdateData) // src: PC
     }
 }
 }   // namespace f4m_1427d1b60
-
-// @f4 0x1427d1be0
-// BSFadeNode::UpdateUpwardPass   bsfadenode.cpp:960
-namespace f4m_1427d1bf0 {
-class FUN_1427d1bf0_Object;
-void NiNode_UpdateUpwardPass(FUN_1427d1bf0_Object* object);
-
-// Reasoned: uses the virtual at 0x198 when flag bit 14 (0x108) is set, else the default.
-class FUN_1427d1bf0_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();    virtual void Update(); // 0x198
-
-    void BSFadeNode_UpdateUpwardPass();
-    bool HasFlag() const { return flag ? true : false; }
-
-    uint8_t  unk08[0x100];
-    uint64_t unkLow : 14;
-    uint64_t flag   : 1;
-    uint64_t unkHigh : 49;
-};
-
-void FUN_1427d1bf0_Object::BSFadeNode_UpdateUpwardPass()
-{
-    if (HasFlag())
-        Update();
-    else
-        NiNode_UpdateUpwardPass(this);
-}
-}   // namespace f4m_1427d1bf0
-
-// @f4 0x1427d1d30
-// BSFadeNode::SetLODMultType   bsfadenode.cpp:821
-namespace f4m_1427d1d40 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    unsigned char m_value;
-};
-
-void BSFadeNode_SetLODMultType(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1427d1d40
-
-// @f4 0x1427d1f30
-// BSFadeNode::AddMovingSoundCallback   bsfadenode.cpp:278
-namespace f4m_1427d1f40 {
-class BSFlagObject {
-public:
-    virtual void vf00() = 0;
-    virtual void vf01() = 0;
-    virtual void vf02() = 0;
-    virtual void vf03() = 0;
-    virtual void vf04() = 0;
-    virtual void vf05() = 0;
-    virtual BSFlagObject* getRelated() = 0;
-
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
-    uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
-    uint64_t unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0;
-    uint64_t unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100;
-    uint64_t flags; // +0x108
-};
-
-void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
-    if (!obj)
-        return;
-    if (((uint32_t)(obj->flags >> 14) & 1) == 0) return;
-    BSFlagObject* related = obj->getRelated();
-    if (related)
-        related->flags |= (1ULL << 49);
-}
-}   // namespace f4m_1427d1f40
 
 // @f4 0x1427d2180
 // BSFadeNode::KillSDM   bsfadenode.cpp:303
@@ -885,42 +718,6 @@ bool BSFadeNode::AtomicUpdateGeomArray(bool abBreak)
 }
 }   // namespace f4m_1427d25f0
 
-// @f4 0x1427d26a0
-// BSFadeNode::UpdateGeomArray   bsfadenode.cpp:1585
-namespace f4m_1427d26b0 {
-struct Entry;
-
-struct EntryOwner
-{
-    uint8_t ownerState[0x108];
-    uint64_t flags : 32;
-    uint64_t extendedFlags : 32;
-    uint8_t entryState[0x58];
-    Entry* entries;
-    uint64_t capacity;
-    uint32_t count;
-};
-
-void BSFadeNode_ComputeGeomArray(EntryOwner* owner, uint32_t count);
-void BSFadeNode_ClearGeomArray(EntryOwner* owner);
-void BSFadeNode_MergeWorldBounds(EntryOwner* owner);
-
-bool BSFadeNode_UpdateGeomArray(EntryOwner* owner, uint32_t count)
-{
-    if (count == owner->count && !(static_cast<uint8_t>(owner->flags >> 29) & 1))
-        return false;
-
-    if (count)
-        BSFadeNode_ComputeGeomArray(owner, count);
-    else
-    {
-        BSFadeNode_ClearGeomArray(owner);
-        BSFadeNode_MergeWorldBounds(owner);
-    }
-    return true;
-}
-}   // namespace f4m_1427d26b0
-
 // @f4 0x1427d2830
 // BSFadeNode::ComputeGeomArray   bsfadenode.cpp:1608
 namespace f4m_1427d2840 {
@@ -1192,30 +989,6 @@ Builder::Builder(Node* node, EntryList* entries)
     node->flags &= ~0x20000000ull;
 }
 }   // namespace f4m_1427d2cc0
-
-// @f4 0x1427d2f10
-// BSFadeNode::`scalar deleting destructor'
-namespace f4m_1427d2f20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFadeNode_dtor(void*, int);
-
-void* BSFadeNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFadeNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1427d2f20
 
 // @f4 0x1427d3180
 // BSTArray<BSFadeNode::FlattenedGeometryData,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313

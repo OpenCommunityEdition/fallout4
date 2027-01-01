@@ -26,6 +26,10 @@ const NiPoint3 &BGSAIWorldLocationPrimitive::GetLocationCoord() const {
     return Point;
 }
 
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSAIWorldLocationPrimitive::GetAsRef() const {
+    return hRef;
+}
+
 float BGSAIWorldLocationPrimitive::GetPathingOrientAtEndTolerance() const {
     return DEG_TO_RAD * fDefaultAngleTolerance.uValue.f;
 }

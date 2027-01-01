@@ -3410,20 +3410,6 @@ int LimbSortFunction_f(const ExplodedLimb& left, const ExplodedLimb& right)
 }
 }   // namespace f4m_140fb35f0
 
-// @f4 0x140fb36f0
-// <lambda_36d8fdf2d3b3194b13402d76233e4001>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fb3700 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_36d8fdf2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fb3700
-
 // @f4 0x140fb3770
 // <lambda_e42b8485657861489c2360f965e77ccd>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140fb3780 {
@@ -3437,33 +3423,6 @@ bool lambda_e42b8485_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140fb3780
-
-// @f4 0x140fb38d0
-// <lambda_1d0984552b79b4f7d617a3736fbdb54f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fb38e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1d098455_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fb38e0
-
-// @f4 0x140fb38f0
-// <lambda_1d0984552b79b4f7d617a3736fbdb54f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fb3900 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_1d098455(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fb3900
 
 // @f4 0x140fb3940
 // <lambda_adc9ff7d4b0aef0bfa7b312f33225818>::operator()   bsqueuedresourcecollection.h:251
@@ -4728,18 +4687,6 @@ void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* colle
 }
 }   // namespace f4m_140fb6b50
 
-// @f4 0x142ab4cb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ab4cc0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142ab4cc0
-
 // @f4 0x142ab4cc0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142ab4cd0 {
@@ -4763,31 +4710,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142ab4ce0
-
-// @f4 0x142ab4d70
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab4d80 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab4d80
-
-// @f4 0x142ab4e20
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ab4e30 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab4e30
 
 // @f4 0x142ab4f50
 // `anonymous namespace'::`dynamic initializer for 'sDefaultExplosionFactory''   explosion.cpp:197
@@ -4817,51 +4739,6 @@ void RegisterDefaultExplosionFactory()
     std::atexit(destroy_sDefaultExplosionFactory);
 }
 }   // namespace f4m_142ab4f60
-
-// @f4 0x142ab4f90
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab4fa0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6cf4;
-extern float DAT_145ad6cf8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6cf4 = fBS2HkScaleSC_f;
-    DAT_145ad6cf8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab4fa0
-
-// @f4 0x142ab4fc0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab4fd0 {
-extern const float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad6ce4;
-extern float DAT_145ad6ce8;
-
-// Static initialiser: sets the three components of a vector to the same value.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float value = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = value;
-    DAT_145ad6ce4 = value;
-    DAT_145ad6ce8 = value;
-}
-}   // namespace f4m_142ab4fd0
-
-// @f4 0x142be85e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be85f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142be85f0
 
 // @f4 0x142be85f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

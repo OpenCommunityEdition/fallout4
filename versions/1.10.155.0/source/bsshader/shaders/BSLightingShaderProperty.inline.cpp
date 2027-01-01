@@ -19,11 +19,21 @@ class __declspec(dllexport) BSShadowLight;
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderpropertylightdata.h"
+#include "bsshader/bsshadertextureset.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void BSTArray<NiColor, BSTArrayHeapAllocator>::ConstructItems<NiColor const &>(unsigned int, unsigned int, NiColor const &);
 template unsigned int Find<NiColor, ArrayEqualFunctor<NiColor, NiColor>, BSTArrayHeapAllocator, NiColor>(BSTArray<NiColor, BSTArrayHeapAllocator> const &, NiColor const &, unsigned int, ArrayEqualFunctor<NiColor, NiColor> const &);
@@ -31,6 +41,7 @@ template unsigned int Find<NiColor, BSTArrayHeapAllocator, NiColor>(BSTArray<NiC
 template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray();
 template NiColor const & BSTArray<NiColor, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BSTextureSet>, BSTextureSet *>;
 template bool ArrayEqualFunctor<NiColor, NiColor>::operator()(NiColor const &, NiColor const &) const;
 template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(NiColor const &);
 template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::AddUninitialized();

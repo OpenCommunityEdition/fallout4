@@ -5,6 +5,7 @@
 #include "bsmain/bsstatictrishapedb.local.h"
 #include "bsresource/bsresourcearchive2.h"
 #include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstbtreefile.h"
@@ -32,6 +33,8 @@ const BSResource::ID &Index::Entry::QKey() const {
 Index::Pager::Pager(unsigned int aPageCount) : BSBTreeFile::MemoryPager(aPageCount, 0x1000) {}
 
 Index::Pager::~Pager() {}
+
+Index::CursorWithEntry::CursorWithEntry() {}
 
 Index::CursorWithEntry::~CursorWithEntry() {}
 
@@ -69,6 +72,8 @@ void Index::UnlockWrite() {
 }
 
 PSGRegisteredEvent::~PSGRegisteredEvent() {}
+
+Manager::~Manager() {}
 
 BSEventNotifyControl Manager::ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &arClearRegistryEvent,
                                            BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *apTEventSource) {
@@ -112,5 +117,11 @@ void RegisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent> *apSink) {
 void UnregisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent> *apSink) {
     Manager::QInstance().PSGRegisteredSource.UnregisterSink(apSink);
 }
+
+void FlushReleases(bool abMemoryPass) {
+    BSResource::EntryDB<DBTraits>::QInstance().FlushReleases(abMemoryPass);
+}
+
+QueuedHandles::~QueuedHandles() {}
 
 }  // namespace BSStaticTriShapeDB

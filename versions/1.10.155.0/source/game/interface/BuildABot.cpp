@@ -19,6 +19,14 @@ namespace BuildABot {
 ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta(Actor &arActor, bool abRegisterScene) : rActor(arActor),
                                                                          bRegisterScene(abRegisterScene) {}
 
+void SetBuildRobot(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahBuildRobot) {
+    hBuildRobot = ahBuildRobot;
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QBuildRobot() {
+    return hBuildRobot;
+}
+
 bool HasBuildRobot() {
     return hBuildRobot != BSUntypedPointerHandle<21, 5>::hNull;
 }

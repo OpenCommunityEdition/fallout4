@@ -30,8 +30,6 @@
 "??0hknpMaterial@f4m_1414b1450@@QEAA@AEBV01@@Z": "??0hknpMaterial@@QEAA@AEBV0@@Z",
 "??0hknpMaterial@f4m_1414b1750@@QEAA@XZ": "??0hknpMaterial@@QEAA@XZ",
 "??1hkStringPtr@f4m_1414b1750@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"?Fire@Signal_1414b1d50@f4m_1414b1d50@@QEAAXUArg_1414b1d50@2@@Z": "?_fire@?$hkSignal1@UhknpMaterialId@@@@QEAAXUhknpMaterialId@@@Z",
-"?Fire@Signal_1414b2020@f4m_1414b2020@@QEAAXUArg_1414b2020@2@@Z": "?fire@?$hkSignal1@UhknpMaterialId@@@@QEAAXUhknpMaterialId@@@Z",
 "?addEntry@hknpMaterialLibrary@f4m_1414b1450@@QEAA?AUhknpMaterialId@2@AEBVhknpMaterial@2@@Z": "?addEntry@hknpMaterialLibrary@@QEAA?AUhknpMaterialId@@AEBVhknpMaterial@@@Z",
 "?addEntry@hknpMaterialLibrary@f4m_1414b15c0@@QEAA?AUhknpMaterialId@2@AEBUhknpMaterialDescriptor@2@@Z": "?addEntry@hknpMaterialLibrary@@QEAA?AUhknpMaterialId@@AEBUhknpMaterialDescriptor@@@Z",
 "?addEntry@hknpMaterialLibrary@f4m_1414b15c0@@QEAA?AUhknpMaterialId@2@AEBVhknpMaterial@2@@Z": "?addEntry@hknpMaterialLibrary@@QEAA?AUhknpMaterialId@@AEBVhknpMaterial@@@Z",

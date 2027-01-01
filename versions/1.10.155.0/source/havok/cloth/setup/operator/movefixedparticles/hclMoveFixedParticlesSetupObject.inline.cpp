@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclMoveFixedParticlesSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclMoveParticlesOperator;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/moveparticles/hclmoveparticlesoperator.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -15,9 +12,7 @@ class __declspec(dllexport) hclMoveParticlesOperator;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>(int &);
 template void hkArrayUtil::construct<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>(hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclMoveParticlesOperator::VertexParticlePair>(hclMoveParticlesOperator::VertexParticlePair *, int, hclMoveParticlesOperator::VertexParticlePair const *, hkTrait::TraitBool<0>);
@@ -43,4 +38,3 @@ template void hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::copy(hc
 template hkArrayBase<hclMoveParticlesOperator::VertexParticlePair> & hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hclMoveParticlesOperator::VertexParticlePair> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::pushBack(hclMoveParticlesOperator::VertexParticlePair const &);
-#endif

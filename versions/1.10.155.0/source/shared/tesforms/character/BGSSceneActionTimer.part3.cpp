@@ -230,21 +230,6 @@ bool BGSSceneActionTimer::Load(TESFile* apFile) {
 }
 }   // namespace f4m_14059ccf0
 
-// @f4 0x14059cf50
-// BGSSceneActionTimer::ClearData   bgssceneactiontimer.cpp:159
-namespace f4m_14059cf60 {
-extern uint16_t TESQuestStage_usInvalidStageIndexC;
-
-void BGSSceneAction_ClearData(void*);
-void BGSSceneActionTimer_SetQuestStage(void*, uint32_t);
-
-void BGSSceneActionTimer_ClearData(void* object)
-{
-    BGSSceneAction_ClearData(object);
-    BGSSceneActionTimer_SetQuestStage(object, TESQuestStage_usInvalidStageIndexC);
-}
-}   // namespace f4m_14059cf60
-
 // @f4 0x14059cfd0
 // BGSSceneActionTimer::GetQuestStage   bgssceneactiontimer.cpp:167
 namespace f4m_14059cfe0 {

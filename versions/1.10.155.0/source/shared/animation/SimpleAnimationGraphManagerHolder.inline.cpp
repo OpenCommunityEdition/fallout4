@@ -13,10 +13,19 @@ class __declspec(dllexport) IAnimationGraphManagerLoadingTask;
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/animation/simpleanimationgraphmanagerholder.local.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<SimpleAnimationGraphManagerLoadingTask>::NiPointer();
 template NiPointer<SimpleAnimationGraphManagerLoadingTask>::~NiPointer();
 template NiPointer<SimpleAnimationGraphManagerLoadingTask> & NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator=(SimpleAnimationGraphManagerLoadingTask *);
 template bool NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator!=(SimpleAnimationGraphManagerLoadingTask *) const;
+template struct EmitConversion<NiPointer<SimpleAnimationGraphManagerLoadingTask>, SimpleAnimationGraphManagerLoadingTask *>;
 template SimpleAnimationGraphManagerLoadingTask * NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator->() const;
 template SimpleAnimationGraphManagerLoadingTask * NiPointer<SimpleAnimationGraphManagerLoadingTask>::Acquire(SimpleAnimationGraphManagerLoadingTask *);
 template void NiPointer<SimpleAnimationGraphManagerLoadingTask>::Release(SimpleAnimationGraphManagerLoadingTask *);

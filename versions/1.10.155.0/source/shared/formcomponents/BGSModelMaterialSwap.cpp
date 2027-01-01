@@ -4,6 +4,7 @@
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesmodel.h"
 
@@ -27,6 +28,14 @@ void BGSModelMaterialSwap::LoadColorRemappingIndexChunk(BGSModelMaterialSwap *ap
     AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
     if (apFile && apModel)
         apFile->GetChunkData(&apModel->fColorRemappingIndex, 4);
+}
+
+void BGSModelMaterialSwap::CopyComponent(BaseFormComponent *apCopyFC) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    TESModel::CopyComponent(apCopyFC);
+    BGSModelMaterialSwap *pModelMaterialSwap = dynamic_cast<BGSModelMaterialSwap *>(apCopyFC);
+    if (pModelMaterialSwap)
+        fColorRemappingIndex = pModelMaterialSwap->fColorRemappingIndex;
 }
 
 void BGSModelMaterialSwap::SwapMaterials(NiAVObject *ap3D) const {

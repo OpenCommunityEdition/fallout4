@@ -34,6 +34,15 @@ namespace Scaleform { class __declspec(dllexport) DelegatedFile; }
 #include "scaleform/kernel/sf_sysfile.h"
 #include "scaleform/kernel/sf_wstring.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template Scaleform::GFx::AS3::Value::Value(Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor> const &);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_utils::ByteArray>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::ByteArray>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_utils::Proxy>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::Proxy>);
@@ -137,6 +146,7 @@ template Scaleform::Ptr<Scaleform::GFx::AS3::IntervalTimer> const & Scaleform::P
 template Scaleform::Ptr<Scaleform::GFx::AS3::IntervalTimer> const & Scaleform::Ptr<Scaleform::GFx::AS3::IntervalTimer>::operator=(Scaleform::GFx::AS3::IntervalTimer *);
 template unsigned char & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template unsigned char const & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent>, Scaleform::GFx::AS3::Instances::fl_events::TimerEvent *>;
 template Scaleform::GFx::AS3::Instances::fl_events::TimerEvent * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent>::operator->() const;
 template Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor> const * Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Value, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeHashF>>::ConstIterator::operator->() const;
 template Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor> * Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Value, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Value::HashFunctor>::NodeHashF>>::Iterator::operator->() const;

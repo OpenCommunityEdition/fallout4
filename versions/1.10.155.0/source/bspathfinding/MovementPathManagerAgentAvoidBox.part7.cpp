@@ -622,31 +622,6 @@ bool BSPathingStreamWrite_Write(SaveStream& stream, SavedObject* const& object)
 }
 }   // namespace f4m_14254c700
 
-// @f4 0x14254c930
-// MovementAvoidBoxQuery::MovementAvoidBoxQuery   movementavoidboxquery.h:42
-namespace f4m_14254c940 {
-// Base constructor.  src: reasoned name
-void BSPathingLocation_ctor(void* self);
-
-// Bounds object with a per-axis limit.  src: reasoned name
-struct AxisBounds {
-    char pad000[0x30];
-    float limitX;   // +0x30
-    float limitY;   // +0x34
-    float limitZ;   // +0x38
-};
-
-// Initialises the bounds with an unclamped limit on every axis.  src: reasoned name
-AxisBounds* MovementAvoidBoxQuery_ctor(AxisBounds* self)
-{
-    BSPathingLocation_ctor(self);
-    self->limitX = 3.402823466e+38F;
-    self->limitY = 3.402823466e+38F;
-    self->limitZ = 3.402823466e+38F;
-    return self;
-}
-}   // namespace f4m_14254c940
-
 // @f4 0x14254cc80
 // `anonymous namespace'::IsTeleportDoorOnPath::operator()   movementpathmanageragentavoidbox.cpp:338
 namespace f4m_14254cc90 {

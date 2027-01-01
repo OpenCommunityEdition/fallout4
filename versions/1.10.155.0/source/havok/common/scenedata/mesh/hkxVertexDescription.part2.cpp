@@ -2,20 +2,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141ac3250
-// hkxVertexDescription::hkxVertexDescription   hkxvertexdescription.cpp:13
-namespace f4m_141ac3260 {
-// src: PC_PDB_2019 0x141ac3260  hkxVertexDescription::hkxVertexDescription(hkFinishLoadedObjectFlag f)
-struct hkxVertexDescription_ctor
-{
-    hkxVertexDescription_ctor();
-};
-
-hkxVertexDescription_ctor::hkxVertexDescription_ctor()
-{
-}
-}   // namespace f4m_141ac3260
-
 // @f4 0x141ac3260
 // hkxVertexDescription::operator==   hkxvertexdescription.cpp:16
 namespace f4m_141ac3270 {

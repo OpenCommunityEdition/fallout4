@@ -21,4 +21,8 @@ void ShapeMeshProvider::perceiveImage9GridLayers() {
     }
 }
 
+unsigned int ShapeMeshProvider::GetFillCount(unsigned int auiValue, unsigned int auiValue2) const {
+    return DrawLayers[auiValue].FillCount;
+}
+
 }}  // namespace Scaleform::Render

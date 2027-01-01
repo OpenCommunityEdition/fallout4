@@ -517,27 +517,6 @@ void Registry::BGSGrassManager_ShowCellGrass(Source* source, bool flag)
 }
 }   // namespace f4m_1401919f0
 
-// @f4 0x140191d10
-// BGSGrassManager::SetEnabled   bgsgrassmanager.cpp:1164
-namespace f4m_140191d20 {
-extern "C" uint8_t DAT_1436d8af0;
-extern "C" float DAT_1436d8b08;
-extern "C" float DAT_1436d8b68;
-extern "C" float DAT_142c4b1a0;
-
-extern "C" void BGSGrassManager_SetEnabled(void* self, uint8_t flag)
-{
-    if (flag != 0 && DAT_1436d8af0 != 0) {
-        float threshold = DAT_142c4b1a0 + DAT_1436d8b08;
-        if (DAT_1436d8b68 >= threshold) {
-            *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x80) = 1;
-            return;
-        }
-    }
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x80) = 0;
-}
-}   // namespace f4m_140191d20
-
 // @f4 0x140191d50
 // BGSGrassManager::UpdateGrassRadius   bgsgrassmanager.cpp:194
 namespace f4m_140191d60 {
@@ -1418,51 +1397,6 @@ void* CellGrassData_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140195dc0
 
-// @f4 0x140195ec0
-// BSResource::Location::`scalar deleting destructor'
-namespace f4m_140195ed0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-namespace BSResource
-{
-    class Location;
-}
-
-extern void (*const DAT_142c5bb78)(BSResource::Location* location);
-
-namespace BSResource
-{
-    class Location
-    {
-    public:
-        virtual ~Location()
-        {
-            if (mounted)
-                DAT_142c5bb78(this);
-        }
-
-        bool mounted;
-    };
-}
-
-BSResource::Location* BSResource_Location_scalar_deleting_destructor(BSResource::Location* location, uint32_t flags)
-{
-    location->BSResource::Location::~Location();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, location, false);
-    }
-    return location;
-}
-}   // namespace f4m_140195ed0
-
 // @f4 0x1401960a0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::AcquireIfE   bsresourceentrycache.h:296
 namespace f4m_1401960b0 {
@@ -1837,17 +1771,6 @@ void BSLightingShaderProperty_SetDiffuseTexture(RefHolder_140198980* holder, Ref
 }
 }   // namespace f4m_140198980
 
-// @f4 0x1429ae370
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429ae380 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429ae380
-
 // @f4 0x1429ae380
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429ae390 {
@@ -1915,16 +1838,6 @@ void init_fGrassStartFadeDistance()
     atexit_f(destroy_fGrassStartFadeDistance);
 }
 }   // namespace f4m_1429ae780
-
-// @f4 0x142b58f90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b58fa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b58fa0
 
 // @f4 0x142b58fa0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -6,49 +6,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x14023c390
-// BSContainer::ArrayElementDeleter<Workshop::WorkshopMenuNode>::operator()   bstarrayalg.h:114
-namespace f4m_14023c3a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void Workshop_WorkshopMenuNode_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call_3(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        Workshop_WorkshopMenuNode_dtor(apArg2, apArg2);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    }
-    return 1;
-}
-}   // namespace f4m_14023c3a0
-
-// @f4 0x14023c560
-// BSTScrapSet<TESObjectREFR *>::SetForEachConstShimFunctor<<lambda_06d9d0e3509f7160d8315866fce3036d> >::operator()   bstscrapset.h:125
-namespace f4m_14023c570 {
-uint64_t Workshop_ExtraData_RemoveConnection(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
-
-uint32_t BSTScrapSet_SetForEachConstShimFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (value1 == 0) {
-        return 1;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    Workshop_ExtraData_RemoveConnection(value4, value3, value1, 0, 1);
-    return 1;
-}
-}   // namespace f4m_14023c570
-
 // @f4 0x14023c5c0
 // BSTScrapSet<TESObjectREFR *>::SetForEachConstShimFunctor<<lambda_0dd64cbfa5ecce4601ba228cc57401e3> >::operator()   bstscrapset.h:125
 namespace f4m_14023c5d0 {

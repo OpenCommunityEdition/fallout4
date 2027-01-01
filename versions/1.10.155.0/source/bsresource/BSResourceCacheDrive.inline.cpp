@@ -6,6 +6,7 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bsresource/bsresourceasyncstream.h"
@@ -24,6 +25,13 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> &);
 template void ArrayQuickSortRecursive<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSResource::CacheDrive::Task::OpSortFunctor, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSResource::CacheDrive::Task::OpSortFunctor const &, unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void QuickSort<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSResource::CacheDrive::Task::OpSortFunctor, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSResource::CacheDrive::Task::OpSortFunctor const &);
@@ -75,6 +83,7 @@ template void BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Impl>::Re
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, 8>::Swap(BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> *, BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> *);
 template BSTArrayIterator<BSTEventSink<BSResource::CacheEvent> *> BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSResource::CacheEvent> *> BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::end();

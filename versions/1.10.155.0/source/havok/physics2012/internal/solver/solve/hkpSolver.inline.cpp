@@ -1,15 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkp1Lin2AngJacobian;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix6f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -27,7 +25,6 @@ class __declspec(dllexport) hkp1Lin2AngJacobian;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -36,7 +33,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
@@ -84,6 +88,13 @@ template void hkPadSpu<hkp2AngJacobian *>::operator=(hkp2AngJacobian *);
 template void hkPadSpu<hkpVelocityAccumulator *>::operator=(hkpVelocityAccumulator *);
 template void hkPadSpu<hkpVelocityAccumulatorOffset *>::operator=(hkpVelocityAccumulatorOffset *);
 template hkBool hkEnum<hkpVelocityAccumulator::hkpAccumulatorType, unsigned char>::operator==(hkpVelocityAccumulator::hkpAccumulatorType) const;
+template struct EmitConversion<hkEnum<hkpVelocityAccumulator::hkpAccumulatorType, unsigned char>, hkpVelocityAccumulator::hkpAccumulatorType>;
+template struct EmitConversion<hkPadSpu<hkp3dAngularMotorSolverInfo *>, hkp3dAngularMotorSolverInfo *>;
+template struct EmitConversion<hkPadSpu<hkpConstraintChainMatrix6Triple *>, hkpConstraintChainMatrix6Triple *>;
+template struct EmitConversion<hkPadSpu<hkVector8f *>, hkVector8f *>;
+template struct EmitConversion<hkPadSpu<hkp1Lin2AngJacobian *>, hkp1Lin2AngJacobian *>;
+template struct EmitConversion<hkPadSpu<hkp2AngJacobian *>, hkp2AngJacobian *>;
+template struct EmitConversion<hkPadSpu<hkpVelocityAccumulatorOffset *>, hkpVelocityAccumulatorOffset *>;
 template void hkArrayBase<hkpConstraintChainMatrixTriple>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkp1Lin2AngJacobian>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkpConstraintChainMatrixTriple>::_reserve(hkMemoryAllocator &, int);
@@ -102,4 +113,3 @@ template void hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>:
 template void hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkpConstraintChainMatrixTriple>::wasReallocated() const;
 template hkBool hkLocalArray<hkp1Lin2AngJacobian>::wasReallocated() const;
-#endif

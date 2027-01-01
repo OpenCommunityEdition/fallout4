@@ -6,6 +6,10 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+NiFloatController::~NiFloatController() {
+    m_spFloatData = 0;
+}
+
 void NiFloatController::CopyMembers(NiFloatController *pDest, NiCloningProcess &kCloning) {
     NiTimeController::CopyMembers(pDest, kCloning);
     if (m_spFloatData) {

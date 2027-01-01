@@ -75,32 +75,6 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions_141f68850 options)
 }
 }   // namespace f4m_141f68850
 
-// @f4 0x141f68890
-// BSInterpValueModifier::cloneNode   bsinterpvaluemodifier.cpp:58
-namespace f4m_141f688a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSInterpValueModifier_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f688a0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x70);
-    return mem ? BSInterpValueModifier_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f688a0
-
 // @f4 0x141f68940
 // BSInterpValueModifier::BSInterpValueModifier   bsinterpvaluemodifier.cpp:50
 namespace f4m_141f68950 {

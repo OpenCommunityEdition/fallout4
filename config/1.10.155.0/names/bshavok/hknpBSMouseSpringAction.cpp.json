@@ -17,26 +17,11 @@
 "?setBodyVelocity@hknpWorld@f4m_141dc2100@@QEAAXUhknpBodyId@2@AEBVhkVector4f@@1@Z": "?setBodyVelocity@hknpWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@1@Z"
 },
 "3": {
-"?DAT_142c4a7c0@f4m_141dc2690@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e43838@f4m_141dc1f50@@3PAEA": "??_7hknpBSMouseSpringAction@@6B@",
 "?DAT_143828670@f4m_141dc1f50@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x220",
-"?DAT_1465653e4@f4m_142af8be0@@3MA": "vBS2HkScaleSC+0x4",
-"?DAT_1465653e8@f4m_142af8be0@@3MA": "vBS2HkScaleSC+0x8",
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142af8bc0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?bhkConvert_init_vBS2HkScaleSC@f4m_142af8be0@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
-"?fBS2HkScaleSC_f@f4m_142af8bc0@@3MA": "fBS2HkScaleSC",
-"?fBS2HkScaleSC_f@f4m_142af8be0@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142af8bc0@@3MA": "fHk2BSScaleSC",
 "?hkMatrix3f_mul@f4m_141dc2080@@YAXPEAUFloat4x4_141dc2080@1@PEAX@Z": "?mul@hkMatrix3f@@QEAAXAEBV1@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dc2690@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkTransformf_setMul@f4m_141dc2080@@YAXPEAUFloat4x4_141dc2080@1@PEAX0@Z": "?setMul@hkTransformf@@QEAAXAEBV1@0@Z",
-"?hknpBSMouseSpringAction_ScalarDeletingDestructor@f4m_141dc2690@@YAPEAXPEAUhknpBSMouseSpringAction@1@E@Z": "??_EhknpBSMouseSpringAction@@UEAAPEAXI@Z",
 "?hknpBSMouseSpringAction_ctor@f4m_141dc1f50@@YAPEAUObject2_141dc1f50@1@PEAU21@PEAUObject_141dc1f50@1@@Z": "??0hknpBSMouseSpringAction@@QEAA@AEBUCinfo@0@@Z",
-"?hknpBSMouseSpringAction_setGoalRotation@f4m_141dc2080@@YAXPEAUOutputObject_141dc2080@1@PEAX1@Z": "?setGoalRotation@hknpBSMouseSpringAction@@QEAAXAEBVhkRotationf@@AEBVhkTransformf@@@Z",
-"?vBS2HkScaleSC_f@f4m_142af8be0@@3MA": "vBS2HkScaleSC"
-},
-"4": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141dc2640@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpBSMouseSpringAction_op_delete@f4m_141dc2640@@YAXPEAUGameObject@1@_K@Z": "??3hknpBSMouseSpringAction@@SAXPEAX_K@Z"
+"?hknpBSMouseSpringAction_setGoalRotation@f4m_141dc2080@@YAXPEAUOutputObject_141dc2080@1@PEAX1@Z": "?setGoalRotation@hknpBSMouseSpringAction@@QEAAXAEBVhkRotationf@@AEBVhkTransformf@@@Z"
 }
 }

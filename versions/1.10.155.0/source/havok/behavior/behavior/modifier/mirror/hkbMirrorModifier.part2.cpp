@@ -32,66 +32,6 @@ void* hkbMirrorModifier_ctor(Object* apArg1)
 }
 }   // namespace f4m_141eef380
 
-// @f4 0x141eef3b0
-// hkbMirrorModifier::hkbMirrorModifier   hkbmirrormodifier.cpp:25
-namespace f4m_141eef3c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
-};
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142e9fe38[];
-void hkbNode_ctor_2(void*, void*);
-
-void* hkbMirrorModifier_ctor_2(Object* apArg1, Object2* apArg2)
-{
-    hkbNode_ctor_2(apArg1, apArg2);
-    apArg1->m0 = DAT_142def588;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m0 = DAT_142e9fe38;
-    apArg1->m58 = apArg2->m58;
-    return apArg1;
-}
-}   // namespace f4m_141eef3c0
-
-// @f4 0x141eef400
-// hkbMirrorModifier::cloneNode   hkbmirrormodifier.cpp:38
-namespace f4m_141eef410 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbMirrorModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbMirrorModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x60));
-  if (value1 == 0) {
-    return;
-  }
-  hkbMirrorModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141eef410
-
 // @f4 0x141eef450
 // hkbMirrorModifier::modify   hkbmirrormodifier.cpp:43
 namespace f4m_141eef460 {

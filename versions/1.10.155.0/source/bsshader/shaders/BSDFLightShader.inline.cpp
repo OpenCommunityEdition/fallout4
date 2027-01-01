@@ -6,6 +6,7 @@ namespace DirectX { struct __declspec(dllexport) XMMATRIX; }
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSShadowLight;
+class __declspec(dllexport) BSDFLightShader;
 #ifdef BETAVERSION
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 #endif
@@ -18,6 +19,7 @@ namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/shaders/bsdflightshader.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #ifdef BETAVERSION

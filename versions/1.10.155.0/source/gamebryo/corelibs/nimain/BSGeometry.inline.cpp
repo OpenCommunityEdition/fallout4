@@ -7,6 +7,7 @@ class __declspec(dllexport) NiBound;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSDynPosData;
 namespace BSSkin { class __declspec(dllexport) Instance; }
+class __declspec(dllexport) NiTransform;
 class __declspec(dllexport) NiSkinInstance;
 #endif
 
@@ -24,7 +25,16 @@ class __declspec(dllexport) NiSkinInstance;
 #include "gamebryo/corelibs/nimain/bsdynposdata.h"
 #include "gamebryo/corelibs/nimain/niskininstance.h"
 #include "gamebryo/corelibs/nimain/niskinpartition.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void NiBinaryStreamLoad<unsigned __int64>(NiBinaryStream &, unsigned __int64 *, unsigned int);
 template void NiBinaryStreamSave<unsigned __int64>(NiBinaryStream &, unsigned __int64 const *, unsigned int);
@@ -39,7 +49,7 @@ template BSSkin::Instance * NiPointer<BSSkin::Instance>::operator->() const;
 template NiPointer<BSSkin::Instance>::NiPointer(BSSkin::Instance *);
 template NiPointer<NiSkinInstance>::NiPointer(NiSkinInstance *);
 template NiPointer<NiSkinInstance>::~NiPointer();
-template NiPointer<NiSkinPartition>::operator NiSkinPartition *() const;
+template struct EmitConversion<NiPointer<NiSkinPartition>, NiSkinPartition *>;
 template NiSkinInstance * NiPointer<NiSkinInstance>::operator->() const;
 template NiSkinInstance & NiPointer<NiSkinInstance>::operator*() const;
 template NiSkinInstance * NiPointer<NiSkinInstance>::Acquire(NiSkinInstance *);

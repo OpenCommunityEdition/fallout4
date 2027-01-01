@@ -37,17 +37,3 @@ hkaSkeletonMapperData::hkaSkeletonMapperData() : keepUnmappedLocal(true) {
     extractedMotionMapping.setIdentity();
 }
 }   // namespace f4m_141988850
-
-// @f4 0x1419888e0
-// hkaSkeletonMapperData::hkaSkeletonMapperData   hkaskeletonmapperdata.cpp:28
-namespace f4m_1419888f0 {
-// src: PC_PDB_2019 0x1419888f0  hkaSkeletonMapperData::hkaSkeletonMapperData(hkFinishLoadedObjectFlag f)
-struct hkaSkeletonMapperData_ctor
-{
-    hkaSkeletonMapperData_ctor();
-};
-
-hkaSkeletonMapperData_ctor::hkaSkeletonMapperData_ctor()
-{
-}
-}   // namespace f4m_1419888f0

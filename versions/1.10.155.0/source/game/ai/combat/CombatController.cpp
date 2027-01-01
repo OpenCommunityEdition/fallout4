@@ -1,3 +1,5 @@
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
@@ -7,6 +9,7 @@
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatpathutilities.h"
@@ -14,6 +17,7 @@
 #include "game/ai/combat/combattargetselector.h"
 #include "game/gameenums.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
@@ -106,6 +110,15 @@ bool CombatController::GetAimLocation(NiPoint3 &arAimLocation) const {
     return false;
 }
 
+void CombatController::UpdateCombatArea() {
+    for (unsigned int i = 0; i < CombatAreaArray.QSize(); ++i) {
+        CombatArea *area = CombatAreaArray[i];
+        if (area->CheckShouldUpdate())
+            area->Update();
+    }
+    UpdateActiveCombatArea();
+}
+
 bool CombatController::CheckMovement(const NiPoint3 &arLocation, float afRadius) const {
     return !pActiveCombatArea || pActiveCombatArea->CheckLocation(arLocation, afRadius);
 }
@@ -120,6 +133,14 @@ bool CombatController::IsFighting() const {
 
 bool CombatController::IsFleeing() const {
     return pCombatState->QFleeing();
+}
+
+void CombatController::SetInactive(bool abValue) {
+    if (bInactive != abValue) {
+        bInactive = abValue;
+        CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker));
+        spattacker.QObject()->CombatStateActiveChange(!bInactive);
+    }
 }
 
 void CombatController::PauseCombat() {

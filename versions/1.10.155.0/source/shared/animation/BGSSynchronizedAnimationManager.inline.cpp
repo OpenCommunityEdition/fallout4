@@ -71,6 +71,14 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSCRC32::CRC<SubgraphIdentifier>(SubgraphIdentifier const &, unsigned int);
@@ -258,7 +266,7 @@ template CharacterData & BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16
 template AnimationSystemUtils::UtilsClipData & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
-template hkRefPtr<hkaDefaultAnimationControl>::operator hkaDefaultAnimationControl *() const;
+template struct EmitConversion<hkRefPtr<hkaDefaultAnimationControl>, hkaDefaultAnimationControl *>;
 template BGSSynchronizedAnimationInstance * BSTSmartPointer<BGSSynchronizedAnimationInstance, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> * BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::operator->();
 template BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> * BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32>::Iterator::operator->();

@@ -9,5 +9,13 @@ class __declspec(dllexport) NiInterpolator;
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<NiFloatData> & NiPointer<NiFloatData>::operator=(NiFloatData *);
-template NiPointer<NiFloatData>::operator NiFloatData *() const;
+template struct EmitConversion<NiPointer<NiFloatData>, NiFloatData *>;

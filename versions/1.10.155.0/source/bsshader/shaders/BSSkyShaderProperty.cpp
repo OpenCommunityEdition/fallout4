@@ -4,9 +4,11 @@
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern MEM_CONTEXT etMemContextS;
 
@@ -31,6 +33,12 @@ bool BSSkyShaderProperty::RegisterStreamables(NiStream &kStream) {
     return BSShaderProperty::RegisterStreamables(kStream);
 }
 
+void BSSkyShaderProperty::SaveBinary(NiStream &kStream) {
+    BSShaderProperty::SaveBinary(kStream);
+    kStream.SaveCString(TextureFilename.QString());
+    NiStreamSaveBinary(kStream, SkyObjectType);
+}
+
 bool BSSkyShaderProperty::IsEqual(NiObject *pkObject) {
     return BSShaderProperty::IsEqual(pkObject);
 }
@@ -44,4 +52,10 @@ void BSSkyShaderProperty::PostLinkObject(NiStream &kStream) {
 
 int BSSkyShaderProperty::QShader() const {
     return 7;
+}
+
+NiObject *BSSkyShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
+    BSSkyShaderProperty *pSkyShaderProperty = new BSSkyShaderProperty;
+    CopyMembers(pSkyShaderProperty, arCloneData);
+    return pSkyShaderProperty;
 }

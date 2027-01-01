@@ -150,21 +150,6 @@ void IPathBuilderTracker_MessageWithPathingLocation(Log_142520530* log, void* ch
 }
 }   // namespace f4m_142520530
 
-// @f4 0x142520560
-// NullPathBuilderTracker::~NullPathBuilderTracker   bspathbuilder.cpp:146
-namespace f4m_142520570 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302e610[];
-}
-
-void NullPathBuilderTracker_dtor(void* self)
-{
-    *(void**)self = DAT_14302e610;
-}
-}   // namespace f4m_142520570
-
 // @f4 0x1425205b0
 // BSPathBuilder::BSPathBuilder   bspathbuilder.cpp:198
 namespace f4m_1425205c0 {
@@ -257,59 +242,6 @@ BSPathBuilder::BSPathBuilder(Object2_1425205c0* aspRequest, Object4_1425205c0* a
     BSPathingLocation_ResolveNavMeshLocation(&this->m8);
 }
 }   // namespace f4m_1425205c0
-
-// @f4 0x142520690
-// BSPathBuilder::~BSPathBuilder   bspathbuilder.cpp:210
-namespace f4m_1425206a0 {
-extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void BSPathingLocation_dtor(void* self);
-extern "C" void* DAT_143031288;
-extern "C" void* DAT_142d79dc0;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct RefCounted_1425206a0 {
-    volatile long refCount;
-};
-
-struct RefCounted2_1425206a0 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-struct Cls_1425206a0 {
-    void* vtable;
-    uint8_t unk08[0x30];
-    void* unk38;
-    void* unk40;
-};
-
-extern "C" void BSPathBuilder_dtor(Cls_1425206a0* self)
-{
-    void* rsi = self->unk40;
-    self->vtable = &DAT_143031288;
-    if (rsi != nullptr) {
-        if (_InterlockedDecrement(&reinterpret_cast<RefCounted_1425206a0*>(rsi)->refCount) == 0) {
-            BSPathingSolution_dtor(rsi);
-            if (DAT_1438cce00 != 2U) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, rsi, false);
-        }
-    }
-    void* rcx = self->unk38;
-    if (rcx != nullptr) {
-        if (_InterlockedDecrement(&reinterpret_cast<RefCounted2_1425206a0*>(rcx)->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
-        }
-    }
-    BSPathingLocation_dtor(&self->unk08);
-    self->vtable = &DAT_142d79dc0;
-}
-}   // namespace f4m_1425206a0
 
 // @f4 0x142520bf0
 // BSPathBuilder::UpdateDetailedPath   bspathbuilder.cpp:407
@@ -1664,44 +1596,6 @@ __int64 AddConnectedPreferredMeshes_f(__int64 a0, __int64 a1, __int64 a2, __int6
 }
 }   // namespace f4m_1425279d0
 
-// @f4 0x142527da0
-// `anonymous namespace'::SetAllowedNavmeshArray   bspathbuilder.cpp:1745
-namespace f4m_142527db0 {
-extern uint32_t DAT_1438a6c80;
-void AddLoadedPathMeshes_f(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
-void AddConnectedPreferredMeshes_f(uint64_t, uint64_t, uint64_t, uint64_t);
-void UseAllLoadedNavmeshes(uint64_t, uint64_t);
-
-void SetAllowedNavmeshArray_f(short arg1,int64_t arg2,uint64_t arg3,uint32_t arg4, uint64_t arg5,uint32_t arg6,uint64_t arg7,uint64_t arg8)
-{
-  uint32_t value1;
-  int64_t value2;
-  int64_t value3;
-  
-  if (arg1 == 0) {
-    AddLoadedPathMeshes_f((uint64_t)(arg2), (uint64_t)(arg3), (uint32_t)(arg4), (uint32_t)(arg6), (uint64_t)(arg8));
-    value1 = *(uint32_t *)(arg2 + 0x18);
-    if (value1 == 0) {
-      UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
-      return;
-    }
-    if (value1 <= DAT_1438a6c80) {
-      value2 = **(int64_t **)(arg2 + 8);
-      value3 = (*(int64_t **)(arg2 + 8))[value1 - 1];
-      if ((value2 != 0) && (value3 != 0)) {
-        AddConnectedPreferredMeshes_f((uint64_t)(arg2), (uint64_t)(value2), (uint64_t)(arg5), (uint64_t)(arg8));
-        AddConnectedPreferredMeshes_f((uint64_t)(arg2), (uint64_t)(value3), (uint64_t)(arg7), (uint64_t)(arg8));
-      }
-    }
-  }
-  else if (arg1 == 1) {
-    UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
-    return;
-  }
-  return;
-}
-}   // namespace f4m_142527db0
-
 // @f4 0x142527e70
 // `anonymous namespace'::MakePathFromNodeCenters   bspathbuilder.cpp:1787
 namespace f4m_142527e80 {
@@ -2219,61 +2113,6 @@ void AllocatorArray::BSTArray_dtor_4()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_142528bd0
-
-// @f4 0x142528ec0
-// BSPathBuilder::`scalar deleting destructor'
-namespace f4m_142528ed0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPathBuilder_dtor(void*, int);
-
-void* BSPathBuilder_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPathBuilder_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142528ed0
-
-// @f4 0x142528f20
-// `anonymous namespace'::CheckLineOfSightTriangleFlagFiltersAdapter::`scalar deleting destructor'
-namespace f4m_142528f30 {
-// The event sink's virtual table.
-extern const void* const DAT_142d32b08[];
-
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-struct TriggerEnterEventSink
-{
-    const void* const* vtable; // 0x00
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
-
-void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_destructor(TriggerEnterEventSink* sink, uint32_t flags)
-{
-    sink->vtable = DAT_142d32b08;
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, sink, 0);
-    }
-    return sink;
-}
-}   // namespace f4m_142528f30
 
 // @f4 0x142528f70
 // `BSPathBuilder::ApplyMeanderSettings'::`41'::NodeLocationData::`scalar deleting destructor'

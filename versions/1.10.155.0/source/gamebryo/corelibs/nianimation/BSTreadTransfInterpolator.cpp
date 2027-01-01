@@ -9,6 +9,10 @@
 BSTreadTransfInterpolator::BSTreadTransfInterpolator() : Links(0), uiNumLinks(0), fCurrLerp(0.0f), fDiffLerp(0.0f), uiLastLerpIdx(0) {
 }
 
+BSTreadTransfInterpolator::BSTreadTransfInterpolator(unsigned int auiNumLinks, BSTreadTransfInterpolator::LinkInfo *apLinks,
+                                                     NiFloatData *apLerpData) : Links(apLinks), uiNumLinks(auiNumLinks), fCurrLerp(0.0f),
+                                                     fDiffLerp(0.0f), uiLastLerpIdx(0), spLerpData(apLerpData) {}
+
 namespace CreateNS_BSTreadTransfInterpolator {
 
 NiObject *Create() {

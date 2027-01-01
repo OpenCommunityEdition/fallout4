@@ -7,9 +7,6 @@
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f95b70@@UEAAXMPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@@UEAAXMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@f4m_141f95cd0@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
-"?hkMath_fabs@f4m_141f95ac0@@YAMM@Z": "hkMath::fabs",
-"?hkMath_quadFabs@hkMath@f4m_141f95aa0@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadFabs",
-"?hkMath_quadReciprocalSquareRoot@f4m_141f95a70@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f95ae0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpVehicleDriverInputAnalogStatus_clone@f4m_141f95ae0@@YAPEAEPEAE@Z": "?clone@hknpVehicleDriverInputAnalogStatus@@UEBAPEAVhknpVehicleDriverInputStatus@@XZ",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"

@@ -28,6 +28,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator>::ConstructItems<bhkRagdollPenetrationUtil::ConstrainedSystem *const &>(unsigned int, unsigned int, bhkRagdollPenetrationUtil::ConstrainedSystem *const &);
@@ -63,6 +71,7 @@ template bool BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::
 template bhkRagdollPenetrationUtil::ConstrainedSystem *& BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hkaNpRagdollPenetrationDetector::BonePenetration & hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::operator[](int);
 template hkaNpRagdollPenetrationDetector::BonePenetrationStatus const & hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetrationStatus>::operator[](int) const;
+template struct EmitConversion<NiPointer<bhkRagdollSystem>, bhkRagdollSystem *>;
 template bhkRagdollSystem * NiPointer<bhkRagdollSystem>::operator->() const;
 template bhkRagdollPenetrationUtil::ConstrainedSystem *& BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template bhkRagdollSystem *& BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();

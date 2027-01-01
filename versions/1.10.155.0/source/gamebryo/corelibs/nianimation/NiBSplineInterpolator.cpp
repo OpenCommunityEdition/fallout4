@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiBSplineInterpolator::NiBSplineInterpolator(NiBSplineData *pkData, NiBSplineBasisData *pkBasisData) : m_fStartTime(FLT_MAX),
     m_fEndTime(-FLT_MAX), m_spData(pkData), m_spBasisData(pkBasisData) {
@@ -60,6 +61,16 @@ void NiBSplineInterpolator::CopyMembers(NiBSplineInterpolator *pkDest, NiCloning
     }
 }
 
+void NiBSplineInterpolator::LoadBinary(NiStream &kStream) {
+    NiInterpolator::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fStartTime);
+    NiStreamLoadBinary(kStream, m_fEndTime);
+    NiObject *pResolveLinkID = kStream.ResolveLinkID();
+    m_spData = static_cast<NiBSplineData *>(pResolveLinkID);
+    NiObject *pResolveLinkID2 = kStream.ResolveLinkID();
+    m_spBasisData = static_cast<NiBSplineBasisData *>(pResolveLinkID2);
+}
+
 void NiBSplineInterpolator::LinkObject(NiStream &kStream) {
     NiInterpolator::LinkObject(kStream);
 }
@@ -72,6 +83,14 @@ bool NiBSplineInterpolator::RegisterStreamables(NiStream &kStream) {
     if (m_spBasisData)
         m_spBasisData->RegisterStreamables(kStream);
     return true;
+}
+
+void NiBSplineInterpolator::SaveBinary(NiStream &kStream) {
+    NiInterpolator::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_fStartTime);
+    NiStreamSaveBinary(kStream, m_fEndTime);
+    kStream.SaveLinkID(m_spData);
+    kStream.SaveLinkID(m_spBasisData);
 }
 
 void NiBSplineInterpolator::GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const {

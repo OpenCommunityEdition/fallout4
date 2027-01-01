@@ -10,12 +10,23 @@ MovementMessageDoor::MovementMessageDoor() {
     spDoor = 0;
 }
 
+MovementMessageDoor::MovementMessageDoor(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &aspDoor) :
+                                         spDoor(aspDoor) {}
+
 MovementMessageDoor::~MovementMessageDoor() {}
 
 void MovementMessageDoor::FixupNumericID(BSPathingNumericIDVisitor &arVisitor) {
     if (spDoor)
         spDoor->FixupNumericID(arVisitor);
 }
+
+MovementMessageApproachingDoor::MovementMessageApproachingDoor() {}
+
+MovementMessageApproachingDoor::~MovementMessageApproachingDoor() {}
+
+MovementMessageActivateDoor::MovementMessageActivateDoor() {}
+
+MovementMessageActivateDoor::~MovementMessageActivateDoor() {}
 
 IPathFollowerAction *MovementMessageActivateDoor::GetPathFollowerActionInterface() {
     if (this)

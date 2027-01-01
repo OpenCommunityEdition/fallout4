@@ -2,35 +2,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x14253f0f0
-// MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor   movementpathmanageragentloadedareamonitor.cpp:36
-namespace f4m_14253f100 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-	unsigned int u20;
-	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-};
-extern void* DAT_143033a18[];
-void MovementPathManagerAgent_ctor(Object* apThis);
-extern void* DAT_143033a98[];
-
-Object* MovementPathManagerAgentLoadedAreaMonitor_ctor(Object* apThis)
-{
-	MovementPathManagerAgent_ctor(apThis);
-	apThis->pVtable = DAT_143033a18;
-	apThis->pVtable18 = DAT_143033a98;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	return apThis;
-}
-}   // namespace f4m_14253f100
-
 // @f4 0x14253f1e0
 // MovementPathManagerAgentLoadedAreaMonitor::Activate   movementpathmanageragentloadedareamonitor.cpp:51
 namespace f4m_14253f1f0 {

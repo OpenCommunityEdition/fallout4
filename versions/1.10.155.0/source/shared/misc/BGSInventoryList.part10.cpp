@@ -102,45 +102,6 @@ BGSInventoryList::BGSInventoryList(const TESContainer* apContainer, BSPointerHan
 }
 }   // namespace f4m_1401ab0e0
 
-// @f4 0x1401ab240
-// BGSInventoryList::InventoryWeightFunctor::operator()   bgsinventorylist.cpp:965
-namespace f4m_1401ab250 {
-class DispatchInterface1401ab250_c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual float Invoke() = 0;
-};
-
-uint32_t BGSInventoryList_InventoryWeightFunctor_op_call(uint64_t arg1)
-{
-    const float callResult1 = reinterpret_cast<DispatchInterface1401ab250_c*>(arg1)->Invoke();
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
-    return 1;
-}
-}   // namespace f4m_1401ab250
-
-// @f4 0x1401ab270
-// BGSInventoryList::IsQuestObjectFunctor::operator()   bgsinventorylist.cpp:972
-namespace f4m_1401ab280 {
-extern "C" uint8_t BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
-
-struct FUN_1401ab280_Struct {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
-};
-
-extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_op_call(FUN_1401ab280_Struct* self, FUN_1401ab280_Struct* other)
-{
-    if (*(uint64_t*)other == self->unk00) {
-        self->unk0c = BGSInventoryItem_IsQuestObject(other, self->unk08);
-        return 0;
-    }
-    return 1;
-}
-}   // namespace f4m_1401ab280
-
 // @f4 0x1401ab2b0
 // BGSInventoryList::CanUnequipObjectFunctor::operator()   bgsinventorylist.cpp:986
 namespace f4m_1401ab2c0 {
@@ -436,44 +397,6 @@ void InventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* object, bo
     access.Leave();
 }
 }   // namespace f4m_1401abde0
-
-// @f4 0x1401ac260
-// BGSInventoryList::RemoveTemporaryItems   bgsinventorylist.cpp:587
-namespace f4m_1401ac270 {
-// Same code as 0x1401ac290 (matched). Original name unknown.
-
-void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
-void StackConditionFunctions_IsTemporary();
-
-void BGSInventoryList_RemoveTemporaryItems(void* apArg1)
-{
-    BGSInventoryList_RemoveItemsConditionally(apArg1, StackConditionFunctions_IsTemporary);
-}
-}   // namespace f4m_1401ac270
-
-// @f4 0x1401ac280
-// BGSInventoryList::RemoveDefaultLeveledItems   bgsinventorylist.cpp:593
-namespace f4m_1401ac290 {
-void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
-void StackConditionFunctions_IsLeveledItem();
-
-void BGSInventoryList_RemoveDefaultLeveledItems(void* apArg1)
-{
-    BGSInventoryList_RemoveItemsConditionally(apArg1, StackConditionFunctions_IsLeveledItem);
-}
-}   // namespace f4m_1401ac290
-
-// @f4 0x1401ac2a0
-// BGSInventoryList::RemoveNonAliasItems   bgsinventorylist.cpp:599
-namespace f4m_1401ac2b0 {
-void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
-void StackConditionFunctions_IsNotAliased();
-
-void BGSInventoryList_RemoveNonAliasItems(void* apArg1)
-{
-    BGSInventoryList_RemoveItemsConditionally(apArg1, StackConditionFunctions_IsNotAliased);
-}
-}   // namespace f4m_1401ac2b0
 
 // @f4 0x1401ac2c0
 // BGSInventoryList::SetTorchTimer   bgsinventorylist.cpp:643
@@ -4378,38 +4301,6 @@ void SetTimeLeftFunctor::SetTimeLeftFunctor_WriteDataImpl(TESBoundObject&, Inven
 }
 }   // namespace f4m_1401b11f0
 
-// @f4 0x1429af0d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429af0e0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429af0e0
-
-// @f4 0x1429af100
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429af110 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429af110
-
 // @f4 0x1429af140
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429af150 {
@@ -4420,40 +4311,6 @@ void* init_MaxKeyValue_4(void) {
     return atexit_f(&destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_1429af150
-
-// @f4 0x142b59750
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b59760 {
-class BSHandleRefObject142b59760 {
-public:
-    virtual ~BSHandleRefObject142b59760();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b59760 {
-    BSHandleRefObject142b59760* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b59760 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b59760()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b59760* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b59760* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b59760
 
 // @f4 0x142b597e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

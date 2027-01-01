@@ -8,6 +8,7 @@ class __declspec(dllexport) hkContentPredicate;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -27,6 +28,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkDataObject>(hkDataObject *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkDataClass>(hkDataClass *, int, hkDataClass const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkDataClass>(hkDataClass *, int, hkTrait::TraitBool<0>);

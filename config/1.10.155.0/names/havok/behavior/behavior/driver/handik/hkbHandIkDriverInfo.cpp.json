@@ -3,7 +3,6 @@
 "??0Hand@hkbHandIkDriverInfo@f4m_14198b290@@QEAA@XZ": "??0Hand@hkbHandIkDriverInfo@@QEAA@XZ",
 "??0hkStringPtr@f4m_14198b290@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
 "?DAT_143828480@f4m_14198b300@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
-"?hkMath_quadFabs@hkMath@f4m_14198b270@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadFabs",
 "?isValid@hkbHandIkDriverInfo@f4m_14198b300@@QEBA_NPEBVhkaSkeleton@2@AEAVhkStringPtr@@@Z": "?isValid@hkbHandIkDriverInfo@@QEBA_NPEBVhkaSkeleton@@AEAVhkStringPtr@@@Z",
 "DAT_142c4c7e0": "__xmm@00000000000000003f80000000000000",
 "DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",

@@ -15,8 +15,6 @@
 },
 "5": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSTArrayBase_dtor@f4m_14256a720@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_14256a720@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_Add@f4m_14256b6b0@@YAIPEAUItem34Array@1@AEBUItem34@1@@Z": "?Add@?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAUMovementErrorFrame@@@Z",
 "?BSTArray_SetSize@f4m_14256abb0@@YADPEA_JI@Z": "?SetSize@?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?ConstructMovementHistorySamples@f4m_14256b110@@YAXPEAVBSTArrayHeapAllocator@@IIAEBUMovementSample@1@@Z": "??$ConstructItems@AEBUMovementErrorFrame@@@?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBUMovementErrorFrame@@@Z",
@@ -29,7 +27,6 @@
 "?MovementErrorTracker_Write@Object_14256ab30@f4m_14256ab30@@QEAAXPEAVStream_14256ab30@2@@Z": "?Write@MovementErrorTracker@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?MovementErrorTracker_WriteFrameBuffer@Object_14256ab30@f4m_14256ab30@@QEAAXPEAVStream_14256ab30@2@@Z": "?WriteFrameBuffer@MovementErrorTracker@@AEBAXAEAVBSPathingStreamWrite@@@Z",
 "?MovementErrorTracker_WriteFrameBuffer@RingBuffer@f4m_14256ae50@@QEAAXPEAVSaveStream@2@@Z": "?WriteFrameBuffer@MovementErrorTracker@@AEBAXAEAVBSPathingStreamWrite@@@Z",
-"?MovementErrorTracker_dtor@BGSProcedureBase_ParameterArray_ParameterArray@f4m_14256a720@@QEAAXXZ": "??1MovementErrorTracker@@QEAA@XZ",
 "?Read@MovementErrorFrame@f4m_14256b040@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@MovementErrorFrame@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "BSPathingStreamRead_Read": "??$Read@V?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@@BSPathingStreamRead@@QEAA_NAEAV?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@@Z",
 "BSPathingStream_Trait_Read_2": "?Read@?$Trait@V?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@@BSPathingStream@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTArray@UMovementErrorFrame@@VBSTArrayHeapAllocator@@@@@Z",

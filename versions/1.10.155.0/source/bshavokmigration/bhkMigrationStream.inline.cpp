@@ -11,6 +11,14 @@ namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
 #include "havok/source/common/serialize/util/hkserializeutil.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 #ifdef BETAVERSION
 template hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::hkEnum(hkSerializeUtil::ErrorDetails::ErrorID);
 template hkFixedArray<char>::hkFixedArray();
@@ -18,6 +26,6 @@ template hkLocalBuffer<char>::hkLocalBuffer(int, char const *);
 template hkPadSpu<char *>::hkPadSpu();
 template hkLocalBuffer<char>::~hkLocalBuffer();
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator!=(hkSerializeUtil::ErrorDetails::ErrorID) const;
-template hkPadSpu<char *>::operator char *() const;
+template struct EmitConversion<hkPadSpu<char *>, char *>;
 template char * hkFixedArray<char>::begin();
 #endif

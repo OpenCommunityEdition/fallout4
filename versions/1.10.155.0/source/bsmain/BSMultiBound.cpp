@@ -11,6 +11,10 @@ BSMultiBound::BSMultiBound() {
     spShape = 0;
 }
 
+BSMultiBound::~BSMultiBound() {
+    spShape = 0;
+}
+
 void BSMultiBound::CopyMembers(BSMultiBound *pDest, NiCloningProcess &arCloneData) {
     NiObject::CopyMembers(pDest, arCloneData);
     NiObject *pCreateClone = spShape->CreateClone(arCloneData);

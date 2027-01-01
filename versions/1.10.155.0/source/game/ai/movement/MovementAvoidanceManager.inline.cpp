@@ -9,6 +9,7 @@ struct __declspec(dllexport) IMovementState;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
@@ -85,5 +86,6 @@ template bool BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>
 template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, 48>::Swap(BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> *, BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> *);
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::end() const;

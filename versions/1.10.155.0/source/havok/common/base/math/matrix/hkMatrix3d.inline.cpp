@@ -6,6 +6,7 @@ class __declspec(dllexport) hkVector4d;
 
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix3d.h"
 #include "havok/common/base/math/vector/hksimddouble64.h"
 #include "havok/common/base/math/vector/hkvector4d.h"

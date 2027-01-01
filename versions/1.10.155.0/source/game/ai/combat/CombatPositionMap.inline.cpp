@@ -49,8 +49,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool operator==<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION>(BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> const &, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION> const &);
-template CombatPtr::operator CombatPositionTracker *() const;
+template struct EmitConversion<CombatPtr, CombatPositionTracker *>;
 template unsigned int BSCRC32::CRC<CombatPositionMap::Key>(CombatPositionMap::Key const &, unsigned int);
 template unsigned int BSCRC32::CRC<CombatPositionMap::Key>(CombatPositionMap::Key const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *, unsigned int, CombatPositionMap::Key const &, BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);

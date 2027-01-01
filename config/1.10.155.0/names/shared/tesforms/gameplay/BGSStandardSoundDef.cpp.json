@@ -1,11 +1,4 @@
 {
-"2": {
-"??0BGSStandardSoundDef@f4m_1404c1a40@@QEAA@XZ": "??0BGSStandardSoundDef@@QEAA@XZ",
-"??_7BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7BGSStandardSoundDef@@6B@",
-"??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@f4m_1404c1a40@@6B@": "??_7SoundPlaybackCharacteristics@BGSStandardSoundDef@@6B@",
-"?BSTArrayBase_ctor@f4m_1404c1a40@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1404c1a40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
-},
 "3": {
 "??0ID@BSResource@f4m_1404c1c10@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
 "??0TESCondition@f4m_1404c1c10@@QEAA@XZ": "??0TESCondition@@QEAA@XZ",
@@ -37,18 +30,10 @@
 "?BGSSoundDescriptor_InitItem@f4m_1404c1b70@@YAXXZ": "?InitItem@BGSSoundDescriptor@@UEAAXPEAVTESForm@@@Z",
 "?BGSSoundDescriptor_dtor@f4m_1404c1ac0@@YAXPEAUObject@1@@Z": "??1BGSSoundDescriptor@@UEAA@XZ",
 "?BGSStandardSoundDef_DoAudibilityTest@BGSStandardSoundDef@f4m_1404c2020@@UEAA_NXZ": "?DoAudibilityTest@BGSStandardSoundDef@@MEBA_NM@Z",
-"?BGSStandardSoundDef_DoGetIsLoop@f4m_1404c1fc0@@YA_NPEBUObjectState_1404c1fc0@1@@Z": "?DoGetIsLoop@BGSStandardSoundDef@@MEBA_NXZ",
 "?BGSStandardSoundDef_DoGetMaxAudibleDistance@f4m_1404c1f90@@YAMPEAUOuter@1@@Z": "?DoGetMaxAudibleDistance@BGSStandardSoundDef@@MEBAMXZ",
-"?BGSStandardSoundDef_DoGetMultiResolves@f4m_1404c2440@@YA_NPEBVBGSStandardSoundDef@1@@Z": "?DoGetMultiResolves@BGSStandardSoundDef@@MEBA_NXZ",
 "?BGSStandardSoundDef_DoGetType@f4m_1404c1fe0@@YAHXZ": "?DoGetType@BGSStandardSoundDef@@MEBAIXZ",
-"?BGSStandardSoundDef_DoMultiResolve@f4m_1404c23f0@@YA_NPEAUSoundDef@1@PEAUSoundArg@1@PEAX@Z": "?DoMultiResolve@BGSStandardSoundDef@@MEBA_NAEAV?$BSScrapArray@UResolution@BSISoundDescriptor@@@@PEAUExtraResolutionData@BSISoundDescriptor@@@Z",
 "?BGSStandardSoundDef_GetTypeS@f4m_1404c1f00@@YAHXZ": "?GetTypeS@BGSStandardSoundDef@@SAIXZ",
 "?BGSStandardSoundDef_InitItem@f4m_1404c1b70@@YAX_J0@Z": "?InitItem@BGSStandardSoundDef@@UEAAXPEAVTESForm@@@Z",
-"?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift@f4m_1404c1f40@@YAIPEAUUnkObject@1@@Z": "?GetFrequencyShift@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBADXZ",
-"?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance@f4m_1404c1f50@@YAIPEAUUnkObject@1@@Z": "?GetFrequencyVariance@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBAEXZ",
-"?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority@f4m_1404c1f60@@YAIPEAUUnkObject@1@@Z": "?GetPriority@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBAEXZ",
-"?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation@f4m_1404c1f80@@YAIPEAUUnkObject@1@@Z": "?GetStaticAttenuation@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBAGXZ",
-"?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB@f4m_1404c1f70@@YAIPEAUUnkObject@1@@Z": "?GetStaticAttenuationVariancedB@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBAEXZ",
 "?BGSStandardSoundDef_dtor@f4m_1404c1ac0@@YAXPEAUObject@1@@Z": "??1BGSStandardSoundDef@@UEAA@XZ",
 "?BSCRC32_GenerateCRC@f4m_1404c1f00@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSCRC32_GenerateCRC@f4m_1404c1fe0@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",

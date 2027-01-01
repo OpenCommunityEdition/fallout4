@@ -3,29 +3,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142895e60
-// ImageSpaceEffectPipboyScreen::ImageSpaceEffectPipboyScreen   imagespaceeffectpipboyscreen.cpp:37
-namespace f4m_142895e70 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-};
-extern void* DAT_14309a278[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectPipboyScreen_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_14309a278;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	return apThis;
-}
-}   // namespace f4m_142895e70
-
 // @f4 0x142895ea0
 // ImageSpaceEffectPipboyScreen::~ImageSpaceEffectPipboyScreen   imagespaceeffectpipboyscreen.cpp:43
 namespace f4m_142895eb0 {
@@ -229,34 +206,6 @@ bool ImageSpaceEffectPipboyScreen::UpdateParams(ImageSpaceEffectParam* apParam)
     return true;
 }
 }   // namespace f4m_142896320
-
-// @f4 0x1428965a0
-// ImageSpaceEffectPipboyScreen::`scalar deleting destructor'
-namespace f4m_1428965b0 {
-struct ImageSpaceEffectPipboyScreen;
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* effect);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
-ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_scalar_deleting_destructor(ImageSpaceEffectPipboyScreen* effect, uint32_t deletionFlags)
-{
-    ImageSpaceEffectPipboyScreen_dtor(effect);
-    const uint32_t freeStorage = 1;
-    if (deletionFlags & freeStorage)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, effect, false);
-    }
-    return effect;
-}
-}   // namespace f4m_1428965b0
 
 // @f4 0x142896600
 // ImageSpaceTexture::`scalar deleting destructor'

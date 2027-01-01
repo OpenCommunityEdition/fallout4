@@ -37,5 +37,6 @@ template void hkArrayBase<hkRootLevelContainer::NamedVariant>::_clearAndDealloca
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::clear();
 template void hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkRootLevelContainer::NamedVariant>::getCapacity() const;
+template struct Emit<const char * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getName>;
 template struct Emit<void * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getObject>;
 template int hkArrayBase<hkRootLevelContainer::NamedVariant>::getSize() const;

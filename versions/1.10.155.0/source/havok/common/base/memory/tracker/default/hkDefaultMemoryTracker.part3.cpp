@@ -773,17 +773,6 @@ hkResult hkCachedHashMap<Operations, Allocator>::get(hkUlong key, hkUlong* out) 
 template hkResult hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::get(hkUlong key, hkUlong* out) const;
 }   // namespace f4m_141ac43a0
 
-// @f4 0x141ac4430
-// hkDefaultMemoryTracker::getClassType   hkdefaultmemorytracker.h:86
-namespace f4m_141ac4440 {
-extern unsigned char hkDefaultMemoryTrackerClass_f[];
-
-void* hkDefaultMemoryTracker_getClassType()
-{
-    return hkDefaultMemoryTrackerClass_f;
-}
-}   // namespace f4m_141ac4440
-
 // @f4 0x141ac4440
 // hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>::getIterator   hkcachedhashmap.cxx:70
 namespace f4m_141ac4450 {

@@ -1,4 +1,7 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingfacetarget.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementpathmanageragent.h"
@@ -10,6 +13,8 @@
 #include "bspathfinding/movementagentpathfollowerflight.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bspathfinding/movementpathmanagerupdatedata.h"
+#include "bspathfinding/movementplanneragentreturndata.h"
+#include "bspathfinding/movementplannerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -49,6 +54,20 @@ unsigned char MovementAgentPathFollowerFlight::QClassAgentSaveType() {
     return 12;
 }
 
+const BSFixedString &MovementAgentPathFollowerFlight::GetPlannerAgentType() const {
+    return GetAgentType();
+}
+
+const BSFixedString &MovementAgentPathFollowerFlight::GetPathManagerAgentType() const {
+    return GetAgentType();
+}
+
+void MovementAgentPathFollowerFlight::UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta &arUpdateData,
+                                                       MovementPlannerAgentReturnDataSmallDelta &arRetData) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoLock(Lock);
+    ProcessUpdate(arUpdateData, arRetData);
+}
+
 void MovementAgentPathFollowerFlight::PathManagerUpdate(const MovementPathManagerUpdateData &arMovementPathManagerUpdateData,
                                                         MovementPathManagerAgentReturnData &arMovementPathManagerAgentReturnData) {
     arMovementPathManagerAgentReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
@@ -66,8 +85,16 @@ bool MovementAgentPathFollowerFlight::GetCurrentGoalAndRadius(NiPoint3 &arPoint3
     return false;
 }
 
+void MovementAgentPathFollowerFlight::SetFaceTarget(const BSPathingFaceTarget &arNewFaceTargetC) {
+    SetFaceTarget(arNewFaceTargetC, 1.0f, 1.0f);
+}
+
 bool MovementAgentPathFollowerFlight::CanIgnoreFaceTarget() const {
     return false;
+}
+
+const BSFixedString &MovementAgentPathFollowerFlight::GetHandlerAgentType() const {
+    return GetAgentType();
 }
 
 void MovementAgentPathFollowerFlight::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arUpdateData) {}

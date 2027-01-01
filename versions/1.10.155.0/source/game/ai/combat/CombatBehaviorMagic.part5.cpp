@@ -961,43 +961,6 @@ void CombatBehaviorCastImmediateSpell::Update()
 }
 }   // namespace f4m_14115fb80
 
-// @f4 0x14115fd40
-// CombatBehaviorCastImmediateSpell::SaveGame   combatbehaviormagic.cpp:442
-namespace f4m_14115fd50 {
-// The source object whose byte value is appended.  src: reasoned name
-struct Source {
-    char pad00[8];
-    uint8_t value;        // +0x08
-};
-
-// A growable array of bytes.  src: reasoned name
-struct ByteArray {
-    char pad00[8];
-    uint8_t* data;        // +0x08
-    uint32_t capacity;    // +0x10
-    uint32_t count;       // +0x14
-};
-
-extern "C" void AITimer_SaveGame(Source* self);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(ByteArray* array, uint32_t count);
-
-// Appends the source's byte value to the array, growing it when full.
-// src: reasoned name
-void CombatBehaviorCastImmediateSpell_SaveGame(Source* self, ByteArray* array)
-{
-    AITimer_SaveGame(self);
-
-    uint8_t value = self->value;
-    uint32_t newCount = array->count + 1;
-
-    if (newCount > array->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(array, newCount);
-
-    array->data[array->count] = value;
-    array->count = newCount;
-}
-}   // namespace f4m_14115fd50
-
 // @f4 0x14115fde0
 // CombatBehaviorCastConcentrationSpell::Enter   combatbehaviormagic.cpp:476
 namespace f4m_14115fdf0 {
@@ -1261,49 +1224,6 @@ void CombatBehaviorCastConcentrationSpell::Update()
     }
 }
 }   // namespace f4m_14115fee0
-
-// @f4 0x141160040
-// CombatBehaviorCastConcentrationSpell::SaveGame   combatbehaviormagic.cpp:523
-namespace f4m_141160050 {
-// Growable byte buffer that values are appended to.
-struct WriteBuffer
-{
-    void* owner;        // 0x00
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
-
-    void Write(uint8_t value);
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(WriteBuffer* buffer, uint32_t newCapacity);
-
-inline void WriteBuffer::Write(uint8_t value)
-{
-    uint32_t newSize = size + 1;
-    if (newSize > capacity)
-        BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-    data[size] = value;
-    size = newSize;
-}
-
-struct SavedRecord
-{
-    void* vtable;    // 0x00
-    uint8_t value;   // 0x08
-
-    void CombatBehaviorCastConcentrationSpell_SaveGame(WriteBuffer* buffer);
-};
-
-void AITimer_SaveGame(SavedRecord* record, WriteBuffer* buffer);
-
-// Writes the base record, then appends the one-byte value.
-void SavedRecord::CombatBehaviorCastConcentrationSpell_SaveGame(WriteBuffer* buffer)
-{
-    AITimer_SaveGame(this, buffer);
-    buffer->Write(value);
-}
-}   // namespace f4m_141160050
 
 // @f4 0x141161320
 // <lambda_877a01e6c80f66ed176beaeca6907bcb>::operator()   bsqueuedresourcecollection.h:216
@@ -1622,68 +1542,3 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
     } while (--count != 0);
 }
 }   // namespace f4m_141164230
-
-// @f4 0x141164470
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_141164480 {
-struct ByteBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t size);
-
-struct ByteBuffer {
-    uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-struct SavedField {
-    uint64_t unk00;
-    uint8_t value;
-};
-
-void AITimer_SaveGame(SavedField* field, ByteBuffer* buffer);
-
-struct SavedRecord {
-    uint8_t* base;
-    uint8_t unk008[0x118];
-    uint32_t fieldOffset;
-};
-
-// Writes the record's field header, then its one-byte value.
-void CombatBehaviorTreeNodeObjectBase_SaveGame(void* unused, SavedRecord* record, ByteBuffer* buffer) {
-    SavedField* field = reinterpret_cast<SavedField*>(record->base + record->fieldOffset);
-    AITimer_SaveGame(field, buffer);
-    uint8_t value = field->value;
-    uint32_t newSize = buffer->size + 1;
-    if (newSize > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    }
-    buffer->data[buffer->size] = value;
-    buffer->size = newSize;
-}
-}   // namespace f4m_141164480
-
-// @f4 0x1411644d0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_1411644e0 {
-uint64_t AITimer_SaveGame(uint64_t, uint64_t);
-uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
-
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg2 + 0x120);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg2);
-    AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), arg3);
-    const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(value151) + value241) + 0x8);
-    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(arg3 + 0x14);
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(arg3 + 0x10);
-    if (!((value421 + 1) <= value471)) {
-        BGSSaveGameBuffer_ExpandBuffer(arg3, (value421 + 1));
-    }
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(arg3 + 0x14);
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value621) + value651) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
-    *reinterpret_cast<uint32_t*>(arg3 + 0x14) = (value421 + 1);
-    return value651;
-}
-}   // namespace f4m_1411644e0

@@ -1,8 +1,10 @@
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_buffer.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_drawableimage.h"
 #include "scaleform/render/render_drawableimage.local.h"
 #include "scaleform/render/render_drawableimage_queue.h"
+#include "scaleform/render/render_image.h"
 #include "scaleform/render/render_threadcommandqueue.h"
 
 namespace Scaleform { namespace Render {
@@ -34,6 +36,26 @@ void DrawableImageContext::OnNextCapture(ContextImpl::RenderNotify *apRenderNoti
         Queue->OnNextCapture(apRenderNotify);
 }
 
+void DrawableImageContext::OnShutdown(bool abValue) {
+    if (Queue) {
+        if (abValue)
+            Queue->ExecuteCommandsAndWait();
+        else
+            Queue->DiscardCommands();
+        Queue = 0;
+    }
+    pControlContext = 0;
+    if (RContext) {
+        processTreeRootKillList();
+        if (abValue) {
+            RContext->~Context();
+            RContext = 0;
+        } else {
+            RContext->Shutdown(false);
+        }
+    }
+}
+
 void DrawableImageContext::ExecuteNextCapture(ContextImpl::RenderNotify *apRenderNotify) {
     if (RContext)
         RContext->NextCapture(apRenderNotify, ContextImpl::Context::Capture_Immediate);
@@ -52,6 +74,11 @@ bool DrawableImage::isMapped() const {
 bool DrawableImage::Decode(ImageData *apImageData, void (*apValue)(unsigned char *, const unsigned char *, unsigned __int64, Palette *,
                            void *), void *apBuffer) const {
     return false;
+}
+
+void DrawableImage::TextureLost(Image::TextureLossReason aeTextureLossReason) {
+    if (aeTextureLossReason == Image::TLR_DeviceLost)
+        pRT = 0;
 }
 
 }}  // namespace Scaleform::Render

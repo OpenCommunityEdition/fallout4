@@ -10,6 +10,7 @@ namespace BSTextureStreamer { struct __declspec(dllexport) TextureModifyBatch; }
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstintrusiverbtree.h"
+#include "bscore/bstlocklessqueue.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
@@ -38,6 +39,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTextureStreamer::TextureRequest * BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Allocate<bool>(bool const &);
 template void BSSwap<BSTextureStreamer::LocalHeap::FreeBlock *>(BSTextureStreamer::LocalHeap::FreeBlock *&, BSTextureStreamer::LocalHeap::FreeBlock *&);
 template void BSSwap<BSTextureStreamer::TextureRequest *>(BSTextureStreamer::TextureRequest *&, BSTextureStreamer::TextureRequest *&);
@@ -60,6 +69,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTextureStreamer::Manager, BSTSinglet
 template BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::NameIDAccess>>::BSTSmallIndexScatterTable();
 template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Index(BSTextureStreamer::Pager *);
+template BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::PtrMultiProdCons();
+template BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::PtrMultiProdCons();
 template std::_Unique_ptr_base<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>, 1>::_Unique_ptr_base(BSTextureStreamer::StreamDetailI *);
 template std::default_delete<BSTextureStreamer::StreamDetailI>::default_delete();
 template std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::unique_ptr(std::nullptr_t);
@@ -73,8 +84,6 @@ template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTe
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const &);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::PagePtr();
-template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Reader::Reader(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader> &);
-template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer::Writer(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader> &);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::~BPTree();
 template BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
@@ -88,8 +97,6 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::I
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor::~Cursor();
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor::PageEntry::~PageEntry();
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::~PagePtr();
-template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Reader::~Reader();
-template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer::~Writer();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::operator=(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> &&);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const & BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator=(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const &);
 template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const & BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator=(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *);
@@ -100,12 +107,13 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResour
 template bool BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator::operator!=(BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator const &) const;
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator!=(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr const &) const;
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *() const;
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *() const;
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator void *() const;
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const *() const;
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator void const *() const;
-template BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator bool() const;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, void *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, void const *>;
+template struct EmitConversion<BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr, bool>;
 template BSTextureStreamer::StreamDetailI * std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::operator->() const;
 template BSTextureStreamer::StreamDetailI & std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::operator*() const;
 template BSTextureStreamer::TextureRequest & BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator::operator*();
@@ -115,9 +123,13 @@ template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAll
 template void std::default_delete<BSTextureStreamer::StreamDetailI>::operator()(BSTextureStreamer::StreamDetailI *) const;
 template void BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::NOOPFunctor::operator()(BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::Add(BSTextureStreamer::TextureEscalateRequest *);
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::Add(BSTextureStreamer::TextureRequest *);
 template void BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::AddDataFile(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &, BSResource::ID const &, unsigned int);
 template bool BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElementUnique(BSResource::ID const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template BSTextureStreamer::TextureEscalateRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>, BSTextureStreamer::TextureEscalateRequest, 32, 0>::AllocObject();
+template BSTextureStreamer::TextureRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>, BSTextureStreamer::TextureRequest, 2048, 0>::AllocObject();
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Begin() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
 template void BSResource::EntryDB<BSTextureDB::DBTraits>::Cancel(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> &);
@@ -125,13 +137,18 @@ template void BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntr
 template void BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Clear(bool);
 template void BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::Clear(bool);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::NameIDAccess>>::Clear(bool);
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::Clear();
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::Clear();
 template void BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::ClearFront(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ClearImpl(bool);
+template BSTextureStreamer::TextureEscalateRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>, BSTextureStreamer::TextureEscalateRequest, 32, 0>::Consume();
+template BSTextureStreamer::TextureRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>, BSTextureStreamer::TextureRequest, 2048, 0>::Consume();
 template BSTextureStreamer::Manager * BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>::Create();
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorBalancedInsert(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor &, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, unsigned int, unsigned int, BSIntToType<1>);
 template void BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorClear(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor &);
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorGetAt(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor const &, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> &) const;
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorGoto(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor &, BSResource::ID const &) const;
+template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorInsertAt(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor &, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> &, bool);
 template bool BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::CursorInsertAt(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer &, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, bool);
 template void BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::CursorRelease(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::Cursor &) const;
 template bool BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::CursorRemoveAt(BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer &, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> &);
@@ -140,6 +157,8 @@ template void BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>::Destroy
 template void BSTArray<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::End() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::EndImpl() const;
+template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>, BSTextureStreamer::TextureEscalateRequest, 32, 0>::FreeObject(BSTextureStreamer::TextureEscalateRequest *);
+template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>, BSTextureStreamer::TextureRequest, 2048, 0>::FreeObject(BSTextureStreamer::TextureRequest *);
 template bool BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::GetAt(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> &);
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::NameIDAccess>>::GetFirst(unsigned int) const;
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::GetLeftSibling(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr &, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, unsigned int) const;
@@ -155,13 +174,19 @@ template void BSTSingletonSDMBase<BSTSDMTraits<BSTextureStreamer::Manager, BSTSi
 template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::InsertSplit(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, unsigned int, BSResource::ID &);
 template void BSTSingletonSDM<BSTextureStreamer::Manager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTextureStreamer::Manager, BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>>>::KillSDM();
+template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::MoveLeft(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::MoveToNode(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, unsigned int, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, unsigned int, unsigned int);
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::NewPage(BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr &, unsigned __int64 &) const;
 template void BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::NewRoot(BSResource::ID const &, unsigned __int64);
+template BSTextureStreamer::TextureEscalateRequest * BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::Next();
+template BSTextureStreamer::TextureRequest * BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::Next();
 template char const * BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::PageEnd(BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Page const *);
 template BSTextureStreamer::TextureRequest const * BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::PageEndT(BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Page const *);
 template unsigned int BSResource::EntryDB<BSTextureDB::DBTraits>::PriorityToResourcePriority(unsigned int) const;
 template unsigned int BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::PriorityToResourcePriority(unsigned int) const;
+template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>, BSTextureStreamer::TextureEscalateRequest, 32, 0>::Produce(BSTextureStreamer::TextureEscalateRequest *);
+template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>, BSTextureStreamer::TextureRequest, 2048, 0>::Produce(BSTextureStreamer::TextureRequest *);
 template unsigned int BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::QActiveCount(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const *);
 template void * BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>::QBuffer();
 template unsigned int BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::QDataFileCount() const;
@@ -188,9 +213,14 @@ template void BSTIntrusiveRBTree<BSTextureStreamer::LocalHeap::FreeBlock, unsign
 template void BSTIntrusiveRBTree<BSTextureStreamer::LocalHeap::FreeBlock, unsigned __int64, BSTextureStreamer::LocalHeap::FreeBlockAccess>::RightLeft::SetOtherSide(BSTextureStreamer::LocalHeap::FreeBlock *, BSTextureStreamer::LocalHeap::FreeBlock *);
 template void BSTIntrusiveRBTree<BSTextureStreamer::LocalHeap::FreeBlock, unsigned __int64, BSTextureStreamer::LocalHeap::FreeBlockAccess>::LeftRight::SetThisSide(BSTextureStreamer::LocalHeap::FreeBlock *, BSTextureStreamer::LocalHeap::FreeBlock *);
 template void BSTIntrusiveRBTree<BSTextureStreamer::LocalHeap::FreeBlock, unsigned __int64, BSTextureStreamer::LocalHeap::FreeBlockAccess>::RightLeft::SetThisSide(BSTextureStreamer::LocalHeap::FreeBlock *, BSTextureStreamer::LocalHeap::FreeBlock *);
+template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::ShiftLeft(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::ShiftLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int);
 template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::ShiftRight(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int);
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::Sync(BSIntToType<0>);
+template void BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::Sync(BSIntToType<0>);
 template bool BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::TryInsertAt(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, unsigned int);
 template bool BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::TryReplaceAt(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> const &, unsigned int, BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> &);
+template BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode * BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::Underflow(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int, unsigned int &);
 template void std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>>::_Delete();
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::begin() const;
 template BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::Iterator BSTObjectArena<BSTextureStreamer::TextureRequest, BSTObjectArenaHeapAlloc, 512>::end() const;
@@ -201,7 +231,8 @@ template void std::unique_ptr<BSTextureStreamer::StreamDetailI, std::default_del
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> const *, unsigned int);
+template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Reader::~Reader();
+template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Writer::~Writer();
 template bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>, 16>::PagePtr::operator!() const;
-template void BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::QLeafNode(void const *);
 #endif

@@ -414,53 +414,6 @@ void* GFx_MovieDefBindStates_ctor(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_142200900
 
-// @f4 0x142200d70
-// Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>,2,Scaleform::ArrayDefaultPolicy>::~Array<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>,2,Scaleform::ArrayDefaultPolicy>
-namespace f4m_142200d80 {
-void GFx_Resource_Release(void* element);
-
-struct PointerArray
-{
-    void** elements;
-    uint64_t count;
-};
-
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
-};
-
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_Array_dtor(PointerArray* array)
-{
-    uint64_t remaining = array->count;
-    void** current = array->elements + (remaining - 1);
-    while (remaining != 0)
-    {
-        void* element = *current;
-        if (element)
-            GFx_Resource_Release(element);
-        --current;
-        --remaining;
-    }
-    if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
-}
-}   // namespace f4m_142200d80
-
 // @f4 0x142201060
 // Scaleform::GFx::ImageCreator::~ImageCreator
 namespace f4m_142201070 {
@@ -849,42 +802,6 @@ void* GFx_ImageResourceCreator_scalar_deleting_destructor(Object* apArg1, unsign
 }
 }   // namespace f4m_142201d70
 
-// @f4 0x142201e10
-// Scaleform::GFx::LoadStates::`scalar deleting destructor'
-namespace f4m_142201e20 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_LoadStates_dtor(void*, int);
-
-void* GFx_LoadStates_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_LoadStates_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142201e20
-
 // @f4 0x142201ed0
 // Scaleform::GFx::SubImageResourceCreator::`scalar deleting destructor'
 namespace f4m_142201ee0 {
@@ -909,70 +826,6 @@ void* GFx_SubImageResourceCreator_scalar_deleting_destructor(Object* apArg1, uns
 }
 }   // namespace f4m_142201ee0
 
-// @f4 0x142202440
-// Scaleform::GFx::LoadProcess::AddImportData   gfx_loadprocess.cpp:434
-namespace f4m_142202450 {
-// src: PC_PDB_2019 0x142202450 void Scaleform::GFx::LoadProcess::AddImportData(Scaleform::GFx::ImportData* pnode)
-// (Scaleform/GFx/GFx_LoadProcess.cpp). Layouts from the PDB; only the members this function touches are spelled out.
-
-namespace Scaleform {
-namespace GFx {
-
-// src: PC_PDB_2019 Scaleform::GFx::ImportData (48 bytes)
-class ImportData
-{
-public:
-    uint8_t Imports[0x18];          // ArrayLH<ImportData::Symbol>
-    uint8_t* SourceUrl;             // StringLH
-    unsigned int Frame;
-    unsigned int ImportIndex;
-    ImportData* volatile pNext;     // AtomicPtr<ImportData>
-};
-
-// The import list of MovieDataDef::LoadTaskData: the head is an AtomicPtr (read once into a register), the tail plain.
-struct LoadTaskDataImports142202450
-{
-    uint8_t pad0[0x110];
-    ImportData* volatile pImportData;   // AtomicPtr<ImportData>
-    ImportData* pImportDataLast;
-};
-
-// src: PC_PDB_2019 Scaleform::GFx::LoadProcess (1056 bytes)
-class LoadProcess
-{
-public:
-    void AddImportData(ImportData* pnode);
-
-    uint8_t pad0[0x38];
-    LoadTaskDataImports142202450* pLoadData;    // Ptr<MovieDataDef::LoadTaskData>
-    uint8_t pad40[0x36c - 0x40];
-    unsigned int ImportIndex;
-    uint8_t pad370[0x378 - 0x370];
-    unsigned int ImportDataCount;
-    uint8_t pad37c[0x390 - 0x37c];
-    ImportData* pImportData;
-};
-
-void LoadProcess::AddImportData(ImportData* pnode)
-{
-    pnode->ImportIndex = ImportIndex++;
-    if (!pImportData)
-        pImportData = pnode;
-    LoadTaskDataImports142202450* pdata = pLoadData;
-    if (!pdata->pImportData) {
-        pdata->pImportData = pnode;
-        pdata->pImportDataLast = pnode;
-    } else {
-        pdata->pImportDataLast->pNext = pnode;
-        pdata->pImportDataLast = pnode;
-    }
-    ImportDataCount++;
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_142202450
-
 // @f4 0x1422024a0
 // Scaleform::GFx::ResourceData::DataInterface::AddRef   gfx_resourcehandle.h:380
 namespace f4m_1422024b0 {
@@ -983,138 +836,6 @@ void ResourceData_DataInterface_AddRef(void* apArg1, void* apArg2)
     Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
 }
 }   // namespace f4m_1422024b0
-
-// @f4 0x1422024b0
-// Scaleform::GFx::LoadProcess::BeginSWFLoading   gfx_loadprocess.cpp:295
-namespace f4m_1422024c0 {
-struct EventContext1422024c0_1422024c0
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    void* data18;                   
-    void* data20;                   
-    uint64_t unk28;                 
-    uint64_t unk30;                 
-    uint64_t unk38;                 
-    void* data40;                   
-    uint64_t unk48;                 
-};
-
-struct ConditionObject1422024c0_1422024c0
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    uint64_t unk18;                 
-    uint64_t unk20;                 
-    uint64_t unk28;                 
-    uint64_t unk30;                 
-    uint64_t unk38;                 
-    uint64_t unk40;                 
-    uint64_t unk48;                 
-    uint8_t unk50[0x280];           
-};
-
-struct TargetComponent1422024c0_1422024c0
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    uint64_t unk18;                 
-    uint64_t unk20;                 
-    uint64_t unk28;                 
-    uint64_t unk30;                 
-    uint64_t unk38;                 
-    uint64_t unk40;                 
-    uint64_t unk48;                 
-    uint64_t unk50;                 
-    uint64_t unk58;                 
-    uint64_t unk60;                 
-    uint64_t unk68;                 
-    uint64_t unk70;                 
-    uint64_t unk78;                 
-    uint64_t unk80;                 
-    uint64_t unk88;                 
-    uint64_t unk90;                 
-    uint64_t unk98;                 
-    uint64_t unka0;                 
-    uint64_t unka8;                 
-    uint64_t unkb0;                 
-    uint64_t unkb8;                 
-    uint64_t unkc0;                 
-    uint64_t unkc8;                 
-    uint32_t configValue;           
-};
-
-struct Object1422024c0_1422024c0
-{
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    EventContext1422024c0_1422024c0* context; 
-    uint64_t unk20;                 
-    uint64_t unk28;                 
-    uint64_t unk30;                 
-    TargetComponent1422024c0_1422024c0* component; 
-    uint64_t unk40;                 
-    uint64_t unk48;                 
-    uint8_t unk50[0x280];           
-    uint8_t unk2d0[0x80];           
-    uint16_t sourceValue;           
-};
-
-bool GFx_SWFProcessInfo_Initialize(ConditionObject1422024c0_1422024c0* condition, void* passthrough, void* data18, void* data40, void* data20, bool flag);
-void MovieDataDef_LoadTaskData_BeginSWFLoading(TargetComponent1422024c0_1422024c0* component, void* dataBuffer);
-
-bool GFx_LoadProcess_BeginSWFLoading(Object1422024c0_1422024c0* object, void* passthrough)
-{
-    EventContext1422024c0_1422024c0* context = object->context;
-
-    void* data18 = context->data18;
-    void* data20 = context->data20;
-    void* data40 = context->data40;
-
-    if (!GFx_SWFProcessInfo_Initialize((ConditionObject1422024c0_1422024c0*)((char*)object + 0x50), passthrough, data18, data40, data20, true))
-        return false;
-
-    object->component->configValue = object->sourceValue;
-    MovieDataDef_LoadTaskData_BeginSWFLoading(object->component, object->unk2d0);
-    return true;
-}
-}   // namespace f4m_1422024c0
-
-// @f4 0x142202510
-// Scaleform::GFx::LoadStates::BuildURL   gfx_loadprocess.cpp:136
-namespace f4m_142202520 {
-struct Inner_142202520 {
-    virtual void unk00();
-    virtual void unk08(void* a, void* b);
-};
-
-struct Holder_142202520 {
-    uint64_t unk00;
-    uint64_t unk08;
-    struct {
-        uint64_t unk00;
-        uint64_t unk08;
-        uint64_t unk10;
-        Inner_142202520* inner;  
-    }* unk10;
-};
-
-void GFx_URLBuilder_DefaultBuildURL(void* a, void* b);
-
-void GFx_LoadStates_BuildURL(Holder_142202520* holder, void* a, void* b)
-{
-    Inner_142202520* inner = holder->unk10->inner;
-    if (inner == 0) {
-        GFx_URLBuilder_DefaultBuildURL(a, b);
-    } else {
-        inner->unk08(a, b);
-    }
-}
-}   // namespace f4m_142202520
 
 // @f4 0x142202540
 // Scaleform::GFx::LoadProcess::CleanupFrameTags   gfx_loadprocess.cpp:355
@@ -1885,31 +1606,6 @@ Result_142203810* GFx_SubImageResourceCreator_CreateSubImageResourceData(Result_
     return result;
 }
 }   // namespace f4m_142203810
-
-// @f4 0x1422038e0
-// Scaleform::GFx::LoadStates::GetImageCreator   gfx_loadprocess.cpp:103
-namespace f4m_1422038f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-void* GFx_LoadStates_GetImageCreator(Object* apArg1)
-{
-    return apArg1->m10->m20;
-}
-}   // namespace f4m_1422038f0
 
 // @f4 0x142203900
 // Scaleform::GFx::LoadStates::GetLoadTimeImageCreator   gfx_loadprocess.cpp:87

@@ -20,6 +20,12 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiAlphaProperty
 
+void NiAlphaProperty::LoadBinary(NiStream &kStream) {
+    NiProperty::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uFlags);
+    NiStreamLoadBinary(kStream, m_ucAlphaTestRef);
+}
+
 void NiAlphaProperty::LinkObject(NiStream &kStream) {
     NiProperty::LinkObject(kStream);
 }

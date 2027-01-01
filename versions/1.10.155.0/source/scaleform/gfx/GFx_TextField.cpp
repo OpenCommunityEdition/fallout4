@@ -1,11 +1,16 @@
 #include "scaleform/gfx/gfx_textfield.h"
+#include "scaleform/gfx/text/text_editorkit.h"
 #include "scaleform/kernel/sf_autoptr.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_treetext.h"
+#include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_docview.h"
+#include "scaleform/render/text/text_styledtext.h"
 
 namespace Scaleform { namespace GFx {
 
@@ -34,6 +39,13 @@ bool TextField::OnLosingKeyboardFocus(InteractiveObject *apInteractiveObject, un
     return true;
 }
 
+void TextField::ResetBlink(bool abValue, bool abValue2) {
+    if (pDocument->GetEditorKit() && !pDocument->GetEditorKit()->IsReadOnly()) {
+        static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->ResetBlink(abValue, abValue2);
+        static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+    }
+}
+
 void TextField::ClearIdImageDescAssoc() {
     StringHashLH<Ptr<Render::Text::ImageDesc>, 2, String::NoCaseHashFunctor,
         StringLH_HashNode<Ptr<Render::Text::ImageDesc>, String::NoCaseHashFunctor>,
@@ -44,6 +56,84 @@ void TextField::ClearIdImageDescAssoc() {
         Memory::pGlobalHeap->Free(pImageDescAssoc2);
     }
     pImageDescAssoc = 0;
+}
+
+void TextField::ReleaseCompositionString() {
+    if (pDocument->GetEditorKit()) {
+        static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->ReleaseCompositionString();
+        static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+    }
+}
+
+const wchar_t *TextField::GetCompositionString() {
+    Render::Text::CompositionStringBase *pCompositionString = pDocument->GetEditorKit()->GetCompositionString();
+    if (pCompositionString) {
+        pCompositionString->AddRef();
+        const wchar_t *pText = pCompositionString->GetText();
+        pCompositionString->Release();
+        return pText;
+    }
+    return 0;
+}
+
+void TextField::SetCompositionStringText(const wchar_t *apValue, unsigned __int64 aiValue) {
+    if (pDocument->GetEditorKit()) {
+        Render::Text::CompositionStringBase *pCompositionString = pDocument->GetEditorKit()->GetCompositionString();
+        if (pCompositionString) {
+            pCompositionString->AddRef();
+            static_cast<Text::CompositionString *>(pCompositionString)->SetText(apValue, aiValue);
+            static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+            pCompositionString->Release();
+        }
+    }
+}
+
+void TextField::SetCompositionStringPosition(unsigned __int64 aiValue) {
+    if (pDocument->GetEditorKit()) {
+        Render::Text::CompositionStringBase *pCompositionString = pDocument->GetEditorKit()->GetCompositionString();
+        if (pCompositionString) {
+            pCompositionString->AddRef();
+            static_cast<Text::CompositionString *>(pCompositionString)->SetPosition(aiValue);
+            static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+            pCompositionString->Release();
+        }
+    }
+}
+
+void TextField::SetCursorInCompositionString(unsigned __int64 aiValue) {
+    if (pDocument->GetEditorKit()) {
+        Render::Text::CompositionStringBase *pCompositionString = pDocument->GetEditorKit()->GetCompositionString();
+        if (pCompositionString) {
+            pCompositionString->AddRef();
+            static_cast<Text::CompositionString *>(pCompositionString)->SetCursorPosition(aiValue);
+            static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+            pCompositionString->Release();
+        }
+    }
+}
+
+void TextField::HighlightCompositionStringText(unsigned __int64 aiValue, unsigned __int64 aiValue2, Text::IMEStyle::Category aeCategory) {
+    if (pDocument->GetEditorKit()) {
+        Render::Text::CompositionStringBase *pCompositionString = pDocument->GetEditorKit()->GetCompositionString();
+        if (pCompositionString) {
+            pCompositionString->AddRef();
+            static_cast<Text::CompositionString *>(pCompositionString)->HighlightText(aiValue, aiValue2, aeCategory);
+            static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+            pCompositionString->Release();
+        }
+    }
+}
+
+unsigned long TextField::GetSelectedTextColor() const {
+    if (pDocument->GetEditorKit())
+        return static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->GetActiveSelectionTextColor();
+    return 0xFFFFFFFF;
+}
+
+unsigned long TextField::GetSelectedBackgroundColor() const {
+    if (pDocument->GetEditorKit())
+        return static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->GetActiveSelectionBackgroundColor();
+    return 0xFF000000;
 }
 
 void TextField::SetXScale(double adValue) {
@@ -62,6 +152,31 @@ void TextField::SetRotation(double adValue) {
     Flags |= 0x2000;
     static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
     DisplayObjectBase::SetRotation(adValue);
+}
+
+void TextField::SetBackgroundColor(const Render::Color &arColor) {
+    pDocument->SetBackgroundColor(arColor.Raw);
+    static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+}
+
+void TextField::SetBorderColor(const Render::Color &arColor) {
+    pDocument->SetBorderColor(arColor.Raw);
+    static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+}
+
+Render::Color TextField::GetTextColor() const {
+    return Render::Color(pDocument->GetStyledText()->GetDefaultTextFormat()->GetColor32());
+}
+
+const String *TextField::GetRestrict() const {
+    if (pDocument->GetEditorKit())
+        return static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->GetRestrict();
+    return 0;
+}
+
+void TextField::ClearRestrict() {
+    if (pDocument->GetEditorKit())
+        static_cast<Text::EditorKit *>(pDocument->GetEditorKit())->ClearRestrict();
 }
 
 }}  // namespace Scaleform::GFx

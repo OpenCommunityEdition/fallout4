@@ -1,7 +1,9 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 
 void hkbClipGenerator::getNumTracksNumFloatTracksAndAnimation(const hkbContext &arHkbContext, int aiValue, int &arValue, int &arValue2,
                                                               hkaAnimation *&arValue3) {}
@@ -19,3 +21,9 @@ float hkbClipGenerator::getLocalLocalTime() const {
 void hkbClipGenerator::deactivateInternal() {
     m_ignoreStartTime = false;
 }
+
+hkbNode *hkbClipGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbClipGenerator(*this);
+}
+
+hkbClipTrigger::hkbClipTrigger(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_event(aFinishLoadedObjectFlag) {}

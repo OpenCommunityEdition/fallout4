@@ -1,7 +1,5 @@
 {
 "3": {
-"?AIProcess_ProcessGreet@f4m_1403139d0@@YAXPEAX0II00EEEE@Z": "?ProcessGreet@AIProcess@@QEAA_NPEAVActor@@W4DIALOGUE_TYPE@@W4DIALOGUE_SUBTYPE@@PEAVTESObjectREFR@@PEAVBGSDialogueBranch@@_N555@Z",
-"?DAT_142c49180@f4m_1403139d0@@3MA": "__real@40000000",
 "?DAT_142c72c24@f4m_140313900@@3QBDB": "??_C@_05PCAHBOJM@?$CFs?6?$CFs?$AA@",
 "?DAT_142c75ec8@f4m_140313600@@3PAEA": "??_7TESFlora@@6BTESBoundAnimObject@@@",
 "?DAT_142c76208@f4m_140313600@@3PAEA": "??_7TESFlora@@6BTESFullName@@@",
@@ -32,7 +30,6 @@
 "?TESFile_GetTESChunk@f4m_1403137a0@@YAIPEAUPluginFile@1@@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESFile_NextChunk@f4m_1403137a0@@YA_NPEAUPluginFile@1@@Z": "?NextChunk@TESFile@@QEAA_NXZ",
 "?TESFlora_Activate@f4m_1403138e0@@YAXPEAUObject@1@@Z": "?Activate@TESFlora@@UEAA_NPEAVTESObjectREFR@@0PEAVTESBoundObject@@H@Z",
-"?TESFlora_CalculateDoFavor@f4m_1403139d0@@YAIPEAXPEAUSource@1@EIM@Z": "?CalculateDoFavor@TESFlora@@UEBA?AW4COMMAND_REFUSAL_TYPE@@PEAVActor@@_NPEAVTESObjectREFR@@M@Z",
 "?TESFlora_GetActivateText@TESFlora@f4m_140313900@@QEAA_NPEAUObjectReference@2@AEAVBSString@2@@Z": "?GetActivateText@TESFlora@@UEAA_NPEAVTESObjectREFR@@AEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
 "?TESFlora_Load@TESFlora@f4m_1403137a0@@QEAA_NPEAUPluginFile@2@@Z": "?Load@TESFlora@@UEAA_NPEAVTESFile@@@Z",
 "?TESFlora_ctor@f4m_140313600@@YA_K_K@Z": "??0TESFlora@@QEAA@XZ",
@@ -54,7 +51,6 @@
 "?destroy_sFloraFactory@f4m_142b63db0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sFloraFactory''",
 "?init_FLORregister@f4m_1429c3500@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'FLORregister''",
 "?init_sFloraFactory@f4m_1429c35c0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sFloraFactory''",
-"?pPlayer@f4m_1403139d0@@3PEAXEA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?sFloraFactory_f@f4m_1429c35c0@@3PEAXEA": "sFloraFactory",
 "?sFloraFactory_f@f4m_142b63db0@@3UFloraFormFactory@1@A": "sFloraFactory",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",

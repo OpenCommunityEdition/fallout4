@@ -322,61 +322,6 @@ hkbTwistModifier::hkbTwistModifier() :
 }   // namespace f4m_141ef66a0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef6720
-// hkbTwistModifier::hkbTwistModifier   hkbtwistmodifier.cpp:38
-namespace f4m_141ef6730 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    __int64 m30; // +0x30
-    uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x1f];
-    void* m80; // +0x80
-    int m88; // +0x88
-    unsigned int m8c; // +0x8c
-    void* m90; // +0x90
-    int m98; // +0x98
-    unsigned int m9c; // +0x9c
-};
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142ea0f38[];
-void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor(void*, void*);
-
-void* hkbTwistModifier_ctor(Object2* apArg1, Object* apArg2)
-{
-    hkbNode_ctor(apArg1, apArg2);
-    apArg1->m0 = DAT_142def588;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m0 = DAT_142ea0f38;
-    (&apArg1->m8c)[0] = 0x80000000;
-    apArg1->m80 = 0;
-    (&apArg1->m88)[0] = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->m9c = 0x80000000;
-    hkString_memCpy(&apArg1->m60, &apArg2->m60, 0 + 0x1b);
-    apArg1->m30 |= 1;
-    return apArg1;
-}
-}   // namespace f4m_141ef6730
-
 // @f4 0x141ef67b0
 // hkbTwistModifier::activate   hkbtwistmodifier.cpp:60
 namespace f4m_141ef67c0 {
@@ -462,28 +407,6 @@ int hkbTwistModifier_deactivate(Object* apArg1)
     return 0;
 }
 }   // namespace f4m_141ef68b0
-
-// @f4 0x141ef6a80
-// hkbTwistModifier::cloneNode   hkbtwistmodifier.cpp:139
-namespace f4m_141ef6a90 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTwistModifier_ctor(uint64_t, uint64_t);
-
-void hkbTwistModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xa0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbTwistModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef6a90
 
 // @f4 0x141ef6b30
 // hkbTwistModifier::hkbTwistModifier   hkbtwistmodifier.cpp:48
@@ -610,39 +533,3 @@ void hkbTwistModifier_dtor(BufferPair_141ef6bf0* object)
     hkbNode_dtor(reinterpret_cast<Object_141ef1630*>(object));
 }
 }   // namespace f4m_141ef6bf0
-
-// @f4 0x141ef6d10
-// hkbTwistModifier::`scalar deleting destructor'
-namespace f4m_141ef6d20 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbTwistModifier_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ef6d20(hkObj* self, uint32_t flags) {
-    hkbTwistModifier_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xa0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ef6d20

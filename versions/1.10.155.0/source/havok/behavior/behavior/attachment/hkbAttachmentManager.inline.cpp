@@ -7,11 +7,13 @@ class __declspec(dllexport) hkbPhysicsInterface;
 
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/attachment/hkbattachmentinstance.h"
+#include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -25,6 +27,14 @@ class __declspec(dllexport) hkbPhysicsInterface;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -41,6 +51,7 @@ template hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkbAttachmentInstance *>::~hkArrayBase();
 template hkLocalArray<hkbAttachmentInstance *>::~hkLocalArray();
 template hkbAttachmentInstance *& hkArrayBase<hkbAttachmentInstance *>::operator[](int);
+template struct EmitConversion<hkEnum<hkbAttachmentSetup::AttachmentType, signed char>, hkbAttachmentSetup::AttachmentType>;
 template void hkArrayBase<hkbAttachmentInstance *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbAttachmentInstance *>::_pushBack(hkMemoryAllocator &, hkbAttachmentInstance *const &);
 template void hkArrayBase<hkbAttachmentInstance *>::clear();

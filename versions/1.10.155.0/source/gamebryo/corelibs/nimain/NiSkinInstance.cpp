@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/niskinpartition.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 void NiSkinInstance::CopyMembers(NiSkinInstance *pkDest, NiCloningProcess &kCloning) {
     NiObject::CopyMembers(pkDest, kCloning);
@@ -46,6 +47,17 @@ bool NiSkinInstance::RegisterStreamables(NiStream &kStream) {
     for (unsigned int j = 0; j < uiBoneCount; ++j)
         m_ppkBones[j]->RegisterStreamables(kStream);
     return true;
+}
+
+void NiSkinInstance::SaveBinary(NiStream &kStream) {
+    NiObject::SaveBinary(kStream);
+    kStream.SaveLinkID(m_spSkinData);
+    kStream.SaveLinkID(m_spSkinPartition);
+    kStream.SaveLinkID(m_pkRootParent);
+    unsigned int uiBoneCount = m_spSkinData->GetBoneCount();
+    NiStreamSaveBinary(kStream, uiBoneCount);
+    for (unsigned int i = 0; i < uiBoneCount; ++i)
+        kStream.SaveLinkID(m_ppkBones[i]);
 }
 
 NiAVObject *NiSkinInstance::GetLowestCommonAncestor(NiAVObject *pkBone, NiAVObject *pkRoot) const {

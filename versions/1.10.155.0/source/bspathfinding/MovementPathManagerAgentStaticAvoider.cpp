@@ -1,7 +1,11 @@
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementstaticavoider.h"
+#include "bspathfinding/movementerror.h"
 #include "bspathfinding/movementpathmanageragentstaticavoider.h"
 #include "bssystem/bsfixedstring.h"
 
@@ -20,6 +24,10 @@ SettingT<INISettingCollection> fDefaultStaticAvoidNodeRadiusSC("fDefaultStaticAv
 IMovementSetStaticAvoider::~IMovementSetStaticAvoider() {}
 
 IMovementQueryStaticAvoider::~IMovementQueryStaticAvoider() {}
+
+MovementPathManagerAgentStaticAvoider::MovementPathManagerAgentStaticAvoider() : MyID(0), pRegisterInterface(0),
+                                                                             fErrorDistanceThreshold(0.0f), fErrorTimeThreshold(0.0f),
+                                                                             eState(IDLE) {}
 
 const BSFixedString &MovementPathManagerAgentStaticAvoider::GetAgentType() const {
     static BSFixedString typeString("Static Avoider");
@@ -49,4 +57,16 @@ void MovementPathManagerAgentStaticAvoider::UnregisterWithController() {
 
 void MovementPathManagerAgentStaticAvoider::Init(BSPathingStreamRead &arPathingStreamRead) {
     ResetErrorTracker();
+}
+
+void MovementPathManagerAgentStaticAvoider::ClearPath() {
+    spRequest = 0;
+}
+
+bool MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors() const {
+    return ErrorTracker.QBuffering();
+}
+
+const MovementErrorTracker &MovementPathManagerAgentStaticAvoider::GetErrorTracker() const {
+    return ErrorTracker;
 }

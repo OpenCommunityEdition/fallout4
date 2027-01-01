@@ -274,6 +274,8 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { na
 
 TextEventEx::TextEventEx(VM &arVM, const ClassInfo &arClassInfo) : fl_events::TextEvent(arVM, arClassInfo) {}
 
+InteractiveObjectEx::InteractiveObjectEx(VM &arVM, const ClassInfo &arClassInfo) : DisplayObjectEx(arVM, arClassInfo) {}
+
 }}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_gfx
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx {
@@ -325,5 +327,7 @@ GamePadAnalogEvent::GamePadAnalogEvent(VM &arVM, const ClassInfo &arClassInfo) :
 Extensions::Extensions(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(arVM, arClassInfo) {}
 
 FocusManager::FocusManager(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(arVM, arClassInfo) {}
+
+TextFieldEx::TextFieldEx(VM &arVM, const ClassInfo &arClassInfo) : InteractiveObjectEx(arVM, arClassInfo) {}
 
 }}}}}  // namespace Scaleform::GFx::AS3::ClassTraits::fl_gfx

@@ -4,6 +4,7 @@ class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkQTransformf;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 

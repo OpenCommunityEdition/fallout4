@@ -12,9 +12,7 @@
 "3": {
 "?BSEffectShaderPropertyFloatController_GetCtlrID@f4m_1428c60e0@@YAPEAXPEAUObject_1428c60e0@1@@Z": "?GetCtlrID@BSEffectShaderPropertyFloatController@@UEAAPEBDXZ",
 "?BSEffectShaderPropertyFloatController_GetTargetFloatValue@f4m_1428c6000@@YAI_K0@Z": "?GetTargetFloatValue@BSEffectShaderPropertyFloatController@@MEAAXAEAM@Z",
-"?BSEffectShaderPropertyFloatController_LoadBinary@Record@f4m_1428c5c30@@QEAAXPEAUFile@2@@Z": "?LoadBinary@BSEffectShaderPropertyFloatController@@UEAAXAEAVNiStream@@@Z",
 "?BSEffectShaderPropertyFloatController_QTarget@f4m_1428c6100@@YAPEAIPEAUObject_1428c6100@1@@Z": "?QTarget@BSEffectShaderPropertyFloatController@@IEBAPEAMXZ",
-"?BSEffectShaderPropertyFloatController_SaveBinary@Controller_NiFloatInterpController_SaveBinary@f4m_1428c5ce0@@UEAAXPEAUStream_1428c5ce0@2@@Z": "?SaveBinary@BSEffectShaderPropertyFloatController@@UEAAXAEAVNiStream@@@Z",
 "?BSEffectShaderPropertyFloatController_ms_RTTI@f4m_142b4fbe0@@3UTypeRegistration@1@A": "?ms_RTTI@BSEffectShaderPropertyFloatController@@2VNiRTTI@@B",
 "?BSEffectShaderPropertyFloatController_uiFloatOffsetTableA@f4m_1428c5e30@@3PAIA": "?uiFloatOffsetTableA@BSEffectShaderPropertyFloatController@@1PAIA",
 "?BSEffectShaderPropertyFloatController_uiFloatOffsetTableA@f4m_1428c6000@@3PAEA": "?uiFloatOffsetTableA@BSEffectShaderPropertyFloatController@@1PAIA",
@@ -30,8 +28,6 @@
 "?MemoryManager_Deallocate@f4m_1428c5b20@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428c5b20@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiFloatInterpController_CopyMembers@f4m_1428c5b20@@YAXPEAVBSEffectShaderPropertyFloatController@1@0PEAX@Z": "?CopyMembers@NiFloatInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiFloatInterpController_LoadBinary@f4m_1428c5c30@@YAXPEAURecord@1@PEAUFile@1@@Z": "?LoadBinary@NiFloatInterpController@@UEAAXAEAVNiStream@@@Z",
-"?NiFloatInterpController_SaveBinary@Controller_NiFloatInterpController_SaveBinary@f4m_1428c5ce0@@QEAAXPEAUStream_1428c5ce0@2@@Z": "?SaveBinary@NiFloatInterpController@@UEAAXAEAVNiStream@@@Z",
 "?NiFloatInterpController_ctor@f4m_1428c5b20@@YAXPEAVBSEffectShaderPropertyFloatController@1@@Z": "??0NiFloatInterpController@@IEAA@XZ",
 "?NiFloatInterpController_ms_RTTI@f4m_142b4fbe0@@3UTypeInfo@1@A": "?ms_RTTI@NiFloatInterpController@@2VNiRTTI@@B",
 "?NiInterpController_INVALID_TIME@f4m_1428c5e30@@3MA": "?INVALID_TIME@NiInterpController@@2MB",

@@ -1275,21 +1275,3 @@ int toupper_f(char c)
     return c;
 }
 }   // namespace f4m_14175d250
-
-// @f4 0x14175d260
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_14175d270 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_14175d270
-
-// @f4 0x14175d270
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_14175d280 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_14175d280

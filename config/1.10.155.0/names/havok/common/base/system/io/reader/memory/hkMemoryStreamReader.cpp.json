@@ -9,7 +9,6 @@
 "3": {
 "?DAT_142c4a7c0@f4m_141935880@@3QBQEBXB": "??_7hkBaseObject@@6B@",
 "?DAT_142dd7f38@f4m_141935880@@3QBQEBXB": "??_7hkMemoryStreamReader@@6B@",
-"?hkMath_min2@f4m_141935a70@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkMemUtil_memCpy@f4m_1419359b0@@YAXPEAXPEBXH@Z": "?memCpy@hkMemUtil@@YAXPEAXPEBXH@Z",
 "?hkMemoryRouter_easyFree@f4m_141935880@@YAXPEAX0@Z": "?easyFree@hkMemoryRouter@@SAXAEAVhkMemoryAllocator@@PEAX@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141935880@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

@@ -361,40 +361,6 @@ hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(const hkbCu
 }   // namespace f4m_141f4adf0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f4af80
-// hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes   hkbcustomtestgenerator.cpp:118
-namespace f4m_141f4af90 {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
-
-// src: RTTI
-class hkbCustomTestGeneratorNestedTypesBase
-{
-public:
-    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag flag);
-    virtual ~hkbCustomTestGeneratorNestedTypesBase();
-    char pad08[0x2c0 - 8];
-};
-
-// src: RTTI
-class hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTypesBase
-{
-public:
-    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag);
-    virtual ~hkbCustomTestGeneratorNestedTypes();
-    hkbCustomTestGeneratorNestedTypesBase m_nestedTypeStruct;   // 0x2c0
-};
-
-// src: PC_PDB_2019 0x141f4af90
-hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag)
-    : hkbCustomTestGeneratorNestedTypesBase(flag), m_nestedTypeStruct(flag)
-{
-}
-}   // namespace f4m_141f4af90
-
 // @f4 0x141f4afc0
 // hkbCustomTestGeneratorBoneTypes::hkbCustomTestGeneratorBoneTypes   hkbcustomtestgenerator.cpp:124
 namespace f4m_141f4afd0 {

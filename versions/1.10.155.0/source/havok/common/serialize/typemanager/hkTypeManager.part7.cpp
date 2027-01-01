@@ -1046,50 +1046,6 @@ void hkTypeManager_makeTuple(void* apArg1, void* apArg2, int apArg3)
 }
 }   // namespace f4m_141936920
 
-// @f4 0x141936990
-// hkTypeManager::replaceParent   hktypemanager.cpp:493
-namespace f4m_1419369a0 {
-class hkTypeManager
-{
-public:
-    enum SubType
-    {
-        SUB_PTR = 7,
-        SUB_ARRAY = 8,
-        SUB_TUPLE = 9
-    };
-    struct Type
-    {
-        SubType m_subType;
-        Type* m_parent;
-    };
-
-    Type* makePointer(Type* parent);
-    Type* makeArray(Type* parent);
-    Type* makeTuple(Type* parent, int size);
-    Type* replaceParent(Type* typeIn, Type* parent);
-};
-
-int hkTypeManager_Type_getTupleSize(hkTypeManager::Type* type);
-
-// src: PC_PDB_2019 0x1419369a0
-hkTypeManager::Type* hkTypeManager::replaceParent(Type* typeIn, Type* parent)
-{
-    if (typeIn->m_parent == parent)
-        return typeIn;
-    switch (typeIn->m_subType)
-    {
-    case SUB_PTR:
-        return makePointer(parent);
-    case SUB_ARRAY:
-        return makeArray(parent);
-    case SUB_TUPLE:
-        return makeTuple(parent, hkTypeManager_Type_getTupleSize(typeIn));
-    }
-    return 0;
-}
-}   // namespace f4m_1419369a0
-
 // @f4 0x141936b40
 // hkTypeManager::parseTypeExpression   hktypemanager.cpp:642
 namespace f4m_141936b50 {

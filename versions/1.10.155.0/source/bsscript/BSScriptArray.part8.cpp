@@ -9,62 +9,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x142718040
-// BSScript::Array::~Array   bsscriptarray.cpp:30
-namespace f4m_142718050 {
-// One stored element; the array stores them 0x10 bytes apart.  src: reasoned name
-struct StoredElement
-{
-    char pad0[0x10];
-};
-
-// The array of stored elements.  src: reasoned name
-struct StoredArray
-{
-    BSTArrayHeapAllocator m_allocator;  // +0x00
-    BSTArrayBase m_base;                // +0x10
-};
-
-// The owner of the array.  src: reasoned name
-struct ArrayOwner
-{
-    char pad0[0x18];
-    StoredArray m_array;  // +0x18
-};
-
-// Destroys one stored element.  src: reasoned name
-void BSScript_Variable_Cleanup(StoredElement* aElement);
-
-// The array base's destructor.  src: reasoned name
-void BSTArrayBase_dtor(BSTArrayBase* aBase);
-
-// The allocator's destructor.  src: reasoned name
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* aAllocator);
-
-// Destroys the array and its elements.  src: reasoned name
-void BSScript_Array_dtor(ArrayOwner* self)
-{
-    StoredArray* array = &self->m_array;
-    if (array->m_allocator.data)
-    {
-        if (array->m_base.size)
-        {
-            size_t count = array->m_base.size;
-            StoredElement* element = (StoredElement*)array->m_allocator.data;
-            do
-            {
-                BSScript_Variable_Cleanup(element);
-                element = (StoredElement*)((char*)element + 0x10);
-            } while (--count);
-        }
-        array->m_allocator.Deallocate();
-        array->m_base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->m_base);
-    BSTArrayHeapAllocator_dtor(&array->m_allocator);
-}
-}   // namespace f4m_142718050
-
 // @f4 0x142718280
 // BSScript::Array::PreSave   bsscriptarray.cpp:111
 namespace f4m_142718290 {

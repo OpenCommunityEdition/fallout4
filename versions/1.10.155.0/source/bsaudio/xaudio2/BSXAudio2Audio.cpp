@@ -11,6 +11,8 @@
 #include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bsresource/bsresourceid.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -23,6 +25,7 @@ extern MEM_CONTEXT etMemContextS;
 namespace { extern BSFixedString XAudio2Name; }
 extern AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4> > *registerBSXAudio2Audio;
 namespace { extern BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> spMainGraph; }
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
 
@@ -125,9 +128,24 @@ BSXAudio2Audio::~BSXAudio2Audio() {
     BSXAudio2GameSound::ClearDefaultOutputMatrices();
 }
 
+unsigned int BSXAudio2Audio::QChannelMask() const {
+    return spMainGraph->QChannelMask();
+}
+
+BSGameSound *BSXAudio2Audio::GetGameSound(const BSResource::ID &arFile) {
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    return new BSXAudio2GameSound(arFile);
+}
+
 void BSXAudio2Audio::ReleaseGameSound(BSGameSound *apSound) {
     AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
     delete apSound;
+}
+
+IXAudio2 *BSXAudio2Audio::QXAudio2InstancePtr() const {
+    if (spMainGraph)
+        return spMainGraph->QXAudio2Instance();
+    return 0;
 }
 
 void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice *apVoice) {

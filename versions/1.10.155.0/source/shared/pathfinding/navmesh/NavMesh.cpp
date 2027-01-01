@@ -1,19 +1,20 @@
 #include "bscore/bstarray.h"
-#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesh.local.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
+#include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
 #include "shared/sharedenums.h"
-#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
-namespace { extern SettingT<INISettingCollection> uNavmeshTriangleCountInteriorWarnThreshold; }
-namespace { extern SettingT<INISettingCollection> uNavmeshTriangleCountWarnThreshold; }
+extern TES *tes;
 
 SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavMeshGeneration", false);
 
@@ -35,13 +36,16 @@ SettingT<INISettingCollection> uNavmeshTriangleCountWarnThreshold("uNavmeshTrian
 SettingT<INISettingCollection> uNavmeshTriangleCountInteriorWarnThreshold("uNavmeshTriangleCountInteriorWarnThreshold:NavMeshGeneration",
     5000u);
 
-unsigned int GetTriangleThresholdForCell(TESObjectCELL *apCell) {
-    if (apCell && apCell->GetFullySeen())
-        return uNavmeshTriangleCountInteriorWarnThreshold.UInt();
-    return uNavmeshTriangleCountWarnThreshold.UInt();
+}  // namespace
+
+NavMesh::~NavMesh() {
+    if (pNavmeshInfo && pNavmeshInfo->QNavMesh() == this)
+        pNavmeshInfo->SetNavMesh(0);
 }
 
-}  // namespace
+unsigned int NavMesh::QNavmeshID() const {
+    return GetFormID();
+}
 
 bool NavMesh::CanChangeNavmesh() {
     return true;
@@ -52,6 +56,17 @@ void NavMesh::OnNavmeshChanged() {
 }
 
 void NavMesh::OnNavmeshErrorDetected() {}
+
+void NavMesh::ClearNavMesh(bool abCheckOut, bool abForceCellViewUpdate) {
+    DoClearNavMesh();
+    if (pNavmeshInfo) {
+        unsigned int uiNavmeshID = QNavmeshID();
+        tes->GetNavMeshInfoMap()->DeleteNavMeshInfo(uiNavmeshID);
+        pNavmeshInfo = 0;
+    }
+}
+
+void NavMesh::DeleteDoorPortalFromTriangle(const TESObjectREFR *apDoorRef) {}
 
 void NavMesh::ClearTriangleLinks() {}
 

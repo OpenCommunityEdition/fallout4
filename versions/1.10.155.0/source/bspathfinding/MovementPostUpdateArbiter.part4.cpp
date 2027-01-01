@@ -5,64 +5,6 @@
 #include <string.h>
 #include "BSTArray.h"
 
-// @f4 0x142539290
-// MovementPostUpdateArbiter::~MovementPostUpdateArbiter   movementpostupdatearbiter.cpp:54
-namespace f4m_1425392a0 {
-// Target vftable and the subobject vtables used during teardown.  src: RTTI / vtable layout
-extern "C" {
-extern char DAT_1430333a8[];
-extern char DAT_143033440[];
-extern char DAT_143033470[];
-extern char DAT_143033358[];
-extern char DAT_143033388[];
-extern char IMovementQueryDeltas_TypeString[];
-extern char IMovementDeltaStore_TypeString[];
-void IMovementInterface_dtor(void* obj);
-void MovementArbiter_dtor(void* obj);
-}
-
-struct VTable {
-    void* slots[4];
-    void (*invoke)(void* self, void* arg);
-};
-
-struct Polymorphic {
-    VTable* vtable;
-};
-
-struct Arbiter {
-    VTable* vtable;                 // 0x00
-    char reserved0[0x10];           // 0x08
-    Polymorphic query;              // 0x18
-    Polymorphic store;              // 0x20
-    char reserved1[0x78];           // 0x28
-    Polymorphic* observer;          // 0xa0
-};
-
-// MovementPostUpdateArbiter teardown: release the observer, destroy the two interface subobjects, then the base.
-// src: RTTI (??_R0?AVMovementPostUpdateArbiter@@@8) and the vtable it owns
-void MovementPostUpdateArbiter_teardown(Arbiter* self) {
-    self->vtable = (VTable*)DAT_1430333a8;
-    self->query.vtable = (VTable*)DAT_143033440;
-    self->store.vtable = (VTable*)DAT_143033470;
-
-    if (self->observer) {
-        Polymorphic* observer = self->observer;
-        observer->vtable->invoke(observer, IMovementQueryDeltas_TypeString);
-        observer = self->observer;
-        observer->vtable->invoke(observer, IMovementDeltaStore_TypeString);
-        self->observer = NULL;
-    }
-
-    self->store.vtable = (VTable*)DAT_143033388;
-    IMovementInterface_dtor(&self->store);
-    self->query.vtable = (VTable*)DAT_143033358;
-    IMovementInterface_dtor(&self->query);
-
-    MovementArbiter_dtor(self);
-}
-}   // namespace f4m_1425392a0
-
 // @f4 0x142539480
 // MovementPostUpdateArbiter::RegisterWithController   movementpostupdatearbiter.cpp:110
 namespace f4m_142539490 {
@@ -364,61 +306,6 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
     if (bLastDeltaRequestedStored) arStream.ReadPoint(LastDeltaRequested);
 }
 }   // namespace f4m_1425397e0
-
-// @f4 0x142539940
-// MovementPostUpdateArbiter::GetMovementSpeed   movementpostupdatearbiter.cpp:223
-namespace f4m_142539950 {
-struct Obj {
-    char m_pad[0x38];
-    float m_value;
-};
-
-float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
-}   // namespace f4m_142539950
-
-// @f4 0x142539950
-// MovementPostUpdateArbiter::GetMovementDirection   movementpostupdatearbiter.cpp:231
-namespace f4m_142539960 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* MovementPostUpdateArbiter_GetMovementDirection(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_142539960
-
-// @f4 0x142539960
-// MovementPostUpdateArbiter::GetRotationSpeed   movementpostupdatearbiter.cpp:239
-namespace f4m_142539970 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-};
-
-void* MovementPostUpdateArbiter_GetRotationSpeed(UnkObject* self) {
-    return &self->unk28;
-}
-}   // namespace f4m_142539970
-
-// @f4 0x142539c20
-// MovementPostUpdateArbiter::StoreLastRequestedDelta   movementpostupdatearbiter.cpp:263
-namespace f4m_142539c30 {
-// src: REASONED copies three fields and sets the accompanying marker.
-void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
-    *reinterpret_cast<uint32_t*>(fields + 112) = source[0];
-    *reinterpret_cast<uint32_t*>(fields + 116) = source[1];
-    *reinterpret_cast<uint32_t*>(fields + 120) = source[2];
-    fields[124] = 1;
-}
-}   // namespace f4m_142539c30
 
 // @f4 0x142539ce0
 // AutoRegisterMovementArbiterCreator<MovementPostUpdateArbiter>::AutoRegisterMovementArbiterCreator<MovementPostUpdateArbiter>   movementarbiter.h:157

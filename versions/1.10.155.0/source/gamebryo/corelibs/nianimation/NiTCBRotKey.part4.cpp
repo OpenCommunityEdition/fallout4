@@ -57,52 +57,6 @@ uint32_t NiTCBRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c53fc0
 
-// @f4 0x141c54250
-// NiTCBRotKey::LoadBinary   nitcbrotkey.cpp:209
-namespace f4m_141c54260 {
-struct SaveStream
-{
-    virtual void Close();
-    virtual void Flush();
-    virtual void Seek();
-    virtual void GetSize();
-    virtual void Read();
-    virtual size_t Write(const void* source, size_t size);
-
-    size_t position;
-
-    void WriteValue(const uint32_t& value)
-    {
-        position += Write(&value, sizeof(value));
-    }
-};
-
-struct SaveWriter
-{
-    unsigned char writerState[0x398];
-    SaveStream* stream;
-};
-
-struct SaveRecord
-{
-    uint32_t recordType;
-    uint32_t recordHeader[4];
-    uint32_t firstValue;
-    uint32_t secondValue;
-    uint32_t thirdValue;
-};
-
-void NiRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer);
-
-void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer)
-{
-    NiRotKey_LoadBinary(record, writer);
-    writer->stream->WriteValue(record->firstValue);
-    writer->stream->WriteValue(record->secondValue);
-    writer->stream->WriteValue(record->thirdValue);
-}
-}   // namespace f4m_141c54260
-
 // @f4 0x141c54900
 // NiTCBRotKey::FillDerivedVals   nitcbrotkey.cpp:126
 namespace f4m_141c54910 {

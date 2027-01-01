@@ -1,18 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkLifoAllocator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkLifoAllocator;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkMemoryAllocator;
-#endif
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/allocator/lifo/hklifoallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template hkLifoAllocator::Implementation * hkMemoryAllocator::_blockAlloc<hkLifoAllocator::Implementation>(int);
 template void hkArrayUtil::construct<hkLifoAllocator::Implementation::NonLifoFree>(hkLifoAllocator::Implementation::NonLifoFree *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<void *>(void **, int, void *const &, hkTrait::TraitBool<1>);

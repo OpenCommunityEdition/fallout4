@@ -93,32 +93,6 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }
 }   // namespace f4m_141f76360
 
-// @f4 0x141f763a0
-// BSTweenerModifier::cloneNode   bstweenermodifier.cpp:68
-namespace f4m_141f763b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSTweenerModifier_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f763b0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0xd0);
-    return mem ? BSTweenerModifier_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f763b0
-
 // @f4 0x141f763f0
 // BSTweenerModifier::activate   bstweenermodifier.cpp:75
 namespace f4m_141f76400 {
@@ -159,67 +133,6 @@ extern "C" void BSTweenerModifier_activate(void* self, FUN_141f76400_Src* src)
     *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
 }
 }   // namespace f4m_141f76400
-
-// @f4 0x141f766e0
-// BSTweenerModifier::BSTweenerModifier   bstweenermodifier.cpp:61
-namespace f4m_141f766f0 {
-typedef __m128 hkVector4;
-
-// Stand-in for hkbNode (src: RTTI); its copy constructor is hkbNode_ctor_3.
-class hkbNode_FUN_1418bb5a0
-{
-public:
-    hkbNode_FUN_1418bb5a0(const hkbNode_FUN_1418bb5a0& other);
-    virtual ~hkbNode_FUN_1418bb5a0();
-
-    char pad08[0x50 - 0x8];
-};
-
-// src: RTTI (class name)
-class hkbModifier : public hkbNode_FUN_1418bb5a0
-{
-public:
-    virtual ~hkbModifier();
-
-    bool m_enable;                  // 0x50
-};
-
-// src: RTTI (class name); member names are descriptive guesses.
-class BSTweenerModifier : public hkbModifier
-{
-public:
-    BSTweenerModifier(const BSTweenerModifier& other);
-    virtual ~BSTweenerModifier();
-
-    bool tweenPosition;             // 0x58
-    bool tweenRotation;             // 0x59
-    bool useTweenDuration;          // 0x5A
-    float tweenDuration;            // 0x5C
-    hkVector4 targetPosition;       // 0x60
-    hkVector4 targetRotation;       // 0x70
-    float duration;                 // 0x80
-    hkVector4 startPosition;        // 0x90
-    hkVector4 startRotation;        // 0xA0
-    hkVector4 lastPosition;         // 0xB0
-    float time;                     // 0xC0
-};
-
-BSTweenerModifier::BSTweenerModifier(const BSTweenerModifier& other)
-    : hkbModifier(other),
-      tweenPosition(other.tweenPosition),
-      tweenRotation(other.tweenRotation),
-      useTweenDuration(other.useTweenDuration),
-      tweenDuration(other.tweenDuration),
-      targetPosition(other.targetPosition),
-      targetRotation(other.targetRotation),
-      duration(other.duration),
-      startPosition(other.startPosition),
-      startRotation(other.startRotation),
-      lastPosition(other.lastPosition),
-      time(other.time)
-{
-}
-}   // namespace f4m_141f766f0
 
 // @f4 0x141f76820
 // BSTweenerModifier::`scalar deleting destructor'

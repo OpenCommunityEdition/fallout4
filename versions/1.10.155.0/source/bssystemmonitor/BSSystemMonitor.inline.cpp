@@ -40,6 +40,7 @@ class __declspec(dllexport) BSSystemMonitorMessageToggleMemOps;
 #include "bscore/bstobjectarena.h"
 #endif
 
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<SendModelInfoFunctor>(SendModelInfoFunctor &);
 template void BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSSysMonFrameCaptured> *const &>(unsigned int, unsigned int, BSTEventSink<BSSysMonFrameCaptured> *const &);
 template unsigned int Find<BSTEventSink<BSSysMonFrameCaptured> *, ArrayEqualFunctor<BSTEventSink<BSSysMonFrameCaptured> *, BSTEventSink<BSSysMonFrameCaptured> *>, BSTArrayHeapAllocator, BSTEventSink<BSSysMonFrameCaptured> *>(BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSSysMonFrameCaptured> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSSysMonFrameCaptured> *, BSTEventSink<BSSysMonFrameCaptured> *> const &);
 template unsigned int Find<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator, BSTEventSink<BSSysMonFrameCaptured> *>(BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSSysMonFrameCaptured> *const &);
@@ -88,7 +89,6 @@ template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEve
 template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<SendModelInfoFunctor>(SendModelInfoFunctor &);
 template BSScrapArray<AddressSpaceInfo::PAGE_STATE>::BSScrapArray();
 template BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::BSTArray();
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();

@@ -162,108 +162,6 @@ BGSLocation::BGSLocation() throw() : iLoadedCount(0), LocLoadedLock(), kLocker()
 }
 }   // namespace f4m_14037d750
 
-// @f4 0x14037db60
-// BGSLocation::InitializeData   bgslocation.cpp:188
-namespace f4m_14037db70 {
-// Gives the form its default data: no parent, crime faction, music type or zone; both location markers set to
-// the null handle; zero radius; actor fade 1.0; not cleared; last checked 0.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h and BSPointerHandle.h.
-class TESObjectREFR;
-
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t _handle;
-};
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle& operator=(BSPointerHandle other)
-    {
-        _handle = other._handle;
-        return *this;
-    }
-
-    BSUntypedPointerHandle _handle;
-};
-
-typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-
-extern ObjectRefHandle BSUntypedPointerHandle_hNull;   // the null handle
-
-// src: RTTI (BGSLocation)
-class BGSLocation
-{
-public:
-    virtual ~BGSLocation();
-    void BGSLocation_InitializeData();   // InitializeData (src: CommonLibF4 TESForms.h, slot 0x07)
-
-    unsigned char unknown008[0x48];
-    BGSLocation* parentLoc;
-    TESFaction* unreportedCrimeFaction;
-    BGSMusicType* musicType;
-    BGSEncounterZone* zone;
-    ObjectRefHandle worldLocMarker;
-    float worldLocRadius;
-    float actorFadeMult;
-    ObjectRefHandle horseLocMarker;
-    unsigned char unknown080[0xB0];
-    uint32_t lastChecked;
-    bool cleared;
-    bool everCleared;
-};
-
-void BGSLocation::BGSLocation_InitializeData()
-{
-    parentLoc = 0;
-    musicType = 0;
-    zone = 0;
-    unreportedCrimeFaction = 0;
-    worldLocMarker = BSUntypedPointerHandle_hNull;
-    horseLocMarker = BSUntypedPointerHandle_hNull;
-    worldLocRadius = 0.0f;
-    actorFadeMult = 1.0f;
-    cleared = false;
-    everCleared = false;
-    lastChecked = 0;
-}
-}   // namespace f4m_14037db70
-
-// @f4 0x14037eaf0
-// BGSLocation::LoadPartial   bgslocation.cpp:235
-namespace f4m_14037eb00 {
-class DispatchInterface14037eb00_13 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t BGSLocation_LoadPartial(uint64_t arg1)
-{
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14037eb00_13*>(arg1)->Invoke();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
-    return callResult1;
-}
-}   // namespace f4m_14037eb00
-
 // @f4 0x14037efe0
 // BGSLocation::FindInFileFast   bgslocation.cpp:212
 namespace f4m_14037eff0 {
@@ -694,67 +592,6 @@ void *FindInheritedObjectData(const void *object) {
   return parent ? FindInheritedObjectData(parent) : 0;
 }
 }   // namespace f4m_14037f3b0
-
-// @f4 0x14037f740
-// BGSLocation::LoadLocation   bgslocation.cpp:1084
-namespace f4m_14037f750 {
-extern unsigned tls_index;                // _tls_index  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS;  // thread-local load marker
-
-// BSSpinLock::Lock  // src: PDB 1.10.155
-extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
-
-// BGSLocation::HandleLocationLoad  // src: PDB 1.10.155
-extern void BGSLocation_HandleLocationLoad(void* apLocation);
-
-// src: PDB 1.10.155
-struct BGSLocation
-{
-    char pad0[0x50];
-    BGSLocation* pParentLoc;   // 0x50
-    char pad58[0xB0];
-    volatile int iLoadedCount; // 0x108
-    char pad10C[0x1C];
-    BSSpinLock LocLoadedLock;  // 0x128
-};
-
-// Holds the location's spin lock.
-struct LockHolder
-{
-    BSSpinLock* lock;
-    LockHolder(BGSLocation* apLocation) : lock(&apLocation->LocLoadedLock) {}
-};
-
-// Saves the thread-local load marker on entry; the caller restores it when done.
-struct GuardHolder
-{
-    int saved;
-    GuardHolder() : saved(etMemContextS) { etMemContextS = 104; }
-};
-
-// BGSLocation::LoadLocation  // src: PDB 1.10.155
-void BGSLocation_LoadLocation(BGSLocation* apLocation)
-{
-    GuardHolder guard;
-    LockHolder holder(apLocation);
-
-    BSSpinLock_Lock(holder.lock, nullptr);
-
-    if (++apLocation->iLoadedCount == 1)
-        BGSLocation_HandleLocationLoad(apLocation);
-
-    BGSLocation* pParentLoc = apLocation->pParentLoc;
-    if (pParentLoc != nullptr)
-        BGSLocation_LoadLocation(pParentLoc);
-
-    if (holder.lock != nullptr)
-    {
-        holder.lock->Unlock();
-    }
-
-    etMemContextS = guard.saved;
-}
-}   // namespace f4m_14037f750
 
 // @f4 0x14037fbf0
 // BGSLocation::FillUnloadedRefDataForRef   bgslocation.cpp:1208
@@ -2736,18 +2573,6 @@ void BGSLocation::SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer) {
   }
 }
 }   // namespace f4m_140381960
-
-// @f4 0x140381ee0
-// BGSLocation::RevertStaticData   bgslocation.cpp:2145
-namespace f4m_140381ef0 {
-void BGSLocation_KillSDM();
-
-void BGSLocation_RevertStaticData(void)
-{
-    BGSLocation_KillSDM();
-    return;
-}
-}   // namespace f4m_140381ef0
 
 // @f4 0x140381ef0
 // BGSLocation::KillSDM   bgslocation.cpp:2151

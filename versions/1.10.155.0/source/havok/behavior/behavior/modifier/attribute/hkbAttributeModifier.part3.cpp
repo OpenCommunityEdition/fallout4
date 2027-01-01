@@ -4,28 +4,6 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ecbe20
-// hkbAttributeModifier::cloneNode   hkbattributemodifier.cpp:32
-namespace f4m_141ecbe30 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbAttributeModifier_ctor(uint64_t, uint64_t);
-
-void hkbAttributeModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x68));
-  if (value1 == 0) {
-    return;
-  }
-  hkbAttributeModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ecbe30
-
 // @f4 0x141ecbe70
 // hkbAttributeModifier::isValid   hkbattributemodifier.cpp:37
 namespace f4m_141ecbe80 {

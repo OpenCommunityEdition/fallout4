@@ -51,6 +51,13 @@ void SnapRectToPixels(Rect<float> &arRect, float afValue) {
 
 void TreeCacheNode::UpdateBundlePattern(unsigned int auiValue) {}
 
+void FixedSizeArrayRect2F::Clear() {
+    Size = 0;
+    HalfRect = false;
+}
+
+TreeCacheMeshBase::~TreeCacheMeshBase() {}
+
 void TreeCacheMeshBase::HandleChanges(unsigned int auiValue) {}
 
 }}  // namespace Scaleform::Render

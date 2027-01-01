@@ -62,66 +62,6 @@ void RefAttachTechniqueInput_Clear(RefAttachTechniqueInput* input)
 }
 }   // namespace f4m_140171380
 
-// @f4 0x1401713e0
-// BGSAttachTechniques::InitSDM   bgsattachtechniques.cpp:1204
-namespace f4m_1401713f0 {
-// The thread-local dword at TLS offset 0x9C0; the slot the guard swaps.
-// src: reasoned name (etMemContextS is the .tls template slot)
-extern "C" __declspec(thread) uint32_t etMemContextS;
-
-// Saves the thread marker and replaces it for the object's lifetime.
-// src: reasoned name (the engine's scoped thread value)
-struct ScopedThreadValue {
-    uint32_t saved;  // 0x00
-
-    explicit ScopedThreadValue(uint32_t value)
-    {
-        uint32_t* address = &etMemContextS;
-        saved = *address;
-        *address = value;
-    }
-
-    ~ScopedThreadValue()
-    {
-        etMemContextS = saved;
-    }
-};
-
-// The four class-family registrations, bound by address.
-// src: traced callees (each installs a vtable and a factory)
-extern "C" void BGSParticleArrayAttach_Instantiate();
-extern "C" void BGSHavokGeometryAttach_Instantiate();
-extern "C" void BGSNamedNodeAttach_Instantiate();
-extern "C" void BGSMultiTechniqueAttach_Instantiate();
-
-// Runs the four registrations under thread marker 0x5C.
-// src: reasoned name (bootstrap of the particle/geometry/node/technique classes)
-void BGSAttachTechniques_InitSDM()
-{
-    ScopedThreadValue guard(0x5c);
-
-    BGSParticleArrayAttach_Instantiate();
-    BGSHavokGeometryAttach_Instantiate();
-    BGSNamedNodeAttach_Instantiate();
-    BGSMultiTechniqueAttach_Instantiate();
-}
-}   // namespace f4m_1401713f0
-
-// @f4 0x140171440
-// BGSAttachTechniques::KillSDM   bgsattachtechniques.cpp:1214
-namespace f4m_140171450 {
-// src: reasoned name
-
-void BGSMultiTechniqueAttach_Shutdown();
-void* BSAttachTechniques_KillAll();
-
-void* BGSAttachTechniques_KillSDM()
-{
-    BGSMultiTechniqueAttach_Shutdown();
-    return BSAttachTechniques_KillAll();
-}
-}   // namespace f4m_140171450
-
 // @f4 0x140171540
 // BGSAttachTechniques::DetachItem   bgsattachtechniques.cpp:421
 namespace f4m_140171550 {
@@ -816,18 +756,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
 }
 }   // namespace f4m_140173200
 
-// @f4 0x140173750
-// BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::AttachTechniqueKeywordFinder   bgsattachtechniques.cpp:110
-namespace f4m_140173760 {
-void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
-
-void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
-{
-	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis);
-	return apThis;
-}
-}   // namespace f4m_140173760
-
 // @f4 0x140173800
 // BGSParticleArrayAttach::CollectEmitterPolicy::CollectEmitterPolicy
 namespace f4m_140173810 {
@@ -980,61 +908,6 @@ uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_op_call(uint64_t a
     }
 }
 }   // namespace f4m_140173fe0
-
-// @f4 0x140174030
-// BGSAttachTechniquesUtil::AttachTechniquesFunctor::operator()   bgsattachtechniques.cpp:184
-namespace f4m_140174040 {
-// The object asked; only the slot called here is named.
-class Target_140174040
-{
-public:
-	virtual void Slot00();  // 00
-	virtual bool Slot01();  // 08
-};
-
-// Stand-in for BGSAttachTechniquesUtil::AttachTechniquesFunctor (the pack names this function as its virtual slot 1).
-class AttachTechniquesFunctor_140174040
-{
-public:
-	bool BGSAttachTechniquesUtil_AttachTechniquesFunctor_op_call(void* a_first, Target_140174040* a_target);
-};
-
-// Asks the target's slot 1, false when there is none.
-bool AttachTechniquesFunctor_140174040::BGSAttachTechniquesUtil_AttachTechniquesFunctor_op_call(void* a_first, Target_140174040* a_target)
-{
-	if (a_target)
-		return a_target->Slot01();
-	return false;
-}
-}   // namespace f4m_140174040
-
-// @f4 0x140174050
-// BGSAttachTechniquesUtil::DetachTechniquesFunctor::operator()   bgsattachtechniques.cpp:204
-namespace f4m_140174060 {
-// The object asked; only the slot called here is named.
-class Target_140174060
-{
-public:
-	virtual void Slot00();  // 00
-	virtual void Slot01();  // 08
-	virtual bool Slot02();  // 10
-};
-
-// Stand-in for BGSAttachTechniquesUtil::DetachTechniquesFunctor (the pack names this function as its virtual slot 1).
-class DetachTechniquesFunctor_140174060
-{
-public:
-	bool BGSAttachTechniquesUtil_DetachTechniquesFunctor_op_call(void* a_first, Target_140174060* a_target);
-};
-
-// Asks the target's slot 2, false when there is none.
-bool DetachTechniquesFunctor_140174060::BGSAttachTechniquesUtil_DetachTechniquesFunctor_op_call(void* a_first, Target_140174060* a_target)
-{
-	if (a_target)
-		return a_target->Slot02();
-	return false;
-}
-}   // namespace f4m_140174060
 
 // @f4 0x140174070
 // BGSParticleArrayAttach::EmitterVisitor::operator()   bgsattachtechniques.cpp:555
@@ -1570,40 +1443,6 @@ void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_destructor
 }
 }   // namespace f4m_1401748b0
 
-// @f4 0x140174940
-// BGSAttachTechniquesUtil::ProcessTechniquesFunctor::`scalar deleting destructor'
-namespace f4m_140174950 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c5a980;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c5a980;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140174950
-
 // @f4 0x140174bc0
 // BGSMultiTechniqueAttach::AttachUnmoved   bgsattachtechniques.cpp:1027
 namespace f4m_140174bd0 {
@@ -1708,55 +1547,6 @@ void BGSMultiTechniqueAttach_AttachUnmoved(ElementArray* object, SearchContext* 
     }
 }
 }   // namespace f4m_140174bd0
-
-// @f4 0x140175050
-// BGSNamedNodeAttach::GetNodeFromSuffix   bgsattachtechniques.cpp:807
-namespace f4m_140175060 {
-// Tells whether the sub-object holds a resolvable resource.  src: reasoned name
-extern "C" int32_t BSFixedString_QLength(void* resource);
-// Finds the object for the resource.  src: reasoned name
-extern "C" void* BSUtilities_GetObjectByName(void* owner, void* resource, bool lookup, bool create);
-
-// The resource state carried at 0x40.  src: reasoned name
-struct ResourceState {
-    uint8_t bytes[0x10];
-};
-
-struct Object;
-
-// The part of the object's virtual table this routine reaches.  src: reasoned name
-struct ObjectVTable {
-    void* pad000[0x20 / 8];
-    void* (*acquire)(Object*);  // 0x20
-};
-
-// The object returned by the lookup.  src: reasoned name
-struct Object {
-    ObjectVTable* vtable;  // 0x00
-};
-
-// The owner of the resource.  src: reasoned name
-struct Owner {
-    uint8_t pad000[0x08];
-    void* resourceOwner;  // 0x08
-    uint8_t pad010[0x30];
-    ResourceState state;  // 0x40
-};
-
-// Resolves the object for the owner's state and acquires it.  src: reasoned name
-void* BGSNamedNodeAttach_GetNodeFromSuffix(Owner* self)
-{
-    if (BSFixedString_QLength(&self->state) != 0) {
-        bool flag = true;
-        Object* object = (Object*)BSUtilities_GetObjectByName(self->resourceOwner, &self->state, flag, flag);
-        if (object != NULL)
-            return object->vtable->acquire(object);
-        return self->resourceOwner;
-    }
-
-    return NULL;
-}
-}   // namespace f4m_140175060
 
 // @f4 0x1401751b0
 // BGSMultiTechniqueAttach::Instantiate   bgsattachtechniques.cpp:955
@@ -1904,24 +1694,6 @@ bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput& arData
 }
 }   // namespace f4m_140175230
 
-// @f4 0x140175610
-// BGSHavokGeometryAttach::AttachPolicy::Process   bgsattachtechniques.cpp:704
-namespace f4m_140175620 {
-uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
-
-uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-        bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_140175620
-
 // @f4 0x140175650
 // BGSMultiTechniqueAttach::AttachPolicy::Process   bgsattachtechniques.cpp:1084
 namespace f4m_140175660 {
@@ -1967,121 +1739,6 @@ bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, SourceT
 }
 }   // namespace f4m_140175660
 
-// @f4 0x140175710
-// BGSNamedNodeAttach::AttachPolicy::Process   bgsattachtechniques.cpp:851
-namespace f4m_140175720 {
-struct NiAVObject {  // src: RTTI
-    virtual void v00() = 0;
-    virtual void v01() = 0;
-    virtual void v02() = 0;
-    virtual void v03() = 0;
-    virtual NiAVObject* IsNode() = 0;
-    virtual void v05() = 0;
-    virtual void v06() = 0;
-    virtual void v07() = 0;
-    virtual void v08() = 0;
-    virtual void v09() = 0;
-    virtual void v10() = 0;
-    virtual void v11() = 0;
-    virtual void v12() = 0;
-    virtual void v13() = 0;
-    virtual void v14() = 0;
-    virtual void v15() = 0;
-    virtual void v16() = 0;
-    virtual void v17() = 0;
-    virtual void v18() = 0;
-    virtual void v19() = 0;
-    virtual void v20() = 0;
-    virtual void v21() = 0;
-    virtual void v22() = 0;
-    virtual void v23() = 0;
-    virtual void v24() = 0;
-    virtual void v25() = 0;
-    virtual void v26() = 0;
-    virtual void v27() = 0;
-    virtual void v28() = 0;
-    virtual void v29() = 0;
-    virtual void v30() = 0;
-    virtual void v31() = 0;
-    virtual void v32() = 0;
-    virtual void v33() = 0;
-    virtual void v34() = 0;
-    virtual void v35() = 0;
-    virtual void v36() = 0;
-    virtual void v37() = 0;
-    virtual void v38() = 0;
-    virtual void v39() = 0;
-    virtual void v40() = 0;
-    virtual void v41() = 0;
-    virtual void v42() = 0;
-    virtual void v43() = 0;
-    virtual void v44() = 0;
-    virtual void v45() = 0;
-    virtual void v46() = 0;
-    virtual void v47() = 0;
-    virtual void v48() = 0;
-    virtual void v49() = 0;
-    virtual void v50() = 0;
-    virtual void v51() = 0;
-    virtual void v52() = 0;
-    virtual void v53() = 0;
-    virtual void v54() = 0;
-    virtual void v55() = 0;
-    virtual void v56() = 0;
-    virtual void v57() = 0;
-    virtual void AttachChild(NiAVObject* child, bool firstAvail) = 0;
-};
-
-uint32_t BSFixedString_QLength(const BSFixedString* str);
-NiAVObject* BSUtilities_GetObjectByName(NiAVObject* root, const BSFixedString* name, bool recursive, bool check);
-void BSShaderUtil_InvalidateRenderPasses(NiAVObject* obj);
-
-struct AttachContext {  // src: reasoned
-    uint64_t unk00;
-    NiAVObject* rootNode;
-    NiAVObject* childNode;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    BSFixedString nodeName;
-};
-
-namespace AttachPolicy {
-    class BGSNamedNodeAttach {  // src: RTTI
-    public:
-        virtual void v00() {}
-        virtual bool BGSNamedNodeAttach_AttachPolicy_Process(const AttachContext& ctx);  // src: RTTI
-    };
-
-    bool BGSNamedNodeAttach::BGSNamedNodeAttach_AttachPolicy_Process(const AttachContext& ctx) {
-        if (BSFixedString_QLength(&ctx.nodeName)) {
-            NiAVObject* found = BSUtilities_GetObjectByName(ctx.rootNode, &ctx.nodeName, true, true);
-            NiAVObject* targetNode = found ? found->IsNode() : ctx.rootNode;
-            if (targetNode) {
-                NiAVObject* child = ctx.childNode;
-                targetNode->AttachChild(child, true);
-                BSShaderUtil_InvalidateRenderPasses(child);
-                return true;
-            }
-        }
-        return false;
-    }
-}
-}   // namespace f4m_140175720
-
-// @f4 0x140175790
-// BGSParticleArrayAttach::ClearEmitterPolicy::Process   bgsattachtechniques.cpp:529
-namespace f4m_1401757a0 {
-void BSPSysArrayEmitter_ClearAll(void*, void*);
-
-void BGSParticleArrayAttach_ClearEmitterPolicy_Process(void* first, void* second)
-{
-    BSPSysArrayEmitter_ClearAll(second, second);
-}
-}   // namespace f4m_1401757a0
-
 // @f4 0x1401757a0
 // BGSParticleArrayAttach::CollectEmitterPolicy::Process   bgsattachtechniques.cpp:514
 namespace f4m_1401757b0 {
@@ -2115,179 +1772,6 @@ void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy_14
     policy->emitters.push_back(emitter);
 }
 }   // namespace f4m_1401757b0
-
-// @f4 0x140175800
-// BGSHavokGeometryAttach::DetachPolicy::Process   bgsattachtechniques.cpp:726
-namespace f4m_140175810 {
-struct Attached_140175810
-{
-    char pad00[0x10];
-    void* node;             // 0x10
-    char pad18[0x30 - 0x18];
-    void* geometry;         // 0x30
-};
-
-void bhkWorld_RemoveObjects(void* node, bool flag, void* extra) throw();
-
-namespace BGSHavokGeometryAttach
-{
-    class DetachPolicy
-    {
-    public:
-        virtual void v0();
-        virtual bool BGSHavokGeometryAttach_DetachPolicy_Process(Attached_140175810* object);
-    };
-
-    bool DetachPolicy::BGSHavokGeometryAttach_DetachPolicy_Process(Attached_140175810* object)
-    {
-        if (object->geometry)
-        {
-            bhkWorld_RemoveObjects(object->node, true, 0);
-            return true;
-        }
-        return false;
-    }
-}
-}   // namespace f4m_140175810
-
-// @f4 0x140175a30
-// BGSNamedNodeAttach::DetachPolicy::Process   bgsattachtechniques.cpp:878
-namespace f4m_140175a40 {
-class NiNode;
-
-class NiAVObject
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual NiNode* GetAsNiNode();
-};
-
-class NiNode;
-
-class AttachTarget
-{
-public:
-    virtual void w00();
-    virtual void w01();
-    virtual void w02();
-    virtual void w03();
-    virtual void w04();
-    virtual void w05();
-    virtual void w06();
-    virtual void w07();
-    virtual void w08();
-    virtual void w09();
-    virtual void w10();
-    virtual void w11();
-    virtual void w12();
-    virtual void w13();
-    virtual void w14();
-    virtual void w15();
-    virtual void w16();
-    virtual void w17();
-    virtual void w18();
-    virtual void w19();
-    virtual void w20();
-    virtual void w21();
-    virtual void w22();
-    virtual void w23();
-    virtual void w24();
-    virtual void w25();
-    virtual void w26();
-    virtual void w27();
-    virtual void w28();
-    virtual void w29();
-    virtual void w30();
-    virtual void w31();
-    virtual void w32();
-    virtual void w33();
-    virtual void w34();
-    virtual void w35();
-    virtual void w36();
-    virtual void w37();
-    virtual void w38();
-    virtual void w39();
-    virtual void w40();
-    virtual void w41();
-    virtual void w42();
-    virtual void w43();
-    virtual void w44();
-    virtual void w45();
-    virtual void w46();
-    virtual void w47();
-    virtual void w48();
-    virtual void w49();
-    virtual void w50();
-    virtual void w51();
-    virtual void w52();
-    virtual void w53();
-    virtual void w54();
-    virtual void w55();
-    virtual void w56();
-    virtual void w57();
-    virtual void w58();
-    virtual void w59();
-    virtual void w60();
-    virtual void Attach(void* arg);       // slot 61
-};
-
-namespace BSUtilitiesNs {}
-class BSUtilities
-{
-public:
-    static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool a, bool b) throw();
-};
-
-struct AttachTechniqueInput
-{
-    void* vptr;
-    AttachTarget* pRoot;        // 0x08
-    void* pArg;                 // 0x10
-    char pad18[0x40 - 0x18];
-};
-
-struct RefAttachTechniqueInput : public AttachTechniqueInput
-{
-    BSFixedString TechniqueSuffix;      // 0x40
-};
-
-class ActionPolicy
-{
-public:
-    virtual bool Process0(RefAttachTechniqueInput& arData);
-    virtual bool Process(RefAttachTechniqueInput& arData);
-};
-
-class BGSNamedNodeAttach
-{
-public:
-    class DetachPolicy : public ActionPolicy
-    {
-    public:
-        virtual bool Process(RefAttachTechniqueInput& arData);
-    };
-};
-
-// src: PC_PDB_2019 0x140175a40
-bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
-{
-    bool result = false;
-    if (arData.TechniqueSuffix.QLength() != 0)
-    {
-        NiAVObject* node = BSUtilities::GetObjectByName((NiAVObject*)arData.pRoot, arData.TechniqueSuffix, true, true);
-        AttachTarget* target = node ? (AttachTarget*)node->GetAsNiNode() : arData.pRoot;
-        if (target)
-        {
-            target->Attach(arData.pArg);
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140175a40
 
 // @f4 0x140175e00
 // BGSParticleArrayAttach::CollectEmitterPolicy::Reset   bgsattachtechniques.cpp:493
@@ -2343,15 +1827,6 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
     EmittersA.Clear(true);
 }
 }   // namespace f4m_140175e10
-
-// @f4 0x140175e60
-// BGSParticleArrayAttach::EmitterPolicy::Reset   bgsattachtechniques.cpp:477
-namespace f4m_140175e70 {
-// Does nothing (an empty override or callback).
-void BGSParticleArrayAttach_EmitterPolicy_Reset()
-{
-}
-}   // namespace f4m_140175e70
 
 // @f4 0x140176100
 // BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::SetName   bgsattachtechniques.cpp:118

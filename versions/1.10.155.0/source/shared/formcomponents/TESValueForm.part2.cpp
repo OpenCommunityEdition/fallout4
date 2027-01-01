@@ -11,76 +11,6 @@
 #include <intrin.h>
 #include <atomic>
 
-// @f4 0x140169a80
-// TESValueForm::CopyComponent   tesvalueform.cpp:66
-namespace f4m_140169a90 {
-// Copies the value of another value component and marks the owning form's value as changed.
-// Written from the game's code with CommonLibF4's names.
-
-
-// Private stand-ins until include/ has the types.
-
-class TESForm;
-
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
-
-// src: CommonLibF4 TESForms.h (CHANGE_TYPE)
-enum CHANGE_TYPE
-{
-    kBaseObjectValue = 1u << 1
-};
-
-class TESFile;
-template <class Key, class Value> class BSTHashMap;
-
-// src: RTTI (TESForm); slots 07-0D after CommonLibF4 TESForms.h
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();                                                         // 07
-    virtual void ClearData();                                                              // 08
-    virtual bool Load(TESFile* file);                                                      // 09
-    virtual bool LoadPartial(TESFile* file);                                               // 0A
-    virtual bool LoadEdit(TESFile* file);                                                  // 0B
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // 0C
-    virtual bool AddChange(uint32_t changeFlags);                                          // 0D
-};
-
-// src: RTTI (TESValueForm), value after CommonLibF4 FormComponents.h
-class TESValueForm : public BaseFormComponent
-{
-public:
-    void InitializeDataComponent();
-    void ClearDataComponent();
-    void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
-
-    int32_t value;   // 08
-};
-
-void TESValueForm::CopyComponent(BaseFormComponent* copy)
-{
-    TESValueForm* other = dynamic_cast<TESValueForm*>(copy);
-    if (other)
-    {
-        value = other->value;
-        TESForm* form = dynamic_cast<TESForm*>(this);
-        if (form)
-            form->AddChange(kBaseObjectValue);
-    }
-}
-}   // namespace f4m_140169a90
-
 // @f4 0x140169b00
 // TESValueForm::GetFormValue   tesvalueform.cpp:101
 namespace f4m_140169b10 {
@@ -232,50 +162,6 @@ int TESValueForm::GetFormValue(const TESForm* apForm, const TBO_InstanceData* ap
 }
 }   // namespace f4m_140169b10
 
-// @f4 0x140169c60
-// TESValueForm::SetFormValue   tesvalueform.cpp:139
-namespace f4m_140169c70 {
-// Stand-in for the form base: the value dword sits right behind the table pointer, and the
-// virtual used at the end is the fourteenth slot.
-class TESForm
-{
-public:
-    virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068(int32_t arg);
-
-    uint32_t unk08;
-};
-
-class TESValueForm : public TESForm
-{
-public:
-    virtual void UnkOwn();
-};
-
-void* RTDynamicCast(void* object, int32_t vfDelta, const void* sourceType, const void* targetType, int32_t isReference);
-
-// Records the value and, when the object really is a form, asks it to refresh in mode 2.
-void TESValueForm_SetFormValue(TESValueForm* self, int32_t value)
-{
-    self->unk08 = value;
-    TESForm* form = (TESForm*)RTDynamicCast(self, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
-    if (form)
-        form->Unk068(2);
-}
-}   // namespace f4m_140169c70
-
 // @f4 0x140169cb0
 // TESValueForm::SaveGame   tesvalueform.cpp:268
 namespace f4m_140169cc0 {
@@ -378,35 +264,3 @@ void Sum_140169fc0::BGSTypedFormValuePair_ForEachPair(Entries_140169fc0* entries
     }
 }
 }   // namespace f4m_140169fc0
-
-// @f4 0x14016a040
-// TESValueForm::`scalar deleting destructor'
-namespace f4m_14016a050 {
-struct BaseFormComponent
-{
-    const void* vtable;
-};
-
-struct MemoryManager;
-
-extern const void* DAT_142c4bf38[];
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-BaseFormComponent* TESValueForm_scalar_deleting_destructor(BaseFormComponent* component, uint8_t deletionFlags)
-{
-    component->vtable = DAT_142c4bf38;
-    if (deletionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, component, false);
-    }
-    return component;
-}
-}   // namespace f4m_14016a050

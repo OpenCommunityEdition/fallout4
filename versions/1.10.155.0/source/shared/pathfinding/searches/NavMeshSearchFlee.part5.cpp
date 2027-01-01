@@ -29,37 +29,6 @@ Object* NavMeshSearchFlee_ctor(Object* apThis)
 }
 }   // namespace f4m_1407891d0
 
-// @f4 0x140789200
-// NavMeshSearchFlee::~NavMeshSearchFlee   navmeshsearchflee.cpp:47
-namespace f4m_140789210 {
-extern "C" void* DAT_142d00260;
-extern "C" void AStarSearch_dtor(void* self);
-
-struct RefObj_140789210 {
-    void* vtable;
-    volatile long refCount;
-};
-
-struct Cls_140789210 {
-    void* vtable;
-    uint8_t unk08[0x160];
-    RefObj_140789210* refObj;
-};
-
-extern "C" void NavMeshSearchFlee_dtor(Cls_140789210* self)
-{
-    self->vtable = &DAT_142d00260;
-    RefObj_140789210* p = self->refObj;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-        }
-    }
-    AStarSearch_dtor(self);
-}
-}   // namespace f4m_140789210
-
 // @f4 0x140789250
 // NavMeshSearchFlee::BuildNodePath   navmeshsearchflee.cpp:62
 namespace f4m_140789260 {
@@ -221,54 +190,3 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
     return result;
 }
 }   // namespace f4m_140789260
-
-// @f4 0x140789f30
-// NavMeshSearchFlee::`scalar deleting destructor'
-namespace f4m_140789f40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x160];
-    Object2* m168; // +0x168
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d00260[];
-extern unsigned char DAT_1438cc980[];
-void* AStarSearch_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* NavMeshSearchFlee_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d00260;
-    if (apArg1->m168 != 0)
-    {
-        Object2* value = apArg1->m168;
-        if (_InterlockedDecrement((long*)&apArg1->m168->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    AStarSearch_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140789f40

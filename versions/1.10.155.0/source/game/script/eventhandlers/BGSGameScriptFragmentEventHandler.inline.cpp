@@ -27,6 +27,9 @@ class __declspec(dllexport) GameVM;
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -40,6 +43,13 @@ class __declspec(dllexport) GameVM;
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESPackage)(const TESPackage *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESPackage>;
@@ -177,7 +187,13 @@ template std::_Func_impl<std::_Callable_obj<GameScript::SingleObjectRefrHandleAr
 template std::_Func_impl<std::_Callable_obj<TopicInfoEventArguments, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_impl();
 template std::function<bool (BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &)>::~function();
 template bool GameScript::SingleSimpleArgument<unsigned int>::operator()(BSScrapArray<BSScript::Variable> &) const;
+template struct Emit<BSScript::Variable (*)(unsigned int, BSScript::IVirtualMachine &), &BSScript::TypeTraits<unsigned int>::CreateVarFromValue>;
+template BSScript::Variable BSScript::TypeTraits<BGSRefAlias const *>::CreateVarFromValue(BGSRefAlias const *, BSScript::IVirtualMachine &);
+template BSScript::Variable BSScript::TypeTraits<TESPackage const *>::CreateVarFromValue(TESPackage const *, BSScript::IVirtualMachine &);
 template GameScript::FragmentEventHandler *& BSTSingletonSDMBase<BSTSDMTraits<GameScript::FragmentEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::FragmentEventHandler>>>::QInstancePtr();
+template struct Emit<BSScript::TypeInfo (*)(BSScript::IVirtualMachine &), &BSScript::TypeTraits<unsigned int>::QTypeInfo>;
+template BSScript::TypeInfo BSScript::TypeTraits<BGSRefAlias const *>::QTypeInfo(BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::TypeTraits<TESPackage const *>::QTypeInfo(BSScript::IVirtualMachine &);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);

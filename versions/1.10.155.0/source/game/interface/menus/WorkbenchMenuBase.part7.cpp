@@ -461,17 +461,6 @@ bool WorkbenchMenuBase_ShouldHandleEvent(WorkbenchMenuBase* menu, InputEvent* ev
 }
 }   // namespace f4m_140bea920
 
-// @f4 0x140beaa00
-// WorkbenchMenuBase::OnHideMenu   workbenchmenubase.cpp:952
-namespace f4m_140beaa10 {
-extern uint32_t DAT_146541f9c;
-
-void WorkbenchMenuBase_OnHideMenu()
-{
-    DAT_146541f9c--;
-}
-}   // namespace f4m_140beaa10
-
 // @f4 0x140beafa0
 // WorkbenchMenuBase::PlayCraftingUseSound   workbenchmenubase.cpp:490
 namespace f4m_140beafb0 {

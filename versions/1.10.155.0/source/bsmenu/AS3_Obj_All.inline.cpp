@@ -90,6 +90,7 @@ namespace Scaleform { class __declspec(dllexport) NumericBase; }
 #include "scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.h"
 #include "scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -109,13 +110,27 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Pickable<Scaleform::GFx::AS3::Object>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Array> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Object>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Error> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Object>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::FunctionBase> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Object>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::RegExp> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::Traits>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::UserDefined> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLAttr> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLComment> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLElement> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> const &);
+template Scaleform::GFx::AS3::Value::Value(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList>);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLProcInstr> const &);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLText> const &);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl::Array>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> const &);
@@ -729,9 +744,17 @@ template Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, Scaleform::
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, Scaleform::AllocatorDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> const & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, Scaleform::AllocatorDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> const & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, Scaleform::AllocatorDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>::operator Scaleform::GFx::AS3::Instances::fl::XML *() const;
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>::operator Scaleform::GFx::AS3::Instances::fl::XMLAttr *() const;
-template Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64>>::NodeRef::operator unsigned __int64 const &() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FSCommandHandler>, Scaleform::GFx::FSCommandHandler *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::AS3::IntervalTimer>, Scaleform::GFx::AS3::IntervalTimer *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::MethodInd>, Scaleform::GFx::AS3::InstanceTraits::MethodInd *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>, Scaleform::GFx::AS3::Instances::fl::Object *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::RegExp>, Scaleform::GFx::AS3::Instances::fl::RegExp *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Thunk>, Scaleform::GFx::AS3::InstanceTraits::Thunk *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::ThunkFunction>, Scaleform::GFx::AS3::InstanceTraits::ThunkFunction *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::VTableInd>, Scaleform::GFx::AS3::InstanceTraits::VTableInd *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, Scaleform::GFx::AS3::Instances::fl::XML *>;
+template struct EmitConversion<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, Scaleform::GFx::AS3::Instances::fl::XMLAttr *>;
+template struct EmitConversion<Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64>>::NodeRef, unsigned __int64 const &>;
 template Scaleform::GFx::AS3::Instances::fl::Namespace * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace>::operator->() const;
 template Scaleform::GFx::AS3::ClassTraits::Traits * Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::Traits>::operator->() const;
 template Scaleform::GFx::AS3::Classes::UserDefined * Scaleform::Pickable<Scaleform::GFx::AS3::Classes::UserDefined>::operator->() const;
@@ -999,10 +1022,7 @@ template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Sca
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, Scaleform::AllocatorDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::XMLParser::Kind, Scaleform::AllocatorDH_POD<Scaleform::GFx::AS3::XMLParser::Kind, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
-template struct Emit<const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & (Scaleform::GFx::AS3::Instances::fl::Array::*)() const, &Scaleform::GFx::AS3::Instances::fl::Array::GetContiguousPart>;
-template struct Emit<const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & (Scaleform::GFx::AS3::Impl::SparseArray::*)() const, &Scaleform::GFx::AS3::Impl::SparseArray::GetContiguousPart>;
 template unsigned char * Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 328>, Scaleform::ArrayDefaultPolicy>>::GetDataPtr();
-template struct Emit<Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2, Scaleform::ArrayDefaultPolicy> & (Scaleform::GFx::AS3::Instances::fl::XMLElement::*)(), &Scaleform::GFx::AS3::Instances::fl::XMLElement::GetElementChildren>;
 template unsigned __int64 Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, Scaleform::GFx::AS3::ClassInfo const *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::GetHash() const;
 template unsigned __int64 Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64>>::GetHash() const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, Scaleform::GFx::AS3::ClassInfo const *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::NodeRef::GetHash() const;
@@ -1039,7 +1059,6 @@ template Scaleform::GFx::AS3::InstanceTraits::ThunkFunction ** Scaleform::GFx::A
 template Scaleform::GFx::AS3::InstanceTraits::VTableInd ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::VTableInd>::GetRawPtr() const;
 template Scaleform::GFx::AS3::Instances::fl::XML ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>::GetRawPtr() const;
 template Scaleform::GFx::AS3::Instances::fl::XMLAttr ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>::GetRawPtr() const;
-template struct Emit<const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & (Scaleform::GFx::AS3::VM::*)() const, &Scaleform::GFx::AS3::VM::GetScopeStack>;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
@@ -1089,7 +1108,6 @@ template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::Impl::Triple<double
 template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value const *, unsigned long>>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>>::IsMovable();
 template bool Scaleform::ConstructorPOD<Scaleform::GFx::AS3::XMLParser::Kind>::IsMovable();
-template struct Emit<Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> (Scaleform::GFx::AS3::VM::*)(Scaleform::GFx::AS3::Abc::NamespaceKind), &Scaleform::GFx::AS3::VM::MakeNamespace>;
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace const>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Domain> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Domain>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Domain>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::MethodInd> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::MethodInd>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::MethodInd>);

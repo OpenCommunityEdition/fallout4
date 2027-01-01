@@ -1177,24 +1177,6 @@ uint64_t BSFile_DoRead(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_141b55a60
 
-// @f4 0x141b55ad0
-// BSFile::DoWrite   bsfile.cpp:593
-namespace f4m_141b55ae0 {
-unsigned long long NiFile_DoWrite(void* object);
-
-// src: reasoned layout: a running total at +0x180
-struct Object_141b55ae0 {
-    char unk000[0x180];
-    unsigned long long total;  // 180
-};
-
-// src: reasoned; adds NiFile_DoWrite's result to the running total. Name unknown.
-void BSFile_DoWrite(Object_141b55ae0* object)
-{
-    object->total += NiFile_DoWrite(object);
-}
-}   // namespace f4m_141b55ae0
-
 // @f4 0x141b55b00
 // BSFile::Prefetch   bsfile.cpp:1500
 namespace f4m_141b55b10 {

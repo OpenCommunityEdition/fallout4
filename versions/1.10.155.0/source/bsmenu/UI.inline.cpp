@@ -9,6 +9,7 @@ class __declspec(dllexport) IMenu;
 #include <memory>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -26,6 +27,14 @@ class __declspec(dllexport) IMenu;
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
 #endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSScrapArray<Scaleform::Ptr<IMenu>>::BSScrapArray(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &);
 template BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::BSTArray(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &);
@@ -149,7 +158,7 @@ template bool Scaleform::Ptr<IMenu>::operator!=(Scaleform::Ptr<IMenu> const &) c
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template Scaleform::Ptr<IMenu> & BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template Scaleform::Ptr<IMenu> const & BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template Scaleform::Ptr<IMenu>::operator IMenu *() const;
+template struct EmitConversion<Scaleform::Ptr<IMenu>, IMenu *>;
 template Scaleform::Ptr<IMenu> const * BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator->() const;
 template IMenu * Scaleform::Ptr<IMenu>::operator->() const;
 template Scaleform::Ptr<IMenu> const & BSTArrayConstIterator<Scaleform::Ptr<IMenu>>::operator*() const;
@@ -240,6 +249,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, UIMenuE
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, UIMenuEntry const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<Scaleform::Ptr<IMenu>, 8>::Swap(Scaleform::Ptr<IMenu> *, Scaleform::Ptr<IMenu> *);
 template BSTArrayIterator<BSTEventSink<BlurEvent> *> BSTArray<BSTEventSink<BlurEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *> BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<MenuModeChangeEvent> *> BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::begin();

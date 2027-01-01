@@ -1,4 +1,7 @@
+#include "bsaudio/bsmultisound.h"
 #include "bsaudio/bsmultisound.local.h"
+#include "bsaudio/bssoundhandle.h"
+#include "bscore/bstarray.h"
 
 namespace {
 
@@ -8,3 +11,7 @@ AttenIndexPair::AttenIndexPair() {
 }
 
 }  // namespace
+
+unsigned int BSMultisound::QMasterID() const {
+    return ComponentA[uiMasterIndex].Hndl.GetID();
+}

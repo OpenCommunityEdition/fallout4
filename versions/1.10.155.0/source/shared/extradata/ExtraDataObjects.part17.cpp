@@ -314,33 +314,6 @@ void* ExtraAnimationSequencer::ExtraAnimationSequencer_scalar_deleting_destructo
 }
 }   // namespace f4m_1400d5b90
 
-// @f4 0x1400d6ca0
-// ExtraMapMarker::`scalar deleting destructor'
-namespace f4m_1400d6ca0 {
-class ExtraMapMarker {
-public:
-    void* ExtraMapMarker_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void ExtraMapMarker_dtor(void* object);
-
-void* ExtraMapMarker::ExtraMapMarker_scalar_deleting_destructor(unsigned int flags)
-{
-    ExtraMapMarker_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400d6ca0
-
 // @f4 0x1400d7bb0
 // PatrolRefData::`scalar deleting destructor'
 namespace f4m_1400d7bb0 {

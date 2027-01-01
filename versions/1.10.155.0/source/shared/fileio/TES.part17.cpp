@@ -457,57 +457,6 @@ bool TES_IsHandleInQueuedRefArray(void* unused, uint32_t* value)
 }
 }   // namespace f4m_1400fcd40
 
-// @f4 0x1400fcef0
-// TES::GetExteriorBufferSize   tes.cpp:3249
-namespace f4m_1400fcf00 {
-extern "C" int DAT_1436d4888;
-
-// src: reasoned - reads a global dword
-int TES_GetExteriorBufferSize()
-{
-    return DAT_1436d4888;
-}
-}   // namespace f4m_1400fcf00
-
-// @f4 0x1400fcf00
-// TES::GetInteriorBufferSize   tes.cpp:3256
-namespace f4m_1400fcf10 {
-// mov eax, dword ptr [rip -> DAT_1436d4870]. // src: reasoned name
-
-extern "C" { extern int DAT_1436d4870; }
-
-int TES_GetInteriorBufferSize(void)
-{
-    return DAT_1436d4870;
-}
-}   // namespace f4m_1400fcf10
-
-// @f4 0x1400fcf10
-// TES::QTransitionCellA   tes.cpp:4156
-namespace f4m_1400fcf20 {
-// src: reasoned name
-
-extern unsigned char DAT_1458d08f0[];
-
-void* TES_QTransitionCellA()
-{
-    return DAT_1458d08f0;
-}
-}   // namespace f4m_1400fcf20
-
-// @f4 0x1400fcf20
-// TES::QPreloadedExtCellA   tes.cpp:4186
-namespace f4m_1400fcf30 {
-// src: reasoned name
-
-extern unsigned char DAT_1458d0908[];
-
-void* TES_QPreloadedExtCellA()
-{
-    return DAT_1458d0908;
-}
-}   // namespace f4m_1400fcf30
-
 // @f4 0x1400fcf30
 // TES::QueueReferencesForAttachedCells   tes.cpp:8380
 namespace f4m_1400fcf40 {

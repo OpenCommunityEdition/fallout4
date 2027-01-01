@@ -39,47 +39,6 @@ uint32_t * BSPathingLocation_ctor(uint32_t *argument1)
 }
 }   // namespace f4m_142488da0
 
-// @f4 0x142488dd0
-// BSPathingLocation::BSPathingLocation   bspathinglocation.cpp:66
-namespace f4m_142488de0 {
-struct RefCounted_142488de0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
-
-struct Cls_142488de0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCounted_142488de0* unk20;
-    uint16_t unk28;
-    uint8_t unk2a;
-    uint8_t unk2b;
-};
-
-extern "C" Cls_142488de0* BSPathingLocation_ctor_2(Cls_142488de0* self, Cls_142488de0* src)
-{
-    self->unk00 = src->unk00;
-    self->unk04 = src->unk04;
-    self->unk08 = src->unk08;
-    self->unk10 = src->unk10;
-    self->unk18 = src->unk18;
-    self->unk20 = src->unk20;
-    RefCounted_142488de0* p = src->unk20;
-    if (p != nullptr) {
-        _InterlockedIncrement(&p->refCount);
-    }
-    self->unk28 = src->unk28;
-    self->unk2a = src->unk2a;
-    self->unk2b = src->unk2b;
-    return self;
-}
-}   // namespace f4m_142488de0
-
 // @f4 0x142488e30
 // BSPathingLocation::BSPathingLocation   bspathinglocation.cpp:78
 namespace f4m_142488e40 {
@@ -756,29 +715,6 @@ void* BSPathingLocation_SetLocationAndCell(Object2* apArg1, Object* apArg2, Obje
 }
 }   // namespace f4m_1424893d0
 
-// @f4 0x142489750
-// BSPathingLocation::GetBestNavMeshInfo   bspathinglocation.cpp:447
-namespace f4m_142489760 {
-uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-        if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2a);
-            if (!((value3 & 1) == 0)) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-                return value5;
-            }
-            return static_cast<uint64_t>(0);
-        }
-        return static_cast<uint64_t>(0);
-    }
-    return value1;
-}
-}   // namespace f4m_142489760
-
 // @f4 0x142489780
 // BSPathingLocation::GetNavMeshInfos   bspathinglocation.cpp:469
 namespace f4m_142489790 {
@@ -875,56 +811,6 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(Cls_142489990* self,
     return bl;
 }
 }   // namespace f4m_142489990
-
-// @f4 0x142489a20
-// BSPathingLocation::GetNavMesh   bspathinglocation.cpp:579
-namespace f4m_142489a30 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-void* BSPathingLocation_GetNavMesh_2(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x40) : 0; }
-}   // namespace f4m_142489a30
-
-// @f4 0x142489a50
-// BSPathingLocation::HasNavMeshData   bspathinglocation.cpp:585
-namespace f4m_142489a60 {
-struct Object;
-struct Type1_10;
-
-struct Object
-{
-	char pad00[0x10];
-	Type1_10* p10;
-	char pad18[0x10];
-	unsigned short u28;
-};
-
-struct Type1_10
-{
-	char pad00[0x40];
-	unsigned __int64 u40;
-};
-
-
-
-unsigned char BSPathingLocation_HasNavMeshData(Object* apThis)
-{
-	Type1_10* v0 = apThis->p10;
-	if (v0)
-	{
-	if (v0->u40)
-	{
-	if (apThis->u28 != 0xffff)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_142489a60
 
 // @f4 0x142489a80
 // BSPathingLocation::ResolveNavMeshInfo   bspathinglocation.cpp:594
@@ -1535,70 +1421,3 @@ extern "C" void BSPathingLocation_Write(Cls_14248b260* self, void* writer)
     reinterpret_cast<void(*)(void*, uint8_t)>(wvtbl[8])(writer, self->unk2b);
 }
 }   // namespace f4m_14248b260
-
-// @f4 0x14248b310
-// BSPathingLocation::SetupData   bspathinglocation.cpp:256
-namespace f4m_14248b320 {
-struct Cls_14248b320 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint8_t unk0c[4];
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint16_t unk28;
-    uint8_t unk2a;
-};
-
-struct RefCounted_14248b320 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" void BSPathingLocation_SetupData_2(Cls_14248b320* self, const uint32_t* src, void** ref)
-{
-    self->unk00 = src[0];
-    self->unk04 = src[1];
-    self->unk08 = src[2];
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk2a = 0;
-
-    void* rax = *ref;
-    void* rcx = self->unk20;
-    if (rax != rcx) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<RefCounted_14248b320*>(rax)->refCount);
-        }
-        self->unk20 = rax;
-        if (rcx != nullptr) {
-            if (_InterlockedDecrement(&reinterpret_cast<RefCounted_14248b320*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
-            }
-        }
-    }
-
-    if (self->unk10 != nullptr) {
-        self->unk2a |= 1;
-        self->unk18 = nullptr;
-        self->unk28 = 0xffff;
-        return;
-    }
-
-    void* rax2 = self->unk18;
-    if (rax2 != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax2) + 0x10) == 1) {
-        self->unk2a |= 1;
-        void** p = *reinterpret_cast<void***>(rax2);
-        void* rcx2 = p[0];
-        self->unk18 = nullptr;
-        self->unk10 = rcx2;
-        self->unk28 = 0xffff;
-        return;
-    }
-
-    self->unk2a &= 0xfe;
-    self->unk10 = nullptr;
-    self->unk28 = 0xffff;
-}
-}   // namespace f4m_14248b320

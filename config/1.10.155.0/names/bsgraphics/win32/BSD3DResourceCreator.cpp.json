@@ -135,13 +135,8 @@
 },
 "4": {
 "??0D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@f4m_141d4d150@@QEAA@XZ": "??0D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@@QEAA@XZ",
-"??1D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@f4m_141d4d300@@QEAA@XZ": "??1D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@@QEAA@XZ",
-"??1UserPoolBase@BSSmallBlockAllocatorUtil@f4m_141d4d300@@UEAA@XZ": "??1UserPoolBase@BSSmallBlockAllocatorUtil@@MEAA@XZ",
-"?BSD3DResourceCreator_BufferAllocator_dtor@f4m_141d4d300@@YAXPEAVBufferAllocator@BSD3DResourceCreator@1@@Z": "??1BufferAllocator@BSD3DResourceCreator@@QEAA@XZ",
-"?BSGraphics_PresentBarrier@f4m_141d4d4d0@@3IC": "?PresentBarrier@BSGraphics@@3IC",
 "?BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate@f4m_141d4d360@@YAX_KPEAUTreeNode_141d4d360@1@@Z": "?Deallocate@?$TLockingUserPool@$0FI@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@QEAAXPEAX@Z",
 "?BSSmallBlockAllocatorUtil_UserPoolBase_ctor@f4m_141d4d240@@YAXPEAX0II@Z": "??0UserPoolBase@BSSmallBlockAllocatorUtil@@IEAA@PEAVBSSmallBlockAllocator@@_KI@Z",
-"?BSSmallBlockAllocatorUtil_UserPoolBase_dtor@f4m_141d4d4c0@@YAXXZ": "??1UserPoolBase@BSSmallBlockAllocatorUtil@@MEAA@XZ",
 "?BSTIntrusiveRBTree_Remove@f4m_141d4d360@@YAXPEAUTreeNode_141d4d360@1@@Z": "?Remove@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUAddrAccess@2@@@SAXPEAUStoreBlock@?A0xae24bf95@@@Z",
 "?BufferAllocator_D3DBufferHeap_RemoveFreeBlock@f4m_141d4d360@@YAXPEAUContainer_141d4d360@1@PEAUTreeNode_141d4d360@1@@Z": "?RemoveFreeBlock@D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@@AEAAXPEAUStoreBlock@?A0xae24bf95@@@Z",
 "?BufferAllocator_D3DBufferHeap_dtor@f4m_141d4d360@@YAXPEAUContainer_141d4d360@1@@Z": "??1D3DBufferHeap@BufferAllocator@BSD3DResourceCreator@@QEAA@XZ",
@@ -149,11 +144,8 @@
 "?DAT_1438cc980@f4m_141d4d240@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438ccdb0@f4m_141d4d240@@3_KA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA+0x430",
 "?DAT_1438cce00@f4m_141d4d240@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DeviceProxy_op_arrow@f4m_141d4d4d0@@YAPEAUID3D11Device@1@PEAPEAX@Z": "??CDeviceProxy@?A0xae24bf95@@QEBAPEAUID3D11Device@@XZ",
 "?MemoryManager_UpdateInitState@f4m_141d4d240@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?StoreBlockAlloc_ctor@f4m_141d4d240@@YAPEAUStoreBlockAlloc@1@PEAU21@@Z": "??0StoreBlockAlloc@?A0xae24bf95@@QEAA@XZ",
-"?StoreBlockAlloc_dtor@f4m_141d4d4c0@@YAXXZ": "??1StoreBlockAlloc@?A0xae24bf95@@QEAA@XZ",
-"?dtor$0@?0??BSD3DResourceCreator_BufferAllocator_dtor@f4m_141d4d300@@YAXPEAVBufferAllocator@BSD3DResourceCreator@1@@Z@4HA": "??1BufferAllocator@BSD3DResourceCreator@@QEAA@XZ"
+"?StoreBlockAlloc_ctor@f4m_141d4d240@@YAPEAUStoreBlockAlloc@1@PEAU21@@Z": "??0StoreBlockAlloc@?A0xae24bf95@@QEAA@XZ"
 },
 "5": {
 "?BSTIntrusiveRBTree_ResolveInsertUpwards@f4m_141d4c710@@YA_NPEAURbTree@1@PEAPEAURbNode@1@1PEAU31@@Z": "??$ResolveInsertUpwards@URightLeft@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUFreeAccess@2@@@@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUFreeAccess@2@@@CA_NAEAPEAUStoreBlock@?A0xae24bf95@@00PEAU12@@Z",
@@ -243,7 +235,6 @@
 "11": {
 "?BSD3DResourceCreator_AddRequestToObject@f4m_141d4ba90@@YAXPEAUEventPool@1@PEAUEventRequest@1@@Z": "??$AddRequestToObject@UImmutableConstantBuffer@BSGraphics@@@BSD3DResourceCreator@@AEAAXPEIAUImmutableConstantBuffer@BSGraphics@@@Z",
 "?BSD3DResourceCreator_AddRequestToObject_2@f4m_141d4bae0@@YAXPEAUEventSource@1@PEAUEventSlot@1@@Z": "??$AddRequestToObject@VBuffer@BSGraphics@@@BSD3DResourceCreator@@AEAAXPEIAVBuffer@BSGraphics@@@Z",
-"?WaitPresentBarrier_f@f4m_141d4b940@@YAXXZ": "?WaitPresentBarrier@?A0xae24bf95@@YAXXZ",
 "?target_141d4b970@f4m_141d4b970@@YAXPEBUReqDesc_141d4b970@1@PEAUReqQueue_141d4b970@1@@Z": "?EscalateRequest@@YAXPEAUResourceToEscalatePriority@BSD3DResourceCreator@@AEAUDeferredRequestQueue@@@Z",
 "BSD3DResourceCreator_AddRequestToObject_3": "??$AddRequestToObject@VStructuredBuffer@BSGraphics@@@BSD3DResourceCreator@@AEAAXPEIAVStructuredBuffer@BSGraphics@@@Z",
 "BSGraphics_PresentBarrier": "?PresentBarrier@BSGraphics@@3IC",
@@ -395,20 +386,12 @@
 },
 "21": {
 "?atexit_f@f4m_142af7280@@YAXP6AXXZ@Z": "atexit",
-"?destroy_iMaxNumberOfCopiesPerFrame@f4m_142af7210@@YAXXZ": "`dynamic atexit destructor for 'iMaxNumberOfCopiesPerFrame''",
 "?destroy_pDeviceProxy@f4m_142af7280@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'pDeviceProxy''",
-"?dtor$0@?0??init_iMaxNumberOfCopiesPerFrame@f4m_142af7210@@YAHXZ@4HA": "`dynamic initializer for 'iMaxNumberOfCopiesPerFrame''",
-"?dtor$1@?0??init_iMaxNumberOfCopiesPerFrame@f4m_142af7210@@YAHXZ@4HA": "`dynamic initializer for 'iMaxNumberOfCopiesPerFrame''",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?iMaxNumberOfCopiesPerFrame_f@f4m_142af7210@@3V?$SettingT@VINISettingCollection@@@@A": "?iMaxNumberOfCopiesPerFrame@@3V?$SettingT@VINISettingCollection@@@@A",
-"?init_iMaxNumberOfCopiesPerFrame@f4m_142af7210@@YAHXZ": "`dynamic initializer for 'iMaxNumberOfCopiesPerFrame''",
 "?init_pDeviceProxy@f4m_142af7280@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'pDeviceProxy''"
 },
 "22": {
-"?destroy_iMaxNumberOfCopiesPerFrame@f4m_142bff900@@YAXXZ": "`dynamic atexit destructor for 'iMaxNumberOfCopiesPerFrame''",
-"?destroy_pDeviceProxy@f4m_142bff950@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'pDeviceProxy''",
-"?dtor$0@?0??destroy_iMaxNumberOfCopiesPerFrame@f4m_142bff900@@YAXXZ@4HA": "`dynamic atexit destructor for 'iMaxNumberOfCopiesPerFrame''",
-"?iMaxNumberOfCopiesPerFrame_f@f4m_142bff900@@3V?$SettingT@VINISettingCollection@@@@A": "?iMaxNumberOfCopiesPerFrame@@3V?$SettingT@VINISettingCollection@@@@A"
+"?destroy_pDeviceProxy@f4m_142bff950@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'pDeviceProxy''"
 },
 "23": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -426,7 +409,6 @@
 "?AddrAccessNode_QNode@f4m_141d4f310@@YAPEAXPEAX@Z": "?QNode@AddrAccessNode@?A0xae24bf95@@SAAEAURBTNode@2@PEAUStoreBlock@2@@Z",
 "?AddrAccessNode_QNode_2@f4m_141d4f320@@YAPEAXPEAX@Z": "?QNode@AddrAccessNode@?A0xae24bf95@@SAAEBURBTNode@2@PEBUStoreBlock@2@@Z",
 "?AddrAccess_QKey@f4m_141d4f2a0@@YAIPEBUObject_141d4f2a0@1@@Z": "?QKey@AddrAccess@?A0xae24bf95@@SAIPEBUStoreBlock@2@@Z",
-"?AddrAccess_QMaxKeyValue@f4m_141d4f2f0@@YAHXZ": "?QMaxKeyValue@AddrAccess@?A0xae24bf95@@SAIXZ",
 "?BSTIntrusiveRBTree_LeftRight_QOtherSide@f4m_141d4f350@@YAPEAXPEAPEAX@Z": "?QOtherSide@LeftRight@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUAddrAccess@2@@@SAPEAUStoreBlock@?A0xae24bf95@@PEBU34@@Z",
 "?BSTIntrusiveRBTree_LeftRight_QOtherSide_2@f4m_141d4f360@@YAPEAXPEAX0@Z": "?QOtherSide@LeftRight@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUFreeAccess@2@@@SAPEAUStoreBlock@?A0xae24bf95@@PEBU34@@Z",
 "?BSTIntrusiveRBTree_LeftRight_QThisSide@f4m_141d4f420@@YA_KPEBUObject_141d4f420@1@@Z": "?QThisSide@LeftRight@?$BSTIntrusiveRBTree@UStoreBlock@?A0xae24bf95@@IUAddrAccess@2@@@SAPEAUStoreBlock@?A0xae24bf95@@PEBU34@@Z",
@@ -446,7 +428,6 @@
 "?FreeAccessNode_QNode@f4m_141d4f330@@YAPEAXPEAX@Z": "?QNode@FreeAccessNode@?A0xae24bf95@@SAAEAURBTNode@2@PEAUStoreBlock@2@@Z",
 "?FreeAccessNode_QNode_2@f4m_141d4f340@@YAPEAXPEAX@Z": "?QNode@FreeAccessNode@?A0xae24bf95@@SAAEBURBTNode@2@PEBUStoreBlock@2@@Z",
 "?FreeAccess_QKey@Object141d4f2b0@f4m_141d4f2b0@@QEBAIXZ": "?QKey@FreeAccess@?A0xae24bf95@@SAIPEBUStoreBlock@2@@Z",
-"?FreeAccess_QMaxKeyValue@f4m_141d4f300@@YAHXZ": "?QMaxKeyValue@FreeAccess@?A0xae24bf95@@SAIXZ",
 "?MaskQwordAt18ByFFFFFFFFFFFFFFFE@f4m_141d4f390@@YA_KPEB_K@Z": "?QParent@?$TAccess@UAddrAccessNode@?A0xae24bf95@@@?A0xae24bf95@@SAPEAUStoreBlock@2@PEBU32@@Z",
 "?MaskQwordAt18ByFFFFFFFFFFFFFFFE_141d4f3b0@f4m_141d4f3b0@@YA_KPEB_K@Z": "?QParent@RBTNode@?A0xae24bf95@@QEBAPEAUStoreBlock@2@XZ",
 "?MaskQwordAt38ByFFFFFFFFFFFFFFFE@f4m_141d4f3a0@@YA_KPEB_K@Z": "?QParent@?$TAccess@UFreeAccessNode@?A0xae24bf95@@@?A0xae24bf95@@SAPEAUStoreBlock@2@PEBU32@@Z",

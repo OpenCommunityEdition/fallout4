@@ -21,6 +21,14 @@ class __declspec(dllexport) hkbCharacterData;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::destruct<hkRefPtr<hkaSkeletonMapper const>>(hkRefPtr<hkaSkeletonMapper const> *, int, hkTrait::TraitBool<0>);
 template hkArray<hkRefPtr<hkaSkeletonMapper const>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkRefPtr<hkaSkeletonMapper const>, hkContainerHeapAllocator>::hkArray();
@@ -44,7 +52,8 @@ template void hkRefPtr<hkaSkeletonMapper const>::operator delete(void *, unsigne
 template void hkRefPtr<hkaMirroredSkeleton>::operator=(hkaMirroredSkeleton *);
 template void hkRefPtr<hkbCharacterData>::operator=(hkbCharacterData *);
 template hkRefPtr<hkaSkeletonMapper const> const & hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::operator[](int) const;
-template hkRefPtr<hkbMirroredSkeletonInfo>::operator hkbMirroredSkeletonInfo *() const;
+template struct EmitConversion<hkRefPtr<hkaMirroredSkeleton>, hkaMirroredSkeleton *>;
+template struct EmitConversion<hkRefPtr<hkbMirroredSkeletonInfo>, hkbMirroredSkeletonInfo *>;
 template hkaMirroredSkeleton * hkRefPtr<hkaMirroredSkeleton>::operator->() const;
 template hkbCharacterData * hkRefPtr<hkbCharacterData>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::_clearAndDeallocate(hkMemoryAllocator &);

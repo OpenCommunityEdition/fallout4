@@ -1,7 +1,12 @@
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsprecisiontimer.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstsmallarray.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/iomanager.h"
 #include "bssystem/bsjobs.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -11,6 +16,7 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
 #include "shared/radiant_story/bgsstorymanagertreevisitor.h"
@@ -18,12 +24,14 @@
 #include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsrefalias.h"
+#include "shared/tesforms/character/bgsrefcollectionalias.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquest.local.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { void UpdateQuestJob(void *); }
 namespace QuestStatus { namespace { BSTEventSource<Event> &QEventSource(); } }
@@ -62,6 +70,25 @@ void TESQuest::KillSDM() {
     pPlayerDefaultAlias = 0;
 }
 
+void TESQuest::RemoveAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex) {
+    hAliasedHandlesA[auiAliasIndex].Remove(auiIndex, 1);
+    --uiTotalRefsAliased;
+}
+
+void TESQuest::AddAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
+    hAliasedHandlesA[auiAliasIndex].Add(ahRef);
+    ++uiTotalRefsAliased;
+}
+
+BGSBaseAlias *TESQuest::GetAlias(unsigned int aiAliasID) const {
+    if (aiAliasID == 0xFFFFFFFE)
+        return pPlayerDefaultAlias;
+    unsigned int uiAliasIndex = GetAliasIndex(aiAliasID);
+    if (uiAliasIndex != 0xFFFFFFFF)
+        return pAliasesA[uiAliasIndex];
+    return 0;
+}
+
 bool QueuedPromoteQuestTask::GetDescription(char *apDescription, unsigned int aiSize) const {
     BSsprintf(apDescription, aiSize, "QueuedPromoteQuestTask for '%s' (%08X)", pQuest->GetFormEditorID(), pQuest->GetFormID());
     return true;
@@ -86,6 +113,32 @@ BSContainer::ForEachResult FindUnloadedDataForSpecialRefVisitor::operator()(cons
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
+}
+
+unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias &arAlias) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(AliasAccessLock);
+    unsigned int uiAliasIndex = GetAliasIndex(arAlias);
+    return uiAliasIndex == 0xFFFFFFFF ? 0 : hAliasedHandlesA[uiAliasIndex].QSize();
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESQuest::GetAliasTestCharacterHandle() {
+    if (hAliasTestCharacter == BSUntypedPointerHandle<21, 5>::hNull) {
+        GetAliasTestCharacter();
+        return hAliasTestCharacter;
+    }
+    return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(hAliasTestCharacter);
+}
+
+void TESQuest::DestroyAliasTestCharacter() {
+    if (pAliasTestCharacter) {
+        pAliasTestCharacter = 0;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(hAliasTestCharacter);
+        hAliasTestCharacter = BSUntypedPointerHandle<21, 5>::hNull;
+    }
+    if (pLocationsTestCharacter) {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(pLocationsTestCharacter->GetHandle());
+        pLocationsTestCharacter = 0;
+    }
 }
 
 namespace {
@@ -115,6 +168,10 @@ void CheckRefAgainstConditionsFunc::SetEvalData(const TESCondition *apConditions
     ParamData.InitFromForm(apQuest);
 }
 
+BSContainer::ForEachResult CheckRefAgainstConditionsFunc::operator()(BGSKeyword *apKeyword, TESObjectREFR *apREFR) const {
+    return (*this)(apREFR);
+}
+
 void CheckRefAgainstConditionsFunc::Clear() {
     ParamData.Clear();
     pConditions = 0;
@@ -142,6 +199,11 @@ void CheckRefAgainstConditionsFunc::ClearContinued() {
 
 void CheckRefAgainstConditionsFunc::SetTimer(PeriodicUpdateTimer *apTimer) {
     pTimer = apTimer;
+}
+
+void CheckRefAgainstConditionsFunc::SetOutputArray(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >,
+                                                   BSTArrayHeapAllocator> *apOutArray) {
+    pGoodDataArray = apOutArray;
 }
 
 bool FindUnloadedUniqueActorForAliasVisitor::QFound() const {
@@ -214,6 +276,13 @@ bool ActorDialogueChecker::QSafe() const {
 }
 
 }  // namespace
+
+void TESQuest::SwapAliasedRefs(BGSRefAlias &arAlias, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOldRef,
+                               BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahNewRef) {
+    unsigned int uiAliasIndex = GetAliasIndex(arAlias);
+    if (uiAliasIndex != 0xFFFFFFFF)
+        SwapAliasedRefsAt(uiAliasIndex, ahOldRef, ahNewRef);
+}
 
 BGSStoryManagerTreeVisitor::VisitControl TESQuest::AcceptVisitor(BGSStoryManagerTreeVisitor &aVisitor) {
     return aVisitor.VisitQuest(*this);

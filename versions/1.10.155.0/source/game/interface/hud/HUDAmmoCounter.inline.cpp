@@ -27,6 +27,14 @@
 #include "bspathfinding/movementdefines.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDExplosiveAmmoCounterData> *const &>(unsigned int, unsigned int, BSTEventSink<HUDExplosiveAmmoCounterData> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *const &);
@@ -315,6 +323,7 @@ template BSTEventSink<PlayerAmmoCountEvent> *const & BSTArray<BSTEventSink<Playe
 template BSTEventSink<PlayerCrosshairModeEvent> *const & BSTArray<BSTEventSink<PlayerCrosshairModeEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PlayerSetWeaponStateEvent> *const & BSTArray<BSTEventSink<PlayerSetWeaponStateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<PlayerWeaponReloadEvent> *const & BSTArray<BSTEventSink<PlayerWeaponReloadEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, 64, ::FixedLengthMemoryManagementPol>, char const *>;
 template BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *>::operator*() const;

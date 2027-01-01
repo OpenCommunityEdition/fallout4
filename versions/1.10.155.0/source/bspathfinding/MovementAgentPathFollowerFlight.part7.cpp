@@ -208,68 +208,6 @@ void MovementAgentPathFollowerFlight_Activate(MovementAgentPathFollowerFlight* o
 }
 }   // namespace f4m_14253ff60
 
-// @f4 0x142540060
-// MovementAgentPathFollowerFlight::GetPlannerAgentType   movementagentpathfollowerflight.cpp:228
-namespace f4m_142540070 {
-// The record that holds this part at 0x28 (virtual 0x08).
-class FUN_142540070_Outer
-{
-public:
-    virtual void Unk00();
-    virtual void Run();
-};
-
-struct FUN_142540070_Inner
-{
-    void MovementAgentPathFollowerFlight_GetPlannerAgentType();
-};
-
-void FUN_142540070_Inner::MovementAgentPathFollowerFlight_GetPlannerAgentType()
-{
-    reinterpret_cast<FUN_142540070_Outer*>(reinterpret_cast<char*>(this) - 0x28)->Run();
-}
-}   // namespace f4m_142540070
-
-// @f4 0x142540080
-// MovementAgentPathFollowerFlight::GetPathManagerAgentType   movementagentpathfollowerflight.cpp:236
-namespace f4m_142540090 {
-// The record that holds this part at 0x30 (virtual 0x08).
-class FUN_142540090_Outer
-{
-public:
-    virtual void Unk00();
-    virtual void Run();
-};
-
-struct FUN_142540090_Inner
-{
-    void MovementAgentPathFollowerFlight_GetPathManagerAgentType();
-};
-
-void FUN_142540090_Inner::MovementAgentPathFollowerFlight_GetPathManagerAgentType()
-{
-    reinterpret_cast<FUN_142540090_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
-}
-}   // namespace f4m_142540090
-
-// @f4 0x1425400a0
-// MovementAgentPathFollowerFlight::SetFaceTarget   movementagentpathfollowerflight.cpp:747
-namespace f4m_1425400b0 {
-extern const float DAT_142c48d60;  // a float constant passed twice
-
-struct Self_1425400b0 {
-    virtual void Unused0();
-    virtual void Update(void* context, float first, float second);
-};
-
-// src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Calls the object's
-// second virtual function with the context it is given and the constant DAT_142c48d60 for both float arguments.
-void MovementAgentPathFollowerFlight_SetFaceTarget(Self_1425400b0* object, void* context)
-{
-    object->Update(context, DAT_142c48d60, DAT_142c48d60);
-}
-}   // namespace f4m_1425400b0
-
 // @f4 0x1425400c0
 // MovementAgentPathFollowerFlight::SetFaceTarget   movementagentpathfollowerflight.cpp:758
 namespace f4m_1425400d0 {
@@ -369,50 +307,6 @@ char* MovementAgentPathFollowerFlight_QFaceTarget(MovementAgentPathFollowerFligh
 }
 }   // namespace f4m_142540160
 
-// @f4 0x1425401b0
-// MovementAgentPathFollowerFlight::UpdateSmallDelta   movementagentpathfollowerflight.cpp:245
-namespace f4m_1425401c0 {
-class BSReadWriteLock
-{
-public:
-    void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoWriteLock_1425401c0
-{
-    explicit BSAutoWriteLock_1425401c0(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForWrite(); }
-    ~BSAutoWriteLock_1425401c0() throw()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
-
-struct Flight_1425401c0;
-void MovementAgentPathFollowerFlight_ProcessUpdate(Flight_1425401c0* self, void* a, void* b) throw();
-
-// Secondary base of MovementAgentPathFollowerFlight at +0x28.
-struct Handler_1425401c0
-{
-    char pad00[0x90];
-    BSReadWriteLock lock;           // 0x90
-
-    void MovementAgentPathFollowerFlight_UpdateSmallDelta(void* a, void* b);
-};
-
-void Handler_1425401c0::MovementAgentPathFollowerFlight_UpdateSmallDelta(void* a, void* b)
-{
-    BSAutoWriteLock_1425401c0 guard(&lock);
-    MovementAgentPathFollowerFlight_ProcessUpdate((Flight_1425401c0*)((char*)this - 0x28), a, b);
-}
-}   // namespace f4m_1425401c0
-
 // @f4 0x142540220
 // MovementAgentPathFollowerFlight::UpdateLargeDelta   movementagentpathfollowerflight.cpp:258
 namespace f4m_142540230 {
@@ -432,21 +326,6 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta(Object* obj, void* arg)
     }
 }
 }   // namespace f4m_142540230
-
-// @f4 0x142540520
-// MovementAgentPathFollowerFlight::GetHandlerAgentType   movementagentpathfollowerflight.cpp:784
-namespace f4m_142540530 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-};
-
-void MovementAgentPathFollowerFlight_GetHandlerAgentType(Object* object)
-{
-    object[-7].unknown008();
-}
-}   // namespace f4m_142540530
 
 // @f4 0x1425407e0
 // MovementAgentPathFollowerFlight::QLastGoalReached   movementagentpathfollowerflight.cpp:373

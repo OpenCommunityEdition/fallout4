@@ -74,42 +74,6 @@ void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
 }
 }   // namespace f4m_142534b90
 
-// @f4 0x142534c10
-// MovementMessageDoor::MovementMessageDoor   movementmessageactivatedoor.cpp:46
-namespace f4m_142534c20 {
-struct RefObj8 { void* vt; volatile long refCount; };
-struct DoorPtr { RefObj8* p; DoorPtr(const DoorPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
-class MovementMessage { public: MovementMessage() : refCount(0) {} virtual ~MovementMessage(); uint32_t refCount; };
-class MovementMessageDoor : public MovementMessage { public: MovementMessageDoor(const DoorPtr& d); virtual ~MovementMessageDoor(); DoorPtr door; };
-MovementMessageDoor::MovementMessageDoor(const DoorPtr& d) : door(d) {}
-}   // namespace f4m_142534c20
-
-// @f4 0x142534c40
-// MovementMessageApproachingDoor::MovementMessageApproachingDoor   movementmessageactivatedoor.cpp:99
-namespace f4m_142534c50 {
-// MovementMessageApproachingDoor_ctor: MovementMessageApproachingDoor constructor: clears the message fields and
-// installs the vtable.
-
-class MovementMessageApproachingDoor
-{
-public:
-    virtual ~MovementMessageApproachingDoor() {}
-
-    MovementMessageApproachingDoor* MovementMessageApproachingDoor_ctor();
-
-    unsigned int type;
-    void* door;
-};
-
-MovementMessageApproachingDoor* MovementMessageApproachingDoor::MovementMessageApproachingDoor_ctor()
-{
-    type = 0;
-    door = 0;
-    this->MovementMessageApproachingDoor::~MovementMessageApproachingDoor();
-    return this;
-}
-}   // namespace f4m_142534c50
-
 // @f4 0x142534c60
 // MovementMessageApproachingDoor::MovementMessageApproachingDoor   movementmessageactivatedoor.cpp:107
 namespace f4m_142534c70 {
@@ -132,37 +96,6 @@ uint64_t * MovementMessageApproachingDoor_ctor_2(uint64_t *argument1,int64_t *ar
   return argument1;
 }
 }   // namespace f4m_142534c70
-
-// @f4 0x142534ca0
-// MovementMessageApproachingDoor::~MovementMessageApproachingDoor   movementmessageactivatedoor.cpp:113
-namespace f4m_142534cb0 {
-extern "C" void* DAT_143032ba8;
-extern "C" void MovementMessage_dtor(void* self);
-
-struct RefObj_142534ac0 {
-    void* vtable;
-    volatile long refCount;
-};
-
-struct Cls_142534ac0 {
-    void* vtable;
-    uint64_t unk08;
-    RefObj_142534ac0* refObj;
-};
-
-extern "C" void MovementMessageApproachingDoor_dtor(Cls_142534ac0* self)
-{
-    self->vtable = &DAT_143032ba8;
-    RefObj_142534ac0* p = self->refObj;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-        }
-    }
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_142534cb0
 
 // @f4 0x142534ce0
 // MovementMessageApproachingDoor::GetType   movementmessageactivatedoor.cpp:120
@@ -220,44 +153,6 @@ uint64_t * MovementMessageActivateDoor_ctor(uint64_t *argument1,int64_t *argumen
   return argument1;
 }
 }   // namespace f4m_142534da0
-
-// @f4 0x142534de0
-// MovementMessageActivateDoor::~MovementMessageActivateDoor   movementmessageactivatedoor.cpp:155
-namespace f4m_142534df0 {
-extern "C" void* DAT_143032c28;
-extern "C" void* DAT_143032c68;
-extern "C" void* DAT_143032ba8;
-extern "C" void IPathFollowerAction_dtor(void* self);
-extern "C" void MovementMessage_dtor(void* self);
-
-struct RefObj_142534df0 {
-    void* vtable;
-    volatile long refCount;
-};
-
-struct Cls_142534df0 {
-    void* vtable;
-    uint64_t unk08;
-    RefObj_142534df0* refObj;
-    void* vtable18;
-};
-
-extern "C" void MovementMessageActivateDoor_dtor(Cls_142534df0* self)
-{
-    self->vtable = &DAT_143032c28;
-    self->vtable18 = &DAT_143032c68;
-    IPathFollowerAction_dtor(reinterpret_cast<uint8_t*>(self) + 0x18);
-    RefObj_142534df0* ref = self->refObj;
-    self->vtable = &DAT_143032ba8;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(__fastcall*)(RefObj_142534df0*, int)>(vt[0])(ref, 1);
-        }
-    }
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_142534df0
 
 // @f4 0x142534e40
 // MovementMessageActivateDoor::GetType   movementmessageactivatedoor.cpp:162
@@ -549,68 +444,6 @@ bool MovementMessageActivateDoor_Prepare(Slot_142534fd0* slot, Context_142534fd0
     return true;
 }
 }   // namespace f4m_142534fd0
-
-// @f4 0x1425354b0
-// MovementMessageActivateDoor::`scalar deleting destructor'
-namespace f4m_1425354c0 {
-extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator DAT_1438cc980;
-extern void* DAT_143032c28[];extern void* DAT_143032c68[];extern void* DAT_143032ba8[];
-struct Ref{virtual void DeleteThis(unsigned);long count;};
-struct Part{void* vtable;void IPathFollowerAction_dtor();};
-struct Object{void* vtable;void* field08;Ref* ref;Part part;void MovementMessage_dtor();Object* MovementMessageActivateDoor_scalar_deleting_destructor(unsigned);};
-Object* Object::MovementMessageActivateDoor_scalar_deleting_destructor(unsigned flags){vtable=DAT_143032c28;part.vtable=DAT_143032c68;part.IPathFollowerAction_dtor();Ref* p=ref;vtable=DAT_143032ba8;if(p && !_InterlockedDecrement(&p->count))p->DeleteThis(1);MovementMessage_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.MemoryManager_Deallocate(this,false);}return this;}
-}   // namespace f4m_1425354c0
-
-// @f4 0x142535550
-// MovementMessageApproachingDoor::`scalar deleting destructor'
-namespace f4m_142535560 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_143032ba8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* MovementMessage_dtor(void*);
-
-void* MovementMessageApproachingDoor_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_143032ba8;
-    if (apArg1->m10 != 0)
-    {
-        Object2* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    MovementMessage_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142535560
 
 // @f4 0x142535660
 // BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>::Create   bstcreatefactory.h:110

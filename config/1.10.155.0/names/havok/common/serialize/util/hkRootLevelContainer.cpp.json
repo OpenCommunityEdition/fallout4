@@ -1,8 +1,6 @@
 {
 "2": {
 "??0NamedVariant@hkRootLevelContainer@f4m_141748d10@@QEAA@PEBDAEBUhkVariant@2@@Z": "??0NamedVariant@hkRootLevelContainer@@QEAA@PEBDAEBUhkVariant@@@Z",
-"??0NamedVariant@hkRootLevelContainer@f4m_141748e80@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0NamedVariant@hkRootLevelContainer@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkStringPtr@f4m_141748e80@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "hkClass_getName": "?getName@hkClass@@QEBAPEBDXZ",
 "hkRefVariant_ctor": "??0hkRefVariant@@QEAA@AEBUhkVariant@@@Z",
 "hkRefVariant_getClass": "?getClass@hkRefVariant@@QEBAPEBVhkClass@@XZ",
@@ -24,7 +22,6 @@
 "?hkRefVariant_set@f4m_141749900@@YAXPEAX00@Z": "?set@hkRefVariant@@QEAAXPEAXPEBVhkClass@@@Z",
 "?hkRootLevelContainer_NamedVariant_getTypeName@f4m_141749780@@YAPEAXPEAUState_141749780@1@@Z": "?getTypeName@NamedVariant@hkRootLevelContainer@@QEBAPEBDXZ",
 "?hkRootLevelContainer_NamedVariant_set@f4m_141749900@@YAXPEAUObj_141749900@1@PEAX11@Z": "?set@NamedVariant@hkRootLevelContainer@@QEAAXPEBDPEAXPEBVhkClass@@@Z",
-"?hkRootLevelContainer_ctor@f4m_141748c50@@YAPEAXPEAX@Z": "??0hkRootLevelContainer@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_op_assign@f4m_141749900@@YAXPEAX0@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
 "?init_register_hasRootLevelContainer@f4m_142ae17f0@@YAXXZ": "`dynamic initializer for 'register_hasRootLevelContainer''",
 "?register_hasRootLevelContainer_f@f4m_142ae17f0@@3PAEA": "register_hasRootLevelContainer",

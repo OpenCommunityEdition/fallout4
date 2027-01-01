@@ -370,46 +370,6 @@ Controller_141ba68d0* NiTimeController_ctor(Controller_141ba68d0* controller)
 }
 }   // namespace f4m_141ba68d0
 
-// @f4 0x141ba6940
-// NiTimeController::~NiTimeController   nitimecontroller.cpp:49
-namespace f4m_141ba6950 {
-extern "C" void* DAT_142e15458;
-extern "C" void* DAT_142c4cc38;
-extern "C" long NiRefObject_ms_uiObjects;
-
-struct NiRefObject_141ba6950 {
-    void* vtable;
-    long refCount;
-    uint32_t pad0c;
-};
-
-struct NiTimeController_141ba6950 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    NiRefObject_141ba6950* ref;
-};
-
-extern "C" void NiTimeController_dtor(NiTimeController_141ba6950* self)
-{
-    self->vtable = &DAT_142e15458;
-    NiRefObject_141ba6950* ref = self->ref;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vtbl = reinterpret_cast<void**>(ref->vtable);
-            reinterpret_cast<void(*)(NiRefObject_141ba6950*)>(vtbl[1])(ref);
-        }
-    }
-    self->vtable = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141ba6950
-
 // @f4 0x141ba6a60
 // NiTimeController::StartAnimations   nitimecontroller.cpp:283
 namespace f4m_141ba6a70 {
@@ -536,59 +496,6 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
     }
 }
 }   // namespace f4m_141ba6c40
-
-// @f4 0x141ba7070
-// NiTimeController::`scalar deleting destructor'
-namespace f4m_141ba7080 {
-extern "C" void* DAT_142e15458;
-extern "C" void* DAT_142c4cc38;
-extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-typedef void (*FUN_VTABLE_DTOR_141ba7080)(void*);
-
-struct NiRefObject_141ba7080 {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct NiTimeController_141ba7080 {
-    void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    NiRefObject_141ba7080* ref40;
-};
-
-extern "C" void* NiTimeController_scalar_deleting_destructor(NiTimeController_141ba7080* self, uint32_t flags)
-{
-    self->vtable = &DAT_142e15458;
-    NiRefObject_141ba7080* ref = self->ref40;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            FUN_VTABLE_DTOR_141ba7080 dtor =
-                reinterpret_cast<FUN_VTABLE_DTOR_141ba7080>(ref->vtable[1]);
-            dtor(ref);
-        }
-    }
-    self->vtable = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141ba7080
 
 // @f4 0x141ba7160
 // NiFmod   nimath.inl:80

@@ -1,7 +1,14 @@
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/physics/physics/extensions/physicssystem/hknpphysicsscenedata.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+
+hknpPhysicsSceneData::hknpPhysicsSceneData() : m_worldCinfo(0) {}
+
+hknpPhysicsSceneData::hknpPhysicsSceneData(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hkReferencedObject(aFinishLoadedObjectFlag),
+                                           m_systemDatas(aFinishLoadedObjectFlag) {}
 
 hknpBodyCinfo *hknpPhysicsSceneData::accessBodyCinfo(hknpBodyId aHknpBodyId) {
     return const_cast<hknpBodyCinfo *>(getBodyCinfo(aHknpBodyId));

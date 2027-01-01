@@ -1,8 +1,4 @@
 {
-"2": {
-"?ActorPackage_dtor@Owner_140e21760@f4m_140e21760@@QEAAXXZ": "??1ActorPackage@@QEAA@XZ",
-"?BSSpinLock_Lock@f4m_140e21760@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z"
-},
 "3": {
 "?ActorPackageData_CreateActorPackageData@@YAPEAVActorPackageData@@PEAVTESPackage@@@Z": "?CreateActorPackageData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
 "?ActorPackage_Clear@@YAXPEAVActorPackage@@AEAVActor@@@Z": "?Clear@ActorPackage@@QEAAXAEAVActor@@@Z",

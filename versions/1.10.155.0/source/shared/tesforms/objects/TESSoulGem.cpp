@@ -1,4 +1,6 @@
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/objects/tessoulgem.h"
 
 SettingT<GameSettingCollection> TESSoulGem::sSoulLevelNamePetty("sSoulLevelNamePetty", "Petty");
@@ -11,3 +13,14 @@ SettingT<GameSettingCollection> TESSoulGem::iSoulLevelValueLesser("iSoulLevelVal
 SettingT<GameSettingCollection> TESSoulGem::iSoulLevelValueCommon("iSoulLevelValueCommon", 1000);
 SettingT<GameSettingCollection> TESSoulGem::iSoulLevelValueGreater("iSoulLevelValueGreater", 2000);
 SettingT<GameSettingCollection> TESSoulGem::iSoulLevelValueGrand("iSoulLevelValueGrand", 3000);
+
+TESSoulGem::~TESSoulGem() {
+    TESObjectMISC::ClearData();
+}
+
+void TESSoulGem::InitializeData() {
+    pLinkedSoulGem = 0;
+    cCurrentSoul = 0;
+    cSoulCapacity = 0;
+    TESForm::InitializeData();
+}

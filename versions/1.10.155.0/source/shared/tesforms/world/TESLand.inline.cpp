@@ -60,6 +60,14 @@ class __declspec(dllexport) NiPoint2;
 #include "shared/tesforms/world/teslandtexture.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int AddUnique<BGSTextureSet *, BSScrapArrayAllocator>(BSTArray<BGSTextureSet *, BSScrapArrayAllocator> &, BGSTextureSet *const &);
 template unsigned int AddUnique<TESGrass *, BSScrapArrayAllocator>(BSTArray<TESGrass *, BSScrapArrayAllocator> &, TESGrass *const &);
 template void BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::ConstructItems<BGSTextureSet *const &>(unsigned int, unsigned int, BGSTextureSet *const &);
@@ -94,6 +102,7 @@ template bool NiPointer<NiTexture>::operator==(NiPointer<NiTexture> const &) con
 template BGSTextureSet *const & BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESGrass *& BSTArray<TESGrass *, BSScrapArrayAllocator>::operator[](unsigned int);
 template TESGrass *const & BSTArray<TESGrass *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<NiAlphaProperty>, NiAlphaProperty *>;
 template BGSQueuedGrassModelHandles * NiPointer<BGSQueuedGrassModelHandles>::operator->() const;
 template NiAlphaProperty * NiPointer<NiAlphaProperty>::operator->() const;
 template bool ArrayEqualFunctor<BGSTextureSet *, BGSTextureSet *>::operator()(BGSTextureSet *const &, BGSTextureSet *const &) const;

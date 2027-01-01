@@ -1,5 +1,10 @@
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/hud/hudmarkerdata.h"
+#include "shared/misc/xgamesetting.h"
+
+extern SettingT<GameSettingCollection> fFloatQuestMarkerMaxDistance;
 
 SettingT<INISettingCollection> fCompMarkerHeight("fCompMarkerHeight:Interface", 18.0f);
 
@@ -521,3 +526,18 @@ const BSFixedStringCS &QCSOperatorsMarker() {
 }
 
 }  // namespace nsHUDMarkerData
+
+bool HUDMarkerData::IsMatchFor(const HUDMarkerData &arRHS) const {
+    return hMarkerTarget == arRHS.hMarkerTarget && eMarkerIconType == arRHS.eMarkerIconType;
+}
+
+bool HUDMarkerData::FloatingMarkerCanBeVisible(float fdist) const {
+    bool bcanBeVisible = true;
+    switch (eMarkerIconType) {
+    case MIT_MARKER_QUEST:
+    case MIT_MARKER_QUEST_DOOR:
+        bcanBeVisible = fdist <= fFloatQuestMarkerMaxDistance.Float();
+        break;
+    }
+    return bcanBeVisible;
+}

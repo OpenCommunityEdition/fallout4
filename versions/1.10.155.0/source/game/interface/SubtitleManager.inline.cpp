@@ -9,6 +9,7 @@ struct __declspec(dllexport) SubtitleInfo;
 #include "bscore/bscoremath.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
@@ -56,5 +57,6 @@ template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(unsigned
 template bool BSTOptional<HUDSubtitleDisplayData>::SetValueIfDifferent(HUDSubtitleDisplayData const &);
 template bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(HUDSubtitleDisplayData const &);
 template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<SubtitleInfo, 32>::Swap(SubtitleInfo *, SubtitleInfo *);
 template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::end();

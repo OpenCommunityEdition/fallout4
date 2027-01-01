@@ -49,6 +49,7 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
@@ -144,6 +145,7 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstset.h"
 #include "shared/fileio/tes.h"
 #include "shared/misc/gridcell.h"
@@ -824,6 +826,7 @@ template void BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BODY_MORPH_
 template void BSTScrapSet<BGSCharacterMorph::Group const *>::Entry::SetValue(BGSCharacterMorph::Group const *const &);
 template void BSTBTreePolicy<BGSCharacterMorph::Group const *, BGSCharacterMorph::Group const *, BSTScrapSet<BGSCharacterMorph::Group const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSCharacterMorph::Group const *, BGSCharacterMorph::Group const *, BSTScrapSet<BGSCharacterMorph::Group const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<TESNPC *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESNPC *, 8>::Swap(TESNPC **, TESNPC **);
 template void BSTEventSource<MenuOpenCloseEvent>::UnregisterSink(BSTEventSink<MenuOpenCloseEvent> *);
 template BSTArrayIterator<float> BSTArray<float, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSHeadPart *> BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::begin();
@@ -976,6 +979,7 @@ template void BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPoint
 template void BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>::SetValue(BGSCharacterMorph::BoneBaseScales *const &);
 template void BSTSetKeyValuePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::SetValue(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSCharacterMorph::FacialBoneRegion *, 8>::Swap(BGSCharacterMorph::FacialBoneRegion **, BGSCharacterMorph::FacialBoneRegion **);
 template BSTArrayIterator<BGSCharacterMorph::Group *> BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSColorForm *> BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSTextureSet *> BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::begin();

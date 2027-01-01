@@ -17,6 +17,14 @@
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int hkPointerMap<void *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<void *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<void *, int, hkContainerHeapAllocator>::StoreCast<void *>(void *);
@@ -26,6 +34,7 @@ template hkRefPtr<hkaSkeletonMapper const>::hkRefPtr(hkRefPtr<hkaSkeletonMapper 
 template hkRefPtr<hkaSkeletonMapper const>::hkRefPtr(hkaSkeletonMapper const *);
 template char const *const & hkArrayBase<char const *>::operator[](int) const;
 template hkRefVariant & hkArrayBase<hkRefVariant>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkbAssetBundle>, hkbAssetBundle *>;
 template void hkArrayBase<hkRefPtr<hkaSkeletonMapper const>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkaSkeletonMapper const> const &);
 template int hkArrayBase<hkRefVariant>::getSize() const;
 template int hkPointerMap<void *, int, hkContainerHeapAllocator>::getWithDefault(void *, int) const;

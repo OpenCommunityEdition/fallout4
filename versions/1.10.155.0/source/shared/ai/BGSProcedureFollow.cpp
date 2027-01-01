@@ -1,9 +1,20 @@
 #include <float.h>
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathmanager.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedurefollow.h"
 #include "shared/ai/bgsprocedurefollow.local.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iproceduretreeitem.h"
+#include "shared/pathfinding/pathing/pathingrequest.h"
+
+extern SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt;
+extern SettingT<INISettingCollection> fFollowingCompanionFailsAtDistanceRatio;
 
 SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNotFollowingPathBehavior:AI", true);
 
@@ -33,12 +44,28 @@ unsigned int BGSProcedureFollowTo::GetNumParamsExpected() const {
     return 7;
 }
 
+bool BGSProcedureFollow::ValidateExecState(const IProcedureTreeExecState &arState) const {
+    return arState.QType() == BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>::QTypeS();
+}
+
+bool BGSProcedureFollowTo::ValidateExecState(const IProcedureTreeExecState &arState) const {
+    return arState.QType() == BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>::QTypeS();
+}
+
 namespace {
 
 EnterIntoCombatToProtectLeaderFunctor::EnterIntoCombatToProtectLeaderFunctor(Actor *apActor, AIProcess *apProc) : pActor(apActor),
                                                                              pProc(apProc), bEntered(false) {}
 
 }  // namespace
+
+BGSProcedureFollowExecState::BGSProcedureFollowExecState() : pEndWhenFollowerAtLocation(0), pEndWhenLeaderAtLocation(0),
+                                                         pEndWhenLeaderLeavesLocation(0), SpliceParameter(-FLT_MAX), fPursueTimer(0.0f),
+                                                         fFollowRadiusMin(128.0f), fFollowRadiusMax(256.0f), fDelayUntilMove(FLT_MAX),
+                                                         bNeedLOS(false), bAccompany(false), bOnlyNeedLOS(false), bWarnToLeave(false),
+                                                         bProtectLeader(false), TargetNotFollowingPath(false) {
+    WarpUtil.Initialize(uFollowingCompanionFailsBeforeWarpAttempt.UInt(), fFollowingCompanionFailsAtDistanceRatio.Float(), 150, true);
+}
 
 void BGSProcedureFollowExecState::SetTargetNotFollowingPath(bool aTargetNotFollowingPath) {
     bool old = TargetNotFollowingPath;

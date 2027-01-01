@@ -7,6 +7,7 @@ class __declspec(dllexport) hkDisplayGeometry;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -17,6 +18,14 @@ class __declspec(dllexport) hkDisplayGeometry;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::destruct<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkTrait::TraitBool<1>);
@@ -38,7 +47,7 @@ template hkLocalBuffer<hkMatrix4f>::~hkLocalBuffer();
 template void hkPadSpu<hkMatrix4f *>::operator=(hkMatrix4f *);
 template hkDisplayGeometry *& hkArrayBase<hkDisplayGeometry *>::operator[](int);
 template hkMatrix4f & hkFixedArray<hkMatrix4f>::operator[](int);
-template hkPadSpu<hkMatrix4f *>::operator hkMatrix4f *() const;
+template struct EmitConversion<hkPadSpu<hkMatrix4f *>, hkMatrix4f *>;
 template void hkArrayBase<hkDisplayGeometry *>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkDisplayGeometry ** hkArrayBase<hkDisplayGeometry *>::begin();
 template hkMatrix4f * hkFixedArray<hkMatrix4f>::begin();

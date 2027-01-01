@@ -4,6 +4,7 @@ class __declspec(dllexport) hkTransformf;
 class __declspec(dllexport) hkMatrix4f;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/matrix/hkmatrixdecomposition.h"
 #include "havok/common/base/math/matrix/hktransformf.h"

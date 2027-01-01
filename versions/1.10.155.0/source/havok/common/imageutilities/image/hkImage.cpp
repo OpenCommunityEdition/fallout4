@@ -19,3 +19,7 @@ void *hkDefaultImage::accessData() {
 void hkDefaultImage::getDescriptor(hkImage::Descriptor &arDescriptor) const {
     arDescriptor = m_descriptor;
 }
+
+hkImage *hkImage::createImage(const hkImage::Descriptor &arDescriptor) {
+    return new hkDefaultImage(arDescriptor);
+}

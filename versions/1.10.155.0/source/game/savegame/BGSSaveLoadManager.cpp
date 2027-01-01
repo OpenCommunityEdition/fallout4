@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "bscore/bstevent.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsdevices/xprefsettings.h"
@@ -8,6 +9,8 @@
 #include "bsmenu/ui.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystemutilities/bssavedatasystemutility.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/menus/mainmenu.h"
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadheader.h"
 #include "game/savegame/bgssaveloadmanager.h"
@@ -51,6 +54,13 @@ void SetPlayerIDSaveFlag(unsigned __int64 &arID, unsigned int aFlag, bool abVal)
         arID |= static_cast<unsigned __int64>(aFlag) << 32;
     else
         arID &= ~(static_cast<unsigned __int64>(aFlag) << 32);
+}
+
+BSEventNotifyControl PlayerIDUpdater::ProcessEvent(const PlayerDifficultySettingChanged::Event &arEvent,
+                                                   BSTEventSource<PlayerDifficultySettingChanged::Event> *apTEventSource) {
+    if (!MainMenu::QLoadFromMainMenu())
+        pSaveLoadManager->UpdateCurrentPlayerID(true);
+    return Continue;
 }
 
 }  // namespace

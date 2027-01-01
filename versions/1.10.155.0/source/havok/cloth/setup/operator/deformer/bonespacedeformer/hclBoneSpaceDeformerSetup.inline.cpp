@@ -1,17 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBoneSpaceDeformerSetup.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hclBoneSpaceDeformer::FourBlendEntryBlock>(hclBoneSpaceDeformer::FourBlendEntryBlock *, int, hclBoneSpaceDeformer::FourBlendEntryBlock const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclBoneSpaceDeformer::LocalBlockPNTB>(hclBoneSpaceDeformer::LocalBlockPNTB *, int, hclBoneSpaceDeformer::LocalBlockPNTB const &, hkTrait::TraitBool<0>);
@@ -41,4 +39,3 @@ template void hkArray<hclBoneSpaceDeformer::LocalBlockUnpackedPNTB, hkContainerH
 template void hkArray<hclBoneSpaceDeformer::OneBlendEntryBlock, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::OneBlendEntryBlock const &);
 template void hkArray<hclBoneSpaceDeformer::ThreeBlendEntryBlock, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::ThreeBlendEntryBlock const &);
 template void hkArray<hclBoneSpaceDeformer::TwoBlendEntryBlock, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::TwoBlendEntryBlock const &);
-#endif

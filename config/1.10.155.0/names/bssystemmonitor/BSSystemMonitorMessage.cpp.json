@@ -7,8 +7,6 @@
 "?BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert@f4m_14292b210@@YAXPEAUBytes_14292b210@1@@Z": "?DoEndianConvert@BSSystemMonitorMessageMemoryCapturePool@@IEAAXXZ",
 "?BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert@f4m_14292b130@@YAXPEAUByteBlock_14292b130@1@@Z": "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureReserve@@IEAAXXZ",
 "?BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert@PackedHeader@f4m_14292b330@@QEAAXXZ": "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureWalkingBlocks@@IEAAXXZ",
-"?BSSystemMonitorMessageNewSession_ctor@f4m_14292a210@@YAPEAUVersion_14292a210@1@PEAU21@@Z": "??0BSSystemMonitorMessageNewSession@@QEAA@XZ",
-"?BSSystemMonitorMessagePageFault_ctor@f4m_14292b5e0@@YAPEAURequest_14292b5e0@1@PEAU21@PEAX11@Z": "??0BSSystemMonitorMessagePageFault@@QEAA@_K00@Z",
 "?BSSystemMonitorMessageTargetInfo_ctor@NameRecord@f4m_14292a150@@QEAAPEAU12@PEBD@Z": "??0BSSystemMonitorMessageTargetInfo@@QEAA@PEBD@Z",
 "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureAddressSpace@f4m_14292b000@@IEAAXXZ": "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureAddressSpace@@IEAAXXZ",
 "?DoEndianConvert@BSSystemMonitorMessagePageFault@f4m_14292b620@@IEAAXXZ": "?DoEndianConvert@BSSystemMonitorMessagePageFault@@IEAAXXZ",

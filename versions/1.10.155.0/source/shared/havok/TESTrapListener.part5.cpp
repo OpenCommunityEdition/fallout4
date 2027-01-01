@@ -107,17 +107,6 @@ extern "C" void ActiveTriggers_ClearCurrentRefs(void* self)
 }
 }   // namespace f4m_140640d40
 
-// @f4 0x140640ee0
-// ActiveTriggers::IgnoreActiveTriggerDeletion   testraplistener.cpp:635
-namespace f4m_140640ef0 {
-extern __declspec(thread) uint64_t ActiveTriggers_pIgnoreTriggerExitRefr;
-
-void ActiveTriggers_IgnoreActiveTriggerDeletion(uint64_t arg1)
-{
-    ActiveTriggers_pIgnoreTriggerExitRefr = arg1;
-}
-}   // namespace f4m_140640ef0
-
 // @f4 0x140640f10
 // TESTrapListener::TESTrapListener   testraplistener.cpp:666
 namespace f4m_140640f20 {
@@ -182,32 +171,6 @@ extern "C" void* TESTrapListener_GetListener(Cell_140641000* self)
     return nullptr;
 }
 }   // namespace f4m_140641000
-
-// @f4 0x140641040
-// TESTrapListener::CheckTargetValid   testraplistener.cpp:899
-namespace f4m_140641050 {
-// The state object reached through the owner's slot at 0xe0.  src: reasoned name
-struct TargetState {
-    char pad00[0x1a];
-    uint8_t kind;  // 0x1a
-};
-
-// The owner of one target state.  src: reasoned name
-struct TargetOwner {
-    char pad00[0xe0];
-    TargetState* target;  // 0xe0
-};
-
-extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
-
-// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.  src: reasoned name
-bool TargetOwner_Check(TargetOwner* owner, void* arg)
-{
-    if (owner->target->kind == 0x1b)
-        return TESObjectACTI_GetCanInteract(arg, owner);
-    return true;
-}
-}   // namespace f4m_140641050
 
 // @f4 0x1406411c0
 // TESTrapListener::Revert   testraplistener.cpp:921

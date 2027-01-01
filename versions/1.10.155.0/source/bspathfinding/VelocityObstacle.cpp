@@ -9,6 +9,8 @@
 
 namespace VelocityObstacle {
 
+Polygon::~Polygon() {}
+
 const Polygon &Polygon::operator=(const Polygon &arPoly) {
     BoundsMin = arPoly.BoundsMin;
     BoundsMax = arPoly.BoundsMax;
@@ -51,6 +53,8 @@ void ObstacleMovingSphere::SetMovingSphere(const MovingSphere &arSphereData) {
     SphereData.fRadius = arSphereData.fRadius;
     SphereData.Velocity = arSphereData.Velocity;
 }
+
+ObstaclePolygon::~ObstaclePolygon() {}
 
 void ObstaclePolygon::AddVertex(const NiPoint3 &arVert) {
     PolygonData.AddVertex(arVert);

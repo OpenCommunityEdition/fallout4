@@ -4,8 +4,11 @@
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorthread.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -26,6 +29,14 @@ CombatBehaviorAcquireResource::~CombatBehaviorAcquireResource() {
 
 void CombatBehaviorAcquireResource::Exit() {
     spResource->ReleaseResource(CombatBehaviorController::QCurrentThread());
+}
+
+void CombatBehaviorAcquireResource::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveString(spResource->QID().QString(), 0);
+    apSaveGameBuffer->SaveData(&uiPriority, 4, 0);
+    Flags.SaveGame(apSaveGameBuffer);
+    if (QFlag(0x80000000))
+        CombatBehaviorThread::Save(apSaveGameBuffer, pChildThread);
 }
 
 CombatBehaviorResetResource::CombatBehaviorResetResource(const BSFixedString &arResourceID) {
@@ -61,6 +72,12 @@ CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority(const
 void CombatBehaviorChangeResourcePriority::Exit() {
     if (uiPreviousPriority != 0)
         spResource->ChangePriority(*CombatBehaviorController::QCurrentThread(), uiPreviousPriority);
+}
+
+void CombatBehaviorChangeResourcePriority::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveString(spResource->QID().QString(), 0);
+    apSaveGameBuffer->SaveData(&uiPriority, 4, 0);
+    apSaveGameBuffer->SaveData(&uiPreviousPriority, 4, 0);
 }
 
 void CombatBehaviorChangeResourcePriority::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

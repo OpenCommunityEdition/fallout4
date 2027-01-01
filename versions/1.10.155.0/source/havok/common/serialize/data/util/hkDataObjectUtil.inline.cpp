@@ -16,6 +16,7 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -44,6 +45,15 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template unsigned __int64 hkPointerMap<void *, char const *, hkContainerHeapAllocator>::StoreCast<void *>(void *);
 template unsigned __int64 hkPointerMap<void *, char const *, hkContainerHeapAllocator>::StoreCast<char const *>(char const *);
 template void hkArrayUtil::construct<hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<0>);
@@ -100,6 +110,7 @@ template hkDataObjectToNative::Alloc const & hkArrayBase<hkDataObjectToNative::A
 template hkDataObjectToNative::PointerInfo const & hkArrayBase<hkDataObjectToNative::PointerInfo>::operator[](int) const;
 template hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value & hkArrayBase<hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value>::operator[](int);
 template hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value const & hkArrayBase<hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>>::Value>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkPackfileData>, hkPackfileData *>;
 template hkPackfileData * hkRefPtr<hkPackfileData>::operator->() const;
 template void * hkMap<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>::operator new[](unsigned __int64, void *);
 template void * hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>>::operator new[](unsigned __int64, void *);

@@ -1787,17 +1787,6 @@ void BSXAudio2GameSound_DoApplyReverbIndex(Object_141afd7e0* obj)
 }
 }   // namespace f4m_141afd7e0
 
-// @f4 0x141afda80
-// BSXAudio2GameSound::GetEmitterPositionImpl   bsxaudio2gamesound.cpp:967
-namespace f4m_141afda90 {
-// src: REASONED copies the observed fields in order.
-void CopyDword19CTo0And1A4To4And1A0To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[103];
-    dest[1] = src[105];
-    dest[2] = src[104];
-}
-}   // namespace f4m_141afda90
-
 // @f4 0x141afdab0
 // BSXAudio2GameSound::StartXAudio2Voice   bsxaudio2gamesound.cpp:773
 namespace f4m_141afdac0 {

@@ -1,5 +1,6 @@
 #include <string.h>
 #include "bscore/bsstring.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
@@ -41,6 +42,9 @@ namespace {
 const NiRTTI *BSAutoCloseController::GetRTTI() const {
     return &ms_RTTI;
 }
+
+BSAutoCloseController::BSAutoCloseController(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) : hRef(ahRef),
+                                             fTimer(fAutoCloseDelay.Float()) {}
 
 void BSAutoCloseController::ResetTime() {
     fTimer = fAutoCloseDelay.Float();

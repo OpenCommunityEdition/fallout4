@@ -531,84 +531,6 @@ uint64_t NiPathController_SaveBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c407e0
 
-// @f4 0x141c40b50
-// NiPathController::~NiPathController   nipathcontroller.cpp:49
-namespace f4m_141c40b60 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x50];
-    Object2* m58; // +0x58
-    Object3* m60; // +0x60
-    void* m68; // +0x68
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern unsigned char DAT_142e23118[];
-void NiFree(void*);
-void NiTimeController_dtor(void*);
-
-void NiPathController_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e23118;
-    if (apArg1->m58 != 0)
-    {
-        Object2* value = apArg1->m58;
-        apArg1->m58 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
-        if (count0 == 0)
-        {
-            value->vf1();
-        }
-    }
-    if (apArg1->m60 != 0)
-    {
-        Object3* value3 = apArg1->m60;
-        apArg1->m60 = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
-        {
-            value3->vf1();
-        }
-    }
-    NiFree(apArg1->m68);
-    if (apArg1->m60 != 0)
-    {
-        Object3* value6 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
-        {
-            value6->vf1();
-        }
-    }
-    if (apArg1->m58 != 0)
-    {
-        Object2* value8 = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m8) == 0)
-        {
-            value8->vf1();
-        }
-    }
-    NiTimeController_dtor(apArg1);
-}
-}   // namespace f4m_141c40b60
-
 // @f4 0x141c40bf0
 // NiPathController::Update   nipathcontroller.cpp:139
 namespace f4m_141c40c00 {
@@ -1442,30 +1364,6 @@ NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
     return result;
 }
 }   // namespace f4m_141c41300
-
-// @f4 0x141c42570
-// NiPathController::`scalar deleting destructor'
-namespace f4m_141c42580 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPathController_dtor(void*, int);
-
-void* NiPathController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPathController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c42580
 
 // @f4 0x142af1ac0
 // `dynamic initializer for 'NiPathController::ms_RTTI''   nipathcontroller.cpp:20

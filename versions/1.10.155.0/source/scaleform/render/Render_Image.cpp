@@ -91,6 +91,30 @@ void Image::initTexture_NoAddRef(Texture *apTexture) {
     pTexture = apTexture;
 }
 
+void Image::GetMatrix(Matrix2x4<float> *apMatrix2x4) const {
+    Matrix2x4<float> *pInverseMatrix2 = pInverseMatrix;
+    if (pInverseMatrix2) {
+        apMatrix2x4->M[0][0] = pInverseMatrix2->M[0][0];
+        apMatrix2x4->M[0][1] = pInverseMatrix2->M[0][1];
+        apMatrix2x4->M[0][2] = pInverseMatrix2->M[0][2];
+        apMatrix2x4->M[0][3] = pInverseMatrix2->M[0][3];
+        apMatrix2x4->M[1][0] = pInverseMatrix2->M[1][0];
+        apMatrix2x4->M[1][1] = pInverseMatrix2->M[1][1];
+        apMatrix2x4->M[1][2] = pInverseMatrix2->M[1][2];
+        apMatrix2x4->M[1][3] = pInverseMatrix2->M[1][3];
+        apMatrix2x4->Invert();
+    } else {
+        apMatrix2x4->M[0][0] = 1.0f;
+        apMatrix2x4->M[0][1] = 0.0f;
+        apMatrix2x4->M[1][1] = 1.0f;
+        apMatrix2x4->M[1][2] = 0.0f;
+        apMatrix2x4->M[0][2] = 0.0f;
+        apMatrix2x4->M[0][3] = 0.0f;
+        apMatrix2x4->M[1][0] = 0.0f;
+        apMatrix2x4->M[1][3] = 0.0f;
+    }
+}
+
 bool Image::GetMatrixInverse(Matrix2x4<float> *apMatrix2x4) const {
     Matrix2x4<float> *pInverseMatrix2 = pInverseMatrix;
     if (pInverseMatrix2) {

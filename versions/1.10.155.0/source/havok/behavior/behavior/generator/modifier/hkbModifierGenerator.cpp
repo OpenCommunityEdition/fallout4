@@ -1,8 +1,14 @@
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/modifier/hkbmodifiergenerator.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+
+hkbModifierGenerator::hkbModifierGenerator() : hkbGenerator(HKB_NODE_TYPE_MODIFIER_GENERATOR) {
+    m_userData |= FLAG_ACTIVE_ONLY;
+}
 
 hkbModifierGenerator::~hkbModifierGenerator() {}
 
@@ -16,6 +22,10 @@ bool hkbModifierGenerator::isValid(const hkbCharacter *apHkbCharacter, hkStringP
         return false;
     }
     return true;
+}
+
+hkbNode *hkbModifierGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbModifierGenerator(*this);
 }
 
 bool hkbModifierGenerator::canRecycleOutput() const {

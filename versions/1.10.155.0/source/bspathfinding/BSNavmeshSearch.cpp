@@ -8,6 +8,8 @@
 
 SettingT<INISettingCollection> fMaxFitnessMultiplierSC("fMaxFitnessMultiplier:Pathfinding", 2.0f);
 
+BSNavmeshSearch::~BSNavmeshSearch() {}
+
 bool BSNavmeshSearch::IsGoalNode(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *apNode) {
     return apNode->QNodeData().pNavMesh == GoalNode.pNavMesh && apNode->QNodeData().usTriangle == GoalNode.usTriangle;
 }

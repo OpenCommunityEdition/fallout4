@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSphereShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkStridedVertices;
+class __declspec(dllexport) hknpConvexShape;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -13,6 +14,7 @@ struct __declspec(dllexport) hkStridedVertices;
 #include "havok/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/hkstridedvertices.h"
+#include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 
 template void hkArrayUtil::constructWithCopy<hkVector4f>(hkVector4f *, int, hkVector4f const &, hkTrait::TraitBool<1>);
 template void hkStridedVertices::set<hkVector4f>(hkVector4f const *, int);

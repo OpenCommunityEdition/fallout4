@@ -1,9 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSimpleCollisionResponse.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

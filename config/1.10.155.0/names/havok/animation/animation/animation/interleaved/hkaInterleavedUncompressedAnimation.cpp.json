@@ -21,7 +21,6 @@
 "?getDataChunks@hkaInterleavedUncompressedAnimation@f4m_141fa1ce0@@UEBAXIMPEAUDataChunk@hkaAnimation@2@H@Z": "?getDataChunks@hkaInterleavedUncompressedAnimation@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z",
 "?hkMonitorStream_m_instance@f4m_141fa13c0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkaInterleavedUncompressedAnimation_getNumDataChunks@f4m_141fa1cb0@@YAH_J@Z": "?getNumDataChunks@hkaInterleavedUncompressedAnimation@@UEBAHIM@Z",
-"?hkaInterleavedUncompressedAnimation_getSizeInBytes@f4m_141fa1c70@@YA_J_J@Z": "?getSizeInBytes@hkaInterleavedUncompressedAnimation@@UEBAHXZ",
 "?sampleIndividualTransformTracks@hkaInterleavedUncompressedAnimation@f4m_141fa16f0@@UEBAXMPEBFIPEAVhkQsTransformf@@@Z": "?sampleIndividualTransformTracks@hkaInterleavedUncompressedAnimation@@UEBAXMPEBFIPEAVhkQsTransformf@@@Z",
 "?samplePartialTracks@hkaInterleavedUncompressedAnimation@f4m_141fa13c0@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z": "?samplePartialTracks@hkaInterleavedUncompressedAnimation@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z",
 "?samplePartialWithDataChunks@hkaInterleavedUncompressedAnimation@f4m_141fa13c0@@SAXIMIPEAVhkQsTransformf@@IPEAMPEBUDataChunk@hkaAnimation@2@H@Z": "?samplePartialWithDataChunks@hkaInterleavedUncompressedAnimation@@SAXIMIPEAVhkQsTransformf@@IPEAMPEBUDataChunk@hkaAnimation@@H@Z",

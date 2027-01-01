@@ -11,60 +11,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cf5100
-// BSProceduralLightningController::CreateClone   bsprocedurallightningcontroller.cpp:498
-namespace f4m_141cf5110 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct ScopedMemoryContext_141cf5110
-{
-    explicit ScopedMemoryContext_141cf5110(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_141cf5110() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class NiCloningProcess;
-class NiObject;
-
-class BSProceduralLightningController
-{
-public:
-    BSProceduralLightningController() throw();
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    void CopyMembers(BSProceduralLightningController* kDest, NiCloningProcess& kCloning) throw();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-
-    char data08[0x1b0 - 0x8];
-};
-
-// src: PC_PDB_2019 0x141cf5110
-NiObject* BSProceduralLightningController::CreateClone(NiCloningProcess& kCloning)
-{
-    ScopedMemoryContext_141cf5110 context(0x74);
-    BSProceduralLightningController* clone = new BSProceduralLightningController;
-    CopyMembers(clone, kCloning);
-    return (NiObject*)clone;
-}
-}   // namespace f4m_141cf5110
-
 // @f4 0x141cf51c0
 // BSProceduralLightningController::CopyMembers   bsprocedurallightningcontroller.cpp:504
 namespace f4m_141cf51d0 {
@@ -439,52 +385,6 @@ bool BSProceduralLightningController::IsEqual(NiObject* object)
     return equal & ((unk120 && unk120->IsEqual(other->unk120)) || (!unk120 && !other->unk120));
 }
 }   // namespace f4m_141cf5510
-
-// @f4 0x141cf5660
-// BSProceduralLightningController::CreateObject   bsprocedurallightningcontroller.cpp:544
-namespace f4m_141cf5670 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSProceduralLightningController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_141cf5670 {
-    uint32_t prev;
-
-    AutoTag_141cf5670(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_141cf5670()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_141cf5670()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0x1b0-byte object under TLS tag 0x74.
-// src: reasoned name
-void* AllocWithTag_141cf5670()
-{
-    AutoTag_141cf5670 guard(0x74);
-    void* obj = MemoryManager_Allocate(GetMemMgr_141cf5670(), 0x1b0, 0, false);
-    if (obj) {
-        return BSProceduralLightningController_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_141cf5670
 
 // @f4 0x141cf5e20
 // BSProceduralLightningController::GetInterpolatorIndex   bsprocedurallightningcontroller.cpp:690
@@ -1076,21 +976,6 @@ void BSProceduralLightningController_UpdateProcessParams(ControllerOwner* owner,
         owner->fourthValue = value;
 }
 }   // namespace f4m_141cf63a0
-
-// @f4 0x141cf6480
-// BSProceduralLightningController::SendGeomEvent   bsprocedurallightningcontroller.cpp:421
-namespace f4m_141cf6490 {
-uint64_t BSTEventSource_Notify(uint64_t, uint64_t);
-
-uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t arg1)
-{
-    uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
-    outputValue1 = value1;
-    const uint64_t callResult1 = BSTEventSource_Notify((arg1 + 0x48), reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
-}
-}   // namespace f4m_141cf6490
 
 // @f4 0x141cf64b0
 // BSProceduralLightningController::GetPropertyHolder   bsprocedurallightningcontroller.cpp:430

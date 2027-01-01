@@ -5,6 +5,7 @@ class __declspec(dllexport) hkpJacobian1dAngularSchema;
 class __declspec(dllexport) hkp1Lin2AngJacobian;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dangularschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dlinearlimitsschema.h"

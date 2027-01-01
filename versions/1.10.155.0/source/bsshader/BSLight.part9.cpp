@@ -1076,60 +1076,6 @@ void BSLight_InsertUnusedFence(ListOwner_14285c3c0* owner)
 }
 }   // namespace f4m_14285c3c0
 
-// @f4 0x14285c450
-// BSLight::RemoveUnusedGeom   bslight.cpp:1293
-namespace f4m_14285c460 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
-
-// Holds the spin lock for its scope.
-struct BSAutoLock_14285c460
-{
-    explicit BSAutoLock_14285c460(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock_14285c460() throw()
-    {
-        if (lock)
-        {
-            uint32_t expected = lock->lockCount;
-            uint32_t count = expected - 1;
-            if (count == 0)
-            {
-                lock->owningThread = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
-            }
-            else
-            {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-struct Table_14285c460
-{
-    void FadeNodeListT_DeleteAfterFence(void* key, void* owner) throw();
-};
-
-struct Owner_14285c460
-{
-    void BSLight_RemoveUnusedGeom();
-
-    char pad00[0xc0];
-    Table_14285c460 table;          // 0xc0
-    char padc1[0xe0 - 0xc1];
-    BSSpinLock lock;                // 0xe0
-    char pade8[8];                  // 0xe8
-};
-
-void Owner_14285c460::BSLight_RemoveUnusedGeom()
-{
-    BSAutoLock_14285c460 guard(&lock);
-    table.FadeNodeListT_DeleteAfterFence(pade8, this);
-}
-}   // namespace f4m_14285c460
-
 // @f4 0x14285c730
 // BSLight::ComputeProjection   bslight.cpp:1355
 namespace f4m_14285c740 {

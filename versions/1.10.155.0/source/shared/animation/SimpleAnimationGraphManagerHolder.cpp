@@ -24,6 +24,13 @@ IAnimationGraphManagerHolder &SimpleAnimationGraphManagerLoadingTask::GetGraphMa
     return rSimpleAnimGraphHolder;
 }
 
+SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder() {}
+
+SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder() {
+    ClearLoadingTask();
+    spAnimationGraphManager = 0;
+}
+
 bool SimpleAnimationGraphManagerHolder::HasAnimationLoadingTask() const {
     return spLoadingTask != 0;
 }
@@ -39,12 +46,12 @@ void SimpleAnimationGraphManagerHolder::ClearAnimationLoadingTask() {
     ClearLoadingTask();
 }
 
-bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr) {
-    spAnimationGraphManager = arspAnimGraphMgr.GetPtr();
-    if (!spAnimationGraphManager.GetPtr())
+bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager,
+                                                                     BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) {
+    spAnimationGraphManager = arspAnimGraphMgr;
+    if (!spAnimationGraphManager)
         ClearLoadingTask();
     return true;
 }
 
-void SimpleAnimationGraphManagerHolder::BackgroundTaskFinishedLoading() {
-}
+void SimpleAnimationGraphManagerHolder::BackgroundTaskFinishedLoading() {}

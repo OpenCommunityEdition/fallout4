@@ -16,21 +16,11 @@
 "4": {
 "?BSDistantTreeShaderProperty_ForEachTexture@f4m_142889250@@YAXPEAUBSDistantTreeShaderProperty@1@PEAVTextureVisitor@1@@Z": "?ForEachTexture@BSDistantTreeShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
 "?BSDistantTreeShaderProperty_GetRenderDepthPass@BSDistantTreeShaderProperty@f4m_1428891c0@@QEAAPEAXPEAX@Z": "?GetRenderDepthPass@BSDistantTreeShaderProperty@@UEAAPEAVBSRenderPass@@PEAVBSGeometry@@@Z",
-"?BSDistantTreeShaderProperty_dtor@BSDistantTreeShaderProperty@f4m_1428890b0@@QEAAPEAXXZ": "??1BSDistantTreeShaderProperty@@UEAA@XZ",
 "?BSDistantTreeShaderProperty_ms_RTTI@f4m_142b4e330@@3UTypeRegistration@1@A": "?ms_RTTI@BSDistantTreeShaderProperty@@2VNiRTTI@@B",
-"?BSDistantTreeShaderProperty_scalar_deleting_destructor@f4m_1428892a0@@YAPEAXPEAUPropertyObject_1428892a0@1@I@Z": "??_EBSDistantTreeShaderProperty@@UEAAPEAXI@Z",
 "?BSDistantTreeShader_pInstance@f4m_1428891c0@@3PEAXEA": "?pInstance@BSDistantTreeShader@@2PEAV1@EA",
 "?BSRenderPass_ctor@f4m_1428891c0@@YAPEAXPEAX000H_N0@Z": "??0BSRenderPass@@QEAA@PEAVBSShader@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
 "?BSRenderPass_op_new@f4m_1428891c0@@YAPEAXH@Z": "??2BSRenderPass@@SAPEAX_K@Z",
-"?BSShaderProperty_dtor@BSDistantTreeShaderProperty@f4m_1428890b0@@QEAAPEAXXZ": "??1BSShaderProperty@@UEAA@XZ",
-"?BSShaderProperty_dtor@f4m_1428892a0@@YAXPEAX@Z": "??1BSShaderProperty@@UEAA@XZ",
 "?BSShaderProperty_ms_RTTI@f4m_142b4e330@@3UTypeInfo@1@A": "?ms_RTTI@BSShaderProperty@@2VNiRTTI@@B",
-"?DAT_143099868@f4m_1428890b0@@3PEBXEB": "??_7BSDistantTreeShaderProperty@@6B@",
-"?DAT_143099868@f4m_1428892a0@@3QBQEBXB": "??_7BSDistantTreeShaderProperty@@6B@",
-"?DAT_1438cc980@f4m_1428892a0@@3_KA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428892a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_1428892a0@@YAXPEA_KPEAXH@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1428892a0@@YAXPEA_KPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiRTTI_ctor@f4m_142b4e330@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142b4e330@@YAXXZ": "`dynamic initializer for 'BSDistantTreeShaderProperty::ms_RTTI''"
 }

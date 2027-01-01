@@ -16,20 +16,6 @@
 #include <ctype.h>
 #include <wctype.h>
 
-// @f4 0x141b6f3e0
-// BSResource::UnregisterArchiveRegisteredEventSink   bsresourcearchive2.cpp:2401
-namespace f4m_141b6f3f0 {
-extern char* DAT_145c05fe8;
-
-void* BSTEventSource_UnregisterSink(void* part, void* value);
-
-// src: reasoned; BSTEventSource_UnregisterSink on the +0x1cc0 part of the global manager with the value. Name unknown.
-void* BSResource_UnregisterArchiveRegisteredEventSink(void* value)
-{
-    return BSTEventSource_UnregisterSink(DAT_145c05fe8 + 0x1cc0, value);
-}
-}   // namespace f4m_141b6f3f0
-
 // @f4 0x141b6f400
 // BSResource::RegisterArchiveMemoryCacheList   bsresourcearchive2.cpp:2388
 namespace f4m_141b6f410 {
@@ -883,132 +869,6 @@ void Archive2_ReaderStream_DestroyStandardContext(int64_t argument1)
 }
 }   // namespace f4m_141b710a0
 
-// @f4 0x141b714b0
-// BSResource::RegisterArchive2RegisteredEvent   bsresourcearchive2.cpp:2366
-namespace f4m_141b714c0 {
-extern char* DAT_145c05fe8;
-
-void* BSTEventSource_RegisterSink(void* part, void* value);
-
-// src: reasoned; BSTEventSource_RegisterSink on the +0x1c68 part of the global manager with the value. Name unknown.
-void* BSResource_RegisterArchive2RegisteredEvent(void* value)
-{
-    return BSTEventSource_RegisterSink(DAT_145c05fe8 + 0x1c68, value);
-}
-}   // namespace f4m_141b714c0
-
-// @f4 0x141b714d0
-// BSResource::UnregisterArchive2RegisteredEvent   bsresourcearchive2.cpp:2372
-namespace f4m_141b714e0 {
-extern char* DAT_145c05fe8;
-
-void* BSTEventSource_UnregisterSink_2(void* part, void* value);
-
-// src: reasoned; BSTEventSource_UnregisterSink_2 on the +0x1c68 part of the global manager with the value. Name unknown.
-void* BSResource_UnregisterArchive2RegisteredEvent(void* value)
-{
-    return BSTEventSource_UnregisterSink_2(DAT_145c05fe8 + 0x1c68, value);
-}
-}   // namespace f4m_141b714e0
-
-// @f4 0x141b714f0
-// BSResource::RegisterArchiveStreamOpenedEventSink   bsresourcearchive2.cpp:2407
-namespace f4m_141b71500 {
-extern "C" {
-    extern uint64_t DAT_145c05fe8;
-    extern void BSTEventSource_RegisterSink_2(uint64_t rcx, uint64_t rdx);
-}
-
-void BSResource_RegisterArchiveStreamOpenedEventSink(uint64_t rcx, uint64_t rdx) {
-    uint64_t baseAddress = DAT_145c05fe8;
-    uint64_t targetAddress = baseAddress + 0x1d18;
-
-    BSTEventSource_RegisterSink_2(targetAddress, rcx);
-}
-}   // namespace f4m_141b71500
-
-// @f4 0x141b71510
-// BSResource::UnregisterArchiveStreamOpenedEventSink   bsresourcearchive2.cpp:2413
-namespace f4m_141b71520 {
-extern "C" {
-    extern uint64_t DAT_145c05fe8;
-    extern void BSTEventSource_UnregisterSink_3(uint64_t rcx, uint64_t rdx);
-}
-
-void BSResource_UnregisterArchiveStreamOpenedEventSink(uint64_t rcx, uint64_t rdx) {
-    uint64_t baseAddress = DAT_145c05fe8;
-    uint64_t targetAddress = baseAddress + 0x1d18;
-
-    BSTEventSource_UnregisterSink_3(targetAddress, rcx);
-}
-}   // namespace f4m_141b71520
-
-// @f4 0x141b71530
-// BSResource::NotifyExternalStreamOpened   bsresourcearchive2.cpp:2426
-namespace f4m_141b71540 {
-// Does nothing (an empty override or callback).
-void BSResource_NotifyExternalStreamOpened()
-{
-}
-}   // namespace f4m_141b71540
-
-// @f4 0x141b71540
-// BSResource::RegisterClearArchiveRegistryEventSink   bsresourcearchive2.cpp:2436
-namespace f4m_141b71550 {
-extern char* DAT_145c05fe8;
-
-void* BSTEventSource_RegisterSink_3(void* part, void* value);
-
-// src: reasoned; BSTEventSource_RegisterSink_3 on the +0x1d70 part of the global manager with the value. Name unknown.
-void* BSResource_RegisterClearArchiveRegistryEventSink(void* value)
-{
-    return BSTEventSource_RegisterSink_3(DAT_145c05fe8 + 0x1d70, value);
-}
-}   // namespace f4m_141b71550
-
-// @f4 0x141b71560
-// BSResource::UnregisterClearArchiveRegistryEventSink   bsresourcearchive2.cpp:2442
-namespace f4m_141b71570 {
-extern "C" {
-    extern uint64_t DAT_145c05fe8;
-    extern void BSTEventSource_UnregisterSink_4(void* rcx, void* rdx);
-}
-
-void BSResource_UnregisterClearArchiveRegistryEventSink(void* rcx, void* rdx) {
-    uint64_t baseAddress = DAT_145c05fe8;
-    void* targetRcx = (void*)(baseAddress + 0x1d70);
-    void* targetRdx = rcx;
-
-    BSTEventSource_UnregisterSink_4(targetRcx, targetRdx);
-}
-}   // namespace f4m_141b71570
-
-// @f4 0x141b71580
-// BSResource::NotifyClearArchiveRegistry   bsresourcearchive2.cpp:2448
-namespace f4m_141b71590 {
-extern "C" {
-    extern uint64_t DAT_145c05fe8;
-    extern void BSTEventSource_Notify(void* rcx, void* rdx);
-}
-
-void BSResource_NotifyClearArchiveRegistry(void* rcx, void* rdx) {
-    uint64_t baseAddress = DAT_145c05fe8;
-    void* targetRcx = (void*)(baseAddress + 0x1d70);
-    void* targetRdx = rcx;
-
-    BSTEventSource_Notify(targetRcx, targetRdx);
-}
-}   // namespace f4m_141b71590
-
-// @f4 0x141b715a0
-// UnitTestBSResourceArchive   bsresourcearchive2.cpp:2453
-namespace f4m_141b715b0 {
-// Does nothing (an empty override or callback).
-void UnitTestBSResourceArchive()
-{
-}
-}   // namespace f4m_141b715b0
-
 // @f4 0x141b715d0
 // BSResource::SDirectory2::HandlePolicy::ReleaseReader   bsresourcearchive2.cpp:1997
 namespace f4m_141b715e0 {
@@ -1815,50 +1675,6 @@ unsigned int BSResource::SDirectory2::QSize(Cursor& arCursor)
     return 0;
 }
 }   // namespace f4m_141b720d0
-
-// @f4 0x141b72580
-// BSResource::Archive2::scrapAlloc   bsresourcearchive2.cpp:1296
-namespace f4m_141b72590 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void ScrapHeap_Allocate(void*, uint32_t, uint32_t);
-
-void BSResource_Archive2_scrapAlloc(void*, uint32_t value2, uint32_t value3)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(DAT_1438cc980), value2 * value3, 8);
-}
-}   // namespace f4m_141b72590
-
-// @f4 0x141b725e0
-// BSResource::Archive2::scrapFree   bsresourcearchive2.cpp:1302
-namespace f4m_141b725f0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-void BSResource_Archive2_scrapFree(ScrapAllocator*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, block);
-}
-}   // namespace f4m_141b725f0
 
 // @f4 0x141b72640
 // <lambda_09e903829364c0b7de4bad2ac0dba068>::operator()   bsresourcearchive2.cpp:1584
@@ -2868,48 +2684,6 @@ Object* Index_Loose_ctor(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141b74860
 
-// @f4 0x141b74890
-// BSResource::Archive2::Index::Loose::Loose   bsresourcearchive2.cpp:483
-namespace f4m_141b748a0 {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
-
-// Assigns the reference-counted pointer member at offset 8 from another object.
-void BSFixedString_ctor(RefPtr* self, const RefPtr* rhs);
-
-struct RefCountedHolder {
-    int64_t unk00;
-    RefPtr unk08;
-};
-
-// Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* Index_Loose_ctor_2(RefCountedHolder* self, const RefCountedHolder* rhs)
-{
-    self->unk00 = rhs->unk00;
-    BSFixedString_ctor(&self->unk08, &rhs->unk08);
-    return self;
-}
-}   // namespace f4m_141b748a0
-
-// @f4 0x141b748c0
-// BSResource::Archive2::Index::Loose::Loose   bsresourcearchive2.cpp:479
-namespace f4m_141b748d0 {
-void BSFixedString_ctor(void*, void*);
-
-void* Index_Loose_ctor_3(void* apArg1, void* apArg2, void* apArg3)
-{
-    *reinterpret_cast<void**>(apArg1) = apArg2;
-    void* temp = apArg1;
-    apArg1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    apArg2 = apArg3;
-    BSFixedString_ctor(apArg1, apArg2);
-    return temp;
-}
-}   // namespace f4m_141b748d0
-
 // @f4 0x141b748f0
 // BSResource::Archive2::Manager::Manager   bsresourcearchive2.cpp:976
 namespace f4m_141b74900 {
@@ -3032,40 +2806,6 @@ Manager::Manager() : ArchivePrefix(this), cacheLocation(DAT_142e13768) {
 }
 }
 }   // namespace f4m_141b74900
-
-// @f4 0x141b74b30
-// BSResource::Archive2::Manager::MemoryCacheLocation::MemoryCacheLocation   bsresourcearchive2.cpp:967
-namespace f4m_141b74b40 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern char DAT_142e13768[];
-extern void* DAT_142e13708[];
-void BSResource_MemoryFileLocation_ctor(Object*, void*);
-
-Object* Manager_MemoryCacheLocation_ctor(Object* apThis)
-{
-	BSResource_MemoryFileLocation_ctor(apThis, DAT_142e13768);
-	apThis->pVtable = DAT_142e13708;
-	return apThis;
-}
-}   // namespace f4m_141b74b40
-
-// @f4 0x141b74bb0
-// BSResource::Archive2::Index::Pager::Pager   bsresourcearchive2.cpp:696
-namespace f4m_141b74bc0 {
-void BSBTreeFile_MemoryPager_ctor(void*, void*, int);
-
-void* Index_Pager_ctor(void* apArg1, void* apArg2)
-{
-    BSBTreeFile_MemoryPager_ctor(apArg1, apArg2, 0x1000);
-    return apArg1;
-}
-}   // namespace f4m_141b74bc0
 
 // @f4 0x141b74bd0
 // BSResource::Archive2::ReaderStream::StandardContext::StandardContext   bsresourcearchive2.cpp:1326
@@ -3422,114 +3162,6 @@ ChunkQueue_141b752c0::~ChunkQueue_141b752c0() {
 }
 }   // namespace f4m_141b752c0
 
-// @f4 0x141b75450
-// BSResource::Archive2::AsyncReaderStream::~AsyncReaderStream   bsresourcearchive2.cpp:1216
-namespace f4m_141b75460 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
-
-struct RefStream_141b75460
-{
-    virtual void Destroy(uint32_t flags) throw();
-    char pad08[4];
-    volatile long refs;     // 0x0c
-};
-
-// Smart pointer to a reference-counted stream (count in the upper 20 bits of refs).
-struct StreamPtr_141b75460
-{
-    ~StreamPtr_141b75460() throw()
-    {
-        RefStream_141b75460* s = stream;
-        if (s)
-        {
-            long old = s->refs;
-            long expected, desired;
-            do
-            {
-                expected = old;
-                desired = expected - 0x1000;
-                old = _InterlockedCompareExchange(&s->refs, desired, expected);
-            } while (old != expected);
-            if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
-        }
-    }
-
-    RefStream_141b75460* stream;
-};
-
-namespace BSResource
-{
-    // src: RTTI (class name)
-    class StreamBase
-    {
-    public:
-        virtual ~StreamBase() throw() {}
-
-        uint32_t size;          // 0x08
-        uint32_t pad0c;
-        uint64_t pad10;
-    };
-
-    namespace Archive2
-    {
-        // src: RTTI (class name)
-        class AsyncReaderStream : public StreamBase
-        {
-        public:
-            virtual ~AsyncReaderStream() throw();
-
-            StreamPtr_141b75460 stream;     // 0x18
-            char pad20[0x30 - 0x20];
-            BSFixedString name;             // 0x30
-        };
-    }
-}
-
-BSResource::Archive2::AsyncReaderStream::~AsyncReaderStream() throw()
-{
-}
-}   // namespace f4m_141b75460
-
-// @f4 0x141b754d0
-// BSResource::Archive2::BSALoader::~BSALoader   bsresourcearchive2.cpp:324
-namespace f4m_141b754e0 {
-// src: reasoned name
-struct First {
-    char unknown000[1];
-};
-
-struct Second {
-    char unknown000[1];
-};
-
-// An object with members at +0x30 and +0x38.  src: reasoned name
-struct Owner {
-    char unknown000[0x30];
-    First first;
-    char unknown031[0x7];
-    Second second;
-
-    void Archive2_BSALoader_dtor();
-};
-
-void MemoryManager_AutoScrapBuffer_dtor(Second* second);
-void MemoryManager_AutoScrapBuffer_dtor(First* first);
-
-// Tears the members down, last first.
-void Owner::Archive2_BSALoader_dtor()
-{
-    MemoryManager_AutoScrapBuffer_dtor(&second);
-    MemoryManager_AutoScrapBuffer_dtor(&first);
-}
-}   // namespace f4m_141b754e0
-
 // @f4 0x141b75500
 // BSResource::SDirectory2::Cursor::~Cursor
 namespace f4m_141b75510 {
@@ -3785,50 +3417,6 @@ Manager::~Manager()
 }
 }   // namespace f4m_141b756f0
 
-// @f4 0x141b75880
-// BSResource::Archive2::DataReader::StringLoader::~StringLoader   bsresourcearchive2.cpp:158
-namespace f4m_141b75890 {
-// A reference-counted object whose count lives in the high bits.
-struct RefObject
-{
-    void** vtable;            // 0x00
-    uint32_t field08;
-    long count;               // 0x0c
-};
-
-// The owner.
-struct Self
-{
-    unsigned char pad08[8];
-    RefObject* object;        // 0x08
-};
-
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(Self* self);
-
-// Releases one reference and destroys the object when the last one goes.
-extern "C" void DataReader_StringLoader_dtor(Self* self)
-{
-    RefObject* object = self->object;
-    if (object != 0)
-    {
-        long old = object->count;
-        long expected;
-        long next;
-        do
-        {
-            expected = old;
-            next = old - 0x1000;
-        }
-        while ((old = _InterlockedCompareExchange((long*)&object->count, next, old)) != expected);
-
-        if ((next & 0xfffff000) == 0)
-            ((void (*)(RefObject*, int))object->vtable[0])(object, 1);
-    }
-
-    MemoryManager_AutoScrapBuffer_dtor(self);
-}
-}   // namespace f4m_141b75890
-
 // @f4 0x141b758e0
 // BSResource::SDirectory2::ThreadCursor::~ThreadCursor   bsresourcearchive2.cpp:2029
 namespace f4m_141b758f0 {
@@ -3972,24 +3560,6 @@ BindContextHolder& BindContextHolder::BSTSmartPointer_op_assign_4(BindContext* o
 }
 }   // namespace f4m_141b75a30
 
-// @f4 0x141b75be0
-// BSResource::Archive2::Index::Loose::operator=   bsresourcearchive2.cpp:489
-namespace f4m_141b75bf0 {
-void BSFixedString_op_assign(void* destination, void* source);
-
-struct Object
-{
-    uint64_t value;
-};
-
-Object* Index_Loose_op_assign(Object* object, Object* source)
-{
-    object->value = source->value;
-    BSFixedString_op_assign(&object->value + 1, &source->value + 1);
-    return object;
-}
-}   // namespace f4m_141b75bf0
-
 // @f4 0x141b75f30
 // BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>::operator()   bstarrayalg.h:114
 namespace f4m_141b75f40 {
@@ -4034,37 +3604,6 @@ unsigned int BSContainer_ArrayElementDeleter_op_call(void*, Arg1* apArg1)
 	return 1;
 }
 }   // namespace f4m_141b75f40
-
-// @f4 0x141b76050
-// BSResource::Archive2::AsyncReaderStream::`scalar deleting destructor'
-namespace f4m_141b76060 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BSResource {
-    namespace Archive2 {
-        class AsyncReaderStream;
-    }
-}
-
-void Archive2_AsyncReaderStream_dtor(BSResource::Archive2::AsyncReaderStream* object);  // BSResource::Archive2::AsyncReaderStream's destructor
-
-// src: RTTI (slot 0 of BSResource::Archive2::AsyncReaderStream's vtable, .?AVAsyncReaderStream@Archive2@BSResource@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, unsigned int flags)
-{
-    Archive2_AsyncReaderStream_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b76060
 
 // @f4 0x141b76100
 // BSResource::SDirectory2::Cursor::`scalar deleting destructor'
@@ -5014,187 +4553,6 @@ bool Index::CursorGetAt(CursorWithEntry& cursor) const {
 }
 }   // namespace f4m_141b77a20
 
-// @f4 0x141b77b80
-// BSResource::Archive2::Index::CursorInsert   bsresourcearchive2.cpp:751
-namespace f4m_141b77b90 {
-extern "C" bool BSBTreeFile_BPTree_CursorGoto(void* self);
-extern "C" void BSBTreeFile_BPTree_CursorInsertAt(void* self, void* a, void* b, void* c, bool flag);
-
-extern "C" void Archive2_Index_CursorInsert(void* self, void* a, void* b)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* rbx = p + 0x1C38;
-    bool flag = BSBTreeFile_BPTree_CursorGoto(rbx);
-    BSBTreeFile_BPTree_CursorInsertAt(rbx, a, b, reinterpret_cast<uint8_t*>(a) + 0x148, flag);
-}
-}   // namespace f4m_141b77b90
-
-// @f4 0x141b77bd0
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorInsertAt   bstbtreefile.h:1012
-namespace f4m_141b77be0 {
-template<int Value> struct BSIntToType {};
-
-namespace BSBTreeFile {
-class MemoryPager {
-public:
-    bool AllocatePage(void*& page, unsigned __int64& index);
-    unsigned int uiPageSize;
-};
-}
-
-namespace BSResource {
-struct FileID {
-    unsigned int uiFile;
-    unsigned int uiExt;
-};
-struct ID : FileID {
-    unsigned int uiDir;
-};
-namespace Archive2 {
-namespace Index {
-struct EntryHeader {
-    ID NameID;
-    unsigned char DataFileIndex;
-    unsigned char ChunkCount;
-    unsigned short ChunkOffsetOrType;
-};
-class Entry : public EntryHeader {
-public:
-    char Buffer[16];
-    BSFixedString StringName;
-    const Entry& operator=(const Entry&);
-};
-class Pager : public BSBTreeFile::MemoryPager {};
-}
-}
-}
-
-namespace BSBTreeFile {
-template<class Entry, class Key, int PageSize>
-struct PGFSEDL {
-    typedef Entry EntryType;
-    typedef Key KeyType;
-    struct LeafNode {
-        Entry EntryA[PageSize / sizeof(Entry)];
-    };
-    static bool TryReplaceAt(LeafNode* apNode, const Entry& arEntry,
-                             unsigned int auiPos, Entry& arPrevious) {
-        arPrevious = apNode->EntryA[auiPos];
-        apNode->EntryA[auiPos] = arEntry;
-        return true;
-    }
-    static bool TryInsertAt(LeafNode*, const Entry&, unsigned int);
-    static void InsertSplit(LeafNode* __restrict, LeafNode* __restrict,
-                            const Entry&, unsigned int, Key&);
-};
-
-template<class Pager, class Policy, int MaxDepth>
-class BPTree : public Policy {
-    typedef typename Policy::LeafNode LeafNode;
-    typedef typename Policy::EntryType Entry;
-    typedef typename Policy::KeyType Key;
-    class PagePtr {
-    public:
-        LeafNode* pLN;
-        PagePtr() : pLN(0) {}
-        PagePtr(const PagePtr& rhs) : pLN(rhs.pLN) {}
-        operator LeafNode*() const { return pLN; }
-    };
-public:
-    struct Cursor {
-        struct PageEntry {
-            PagePtr pPage;
-            unsigned __int64 uiPageIndex;
-        };
-        PageEntry PageA[MaxDepth];
-        unsigned int uiPosA[MaxDepth];
-        unsigned int uiDepth;
-    };
-    bool CursorInsertAt(Cursor&, const Entry&, Entry&, bool);
-private:
-    bool CursorBalancedInsert(Cursor&, LeafNode*, const Entry&, unsigned int,
-                              unsigned int, BSIntToType<1>);
-    bool NewPage(PagePtr& arResult, unsigned __int64& aruiPageIndex) const {
-        void* presult = 0;
-        bool success = pFPol->AllocatePage(presult, aruiPageIndex);
-        arResult.pLN = static_cast<LeafNode*>(presult);
-        return success;
-    }
-    void NewRoot(const Key&, unsigned __int64);
-    Pager* pFPol;
-    PagePtr pRoot;
-    unsigned __int64 uiRootPageIndex;
-    unsigned int uiActive;
-    unsigned int uiDepth;
-};
-
-typedef BSResource::Archive2::Index::Entry ArchiveEntry;
-typedef PGFSEDL<ArchiveEntry, BSResource::ID, 4096> ArchivePolicy;
-typedef BPTree<BSResource::Archive2::Index::Pager, ArchivePolicy, 16> ArchiveTree;
-
-// src: PC_PDB_2019 0x141b77be0
-template<> bool ArchiveTree::CursorInsertAt(Cursor& arCursor, const ArchiveEntry& arEntry,
-                                            ArchiveEntry& arPrevious, bool abKeyFound)
-{
-    bool inserted = false;
-    if (arCursor.uiDepth == uiDepth) {
-        const unsigned int level = arCursor.uiDepth - 1;
-        const unsigned int index = arCursor.uiPosA[level];
-        PagePtr leaf = arCursor.PageA[level].pPage;
-        if (abKeyFound) {
-            inserted = TryReplaceAt(leaf, arEntry, index, arPrevious);
-        } else {
-            inserted = TryInsertAt(leaf, arEntry, index);
-            if (!inserted) {
-                if (level != 0) {
-                    inserted = CursorBalancedInsert(arCursor, leaf, arEntry, index, level - 1, BSIntToType<1>());
-                } else {
-                    Key keysplit;
-                    keysplit.uiFile = 0;
-                    keysplit.uiExt = 0;
-                    keysplit.uiDir = 0;
-                    unsigned __int64 uinewPage = 0;
-                    PagePtr page;
-                    if (NewPage(page, uinewPage)) {
-                        InsertSplit(page, leaf, arEntry, index, keysplit);
-                        NewRoot(keysplit, uinewPage);
-                        inserted = true;
-                    }
-                }
-            }
-            if (inserted)
-                ++uiActive;
-        }
-    }
-    return inserted;
-}
-}
-}   // namespace f4m_141b77be0
-
-// @f4 0x141b77d50
-// BSResource::Archive2::Index::CursorInsertAt   bsresourcearchive2.cpp:745
-namespace f4m_141b77d60 {
-struct Arg1;
-
-struct Member148_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x148];
-	Member148_Arg1 k148;
-};
-
-void BSBTreeFile_BPTree_CursorInsertAt(unsigned __int64, Arg1*, unsigned __int64, void*, unsigned char);
-
-void Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
-{
-	BSBTreeFile_BPTree_CursorInsertAt(auiArg0 + 0x1c38, apArg1, auiArg2, &apArg1->k148, (unsigned char)((unsigned char)auiArg3));
-}
-}   // namespace f4m_141b77d60
-
 // @f4 0x141b77d80
 // BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorInsertSplitNonRoot   bstbtreefile.h:1339
 namespace f4m_141b77d90 {
@@ -5611,56 +4969,6 @@ bool BPTree<Index::Pager, ArchivePage, 16>::CursorNext(Cursor& arCursor, Index::
 }
 }   // namespace f4m_141b780c0
 
-// @f4 0x141b78420
-// BSResource::Archive2::AsyncReaderStream::DoClone   bsresourcearchive2.cpp:1235
-namespace f4m_141b78430 {
-// The node the new object is built against.  src: reasoned name
-struct Node {
-    char pad00[0x10];
-};
-
-// The object the new instance is attached to.  src: reasoned name
-struct Target {
-    char pad00[0x08];
-};
-
-// A stored copy of the per-thread allocation context word.  src: reasoned name
-struct ContextWord {
-    int32_t value;
-};
-
-extern "C" char DAT_1438cc980[];
-extern "C" int32_t DAT_1438cce00;
-
-// Per-thread allocation context word at .tls 0x146a8c000 + 0x9c0.  src: reasoned name
-extern "C" __declspec(thread) int32_t etMemContextS;
-
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-extern "C" void* Archive2_AsyncReaderStream_ctor(void* memory, Node* self);
-extern "C" void BSTSmartPointer_op_assign_2(Target* target, void* object);
-
-// Allocates a 0x38-byte object for the node and attaches it to the target,
-// bracketing the allocation with the per-thread allocation context word.
-// src: reasoned name
-void Archive2_AsyncReaderStream_DoClone(Node* self, Target* target)
-{
-    ContextWord saved;
-    saved.value = etMemContextS;
-    etMemContextS = 9;
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-    void* object = ((MemoryManager*)DAT_1438cc980)->Allocate(0x38, 0, false);
-    if (object != NULL)
-        object = Archive2_AsyncReaderStream_ctor(object, self);
-
-    BSTSmartPointer_op_assign_2(target, object);
-
-    etMemContextS = saved.value;
-}
-}   // namespace f4m_141b78430
-
 // @f4 0x141b784d0
 // BSResource::Archive2::AsyncReaderStream::DoClose   bsresourcearchive2.cpp:1285
 namespace f4m_141b784e0 {
@@ -5874,40 +5182,6 @@ ErrorCode BSResource_Stream_DoStartTaggedPrioritizedRead(const Stream*, void*, u
 }
 }
 }   // namespace f4m_141b786a0
-
-// @f4 0x141b786a0
-// BSResource::Archive2::AsyncReaderStream::DoStartWrite   bsresourcearchive2.cpp:1263
-namespace f4m_141b786b0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-namespace Archive2 {
-class AsyncReaderStream;
-
-// src: RTTI and the modding community resource stream interface.
-ErrorCode DoStartWrite(const AsyncReaderStream*, const void*, uint64_t, uint64_t)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}
-}   // namespace f4m_141b786b0
-
-// @f4 0x141b786b0
-// BSResource::Archive2::AsyncReaderStream::DoTruncate   bsresourcearchive2.cpp:1267
-namespace f4m_141b786c0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-namespace Archive2 {
-class AsyncReaderStream;
-
-// src: RTTI and the modding community resource stream interface.
-ErrorCode DoTruncate(const AsyncReaderStream*, uint64_t)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}
-}   // namespace f4m_141b786c0
 
 // @f4 0x141b786c0
 // BSResource::Archive2::AsyncReaderStream::DoWait   bsresourcearchive2.cpp:1274

@@ -8,6 +8,7 @@ class __declspec(dllexport) hknpShape;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -18,6 +19,14 @@ class __declspec(dllexport) hknpShape;
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -33,7 +42,7 @@ template hkInplaceArray<hkVector4f, 64, hkContainerHeapAllocator>::~hkInplaceArr
 template hkLocalBuffer<hkcdVertex>::~hkLocalBuffer();
 template void hkPadSpu<hkcdVertex *>::operator=(hkcdVertex *);
 template hkcdVertex & hkFixedArray<hkcdVertex>::operator[](int);
-template hkPadSpu<hkcdVertex *>::operator hkcdVertex *() const;
+template struct EmitConversion<hkPadSpu<hkcdVertex *>, hkcdVertex *>;
 template hkcdVertex * hkFixedArray<hkcdVertex>::begin();
 template void hkVector4UtilImpl<float>::translatePlane(hkVector4f const &, hkVector4f &);
 template hkcdVertex * hkPadSpu<hkcdVertex *>::val() const;

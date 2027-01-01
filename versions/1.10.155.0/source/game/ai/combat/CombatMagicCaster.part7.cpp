@@ -867,27 +867,6 @@ void DestroyCombatMagicCaster_141054550(CombatMagicCaster* caster)
 }
 }   // namespace f4m_141054550
 
-// @f4 0x141054620
-// CombatMagicCaster::SaveGame   combatmagiccaster.cpp:769
-namespace f4m_141054630 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-void CombatObjectT_SaveGame();
-void CombatObjectT_Save(unsigned __int64, unsigned __int64);
-
-void CombatMagicCaster_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatObjectT_SaveGame();
-	CombatObjectT_Save(auiArg1, apThis->u10);
-}
-}   // namespace f4m_141054630
-
 // @f4 0x141054660
 // CombatMagicCaster::LoadGame   combatmagiccaster.cpp:778
 namespace f4m_141054670 {

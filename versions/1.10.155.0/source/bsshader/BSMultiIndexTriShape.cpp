@@ -3,6 +3,7 @@
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -17,6 +18,19 @@ void BSMultiIndexTriShape::CopyMembers(BSMultiIndexTriShape *pkDest, NiCloningPr
         BSGraphics::gRenderer.IncRef(pAltIndexBuffer);
     pkDest->pAltIndexBuffer = pAltIndexBuffer;
     pkDest->fMaterialParams = fMaterialParams;
+}
+
+BSMultiIndexTriShape::BSMultiIndexTriShape() : pAltIndexBuffer(0), uiAltPrimCount(0), bUseAdditionalTriList(false), fMaterialScale(0.0f),
+                                           fNormalDampener(0.0f) {
+    spAdditionalShaderProperty = 0;
+    ucType = 7;
+}
+
+BSMultiIndexTriShape::~BSMultiIndexTriShape() {
+    if (pAltIndexBuffer) {
+        BSGraphics::gRenderer.DecRef(pAltIndexBuffer);
+        pAltIndexBuffer = 0;
+    }
 }
 
 BSMultiIndexTriShape *BSMultiIndexTriShape::IsMultiIndexTriShape() {

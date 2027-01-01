@@ -27,6 +27,10 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 #include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
@@ -35,10 +39,13 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/world/bgslocation.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
 #endif
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSLocation)(const BGSLocation *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSLocation>;
+void (*pBSScript_Internal_BindCObject_BGSLocation)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BGSLocation *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<BGSLocation>;
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(nsWS_Caravan::MessageData *, std::default_delete<nsWS_Caravan::MessageData>);
 template std::default_delete<BSGFxShaderFXTarget>::default_delete(std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> const &, void **);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<nsWS_Caravan::MessageData> const &, void **);
@@ -67,6 +74,8 @@ template nsWS_Caravan::MessageData & std::unique_ptr<nsWS_Caravan::MessageData, 
 template void std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>::operator()(Workshop_CaravanMenu::FXWorkshopCaravanMenu *) const;
 template void std::default_delete<nsWS_Caravan::MessageData>::operator()(nsWS_Caravan::MessageData *) const;
 template IMenu * TMenuFactory<Workshop_CaravanMenu, g_pWorkshop_CaravanMenuNameA>::CreateMenu(UIMessage const &);
+template BSScript::Variable BSScript::TypeTraits<BGSLocation const *>::CreateVarFromValue(BGSLocation const *, BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::TypeTraits<BGSLocation const *>::QTypeInfo(BSScript::IVirtualMachine &);
 template void std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::_Delete();
 template void std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::_Delete();
 template std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> & std::_Unique_ptr_base<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>, 1>::get_deleter();

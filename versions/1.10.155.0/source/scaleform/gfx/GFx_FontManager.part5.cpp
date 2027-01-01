@@ -2390,82 +2390,6 @@ const char* FontFlagsToString(unsigned int matchFontFlags)
 }}
 }   // namespace f4m_1422e16d0
 
-// @f4 0x1422e1750
-// Scaleform::GFx::FontManager::GetEmptyFont   gfx_fontmanager.cpp:767
-namespace f4m_1422e1760 {
-extern void Scaleform_RefCountImpl_AddRef(uint64_t);
-
-uint64_t GFx_FontManager_GetEmptyFont(int64_t argument1)
-{
-  Scaleform_RefCountImpl_AddRef((uint64_t)(*(uint64_t *)(argument1 + 0x48)));
-  return *(uint64_t *)(argument1 + 0x48);
-}
-}   // namespace f4m_1422e1760
-
-// @f4 0x1422e1880
-// Scaleform::GFx::FontManagerStates::GetStateAddRef   gfx_fontmanager.cpp:25
-namespace f4m_1422e1890 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    Object2* m28; // +0x28
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
-};
-
-void Scaleform_RefCountImpl_AddRef(void*, int);
-
-void* GFx_FontManagerStates_GetStateAddRef(Object* apArg1, int apArg2)
-{
-    if (apArg2 == 0x14)
-    {
-        if (apArg1->m8 != 0)
-        {
-            Scaleform_RefCountImpl_AddRef(apArg1->m8, apArg2);
-        }
-        return apArg1->m8;
-    }
-    if (apArg2 == 0x17)
-    {
-        if (apArg1->m10 != 0)
-        {
-            Scaleform_RefCountImpl_AddRef(apArg1->m10, apArg2);
-        }
-        return apArg1->m10;
-    }
-    if (apArg2 == 0x16)
-    {
-        if (apArg1->m18 != 0)
-        {
-            Scaleform_RefCountImpl_AddRef(apArg1->m18, apArg2);
-        }
-        return apArg1->m18;
-    }
-    if (apArg2 == 1)
-    {
-        if (apArg1->m20 != 0)
-        {
-            Scaleform_RefCountImpl_AddRef(apArg1->m20, apArg2);
-        }
-        return apArg1->m20;
-    }
-    return apArg1->m28->vf3(apArg2);
-}
-}   // namespace f4m_1422e1890
-
 // @f4 0x1422e1990
 // Scaleform::GFx::FontManager::RemoveFontHandle   gfx_fontmanager.cpp:121
 namespace f4m_1422e19a0 {
@@ -2492,34 +2416,6 @@ void* Scaleform_SFstrncpy(void* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1422e19d0
-
-// @f4 0x1422e19f0
-// Scaleform::GFx::FontManager::SetIMECandidateFont   gfx_fontmanager.cpp:747
-namespace f4m_1422e1a00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x68];
-    void* m68; // +0x68
-};
-
-void Scaleform_RefCountImpl_AddRef(void*, void*);
-void Scaleform_RefCountImpl_Release(void*);
-
-void GFx_FontManager_SetIMECandidateFont(Object* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
-    }
-    if (apArg1->m68 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m68);
-    }
-    apArg1->m68 = apArg2;
-}
-}   // namespace f4m_1422e1a00
 
 // @f4 0x1422e1bb0
 // Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr,Scaleform::GFx::FontManager::NodePtrHashOp,Scaleform::GFx::FontManager::NodePtrHashOp,Scaleform::AllocatorLH<Scaleform::GFx::FontManager::No   sf_hash.h:829

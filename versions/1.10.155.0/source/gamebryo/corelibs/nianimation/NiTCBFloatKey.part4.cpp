@@ -3,57 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c52480
-// NiTCBFloatKey::LoadBinary   nitcbfloatkey.cpp:216
-namespace f4m_141c52490 {
-// LoadBinary-style loader: base class data, then three 4-byte values.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
-};
-
-struct NiStream
-{
-	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
-	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
-};
-
-inline void StreamRead(NiStream* stream, void* value, size_t bytes)
-{
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
-}
-
-void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct Emitter_141c52490
-{
-	char pad00[0x8];
-	float width;   // +0x8
-	float height;  // +0xC
-	float depth;   // +0x10
-};
-
-void NiFloatKey_LoadBinary(Emitter_141c52490* self, NiStream* stream);
-
-void NiTCBFloatKey_LoadBinary(Emitter_141c52490* self, NiStream* stream)
-{
-	NiFloatKey_LoadBinary(self, stream);
-	StreamRead(stream, &self->width, 4);
-	StreamRead(stream, &self->height, 4);
-	StreamRead(stream, &self->depth, 4);
-}
-}   // namespace f4m_141c52490
-
 // @f4 0x141c52660
 // NiTCBFloatKey::Copy   nitcbfloatkey.cpp:67
 namespace f4m_141c52670 {

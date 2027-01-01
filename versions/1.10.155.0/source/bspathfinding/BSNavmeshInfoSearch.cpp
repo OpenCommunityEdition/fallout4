@@ -8,7 +8,11 @@
 SettingT<INISettingCollection> bWarnIfHighLevelSearchFailsS("bWarnIfHighLevelSearchFails:Pathfinding", false);
 SettingT<INISettingCollection> fMinimalUsePathingCostSC("fMinimalUsePathingCost:Pathfinding", 409600.0f);
 
+BSNavmeshInfoSearch::~BSNavmeshInfoSearch() {}
+
 bool BSNavmeshInfoSearch::IsGoalNode(const AStarNode<const BSNavmeshInfo *,
                                      BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> > *apNode) {
     return apNode->QNodeData() == pGoalMesh;
 }
+
+BSPrecomputedNavmeshInfoSearch::~BSPrecomputedNavmeshInfoSearch() {}

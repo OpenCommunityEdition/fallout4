@@ -1,4 +1,5 @@
 #include <math.h>
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nicollision/niboundingvolume.h"
 #include "gamebryo/corelibs/nicollision/nihalfspacebv.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
@@ -30,6 +31,12 @@ void NiHalfSpaceBV::SetPlane(const NiPlane &kPlane) {
 
 bool NiHalfSpaceBV::operator!=(const NiBoundingVolume &kABV) const {
     return !(*this == kABV);
+}
+
+NiBoundingVolume *NiHalfSpaceBV::CreateFromStream(NiStream &kStream) {
+    NiHalfSpaceBV *pHalfSpaceBV = new NiHalfSpaceBV(NiPoint3::ZERO, NiPoint3::UNIT_Y);
+    pHalfSpaceBV->LoadBinary(kStream);
+    return pHalfSpaceBV;
 }
 
 void NiHalfSpaceBV::LoadBinary(NiStream &kStream) {

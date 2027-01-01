@@ -6,3 +6,8 @@ bool hkbGenerator::canRecycleOutput() const {
 }
 
 void hkbGenerator::setLocalTime(const hkbContext &arHkbContext, float afValue) {}
+
+void hkbGenerator::discardSyncInfo() {
+    delete m_syncInfo;
+    m_syncInfo = 0;
+}

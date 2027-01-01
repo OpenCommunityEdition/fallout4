@@ -37,26 +37,6 @@
 #include <algorithm>
 #include <vector>
 
-// @f4 0x140517a80
-// Script::ToggleHeapTrackingFunction   tesscriptfunctions_console.cpp:2250
-namespace f4m_140517a90 {
-// Always true (a trivial override).
-bool Script_ToggleHeapTrackingFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517a90
-
-// @f4 0x140517a90
-// Script::TogglePoolTrackingFunction   tesscriptfunctions_console.cpp:2272
-namespace f4m_140517aa0 {
-// Always true (a trivial override).
-bool Script_TogglePoolTrackingFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517aa0
-
 // @f4 0x140517aa0
 // Script::RumbleManager   tesscriptfunctions_console.cpp:2294
 namespace f4m_140517ab0 {
@@ -99,46 +79,6 @@ bool Script::RumbleManager(const SCRIPT_PARAMETER* apParameters, const char* apC
     return true;
 }
 }   // namespace f4m_140517ab0
-
-// @f4 0x140517b60
-// Script::InstallMemoryTracker   tesscriptfunctions_console.cpp:2320
-namespace f4m_140517b70 {
-// Always true (a trivial override).
-bool Script_InstallMemoryTracker()
-{
-    return true;
-}
-}   // namespace f4m_140517b70
-
-// @f4 0x140517b70
-// Script::UninstallMemoryTracker   tesscriptfunctions_console.cpp:2355
-namespace f4m_140517b80 {
-// Always true (a trivial override).
-bool Script_UninstallMemoryTracker()
-{
-    return true;
-}
-}   // namespace f4m_140517b80
-
-// @f4 0x140517b80
-// Script::CheckMemory   tesscriptfunctions_console.cpp:2374
-namespace f4m_140517b90 {
-// Always true (a trivial override).
-bool Script_CheckMemory()
-{
-    return true;
-}
-}   // namespace f4m_140517b90
-
-// @f4 0x140517b90
-// Script::SetStackDepth   tesscriptfunctions_console.cpp:6042
-namespace f4m_140517ba0 {
-// Always true (a trivial override).
-bool Script_SetStackDepth()
-{
-    return true;
-}
-}   // namespace f4m_140517ba0
 
 // @f4 0x140517ba0
 // Script::PlayerSpellBook   tesscriptfunctions_console.cpp:11100
@@ -227,62 +167,6 @@ bool Script_ToggleConversationStatsFunction(const SCRIPT_PARAMETER* parameters, 
 }
 }   // namespace f4m_140517c70
 
-// @f4 0x140517cb0
-// Script::ToggleFullHelp   tesscriptfunctions_console.cpp:2982
-namespace f4m_140517cc0 {
-// Always true (a trivial override).
-bool Script_ToggleFullHelp()
-{
-    return true;
-}
-}   // namespace f4m_140517cc0
-
-// @f4 0x140517cc0
-// Script::ToggleCombatStatsFunction   tesscriptfunctions_console.cpp:2388
-namespace f4m_140517cd0 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9c660[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_ToggleCombatStatsFunction()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9c660);
-    return true;
-}
-}   // namespace f4m_140517cd0
-
-// @f4 0x140517cf0
-// Script::ToggleMagicStatsFunction   tesscriptfunctions_console.cpp:2997
-namespace f4m_140517d00 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-bool MagicSystem_GetShowMagicStats();            // whether the magic statistics overlay is shown
-void MagicSystem_SetShowMagicStats(bool value);  // sets it
-
-// src: STRING "ToggleMagicStats" (short name "TMS"), opcode 0x11a; this is the command's execute function.
-// Shows or hides the magic statistics and reports the new state on the console.
-bool Script_ToggleMagicStatsFunction(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                   TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                   uint32_t& offset)
-{
-    MagicSystem_SetShowMagicStats(!MagicSystem_GetShowMagicStats());
-    ConsoleLog* console = DAT_1458e0ae0;
-    console->ConsoleLog_PrintLine("Magic stats %s", MagicSystem_GetShowMagicStats() ? "shown." : "hidden.");
-    return true;
-}
-}   // namespace f4m_140517d00
-
 // @f4 0x140517d50
 // Script::ToggleGodModeFunction   tesscriptfunctions_console.cpp:9671
 namespace f4m_140517d60 {
@@ -314,48 +198,6 @@ bool Script_ToggleGodModeFunction(const SCRIPT_PARAMETER* parameters, const char
     return true;
 }
 }   // namespace f4m_140517d60
-
-// @f4 0x140517db0
-// Script::ToggleImmortalModeFunction   tesscriptfunctions_console.cpp:9685
-namespace f4m_140517dc0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-bool PlayerCharacter_IsImmortal();            // whether immortal mode is on
-void PlayerCharacter_SetImmortal(bool value);  // sets it
-
-// src: STRING "ToggleImmortalMode" (short name "TIM", help "Toggle Immortal mode"), opcode 0x24c; this is the command's execute function.
-// Turns immortal mode on or off and reports the new state on the console.
-bool Script_ToggleImmortalModeFunction(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                   TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                   uint32_t& offset)
-{
-    PlayerCharacter_SetImmortal(!PlayerCharacter_IsImmortal());
-    ConsoleLog* console = DAT_1458e0ae0;
-    console->ConsoleLog_PrintLine("Immortal Mode %s", PlayerCharacter_IsImmortal() ? "enabled." : "disabled.");
-    return true;
-}
-}   // namespace f4m_140517dc0
-
-// @f4 0x140517e10
-// Script::ToggleCollisionGeometryFunction   tesscriptfunctions_console.cpp:3013
-namespace f4m_140517e20 {
-// Always true (a trivial override).
-bool Script_ToggleCollisionGeometryFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517e20
 
 // @f4 0x140517e20
 // Script::ToggleCharControllerShapeFunction   tesscriptfunctions_console.cpp:3076
@@ -390,36 +232,6 @@ bool ToggleActorMode(void* context, void* arguments, TESObjectREFR* ref)
     return true;
 }
 }   // namespace f4m_140517e30
-
-// @f4 0x140517eb0
-// Script::ToggleMaterialGeometryFunction   tesscriptfunctions_console.cpp:3031
-namespace f4m_140517ec0 {
-// Always true (a trivial override).
-bool Script_ToggleMaterialGeometryFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517ec0
-
-// @f4 0x140517ec0
-// Script::ToggleStairsGeometryFunction   tesscriptfunctions_console.cpp:3046
-namespace f4m_140517ed0 {
-// Always true (a trivial override).
-bool Script_ToggleStairsGeometryFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517ed0
-
-// @f4 0x140517ed0
-// Script::ToggleHiResHeightfieldGeometryFunction   tesscriptfunctions_console.cpp:3061
-namespace f4m_140517ee0 {
-// Always true (a trivial override).
-bool Script_ToggleHiResHeightfieldGeometryFunction()
-{
-    return true;
-}
-}   // namespace f4m_140517ee0
 
 // @f4 0x140517ee0
 // Script::SaveWorldFunction   tesscriptfunctions_console.cpp:9494
@@ -557,16 +369,6 @@ uint8_t Script_ToggleMenusFunction()
     return 1;
 }
 }   // namespace f4m_140517ff0
-
-// @f4 0x140518070
-// Script::ToggleSafeZoneFunction   tesscriptfunctions_console.cpp:2433
-namespace f4m_140518080 {
-// Always true (a trivial override).
-bool Script_ToggleSafeZoneFunction()
-{
-    return true;
-}
-}   // namespace f4m_140518080
 
 // @f4 0x140518080
 // Script::ToggleSkyFunction   tesscriptfunctions_console.cpp:2451
@@ -795,56 +597,6 @@ bool Script::ToggleWireframeFunction(SCRIPT_PARAMETER*, const char*, TESObjectRE
 }
 }   // namespace f4m_140518200
 
-// @f4 0x140518270
-// Script::ToggleDebugTextFunction   tesscriptfunctions_console.cpp:2602
-namespace f4m_140518280 {
-// Always true (a trivial override).
-bool Script_ToggleDebugTextFunction()
-{
-    return true;
-}
-}   // namespace f4m_140518280
-
-// @f4 0x140518280
-// Script::ToggleEventLogFunction   tesscriptfunctions_console.cpp:2619
-namespace f4m_140518290 {
-// Always true (a trivial override).
-bool Script_ToggleEventLogFunction()
-{
-    return true;
-}
-}   // namespace f4m_140518290
-
-// @f4 0x140518290
-// Script::SetDebugTextFunction   tesscriptfunctions_console.cpp:2636
-namespace f4m_1405182a0 {
-// Always true (a trivial override).
-bool Script_SetDebugTextFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405182a0
-
-// @f4 0x1405182a0
-// Script::GetDebugTextFunction   tesscriptfunctions_console.cpp:2676
-namespace f4m_1405182b0 {
-// Always true (a trivial override).
-bool Script_GetDebugTextFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405182b0
-
-// @f4 0x1405182b0
-// Script::RunMemoryPass   tesscriptfunctions_console.cpp:2800
-namespace f4m_1405182c0 {
-// Always true (a trivial override).
-bool Script_RunMemoryPass()
-{
-    return true;
-}
-}   // namespace f4m_1405182c0
-
 // @f4 0x1405182c0
 // Script::ToggleLiteBriteFunction   tesscriptfunctions_console.cpp:2577
 namespace f4m_1405182d0 {
@@ -857,26 +609,6 @@ uint8_t Script_ToggleLiteBriteFunction()
     return 1;
 }
 }   // namespace f4m_1405182d0
-
-// @f4 0x1405182e0
-// Script::ShowScenegraphFunction   tesscriptfunctions_console.cpp:2832
-namespace f4m_1405182f0 {
-// Always true (a trivial override).
-bool Script_ShowScenegraphFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405182f0
-
-// @f4 0x1405182f0
-// Script::ShowFullScenegraphFunction   tesscriptfunctions_console.cpp:2945
-namespace f4m_140518300 {
-// Always true (a trivial override).
-bool Script_ShowFullScenegraphFunction()
-{
-    return true;
-}
-}   // namespace f4m_140518300
 
 // @f4 0x140518300
 // Script::ToggleLODLandFunction   tesscriptfunctions_console.cpp:3553
@@ -2273,46 +2005,6 @@ bool Cmd_ViewGBuffer_Execute(void* params, void* data, void* subject, void* cont
 }
 }   // namespace f4m_14051a9e0
 
-// @f4 0x14051afc0
-// Script::ToggleCombinedWeapon   tesscriptfunctions_console.cpp:5200
-namespace f4m_14051afd0 {
-// Always true (a trivial override).
-bool Script_ToggleCombinedWeapon()
-{
-    return true;
-}
-}   // namespace f4m_14051afd0
-
-// @f4 0x14051afd0
-// Script::ToggleMeshCombinerGPU   tesscriptfunctions_console.cpp:5244
-namespace f4m_14051afe0 {
-// Always true (a trivial override).
-bool Script_ToggleMeshCombinerGPU()
-{
-    return true;
-}
-}   // namespace f4m_14051afe0
-
-// @f4 0x14051afe0
-// Script::ToggleWeaponCombination   tesscriptfunctions_console.cpp:5284
-namespace f4m_14051aff0 {
-// Always true (a trivial override).
-bool Script_ToggleWeaponCombination()
-{
-    return true;
-}
-}   // namespace f4m_14051aff0
-
-// @f4 0x14051aff0
-// Script::ToggleWeaponCombinationBounds   tesscriptfunctions_console.cpp:5264
-namespace f4m_14051b000 {
-// Always true (a trivial override).
-bool Script_ToggleWeaponCombinationBounds()
-{
-    return true;
-}
-}   // namespace f4m_14051b000
-
 // @f4 0x14051b000
 // Script::SetThreadsMeshCombiner   tesscriptfunctions_console.cpp:5304
 namespace f4m_14051b010 {
@@ -2360,26 +2052,6 @@ bool Cmd_SetThreadsNumMeshCombiner_Execute(const SCRIPT_PARAMETER* parameters, c
     return true;
 }
 }   // namespace f4m_14051b010
-
-// @f4 0x14051b0a0
-// Script::CombineObject   tesscriptfunctions_console.cpp:5334
-namespace f4m_14051b0b0 {
-// Always true (a trivial override).
-bool Script_CombineObject()
-{
-    return true;
-}
-}   // namespace f4m_14051b0b0
-
-// @f4 0x14051b0b0
-// Script::ToggleHandsCulled   tesscriptfunctions_console.cpp:5401
-namespace f4m_14051b0c0 {
-// Always true (a trivial override).
-bool Script_ToggleHandsCulled()
-{
-    return true;
-}
-}   // namespace f4m_14051b0c0
 
 // @f4 0x14051b0c0
 // Script::ToggleBokeh   tesscriptfunctions_console.cpp:4708
@@ -3289,26 +2961,6 @@ bool Script_SetLODObjectDistanceFunction(const void* apParameters, const char* a
 }
 }   // namespace f4m_14051b9c0
 
-// @f4 0x14051c3d0
-// Script::ToggleNavMeshFunction   tesscriptfunctions_console.cpp:6452
-namespace f4m_14051c3e0 {
-// Always true (a trivial override).
-bool Script_ToggleNavMeshFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051c3e0
-
-// @f4 0x14051c3e0
-// Script::TogglePathlinesFunction   tesscriptfunctions_console.cpp:6582
-namespace f4m_14051c3f0 {
-// Always true (a trivial override).
-bool Script_TogglePathlinesFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051c3f0
-
 // @f4 0x14051c3f0
 // Script::PathToRefFunction   tesscriptfunctions_console.cpp:13306
 namespace f4m_14051c400 {
@@ -3843,26 +3495,6 @@ bool Script::IsLastRefFunction(const SCRIPT_PARAMETER*, const char*, TESObjectRE
 }
 }   // namespace f4m_14051d0c0
 
-// @f4 0x14051d130
-// Script::SetLightingPassesFunction   tesscriptfunctions_console.cpp:7293
-namespace f4m_14051d140 {
-// Always true (a trivial override).
-bool Script_SetLightingPassesFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051d140
-
-// @f4 0x14051d140
-// Script::ToggleGrassUpdateFunction   tesscriptfunctions_console.cpp:7863
-namespace f4m_14051d150 {
-// Always true (a trivial override).
-bool Script_ToggleGrassUpdateFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051d150
-
 // @f4 0x14051d150
 // Script::SetFogDepthFunction   tesscriptfunctions_console.cpp:7960
 namespace f4m_14051d160 {
@@ -3977,16 +3609,6 @@ bool Script_SetFogDepthFunction(const ScriptParameter* parameters, const uint8_t
 }
 }   // namespace f4m_14051d160
 
-// @f4 0x14051d390
-// Script::ToggleShadowVolumesFunction   tesscriptfunctions_console.cpp:7878
-namespace f4m_14051d3a0 {
-// Always true (a trivial override).
-bool Script_ToggleShadowVolumesFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051d3a0
-
 // @f4 0x14051d3a0
 // Script::SetForceWetness   tesscriptfunctions_console.cpp:7889
 namespace f4m_14051d3b0 {
@@ -4078,26 +3700,6 @@ bool Cmd_SetRainLevel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
     return true;
 }
 }   // namespace f4m_14051d480
-
-// @f4 0x14051d4e0
-// Script::SetImageSpaceGlowParamFunction   tesscriptfunctions_console.cpp:8031
-namespace f4m_14051d4f0 {
-// Always true (a trivial override).
-bool Script_SetImageSpaceGlowParamFunction()
-{
-    return true;
-}
-}   // namespace f4m_14051d4f0
-
-// @f4 0x14051da60
-// Script::HairTint   tesscriptfunctions_console.cpp:8286
-namespace f4m_14051da70 {
-// Always true (a trivial override).
-bool Script_HairTint()
-{
-    return true;
-}
-}   // namespace f4m_14051da70
 
 // @f4 0x14051da70
 // Script::ToggleAiDetection   tesscriptfunctions_console.cpp:5621
@@ -4816,51 +4418,6 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace f4m_14051e1a0
 
-// @f4 0x14051e360
-// Script::ToggleScriptsFunction   tesscriptfunctions_console.cpp:9699
-namespace f4m_14051e370 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-// src: reasoned name. The script virtual machine; both calls below take its lock at +0x5f8 and use the
-// processing flag at +0x600.
-class ScriptVirtualMachine {
-public:
-    bool GameVM_IsFrozen();            // reads its processing flag under its lock
-    void GameVM_Freeze(bool value);  // sets it under its lock
-};
-
-extern ScriptVirtualMachine* DAT_1458d3308;  // the script virtual machine
-
-bool Script_GetProcessScripts();            // whether script processing is enabled
-void Script_SetProcessScripts(bool value);  // sets it
-
-// src: STRING "ToggleScripts" (short name "TSCR", help "Turn Script processing on/off"), opcode 0x160; this is
-// the command's execute function.
-// Turns script processing on or off, mirrors the change in the script virtual machine and reports it.
-bool Script_ToggleScriptsFunction(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                   TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                   uint32_t& offset)
-{
-    Script_SetProcessScripts(!Script_GetProcessScripts());
-    ScriptVirtualMachine* vm = DAT_1458d3308;
-    vm->GameVM_Freeze(!vm->GameVM_IsFrozen());
-    ConsoleLog* console = DAT_1458e0ae0;
-    console->ConsoleLog_PrintLine("Script processing %s", Script_GetProcessScripts() ? "enabled." : "disabled.");
-    return true;
-}
-}   // namespace f4m_14051e370
-
 // @f4 0x14051e3d0
 // Script::ToggleGrassFunction   tesscriptfunctions_console.cpp:9714
 namespace f4m_14051e3e0 {
@@ -5082,30 +4639,6 @@ bool Script::ToggleGrassFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace f4m_14051e3e0
 
-// @f4 0x14051e6d0
-// Script::ToggleEmotionsFunction   tesscriptfunctions_console.cpp:9914
-namespace f4m_14051e6e0 {
-extern char* DAT_1458d0880;
-extern void* DAT_1458e0ae0;
-
-void ConsoleLog_PrintLine(void* log, const char* format, ...);
-
-// The face generator's "use emotions" switch (BSFaceGenManager singleton, byte at 0x34a4).
-inline bool& UseFacialEmotions()
-{
-    return *reinterpret_cast<bool*>(DAT_1458d0880 + 0x34a4);
-}
-
-// Toggles NPC facial emotions and reports the new state on the console.
-// src: New Vegas twin (Cmd_ToggleEmotions_Execute, 0x005b7420)
-bool Cmd_ToggleEmotions_Execute()
-{
-    UseFacialEmotions() = !UseFacialEmotions();
-    ConsoleLog_PrintLine(DAT_1458e0ae0, "NPC Facial Emotions %s", UseFacialEmotions() ? "Enabled." : "Disabled.");
-    return true;
-}
-}   // namespace f4m_14051e6e0
-
 // @f4 0x14051e730
 // Script::TestCode   tesscriptfunctions_console.cpp:9198
 namespace f4m_14051e740 {
@@ -5125,16 +4658,6 @@ bool Script_TestDegradeFunction()
     return true;
 }
 }   // namespace f4m_14051e750
-
-// @f4 0x14051e750
-// Script::PrintAILists   tesscriptfunctions_console.cpp:11129
-namespace f4m_14051e760 {
-// Always true (a trivial override).
-bool Script_PrintAILists()
-{
-    return true;
-}
-}   // namespace f4m_14051e760
 
 // @f4 0x14051e760
 // Script::PrintNPCDialog   tesscriptfunctions_console.cpp:11143
@@ -5372,30 +4895,6 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }
 }   // namespace f4m_14051ea30
 
-// @f4 0x14051eb50
-// Script::ShowRenderPasses   tesscriptfunctions_console.cpp:11008
-namespace f4m_14051eb60 {
-// Always true (a trivial override).
-bool Script_ShowRenderPasses()
-{
-    return true;
-}
-}   // namespace f4m_14051eb60
-
-// @f4 0x14051eb60
-// Script::FreezeRendererAccumulation   tesscriptfunctions_console.cpp:11019
-namespace f4m_14051eb70 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9ea18[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_FreezeRendererAccumulation()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9ea18);
-    return true;
-}
-}   // namespace f4m_14051eb70
-
 // @f4 0x14051eb90
 // Script::ToggleOcclusion   tesscriptfunctions_console.cpp:11031
 namespace f4m_14051eba0 {
@@ -5425,34 +4924,6 @@ bool Script_ToggleOcclusion(const SCRIPT_PARAMETER* parameters, const char* comp
     return true;
 }
 }   // namespace f4m_14051eba0
-
-// @f4 0x14051ebe0
-// Script::OutputMemContexts   tesscriptfunctions_console.cpp:11047
-namespace f4m_14051ebf0 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9ea50[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_OutputMemContexts()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9ea50);
-    return true;
-}
-}   // namespace f4m_14051ebf0
-
-// @f4 0x14051ec10
-// Script::ResetMemContexts   tesscriptfunctions_console.cpp:11062
-namespace f4m_14051ec20 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9eab0[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_ResetMemContexts()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9eab0);
-    return true;
-}
-}   // namespace f4m_14051ec20
 
 // @f4 0x14051f4a0
 // Script::OutputMemStatsFullWalk   tesscriptfunctions_console.cpp:10049
@@ -5509,107 +4980,6 @@ bool Cmd_OutputMemStats_Execute(const SCRIPT_PARAMETER* parameters, const char* 
     return true;
 }
 }   // namespace f4m_14051f4b0
-
-// @f4 0x14051f5c0
-// Script::SetMemCheckPoint   tesscriptfunctions_console.cpp:10071
-namespace f4m_14051f5d0 {
-// Always true (a trivial override).
-bool Script_SetMemCheckPoint()
-{
-    return true;
-}
-}   // namespace f4m_14051f5d0
-
-// @f4 0x14051f5d0
-// Script::GetMemCheckPoint   tesscriptfunctions_console.cpp:10101
-namespace f4m_14051f5e0 {
-// Always true (a trivial override).
-bool Script_GetMemCheckPoint()
-{
-    return true;
-}
-}   // namespace f4m_14051f5e0
-
-// @f4 0x14051f5e0
-// Script::IncMemCheckPoint   tesscriptfunctions_console.cpp:10124
-namespace f4m_14051f5f0 {
-// Always true (a trivial override).
-bool Script_IncMemCheckPoint()
-{
-    return true;
-}
-}   // namespace f4m_14051f5f0
-
-// @f4 0x14051f5f0
-// Script::OutputAllocations   tesscriptfunctions_console.cpp:10164
-namespace f4m_14051f600 {
-// Always true (a trivial override).
-bool Script_OutputAllocations()
-{
-    return true;
-}
-}   // namespace f4m_14051f600
-
-// @f4 0x14051f600
-// Script::RunCompaction   tesscriptfunctions_console.cpp:16508
-namespace f4m_14051f610 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_CleanPools(void*);
-void MemoryManager_CleanCompactingStore(void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void bhkWorld_GarbageCollectHavokMemory();
-
-bool Script_RunCompaction()
-{
-    bhkWorld_GarbageCollectHavokMemory();
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_CleanCompactingStore(DAT_1438cc980, 0);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_CleanPools(DAT_1438cc980);
-    return true;
-}
-}   // namespace f4m_14051f610
-
-// @f4 0x14051f670
-// Script::ToggleAnimatorCam   tesscriptfunctions_console.cpp:16524
-namespace f4m_14051f680 {
-extern void* DAT_1458ceb28;
-
-void PlayerCamera_ToggleAnimatorMode(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_ToggleAnimatorCam(void* context, void* const& item)
-{
-    PlayerCamera_ToggleAnimatorMode(DAT_1458ceb28, item);
-    return true;
-}
-}   // namespace f4m_14051f680
-
-// @f4 0x14051f690
-// Script::SetSubgraphToDebug   tesscriptfunctions_console.cpp:16546
-namespace f4m_14051f6a0 {
-// Always true (a trivial override).
-bool Script_SetSubgraphToDebug()
-{
-    return true;
-}
-}   // namespace f4m_14051f6a0
-
-// @f4 0x14051f6a0
-// Script::HavokVDBCapture   tesscriptfunctions_console.cpp:16598
-namespace f4m_14051f6b0 {
-// Always true (a trivial override).
-bool Script_HavokVDBCapture()
-{
-    return true;
-}
-}   // namespace f4m_14051f6b0
 
 // @f4 0x14051f6b0
 // Script::PlaySyncAnim   tesscriptfunctions_console.cpp:16706
@@ -5768,36 +5138,6 @@ bool Script_PlaySyncAnim(const void* params, const char* scriptName,
 }
 }   // namespace f4m_14051f6c0
 
-// @f4 0x14051f9c0
-// Script::AddWatchAddress   tesscriptfunctions_console.cpp:10205
-namespace f4m_14051f9d0 {
-// Always true (a trivial override).
-bool Script_AddWatchAddress()
-{
-    return true;
-}
-}   // namespace f4m_14051f9d0
-
-// @f4 0x14051f9d0
-// Script::RemoveWatchAddress   tesscriptfunctions_console.cpp:10230
-namespace f4m_14051f9e0 {
-// Always true (a trivial override).
-bool Script_RemoveWatchAddress()
-{
-    return true;
-}
-}   // namespace f4m_14051f9e0
-
-// @f4 0x14051f9e0
-// Script::OutputTextureUseMap   tesscriptfunctions_console.cpp:9995
-namespace f4m_14051f9f0 {
-// Always true (a trivial override).
-bool Script_OutputTextureUseMap()
-{
-    return true;
-}
-}   // namespace f4m_14051f9f0
-
 // @f4 0x14051f9f0
 // Script::OutputArchiveProfile   tesscriptfunctions_console.cpp:10253
 namespace f4m_14051fa00 {
@@ -5865,23 +5205,6 @@ uint8_t Script_QuitGame()
 }
 }   // namespace f4m_14051fb20
 
-// @f4 0x14051fb40
-// Script::Screenshot   tesscriptfunctions_console.cpp:10457
-namespace f4m_14051fb50 {
-extern void* DAT_1458d0ad8;
-extern void* DAT_1458e0ae0;
-
-void ConsoleLog_PrintLine(void*, const char*);
-void MenuControls_QueueScreenshot(void*);
-
-bool Script_Screenshot()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, "Taking screenshot.");
-    MenuControls_QueueScreenshot(DAT_1458d0ad8);
-    return true;
-}
-}   // namespace f4m_14051fb50
-
 // @f4 0x14051fb70
 // Script::SaveIniFiles   tesscriptfunctions_console.cpp:10281
 namespace f4m_14051fb80 {
@@ -5917,40 +5240,6 @@ bool Script_SaveIniFiles() {
     return true;
 }
 }   // namespace f4m_14051fb80
-
-// @f4 0x14051fc40
-// Script::DPageSnapshot   tesscriptfunctions_console.cpp:10309
-namespace f4m_14051fc50 {
-// Always true (a trivial override).
-bool Script_DPageSnapshot()
-{
-    return true;
-}
-}   // namespace f4m_14051fc50
-
-// @f4 0x14051fc50
-// Script::OutputFixedStringTable   tesscriptfunctions_console.cpp:10328
-namespace f4m_14051fc60 {
-// Always true (a trivial override).
-bool Script_OutputFixedStringTable()
-{
-    return true;
-}
-}   // namespace f4m_14051fc60
-
-// @f4 0x14051fc60
-// Script::RevertWorld   tesscriptfunctions_console.cpp:9971
-namespace f4m_14051fc70 {
-extern void* pSaveLoadGame;
-
-void BGSSaveLoadGame_RevertCurrentChanges(void*, int, int);
-
-bool Script_RevertWorld()
-{
-    BGSSaveLoadGame_RevertCurrentChanges(pSaveLoadGame, 0, 0);
-    return true;
-}
-}   // namespace f4m_14051fc70
 
 // @f4 0x14051fc90
 // Script::ToggleDetectionStats   tesscriptfunctions_console.cpp:2539
@@ -6200,16 +5489,6 @@ uint8_t Script_SetTargetDOF()
     return 1;
 }
 }   // namespace f4m_140520060
-
-// @f4 0x1405200a0
-// Script::ToggleFullScreenMotionBlur   tesscriptfunctions_console.cpp:3297
-namespace f4m_1405200b0 {
-// Always true (a trivial override).
-bool Script_ToggleFullScreenMotionBlur()
-{
-    return true;
-}
-}   // namespace f4m_1405200b0
 
 // @f4 0x1405200b0
 // Script::SetTrilinearThreshold   tesscriptfunctions_console.cpp:3313
@@ -6473,41 +5752,6 @@ bool Script_ToggleCombatAI()
 }
 }   // namespace f4m_1405204c0
 
-// @f4 0x140520520
-// Script::ToggleGamePause   tesscriptfunctions_console.cpp:5813
-namespace f4m_140520530 {
-struct FUN_140520530_State
-{
-    uint8_t unk00[0x2a];
-    bool    flag; // 0x2a
-};
-
-extern FUN_140520530_State* appMain;
-
-// Reasoned: a console command that flips a flag of the global state.
-bool Script_ToggleGamePause()
-{
-    FUN_140520530_State* state = appMain;
-    state->flag = !state->flag;
-    return true;
-}
-}   // namespace f4m_140520530
-
-// @f4 0x140520540
-// Script::StepOneFrame   tesscriptfunctions_console.cpp:5829
-namespace f4m_140520550 {
-extern uint64_t appMain;
-
-uint8_t Script_StepOneFrame()
-{
-    const uint64_t value1 = appMain;
-    *reinterpret_cast<uint8_t*>(value1 + 0x2b) = 1;
-    const uint64_t value3 = appMain;
-    *reinterpret_cast<uint8_t*>(value3 + 0x2a) = 0;
-    return 1;
-}
-}   // namespace f4m_140520550
-
 // @f4 0x140520560
 // Script::ToggleFlyCam   tesscriptfunctions_console.cpp:5842
 namespace f4m_140520570 {
@@ -6665,36 +5909,6 @@ bool Script_ToggleFXCam(void* pArgs, void* pStream, void* pOut0, void* pOut1,
 }
 }   // namespace f4m_1405206d0
 
-// @f4 0x1405207a0
-// Script::ToggleMapCamera   tesscriptfunctions_console.cpp:16635
-namespace f4m_1405207b0 {
-// Always true (a trivial override).
-bool Script_ToggleMapCamera()
-{
-    return true;
-}
-}   // namespace f4m_1405207b0
-
-// @f4 0x1405207b0
-// Script::TogglePathingInfoFunction   tesscriptfunctions_console.cpp:6608
-namespace f4m_1405207c0 {
-// Always true (a trivial override).
-bool Script_TogglePathingInfoFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405207c0
-
-// @f4 0x1405207c0
-// Script::ToggleNavmeshInfos   tesscriptfunctions_console.cpp:16668
-namespace f4m_1405207d0 {
-// Always true (a trivial override).
-bool Script_ToggleNavmeshInfos()
-{
-    return true;
-}
-}   // namespace f4m_1405207d0
-
 // @f4 0x1405207d0
 // Script::SetFreeCameraSpeedMult   tesscriptfunctions_console.cpp:15035
 namespace f4m_1405207e0 {
@@ -6790,16 +6004,6 @@ bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* a
 }
 }   // namespace f4m_140520880
 
-// @f4 0x140520920
-// Script::ToggleMultibound   tesscriptfunctions_console.cpp:5442
-namespace f4m_140520930 {
-// Always true (a trivial override).
-bool Script_ToggleMultibound()
-{
-    return true;
-}
-}   // namespace f4m_140520930
-
 // @f4 0x140520ca0
 // Script::SetGlobalRadialBlur   tesscriptfunctions_console.cpp:5572
 namespace f4m_140520cb0 {
@@ -6878,39 +6082,6 @@ bool Cmd_SetGlobalRadialBlur_Execute(const SCRIPT_PARAMETER* parameters, const c
     return true;
 }
 }   // namespace f4m_140520cb0
-
-// @f4 0x140520e00
-// Script::ToggleBoundVisGeometry   tesscriptfunctions_console.cpp:5523
-namespace f4m_140520e10 {
-// Always true (a trivial override).
-bool Script_ToggleBoundVisGeometry()
-{
-    return true;
-}
-}   // namespace f4m_140520e10
-
-// @f4 0x140520e10
-// Script::ToggleEOFImageSpace   tesscriptfunctions_console.cpp:5556
-namespace f4m_140520e20 {
-extern bool ImageSpaceManager_bEOFEnabled; // a debug toggle
-
-// Reasoned: a console command that flips the toggle.
-bool Script_ToggleEOFImageSpace()
-{
-    ImageSpaceManager_bEOFEnabled = !ImageSpaceManager_bEOFEnabled;
-    return true;
-}
-}   // namespace f4m_140520e20
-
-// @f4 0x1405211d0
-// Script::ExportPerfTrackingData   tesscriptfunctions_console.cpp:2713
-namespace f4m_1405211e0 {
-// Always true (a trivial override).
-bool Script_ExportPerfTrackingData()
-{
-    return true;
-}
-}   // namespace f4m_1405211e0
 
 // @f4 0x140521400
 // Script::GetActorValueInfoFunction   tesscriptfunctions_console.cpp:7055
@@ -7194,42 +6365,6 @@ bool Script::ShowQuestsFunction(SCRIPT_PARAMETER*, const char*, TESObjectREFR*, 
 }
 }   // namespace f4m_140521dd0
 
-// @f4 0x1405222d0
-// Script::ShowQuestAliasesFunction   tesscriptfunctions_console.cpp:2175
-namespace f4m_1405222e0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-class TESQuest {
-public:
-    void TESQuest_OutputAliases();  // shows its aliases on the console
-};
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "ShowQuestAliases" (help "Show quest aliases. [ShowQuestAliases QuestID]"), opcode 0x105; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its quest argument and, when one is given, shows its aliases on the console.
-bool Cmd_ShowQuestAliases_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                  TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                  ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESQuest* quest = NULL;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &quest)) {
-        return false;
-    }
-    if (quest) {
-        quest->TESQuest_OutputAliases();
-    }
-    return true;
-}
-}   // namespace f4m_1405222e0
-
 // @f4 0x140522340
 // Script::SetQuestAliasesFunction   tesscriptfunctions_console.cpp:2199
 namespace f4m_140522350 {
@@ -7347,42 +6482,6 @@ bool Script::SetQuestAliasesFunction(const SCRIPT_PARAMETER* apParameters, const
     return true;
 }
 }   // namespace f4m_140522350
-
-// @f4 0x140522410
-// Script::ClearQuestAliasesFunction   tesscriptfunctions_console.cpp:2226
-namespace f4m_140522420 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-class TESQuest {
-public:
-    void TESQuest_ClearAliases();  // clears its aliases
-};
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "ClearQuestAliases" (help "Clears quest aliases. [ClearQuestAliases QuestID]"), opcode 0x109; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its quest argument and, when one is given, clears its aliases.
-bool Cmd_ClearQuestAliases_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                   ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESQuest* quest = NULL;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &quest)) {
-        return false;
-    }
-    if (quest) {
-        quest->TESQuest_ClearAliases();
-    }
-    return true;
-}
-}   // namespace f4m_140522420
 
 // @f4 0x140522480
 // Script::PlayExplosionFunction   tesscriptfunctions_console.cpp:12207
@@ -7717,16 +6816,6 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     return true;
 }
 }   // namespace f4m_140522490
-
-// @f4 0x1405225f0
-// Script::ShowAnimFunction   tesscriptfunctions_console.cpp:7126
-namespace f4m_140522600 {
-// Always true (a trivial override).
-bool Script_ShowAnimFunction()
-{
-    return true;
-}
-}   // namespace f4m_140522600
 
 // @f4 0x140522600
 // Script::Show1stPersonFunction   tesscriptfunctions_console.cpp:7175
@@ -8207,16 +7296,6 @@ bool Script_SetDisplayPlayerID(uint8_t *a1,char *a2,uint8_t *a3, uint8_t *a4,uin
 }
 }   // namespace f4m_140522d40
 
-// @f4 0x140522e60
-// Script::ExportBetaComment   tesscriptfunctions_console.cpp:8368
-namespace f4m_140522e70 {
-// Always true (a trivial override).
-bool Script_ExportBetaComment()
-{
-    return true;
-}
-}   // namespace f4m_140522e70
-
 // @f4 0x140522e70
 // Script::ExportGameComment   tesscriptfunctions_console.cpp:8408
 namespace f4m_140522e80 {
@@ -8505,78 +7584,6 @@ bool Script_DumpSoundMap()
     return true;
 }
 }   // namespace f4m_1405245b0
-
-// @f4 0x1405245b0
-// Script::IgnoreRenderPass   tesscriptfunctions_console.cpp:6021
-namespace f4m_1405245c0 {
-// Always true (a trivial override).
-bool Script_IgnoreRenderPass()
-{
-    return true;
-}
-}   // namespace f4m_1405245c0
-
-// @f4 0x1405247a0
-// Script::StartTrackPlayerPath   tesscriptfunctions_console.cpp:17622
-namespace f4m_1405247b0 {
-// Always true (a trivial override).
-bool Script_StartTrackPlayerPath()
-{
-    return true;
-}
-}   // namespace f4m_1405247b0
-
-// @f4 0x1405247b0
-// Script::StopTrackPlayerPath   tesscriptfunctions_console.cpp:17653
-namespace f4m_1405247c0 {
-// Always true (a trivial override).
-bool Script_StopTrackPlayerPath()
-{
-    return true;
-}
-}   // namespace f4m_1405247c0
-
-// @f4 0x1405247c0
-// Script::CheckPlayerPath   tesscriptfunctions_console.cpp:17686
-namespace f4m_1405247d0 {
-// Always true (a trivial override).
-bool Script_CheckPlayerPath()
-{
-    return true;
-}
-}   // namespace f4m_1405247d0
-
-// @f4 0x1405247d0
-// Script::TestAllCellsFunction   tesscriptfunctions_console.cpp:9740
-namespace f4m_1405247e0 {
-// Always true (a trivial override).
-bool Script_TestAllCellsFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405247e0
-
-// @f4 0x1405247e0
-// Script::RenderTestCellFunction   tesscriptfunctions_console.cpp:9832
-namespace f4m_1405247f0 {
-extern "C" void* pPlayer_f;
-extern "C" void* DAT_1458e0ae0;
-extern "C" char DAT_142c9e7f0;
-extern "C" void TESObjectCELL_RenderTestCell(void* self, uint32_t a, uint32_t b);
-extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
-
-extern "C" bool Script_RenderTestCellFunction()
-{
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_f) + 0xb8);
-    if (p != nullptr) {
-        TESObjectCELL_RenderTestCell(p, 0, 0);
-        ConsoleLog_PrintLine(DAT_1458e0ae0, &DAT_142c9e7f0);
-        return true;
-    }
-    ConsoleLog_PrintLine(DAT_1458e0ae0, "RenderTestCell failed: no cell");
-    return true;
-}
-}   // namespace f4m_1405247f0
 
 // @f4 0x140524840
 // Script::RenderTestHereFunction   tesscriptfunctions_console.cpp:9852
@@ -9224,21 +8231,6 @@ bool Script_ForceEnablePlayerControls(const ScriptParameters* parameters, const 
 }
 }   // namespace f4m_140524d70
 
-// @f4 0x140524f00
-// Script::ResetForceEnabledPlayerControls   tesscriptfunctions_console.cpp:18968
-namespace f4m_140524f10 {
-extern void* DAT_1458d0780;
-
-void BSInputEnableManager_ClearForcedState(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_ResetForceEnabledPlayerControls(void* context, void* const& item)
-{
-    BSInputEnableManager_ClearForcedState(DAT_1458d0780, item);
-    return true;
-}
-}   // namespace f4m_140524f10
-
 // @f4 0x140524f20
 // Script::PlayVATSCamerasFunction   tesscriptfunctions_console.cpp:12364
 namespace f4m_140524f30 {
@@ -9708,93 +8700,6 @@ bool Script_ShowSPECIALMenu()
     return true;
 }
 }   // namespace f4m_1405255a0
-
-// @f4 0x1405255d0
-// Script::ReloadCurrentClimate   tesscriptfunctions_console.cpp:9928
-namespace f4m_1405255e0 {
-typedef void (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-uint64_t Sky_GetInstance();
-uint64_t TESForm_GetFile(uint64_t, uint32_t);
-uint64_t TESFile_GetThreadSafeFile(uint64_t, uint64_t);
-void TESFile_OpenTES(uint64_t, uint64_t, uint64_t);
-void TESFile_FindForm(uint64_t, uint64_t);
-void Sky_SetCurrentClimate(uint64_t, uint64_t, uint8_t);
-
-uint8_t Script_ReloadCurrentClimate(void)
-
-{
-  int64_t *value1;
-  int64_t value2;
-  uint64_t value3;
-  
-  value2 = Sky_GetInstance();
-  value1 = *(int64_t **)(value2 + 0x40);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
-  if (value2 != 0) {
-    value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x40)))((uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value3));
-    value3 = Sky_GetInstance();
-    Sky_SetCurrentClimate((uint64_t)(value3),(uint64_t)(value1),(uint8_t)(1));
-  }
-  return 1;
-}
-}   // namespace f4m_1405255e0
-
-// @f4 0x140525660
-// Script::ReloadCurrentWeather   tesscriptfunctions_console.cpp:9950
-namespace f4m_140525670 {
-typedef void (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-uint64_t Sky_GetInstance();
-uint64_t TESForm_GetFile(uint64_t, uint32_t);
-uint64_t TESFile_GetThreadSafeFile(uint64_t, uint64_t);
-void TESFile_OpenTES(uint64_t, uint64_t, uint64_t);
-void TESFile_FindForm(uint64_t, uint64_t);
-
-uint8_t Script_ReloadCurrentWeather(void)
-
-{
-  int64_t *value1;
-  int64_t value2;
-  uint64_t value3;
-  
-  value2 = Sky_GetInstance();
-  value1 = *(int64_t **)(value2 + 0x48);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
-  if (value2 != 0) {
-    value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x40)))((uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value3));
-  }
-  return 1;
-}
-}   // namespace f4m_140525670
-
-// @f4 0x1405256e0
-// Script::TestSeenData   tesscriptfunctions_console.cpp:10659
-namespace f4m_1405256f0 {
-// Always true (a trivial override).
-bool Script_TestSeenData()
-{
-    return true;
-}
-}   // namespace f4m_1405256f0
-
-// @f4 0x1405256f0
-// Script::TestLocalMap   tesscriptfunctions_console.cpp:10713
-namespace f4m_140525700 {
-// Always true (a trivial override).
-bool Script_TestLocalMap()
-{
-    return true;
-}
-}   // namespace f4m_140525700
 
 // @f4 0x140525700
 // Script::SetInChargenFunction   tesscriptfunctions_console.cpp:12435
@@ -10376,46 +9281,6 @@ bool Script_ModifyWaterColor()
 }
 }   // namespace f4m_140525860
 
-// @f4 0x140525860
-// Script::ShowWhoDetectsPlayer   tesscriptfunctions_console.cpp:11116
-namespace f4m_140525870 {
-// Always true (a trivial override).
-bool Script_ShowWhoDetectsPlayer()
-{
-    return true;
-}
-}   // namespace f4m_140525870
-
-// @f4 0x140525870
-// Script::RunCellTest   tesscriptfunctions_console.cpp:11988
-namespace f4m_140525880 {
-struct ScriptParameter;
-struct Script;
-struct ScriptLocals;
-struct ObjectReference;
-struct GameState;
-
-extern GameState* tes_f;
-
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
-                  uint32_t* cursor, ObjectReference* subject, ObjectReference* target,
-                  Script* script, ScriptLocals* locals, ...);
-void TES_RunCellTest(GameState* state, uint32_t commandValue);
-
-bool Script_RunCellTest(const ScriptParameter* parameters, const uint8_t* bytecode,
-                   ObjectReference* subject, ObjectReference* target, Script* script,
-                   ScriptLocals* locals, float* result, uint32_t* cursor)
-{
-    uint32_t commandValue = 0;
-    if (!Script_ParseParameters(parameters, bytecode, cursor, subject, target, script, locals,
-                        &commandValue))
-        return false;
-
-    TES_RunCellTest(tes_f, commandValue);
-    return true;
-}
-}   // namespace f4m_140525880
-
 // @f4 0x1405258e0
 // Script::StartAllQuests   tesscriptfunctions_console.cpp:12028
 namespace f4m_1405258f0 {
@@ -10661,50 +9526,6 @@ bool Script_WasteMemory(const ScriptParameter* parameters, const uint8_t* byteco
 }
 }   // namespace f4m_140525ad0
 
-// @f4 0x140525b20
-// Script::ClearAdaptedLight   tesscriptfunctions_console.cpp:11974
-namespace f4m_140525b30 {
-// src: reasoned name
-
-void ImageSpaceEffectHDR_ClearAdaptedLight();
-
-bool Script_ClearAdaptedLight()
-{
-    ImageSpaceEffectHDR_ClearAdaptedLight();
-    return 1;
-}
-}   // namespace f4m_140525b30
-
-// @f4 0x140525b40
-// Script::ToggleCastShadows   tesscriptfunctions_console.cpp:12093
-namespace f4m_140525b50 {
-// Always true (a trivial override).
-bool Script_ToggleCastShadows()
-{
-    return true;
-}
-}   // namespace f4m_140525b50
-
-// @f4 0x140525b50
-// Script::SetHUDGlowConstants   tesscriptfunctions_console.cpp:8097
-namespace f4m_140525b60 {
-// Always true (a trivial override).
-bool Script_SetHUDGlowConstants()
-{
-    return true;
-}
-}   // namespace f4m_140525b60
-
-// @f4 0x140525b60
-// Script::SetTreeMipmapBias   tesscriptfunctions_console.cpp:8124
-namespace f4m_140525b70 {
-// Always true (a trivial override).
-bool Script_SetTreeMipmapBias()
-{
-    return true;
-}
-}   // namespace f4m_140525b70
-
 // @f4 0x140525b70
 // Script::ForceCloseFile   tesscriptfunctions_console.cpp:8136
 namespace f4m_140525b80 {
@@ -10899,16 +9720,6 @@ bool Script::ToggleCombatDebugFunction(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace f4m_140525fe0
 
-// @f4 0x140526250
-// Script::ResetPerformanceTimers   tesscriptfunctions_console.cpp:12193
-namespace f4m_140526260 {
-// Always true (a trivial override).
-bool Script_ResetPerformanceTimers()
-{
-    return true;
-}
-}   // namespace f4m_140526260
-
 // @f4 0x140526260
 // Script::ToggleDecalDebug   tesscriptfunctions_console.cpp:13096
 namespace f4m_140526270 {
@@ -11003,30 +9814,6 @@ bool Script_SetImageSpaceModifiersEnable(void* a, void* b, void* c, void* d, voi
     return true;
 }
 }   // namespace f4m_1405262e0
-
-// @f4 0x140526360
-// Script::TogglePrimitivesFunction   tesscriptfunctions_console.cpp:2420
-namespace f4m_140526370 {
-// Always true (a trivial override).
-bool Script_TogglePrimitivesFunction()
-{
-    return true;
-}
-}   // namespace f4m_140526370
-
-// @f4 0x140526370
-// Script::ClearScreenBlood   tesscriptfunctions_console.cpp:12271
-namespace f4m_140526380 {
-// src: reasoned name
-
-void ScreenSplatter_Clear();
-
-bool Script_ClearScreenBlood()
-{
-    ScreenSplatter_Clear();
-    return 1;
-}
-}   // namespace f4m_140526380
 
 // @f4 0x140526390
 // Script::ResetDialogueFlags   tesscriptfunctions_console.cpp:12307
@@ -11187,47 +9974,6 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
 }
 }   // namespace f4m_140526430
 
-// @f4 0x1405265a0
-// Script::ToggleActorMover   tesscriptfunctions_console.cpp:5750
-namespace f4m_1405265b0 {
-// Always true (a trivial override).
-bool Script_ToggleActorMover()
-{
-    return true;
-}
-}   // namespace f4m_1405265b0
-
-// @f4 0x1405265b0
-// Script::EnableRumbleFunction   tesscriptfunctions_console.cpp:16568
-namespace f4m_1405265c0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-void Rumble_SetRumble(bool enable);  // turns controller rumble on or off
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "EnableRumble", opcode 0x24e; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Turns controller rumble on (nonzero) or off (zero).
-bool Cmd_EnableRumble_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                              TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                              ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    int32_t enable = 0;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &enable)) {
-        return false;
-    }
-    Rumble_SetRumble(enable != 0);
-    return true;
-}
-}   // namespace f4m_1405265c0
-
 // @f4 0x140526620
 // Script::ToggleDepthBiasFunction   tesscriptfunctions_console.cpp:12349
 namespace f4m_140526630 {
@@ -11257,26 +10003,6 @@ bool Script_ToggleDepthBiasFunction(const SCRIPT_PARAMETER* parameters, const ch
     return true;
 }
 }   // namespace f4m_140526630
-
-// @f4 0x140526670
-// Script::ToggleSPURenderBatchFunction   tesscriptfunctions_console.cpp:12487
-namespace f4m_140526680 {
-// Always true (a trivial override).
-bool Script_ToggleSPURenderBatchFunction()
-{
-    return true;
-}
-}   // namespace f4m_140526680
-
-// @f4 0x140526680
-// Script::ToggleSPUTransformUpdateFunction   tesscriptfunctions_console.cpp:12501
-namespace f4m_140526690 {
-// Always true (a trivial override).
-bool Script_ToggleSPUTransformUpdateFunction()
-{
-    return true;
-}
-}   // namespace f4m_140526690
 
 // @f4 0x140526690
 // Script::ToggleSPUCullingFunction   tesscriptfunctions_console.cpp:12520
@@ -12613,141 +11339,6 @@ bool Script_ToggleMemory()
 }
 }   // namespace f4m_140527960
 
-// @f4 0x140527960
-// Script::FileStreamerStats   tesscriptfunctions_console.cpp:14355
-namespace f4m_140527970 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-// Reads the file streamer's cache counters: hits, misses, pinned hits and pinned misses.
-void BSSystemFileStreamer_QueryHitMissStats(uint64_t* hits, uint64_t* misses, uint64_t* pinnedHits, uint64_t* pinnedMisses);
-
-// src: STRING "FileStreamerStats" (short name "fsstats", help "File streamer stats"), opcode 0x22c; this is the
-// command's execute function, named the way the modding community names command handlers (Cmd_<command>_Execute).
-// Prints the file streamer's cache hit and miss counts.
-bool Cmd_FileStreamerStats_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                   ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    uint64_t hits = 0;
-    uint64_t misses = 0;
-    uint64_t pinnedHits = 0;
-    uint64_t pinnedMisses = 0;
-    BSSystemFileStreamer_QueryHitMissStats(&hits, &misses, &pinnedHits, &pinnedMisses);
-    DAT_1458e0ae0->ConsoleLog_PrintLine("Hit/Miss: %I64u/ %I64u", hits, misses);
-    DAT_1458e0ae0->ConsoleLog_PrintLine("Pin Hit/Miss: %I64u/ %I64u", pinnedHits, pinnedMisses);
-    return true;
-}
-}   // namespace f4m_140527970
-
-// @f4 0x1405279e0
-// Script::SetGraphicMemoryHysteresis   tesscriptfunctions_console.cpp:14439
-namespace f4m_1405279f0 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9f3f8[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_SetGraphicMemoryHysteresis()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9f3f8);
-    return true;
-}
-}   // namespace f4m_1405279f0
-
-// @f4 0x140527a10
-// Script::AllocateGraphicMemory   tesscriptfunctions_console.cpp:14503
-namespace f4m_140527a20 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142c9f3f8[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_AllocateGraphicMemory()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c9f3f8);
-    return true;
-}
-}   // namespace f4m_140527a20
-
-// @f4 0x140527a40
-// Script::ToggleWarningsOverlay   tesscriptfunctions_console.cpp:14614
-namespace f4m_140527a50 {
-// Always true (a trivial override).
-bool Script_ToggleWarningsOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140527a50
-
-// @f4 0x140527a50
-// Script::ToggleControlsOverlay   tesscriptfunctions_console.cpp:14629
-namespace f4m_140527a60 {
-// Always true (a trivial override).
-bool Script_ToggleControlsOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140527a60
-
-// @f4 0x140527a60
-// Script::ModifyGUIOverlay   tesscriptfunctions_console.cpp:14639
-namespace f4m_140527a70 {
-// Always true (a trivial override).
-bool Script_ModifyGUIOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140527a70
-
-// @f4 0x140527a70
-// Script::AddCustomOverlay   tesscriptfunctions_console.cpp:14706
-namespace f4m_140527a80 {
-// Always true (a trivial override).
-bool Script_AddCustomOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140527a80
-
-// @f4 0x140527a80
-// Script::SetCustomOverlayForm   tesscriptfunctions_console.cpp:14767
-namespace f4m_140527a90 {
-// Always true (a trivial override).
-bool Script_SetCustomOverlayForm()
-{
-    return true;
-}
-}   // namespace f4m_140527a90
-
-// @f4 0x140527a90
-// Script::CloseCustomOverlay   tesscriptfunctions_console.cpp:14816
-namespace f4m_140527aa0 {
-// Always true (a trivial override).
-bool Script_CloseCustomOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140527aa0
-
-// @f4 0x140527aa0
-// Script::SetActionCompleteConsoleFunction   tesscriptfunctions_console.cpp:14836
-namespace f4m_140527ab0 {
-// Always true (a trivial override).
-bool Script_SetActionCompleteConsoleFunction()
-{
-    return true;
-}
-}   // namespace f4m_140527ab0
-
 // @f4 0x140527ab0
 // Script::SetConsoleScopeQuestConsoleFunction   tesscriptfunctions_console.cpp:14877
 namespace f4m_140527ac0 {
@@ -12922,36 +11513,6 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
     return bResult;
 }
 }   // namespace f4m_140527bb0
-
-// @f4 0x140527e50
-// Script::ClearConsole   tesscriptfunctions_console.cpp:14990
-namespace f4m_140527e60 {
-// Always true (a trivial override).
-bool Script_ClearConsole()
-{
-    return true;
-}
-}   // namespace f4m_140527e60
-
-// @f4 0x140527e60
-// Script::ToggleMarkers   tesscriptfunctions_console.cpp:15005
-namespace f4m_140527e70 {
-// Always true (a trivial override).
-bool Script_ToggleMarkers()
-{
-    return true;
-}
-}   // namespace f4m_140527e70
-
-// @f4 0x140527e70
-// Script::KillAllProjectilesFunction   tesscriptfunctions_console.cpp:15020
-namespace f4m_140527e80 {
-// Always true (a trivial override).
-bool Script_KillAllProjectilesFunction()
-{
-    return true;
-}
-}   // namespace f4m_140527e80
 
 // @f4 0x140527e80
 // Script::PlayTerrainEffect   tesscriptfunctions_console.cpp:15060
@@ -13138,95 +11699,6 @@ bool Cmd_SetFormKnown_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 }
 }   // namespace f4m_140527fe0
 
-// @f4 0x140528120
-// Script::SetDebugQuest   tesscriptfunctions_console.cpp:16813
-namespace f4m_140528130 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class TESQuest;
-
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetDebugQuest" (help "Sets the quest to be the only one startable for its event type."), opcode 0x254; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its quest, integer and state arguments; this build does nothing further with them.
-bool Cmd_SetDebugQuest_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                               TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                               ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESQuest* quest = NULL;
-    int32_t value = 0;
-    int32_t state = 0;
-    Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &quest, &value, &state);
-    return true;
-}
-}   // namespace f4m_140528130
-
-// @f4 0x140528190
-// Script::SetQuestAliasLogging   tesscriptfunctions_console.cpp:16875
-namespace f4m_1405281a0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class TESQuest;
-
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetQuestAliasLogging" (short name "sqal", help "Turns alias logging on/off for a quest."), opcode 0x255; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its quest and on/off arguments; this build does nothing further with them.
-bool Cmd_SetQuestAliasLogging_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                      TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                      ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESQuest* quest = NULL;
-    int32_t enable = 0;
-    Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &quest, &enable);
-    return true;
-}
-}   // namespace f4m_1405281a0
-
-// @f4 0x1405281f0
-// Script::ShowNodes   tesscriptfunctions_console.cpp:15104
-namespace f4m_140528200 {
-// Always true (a trivial override).
-bool Script_ShowNodes()
-{
-    return true;
-}
-}   // namespace f4m_140528200
-
-// @f4 0x140528200
-// Script::ShowBones   tesscriptfunctions_console.cpp:15171
-namespace f4m_140528210 {
-// Always true (a trivial override).
-bool Script_ShowBones()
-{
-    return true;
-}
-}   // namespace f4m_140528210
-
-// @f4 0x140529070
-// Script::SaveHavokSnapshot   tesscriptfunctions_console.cpp:15469
-namespace f4m_140529080 {
-// Always false (a trivial override).
-bool Script_SaveHavokSnapshot()
-{
-    return false;
-}
-}   // namespace f4m_140529080
-
 // @f4 0x140529080
 // Script::SetNPCWeight   tesscriptfunctions_console.cpp:15526
 namespace f4m_140529090 {
@@ -13318,106 +11790,6 @@ bool Script::SetNPCWeight(const SCRIPT_PARAMETER *apParameters, const char *apCo
   return false;
 }
 }   // namespace f4m_140529090
-
-// @f4 0x140529220
-// Script::ShowClosestLocationForSphere   tesscriptfunctions_console.cpp:15585
-namespace f4m_140529230 {
-// Always false (a trivial override).
-bool Script_ShowClosestLocationForSphere()
-{
-    return false;
-}
-}   // namespace f4m_140529230
-
-// @f4 0x140529230
-// Script::PrintShaderMacros   tesscriptfunctions_console.cpp:15662
-namespace f4m_140529240 {
-// Always false (a trivial override).
-bool Script_PrintShaderMacros()
-{
-    return false;
-}
-}   // namespace f4m_140529240
-
-// @f4 0x140529240
-// Script::ToggleAudioOverlay   tesscriptfunctions_console.cpp:15735
-namespace f4m_140529250 {
-// Always true (a trivial override).
-bool Script_ToggleAudioOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140529250
-
-// @f4 0x140529250
-// Script::TogglePapyrusLog   tesscriptfunctions_console.cpp:15876
-namespace f4m_140529260 {
-// Always true (a trivial override).
-bool Script_TogglePapyrusLog()
-{
-    return true;
-}
-}   // namespace f4m_140529260
-
-// @f4 0x140529260
-// Script::DumpPapyrusStacks   tesscriptfunctions_console.cpp:15891
-namespace f4m_140529270 {
-extern void* DAT_1458d3308;
-
-void GameVM_DumpRunningStacksToLog(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusStacks(void* context, void* const& item)
-{
-    GameVM_DumpRunningStacksToLog(DAT_1458d3308, item);
-    return true;
-}
-}   // namespace f4m_140529270
-
-// @f4 0x140529280
-// Script::DumpPapyrusTimers   tesscriptfunctions_console.cpp:15906
-namespace f4m_140529290 {
-extern void* DAT_1459da230;
-
-void GameScript_TimerEventHandler_DumpTimerInfoToLog(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusTimers(void* context, void* const& item)
-{
-    GameScript_TimerEventHandler_DumpTimerInfoToLog(DAT_1459da230, item);
-    return true;
-}
-}   // namespace f4m_140529290
-
-// @f4 0x1405292a0
-// Script::DumpPapyrusLOSEvents   tesscriptfunctions_console.cpp:15921
-namespace f4m_1405292b0 {
-extern void* DAT_1459da228;
-
-void GameScript_LOSEventHandler_DumpLOSInfoToLog(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusLOSEvents(void* context, void* const& item)
-{
-    GameScript_LOSEventHandler_DumpLOSInfoToLog(DAT_1459da228, item);
-    return true;
-}
-}   // namespace f4m_1405292b0
-
-// @f4 0x1405292c0
-// Script::DumpPapyrusDistanceEvents   tesscriptfunctions_console.cpp:15936
-namespace f4m_1405292d0 {
-extern void* DAT_1459da220;
-
-void GameScript_DistanceEventHandler_DumpDistanceInfoToLog(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusDistanceEvents(void* context, void* const& item)
-{
-    GameScript_DistanceEventHandler_DumpDistanceInfoToLog(DAT_1459da220, item);
-    return true;
-}
-}   // namespace f4m_1405292d0
 
 // @f4 0x1405292e0
 // Script::DumpPapyrusPersistenceInfo   tesscriptfunctions_console.cpp:15960
@@ -13666,56 +12038,6 @@ bool Cmd_DumpPapyrusEventRegistrations_Execute(const SCRIPT_PARAMETER* parameter
 }
 }   // namespace f4m_1405294c0
 
-// @f4 0x140529680
-// Script::ToggleContextOverlay   tesscriptfunctions_console.cpp:16064
-namespace f4m_140529690 {
-// Always true (a trivial override).
-bool Script_ToggleContextOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140529690
-
-// @f4 0x1405296b0
-// Script::CreateGrassAt   tesscriptfunctions_console.cpp:16107
-namespace f4m_1405296c0 {
-// Always true (a trivial override).
-bool Script_CreateGrassAt()
-{
-    return true;
-}
-}   // namespace f4m_1405296c0
-
-// @f4 0x1405296c0
-// Script::SetWarning   tesscriptfunctions_console.cpp:16118
-namespace f4m_1405296d0 {
-// Always true (a trivial override).
-bool Script_SetWarning()
-{
-    return true;
-}
-}   // namespace f4m_1405296d0
-
-// @f4 0x1405296d0
-// Script::TestFadeNodes   tesscriptfunctions_console.cpp:16233
-namespace f4m_1405296e0 {
-// Always true (a trivial override).
-bool Script_TestFadeNodes()
-{
-    return true;
-}
-}   // namespace f4m_1405296e0
-
-// @f4 0x1405296e0
-// Script::SoundCatMod   tesscriptfunctions_console.cpp:16444
-namespace f4m_1405296f0 {
-// Always false (a trivial override).
-bool Script_SoundCatMod()
-{
-    return false;
-}
-}   // namespace f4m_1405296f0
-
 // @f4 0x1405296f0
 // Script::ShowLowMaxHeights   tesscriptfunctions_console.cpp:16261
 namespace f4m_140529700 {
@@ -13873,83 +12195,6 @@ bool Cmd_EnableStoryManagerLogging_Execute(const SCRIPT_PARAMETER* parameters, c
     return true;
 }
 }   // namespace f4m_1405297d0
-
-// @f4 0x140529950
-// Script::PrintQuestSceneInfoFunction   tesscriptfunctions_console.cpp:17343
-namespace f4m_140529960 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class TESQuest;
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "PrintQuestSceneInfo" (short name "PrintS", help "Prints to the Quest Inf file the current state of scenes."), opcode 0x25f; this is the command's execute function,
-// named the way the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its quest argument; this build does nothing further with it.
-bool Cmd_PrintQuestSceneInfo_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                     TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                     ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESQuest* quest = NULL;
-    Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &quest);
-    return true;
-}
-}   // namespace f4m_140529960
-
-// @f4 0x1405299b0
-// Script::IsInvulnerableFunction   tesscriptfunctions_console.cpp:17431
-namespace f4m_1405299c0 {
-// Always true (a trivial override).
-bool Script_IsInvulnerableFunction()
-{
-    return true;
-}
-}   // namespace f4m_1405299c0
-
-// @f4 0x1405299c0
-// Script::ToggleHUDOverlay   tesscriptfunctions_console.cpp:14560
-namespace f4m_1405299d0 {
-// Always true (a trivial override).
-bool Script_ToggleHUDOverlay()
-{
-    return true;
-}
-}   // namespace f4m_1405299d0
-
-// @f4 0x1405299d0
-// Script::SetHUDOverlayMode   tesscriptfunctions_console.cpp:14577
-namespace f4m_1405299e0 {
-// Always true (a trivial override).
-bool Script_SetHUDOverlayMode()
-{
-    return true;
-}
-}   // namespace f4m_1405299e0
-
-// @f4 0x1405299e0
-// Script::ToggleWeaponOverlay   tesscriptfunctions_console.cpp:14599
-namespace f4m_1405299f0 {
-// Always true (a trivial override).
-bool Script_ToggleWeaponOverlay()
-{
-    return true;
-}
-}   // namespace f4m_1405299f0
-
-// @f4 0x1405299f0
-// Script::ToggleAnimationOverlay   tesscriptfunctions_console.cpp:17484
-namespace f4m_140529a00 {
-// Always true (a trivial override).
-bool Script_ToggleAnimationOverlay()
-{
-    return true;
-}
-}   // namespace f4m_140529a00
 
 // @f4 0x140529a00
 // Script::ChangeAnimationArchetype   tesscriptfunctions_console.cpp:18332
@@ -15507,16 +13752,6 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }
 }   // namespace f4m_14052a780
 
-// @f4 0x14052a950
-// Script::SpawnTemplatedObjectFunction   tesscriptfunctions_console.cpp:19126
-namespace f4m_14052a960 {
-// Always true (a trivial override).
-bool Script_SpawnTemplatedObjectFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052a960
-
 // @f4 0x14052a960
 // Script::SetOutfit   tesscriptfunctions_console.cpp:19188
 namespace f4m_14052a970 {
@@ -15575,149 +13810,6 @@ bool SetOutfit_Execute(void* paramInfo, void* scriptData, ScriptOutfitActor* thi
     return true;
 }
 }   // namespace f4m_14052a970
-
-// @f4 0x14052aa70
-// Script::PassTime   tesscriptfunctions_console.cpp:19249
-namespace f4m_14052aa80 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-class PlayerCharacter {
-public:
-    void PlayerCharacter_PassTime(int32_t hours, bool unk);  // passes game time for the player
-};
-
-extern PlayerCharacter* pPlayer_f;  // the player
-
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "PassTime", opcode 0x295; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Passes the given number of hours; zero or negative values do nothing.
-bool Cmd_PassTime_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                          TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                          uint32_t& offset)
-{
-    int32_t hours = 0;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &hours)) {
-        return false;
-    }
-    if (hours > 0) {
-        pPlayer_f->PlayerCharacter_PassTime(hours, false);
-    }
-    return true;
-}
-}   // namespace f4m_14052aa80
-
-// @f4 0x14052aaf0
-// Script::LinkLocations   tesscriptfunctions_console.cpp:19283
-namespace f4m_14052ab00 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSKeyword;
-
-class BGSLocation {
-public:
-    void BGSLocation_AddLocationLink(BGSLocation* other, BGSKeyword* keyword);  // links two locations under a keyword
-};
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "LinkLocations", opcode 0x296; this is the command's execute function, named the way the modding community
-// names command handlers (Cmd_<command>_Execute).
-// Links the two given locations under the given keyword.
-bool Cmd_LinkLocations_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                               TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                               ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    BGSLocation* first = NULL;
-    BGSLocation* second = NULL;
-    BGSKeyword* keyword = NULL;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &first, &second, &keyword)) {
-        return false;
-    }
-    if (first && second && keyword) {
-        first->BGSLocation_AddLocationLink(second, keyword);
-    }
-    return true;
-}
-}   // namespace f4m_14052ab00
-
-// @f4 0x14052ad60
-// Script::SetLinkedRef   tesscriptfunctions_console.cpp:19372
-namespace f4m_14052ad70 {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSKeyword;
-
-class TESObjectREFR {
-public:
-    void TESObjectREFR_SetLinkedRef(TESObjectREFR* target, BGSKeyword* keyword);  // sets the linked reference for a keyword
-};
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetLinkedRef" (reference function), opcode 0x298; this is the command's execute function, named the
-// way the modding community
-// names command handlers (Cmd_<command>_Execute).
-// Links the calling reference to the target reference under the optional keyword.
-bool Cmd_SetLinkedRef_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                              TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                              ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    TESObjectREFR* target = NULL;
-    BGSKeyword* keyword = NULL;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &target, &keyword)) {
-        return false;
-    }
-    if (refObject) {
-        refObject->TESObjectREFR_SetLinkedRef(target, keyword);
-    }
-    return true;
-}
-}   // namespace f4m_14052ad70
-
-// @f4 0x14052af80
-// Script::SetDebugScene   tesscriptfunctions_console.cpp:19455
-namespace f4m_14052af90 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSScene;
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetSceneForDebug", opcode 0x29a; this is the command's execute function,
-// named the way the modding community names command handlers (Cmd_<command>_Execute).
-// Reads its scene argument; this build does nothing further with it.
-bool Cmd_SetSceneForDebug_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                  TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                  ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    BGSScene* scene = NULL;
-    Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &scene);
-    return true;
-}
-}   // namespace f4m_14052af90
 
 // @f4 0x14052afe0
 // Script::PreloadExterior   tesscriptfunctions_console.cpp:9160
@@ -15802,30 +13894,6 @@ bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* a
     return true;
 }
 }   // namespace f4m_14052aff0
-
-// @f4 0x14052b130
-// Script::TestPathFunction   tesscriptfunctions_console.cpp:19532
-namespace f4m_14052b140 {
-// Always true (a trivial override).
-bool Script_TestPathFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052b140
-
-// @f4 0x14052b140
-// Script::ToggleMTRFunction   tesscriptfunctions_console.cpp:20304
-namespace f4m_14052b150 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142ca0418[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_ToggleMTRFunction()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142ca0418);
-    return true;
-}
-}   // namespace f4m_14052b150
 
 // @f4 0x14052b170
 // Script::DynamicResolution   tesscriptfunctions_console.cpp:20447
@@ -15935,152 +14003,6 @@ bool Script_SetBookViewport(const ScriptParameter* parameters, const uint8_t* by
     return true;
 }
 }   // namespace f4m_14052b5f0
-
-// @f4 0x14052b6c0
-// Script::SetBookOffset   tesscriptfunctions_console.cpp:20413
-namespace f4m_14052b6d0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-extern uint32_t uiBookOffsetX;  // book text offset, x
-extern uint32_t uiBookOffsetY;  // book text offset, y
-extern bool bSetBookOffsetOverride;      // set once the book offset has been changed
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetBookOffset" (short name "setbookoffset", help "Set the text display offset on a book"), opcode
-// 0x301; this is the command's execute function, named the way the modding community
-// names command handlers (Cmd_<command>_Execute).
-// Sets the book text offset from its optional x and y arguments and reports the values on the console.
-bool Cmd_SetBookOffset_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                               TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                               ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &uiBookOffsetX, &uiBookOffsetY)) {
-        return false;
-    }
-    bSetBookOffsetOverride = true;
-    DAT_1458e0ae0->ConsoleLog_PrintLine("Changed Book offset values x=%u y=%u", uiBookOffsetX, uiBookOffsetY);
-    return true;
-}
-}   // namespace f4m_14052b6d0
-
-// @f4 0x14052b750
-// Script::ToggleMTRDeferredLightsFunction   tesscriptfunctions_console.cpp:20546
-namespace f4m_14052b760 {
-extern const char DAT_142c9cab4[];
-extern void* DAT_1458e0ae0;
-
-void ConsoleLog_PrintLine(void*, const char*, const char*);
-
-bool Script_ToggleMTRDeferredLightsFunction()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, "Multi-threaded Deferred Lights Rendering is %s", DAT_142c9cab4);
-    return true;
-}
-}   // namespace f4m_14052b760
-
-// @f4 0x14052b780
-// Script::SetNumMTRJobsFunction   tesscriptfunctions_console.cpp:21598
-namespace f4m_14052b790 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142ca0898[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_SetNumMTRJobsFunction()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142ca0898);
-    return true;
-}
-}   // namespace f4m_14052b790
-
-// @f4 0x14052b7b0
-// Script::SwitchSkeletonFunction   tesscriptfunctions_console.cpp:21636
-namespace f4m_14052b7c0 {
-struct Localm18;
-struct Arg2;
-
-struct Localm18
-{
-	unsigned int u0;
-	char pad04[0xc];
-};
-
-struct Arg2
-{
-	char pad00[0x1a];
-	unsigned char u1a;
-};
-
-unsigned char Script_ParseParameters(unsigned __int64, unsigned __int64, unsigned __int64, Arg2*, unsigned __int64, unsigned __int64, unsigned __int64, void*);
-unsigned __int64 Actor_SetHasChargenSkeleton(Arg2*, unsigned char, unsigned char);
-
-unsigned char Script_SwitchSkeletonFunction(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, void*, unsigned __int64 auiArg7)
-{
-	Localm18 kLocalm18;
-	kLocalm18.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, apArg2, auiArg3, auiArg4, auiArg5, &kLocalm18);
-	unsigned __int64 v2;
-	v2 = r0;
-	if ((unsigned char)r0)
-	{
-	unsigned __int64 v1;
-	v1 = r0;
-	if (apArg2)
-	{
-	unsigned __int64 v0;
-	v0 = r0;
-	if ((apArg2->u1a == 0x41 ? apArg2 : 0))
-	{
-	unsigned __int64 r1 = Actor_SetHasChargenSkeleton(apArg2, kLocalm18.u0 > 0, 1);
-	v0 = r1;
-	}
-	v1 = v0;
-	}
-	v2 = v1;
-	}
-	return 1;
-}
-}   // namespace f4m_14052b7c0
-
-// @f4 0x14052b840
-// Script::DumpPowerGridsFunction   tesscriptfunctions_console.cpp:21715
-namespace f4m_14052b850 {
-uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t);
-uint64_t Workshop_DumpPowerGrids(uint64_t);
-
-extern uint64_t DAT_1458e0ae0;
-extern unsigned char DAT_142ca0940[];
-
-uint8_t Script_DumpPowerGridsFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    if (arg3 == 0) {
-        const uint64_t value1 = DAT_1458e0ae0;
-        const uint64_t callResult1 = ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>(DAT_142ca0940));
-        return 1;
-    }
-    const uint64_t callResult1 = Workshop_DumpPowerGrids(arg3);
-    if (static_cast<uint8_t>(callResult1) != 0) {
-        return 1;
-    }
-    const uint64_t value2 = DAT_1458e0ae0;
-    ConsoleLog_PrintLine(value2, reinterpret_cast<uintptr_t>(DAT_142ca0940));
-    return 1;
-}
-}   // namespace f4m_14052b850
 
 // @f4 0x14052b880
 // Script::SetBoneTintRegionFunction   tesscriptfunctions_console.cpp:21733
@@ -16231,56 +14153,6 @@ bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* parameters, const ch
 }
 }   // namespace f4m_14052b9a0
 
-// @f4 0x14052bb30
-// Script::RefreshFunction   tesscriptfunctions_console.cpp:19884
-namespace f4m_14052bb40 {
-// Always true (a trivial override).
-bool Script_RefreshFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bb40
-
-// @f4 0x14052bb40
-// Script::TestLoadingMenuFunction   tesscriptfunctions_console.cpp:20580
-namespace f4m_14052bb50 {
-// Always true (a trivial override).
-bool Script_TestLoadingMenuFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bb50
-
-// @f4 0x14052bb50
-// Script::RecalcInstanceDataFunction   tesscriptfunctions_console.cpp:20605
-namespace f4m_14052bb60 {
-// Always true (a trivial override).
-bool Script_RecalcInstanceDataFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bb60
-
-// @f4 0x14052bb60
-// Script::SetPyConsoleFunction   tesscriptfunctions_console.cpp:20651
-namespace f4m_14052bb70 {
-// Always true (a trivial override).
-bool Script_SetPyConsoleFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bb70
-
-// @f4 0x14052bb70
-// Script::SetLuaConsoleFunction   tesscriptfunctions_console.cpp:20669
-namespace f4m_14052bb80 {
-// Always true (a trivial override).
-bool Script_SetLuaConsoleFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bb80
-
 // @f4 0x14052bb80
 // Script::DismemberActor   tesscriptfunctions_console.cpp:20133
 namespace f4m_14052bb90 {
@@ -16308,16 +14180,6 @@ bool Cmd_DismemberActor_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
     return false;
 }
 }   // namespace f4m_14052bb90
-
-// @f4 0x14052bc50
-// Script::ToggleReferencePose   tesscriptfunctions_console.cpp:20263
-namespace f4m_14052bc60 {
-// Always true (a trivial override).
-bool Script_ToggleReferencePose()
-{
-    return true;
-}
-}   // namespace f4m_14052bc60
 
 // @f4 0x14052bc60
 // Script::PlayEventCamera   tesscriptfunctions_console.cpp:21399
@@ -16351,83 +14213,6 @@ uint8_t Script_PlayEventCamera(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint
     return 0;
 }
 }   // namespace f4m_14052bc70
-
-// @f4 0x14052bcf0
-// Script::HasSharedPowerGridFunction   tesscriptfunctions_console.cpp:20694
-namespace f4m_14052bd00 {
-struct Localm88;
-
-struct Member10_Localm88
-{
-	char data[0x8];
-};
-
-struct Localm88
-{
-	unsigned __int64 u0;
-	char pad08[0x8];
-	Member10_Localm88 k10;
-	char pad18[0x68];
-};
-
-unsigned char Script_ParseParameters(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, void*);
-void ConditionCheckParams_ctor(void*, unsigned __int64);
-unsigned char Script_HasSharedPowerGridConditionFunction(void*, unsigned __int64, unsigned int, unsigned __int64);
-
-unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7)
-{
-	Localm88 kLocalm88;
-	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if ((unsigned char)r0)
-	{
-	ConditionCheckParams_ctor(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_HasSharedPowerGridConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
-	return (unsigned char)r2;
-	}
-	return 1;
-}
-}   // namespace f4m_14052bd00
-
-// @f4 0x14052bd90
-// Script::SetPersistLocFunction   tesscriptfunctions_console.cpp:19954
-namespace f4m_14052bda0 {
-// Always true (a trivial override).
-bool Script_SetPersistLocFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bda0
-
-// @f4 0x14052bda0
-// Script::SetLocRefTypeFunction   tesscriptfunctions_console.cpp:19994
-namespace f4m_14052bdb0 {
-// Always true (a trivial override).
-bool Script_SetLocRefTypeFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bdb0
-
-// @f4 0x14052bdb0
-// Script::ShowLocDataFunction   tesscriptfunctions_console.cpp:20035
-namespace f4m_14052bdc0 {
-// Always true (a trivial override).
-bool Script_ShowLocDataFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bdc0
-
-// @f4 0x14052bdc0
-// Script::ReserveLocFunction   tesscriptfunctions_console.cpp:20096
-namespace f4m_14052bdd0 {
-// Always true (a trivial override).
-bool Script_ReserveLocFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052bdd0
 
 // @f4 0x14052bdd0
 // Script::UpdateAwakeSound   tesscriptfunctions_console.cpp:20719
@@ -16726,65 +14511,6 @@ bool Script::PauseSceneFunction(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace f4m_14052c190
 
-// @f4 0x14052c570
-// Script::CombineLoadedObjectsFunction   tesscriptfunctions_console.cpp:20934
-namespace f4m_14052c580 {
-// Always true (a trivial override).
-bool Script_CombineLoadedObjectsFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052c580
-
-// @f4 0x14052c580
-// Script::ShowCombinedObjectsFunction   tesscriptfunctions_console.cpp:21127
-namespace f4m_14052c590 {
-// Always true (a trivial override).
-bool Script_ShowCombinedObjectsFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052c590
-
-// @f4 0x14052c590
-// Script::ShowMeshLODFunction   tesscriptfunctions_console.cpp:21160
-namespace f4m_14052c5a0 {
-// Always true (a trivial override).
-bool Script_ShowMeshLODFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052c5a0
-
-// @f4 0x14052c5a0
-// Script::ForceKillSound   tesscriptfunctions_console.cpp:21256
-namespace f4m_14052c5b0 {
-// Script::ForceKillSound — stop one sound or all sounds after parsing script parameters. // src: PDB 1.10.155
-bool Script_ParseParameters(void* apParameters, void* apCompiledParams, void* auiOffset, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* auSoundID);
-void* BSAudioManager_QInstance();
-void BSAudioManager_KillAll(void* apInstance, bool abImmediate, unsigned int auiWaitMs);
-void BSAudioManager_NonForwardingRelease(void* apInstance, unsigned int auiSoundID, bool abForce);
-
-bool ForceKillSound(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
-{
-    unsigned int soundID[4];
-    soundID[0] = 0;
-
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, soundID))
-        return false;
-
-    if (soundID[0] == 0)
-    {
-        void* manager = BSAudioManager_QInstance();
-        BSAudioManager_KillAll(manager, false, 1000u);
-        return true;
-    }
-    void* manager = BSAudioManager_QInstance();
-    BSAudioManager_NonForwardingRelease(manager, soundID[0], true);
-    return true;
-}
-}   // namespace f4m_14052c5b0
-
 // @f4 0x14052c7c0
 // Script::FireAssertFunction   tesscriptfunctions_console.cpp:21325
 namespace f4m_14052c7d0 {
@@ -16955,26 +14681,6 @@ bool Script_ForcePersistentFunction(const ScriptParameter* parameters, const uin
 }
 }   // namespace f4m_14052c8a0
 
-// @f4 0x14052c940
-// Script::ChangeStanceFunction   tesscriptfunctions_console.cpp:21437
-namespace f4m_14052c950 {
-// Always false (a trivial override).
-bool Script_ChangeStanceFunction()
-{
-    return false;
-}
-}   // namespace f4m_14052c950
-
-// @f4 0x14052c950
-// Script::AuditionSoundDescriptor   tesscriptfunctions_console.cpp:15768
-namespace f4m_14052c960 {
-// Always true (a trivial override).
-bool Script_AuditionSoundDescriptor()
-{
-    return true;
-}
-}   // namespace f4m_14052c960
-
 // @f4 0x14052c960
 // Script::PushSoundCategorySnapshot   tesscriptfunctions_console.cpp:21488
 namespace f4m_14052c970 {
@@ -17070,26 +14776,6 @@ bool Cmd_RemoveSoundCategorySnapshot_Execute(const SCRIPT_PARAMETER* parameters,
     return false;
 }
 }   // namespace f4m_14052ca10
-
-// @f4 0x14052ca90
-// Script::BuildAnimationDataFunction   tesscriptfunctions_console.cpp:21556
-namespace f4m_14052caa0 {
-// Always false (a trivial override).
-bool Script_BuildAnimationDataFunction()
-{
-    return false;
-}
-}   // namespace f4m_14052caa0
-
-// @f4 0x14052caa0
-// Script::CaptureNextFrameGPU   tesscriptfunctions_console.cpp:21811
-namespace f4m_14052cab0 {
-// Always true (a trivial override).
-bool Script_CaptureNextFrameGPU()
-{
-    return true;
-}
-}   // namespace f4m_14052cab0
 
 // @f4 0x14052cab0
 // Script::TogglePreCulling   tesscriptfunctions_console.cpp:9215
@@ -17365,26 +15051,6 @@ bool Cmd_SetForceSpeechChallengeAlwaysFail_Execute(const SCRIPT_PARAMETER* param
 }
 }   // namespace f4m_14052cf10
 
-// @f4 0x14052cfc0
-// Script::RunMaterialsAnalysis   tesscriptfunctions_console.cpp:21930
-namespace f4m_14052cfd0 {
-// Always true (a trivial override).
-bool Script_RunMaterialsAnalysis()
-{
-    return true;
-}
-}   // namespace f4m_14052cfd0
-
-// @f4 0x14052cfd0
-// Script::CaptureMessages   tesscriptfunctions_console.cpp:21949
-namespace f4m_14052cfe0 {
-// Always true (a trivial override).
-bool Script_CaptureMessages()
-{
-    return true;
-}
-}   // namespace f4m_14052cfe0
-
 // @f4 0x14052cfe0
 // Script::ToggleDynamicObjectQueryManagerFunction   tesscriptfunctions_console.cpp:24994
 namespace f4m_14052cff0 {
@@ -17416,111 +15082,6 @@ bool Script_ToggleDynamicObjectQueryManagerFunction(const SCRIPT_PARAMETER* para
     return true;
 }
 }   // namespace f4m_14052cff0
-
-// @f4 0x14052d030
-// Script::ScrapAllFunction   tesscriptfunctions_console.cpp:24804
-namespace f4m_14052d040 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-void Workshop_ScrapAll(uint32_t* scrapped, uint32_t* stored);  // scraps every eligible reference in the loaded area
-
-// src: STRING "ScrapAll" (help "Scraps all eligible references in the loaded area."), opcode 0x2fa; this is the command's execute function.
-// Scraps everything eligible nearby and reports how many references were scrapped and stored.
-bool Script_ScrapAllFunction(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                   TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                   uint32_t& offset)
-{
-    uint32_t scrapped = 0;
-    uint32_t stored = 0;
-    Workshop_ScrapAll(&scrapped, &stored);
-    DAT_1458e0ae0->ConsoleLog_PrintLine("References Scrapped: %u Stored: %u.", scrapped, stored);
-    return true;
-}
-}   // namespace f4m_14052d040
-
-// @f4 0x14052d080
-// Script::GetBudgetCountsFunction   tesscriptfunctions_console.cpp:24776
-namespace f4m_14052d090 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-void Workshop_GetLoadedCounts(uint32_t* draws, uint32_t* triangles);  // counts draws and triangles in the loaded area
-
-// src: STRING "GetBudgetCounts" (help "Gets the counts of draws and triangles in the loaded area for Workshop budget definition."), opcode 0x2fb; this is the command's execute function.
-// Reports the draw and triangle counts used to define workshop budgets.
-bool Script_GetBudgetCountsFunction(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                   TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                   uint32_t& offset)
-{
-    uint32_t draws = 0;
-    uint32_t triangles = 0;
-    Workshop_GetLoadedCounts(&draws, &triangles);
-    DAT_1458e0ae0->ConsoleLog_PrintLine("Draws: %u Triangles: %u", draws, triangles);
-    return true;
-}
-}   // namespace f4m_14052d090
-
-// @f4 0x14052d0d0
-// Script::CalculateWorkshopBudgetFunction   tesscriptfunctions_console.cpp:24832
-namespace f4m_14052d0e0 {
-uint64_t Workshop_GetLoadedCounts(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t Workshop_ScrapAll(uint64_t, uint64_t);
-uint64_t TaskQueueInterface_QueueGetWorkshopBudgetCounts(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-extern uint64_t TaskQueueInterface_pInstance;
-
-uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    uint32_t outputValue1;
-    uint32_t outputValue2;
-    uint32_t outputValue3;
-    uint32_t outputValue4;
-    outputValue4 = 0;
-    outputValue3 = 0;
-    Workshop_GetLoadedCounts(reinterpret_cast<uintptr_t>(&outputValue4), reinterpret_cast<uintptr_t>(&outputValue3), arg3, arg4);
-    outputValue2 = 0;
-    outputValue1 = 0;
-    Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value7 = outputValue1;
-    const uint32_t value8 = outputValue2;
-    const uint32_t value9 = outputValue3;
-    const uint32_t value10 = outputValue4;
-    const uint64_t value11 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueGetWorkshopBudgetCounts(value11, value10, value9, value8, value7);
-    return 1;
-}
-}   // namespace f4m_14052d0e0
-
-// @f4 0x14052d140
-// Script::ToggleLookAtDebugFunction   tesscriptfunctions_console.cpp:25032
-namespace f4m_14052d150 {
-// Always true (a trivial override).
-bool Script_ToggleLookAtDebugFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052d150
 
 // @f4 0x14052d150
 // Script::ToggleMTAFunction   tesscriptfunctions_console.cpp:25148
@@ -17913,16 +15474,6 @@ bool Script_ExportInstanceNamingRulesFunction()
 }
 }   // namespace f4m_14052d590
 
-// @f4 0x14052d5a0
-// Script::GetOrbisModInfoFunction   tesscriptfunctions_console.cpp:25338
-namespace f4m_14052d5b0 {
-// Always true (a trivial override).
-bool Script_GetOrbisModInfoFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052d5b0
-
 // @f4 0x14052d5b0
 // Script::SetConsoleOutputFileFunction   tesscriptfunctions_console.cpp:12396
 namespace f4m_14052d5c0 {
@@ -17963,26 +15514,6 @@ bool Script_SetConsoleOutputFileFunction(const ScriptParameters* parameters, con
     return true;
 }
 }   // namespace f4m_14052d5c0
-
-// @f4 0x14052d690
-// Script::ForceFileCacheFunction   tesscriptfunctions_console.cpp:12458
-namespace f4m_14052d6a0 {
-// Always true (a trivial override).
-bool Script_ForceFileCacheFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052d6a0
-
-// @f4 0x14052d6a0
-// Script::DumpNiUpdatesFunction   tesscriptfunctions_console.cpp:12472
-namespace f4m_14052d6b0 {
-// Always true (a trivial override).
-bool Script_DumpNiUpdatesFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052d6b0
 
 // @f4 0x14052d6b0
 // Script::PrecomputedLOSGenerationFunction   tesscriptfunctions_console.cpp:13916
@@ -18528,26 +16059,6 @@ bool Script_IsolateRenderingFunction(void*, void*, SceneReference* reference)
 }
 }   // namespace f4m_14052e0f0
 
-// @f4 0x14052e140
-// Script::ToggleWaterCurrentGeometryFunction   tesscriptfunctions_console.cpp:17539
-namespace f4m_14052e150 {
-// Always true (a trivial override).
-bool Script_ToggleWaterCurrentGeometryFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052e150
-
-// @f4 0x14052e150
-// Script::ExportInventoryItemInfoFunction   tesscriptfunctions_console.cpp:17376
-namespace f4m_14052e160 {
-// Always true (a trivial override).
-bool Script_ExportInventoryItemInfoFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052e160
-
 // @f4 0x14052e250
 // Script::StopPapyrusScriptProfile   tesscriptfunctions_console.cpp:17061
 namespace f4m_14052e260 {
@@ -19058,36 +16569,6 @@ bool Script_ReloadPapyrusScript(void* manager, const char* name, void* listener,
 }
 }   // namespace f4m_14052e990
 
-// @f4 0x14052eb50
-// Script::ToggleCollisionMesh   tesscriptfunctions_console.cpp:17454
-namespace f4m_14052eb60 {
-// Always true (a trivial override).
-bool Script_ToggleCollisionMesh()
-{
-    return true;
-}
-}   // namespace f4m_14052eb60
-
-// @f4 0x14052eb60
-// Script::ToggleHavokStepOverlay   tesscriptfunctions_console.cpp:17469
-namespace f4m_14052eb70 {
-// Always true (a trivial override).
-bool Script_ToggleHavokStepOverlay()
-{
-    return true;
-}
-}   // namespace f4m_14052eb70
-
-// @f4 0x14052eb70
-// Script::ClearAchievement   tesscriptfunctions_console.cpp:14965
-namespace f4m_14052eb80 {
-// Always true (a trivial override).
-bool Script_ClearAchievement()
-{
-    return true;
-}
-}   // namespace f4m_14052eb80
-
 // @f4 0x14052eb80
 // Script::ForceGameReset   tesscriptfunctions_console.cpp:17719
 namespace f4m_14052eb90 {
@@ -19109,20 +16590,6 @@ bool Script_ForceGameReset()
     return true;
 }
 }   // namespace f4m_14052eb90
-
-// @f4 0x14052eba0
-// Script::ForceCloseFiles   tesscriptfunctions_console.cpp:17743
-namespace f4m_14052ebb0 {
-extern void* DAT_1458cf080;
-
-void TESDataHandler_CloseAllTES(void*, bool);
-
-bool Script_ForceCloseFiles()
-{
-    TESDataHandler_CloseAllTES(DAT_1458cf080, true);
-    return true;
-}
-}   // namespace f4m_14052ebb0
 
 // @f4 0x14052ebc0
 // Script::HotLoadPlugin   tesscriptfunctions_console.cpp:17769
@@ -19278,46 +16745,6 @@ bool Script::GenerateBendableSpline(SCRIPT_PARAMETER const* apParameters, char c
     return true;
 }
 }   // namespace f4m_14052ec50
-
-// @f4 0x14052f050
-// Script::PushCameraFunction   tesscriptfunctions_console.cpp:17904
-namespace f4m_14052f060 {
-// Always true (a trivial override).
-bool Script_PushCameraFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f060
-
-// @f4 0x14052f060
-// Script::MoveToEditorCameraFunction   tesscriptfunctions_console.cpp:17949
-namespace f4m_14052f070 {
-// Always true (a trivial override).
-bool Script_MoveToEditorCameraFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f070
-
-// @f4 0x14052f070
-// Script::MoveToEditorSelectionFunction   tesscriptfunctions_console.cpp:17973
-namespace f4m_14052f080 {
-// Always true (a trivial override).
-bool Script_MoveToEditorSelectionFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f080
-
-// @f4 0x14052f080
-// Script::DumpConditionFunctions   tesscriptfunctions_console.cpp:18120
-namespace f4m_14052f090 {
-// Always true (a trivial override).
-bool Script_DumpConditionFunctions()
-{
-    return true;
-}
-}   // namespace f4m_14052f090
 
 // @f4 0x14052f580
 // Script::ForceDetectFunction   tesscriptfunctions_console.cpp:18291
@@ -19508,46 +16935,6 @@ bool Cmd_RefreshGlobalTexture_Execute(const SCRIPT_PARAMETER* parameters, const 
 }
 }   // namespace f4m_14052f710
 
-// @f4 0x14052f830
-// Script::ToggleRainOcclusion   tesscriptfunctions_console.cpp:21995
-namespace f4m_14052f840 {
-// Always true (a trivial override).
-bool Script_ToggleRainOcclusion()
-{
-    return true;
-}
-}   // namespace f4m_14052f840
-
-// @f4 0x14052f840
-// Script::SetGpuMemoryPriority   tesscriptfunctions_console.cpp:22022
-namespace f4m_14052f850 {
-// Always true (a trivial override).
-bool Script_SetGpuMemoryPriority()
-{
-    return true;
-}
-}   // namespace f4m_14052f850
-
-// @f4 0x14052f850
-// Script::ToggleRainSplashes   tesscriptfunctions_console.cpp:22054
-namespace f4m_14052f860 {
-// Always true (a trivial override).
-bool Script_ToggleRainSplashes()
-{
-    return true;
-}
-}   // namespace f4m_14052f860
-
-// @f4 0x14052f860
-// Script::CaptureMessage   tesscriptfunctions_console.cpp:22079
-namespace f4m_14052f870 {
-// Always true (a trivial override).
-bool Script_CaptureMessage()
-{
-    return true;
-}
-}   // namespace f4m_14052f870
-
 // @f4 0x14052f870
 // Script::ToggleTrijuice   tesscriptfunctions_console.cpp:22125
 namespace f4m_14052f880 {
@@ -19577,249 +16964,6 @@ bool Script_ToggleTrijuice(const SCRIPT_PARAMETER* parameters, const char* compi
     return true;
 }
 }   // namespace f4m_14052f880
-
-// @f4 0x14052f8c0
-// Script::SetPresentThreshold   tesscriptfunctions_console.cpp:22221
-namespace f4m_14052f8d0 {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
-
-extern uint32_t DAT_146542028;  // percentage of scanlines covered before the swap threshold is hit
-
-// Reads a command's compiled arguments into the variables passed after scriptLocals.
-bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
-                   TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
-                   ...);
-
-// src: STRING "SetPresentThreshold" (short name "spt", help "Set percentage (0 - 100) of scanlines covered before swap threshold is hit: default 0 (always swap)"), opcode 0x2da; this is the command's execute function, named the way
-// the modding community names command handlers (Cmd_<command>_Execute).
-// Sets the present threshold percentage and reports it on the console.
-bool Cmd_SetPresentThreshold_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams,
-                                     TESObjectREFR* refObject, TESObjectREFR* container, Script* script,
-                                     ScriptLocals* scriptLocals, float& result, uint32_t& offset)
-{
-    uint32_t percent = 0;
-    if (Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &percent)) {
-        DAT_146542028 = percent;
-        DAT_1458e0ae0->ConsoleLog_PrintLine("Present threshold set to %u%%.", percent);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14052f8d0
-
-// @f4 0x14052f940
-// Script::SetPresentInterval   tesscriptfunctions_console.cpp:22253
-namespace f4m_14052f950 {
-// Always false (a trivial override).
-bool Script_SetPresentInterval()
-{
-    return false;
-}
-}   // namespace f4m_14052f950
-
-// @f4 0x14052f950
-// Script::BNetLoginFunction   tesscriptfunctions_console.cpp:22377
-namespace f4m_14052f960 {
-// Script_BNetLoginFunction: clears the 32-bit result given as the seventh argument and reports success.  src: reasoned name (placeholder kept)
-bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void* f, uint32_t* result)
-{
-    *result = 0;
-    return true;
-}
-}   // namespace f4m_14052f960
-
-// @f4 0x14052f970
-// Script::BNetLoginSSOFunction   tesscriptfunctions_console.cpp:22446
-namespace f4m_14052f980 {
-// Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* result)
-{
-    *result = 0.0f;
-    return true;
-}
-}   // namespace f4m_14052f980
-
-// @f4 0x14052f990
-// Script::BNetLogoutFunction   tesscriptfunctions_console.cpp:22530
-namespace f4m_14052f9a0 {
-// Always true (a trivial override).
-bool Script_BNetLogoutFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f9a0
-
-// @f4 0x14052f9a0
-// Script::IsLoggedInFunction   tesscriptfunctions_console.cpp:22571
-namespace f4m_14052f9b0 {
-// Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* result)
-{
-    *result = 0.0f;
-    return true;
-}
-}   // namespace f4m_14052f9b0
-
-// @f4 0x14052f9c0
-// Script::BNetCreateAccountFunction   tesscriptfunctions_console.cpp:22619
-namespace f4m_14052f9d0 {
-// Always true (a trivial override).
-bool Script_BNetCreateAccountFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f9d0
-
-// @f4 0x14052f9d0
-// Script::BNetLinkAccountFunction   tesscriptfunctions_console.cpp:22702
-namespace f4m_14052f9e0 {
-// Always true (a trivial override).
-bool Script_BNetLinkAccountFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f9e0
-
-// @f4 0x14052f9e0
-// Script::BNetUnlinkAccountFunction   tesscriptfunctions_console.cpp:22773
-namespace f4m_14052f9f0 {
-// Always true (a trivial override).
-bool Script_BNetUnlinkAccountFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052f9f0
-
-// @f4 0x14052f9f0
-// Script::RequestOTPFunction   tesscriptfunctions_console.cpp:22847
-namespace f4m_14052fa00 {
-// Always true (a trivial override).
-bool Script_RequestOTPFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa00
-
-// @f4 0x14052fa00
-// Script::VerifyOTPFunction   tesscriptfunctions_console.cpp:22896
-namespace f4m_14052fa10 {
-// Always true (a trivial override).
-bool Script_VerifyOTPFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa10
-
-// @f4 0x14052fa10
-// Script::GetLegalDocsFunction   tesscriptfunctions_console.cpp:22952
-namespace f4m_14052fa20 {
-// Always true (a trivial override).
-bool Script_GetLegalDocsFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa20
-
-// @f4 0x14052fa20
-// Script::AcceptLegalDocFunction   tesscriptfunctions_console.cpp:23032
-namespace f4m_14052fa30 {
-// Always true (a trivial override).
-bool Script_AcceptLegalDocFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa30
-
-// @f4 0x14052fa30
-// Script::SubscribeUGCFunction   tesscriptfunctions_console.cpp:23095
-namespace f4m_14052fa40 {
-// Always true (a trivial override).
-bool Script_SubscribeUGCFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa40
-
-// @f4 0x14052fa40
-// Script::UnsubscribeUGCFunction   tesscriptfunctions_console.cpp:23149
-namespace f4m_14052fa50 {
-// Always true (a trivial override).
-bool Script_UnsubscribeUGCFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa50
-
-// @f4 0x14052fa50
-// Script::GetSubscribedListFunction   tesscriptfunctions_console.cpp:23203
-namespace f4m_14052fa60 {
-// Always true (a trivial override).
-bool Script_GetSubscribedListFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa60
-
-// @f4 0x14052fa60
-// Script::FollowUGCFunction   tesscriptfunctions_console.cpp:23261
-namespace f4m_14052fa70 {
-// Always true (a trivial override).
-bool Script_FollowUGCFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa70
-
-// @f4 0x14052fa70
-// Script::UnfollowUGCFunction   tesscriptfunctions_console.cpp:23315
-namespace f4m_14052fa80 {
-// Always true (a trivial override).
-bool Script_UnfollowUGCFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa80
-
-// @f4 0x14052fa80
-// Script::GetFollowedListFunction   tesscriptfunctions_console.cpp:23369
-namespace f4m_14052fa90 {
-// Always true (a trivial override).
-bool Script_GetFollowedListFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fa90
-
-// @f4 0x14052fa90
-// Script::GetUGCDetailsFunction   tesscriptfunctions_console.cpp:23427
-namespace f4m_14052faa0 {
-// Always true (a trivial override).
-bool Script_GetUGCDetailsFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052faa0
-
-// @f4 0x14052faa0
-// Script::DownloadUGCFunction   tesscriptfunctions_console.cpp:23489
-namespace f4m_14052fab0 {
-// Always true (a trivial override).
-bool Script_DownloadUGCFunction()
-{
-    return true;
-}
-}   // namespace f4m_14052fab0
 
 // @f4 0x140530b60
 // Script::UpdateFlexSettings   tesscriptfunctions_console.cpp:24302
@@ -20203,16 +17347,6 @@ bool Script_UpdateFlexSettings(void* params, void* scriptData, void* subject, vo
 }
 }   // namespace f4m_140530b70
 
-// @f4 0x140532560
-// Script::ExportWorkshopPowerGrid   tesscriptfunctions_console.cpp:24685
-namespace f4m_140532570 {
-// Always false (a trivial override).
-bool Script_ExportWorkshopPowerGrid()
-{
-    return false;
-}
-}   // namespace f4m_140532570
-
 // @f4 0x140532570
 // Script::EnterWorkshopMode   tesscriptfunctions_console.cpp:24734
 namespace f4m_140532580 {
@@ -20304,25 +17438,6 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* parameters, const cha
 }
 }   // namespace f4m_140532660
 
-// @f4 0x1405326b0
-// Script::ProcessValidDismemberments   tesscriptfunctions_console.cpp:24852
-namespace f4m_1405326c0 {
-extern void BSDismember_CalculateValidDismembermentLocations(void *actor, bool enabled);
-// src: reasoned — enables a state on an optional actor and acknowledges the
-// request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference) {
-  (void)context;
-  (void)argument;
-  if (reference) {
-    void *actor =
-        *(static_cast<const uint8_t *>(reference) + 0x1A) == 65 ? reference : 0;
-    if (actor)
-      BSDismember_CalculateValidDismembermentLocations(reference, true);
-  }
-  return true;
-}
-}   // namespace f4m_1405326c0
-
 // @f4 0x1405327a0
 // Script::SetAmbientParticlesEnabled   tesscriptfunctions_console.cpp:22191
 namespace f4m_1405327b0 {
@@ -20362,77 +17477,6 @@ bool Cmd_SetAmbientParticlesEnabled_Execute(const SCRIPT_PARAMETER* parameters, 
     return true;
 }
 }   // namespace f4m_1405327b0
-
-// @f4 0x140532830
-// Script::SetESRAMSetup   tesscriptfunctions_console.cpp:25061
-namespace f4m_140532840 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142ca1e70[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_SetESRAMSetup()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142ca1e70);
-    return true;
-}
-}   // namespace f4m_140532840
-
-// @f4 0x140532860
-// Script::ToggleESRAM   tesscriptfunctions_console.cpp:25108
-namespace f4m_140532870 {
-extern void* DAT_1458e0ae0;
-extern const char DAT_142ca1e70[];
-void ConsoleLog_PrintLine(void*, const char*);
-
-bool Script_ToggleESRAM()
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142ca1e70);
-    return true;
-}
-}   // namespace f4m_140532870
-
-// @f4 0x140532890
-// Script::CallStackTraceDepth   tesscriptfunctions_console.cpp:22316
-namespace f4m_1405328a0 {
-// Script_CallStackTraceDepth: console command: parses one optional numeric parameter; with no value it
-// prints the current stack trace depth, otherwise it sets the depth.
-
-struct ConsoleLog;
-
-extern ConsoleLog* DAT_1458e0ae0;
-extern unsigned int BSCoreUtils_StackTrace_uiFramesS;
-
-bool Script_ParseParameters(void* a_paramInfo, void* a_scriptData, void* a_offset, void* a_thisObj, void* a_containingObj,
-                   void* a_script, void* a_locals, unsigned int* a_value);
-void ConsoleLog_PrintLine(ConsoleLog* a_log, const char* a_format, ...);
-void BSCoreUtils_StackTrace_SetCaptureDepth(unsigned int a_depth);
-
-bool Script_CallStackTraceDepth(void* a_paramInfo, void* a_scriptData, void* a_thisObj, void* a_containingObj, void* a_script,
-                   void* a_locals, double* a_result, void* a_offset)
-{
-    unsigned int depth = 0;
-    if (!Script_ParseParameters(a_paramInfo, a_scriptData, a_offset, a_thisObj, a_containingObj, a_script, a_locals,
-                       &depth)) {
-        return false;
-    }
-    if (depth == 0) {
-        ConsoleLog_PrintLine(DAT_1458e0ae0, "Stack trace depth: %u", BSCoreUtils_StackTrace_uiFramesS);
-    } else {
-        BSCoreUtils_StackTrace_SetCaptureDepth(depth);
-    }
-    return true;
-}
-}   // namespace f4m_1405328a0
-
-// @f4 0x140532920
-// Script::MatlockCapture   tesscriptfunctions_console.cpp:22351
-namespace f4m_140532930 {
-// Always true (a trivial override).
-bool Script_MatlockCapture()
-{
-    return true;
-}
-}   // namespace f4m_140532930
 
 // @f4 0x1405346b0
 // `anonymous namespace'::ShowQuestsFunctor   tesscriptfunctions_console.cpp:2148
@@ -20779,40 +17823,6 @@ void ConsoleShaderError_f(void* apArg1)
     ConsoleLog_PrintLine(DAT_1458e0ae0, apArg1);
 }
 }   // namespace f4m_140535000
-
-// @f4 0x140535650
-// `anonymous namespace'::StartQuestsFunctor   tesscriptfunctions_console.cpp:12014
-namespace f4m_140535660 {
-uint64_t BGSStoryTeller_BeginStartUpQuest(uint64_t, uint64_t);
-
-extern uint64_t DAT_1458d0778;
-
-uint32_t StartQuestsFunctor_f(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xf4);
-    if ((value1 & 1) != 0) {
-        return 1;
-    }
-    const uint64_t value2 = DAT_1458d0778;
-    BGSStoryTeller_BeginStartUpQuest(value2, arg1);
-    return 1;
-}
-}   // namespace f4m_140535660
-
-// @f4 0x1405357e0
-// `anonymous namespace'::TopicClearSayOncesFunctor   tesscriptfunctions_console.cpp:12287
-namespace f4m_1405357f0 {
-void TESTopicInfo_ResetSaidOnceFlags(void*);
-
-int TopicClearSayOncesFunctor_f(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        TESTopicInfo_ResetSaidOnceFlags(apArg1);
-    }
-    return 1;
-}
-}   // namespace f4m_1405357f0
 
 // @f4 0x140535800
 // `anonymous namespace'::ClearSayOnceFlagFunctor   tesscriptfunctions_console.cpp:12294
@@ -21187,16 +18197,6 @@ void RunBatch(char const* apFileName)
     queue->AddMessage<ConsoleData>(InterfaceStrings_QConsole(), UI_MESSAGE_TYPE_ZERO, message);
 }
 }   // namespace f4m_140535b60
-
-// @f4 0x140536440
-// `anonymous namespace'::ConvertFloat   tesscriptfunctions_console.cpp:19479
-namespace f4m_140536450 {
-// Reasoned: parses a float.
-float ConvertFloat_f(const char* text)
-{
-    return (float)atof(text);
-}
-}   // namespace f4m_140536450
 
 // @f4 0x140536730
 // printNVHBAOSettingsToLog   tesscriptfunctions_console.cpp:23618
@@ -23173,89 +20173,6 @@ void* FixedStrings_QSpecialIdle_AreaEffect()
 }
 }   // namespace f4m_14054fff0
 
-// @f4 0x140550320
-// ShadowSceneNode::QWireframe   shadowscenenode.h:413
-namespace f4m_140550330 {
-struct Record_140550330
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    unsigned __int64 unk150;
-    unsigned __int64 unk158;
-    unsigned __int64 unk160;
-    unsigned __int64 unk168;
-    unsigned __int64 unk170;
-    unsigned __int64 unk178;
-    unsigned __int64 unk180;
-    unsigned __int64 unk188;
-    unsigned __int64 unk190;
-    unsigned __int64 unk198;
-    unsigned __int64 unk1a0;
-    unsigned __int64 unk1a8;
-    unsigned __int64 unk1b0;
-    unsigned __int64 unk1b8;
-    unsigned __int64 unk1c0;
-    unsigned __int64 unk1c8;
-    unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
-    unsigned __int64 unk1e0;
-    unsigned __int64 unk1e8;
-    unsigned __int64 unk1f0;
-    unsigned __int64 unk1f8;
-    unsigned __int64 unk200;
-    unsigned __int64 unk208;
-    unsigned __int64 unk210;
-    unsigned __int64 unk218;
-    unsigned int unk220;
-    unsigned short unk224;
-    unsigned char value;
-};
-unsigned char ShadowSceneNode_QWireframe(const Record_140550330* record)
-{
-    return record->value;
-}
-}   // namespace f4m_140550330
-
 // @f4 0x140550980
 // BSPortalGraph::RemoveAllOccluders   bsportalgraph.h:224
 namespace f4m_140550990 {
@@ -23292,25 +20209,6 @@ void BSPortalGraph_RemoveAllOccluders(Object* object)
 }
 }   // namespace f4m_140550990
 
-// @f4 0x140550a70
-// BSInputEnableLayer::Reset   bsinputenablemanager.h:357
-namespace f4m_140550a80 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-};
-
-extern unsigned __int64 DAT_1458d0780;
-void BSInputEnableManager_ResetLayer(unsigned __int64, unsigned int);
-
-void BSInputEnableLayer_Reset(Object* apThis)
-{
-	BSInputEnableManager_ResetLayer(DAT_1458d0780, apThis->u0);
-}
-}   // namespace f4m_140550a80
-
 // @f4 0x140551640
 // ShadowSceneNode::SetWetnessLevel   shadowscenenode.h:546
 namespace f4m_140551650 {
@@ -23327,17 +20225,6 @@ void ShadowSceneNode_SetWetnessLevel(uint64_t arg1, float arg2)
     return;
 }
 }   // namespace f4m_140551650
-
-// @f4 0x140551670
-// ShadowSceneNode::SetWireframe   shadowscenenode.h:414
-namespace f4m_140551680 {
-struct Obj {
-    char m_pad[0x226];
-    unsigned char m_value;
-};
-
-void ShadowSceneNode_SetWireframe(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140551680
 
 // @f4 0x140551770
 // ShadowSceneNode::ToggleWireframe   shadowscenenode.h:422

@@ -20,7 +20,9 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 #include "bscore/bscrc32.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
@@ -32,6 +34,7 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
+#include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -566,6 +569,10 @@ template void BSTArray<BSTArray<BGSCharacterTint::Template::Entry const *, BSTAr
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BGSCharacterTint::Template::Group const *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *, 8>::Swap(BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> **, BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> **);
+template void BSTArrayInternal::SwapItems<BGSColorForm *, 8>::Swap(BGSColorForm **, BGSColorForm **);
+template void BSTArrayInternal::SwapItems<BGSHeadPart *, 8>::Swap(BGSHeadPart **, BGSHeadPart **);
+template void BSTArrayInternal::SwapItems<BGSCharacterTint::Template::Group const *, 8>::Swap(BGSCharacterTint::Template::Group const **, BGSCharacterTint::Template::Group const **);
 template bool BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryAcquireWriteOrResetCtrl(BSSafeSleep &);
 template bool BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryAcquireWriteOrResetCtrl();
 template BSTArrayIterator<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *> BSTArray<BSTArray<BGSCharacterTint::Template::Entry const *, BSTArrayHeapAllocator> *, BSTArrayHeapAllocator>::begin();

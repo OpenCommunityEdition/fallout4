@@ -812,27 +812,6 @@ bool BookMenu::OnButtonEventRelease(const BSFixedString& arEventName)
 }
 }   // namespace f4m_141258330
 
-// @f4 0x141258a10
-// BookMenu::SetBookVisibility   bookmenu.cpp:847
-namespace f4m_141258a20 {
-extern char* DAT_145adb180;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BookMenu_SetBookVisibility(uint8_t arg0)
-{
-    char* value1 = DAT_145adb180;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x118));
-        if (value2 != 0) {
-            char* value3 = *reinterpret_cast<char**>(value2);
-            bool value4 = arg0 == 0;
-            (*reinterpret_cast<void (***)(char*, bool)>(value2))[45](value2, value4);
-        }
-        return;
-    }
-}
-}   // namespace f4m_141258a20
-
 // @f4 0x141259110
 // BookMenu::GetIMGTagFilename   bookmenu.cpp:674
 namespace f4m_141259120 {
@@ -983,26 +962,6 @@ void BookMenu_ModifyInitialAnimationStateImpl(char* p0)
     (*reinterpret_cast<void (***)(char*, char*)>(p0))[1](p0, strOpen_f);
 }
 }   // namespace f4m_1412597b0
-
-// @f4 0x1412597c0
-// BookMenu::BackgroundTaskFinishedLoading   bookmenu.cpp:839
-namespace f4m_1412597d0 {
-// Reasoned: hands the object at 0x38 to IAnimationGraphManagerHolder_SetAnimationGraphTargets (with the flag set) when there is one.
-struct FUN_1412597d0_Owner
-{
-    void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, bool flag);
-    void BookMenu_BackgroundTaskFinishedLoading();
-
-    uint8_t unk00[0x38];
-    void*   object; // 0x38
-};
-
-void FUN_1412597d0_Owner::BookMenu_BackgroundTaskFinishedLoading()
-{
-    if (object)
-        IAnimationGraphManagerHolder_SetAnimationGraphTargets(object, true);
-}
-}   // namespace f4m_1412597d0
 
 // @f4 0x141259870
 // <lambda_bfef8d31bcc128d3a1bdc7f95d735f3f>::operator()   bsqueuedresourcecollection.h:216

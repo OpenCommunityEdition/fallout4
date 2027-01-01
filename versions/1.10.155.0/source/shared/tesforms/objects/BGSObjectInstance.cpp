@@ -5,6 +5,8 @@
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+BGSObjectInstance::BGSObjectInstance(const BGSObjectInstance &arCopy) : pObject(arCopy.pObject), spInstanceData(arCopy.spInstanceData) {}
+
 BGSObjectInstance &BGSObjectInstance::operator=(const BGSObjectInstance &arCopy) {
     pObject = arCopy.pObject;
     spInstanceData = arCopy.spInstanceData;

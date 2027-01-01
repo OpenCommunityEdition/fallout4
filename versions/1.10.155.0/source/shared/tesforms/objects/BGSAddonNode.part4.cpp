@@ -202,44 +202,6 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 aui
 }
 }   // namespace f4m_1402e1760
 
-// @f4 0x1402e1980
-// BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra   bgsaddonnode.cpp:442
-namespace f4m_1402e1990 {
-// The object constructed here.  src: reasoned name
-struct Object {
-    void*    vtable;    // +0x00
-    uint8_t  pad008[0x10];
-    uint32_t field18;   // +0x18
-    uint8_t  field1c;   // +0x1c
-    uint8_t  field1d;   // +0x1d
-    uint16_t pad1e;
-};
-
-// The base-class constructor and the derived initialiser.  src: reasoned name
-extern "C" void NiExtraData_ctor(Object* self, void* arg);
-extern "C" void InitAddonLoopingSound(Object* self, void* a2, void* a3);
-
-// The derived vtable and the base-class argument.  src: reasoned name
-extern "C" char DAT_142c6e6d8[];
-extern "C" void* BGSAddonNodeSoundHandleExtra_pTag;
-
-// Constructs the object and initialises it from the two arguments.
-// src: reasoned name
-Object* BGSAddonNodeSoundHandleExtra_ctor(Object* self, void* a2, void* a3)
-{
-    NiExtraData_ctor(self, BGSAddonNodeSoundHandleExtra_pTag);
-
-    void*& vt = self->vtable;
-    vt = DAT_142c6e6d8;
-    self->field18 = 0xffffffff;
-    self->field1c = 0;
-    self->field1d = 0;
-
-    InitAddonLoopingSound(self, a2, a3);
-    return self;
-}
-}   // namespace f4m_1402e1990
-
 // @f4 0x1402e1a20
 // BGSAddonNodeSoundHandleExtra::InitSDM   bgsaddonnode.cpp:455
 namespace f4m_1402e1a30 {

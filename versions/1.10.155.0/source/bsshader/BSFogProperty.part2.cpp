@@ -3,39 +3,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x14289a640
-// BSFogProperty::CreateClone   bsfogproperty.cpp:86
-namespace f4m_14289a650 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate_14289a650(size_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-struct Node_14289a650 { char b[0x88]; };
-Node_14289a650* BSFogProperty_ctor(Node_14289a650* self);
-
-struct Owner_14289a650 {
-    Node_14289a650* BSFogProperty_CreateClone(void* arg);
-};
-
-void NiFogProperty_CopyMembers(Owner_14289a650* self, Node_14289a650* node, void* arg);
-
-Node_14289a650* Owner_14289a650::BSFogProperty_CreateClone(void* arg) {
-    Node_14289a650* mem = (Node_14289a650*)Allocate_14289a650(0x88);
-    Node_14289a650* node = mem ? BSFogProperty_ctor(mem) : 0;
-    NiFogProperty_CopyMembers(this, node, arg);
-    return node;
-}
-}   // namespace f4m_14289a650
-
 // @f4 0x14289a6e0
 // BSFogProperty::BSFogProperty   bsfogproperty.cpp:35
 namespace f4m_14289a6f0 {

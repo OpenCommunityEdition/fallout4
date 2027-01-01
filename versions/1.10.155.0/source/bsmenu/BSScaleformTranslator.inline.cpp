@@ -17,10 +17,19 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::BSStringT();
 template DynamicMemoryManagementPol<wchar_t, -1>::DynamicMemoryManagementPol();
 template BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::~BSStringT();
 template DynamicMemoryManagementPol<wchar_t, -1>::~DynamicMemoryManagementPol();
+template struct EmitConversion<BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>, wchar_t const *>;
 template bool BSStreamParser<wchar_t>::BeginParse();
 template void BSStreamParser<wchar_t>::EndParse();
 template struct Emit<const wchar_t * (Scaleform::GFx::Translator::TranslateInfo::*)() const, &Scaleform::GFx::Translator::TranslateInfo::GetKey>;

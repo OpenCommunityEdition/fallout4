@@ -36,6 +36,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::FilterSet>::Ptr(Scaleform::Ptr<Scaleform::Render::FilterSet> &);
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef const &) const;
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::String>(Scaleform::String const &) const;
@@ -65,7 +73,7 @@ template Scaleform::GFx::TimelineDef::Frame & Scaleform::ArrayBase<Scaleform::Ar
 template Scaleform::GFx::TimelineDef::Frame const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement *& Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement *const & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef::operator Scaleform::String const &() const;
+template struct EmitConversion<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef, Scaleform::String const &>;
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement * Scaleform::ListAllocBase<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, Scaleform::AllocatorDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 2>>::Alloc();
 template struct Emit<void (Scaleform::GFx::TimelineSnapshot::SourceTags::*)(Scaleform::GFx::GFxPlaceObjectBase *), &Scaleform::GFx::TimelineSnapshot::SourceTags::Assign>;
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();

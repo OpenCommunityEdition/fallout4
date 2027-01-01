@@ -25,6 +25,8 @@ SettingT<INISettingCollection> rConsoleHistoryTextColor("rConsoleHistoryTextColo
 SettingT<INISettingCollection> iConsoleHistoryCharBufferSize("iConsoleHistoryCharBufferSize:Menu", 16384);
 SettingT<INISettingCollection> iConsoleSelectedRefColor("iConsoleSelectedRefColor:Menu", 0);
 
+ConsoleLogPrinter::~ConsoleLogPrinter() {}
+
 void ConsoleLogPrinter::Forward(const char *apString) const {
     ConsoleLog::QInstance().PrintLine("> %s", apString);
 }

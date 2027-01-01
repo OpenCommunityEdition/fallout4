@@ -10,6 +10,10 @@ BSPSysScaleModifier::BSPSysScaleModifier() {
     spTableCurve = 0;
 }
 
+BSPSysScaleModifier::~BSPSysScaleModifier() {
+    spTableCurve = 0;
+}
+
 void BSPSysScaleModifier::CopyMembers(BSPSysScaleModifier *pkDest, NiCloningProcess &kCloning) {
     NiPSysModifier::CopyMembers(pkDest, kCloning);
     pkDest->spTableCurve = spTableCurve;

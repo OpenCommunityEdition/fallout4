@@ -1,20 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMassPropertiesViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkDisplayBox;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/shape/hkdisplaybox.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
-#endif
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
@@ -34,9 +38,8 @@ template void hkPadSpu<hkDisplayGeometry **>::operator=(hkDisplayGeometry **);
 template void hkPadSpu<hkDisplayBox *>::operator=(hkDisplayBox *);
 template hkDisplayGeometry *& hkFixedArray<hkDisplayGeometry *>::operator[](int);
 template hkDisplayBox & hkFixedArray<hkDisplayBox>::operator[](int);
-template hkPadSpu<hkDisplayGeometry **>::operator hkDisplayGeometry **() const;
-template hkPadSpu<hkDisplayBox *>::operator hkDisplayBox *() const;
+template struct EmitConversion<hkPadSpu<hkDisplayGeometry **>, hkDisplayGeometry **>;
+template struct EmitConversion<hkPadSpu<hkDisplayBox *>, hkDisplayBox *>;
 template hkDisplayGeometry ** hkFixedArray<hkDisplayGeometry *>::begin();
 template hkDisplayGeometry ** hkPadSpu<hkDisplayGeometry **>::val() const;
 template hkDisplayBox * hkPadSpu<hkDisplayBox *>::val() const;
-#endif

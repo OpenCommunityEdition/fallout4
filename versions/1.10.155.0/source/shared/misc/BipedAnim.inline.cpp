@@ -116,14 +116,22 @@ class __declspec(dllexport) NiCloningProcess;
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BGSObjectInstance::operator==<TESForm const>(TESForm const *) const;
 template bool BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator==<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BGSObjectInstance::operator==<TESForm>(TESForm *) const;
 template bool BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!=<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BGSObjectInstance::operator!=<TESObjectARMA>(TESObjectARMA *) const;
-template BGSObjectInstance::operator TESAmmo *() const;
-template BGSObjectInstance::operator TESObjectLIGH *() const;
-template BGSObjectInstance::operator TESObjectWEAP *() const;
+template struct EmitConversion<BGSObjectInstance, TESAmmo *>;
+template struct EmitConversion<BGSObjectInstance, TESObjectLIGH *>;
+template struct EmitConversion<BGSObjectInstance, TESObjectWEAP *>;
 template unsigned int BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::Add<NiAVObject *>(NiAVObject *);
 template void AllocateSufficient<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, unsigned int);
 template BGSKeyword * BSBetaDyncast<BGSKeyword *, TESForm *>(TESForm *);
@@ -179,7 +187,12 @@ template bool NiPointer<BSClothExtraData>::operator!=(BSClothExtraData *) const;
 template bool NiPointer<NiAVObject>::operator!=(NiPointer<NiAVObject> const &) const;
 template bool NiPointer<NiNode>::operator!=(NiNode *) const;
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template hkRefPtr<hclBSWorld>::operator hclBSWorld *() const;
+template struct EmitConversion<NiPointer<BSClothExtraData>, BSClothExtraData *>;
+template struct EmitConversion<NiPointer<BSFaceGenNiNode>, BSFaceGenNiNode *>;
+template struct EmitConversion<NiPointer<ModelReferenceEffect>, ModelReferenceEffect *>;
+template struct EmitConversion<NiPointer<NiLight>, NiLight *>;
+template struct EmitConversion<NiPointer<NiObject>, NiObject *>;
+template struct EmitConversion<hkRefPtr<hclBSWorld>, hclBSWorld *>;
 template TESObjectARMO * BGSObjectInstanceT<TESObjectARMO>::operator->() const;
 template WeaponAnimationGraphManagerHolder * BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template NiObject * NiPointer<NiObject>::operator->() const;

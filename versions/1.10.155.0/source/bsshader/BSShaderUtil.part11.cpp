@@ -46,18 +46,6 @@ void BSShaderUtil_SetMaterialAlpha(Target_14281a880* target, float value, bool f
 }
 }   // namespace f4m_14281a880
 
-// @f4 0x14281a8b0
-// BSShaderUtil::RecursiveSetPropertyWireframe   bsshaderutil.cpp:144
-namespace f4m_14281a8c0 {
-uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(arg1, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(arg2)), 0, 0x40);
-    return callResult1;
-}
-}   // namespace f4m_14281a8c0
-
 // @f4 0x14281a9e0
 // BSShaderUtil::KillSDM   bsshaderutil.cpp:2255
 namespace f4m_14281a9f0 {
@@ -131,27 +119,6 @@ void BSShaderUtil::SetShadowFlags(NiAVObject* apObject)
         apObject->m_uFlags &= 0xfffffeffffffffffull;
 }
 }   // namespace f4m_14281aaa0
-
-// @f4 0x14281aaf0
-// BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders   bsshaderutil.cpp:270
-namespace f4m_14281ab00 {
-// The record whose field at +0x18 is passed on.
-struct Record_14281ab00
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* m_value;  // 18
-};
-
-void BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders(void* a_first, void* a_second, void* a_value);
-
-// Forwarder: hands the first two arguments and the record's field at +0x18 to BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders.
-void BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_2(void* a_first, void* a_second, Record_14281ab00* a_record)
-{
-	BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders(a_first, a_second, a_record->m_value);
-}
-}   // namespace f4m_14281ab00
 
 // @f4 0x14281ab00
 // BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders   bsshaderutil.cpp:212
@@ -653,118 +620,6 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *group, SceneBatch *batch,
   }
 }
 }   // namespace f4m_14281b0f0
-
-// @f4 0x14281b330
-// BSShaderUtil::RenderScene   bsshaderutil.cpp:2210
-namespace f4m_14281b340 {
-extern float DAT_142c48d60;
-extern uint8_t BSGraphics_gState;
-extern void* BSShaderManager_spCamera;
-
-void BSGraphics_State_SetCameraData(void* locator, void* config, void* passThrough, float minValue, float maxValue);
-void BSShaderManager_SetCurrentAccumulator(void* target);
-
-class Target_14281b340 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void* unk140(void* config);
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void* unk178();
-};
-
-void* BSShaderUtil_RenderScene(void* config, Target_14281b340* target, void* passThrough)
-{
-    if (config != 0)
-    {
-        BSGraphics_State_SetCameraData(&BSGraphics_gState, config, passThrough, 0.0f, DAT_142c48d60);
-        BSShaderManager_spCamera = config;
-        BSShaderManager_SetCurrentAccumulator(target);
-        target->unk140(config);
-        target->unk170();
-    }
-    return target->unk178();
-}
-}   // namespace f4m_14281b340
-
-// @f4 0x14281cb60
-// BSShaderUtil::RenderScenePreResolveDepth   bsshaderutil.cpp:2216
-namespace f4m_14281cb70 {
-struct PreviewObject;
-struct PreviewManager;
-struct PreviewWindow;
-
-struct PreviewDispatch {
-    void (*otherMethods[40])();
-    void (*setObject)(PreviewWindow*, PreviewObject*);
-    void (*windowMethods[5])();
-    void (*refresh)(PreviewWindow*);
-};
-
-struct PreviewWindow {
-    const PreviewDispatch* dispatch;
-};
-
-extern PreviewManager BSGraphics_gState;
-extern PreviewObject* BSShaderManager_spCamera;
-
-void BSGraphics_State_SetCameraData(PreviewManager*, PreviewObject*, bool, float, float);
-void BSShaderManager_SetCurrentAccumulator(PreviewWindow*);
-
-void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* object, PreviewWindow* window, bool update)
-{
-    if (object) {
-        BSGraphics_State_SetCameraData(&BSGraphics_gState, object, update, 0.0f, 1.0f);
-        BSShaderManager_spCamera = object;
-        BSShaderManager_SetCurrentAccumulator(window);
-        window->dispatch->setObject(window, object);
-        window->dispatch->refresh(window);
-    }
-}
-}   // namespace f4m_14281cb70
 
 // @f4 0x14281cc00
 // BSShaderUtil::EnableBloodDecalGeometry   bsshaderutil.cpp:2347
@@ -2099,23 +1954,6 @@ void BSShaderUtil_GetD3DFromNiNoAdjust_2(Matrix4x3Scaled* result, const Matrix3x
     result->w = 1.0f;
 }
 }   // namespace f4m_142820770
-
-// @f4 0x142820800
-// BSShaderUtil::GetD3DTransposeFromNi   bsshaderutil.cpp:3114
-namespace f4m_142820810 {
-struct Source_142820810 {
-    char pad00[0x30];
-    char point[0xc];  // 30
-    float radius;     // 3C
-};
-void* BSShaderUtil_GetD3DTransposeFromNi(void* a, Source_142820810* source, void* point, float radius);
-
-// Calls BSShaderUtil_GetD3DTransposeFromNi with the source's point (+0x30) and radius (+0x3c).
-void* BSShaderUtil_GetD3DTransposeFromNi_2(void* a, Source_142820810* source)
-{
-    return BSShaderUtil_GetD3DTransposeFromNi(a, source, source->point, source->radius);
-}
-}   // namespace f4m_142820810
 
 // @f4 0x142820820
 // BSShaderUtil::GetD3DTransposeFromNi   bsshaderutil.cpp:3119
@@ -5067,43 +4905,6 @@ int32_t ColorVisitor_142824640::DoSetProjectedUVParams_op_call(Geometry_14282464
 }
 }   // namespace f4m_142824640
 
-// @f4 0x1428246a0
-// FindBloodDecalGeometryVisitor::operator()   bsshaderutil.cpp:2366
-namespace f4m_1428246b0 {
-class DispatchInterface1428246b0_16 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-bool FindBloodDecalGeometryVisitor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface1428246b0_16*>(arg2)->Invoke();
-    if (!(callResult221 == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(callResult221 + 0x138);
-        if (!(value301 == 0)) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301 + 0x30);
-            if ((value421 & 0x4000000) > 0) {
-                *reinterpret_cast<uint64_t*>(arg1) = arg2;
-            } else {
-                if (!((0x2000000000000ULL & value421) <= 0)) {
-                    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-                }
-            }
-        }
-    }
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1);
-    return value751 != static_cast<uint64_t>(0);
-}
-}   // namespace f4m_1428246b0
-
 // @f4 0x142824740
 // `BSShaderUtil::SetTexturesCanDegrade'::`2'::functor::`scalar deleting destructor'
 namespace f4m_142824750 {
@@ -5491,18 +5292,6 @@ uint8_t Object_142824d20::BSCullingProcess_QRecurseToGeometry()
     return value;
 }
 }   // namespace f4m_142824d20
-
-// @f4 0x142824d20
-// FindBloodDecalGeometryVisitor::QResult   bsshaderutil.cpp:2360
-namespace f4m_142824d30 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* FindBloodDecalGeometryVisitor_QResult(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_142824d30
 
 // @f4 0x142824d30
 // BSDFCompositeShader::QScreenTriShape   bsdfcompositeshader.h:67

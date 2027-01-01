@@ -495,28 +495,6 @@ bool hkbLookAtModifier_isValid(Object_141eec8b0* object, void* unused, void* tar
 }
 }   // namespace f4m_141eec8b0
 
-// @f4 0x141eec950
-// hkbLookAtModifier::cloneNode   hkblookatmodifier.cpp:73
-namespace f4m_141eec960 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbLookAtModifier_ctor(uint64_t, uint64_t);
-
-void hkbLookAtModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x100));
-  if (value1 == 0) {
-    return;
-  }
-  hkbLookAtModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141eec960
-
 // @f4 0x141eec9a0
 // hkbLookAtModifier::modify   hkblookatmodifier.cpp:78
 namespace f4m_141eec9b0 {

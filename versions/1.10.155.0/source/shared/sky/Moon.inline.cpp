@@ -37,6 +37,14 @@ class __declspec(dllexport) BSSkyShaderProperty;
 #include "shared/sky/sun.h"
 #include "shared/tesforms/world/tesclimate.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<NiBillboardNode>::NiPointer();
 template NiTFlags<unsigned short, NiBillboardNode>::NiTFlags(unsigned short const &);
 template NiGeometryData::TPtrAccessor<NiColorA>::TPtrAccessor(NiGeometryData::TPtrAllocation<NiColorA> const &);
@@ -46,6 +54,8 @@ template NiPointer<NiBillboardNode> & NiPointer<NiBillboardNode>::operator=(NiBi
 template NiColorA & NiGeometryData::TPtrAccessor<NiColorA>::operator[](int);
 template NiPoint2 & NiGeometryData::TPtrAccessor<NiPoint2>::operator[](int);
 template NiPoint3 & NiGeometryData::TPtrAccessor<NiPoint3>::operator[](int);
+template struct EmitConversion<NiPointer<NiBillboardNode>, NiBillboardNode *>;
+template struct EmitConversion<NiGeometryData::TPtrAccessor<NiColorA>, NiColorA *>;
 template NiBillboardNode * NiPointer<NiBillboardNode>::operator->() const;
 template NiBillboardNode * NiPointer<NiBillboardNode>::Acquire(NiBillboardNode *);
 template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);

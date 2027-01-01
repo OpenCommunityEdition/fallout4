@@ -1,11 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBendStiffnessSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclBendStiffnessConstraintSet;
 class __declspec(dllexport) hclBendStiffnessConstraintSetMx;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintsetmx.h"
@@ -13,13 +10,12 @@ class __declspec(dllexport) hclBendStiffnessConstraintSetMx;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
 float (*phkMath_floor)(const float) = &hkMath::floor;
@@ -38,4 +34,3 @@ template void hkArrayBase<hclBendStiffnessConstraintSetMx::Single>::_setSize(hkM
 template void hkArray<hclBendStiffnessConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendStiffnessConstraintSet::Link, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendStiffnessConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);
-#endif

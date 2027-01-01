@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysgravityfieldmodifier.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysGravityFieldModifier::NiPSysGravityFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation,
                                                        bool bUseMaxDistance, float fMaxDistance, NiPoint3 kDirection) :
                                                        NiPSysFieldModifier(pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance,
@@ -23,6 +25,14 @@ NiPSysGravityFieldModifier::NiPSysGravityFieldModifier() {
     m_kUnitDirection.Unitize();
     if (m_kUnitDirection == NiPoint3::ZERO)
         m_kUnitDirection = -NiPoint3::UNIT_Y;
+}
+
+NiObject *NiPSysGravityFieldModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysGravityFieldModifier *pPSysGravityFieldModifier = new NiPSysGravityFieldModifier;
+    NiPSysFieldModifier::CopyMembers(pPSysGravityFieldModifier, kCloning);
+    pPSysGravityFieldModifier->SetDirection(m_kDirection);
+    return pPSysGravityFieldModifier;
 }
 
 void NiPSysGravityFieldModifier::CopyMembers(NiPSysGravityFieldModifier *pkDest, NiCloningProcess &kCloning) {

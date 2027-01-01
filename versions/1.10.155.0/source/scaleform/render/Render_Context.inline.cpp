@@ -28,6 +28,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::Ptr(Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock> &);
 template Scaleform::Render::ContextImpl::EntryChange * Scaleform::Construct<Scaleform::Render::ContextImpl::EntryChange>(void *);
 template Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::ContextImpl::Entry::PropagateNode *>::DepthUpdateArrayPOD(Scaleform::MemoryHeap *, Scaleform::Render::ContextImpl::Entry::PropagateNode *);
@@ -55,7 +63,7 @@ template void Scaleform::NewOverrideBase<69>::operator delete(void *);
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 69>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData> const & Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::operator=(Scaleform::Render::ContextImpl::RTHandle::HandleData &);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock> const & Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator=(Scaleform::Render::ContextImpl::ContextLock &);
-template Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator Scaleform::Render::ContextImpl::ContextLock *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>, Scaleform::Render::ContextImpl::ContextLock *>;
 template Scaleform::Render::ContextImpl::ContextLock * Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::operator->() const;
 template Scaleform::Render::ContextImpl::EntryChange * Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63>::AddItem();
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::Clear();

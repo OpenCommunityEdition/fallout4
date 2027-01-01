@@ -3779,70 +3779,6 @@ void CombatController::UpdateActiveViewController()
 }
 }   // namespace f4m_1408a2c60
 
-// @f4 0x1408a2cc0
-// CombatController::UpdateCombatArea   combatcontroller.cpp:1370
-namespace f4m_1408a2cd0 {
-class CombatArea {
-public:
-    virtual ~CombatArea();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void Update();
-
-    uint8_t pad08[0x18];
-    float fTimer;
-    float fInterval;
-    uint8_t pad28[0x4];
-    bool bActive;
-};
-
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    operator T*() const { return ptr; }
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t idx) { return ((T*)this->data)[idx]; }
-    const T& operator[](uint32_t idx) const { return ((const T*)this->data)[idx]; }
-};
-
-extern float AITimer_fTimer;
-
-class CombatController {
-protected:
-    void UpdateCombatArea(); // src: PC_PDB_2019 0x1408a2cd0
-    void UpdateActiveCombatArea();
-
-    uint8_t pad00[0xe0];
-    BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator> CombatAreaArray;
-};
-
-// src: PC_PDB_2019 0x1408a2cd0
-void CombatController::UpdateCombatArea()
-{
-    for (uint32_t i = 0; i < CombatAreaArray.size; ++i) {
-        CombatArea* area = CombatAreaArray[i];
-        if (AITimer_fTimer - area->fTimer >= area->fInterval && area->bActive) {
-            area->Update();
-        }
-    }
-    UpdateActiveCombatArea();
-}
-}   // namespace f4m_1408a2cd0
-
 // @f4 0x1408a2d30
 // CombatController::UpdateActiveCombatArea   combatcontroller.cpp:1397
 namespace f4m_1408a2d40 {
@@ -4600,42 +4536,6 @@ int lambda_67d7e98f_op_call(Owner_1408a3b30* self, Input_1408a3b30* in)
 	return 1;
 }
 }   // namespace f4m_1408a3b30
-
-// @f4 0x1408a3c60
-// CombatMathUtilities::GenericShape::GenericShape<CombatMathUtilities::Box>   combatmathutilities.h:321
-namespace f4m_1408a3c70 {
-// src: reasoned name. A 0xa0-byte plain record filled by a block copy.
-struct BlockA0_60 {
-    char bytes[0xa0];
-
-    BlockA0_60* CombatMathUtilities_GenericShape_ctor(const void* source);
-};
-
-// Copies 0x60 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor(const void* source)
-{
-    memcpy_s(this, 0xa0, source, 0x60);
-    return this;
-}
-}   // namespace f4m_1408a3c70
-
-// @f4 0x1408a3c90
-// CombatMathUtilities::GenericShape::GenericShape<CombatMathUtilities::Sphere>   combatmathutilities.h:321
-namespace f4m_1408a3ca0 {
-// src: reasoned name. A 0xa0-byte record whose first 0x14 bytes are copied from a smaller source.
-struct BlockA0_14 {
-    char bytes[0xa0];
-
-    BlockA0_14* CombatMathUtilities_GenericShape_ctor_2(const void* source);
-};
-
-// Copies 0x14 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_14* BlockA0_14::CombatMathUtilities_GenericShape_ctor_2(const void* source)
-{
-    memcpy_s(this, 0xa0, source, 0x14);
-    return this;
-}
-}   // namespace f4m_1408a3ca0
 
 // @f4 0x1408a41f0
 // BSTArray<CombatDelegateBase,BSTSmallArrayHeapAllocator<48> >::CopyTo<CombatDelegateBase,BSTSmallArrayHeapAllocator<384> >   bstarray.inl:166

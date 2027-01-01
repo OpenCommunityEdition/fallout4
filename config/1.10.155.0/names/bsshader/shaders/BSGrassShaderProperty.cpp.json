@@ -17,22 +17,9 @@
 "?etMemContextS@f4m_1428254a0@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_1428256b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"3": {
-"??1BSFixedString@f4m_142825790@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??1BSGrassShaderProperty@f4m_142825790@@UEAA@XZ": "??1BSGrassShaderProperty@@UEAA@XZ",
-"??1BSLightingShaderProperty@f4m_142825790@@UEAA@XZ": "??1BSLightingShaderProperty@@UEAA@XZ",
-"??_7BSGrassShaderProperty@f4m_142825790@@6B@": "??_7BSGrassShaderProperty@@6B@",
-"?Clear@RenderPassArray@BSShaderProperty@f4m_142825790@@QEAAXXZ": "?Clear@RenderPassArray@BSShaderProperty@@QEAAXXZ"
-},
 "4": {
-"?BSGrassShaderProperty_dtor@f4m_142825960@@YAXPEAXH@Z": "??1BSGrassShaderProperty@@UEAA@XZ",
 "?BSGrassShaderProperty_ms_RTTI@f4m_142b4b860@@3UTypeRegistration@1@A": "?ms_RTTI@BSGrassShaderProperty@@2VNiRTTI@@B",
-"?BSGrassShaderProperty_scalar_deleting_destructor@f4m_142825960@@YAPEAXPEAXH@Z": "??_EBSGrassShaderProperty@@UEAAPEAXI@Z",
 "?BSShaderProperty_ms_RTTI@f4m_142b4b860@@3UTypeInfo@1@A": "?ms_RTTI@BSShaderProperty@@2VNiRTTI@@B",
-"?DAT_1438cc980@f4m_142825960@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_142825960@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_142825960@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_142825960@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiRTTI_ctor@f4m_142b4b860@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142b4b860@@YAXXZ": "`dynamic initializer for 'BSGrassShaderProperty::ms_RTTI''",
 "BSGrassShaderProperty_ctor": "??0BSGrassShaderProperty@@QEAA@XZ",

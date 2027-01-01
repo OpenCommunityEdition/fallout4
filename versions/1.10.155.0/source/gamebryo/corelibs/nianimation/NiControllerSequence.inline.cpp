@@ -44,6 +44,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void NiBinaryStreamLoadEnum<NiTimeController::CycleType>(NiBinaryStream &, NiTimeController::CycleType *);
 template void NiBinaryStreamSaveEnum<NiTimeController::CycleType>(NiBinaryStream &, NiTimeController::CycleType const &);
 template void NiStreamLoadEnum<NiTimeController::CycleType>(NiStream &, NiTimeController::CycleType &);
@@ -87,7 +95,12 @@ template bool NiPointer<NiInterpolator>::operator==(NiInterpolator *) const;
 template bool NiPointer<NiMultiTargetTransformController>::operator==(NiMultiTargetTransformController *) const;
 template bool NiPointer<NiInterpController>::operator!=(NiInterpController *) const;
 template bool NiPointer<NiInterpolator>::operator!=(NiInterpolator *) const;
-template NiPointer<NiTransformController>::operator NiTransformController *() const;
+template struct EmitConversion<NiPointer<BSAnimNote>, BSAnimNote *>;
+template struct EmitConversion<NiPointer<BSMultiTargetTreadTransfController>, BSMultiTargetTreadTransfController *>;
+template struct EmitConversion<NiPointer<NiInterpController>, NiInterpController *>;
+template struct EmitConversion<NiPointer<NiMultiTargetTransformController>, NiMultiTargetTransformController *>;
+template struct EmitConversion<NiPointer<NiStringPalette>, NiStringPalette *>;
+template struct EmitConversion<NiPointer<NiTransformController>, NiTransformController *>;
 template BSAnimNote * NiPointer<BSAnimNote>::operator->() const;
 template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::operator->() const;
 template NiInterpController * NiPointer<NiInterpController>::operator->() const;

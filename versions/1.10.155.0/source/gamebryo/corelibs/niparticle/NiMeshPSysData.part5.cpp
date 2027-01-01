@@ -701,65 +701,6 @@ void NiMeshPSysData::SetNumGenerations(unsigned int uiNumGenerations)
 }
 }   // namespace f4m_141c66e40
 
-// @f4 0x141c67030
-// NiMeshPSysData::NiMeshPSysData   nimeshpsysdata.cpp:64
-namespace f4m_141c67040 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	volatile unsigned __int64 ub0;
-	volatile unsigned char ub8;
-	char padb9[0x3];
-	volatile unsigned int ubc;
-	void** pVtablec0;
-	volatile unsigned __int64 uc8;
-	volatile unsigned int ud0;
-	volatile unsigned int ud4;
-};
-void NiPSysData_ctor(Object* apThis);
-extern void* DAT_142e27c68[];
-extern void* DAT_142e27c58[];
-
-Object* NiMeshPSysData_ctor(Object* apThis)
-{
-	NiPSysData_ctor(apThis);
-	apThis->pVtable = DAT_142e27c68;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	apThis->ubc = 0;
-	apThis->ud0 = 0;
-	apThis->pVtablec0 = DAT_142e27c58;
-	apThis->ud4 = 0x10000;
-	apThis->uc8 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c67040
-
-// @f4 0x141c67280
-// NiMeshPSysData::`scalar deleting destructor'
-namespace f4m_141c67290 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiMeshPSysData_dtor(void*, int);
-
-void* NiMeshPSysData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiMeshPSysData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c67290
-
 // @f4 0x141c67380
 // NiTArray<NiTObjectArray<NiPointer<NiAVObject> > *,NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject> > *> >::RemoveEnd   nitarray.inl:344
 namespace f4m_141c67390 {

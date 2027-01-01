@@ -1,3 +1,4 @@
+#include <float.h>
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
@@ -67,6 +68,18 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiTransformInterpolator
+
+void NiTransformInterpolator::LoadBinary(NiStream &kStream) {
+    NiKeyBasedInterpolator::LoadBinary(kStream);
+    m_kTransformValue.LoadBinary(kStream);
+    NiObject *pResolveLinkID = kStream.ResolveLinkID();
+    m_spData = static_cast<NiTransformData *>(pResolveLinkID);
+    if (!m_spData && (-FLT_MAX != m_kTransformValue.m_fScale || -FLT_MAX != m_kTransformValue.m_kRotate.m_fX ||
+        -FLT_MAX != m_kTransformValue.m_kTranslate.x))
+        bPose = true;
+    else
+        bPose = false;
+}
 
 void NiTransformInterpolator::LinkObject(NiStream &kStream) {
     NiKeyBasedInterpolator::LinkObject(kStream);

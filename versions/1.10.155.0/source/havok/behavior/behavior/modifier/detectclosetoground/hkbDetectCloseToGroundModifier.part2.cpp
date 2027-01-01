@@ -3,52 +3,6 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ecf400
-// hkbDetectCloseToGroundModifier::cloneNode   hkbdetectclosetogroundmodifier.cpp:165
-namespace f4m_141ecf410 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
-
-class hkMemoryRouter {
-public:
-    uint8_t pad[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-class hkbBehaviorGraph;
-
-class hkbNode {
-public:
-    virtual ~hkbNode();
-};
-
-class hkbDetectCloseToGroundModifier : public hkbNode {
-public:
-    static void* operator new(size_t nbytes) {
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        return router->m_heap->blockAlloc(static_cast<int>(nbytes));
-    }
-
-    virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
-
-protected:
-    hkbDetectCloseToGroundModifier(const hkbDetectCloseToGroundModifier& mod);
-
-    uint8_t pad[0x78];
-};
-
-// src: PC_PDB_2019 0x141ecf410
-hkbNode* hkbDetectCloseToGroundModifier::cloneNode(hkbBehaviorGraph&) const {
-    return new hkbDetectCloseToGroundModifier(*this);
-}
-}   // namespace f4m_141ecf410
-
 // @f4 0x141ecf760
 // hkbDetectCloseToGroundModifier::`scalar deleting destructor'
 namespace f4m_141ecf770 {

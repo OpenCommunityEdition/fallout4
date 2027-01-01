@@ -7,6 +7,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 

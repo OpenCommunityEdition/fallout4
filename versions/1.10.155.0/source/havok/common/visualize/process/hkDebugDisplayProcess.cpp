@@ -1,7 +1,14 @@
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/hkdebugdisplay.h"
+#include "havok/common/visualize/hkdebugdisplayhandler.h"
+#include "havok/common/visualize/hkprocess.h"
 #include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/common/visualize/process/hkdebugdisplayprocess.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"
+#include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 
 void hkDebugDisplayProcess::registerProcess() {
     m_tag = hkSingleton<hkProcessFactory>::s_instance->registerProcess("Debug Display", create);
@@ -9,6 +16,12 @@ void hkDebugDisplayProcess::registerProcess() {
 
 hkDebugDisplayProcess::~hkDebugDisplayProcess() {
     hkSingleton<hkDebugDisplay>::s_instance->removeDebugDisplayHandler(this);
+}
+
+hkResult hkDebugDisplayProcess::addGeometry(const hkArrayBase<hkDisplayGeometry *> &arArrayBase, const hkTransformf &arTransformf,
+                                            unsigned __int64 aiValue, int aiValue2, unsigned __int64 aiValue3,
+                                            hkGeometry::GeometryType aeGeometryType) {
+    return m_displayHandler->addGeometry(arArrayBase, arTransformf, aiValue, aiValue2, aiValue3, hkGeometry::GEOMETRY_STATIC);
 }
 
 hkResult hkDebugDisplayProcess::addGeometryInstance(unsigned __int64 aiValue, const hkTransformf &arTransformf, unsigned __int64 aiValue2,
@@ -53,6 +66,10 @@ hkResult hkDebugDisplayProcess::updateGeometry(const hkMatrix4f &arMatrix4f, uns
 hkResult hkDebugDisplayProcess::skinGeometry(unsigned __int64 *apValue, int aiValue, const hkMatrix4f *apMatrix4f, int aiValue2,
                                              const hkMatrix4f &arMatrix4f, int aiValue3) {
     return m_displayHandler->skinGeometry(apValue, aiValue, apMatrix4f, aiValue2, arMatrix4f, aiValue3);
+}
+
+hkResult hkDebugDisplayProcess::removeGeometry(unsigned __int64 aiValue, int aiValue2, unsigned __int64 aiValue3) {
+    return m_displayHandler->removeGeometry(aiValue, m_tag, aiValue3);
 }
 
 hkResult hkDebugDisplayProcess::updateCamera(const hkVector4f &arVector4f, const hkVector4f &arVector4f2, const hkVector4f &arVector4f3,

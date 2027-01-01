@@ -49,9 +49,7 @@ unsigned int BGSStoryEvent::AssignNextID() {
 }
 
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSStoryEvent::QRef(unsigned int auiMemberIndex) const {
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > kPointerHandle;
-    kPointerHandle.SetViaFormIDAndConvertLater(MemberArray[auiMemberIndex]);
-    return kPointerHandle;
+    return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(static_cast<unsigned int>(MemberArray[auiMemberIndex]));
 }
 
 TESForm *BGSStoryEvent::QForm(unsigned int auiMemberIndex) const {

@@ -49,61 +49,6 @@ void* getVtablehkxSparselyAnimatedString_f()
 }
 }   // namespace f4m_141ab9180
 
-// @f4 0x141ab9180
-// hkxSparselyAnimatedString::hkxSparselyAnimatedString   hkxsparselyanimatedstring.h:26
-namespace f4m_141ab9190 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e074c8[];
-
-Object* hkxSparselyAnimatedString_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e074c8;
-    return apArg1;
-}
-}   // namespace f4m_141ab9190
-
-// @f4 0x141ab92c0
-// hkxSparselyAnimatedString::`scalar deleting destructor'
-namespace f4m_141ab92d0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkxSparselyAnimatedString_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ab92d0(hkObj* self, uint32_t flags) {
-    hkxSparselyAnimatedString_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ab92d0
-
 // @f4 0x142aeaa10
 // `dynamic initializer for 'hkxSparselyAnimatedStringClass''   hkxsparselyanimatedstringreflection.cpp:61
 namespace f4m_142aeaa20 {

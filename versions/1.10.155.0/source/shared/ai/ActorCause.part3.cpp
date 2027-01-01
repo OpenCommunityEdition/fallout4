@@ -306,35 +306,6 @@ bool ActorCause::IsValid()
 }
 }   // namespace f4m_140699c30
 
-// @f4 0x140699c70
-// ActorCause::Invalidate   actorcause.cpp:116
-namespace f4m_140699c80 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-	float f4;
-	float f8;
-	float fc;
-};
-
-extern unsigned int BSUntypedPointerHandle_hNull;
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-void ActorCause_Invalidate(Object* apThis)
-{
-	unsigned int v0 = BSUntypedPointerHandle_hNull;
-	apThis->u0 = v0;
-	apThis->f4 = NiPoint3_ZERO;
-	apThis->f8 = DAT_145c08da4;
-	float v1 = DAT_145c08da8;
-	apThis->fc = v1;
-}
-}   // namespace f4m_140699c80
-
 // @f4 0x140699e10
 // ActorCause::ClearActor   actorcause.cpp:97
 namespace f4m_140699e20 {

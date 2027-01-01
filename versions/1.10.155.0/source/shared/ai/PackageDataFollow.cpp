@@ -11,6 +11,8 @@ TESFollowPackageData::TESFollowPackageData() {
     fTriggerRadius = 0.0f;
 }
 
+TESFollowPackageData::TESFollowPackageData(PACK_FOLLOW_DATA eFolData) : pStartLocation(0), fTriggerRadius(eFolData.fTriggerRadius) {}
+
 TESFollowPackageData::~TESFollowPackageData() {
     delete pStartLocation;
 }

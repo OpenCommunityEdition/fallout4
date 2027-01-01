@@ -1,8 +1,11 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsaiopsmeter.h"
 
 extern SettingT<INISettingCollection> iPathRequestsAllowedPerFrame;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 SettingT<INISettingCollection> iPathRequestsAllowedPerFrame("iPathRequestsAllowedPerFrame:Pathfinding", 2);
 SettingT<INISettingCollection> iMaxPathRequestsPerFrameTracked("iMaxPathRequestsPerFrameTracked:Pathfinding", 32);
@@ -23,6 +26,15 @@ void BGSAIOperationsMeter::NewFrame() {
     uiEnumRefsAllowedThisFrame = 0;
     uiEnumRefsDeniedThisFrame = 0;
     uiUpdateDetectionsAllowedThisFrame = 0;
+}
+
+bool BGSAIOperationsMeter::CheckPermissionForPathing() {
+    if (uiPathRequestsAllowedThisFrame >= uiPathRequestsAllowedPerFrame && !pPlayer->IsSleepingorResting()) {
+        ++uiPathRequestsDeniedThisFrame;
+        ++uiPathRequestsDeniedTotal;
+        return false;
+    }
+    return true;
 }
 
 void BGSAIOperationsMeter::LogPathing() {

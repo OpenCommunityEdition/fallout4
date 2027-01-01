@@ -217,38 +217,6 @@ Object* BSPathing_ctor(Object* apArg1)
 }
 }   // namespace f4m_14248c7a0
 
-// @f4 0x14248c820
-// BSPathing::~BSPathing   bspathfind.cpp:91
-namespace f4m_14248c830 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	void** pVtable8;
-	char pad10[0x8];
-	Member18_Object k18;
-};
-
-extern unsigned __int64 DAT_1458ceb18;
-extern void* DAT_14302df08[];
-extern void* DAT_142c49158[];
-void BSTArray_dtor(void*);
-
-void BSPathing_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_14302df08;
-	BSTArray_dtor(&apThis->k18);
-	apThis->pVtable8 = DAT_142c49158;
-	DAT_1458ceb18 = 0;
-}
-}   // namespace f4m_14248c830
-
 // @f4 0x14248ca30
 // BSPathing::UpdateSolutionMoveToLow   bspathfind.cpp:580
 namespace f4m_14248ca40 {
@@ -1663,42 +1631,6 @@ ScrapPointerArray* ScrapPointerArray::BSTArray_ctor(uint32_t capacity, uint32_t 
 }
 }   // namespace f4m_142498de0
 
-// @f4 0x1424993c0
-// `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::PathSmootherRayCastBuildNodesForLargeZDelta   bspathfind.cpp:3022
-namespace f4m_1424993d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x1];
-    unsigned char m9; // +0x9
-    uint8_t pada[0x6];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x4f];
-    void* m60; // +0x60
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_14302e0c0[];
-void PathSmootherAddNodeForLargeZDeltaFunctor_ctor(void*, void*, void*, void*, void*, float, float, unsigned char);
-
-Object* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(Object* apArg1, Object2* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, float apArg8, float apArg9, unsigned char apArg10)
-{
-    apArg1->m0 = DAT_14302e0c0;
-    apArg1->m9 = apArg2->m10;
-    PathSmootherAddNodeForLargeZDeltaFunctor_ctor(&apArg1->m10, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9, apArg10);
-    apArg1->m60 = apArg3;
-    return apArg1;
-}
-}   // namespace f4m_1424993d0
-
 // @f4 0x142499460
 // `anonymous namespace'::SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor   bspathfind.cpp:391
 namespace f4m_142499470 {
@@ -1859,38 +1791,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
 }
 }   // namespace f4m_142499650
 
-// @f4 0x142499670
-// BSScrapArray<BSFastNavmeshEdgeLocation>::~BSScrapArray<BSFastNavmeshEdgeLocation>
-namespace f4m_142499680 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor_3();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor_3()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_142499680
-
 // @f4 0x1424996a0
 // BSScrapArray<CrossedTriangle>::~BSScrapArray<CrossedTriangle>
 namespace f4m_1424996b0 {
@@ -1982,88 +1882,6 @@ void BSScrapArray_dtor_6(void* self)
     BSTArrayBase_dtor(base + 0x18);
 }
 }   // namespace f4m_142499710
-
-// @f4 0x1424999c0
-// PathSmootherAddNodeForLargeZDeltaFunctor::~PathSmootherAddNodeForLargeZDeltaFunctor
-namespace f4m_1424999d0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void PathSmootherAddNodeForLargeZDeltaFunctor_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::PathSmootherAddNodeForLargeZDeltaFunctor_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1424999d0
-
-// @f4 0x1424999f0
-// `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::~PathSmootherRayCastBuildNodesForLargeZDelta   bspathfind.cpp:3027
-namespace f4m_142499a00 {
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern "C" void BSScrapArrayAllocator_Deallocate(void* allocator) throw();
-extern "C" void IPathSmootherRayCast_dtor(void* obj) throw();
-
-extern const void* const DAT_14302e0c0[];
-
-struct BSScrapArrayAllocatorData {
-    void* allocator;
-    void* data;
-    uint64_t pad10;
-};
-
-struct PathSmootherRayCastBuildNodesForLargeZDeltaData {
-    BSScrapArrayAllocatorData allocator;
-    BSTArrayBase base;
-};
-
-class IPathSmootherRayCast {
-public:
-    virtual ~IPathSmootherRayCast() throw();
-};
-
-namespace {
-
-class PathSmootherRayCastBuildNodesForLargeZDelta : public IPathSmootherRayCast {
-public:
-    virtual ~PathSmootherRayCastBuildNodesForLargeZDelta() throw();
-
-    uint64_t pad08;
-    PathSmootherRayCastBuildNodesForLargeZDeltaData nodes;
-};
-
-// src: PC_PDB_2019 0x142499a00
-PathSmootherRayCastBuildNodesForLargeZDelta::~PathSmootherRayCastBuildNodesForLargeZDelta() throw()
-{
-    PathSmootherRayCastBuildNodesForLargeZDeltaData* nodesPtr = &nodes;
-    *reinterpret_cast<const void* const**>(this) = DAT_14302e0c0;
-    if (nodesPtr->allocator.data) {
-        BSScrapArrayAllocator_Deallocate(&nodesPtr->allocator);
-        nodesPtr->base.size = 0;
-    }
-    BSTArrayBase_dtor(&nodesPtr->base);
-}
-
-}
-}   // namespace f4m_142499a00
 
 // @f4 0x142499b20
 // TrianglePathSplitData::~TrianglePathSplitData
@@ -2440,111 +2258,6 @@ bool FindMatchingEdgeFunctorKeepSmartPointers::operator()(const BSFastNavmeshEdg
 }
 }   // namespace f4m_14249a160
 
-// @f4 0x14249a530
-// BSPathing::`scalar deleting destructor'
-namespace f4m_14249a540 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    uint8_t pad10[0x8];
-    unsigned char m18; // +0x18
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49158[];
-extern unsigned char DAT_14302df08[];
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_1458ceb18;
-void* BSTArray_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BSPathing_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14302df08;
-    BSTArray_dtor(&apArg1->m18, apArg2);
-    apArg1->m8 = DAT_142c49158;
-    DAT_1458ceb18 = 0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14249a540
-
-// @f4 0x14249a5b0
-// `anonymous namespace'::CheckSphereVisitor::`scalar deleting destructor'
-namespace f4m_14249a5c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUEdgeFoundVisitor@BSPathing@@)
-class BSPathing {
-public:
-    struct EdgeFoundVisitor {
-    public:
-        virtual ~EdgeFoundVisitor() {}
-    };
-};
-
-// src: RTTI (.?AUCheckSphereVisitor@?A0xd30d6719@@; in an anonymous namespace in the original)
-struct CheckSphereVisitor : public BSPathing::EdgeFoundVisitor {
-public:
-    virtual ~CheckSphereVisitor() {}
-};
-
-// src: RTTI (slot 0 of CheckSphereVisitor's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CheckSphereVisitor* object, unsigned int flags)
-{
-    object->CheckSphereVisitor::~CheckSphereVisitor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14249a5c0
-
-// @f4 0x14249a650
-// `anonymous namespace'::FindClosestOpenEdgeFunctor::`scalar deleting destructor'
-namespace f4m_14249a660 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302def0[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* FindClosestOpenEdgeFunctor_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_14302def0;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14249a660
-
 // @f4 0x14249a6a0
 // FindTriangleForLocationTraversableFilter::`scalar deleting destructor'
 namespace f4m_14249a6b0 {
@@ -2606,71 +2319,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 	return this;
 }
 }   // namespace f4m_14249a700
-
-// @f4 0x14249a7f0
-// `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::`scalar deleting destructor'
-namespace f4m_14249a800 {
-// src: PC_PDB_2019 0x14249a800
-// `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::`scalar deleting destructor'
-// Virtual function slot 0, 141 bytes, BSPathfinding/BSPathfind.cpp.
-//
-// A compiler-generated scalar deleting destructor: reset the vptr to this
-// class's vftable, release the BSScrapArray's heap block when it is non-empty,
-// chain through the BSTArrayBase and IPathSmootherRayCast destructors, then —
-// when the low flag bit is set — hand the object back to MemoryManager's
-// Deallocate (reinitialising the allocation fence first if needed).
-
-extern "C" {
-    extern char DAT_1438cc980[];        // cbuffer
-    extern unsigned int DAT_1438cce00;  // uiinitFence
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
-    void MemoryManager_Deallocate(char*, void*, bool);     // MemoryManager::Deallocate
-    void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
-    void BSScrapArrayAllocator_Deallocate(void*);                  // BSScrapArrayAllocator::Deallocate
-    void IPathSmootherRayCast_dtor(void*);                  // IPathSmootherRayCast::~IPathSmootherRayCast
-    extern char DAT_14302e0c0[];                // ??_7PathSmootherRayCastBuildNodesForLargeZDelta@?A0xd30d6719@@6B@
-}
-
-// BSScrapArrayAllocator: heap at +0, data at +8, capacity at +0x10 (+4 pad).
-typedef struct {
-    void* scrapHeap;       // +0x00
-    void* data;            // +0x08
-    unsigned int capacity; // +0x10
-    char pad[4];           // +0x14
-} Alloc;
-
-// Target object: vptr at +0, an 8-byte field at +8,
-// BSScrapArray allocator at +0x10, BSTArrayBase size at +0x28.
-typedef struct {
-    void* vptr;            // +0x00
-    void* field8;          // +0x08
-    Alloc alloc;           // +0x10 .. +0x28
-    unsigned int size;     // +0x28
-} Obj;
-
-// src: PC_PDB_2019 0x14249a800
-void* PathSmootherRayCastBuildNodesForLargeZDelta_scalar_deleting_destructor(Obj* obj, unsigned int flags)
-{
-    // Taking the address of the vptr slot (rather than assigning the member
-    // directly) keeps the vftable LEA ahead of the allocator null test, as in
-    // the original compiler-generated scalar deleting destructor.
-    void** pv = &obj->vptr;
-    unsigned int* pSize = &obj->size;
-    *pv = DAT_14302e0c0;
-    if (obj->alloc.data != 0) {
-        BSScrapArrayAllocator_Deallocate(&obj->alloc);
-        *pSize = 0;
-    }
-    BSTArrayBase_dtor(pSize);
-    IPathSmootherRayCast_dtor(obj);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, obj, false);
-    }
-    return obj;
-}
-}   // namespace f4m_14249a800
 
 // @f4 0x14249a970
 // TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor'

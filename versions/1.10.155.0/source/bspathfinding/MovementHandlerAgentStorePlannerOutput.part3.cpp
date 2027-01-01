@@ -237,17 +237,6 @@ void MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta(MovementHandlerAge
 }
 }   // namespace f4m_142550ba0
 
-// @f4 0x142550c60
-// MovementHandlerAgentStorePlannerOutput::GetDesiredMovementSpeed   movementhandleragentstoreplanneroutput.cpp:112
-namespace f4m_142550c70 {
-struct Obj {
-    char m_pad[0x20];
-    float m_value;
-};
-
-float MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed(Obj* self) { return self->m_value; }
-}   // namespace f4m_142550c70
-
 // @f4 0x142550c70
 // MovementHandlerAgentStorePlannerOutput::GetDesiredMovementAngle   movementhandleragentstoreplanneroutput.cpp:118
 namespace f4m_142550c80 {

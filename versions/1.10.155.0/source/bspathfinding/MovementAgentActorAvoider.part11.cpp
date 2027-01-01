@@ -11,18 +11,6 @@
 #include <atomic>
 #include <float.h>
 
-// @f4 0x142543b40
-// IMovementQueryActorAvoidance::~IMovementQueryActorAvoidance   movementagentactoravoider.cpp:76
-namespace f4m_142543b50 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_143034260;
-extern "C" void IMovementInterface_dtor(Obj*);
-void IMovementQueryActorAvoidance_dtor(Obj* self) { self->m_value = &DAT_143034260; IMovementInterface_dtor(self); }
-}   // namespace f4m_142543b50
-
 // @f4 0x142543cf0
 // MovementAgentActorAvoider::GetPipelineStageInterface   movementagentactoravoider.cpp:188
 namespace f4m_142543d00 {
@@ -45,65 +33,6 @@ void* MovementAgentActorAvoider_GetPipelineStageInterface(MovementAgentActorAvoi
     return 0;
 }
 }   // namespace f4m_142543d00
-
-// @f4 0x142543d30
-// MovementAgentActorAvoider::RegisterWithController   movementagentactoravoider.cpp:251
-namespace f4m_142543d40 {
-class MovementAgentActorAvoider;
-
-extern const void* IMovementQueryActorAvoidance_TypeString;  // an interface id
-
-struct Registry_142543d40 {
-    virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
-};
-
-// src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
-// asks it (its second virtual function) for the interface IMovementQueryActorAvoidance_TypeString, stored at +0x28.
-void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, Registry_142543d40* registry)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry_142543d40**>(bytes + 0x38) = registry;
-    registry->Find(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
-}
-}   // namespace f4m_142543d40
-
-// @f4 0x142543d60
-// MovementAgentActorAvoider::UnregisterWithController   movementagentactoravoider.cpp:265
-namespace f4m_142543d70 {
-// The name of the empty avoidance state.  src: reasoned name
-extern "C" char IMovementQueryActorAvoidance_TypeString[];
-
-// An avoidance object with a virtual release entry.  src: reasoned name
-// (0x142543d70 is MovementAgentActorAvoider, virtual function slot 10)
-struct AvoidanceObject
-{
-    virtual void unused00();
-    virtual void unused08();
-    virtual void unused10();
-    virtual void unused18();
-    virtual void SetName(const char* name);
-};
-
-// Actor avoidance state: a reference to an avoidance object at +0x38.
-// src: RTTI (MovementAgentActorAvoider)
-struct MovementAgentActorAvoider
-{
-    uint8_t unknown000[0x38];   // 0x00
-    AvoidanceObject* target;    // 0x38
-
-    void Reset();
-};
-
-// src: RTTI (MovementAgentActorAvoider, virtual function slot 10)
-void MovementAgentActorAvoider::Reset()
-{
-    if (this->target != NULL) {
-        this->target->SetName(IMovementQueryActorAvoidance_TypeString);
-        this->target = NULL;
-    }
-}
-}   // namespace f4m_142543d70
 
 // @f4 0x142543da0
 // MovementAgentActorAvoider::Activate   movementagentactoravoider.cpp:288
@@ -168,104 +97,6 @@ void MovementAgentActorAvoider::MovementAgentActorAvoider_Init(const IMovementPa
 }
 }   // namespace f4m_142543de0
 
-// @f4 0x142543e00
-// MovementAgentActorAvoider::GetAgentType   movementagentactoravoider.cpp:202
-namespace f4m_142543e10 {
-extern int DAT_146594d58;
-extern unsigned char TypeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_TypeString();
-
-void* MovementAgentActorAvoider_GetAgentType()
-{
-    if ((DAT_146594d58 & 1) == 0)
-    {
-        DAT_146594d58 = DAT_146594d58 | 1;
-        BSFixedString_ctor(TypeString_f, "Actor Avoider");
-        atexit_f(QClassAgentType_2_destroy_TypeString);
-    }
-    return TypeString_f;
-}
-}   // namespace f4m_142543e10
-
-// @f4 0x142543e60
-// MovementAgentActorAvoider::QClassAgentType   movementagentactoravoider.cpp:210
-namespace f4m_142543e70 {
-extern int DAT_146594d58;
-extern unsigned char TypeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_TypeString();
-
-void* MovementAgentActorAvoider_QClassAgentType()
-{
-    if ((DAT_146594d58 & 1) == 0)
-    {
-        DAT_146594d58 = DAT_146594d58 | 1;
-        BSFixedString_ctor(TypeString_f, "Actor Avoider");
-        atexit_f(QClassAgentType_2_destroy_TypeString);
-    }
-    return TypeString_f;
-}
-}   // namespace f4m_142543e70
-
-// @f4 0x142543ec0
-// MovementAgentActorAvoider::GetAgentSaveType   movementagentactoravoider.cpp:219
-namespace f4m_142543ed0 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementAgentActorAvoider_GetAgentSaveType() { return 11; }
-}   // namespace f4m_142543ed0
-
-// @f4 0x142543ed0
-// MovementAgentActorAvoider::QClassAgentSaveType   movementagentactoravoider.cpp:227
-namespace f4m_142543ee0 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementAgentActorAvoider_QClassAgentSaveType() { return 11; }
-}   // namespace f4m_142543ee0
-
-// @f4 0x142543ee0
-// MovementAgentActorAvoider::GetPlannerAgentType   movementagentactoravoider.cpp:234
-namespace f4m_142543ef0 {
-extern int DAT_146594d58;
-extern unsigned char TypeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_TypeString();
-
-void* MovementAgentActorAvoider_GetPlannerAgentType()
-{
-    if ((DAT_146594d58 & 1) == 0)
-    {
-        DAT_146594d58 = DAT_146594d58 | 1;
-        BSFixedString_ctor(TypeString_f, "Actor Avoider");
-        atexit_f(QClassAgentType_2_destroy_TypeString);
-    }
-    return TypeString_f;
-}
-}   // namespace f4m_142543ef0
-
-// @f4 0x142543f40
-// MovementAgentActorAvoider::GetPathManagerAgentType   movementagentactoravoider.cpp:241
-namespace f4m_142543f50 {
-extern int DAT_146594d58;
-extern unsigned char TypeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_TypeString();
-
-void* MovementAgentActorAvoider_GetPathManagerAgentType()
-{
-    if ((DAT_146594d58 & 1) == 0)
-    {
-        DAT_146594d58 = DAT_146594d58 | 1;
-        BSFixedString_ctor(TypeString_f, "Actor Avoider");
-        atexit_f(QClassAgentType_2_destroy_TypeString);
-    }
-    return TypeString_f;
-}
-}   // namespace f4m_142543f50
-
 // @f4 0x142543fa0
 // MovementAgentActorAvoider::UpdateSmallDelta   movementagentactoravoider.cpp:308
 namespace f4m_142543fb0 {
@@ -311,58 +142,6 @@ void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* 
     }
 }
 }   // namespace f4m_142543fb0
-
-// @f4 0x142543ff0
-// MovementAgentActorAvoider::UpdateLargeDelta   movementagentactoravoider.cpp:319
-namespace f4m_142544000 {
-class MovementAgentActorAvoider;
-
-void MovementAgentActorAvoider_UpdateLargeDelta(MovementAgentActorAvoider*)
-{
-}
-}   // namespace f4m_142544000
-
-// @f4 0x142544000
-// MovementAgentActorAvoider::SetNewPath   movementagentactoravoider.cpp:331
-namespace f4m_142544010 {
-struct RenderResource
-{
-    virtual ~RenderResource();
-    long references;
-};
-
-struct ResourcePtr
-{
-    RenderResource* resource;
-
-    void Assign(RenderResource* replacement)
-    {
-        RenderResource* previous = resource;
-        if (replacement != previous)
-        {
-            if (replacement)
-                _InterlockedIncrement(&replacement->references);
-            resource = replacement;
-            if (previous && !_InterlockedDecrement(&previous->references))
-                delete previous;
-        }
-    }
-};
-
-struct ResourceBinding
-{
-    uint64_t bindingState[4];
-    ResourcePtr current;
-};
-
-void BSPathingRequest_RemoveAvoidNodes(RenderResource* resource, uint32_t state);
-
-void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& source)
-{
-    binding->current.Assign(source.resource);
-    BSPathingRequest_RemoveAvoidNodes(binding->current.resource, 2);
-}
-}   // namespace f4m_142544010
 
 // @f4 0x142544050
 // MovementAgentActorAvoider::PathManagerUpdate   movementagentactoravoider.cpp:346
@@ -830,40 +609,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_142546120
 
-// @f4 0x142546470
-// IMovementQueryActorAvoidance::`scalar deleting destructor'
-namespace f4m_142546480 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementQueryActorAvoidance, vtable slot 0 is its scalar deleting destructor)
-class IMovementQueryActorAvoidance
-{
-public:
-	virtual ~IMovementQueryActorAvoidance() { IMovementInterface_dtor(this); }
-
-	void* IMovementQueryActorAvoidance_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementQueryActorAvoidance::IMovementQueryActorAvoidance_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementQueryActorAvoidance::~IMovementQueryActorAvoidance();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142546480
-
 // @f4 0x1425464d0
 // MovementAgentActorAvoider::`scalar deleting destructor'
 namespace f4m_1425464e0 {
@@ -1169,17 +914,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeString() { BSFixedString_dtor(&IMovementQueryActorAvoidance_TypeString); }
 }   // namespace f4m_142c03650
-
-// @f4 0x142c03650
-// `MovementAgentActorAvoider::QClassAgentType'::`2'::`dynamic atexit destructor for 'TypeString''
-namespace f4m_142c03660 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TypeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_TypeString() { BSFixedString_dtor(&TypeString_f); }
-}   // namespace f4m_142c03660
 
 // @f4 0x142c03660
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementAgentActorAvoider''

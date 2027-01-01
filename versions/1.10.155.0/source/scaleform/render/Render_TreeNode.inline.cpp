@@ -2,11 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryData; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheContainer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNodeArray; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BlendState; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNode; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) State; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MaskNodeState; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilterImpl; } }
@@ -46,6 +47,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template Scaleform::Render::TreeContainer::NodeData * Scaleform::ConstructAlt<Scaleform::Render::TreeContainer::NodeData, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeContainer::NodeData>>(void *, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeContainer::NodeData> const &);
 template Scaleform::Render::BlendState const * Scaleform::Render::TreeNode::GetState<Scaleform::Render::BlendState>() const;
@@ -97,6 +106,7 @@ template void Scaleform::Render::Matrix4x4Ref<float>::operator=(Scaleform::Rende
 template Scaleform::Ptr<Scaleform::Render::UserDataState::Data> const & Scaleform::Ptr<Scaleform::Render::UserDataState::Data>::operator=(Scaleform::Render::UserDataState::Data &);
 template Scaleform::Ptr<Scaleform::Render::UserDataState::Data> const & Scaleform::Ptr<Scaleform::Render::UserDataState::Data>::operator=(Scaleform::Render::UserDataState::Data *);
 template void Scaleform::Render::RectRef<float>::operator=(Scaleform::Render::Rect<float> const &);
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Scale9GridRect>, Scaleform::Render::Scale9GridRect *>;
 template Scaleform::Render::ContextImpl::EntryData const * Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::EntryData>::operator->() const;
 template Scaleform::Render::TreeNode::NodeData const * Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeNode::NodeData>::operator->() const;
 template Scaleform::Render::UserDataState::Data * Scaleform::Ptr<Scaleform::Render::UserDataState::Data>::operator->() const;

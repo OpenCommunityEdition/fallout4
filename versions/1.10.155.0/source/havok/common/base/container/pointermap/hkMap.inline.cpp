@@ -2,8 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap(void *, int);
 template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap(hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::InternalInitializer);
 template hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::hkMapBase(hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::InternalInitializer);

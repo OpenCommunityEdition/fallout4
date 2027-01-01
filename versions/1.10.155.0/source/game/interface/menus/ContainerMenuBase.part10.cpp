@@ -12,21 +12,6 @@
 #include "TESObjectREFR.h"
 #include <memory>
 
-// @f4 0x140b096a0
-// DisableHeavyItemsFunc::SetContainerRef   containermenubase.cpp:68
-namespace f4m_140b096b0 {
-void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DisableHeavyItemsFunc_SetContainerRef(void* p0, char* p1)
-{
-    uint32_t l38;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>(p1);
-    l38 = v1;
-    DisableHeavyItemsFunc_FindEncumbrance(p0, &l38);
-}
-}   // namespace f4m_140b096b0
-
 // @f4 0x140b096c0
 // DisableHeavyItemsFunc::IsItemTooHeavy   containermenubase.cpp:77
 namespace f4m_140b096d0 {
@@ -249,59 +234,6 @@ void ContainerMenuBase_dtor(__int64 obj)
     GameMenuBase_dtor(obj);
 }
 }   // namespace f4m_140b0a090
-
-// @f4 0x140b0a7f0
-// ContainerMenuBase::PreDisplay   containermenubase.cpp:679
-namespace f4m_140b0a800 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x2a0];
-    unsigned char m8; // +0x8
-};
-
-void Inventory3DManager_Display(void*);
-
-void ContainerMenuBase_PreDisplay(Object* apArg1)
-{
-    Inventory3DManager_Display(&apArg1->m8);
-}
-}   // namespace f4m_140b0a800
-
-// @f4 0x140b0a810
-// ContainerMenuBase::AdvanceMovie   containermenubase.cpp:667
-namespace f4m_140b0a820 {
-struct FrameUpdate_140b0a820 {
-    float elapsed;
-    float reserved;
-};
-
-struct BarterMenuState_140b0a820 { char unknown; };
-extern const float DAT_1437815e0;
-extern float nsContainerMenuBase_FrameTimeDelta;
-void Inventory3DManager_RotateModel(BarterMenuState_140b0a820* state, const FrameUpdate_140b0a820& update);
-
-class GameMenuBase {
-    char unknown[0x2a0];
-public:
-    void AdvanceMovie(float elapsed, unsigned frame);
-};
-
-struct BarterMenu : GameMenuBase {
-    BarterMenuState_140b0a820 state;
-
-    void ContainerMenuBase_AdvanceMovie(float elapsed, unsigned frame);
-};
-
-void BarterMenu::ContainerMenuBase_AdvanceMovie(float elapsed, unsigned frame)
-{
-    AdvanceMovie(elapsed, frame);
-    nsContainerMenuBase_FrameTimeDelta = elapsed;
-    FrameUpdate_140b0a820 update = { DAT_1437815e0 * elapsed, 0.0f };
-    Inventory3DManager_RotateModel(&state, update);
-}
-}   // namespace f4m_140b0a820
 
 // @f4 0x140b0a870
 // ContainerMenuBase::MapCodeObjectFunctions   containermenubase.cpp:685
@@ -607,81 +539,6 @@ bool ContainerMenuBase_GetPlayerOwnsItem(Entry_140b0ba00* target)
 }
 }   // namespace f4m_140b0ba00
 
-// @f4 0x140b0bad0
-// ContainerMenuBase::ProcessEvent   containermenubase.cpp:1061
-namespace f4m_140b0bae0 {
-extern "C" void* InterfaceStrings_QExamineMenu();
-
-extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
-{
-    void* result = InterfaceStrings_QExamineMenu();
-    uint64_t value = *reinterpret_cast<uint64_t*>(result);
-    if (*reinterpret_cast<uint64_t*>(arg) == value && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
-        uint8_t* obj = reinterpret_cast<uint8_t*>(self) - 0xE8;
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*Func)(void*, void*);
-        Func func = reinterpret_cast<Func>(vtable[0xE8 / 8]);
-        func(obj, nullptr);
-    }
-    return 0;
-}
-}   // namespace f4m_140b0bae0
-
-// @f4 0x140b0bb20
-// ContainerMenuBase::ConfirmInvestment   containermenubase.cpp:980
-namespace f4m_140b0bb30 {
-class ContainerMenuBase;
-
-// src: RTTI (slot 20 of ContainerMenuBase's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ContainerMenuBase_ConfirmInvestment(ContainerMenuBase* object)
-{
-}
-}   // namespace f4m_140b0bb30
-
-// @f4 0x140b0bb30
-// ContainerMenuBase::GetDisplayBarterValues   containermenubase.cpp:986
-namespace f4m_140b0bb40 {
-class ContainerMenuBase;
-
-bool ContainerMenuBase_GetDisplayBarterValues(const ContainerMenuBase*)
-{
-    return false;
-}
-}   // namespace f4m_140b0bb40
-
-// @f4 0x140b0bb40
-// ContainerMenuBase::GetCanEquipItem   containermenubase.cpp:1010
-namespace f4m_140b0bb50 {
-class BarterMenu;
-
-bool ContainerMenuBase_GetCanEquipItem(const BarterMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140b0bb50
-
-// @f4 0x140b0bb50
-// ContainerMenuBase::GetIsItemEquipped   containermenubase.cpp:1016
-namespace f4m_140b0bb60 {
-class BarterMenu;
-
-bool ContainerMenuBase_GetIsItemEquipped(const BarterMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140b0bb60
-
-// @f4 0x140b0bb60
-// ContainerMenuBase::ToggleItemEquipped   containermenubase.cpp:1022
-namespace f4m_140b0bb70 {
-class BarterMenu;
-
-// src: RTTI (slot 25 of BarterMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ContainerMenuBase_ToggleItemEquipped(BarterMenu* object)
-{
-}
-}   // namespace f4m_140b0bb70
-
 // @f4 0x140b0bb70
 // ContainerMenuBase::GetItemValue   containermenubase.cpp:1002
 namespace f4m_140b0bb80 {
@@ -784,41 +641,6 @@ void* ContainerMenuBase_GetInventoryItemByListIndex(uint8_t* self, uint8_t flag,
 }
 }   // namespace f4m_140b0bc40
 
-// @f4 0x140b0c0f0
-// ContainerMenuBase::UpdateItemPickpocketInfo   containermenubase.cpp:903
-namespace f4m_140b0c100 {
-class BarterMenu;
-
-// src: RTTI (slot 31 of BarterMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ContainerMenuBase_UpdateItemPickpocketInfo(BarterMenu* object)
-{
-}
-}   // namespace f4m_140b0c100
-
-// @f4 0x140b0c2c0
-// ContainerMenuBase::ClampItemAmountByWeight   containermenubase.cpp:847
-namespace f4m_140b0c2d0 {
-struct FUN_140b0c2d0_Part
-{
-    void DisableHeavyItemsFunc_IsItemTooHeavy(void* a, void* b, void* c, void* d, bool flag);
-    uint8_t data[8];
-};
-
-// Reasoned: forwards to the part at 0x418.
-struct FUN_140b0c2d0_Owner
-{
-    void ContainerMenuBase_ClampItemAmountByWeight(void* a, void* b, void* c, void* d, bool flag);
-
-    uint8_t            unk000[0x418];
-    FUN_140b0c2d0_Part part; // 0x418
-};
-
-void FUN_140b0c2d0_Owner::ContainerMenuBase_ClampItemAmountByWeight(void* a, void* b, void* c, void* d, bool flag)
-{
-    part.DisableHeavyItemsFunc_IsItemTooHeavy(a, b, c, d, flag);
-}
-}   // namespace f4m_140b0c2d0
-
 // @f4 0x140b0c2e0
 // ContainerMenuBase::UpdateList_Helper   containermenubase.cpp:909
 namespace f4m_140b0c2f0 {
@@ -866,34 +688,6 @@ void ContainerMenuBase_UpdateList_Helper(Context_140b0c2f0* context, Target_140b
     }
 }
 }   // namespace f4m_140b0c2f0
-
-// @f4 0x140b0c3b0
-// ContainerMenuBase::ShowCurrent3D   containermenubase.cpp:965
-namespace f4m_140b0c3c0 {
-extern "C" void Inventory3DManager_StoreModelXRotation(void* self);
-extern "C" void Inventory3DManager_LoadInventoryItem(void* self, void* ptr);
-extern "C" float nsContainerMenuBase_CurrentZoom;
-
-struct Cls_140b0c3c0 {
-    void* vtable;
-};
-
-extern "C" void ContainerMenuBase_ShowCurrent3D(Cls_140b0c3c0* self, int index, uint8_t flag)
-{
-    void* rbx;
-    if (index != -1) {
-        void** vtbl = *reinterpret_cast<void***>(self);
-        rbx = reinterpret_cast<void*(*)(Cls_140b0c3c0*, uint8_t, int)>(vtbl[0x1b])(self, flag, index);
-    } else {
-        rbx = nullptr;
-    }
-    Inventory3DManager_StoreModelXRotation(reinterpret_cast<uint8_t*>(self) + 0x2a0);
-    if (rbx != nullptr) {
-        Inventory3DManager_LoadInventoryItem(reinterpret_cast<uint8_t*>(self) + 0x2a0, rbx);
-    }
-    nsContainerMenuBase_CurrentZoom = 0.0f;
-}
-}   // namespace f4m_140b0c3c0
 
 // @f4 0x140b0c620
 // <lambda_0635c13ca4ea74a2914321fed04fd962>::operator()   aiprocess.h:1380

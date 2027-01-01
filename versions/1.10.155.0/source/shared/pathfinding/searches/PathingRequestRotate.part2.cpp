@@ -32,43 +32,6 @@ Self* PathingRequestRotate_ctor(Self* self)
 }
 }   // namespace f4m_140798090
 
-// @f4 0x1407980c0
-// PathingRequestRotate::PathingRequestRotate   pathingrequestrotate.cpp:39
-namespace f4m_1407980d0 {
-extern "C" void PathingRequest_ctor(void* self, void* arg);
-extern "C" void BSPathingGoal_SetFaceTarget(void* self, void* arg);
-extern "C" void* DAT_142d01158;
-
-extern "C" void* PathingRequestRotate_ctor_2(void* self, void* arg)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    PathingRequest_ctor(self, arg);
-    *reinterpret_cast<void**>(p) = &DAT_142d01158;
-    BSPathingGoal_SetFaceTarget(p + 0x48, arg);
-    return self;
-}
-}   // namespace f4m_1407980d0
-
-// @f4 0x140798100
-// PathingRequestRotate::PathingRequestRotate   pathingrequestrotate.cpp:31
-namespace f4m_140798110 {
-extern char DAT_142d01158;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void PathingRequest_ctor_2(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* PathingRequestRotate_ctor_3(VtableObject* object)
-{
-    PathingRequest_ctor_2(object);
-    object->vtable = &DAT_142d01158;
-    return object;
-}
-}   // namespace f4m_140798110
-
 // @f4 0x140798130
 // PathingRequestRotate::GetType   pathingrequestrotate.cpp:46
 namespace f4m_140798140 {
@@ -101,30 +64,6 @@ int PathingRequestRotate_GetClassType()
 }
 }   // namespace f4m_140798180
 
-// @f4 0x1407984b0
-// PathingRequestRotate::`scalar deleting destructor'
-namespace f4m_1407984c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PathingRequestRotate_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PathingRequest_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1407984c0
-
 // @f4 0x140798510
 // BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::Create   bstcreatefactory.h:110
 namespace f4m_140798520 {
@@ -154,19 +93,6 @@ uint8_t* BSTDerivedCreator_Create(uint8_t* self)
     }
 }
 }   // namespace f4m_140798520
-
-// @f4 0x1407985a0
-// BSPathingActorAttributes::SetSkipRepathRestrictions   bspathingactorattributes.h:186
-namespace f4m_1407985b0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[6] |= 0x200;
-    } else {
-        fields[6] &= ~0x200;
-    }
-}
-}   // namespace f4m_1407985b0
 
 // @f4 0x1407985c0
 // BSPathingRequest::SetSkipRepathRestrictions   bspathingrequest.h:319

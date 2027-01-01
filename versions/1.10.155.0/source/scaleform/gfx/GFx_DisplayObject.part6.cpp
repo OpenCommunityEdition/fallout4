@@ -311,44 +311,6 @@ TransformState_1421e3e20* DisplayObject_ScrollRectInfo_ctor(TransformState_1421e
 }
 }   // namespace f4m_1421e3e20
 
-// @f4 0x1421e3ea0
-// Scaleform::GFx::CharacterHandle::~CharacterHandle   gfx_displayobject.cpp:2085
-namespace f4m_1421e3eb0 {
-struct RefCounted_1421e3eb0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;             
-};
-
-struct Holder_1421e3eb0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    RefCounted_1421e3eb0* first;  
-    RefCounted_1421e3eb0* second; 
-    RefCounted_1421e3eb0* third;  
-};
-
-void GFx_ASStringNode_ReleaseNode(RefCounted_1421e3eb0* object);
-
-void GFx_CharacterHandle_dtor(Holder_1421e3eb0* holder)
-{
-    RefCounted_1421e3eb0* first = holder->third;
-    if (--first->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(first);
-
-    RefCounted_1421e3eb0* second = holder->second;
-    if (--second->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(second);
-
-    RefCounted_1421e3eb0* third = holder->first;
-    if (--third->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(third);
-}
-}   // namespace f4m_1421e3eb0
-
 // @f4 0x1421e3ee0
 // Scaleform::GFx::DisplayObject::~DisplayObject   gfx_displayobject.cpp:1630
 namespace f4m_1421e3ef0 {
@@ -1117,38 +1079,6 @@ void DisplayObjectBase::Clear3D(bool bInherit)
 }
 }   // namespace f4m_1421e47e0
 
-// @f4 0x1421e4880
-// Scaleform::GFx::DisplayObjectBase::ClearProjectionMatrix3D   gfx_displayobject.cpp:327
-namespace f4m_1421e4890 {
-extern void Render_TreeNode_ClearProjectionMatrix3D(uint64_t);
-extern uint64_t GFx_DisplayObjectBase_GetRenderNode(void);
-
-void GFx_DisplayObjectBase_ClearProjectionMatrix3D(void)
-{
-  uint64_t value1;
-
-  value1 = GFx_DisplayObjectBase_GetRenderNode();
-  Render_TreeNode_ClearProjectionMatrix3D((uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_1421e4890
-
-// @f4 0x1421e48a0
-// Scaleform::GFx::DisplayObjectBase::ClearViewMatrix3D   gfx_displayobject.cpp:285
-namespace f4m_1421e48b0 {
-extern void Render_TreeNode_ClearViewMatrix3D(uint64_t);
-extern uint64_t GFx_DisplayObjectBase_GetRenderNode(void);
-
-void GFx_DisplayObjectBase_ClearViewMatrix3D(void)
-{
-  uint64_t value1;
-
-  value1 = GFx_DisplayObjectBase_GetRenderNode();
-  Render_TreeNode_ClearViewMatrix3D((uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_1421e48b0
-
 // @f4 0x1421e5310
 // Scaleform::GFx::DisplayObject::CreateNewInstanceName   gfx_displayobject.cpp:1661
 namespace f4m_1421e5320 {
@@ -1350,45 +1280,6 @@ MovieImpl* DisplayObjectBase::FindMovieImpl() const
 }
 }
 }   // namespace f4m_1421e5660
-
-// @f4 0x1421e5690
-// Scaleform::GFx::CharacterHandle::ForceResolveCharacter   gfx_displayobject.cpp:2125
-namespace f4m_1421e56a0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8(void*, void*);
-};
-
-struct Object3
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-
-void GFx_CharacterHandle_ForceResolveCharacter(Object3* apArg1, Object* apArg2)
-{
-    apArg2->m18->vf8(&apArg1->m18, apArg1);
-}
-}   // namespace f4m_1421e56a0
 
 // @f4 0x1421e56c0
 // Scaleform::GFx::DisplayObject::GetAbsolutePath   gfx_displayobject.cpp:1754
@@ -1792,35 +1683,6 @@ void* GFx_DisplayObjectBase_GetCxform(Object_1421e59a0* object)
 }
 }   // namespace f4m_1421e59a0
 
-// @f4 0x1421e5a20
-// Scaleform::GFx::DisplayObjectBase::GetFOV   gfx_displayobject.cpp:406
-namespace f4m_1421e5a30 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform { namespace GFx {
-
-class DisplayObjectBase
-{
-public:
-    uint8_t unknown000[0x58];
-    struct PerspectiveDataType
-    {
-        double fov;
-    };
-    PerspectiveDataType* pPerspectiveData;
-};
-
-} }
-
-double GFx_DisplayObjectBase_GetFOV(const Scaleform::GFx::DisplayObjectBase* object)
-{
-    Scaleform::GFx::DisplayObjectBase::PerspectiveDataType* perspectiveData = object->pPerspectiveData;
-    if (perspectiveData != nullptr)
-        return perspectiveData->fov;
-    return 0.0;
-}
-}   // namespace f4m_1421e5a30
-
 // @f4 0x1421e5a40
 // Scaleform::GFx::DisplayObjectBase::GetFilters   gfx_displayobject.cpp:554
 namespace f4m_1421e5a50 {
@@ -1840,39 +1702,6 @@ void* GFx_DisplayObjectBase_GetFilters(void* object)
     return 0;
 }
 }   // namespace f4m_1421e5a50
-
-// @f4 0x1421e5ac0
-// Scaleform::GFx::DisplayObjectBase::GetFocalLength   gfx_displayobject.cpp:430
-namespace f4m_1421e5ad0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform { namespace GFx {
-
-class DisplayObjectBase
-{
-public:
-    uint8_t unknown000[0x50];
-    struct PerspectiveDataType
-    {
-        uint8_t unknown000[8];
-        double unknown008;
-    };
-    PerspectiveDataType* pPerspectiveData;
-    uint8_t unknown060[0x10];
-
-    virtual double GetFocalLength(void) const;
-};
-
-}}
-
-double GFx_DisplayObjectBase_GetFocalLength(const Scaleform::GFx::DisplayObjectBase* const object)
-{
-    Scaleform::GFx::DisplayObjectBase::PerspectiveDataType* data = object->pPerspectiveData;
-    if (data != NULL)
-        return data->unknown008;
-    return 0.0;
-}
-}   // namespace f4m_1421e5ad0
 
 // @f4 0x1421e5d40
 // Scaleform::GFx::DisplayObjectBase::GetLevelMatrix   gfx_displayobject.cpp:647
@@ -1979,214 +1808,6 @@ Log* DisplayObjectBase::GetLog() const
 
 }
 }   // namespace f4m_1421e5dc0
-
-// @f4 0x1421e5de0
-// Scaleform::GFx::DisplayObject::GetMask   gfx_displayobject.cpp:1873
-namespace f4m_1421e5df0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual unsigned char vf78();
-    uint8_t pad8[0x70];
-    void* m78; // +0x78
-};
-
-
-void* GFx_DisplayObject_GetMask(Object* apArg1)
-{
-    if (apArg1->m78 != 0)
-    {
-        if (apArg1->vf78() == 0)
-        {
-            return apArg1->m78;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1421e5df0
-
-// @f4 0x1421e5e10
-// Scaleform::GFx::DisplayObject::GetMaskOwner   gfx_displayobject.cpp:1892
-namespace f4m_1421e5e20 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual unsigned char vf78();
-    uint8_t pad8[0x70];
-    void* m78; // +0x78
-};
-
-
-void* GFx_DisplayObject_GetMaskOwner(Object* apArg1)
-{
-    if (apArg1->m78 != 0)
-    {
-        if (apArg1->vf78() != 0)
-        {
-            return apArg1->m78;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1421e5e20
 
 // @f4 0x1421e5e40
 // Scaleform::GFx::DisplayObject::GetMatrix3D   gfx_displayobject.cpp:1929
@@ -3463,38 +3084,6 @@ bool DisplayObjectBase::GetProjectionMatrix3D(Render::Matrix4x4<float>* m, bool 
 }
 }   // namespace f4m_1421e6360
 
-// @f4 0x1421e63e0
-// Scaleform::GFx::DisplayObjectBase::GetRenderContext   gfx_displayobject.cpp:61
-namespace f4m_1421e63f0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    Object3* m10; // +0x10
-};
-
-struct Object3
-{
-    uint8_t pad0[0x2fe0];
-    unsigned char m2fe0; // +0x2fe0
-};
-
-
-void* GFx_DisplayObjectBase_GetRenderContext(Object* apArg1)
-{
-    return &apArg1->m20->m10->m2fe0;
-}
-}   // namespace f4m_1421e63f0
-
 // @f4 0x1421e63f0
 // Scaleform::GFx::DisplayObjectBase::GetRenderNode   gfx_displayobject.cpp:66
 namespace f4m_1421e6400 {
@@ -3648,22 +3237,6 @@ double DisplayObjectBase::GetRotation() const
 }
 }
 }   // namespace f4m_1421e6540
-
-// @f4 0x1421e65a0
-// Scaleform::GFx::DisplayObjectBase::GetScale9Grid   gfx_displayobject.cpp:1555
-namespace f4m_1421e65b0 {
-extern void Render_TreeNode_GetScale9Grid(uint64_t, uint64_t);
-extern uint64_t GFx_DisplayObjectBase_GetRenderNode(void);
-
-uint64_t GFx_DisplayObjectBase_GetScale9Grid(uint64_t argument1,uint64_t argument2)
-{
-  uint64_t value1;
-
-  value1 = GFx_DisplayObjectBase_GetRenderNode();
-  Render_TreeNode_GetScale9Grid((uint64_t)(value1), (uint64_t)(argument2));
-  return argument2;
-}
-}   // namespace f4m_1421e65b0
 
 // @f4 0x1421e65d0
 // Scaleform::GFx::DisplayObjectBase::GetTopMostMouseEntityDef   gfx_displayobject.cpp:1395
@@ -3969,106 +3542,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1421e65e0
 
-// @f4 0x1421e6710
-// Scaleform::GFx::DisplayObjectBase::GetVersion   gfx_displayobject.cpp:801
-namespace f4m_1421e6720 {
-namespace Scaleform
-{
-namespace GFx
-{
-class MovieDefImpl
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual unsigned int GetVersion() const;
-};
-
-class DisplayObjectBase
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
-    virtual void Unknown30();
-    virtual void Unknown31();
-    virtual void Unknown32();
-    virtual void Unknown33();
-    virtual void Unknown34();
-    virtual void Unknown35();
-    virtual void Unknown36();
-    virtual void Unknown37();
-    virtual void Unknown38();
-    virtual void Unknown39();
-    virtual void Unknown40();
-    virtual void Unknown41();
-    virtual void Unknown42();
-    virtual void Unknown43();
-    virtual void Unknown44();
-    virtual void Unknown45();
-    virtual void Unknown46();
-    virtual void Unknown47();
-    virtual void Unknown48();
-    virtual void Unknown49();
-    virtual void Unknown50();
-    virtual void Unknown51();
-    virtual void Unknown52();
-    virtual void Unknown53();
-    virtual void Unknown54();
-    virtual void Unknown55();
-    virtual void Unknown56();
-    virtual void Unknown57();
-    virtual void Unknown58();
-    virtual void Unknown59();
-    virtual void Unknown60();
-    virtual void Unknown61();
-    virtual void Unknown62();
-    virtual void Unknown63();
-    virtual void Unknown64();
-    virtual void Unknown65();
-    virtual MovieDefImpl* GetResourceMovieDef() const;
-
-    unsigned int GetVersion() const;
-};
-
-// src: PC_PDB_2019 0x1421e6720
-unsigned int DisplayObjectBase::GetVersion() const
-{
-    return GetResourceMovieDef()->GetVersion();
-}
-}
-}
-}   // namespace f4m_1421e6720
-
 // @f4 0x1421e6730
 // Scaleform::GFx::DisplayObjectBase::GetViewMatrix3D   gfx_displayobject.cpp:225
 namespace f4m_1421e6740 {
@@ -4286,86 +3759,6 @@ void DisplayObjectBase::GetWorldMatrix3D(Render::Matrix3x4<float>* pmat) const
 }
 }
 }   // namespace f4m_1421e69f0
-
-// @f4 0x1421e6a80
-// Scaleform::GFx::DisplayObjectBase::GetWorldMatrix   gfx_displayobject.cpp:589
-namespace f4m_1421e6a90 {
-// src: PC_PDB_2019 0x1421e6a90
-// Scaleform/GFx/GFx_DisplayObject.cpp: the world matrix is the parent's world matrix with
-// this object's local matrix prepended.
-
-namespace Scaleform
-{
-namespace Render
-{
-    template <typename T>
-    class Matrix2x4Data
-    {
-    public:
-        T M[2][4];
-    };
-
-    template <typename T>
-    class Matrix2x4 : public Matrix2x4Data<T>
-    {
-    public:
-        Matrix2x4& operator=(const Matrix2x4& m)
-        {
-            this->M[0][0] = m.M[0][0]; this->M[0][1] = m.M[0][1]; this->M[0][2] = m.M[0][2]; this->M[0][3] = m.M[0][3];
-            this->M[1][0] = m.M[1][0]; this->M[1][1] = m.M[1][1]; this->M[1][2] = m.M[1][2]; this->M[1][3] = m.M[1][3];
-            return *this;
-        }
-
-        Matrix2x4& Prepend(const Matrix2x4& m);
-    };
-}
-
-namespace GFx
-{
-    typedef Render::Matrix2x4<float> Matrix;
-
-    class InteractiveObject;
-
-    class DisplayObjectBase
-    {
-    public:
-        virtual ~DisplayObjectBase();
-        virtual void SetMatrix(const Matrix& m);
-        virtual const Matrix& GetMatrix() const;
-
-        InteractiveObject* GetParent() const { return pParent; }
-        void GetWorldMatrix(Matrix* pmat) const;
-
-        void* pWeakProxy;                // 0x08
-        int RefCount;                    // 0x10
-        void* pLog;                      // 0x18
-        void* pASRoot;                   // 0x20
-        unsigned int Id;                 // 0x28
-        int Depth;                       // 0x2c
-        unsigned int CreateFrame;        // 0x30
-        InteractiveObject* pParent;      // 0x38
-    };
-
-    class InteractiveObject : public DisplayObjectBase
-    {
-    };
-
-    void DisplayObjectBase::GetWorldMatrix(Matrix* pmat) const
-    {
-        InteractiveObject* pparent = GetParent();
-        if (pparent)
-        {
-            pparent->GetWorldMatrix(pmat);
-            pmat->Prepend(GetMatrix());
-        }
-        else
-        {
-            *pmat = GetMatrix();
-        }
-    }
-}
-}
-}   // namespace f4m_1421e6a90
 
 // @f4 0x1421e6b00
 // Scaleform::GFx::DisplayObjectBase::GetX   gfx_displayobject.cpp:1278
@@ -4921,28 +4314,6 @@ double Scaleform::GFx::DisplayObjectBase::GetZScale() const
     return GetGeomData(geomData).ZScale;
 }
 }   // namespace f4m_1421e6e40
-
-// @f4 0x1421e6ea0
-// Scaleform::GFx::DisplayObjectBase::GlobalToLocal3D   gfx_displayobject.cpp:736
-namespace f4m_1421e6eb0 {
-struct Vec2_1421e6eb0 {
-    float x;   
-    float y;   
-    uint32_t unk08; 
-};
-
-void GFx_DisplayObjectBase_GlobalToLocal(void* self, float* out);
-
-Vec2_1421e6eb0* GFx_DisplayObjectBase_GlobalToLocal3D(void* self, Vec2_1421e6eb0* result)
-{
-    float tmp[2];
-    GFx_DisplayObjectBase_GlobalToLocal(self, tmp);
-    result->unk08 = 0;
-    result->x = tmp[0];
-    result->y = tmp[1];
-    return result;
-}
-}   // namespace f4m_1421e6eb0
 
 // @f4 0x1421e6ee0
 // Scaleform::GFx::DisplayObjectBase::GlobalToLocal   gfx_displayobject.cpp:717
@@ -5700,25 +5071,6 @@ bool DisplayObjectBase::Is3D(bool inherit) const
 }
 }   // namespace f4m_1421e71c0
 
-// @f4 0x1421e7240
-// Scaleform::GFx::DisplayObjectBase::IsAncestor   gfx_displayobject.cpp:1424
-namespace f4m_1421e7250 {
-bool GFx_DisplayObjectBase_IsAncestor(int64_t argument1,int64_t argument2)
-{
-  int64_t value1;
-
-  value1 = *(int64_t *)(argument2 + 0x38);
-  while( true ) {
-    if (value1 == 0) {
-      return 0;
-    }
-    if (value1 == argument1) break;
-    value1 = *(int64_t *)(value1 + 0x38);
-  }
-  return 1;
-}
-}   // namespace f4m_1421e7250
-
 // @f4 0x1421e7270
 // Scaleform::GFx::DisplayObjectBase::IsBatchingDisabled   gfx_displayobject.cpp:1609
 namespace f4m_1421e7280 {
@@ -6174,16 +5526,6 @@ void DisplayObjectBase::OnEventUnload() {
 } // namespace Scaleform
 }   // namespace f4m_1421e7ab0
 
-// @f4 0x1421e7b30
-// Scaleform::GFx::DisplayObjectBase::OnUnloading   gfx_displayobject.cpp:838
-namespace f4m_1421e7b40 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_DisplayObjectBase_OnUnloading()
-{
-    return true;
-}
-}   // namespace f4m_1421e7b40
-
 // @f4 0x1421e7d10
 // Scaleform::GFx::DisplayObject::ResetClipDepth   gfx_displayobject.cpp:1787
 namespace f4m_1421e7d20 {
@@ -6290,56 +5632,6 @@ void GFx_CharacterHandle_ResetName(Self_1421e7de0* self, Source_1421e7de0* sourc
     self->second = object;
 }
 }   // namespace f4m_1421e7de0
-
-// @f4 0x1421e7e30
-// Scaleform::GFx::CharacterHandle::ResolveCharacter   gfx_displayobject.cpp:2117
-namespace f4m_1421e7e40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-namespace GFx {
-
-class DisplayObject;
-
-struct Resolver
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual DisplayObject* unknown040(const void* handle);
-};
-
-struct MovieImpl
-{
-    uint8_t unknown000[0x18];
-    Resolver* resolver;
-};
-
-struct CharacterHandle
-{
-    uint8_t unknown000[8];
-    DisplayObject* character;
-    uint8_t unknown010[8];
-    uint8_t unknown018[8];
-};
-
-}
-}
-
-Scaleform::GFx::DisplayObject* GFx_CharacterHandle_ResolveCharacter(
-    Scaleform::GFx::CharacterHandle const* handle,
-    Scaleform::GFx::MovieImpl* movie)
-{
-    if (handle->character != nullptr)
-        return handle->character;
-    return movie->resolver->unknown040(&handle->unknown018);
-}
-}   // namespace f4m_1421e7e40
 
 // @f4 0x1421e80a0
 // Scaleform::GFx::DisplayObject::SetAcceptAnimMoves   gfx_displayobject.cpp:1761
@@ -6682,14 +5974,6 @@ namespace Scaleform { namespace GFx
 } }
 }   // namespace f4m_1421e8440
 
-// @f4 0x1421e8490
-// Scaleform::GFx::DisplayObjectBase::SetDirtyFlag   gfx_displayobject.cpp:1435
-namespace f4m_1421e84a0 {
-// Empty stub: returns immediately without touching any state.
-void GFx_DisplayObjectBase_SetDirtyFlag() {
-}
-}   // namespace f4m_1421e84a0
-
 // @f4 0x1421e84a0
 // Scaleform::GFx::DisplayObjectBase::SetFOV   gfx_displayobject.cpp:388
 namespace f4m_1421e84b0 {
@@ -6774,23 +6058,6 @@ void DisplayObjectBase::GFx_DisplayObjectBase_SetFOV(double fovdeg)
     }
 }
 }   // namespace f4m_1421e84b0
-
-// @f4 0x1421e8570
-// Scaleform::GFx::DisplayObjectBase::SetFilters   gfx_displayobject.cpp:544
-namespace f4m_1421e8580 {
-void* Render_TreeNode_SetFilters(void*, void*);
-void* GFx_DisplayObjectBase_GetRenderNode(void*);
-
-void GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
-{
-    void* result = GFx_DisplayObjectBase_GetRenderNode(apArg1);
-    if (result != 0)
-    {
-        void* result2 = GFx_DisplayObjectBase_GetRenderNode(apArg1);
-        Render_TreeNode_SetFilters(result2, apArg2);
-    }
-}
-}   // namespace f4m_1421e8580
 
 // @f4 0x1421e85b0
 // Scaleform::GFx::DisplayObjectBase::SetFocalLength   gfx_displayobject.cpp:412
@@ -7206,119 +6473,6 @@ void DisplayObject::SetMask(DisplayObject* pmaskSprite) throw()
 }  // namespace GFx
 }  // namespace Scaleform
 }   // namespace f4m_1421e8e70
-
-// @f4 0x1421e9060
-// Scaleform::GFx::DisplayObject::SetMaskOwner   gfx_displayobject.cpp:1883
-namespace f4m_1421e9070 {
-struct Object_1421e9070
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
-    virtual void unk260();
-    virtual void unk268();
-    virtual bool unk270();
-
-    uint8_t unk08_pad[0x70];
-    void*   unk78_field;
-    uint8_t unk80_pad[0x8];
-    uint16_t flags;
-};
-
-void GFx_DisplayObject_SetMask(Object_1421e9070* self, int arg);
-
-void GFx_DisplayObject_SetMaskOwner(Object_1421e9070* self, void* value)
-{
-    if (self->unk78_field != 0)
-    {
-        if (!self->unk270())
-        {
-            if (self->unk78_field != 0)
-                GFx_DisplayObject_SetMask(self, 0);
-        }
-    }
-
-    self->unk78_field = value;
-
-    if (value != 0)
-        self->flags |= 4;
-    else
-        self->flags &= 0xFFFB;
-}
-}   // namespace f4m_1421e9070
 
 // @f4 0x1421e9460
 // Scaleform::GFx::DisplayObjectBase::SetMatrix3D   gfx_displayobject.cpp:209
@@ -8085,63 +7239,6 @@ void GFx_DisplayObjectBase_SetRendererString(uint64_t argument1,uint64_t argumen
   return;
 }
 }   // namespace f4m_1421e9cf0
-
-// @f4 0x1421ea070
-// Scaleform::GFx::DisplayObjectBase::SetScale9Grid   gfx_displayobject.cpp:1549
-namespace f4m_1421ea080 {
-extern void Render_TreeNode_SetScale9Grid(uint64_t, uint64_t);
-extern uint64_t GFx_DisplayObjectBase_GetRenderNode(void);
-
-void GFx_DisplayObjectBase_SetScale9Grid(uint64_t argument1,uint64_t argument2)
-{
-  uint64_t value1;
-
-  value1 = GFx_DisplayObjectBase_GetRenderNode();
-  Render_TreeNode_SetScale9Grid((uint64_t)(value1), (uint64_t)(argument2));
-  return;
-}
-}   // namespace f4m_1421ea080
-
-// @f4 0x1421ea800
-// Scaleform::GFx::DisplayObjectBase::SetVisibleFlag   gfx_displayobject.cpp:563
-namespace f4m_1421ea810 {
-// void Scaleform::GFx::DisplayObjectBase::SetVisibleFlag(bool v)
-// src: PC_PDB_2019 0x1421ea810
-namespace Scaleform {
-namespace Render { class TreeNode { public: void SetVisible(bool visible); }; }
-namespace GFx {
-
-class DisplayObjectBase
-{
-public:
-    enum { Mask_Visible = 0x4000 };
-    char pad[0x48];
-    Render::TreeNode* pRenNode;
-    char pad2[0x6a - 0x50];
-    unsigned short Flags;
-
-    Render::TreeNode* GetRenderNode() const;
-    void SetVisibleFlag(bool v);
-};
-
-// src: PC_PDB_2019 0x1421ea810
-void DisplayObjectBase::SetVisibleFlag(bool v)
-{
-    if (v)
-    {
-        Flags |= Mask_Visible;
-        if (pRenNode)
-            pRenNode->SetVisible(v);
-    }
-    else
-    {
-        Flags &= ~Mask_Visible;
-        GetRenderNode()->SetVisible(false);
-    }
-}
-
-}}
-}   // namespace f4m_1421ea810
 
 // @f4 0x1421eaea0
 // Scaleform::GFx::DisplayObjectBase::SetXRotation   gfx_displayobject.cpp:1108

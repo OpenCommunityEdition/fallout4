@@ -9,6 +9,14 @@ namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_4ByteImpl; }
 #include "scaleform/kernel/sf_threads.h"
 #include "scaleform/kernel/sf_threadswinapi.local.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void Scaleform::HashSetBase<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp, Scaleform::ThreadList::ThreadHashOp, Scaleform::AllocatorGH<Scaleform::Thread *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp>>::Remove<Scaleform::Thread *>(Scaleform::Thread *const &);
 template void Scaleform::HashSetBase<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp, Scaleform::ThreadList::ThreadHashOp, Scaleform::AllocatorGH<Scaleform::Thread *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp>>::add<Scaleform::Thread *>(void *, Scaleform::Thread *const &, unsigned __int64);
 template Scaleform::AtomicInt<unsigned long>::AtomicInt();
@@ -21,6 +29,8 @@ template Scaleform::HashSet<Scaleform::Thread *, Scaleform::ThreadList::ThreadHa
 template Scaleform::HashSetBase<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp, Scaleform::ThreadList::ThreadHashOp, Scaleform::AllocatorGH<Scaleform::Thread *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp>>::~HashSetBase();
 template long Scaleform::AtomicInt<long>::operator=(long);
 template unsigned long Scaleform::AtomicInt<unsigned long>::operator=(unsigned long);
+template struct EmitConversion<Scaleform::AtomicValueBase<long>, long>;
+template struct EmitConversion<Scaleform::AtomicValueBase<unsigned long>, unsigned long>;
 template unsigned long Scaleform::AtomicInt<unsigned long>::operator&=(unsigned long);
 template unsigned long Scaleform::AtomicInt<unsigned long>::operator|=(unsigned long);
 template void Scaleform::HashSetBase<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp, Scaleform::ThreadList::ThreadHashOp, Scaleform::AllocatorGH<Scaleform::Thread *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Thread *, Scaleform::ThreadList::ThreadHashOp>>::CheckExpand(void *);

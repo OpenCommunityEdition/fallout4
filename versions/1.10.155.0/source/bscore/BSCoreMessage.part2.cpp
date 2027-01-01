@@ -127,30 +127,6 @@ void BSCoreMessage_Message(void* context, const char* format, ...)
 }
 }   // namespace f4m_141b15ec0
 
-// @f4 0x141b15f30
-// BSCoreMessage::SetWarningContext   bscoremessage.cpp:633
-namespace f4m_141b15f40 {
-extern __declspec(thread) unsigned int BSCoreMessage_sCurrentWarningContext;
-
-// src: reasoned; stores the thread-local value. Name unknown.
-void BSCoreMessage_SetWarningContext(unsigned int value)
-{
-    BSCoreMessage_sCurrentWarningContext = value;
-}
-}   // namespace f4m_141b15f40
-
-// @f4 0x141b15f60
-// BSCoreMessage::QWarningContext   bscoremessage.cpp:641
-namespace f4m_141b15f70 {
-extern __declspec(thread) unsigned int BSCoreMessage_sCurrentWarningContext;
-
-// src: reasoned; the thread-local value. Name unknown.
-unsigned int BSCoreMessage_QWarningContext()
-{
-    return BSCoreMessage_sCurrentWarningContext;
-}
-}   // namespace f4m_141b15f70
-
 // @f4 0x141b15fb0
 // BSCoreMessage::GetWarningContextFromName   bscoremessage.cpp:249
 namespace f4m_141b15fc0 {

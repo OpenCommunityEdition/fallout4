@@ -7,11 +7,20 @@ class __declspec(dllexport) hclAntiPinchConstraintInstanceData;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::constructWithCopy<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>(hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> *, int, hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> const &, hkTrait::TraitBool<0>);
@@ -27,6 +36,7 @@ template hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned 
 template void hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>::operator=(hclAntiPinchConstraintInstanceData::State);
 template hclAntiPinchConstraintSet::PerParticle const & hkArrayBase<hclAntiPinchConstraintSet::PerParticle>::operator[](int) const;
 template hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> & hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>::operator[](int);
+template struct EmitConversion<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>, hclAntiPinchConstraintInstanceData::State>;
 template void hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char>>::_setSize(hkMemoryAllocator &, int, hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> const &);

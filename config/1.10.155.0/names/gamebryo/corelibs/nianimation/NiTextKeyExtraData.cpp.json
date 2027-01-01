@@ -35,12 +35,9 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "5": {
-"?NiExtraData_SaveBinary@f4m_141c46b70@@YAXPEAUTextKeyExtraDataSaveView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
 "?NiExtraData_ms_RTTI@f4m_142af1d10@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1d10@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiTextKeyExtraData_ms_RTTI@f4m_142af1d10@@3UTypeRegistration@1@A": "?ms_RTTI@NiTextKeyExtraData@@2VNiRTTI@@B",
-"?NiTextKey_SaveBinary@f4m_141c46b70@@YAXPEAUTextKeySaveKey@1@AEAUPairStream@1@@Z": "?SaveBinary@NiTextKey@@QEAAXAEAVNiStream@@@Z",
-"?SaveBinary@f4m_141c46b70@@YAXPEAUTextKeyExtraDataSaveView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiTextKeyExtraData@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af1d10@@YAXXZ": "`dynamic initializer for 'NiTextKeyExtraData::ms_RTTI''",
 "NiExtraData_RegisterStreamables": "?RegisterStreamables@NiExtraData@@UEAA_NAEAVNiStream@@@Z",
 "NiTextKey_RegisterStreamables": "?RegisterStreamables@NiTextKey@@QEAAXAEAVNiStream@@@Z"

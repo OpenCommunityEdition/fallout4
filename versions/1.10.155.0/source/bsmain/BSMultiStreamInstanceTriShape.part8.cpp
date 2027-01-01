@@ -10,108 +10,6 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 
-// @f4 0x141cc2f70
-// BSMultiStreamInstanceTriShape::CopyMembers   bsmultistreaminstancetrishape.cpp:158
-namespace f4m_141cc2f80 {
-extern "C" void BSTriShape_CopyMembers(void* self, void* other);
-
-struct Cls_141cc2f80 {
-    uint8_t unk00[0x188];
-    uint32_t f188;
-    uint32_t f18c;
-    uint32_t f190;
-};
-
-extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(Cls_141cc2f80* self, Cls_141cc2f80* other)
-{
-    BSTriShape_CopyMembers(self, other);
-    other->f188 = self->f188;
-    other->f18c = self->f18c;
-    other->f190 = self->f190;
-}
-}   // namespace f4m_141cc2f80
-
-// @f4 0x141cc2fc0
-// BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape   bsmultistreaminstancetrishape.cpp:147
-namespace f4m_141cc2fd0 {
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
-
-template <class T, class Allocator> class BSTArray {
-public:
-    Allocator allocator;
-    BSTArrayBase count;
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&count); }
-};
-
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
-
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
-
-class BSTriShape : public BSGeometry {
-public:
-    BSTriShape();
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-
-};
-
-static_assert(sizeof(BSTriShape) == 0x170, "BSTriShape layout");
-class BSInstanceTriShape : public BSTriShape {};
-class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
-public:
-    struct InstanceGroup;
-    BSMultiStreamInstanceTriShape();
-    virtual ~BSMultiStreamInstanceTriShape();
-    BSTArray<InstanceGroup*, BSTArrayHeapAllocator> GroupsA;
-    unsigned int uiNumTrianglesPerInstance, uiMaxInstancesPerGroup;
-    float fMaxFar;
-    unsigned short* pfInstanceDataBuffer;
-    unsigned int uiCurrentGroupInstanceCount, uiCurrentGroupFloatsPerInstance, uiActiveGroupCount;
-};
-
-// src: PC_PDB_2019 0x141cc2fd0
-BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
-    uiNumTrianglesPerInstance(0), uiMaxInstancesPerGroup(0), fMaxFar(0),
-    pfInstanceDataBuffer(0), uiCurrentGroupInstanceCount(0),
-    uiCurrentGroupFloatsPerInstance(0), uiActiveGroupCount(0)
-{
-    type = 10;
-}
-}   // namespace f4m_141cc2fd0
-
 // @f4 0x141cc3370
 // BSMultiStreamInstanceTriShape::GetRenderableTris   bsmultistreaminstancetrishape.cpp:668
 namespace f4m_141cc3380 {
@@ -161,47 +59,6 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t argument1)
 
 }
 }   // namespace f4m_141cc3380
-
-// @f4 0x141cc33b0
-// BSMultiStreamInstanceTriShape::BeginAddingInstances   bsmultistreaminstancetrishape.cpp:179
-namespace f4m_141cc33c0 {
-// The engine's heap.  src: modding community (MemoryManager)
-class ScrapHeap;
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
-
-struct GeometryBuilder {
-    void BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t capacity);
-
-    uint8_t unk000[0x198];
-    void* buffer;
-    uint32_t used;
-    uint32_t capacity;
-};
-
-// Starts a build: records the capacity and takes a 256 KB scratch buffer.
-void GeometryBuilder::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t newCapacity) {
-    capacity = newCapacity;
-    used = 0;
-    buffer = ScrapHeap_Allocate(GetMemoryManager().GetThreadScrapHeap(), 0x40000, 8);
-}
-}   // namespace f4m_141cc33c0
 
 // @f4 0x141cc3420
 // BSMultiStreamInstanceTriShape::AddInstances   bsmultistreaminstancetrishape.cpp:192
@@ -799,49 +656,6 @@ BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup(const NiPoint3& arCe
     this->pVertexStream = IRendererResourceManager_pInstance->CreateVertexBuffer(&uisize, apfInstanceData, 0, 0);
 }
 }   // namespace f4m_141cc5110
-
-// @f4 0x141cc5450
-// BSMultiStreamInstanceTriShape::InstanceGroup::~InstanceGroup   bsmultistreaminstancetrishape.cpp:78
-namespace f4m_141cc5460 {
-extern "C" void* IRendererResourceManager_pInstance;
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" void* DAT_142c4cc38;
-
-extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(void* self)
-{
-    void* obj = IRendererResourceManager_pInstance;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void (*Func)(void*, void*);
-    Func func = reinterpret_cast<Func>(vtable[0x148 / 8]);
-    func(obj, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x40));
-    *reinterpret_cast<void**>(self) = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141cc5460
-
-// @f4 0x141cc5520
-// BSMultiStreamInstanceTriShape::`scalar deleting destructor'
-namespace f4m_141cc5530 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiStreamInstanceTriShape_dtor(void*, int);
-
-void* BSMultiStreamInstanceTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSMultiStreamInstanceTriShape_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc5530
 
 // @f4 0x141cc5580
 // BSMultiStreamInstanceTriShape::InstanceGroup::`scalar deleting destructor'

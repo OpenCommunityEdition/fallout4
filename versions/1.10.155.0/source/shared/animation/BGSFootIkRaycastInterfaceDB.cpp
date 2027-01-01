@@ -32,6 +32,10 @@ void CachedRaycastData::SetGraphCastResults(bool abResults) {
     bGraphCastResults = abResults;
 }
 
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CachedRaycastData::QRefr() const {
+    return hRefr;
+}
+
 void CachedRaycastData::getNearbyRigidBodies(const hkVector4f &arVector4f, float afValue, unsigned int auiValue,
                                              hkArray<hkReferencedObject *, hkContainerHeapAllocator> &arArray) const {}
 

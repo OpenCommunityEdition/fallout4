@@ -1,5 +1,13 @@
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "bscore/bsspinlock.h"
+#include "bscore/win32/bsmemoryutility_win32.inl"
+#include "bsmain/bstexturearray.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
 #include "shared/misc/xgamesetting.h"
 
@@ -11,6 +19,15 @@ namespace { extern bool bConstantsAllowForBlinking; }
 namespace { extern float fBlinkDownTimeRecip; }
 namespace { extern float fBlinkUpTimeRecip; }
 namespace { extern float fBlendInTimeRecip; }
+namespace { extern SettingT<GameSettingCollection> fSpeechDelay; }
+namespace { void UpdateBlinkDownTimeRecip(const Setting &); }
+namespace SettingHandlerMap { void InstallSettingHandler(Setting *, void (*)(const Setting &)); }
+namespace { void UpdateBlinkUpTimeRecip(const Setting &); }
+namespace { extern SettingT<GameSettingCollection> fBlendInTimeAtStartOfLine; }
+namespace { void UpdateBlendInTimeRecip(const Setting &); }
+namespace { void UpdateConstantsForBlinking(const Setting &); }
+namespace { extern SettingT<GameSettingCollection> fLidsFollowingEyesScale; }
+namespace FaceEmotionalIdles { const BSFixedString &GetCurrentExpression(const InstanceData &); }
 
 SettingT<GameSettingCollection> fEyeUpMaximumTexCoordOffset("fEyeUpMaximumTexCoordOffset", 0.08f);
 SettingT<GameSettingCollection> fEyeDownMaximumTexCoordOffset("fEyeDownMaximumTexCoordOffset", -0.1f);
@@ -81,6 +98,21 @@ void UpdateConstantsForBlinking(const Setting &arSetting) {
     }
 }
 
+}  // namespace
+
+float BSFaceGenAnimationData::GetSpeechDelay() {
+    return fSpeechDelay.Float();
+}
+
+const BSFixedString &BSFaceGenAnimationData::Tag() {
+    static BSFixedString tag("FAD");
+    return tag;
+}
+
+BSFaceGenAnimationData::~BSFaceGenAnimationData() {}
+
+namespace {
+
 void UpdateToRecip(const Setting &arSetting, float *apValue) {
     if (arSetting.Float() > 0.001f)
         *apValue = 1.0f / arSetting.Float();
@@ -135,6 +167,59 @@ void UpdateBlendInTimeRecip(const Setting &arSetting) {
         fBlendInTimeRecip = 0.0f;
 }
 
+}  // namespace
+
+void BSFaceGenAnimationData::InitSDM() {
+    SettingHandlerMap::InstallSettingHandler(&fBlinkDownTime, UpdateBlinkDownTimeRecip);
+    SettingHandlerMap::InstallSettingHandler(&fBlinkUpTime, UpdateBlinkUpTimeRecip);
+    SettingHandlerMap::InstallSettingHandler(&fBlendInTimeAtStartOfLine, UpdateBlendInTimeRecip);
+    SettingHandlerMap::InstallSettingHandler(&fBlinkDelayMin, UpdateConstantsForBlinking);
+    SettingHandlerMap::InstallSettingHandler(&fBlinkDelayMax, UpdateConstantsForBlinking);
+}
+
+void BSFaceGenAnimationData::KillSDM() {}
+
+void BSFaceGenAnimationData::ResetCurrentMorphs(float afTime) {
+    AnimLock.Lock();
+    if (afTime == 0.0f)
+        memset(CurrentSpeechMorphData, 0, 216);
+    AnimLock.Unlock();
+}
+
+void BSFaceGenAnimationData::ResetCurrentMorphsForDeath(float afTime) {
+    ResetCurrentMorphs(afTime);
+    eBlinkState = PreDead;
+    fBlinkTime = afTime;
+}
+
+void BSFaceGenAnimationData::SetDead(bool abDead, bool abInstant) {
+    if (abDead) {
+        if (!bDead) {
+            float fValue = abInstant ? 0 : 1.0f;
+            ResetCurrentMorphs(fValue);
+            fBlinkTime = fValue;
+            eBlinkState = PreDead;
+            bDead = abDead;
+            bChangedLastUpdate = true;
+        }
+    } else if (bDead) {
+        bDead = false;
+        eBlinkState = PreBlink;
+        ResetCurrentMorphs(abInstant ? 0 : 1.0f);
+        bChangedLastUpdate = true;
+    }
+}
+
+void BSFaceGenAnimationData::SetLidsToFollowEyes(float afEyeUpDown) {
+    if (afEyeUpDown != fLidsFollowingEyes) {
+        float fFloat = fLidsFollowingEyesScale.Float();
+        bMustUpdate = true;
+        fLidsFollowingEyes = fFloat * afEyeUpDown;
+    }
+}
+
+namespace {
+
 SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond("fAllowedBlendLipMorphOutSpeedPerSecond", 5.0f);
 SettingT<GameSettingCollection> fBlendOutTimeAtEndOfLine("fBlendOutTimeAtEndOfLine", 0.5f);
 
@@ -144,4 +229,19 @@ void BlendInLipFile(float afWeight, float afWeightLips, float *apModify, unsigne
         apModify[i] *= abGenerated && !BSFaceGenMorphData::Morphs[i].bBlendIn ? afWeightLips : afWeight;
 }
 
+bool BlendOutLipFile(float afBlendOutTime, float afCurrentTimeAfterBlendOutStarts, float *apModify, unsigned int auiNumValues) {
+    if (afCurrentTimeAfterBlendOutStarts < afBlendOutTime) {
+        float fscale = 1.0f - afCurrentTimeAfterBlendOutStarts / afBlendOutTime;
+        for (unsigned int i = 0; i < auiNumValues; ++i)
+            apModify[i] *= fscale;
+    } else {
+        BSmemset(apModify, 0, static_cast<unsigned __int64>(auiNumValues) * 4);
+    }
+    return true;
+}
+
 }  // namespace
+
+const BSFixedString &BSFaceGenAnimationData::GetEmotionalExpression() const {
+    return FaceEmotionalIdles::GetCurrentExpression(EmotionalIdleHandle);
+}

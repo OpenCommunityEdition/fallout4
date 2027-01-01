@@ -9,128 +9,6 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 
-// @f4 0x140b85a20
-// LocalMapCameraUpdate::RegisterSink   pipboymapmenu.cpp:93
-namespace f4m_140b85a30 {
-struct Object;
-struct Owner;
-Owner* LocalMapCameraUpdate_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapCameraUpdate_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(LocalMapCameraUpdate_QEventSource(object), object);
-}
-}   // namespace f4m_140b85a30
-
-// @f4 0x140b85a50
-// LocalMapCameraUpdate::UnregisterSink   pipboymapmenu.cpp:98
-namespace f4m_140b85a60 {
-struct Object;
-struct Owner;
-Owner* LocalMapCameraUpdate_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapCameraUpdate_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(LocalMapCameraUpdate_QEventSource(object), object);
-}
-}   // namespace f4m_140b85a60
-
-// @f4 0x140b85a80
-// LocalMapCameraUpdate::Notify   pipboymapmenu.cpp:102
-namespace f4m_140b85a90 {
-// An empty tag object.
-struct Tag140b85a90 {
-};
-// Get the target.
-void* LocalMapCameraUpdate_QEventSource();
-void BSTEventSource_Notify(void* target, const Tag140b85a90& tag);
-
-void LocalMapCameraUpdate_Notify()
-{
-    BSTEventSource_Notify(LocalMapCameraUpdate_QEventSource(), Tag140b85a90());
-}
-}   // namespace f4m_140b85a90
-
-// @f4 0x140b85ab0
-// LocalMapRendered::RegisterSink   pipboymapmenu.cpp:117
-namespace f4m_140b85ac0 {
-struct Object;
-struct Owner;
-Owner* LocalMapRendered_QEventSource(Object* object);
-void BSTEventSource_RegisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapRendered_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink_2(LocalMapRendered_QEventSource(object), object);
-}
-}   // namespace f4m_140b85ac0
-
-// @f4 0x140b85ae0
-// LocalMapRendered::UnregisterSink   pipboymapmenu.cpp:122
-namespace f4m_140b85af0 {
-struct Object;
-struct Owner;
-Owner* LocalMapRendered_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapRendered_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink_2(LocalMapRendered_QEventSource(object), object);
-}
-}   // namespace f4m_140b85af0
-
-// @f4 0x140b85b10
-// LocalMapRendered::Notify   pipboymapmenu.cpp:126
-namespace f4m_140b85b20 {
-// An empty tag object.
-struct Tag140b85b20 {
-};
-// Get the target.
-void* LocalMapRendered_QEventSource();
-void BSTEventSource_Notify_2(void* target, const Tag140b85b20& tag);
-
-void LocalMapRendered_Notify()
-{
-    BSTEventSource_Notify_2(LocalMapRendered_QEventSource(), Tag140b85b20());
-}
-}   // namespace f4m_140b85b20
-
-// @f4 0x140b85b40
-// LocalMapPostRendered::RegisterSink   pipboymapmenu.cpp:141
-namespace f4m_140b85b50 {
-struct Object;
-struct Owner;
-Owner* LocalMapPostRendered_QEventSource(Object* object);
-void BSTEventSource_RegisterSink_3(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapPostRendered_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink_3(LocalMapPostRendered_QEventSource(object), object);
-}
-}   // namespace f4m_140b85b50
-
-// @f4 0x140b85b70
-// LocalMapPostRendered::UnregisterSink   pipboymapmenu.cpp:146
-namespace f4m_140b85b80 {
-struct Object;
-struct Owner;
-Owner* LocalMapPostRendered_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink_3(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocalMapPostRendered_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink_3(LocalMapPostRendered_QEventSource(object), object);
-}
-}   // namespace f4m_140b85b80
-
 // @f4 0x140b85ba0
 // LocalMapPostRendered::Notify   pipboymapmenu.cpp:150
 namespace f4m_140b85bb0 {
@@ -882,18 +760,6 @@ void PipboyMapMenu::CheckForMapTexturesLoaded()
 }
 }   // namespace f4m_140b87b20
 
-// @f4 0x140b880f0
-// PipboyMapMenu::ClearPlayerMarker   pipboymapmenu.cpp:972
-namespace f4m_140b88100 {
-extern void* pPlayer_f;
-void PlayerCharacter_RemovePlayerMapMarker(void*);
-
-void PipboyMapMenu_ClearPlayerMarker()
-{
-    PlayerCharacter_RemovePlayerMapMarker(pPlayer_f);
-}
-}   // namespace f4m_140b88100
-
 // @f4 0x140b88530
 // LocalMapCameraUpdate::`anonymous namespace'::QEventSource   pipboymapmenu.cpp:87
 namespace f4m_140b88540 {
@@ -1103,17 +969,6 @@ void GetLoadedAreaExtents(NiPoint3& minimum, NiPoint3& maximum, bool companionMa
 }
 }
 }   // namespace f4m_140b88aa0
-
-// @f4 0x140b88be0
-// nsPipboy_LocalMap::GetLoadedAreaExtents   pipboymapmenu.cpp:219
-namespace f4m_140b88bf0 {
-void nsPipboy_LocalMap_GetLoadedAreaExtents(void*, void*, int);
-
-void nsPipboy_LocalMap_GetLoadedAreaExtents_2(void* apArg1, void* apArg2)
-{
-    nsPipboy_LocalMap_GetLoadedAreaExtents(apArg1, apArg2, 0);
-}
-}   // namespace f4m_140b88bf0
 
 // @f4 0x140b88bf0
 // nsPipboy_LocalMap::InitRenderer   pipboymapmenu.cpp:224
@@ -2976,47 +2831,6 @@ void BSTEventSource_dtor_3(Object* object) {
 }
 }   // namespace f4m_140b8b660
 
-// @f4 0x140b8b7c0
-// PipboyPrimitiveValue<BSStringT<char,-1,DynamicMemoryManagementPol> >::operator BSStringT<char,-1,DynamicMemoryManagementPol>   pipboyprimitivevalue.h:111
-namespace f4m_140b8b7d0 {
-void BSStringT_Set(char*, char*, uint32_t);
-extern char DAT_142c4bb83[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_op_convert(char* arg0, char* arg1)
-{
-    *reinterpret_cast<char**>(arg1) = 0;
-    *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = 0;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value2 = value1 != 0 ? value1 : DAT_142c4bb83;
-    BSStringT_Set(arg1, value2, 0);
-    return arg1;
-}
-}   // namespace f4m_140b8b7d0
-
-// @f4 0x140b8b800
-// PipboyPrimitiveValue<BGSLocalizedString>::operator BGSLocalizedString   pipboyprimitivevalue.h:111
-namespace f4m_140b8b810 {
-extern "C" {
-    void BSFixedStringCS_ctor(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    void* unk18;
-};
-
-TargetObject* PipboyPrimitiveValue_op_convert_2(TargetObject* self, TargetObject* param_rdx) {
-    void* arg_rcx_offset = (void*)((uintptr_t)self + 0x18);
-    
-    BSFixedStringCS_ctor(param_rdx, arg_rcx_offset);
-    
-    return param_rdx;
-}
-}   // namespace f4m_140b8b810
-
 // @f4 0x140b8b910
 // BSScaleformExternalTexture::`scalar deleting destructor'
 namespace f4m_140b8b920 {
@@ -3065,39 +2879,6 @@ void* LocalMapRenderer_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140b8b980
 
-// @f4 0x142a870e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a870f0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a870f0
-
-// @f4 0x142a87110
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a87120 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a87120
-
 // @f4 0x142a87120
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a87130 {
@@ -3122,42 +2903,6 @@ extern uint32_t DAT_145a67eec;
 
 void nsPipboy_LocalMap_init_RendererLock() { DAT_145a67eec = 0; }
 }   // namespace f4m_142a87230
-
-// @f4 0x142bce690
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bce6a0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bce6a0
 
 // @f4 0x142bce720
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

@@ -6,7 +6,6 @@
 "?SaveGame@BGSObjectInstance@f4m_1402f7c70@@QEBAXPEAVBGSSaveGameBuffer@2@V?$BSPointerHandle@VTESObjectREFR@f4m_1402f7c70@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@@Z": "?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z"
 },
 "4": {
-"??0FUN_1402f7bf0_Ref@f4m_1402f7bf0@@QEAA@AEBU01@@Z": "??0BGSObjectInstance@@QEAA@AEBV0@@Z",
 "?BGSObjectInstance_LoadGame@HandleUser@f4m_1402f7cf0@@QEAAXPEAXPEBURefHandle@2@@Z": "?LoadGame@BGSObjectInstance@@QEAAXPEAVBGSLoadGameBuffer@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "?BGSObjectInstance_LoadGame_2@HandleUser@f4m_1402f7cf0@@QEAAXPEAXPEAVTESObjectREFR@2@@Z": "?LoadGame@BGSObjectInstance@@QEAAXPEAVBGSLoadGameBuffer@@PEAVTESObjectREFR@@@Z",
 "?BGSObjectInstance_ctor@Link_1402f7b50@f4m_1402f7b50@@QEAAPEAU12@PEAVTarget_1402f7b50@2@PEAVRefObject_1402f7b50@2@@Z": "??0BGSObjectInstance@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z",

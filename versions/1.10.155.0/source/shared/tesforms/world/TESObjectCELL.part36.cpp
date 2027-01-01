@@ -1,135 +1,235 @@
 #include "f4_common.h"
-#include <intrin.h>
-#include <stdint.h>
-#include "BSSpinLock.h"
-#include "BSTArray.h"
-#include <float.h>
-#include "MemoryManager.h"
-#include "Actor.h"
-#include "TESObjectREFR.h"
-#include "TESForm.h"
-#include <emmintrin.h>
-#include <stddef.h>
-#include <atomic>
-#include "NiRefObject.h"
-#include "NiPoint3.h"
-#include "ENUM_FORM_ID.h"
-#include "CHUNK_ID.h"
-#include "BSSimpleList.h"
-#include "NiMatrix3.h"
-#include <xmmintrin.h>
-#include <string.h>
-#include <pshpack1.h>
-#include <poppack.h>
 #include "Setting.h"
-#include "hkPlanarPrelude.h"
-#include "BSHandleRefObject.h"
-#include "NiTransform.h"
-#include "BSPointerHandle.h"
-#include "NiObject.h"
+#include "BSTArray.h"
+#include <intrin.h>
 #include <new>
-#include <type_traits>
-#include <utility>
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include <string.h>
+#include "MemoryManager.h"
+#include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "NiPoint3.h"
+#include "BSSimpleList.h"
+#include "ENUM_FORM_ID.h"
+#include <stdio.h>
+#include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
+#include "NiTransform.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiObject.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
+#include "BSFixedString.h"
 
-// @f4 0x1403dafe0
-// NavMeshArray::GetNavMeshByID   navmesharray.h:255
-namespace f4m_1403daff0 {
-typedef uint64_t code_t(...);
+// @f4 0x1429cc4a0
+// `dynamic initializer for 'bAllowPluginPreCalcDataWipe''   tesobjectcell.cpp:189
+namespace f4m_1429cc4b0 {
+// src: PC_PDB_2019 0x1429cc4b0: bAllowPluginPreCalcDataWipe. One definition, two functions: its dynamic initializer 0x1429cc4b0 and its atexit
+// destructor 0x142b69360.
+SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe("bAllowPluginPreCalcDataWipe:General", true);
+}   // namespace f4m_1429cc4b0
 
-extern uint64_t NavMeshArray_ArrayAccessLock;
-void BSReadWriteLock_LockForRead(uint64_t);
-void BSReadWriteLock_UnlockRead(uint64_t);
+// @f4 0x1429cc500
+// `dynamic initializer for 'bDefaultCOCPlacement''   tesobjectcell.cpp:208
+namespace f4m_1429cc510 {
+// src: PC_PDB_2019 0x1429cc510: bDefaultCOCPlacement. One definition, two functions: its dynamic initializer 0x1429cc510 and its atexit
+// destructor 0x142b693a0.
+SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:General", false);
+}   // namespace f4m_1429cc510
 
-int64_t * NavMeshArray_GetNavMeshByID(int64_t *a1,int64_t *a2,unsigned int a3)
-{
-  int64_t *pl2;
-  uint32_t u4;
+// @f4 0x1429cc560
+// `dynamic initializer for 'bUseCombinedObjects''   tesobjectcell.cpp:188
+namespace f4m_1429cc570 {
+// src: PC_PDB_2019 0x1429cc570: bUseCombinedObjects. One definition, two functions: its dynamic initializer 0x1429cc570 and its atexit
+// destructor 0x142b693e0.
+SettingT<INISettingCollection> bUseCombinedObjects("bUseCombinedObjects:General", true);
+}   // namespace f4m_1429cc570
 
-  BSReadWriteLock_LockForRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
-  u4 = 0;
-  if (*(uint32_t *)(a1 + 2) != 0) {
-    int64_t l1;
-    pl2 = (int64_t *)*a1;
-    do {
-      if (*(int *)(*pl2 + 0x14) == a3) {
-        l1 = ((int64_t *)*a1)[u4];
-        *a2 = l1;
-        if (l1 != 0) {
-          _InterlockedIncrement((long *)((uint8_t *)l1 + 0x30));
-        }
-        {
-          BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
-    return a2;
-        }
-      }
-      ++u4;
-      pl2 = pl2 + 1;
-    } while (u4 < *(uint32_t *)(a1 + 2));
-  }
-  *a2 = 0;
-BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
-  return a2;
-}
-}   // namespace f4m_1403daff0
+// @f4 0x1429cc5c0
+// `dynamic initializer for 'bUseMultibounds''   tesobjectcell.cpp:190
+namespace f4m_1429cc5d0 {
+// src: PC_PDB_2019 0x1429cc5d0: bUseMultibounds. One definition, two functions: its dynamic initializer 0x1429cc5d0 and its atexit
+// destructor 0x142b69420.
+SettingT<INISettingCollection> bUseMultibounds("bUseMultibounds:General", true);
+}   // namespace f4m_1429cc5d0
 
-// @f4 0x1403db060
-// NavMeshArray::GetNavMeshByIndex   navmesharray.h:236
-namespace f4m_1403db070 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
+// @f4 0x1429cc640
+// `dynamic initializer for 'fFlickeringLightDistance''   tesobjectcell.cpp:202
+namespace f4m_1429cc650 {
+// src: PC_PDB_2019 0x1429cc650: fFlickeringLightDistance. One definition, two functions: its dynamic initializer 0x1429cc650 and its atexit
+// destructor 0x142b69500.
+SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistance:General", 1024.0f);
+}   // namespace f4m_1429cc650
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
+// @f4 0x1429cc730
+// `dynamic initializer for 'fSmallObjectSize''   tesobjectcell.cpp:203
+namespace f4m_1429cc740 {
+// src: PC_PDB_2019 0x1429cc740: fSmallObjectSize. One definition, two functions: its dynamic initializer 0x1429cc740 and its atexit
+// destructor 0x142b69540.
+SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.0f);
+}   // namespace f4m_1429cc740
 
-struct BSAutoReadLock_1403db070
-{
-    explicit BSAutoReadLock_1403db070(BSReadWriteLock* l) throw() : lock(l) { lock->LockForRead(); }
-    ~BSAutoReadLock_1403db070() throw() { lock->UnlockRead(); }
+// @f4 0x1429cc7a0
+// `dynamic initializer for 'iMaxAnimatedRefDelayFrames''   tesobjectcell.cpp:193
+namespace f4m_1429cc7b0 {
+// src: PC_PDB_2019 0x1429cc7b0: iMaxAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc7b0 and its atexit
+// destructor 0x142b69580.
+SettingT<INISettingCollection> iMaxAnimatedRefDelayFrames("iMaxAnimatedRefDelayFrames:Animation", 1);
+}   // namespace f4m_1429cc7b0
 
-    BSReadWriteLock* lock;
-};
+// @f4 0x1429cc800
+// `dynamic initializer for 'iMaxAnimatedRefPhysicsDelayFrames''   tesobjectcell.cpp:194
+namespace f4m_1429cc810 {
+// src: PC_PDB_2019 0x1429cc810: iMaxAnimatedRefPhysicsDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc810 and its atexit
+// destructor 0x142b695c0.
+SettingT<INISettingCollection> iMaxAnimatedRefPhysicsDelayFrames("iMaxAnimatedRefPhysicsDelayFrames:Animation", 1);
+}   // namespace f4m_1429cc810
 
-class NavMesh
-{
-public:
-    char pad00[0x30];
-    volatile long refCount;     // 0x30
-};
+// @f4 0x1429cc860
+// `dynamic initializer for 'iMinAnimatedRefDelayFrames''   tesobjectcell.cpp:192
+namespace f4m_1429cc870 {
+// src: PC_PDB_2019 0x1429cc870: iMinAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc870 and its atexit
+// destructor 0x142b69600.
+SettingT<INISettingCollection> iMinAnimatedRefDelayFrames("iMinAnimatedRefDelayFrames:Animation", 1);
+}   // namespace f4m_1429cc870
 
-struct NavMeshPtr_1403db070
-{
-    NavMeshPtr_1403db070() throw() : pPtr(0) {}
-    explicit NavMeshPtr_1403db070(NavMesh* p) throw() : pPtr(p)
-    {
-        if (pPtr)
-            _InterlockedIncrement(&pPtr->refCount);
-    }
-    NavMesh* pPtr;
-};
+// @f4 0x1429cc8c0
+// `dynamic initializer for 'iNumCellWorldExtents''   tesobjectcell.cpp:191
+namespace f4m_1429cc8d0 {
+// src: PC_PDB_2019 0x1429cc8d0: iNumCellWorldExtents. One definition, two functions: its dynamic initializer 0x1429cc8d0 and its atexit
+// destructor 0x142b69640.
+SettingT<INISettingCollection> iNumCellWorldExtents("iNumCellWorldExtents:Havok", 128);
+}   // namespace f4m_1429cc8d0
 
-extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
+// @f4 0x1429cc9e0
+// `dynamic initializer for 'uDefaultCombinedObjectLevelsXY''   tesobjectcell.cpp:14693
+namespace f4m_1429cc9f0 {
+// src: PC_PDB_2019 0x1429cc9f0: uDefaultCombinedObjectLevelsXY. One definition, two functions: its dynamic initializer 0x1429cc9f0 and its atexit
+// destructor 0x142b69700.
+SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY("uDefaultCombinedObjectLevelsXY:General", 2u);
+}   // namespace f4m_1429cc9f0
 
-class NavMeshArray
-{
-public:
-    NavMesh** data;         // 0x00
-    uint32_t capacity;      // 0x08
-    uint32_t pad0c;
-    uint32_t size;          // 0x10
+// @f4 0x1429cca40
+// `dynamic initializer for 'uDefaultCombinedObjectLevelsZ''   tesobjectcell.cpp:14694
+namespace f4m_1429cca50 {
+// src: PC_PDB_2019 0x1429cca50: uDefaultCombinedObjectLevelsZ. One definition, two functions: its dynamic initializer 0x1429cca50 and its atexit
+// destructor 0x142b69740.
+SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ("uDefaultCombinedObjectLevelsZ:General", 4u);
+}   // namespace f4m_1429cca50
 
-    // src: PC_PDB_2019 0x1403db070
-    NavMeshPtr_1403db070 GetNavMeshByIndex(uint32_t aiNavMeshIndex);
-};
+// @f4 0x1429ccaa0
+// `dynamic initializer for 'uDistantObjectExtraHideDelayMS''   tesobjectcell.cpp:195
+namespace f4m_1429ccab0 {
+// src: PC_PDB_2019 0x1429ccab0: uDistantObjectExtraHideDelayMS. One definition, two functions: its dynamic initializer 0x1429ccab0 and its atexit
+// destructor 0x142b69780.
+SettingT<INISettingCollection> uDistantObjectExtraHideDelayMS("uDistantObjectExtraHideDelayMS:LOD", 0u);
+}   // namespace f4m_1429ccab0
 
-NavMeshPtr_1403db070 NavMeshArray::GetNavMeshByIndex(uint32_t aiNavMeshIndex)
-{
-    BSAutoReadLock_1403db070 guard(&NavMeshArray_ArrayAccessLock);
-    if (aiNavMeshIndex >= size)
-        return NavMeshPtr_1403db070();
-    return NavMeshPtr_1403db070(data[aiNavMeshIndex]);
-}
-}   // namespace f4m_1403db070
+// @f4 0x142b69350
+// `dynamic atexit destructor for 'bAllowPluginPreCalcDataWipe''
+namespace f4m_142b69360 {
+// src: PC_PDB_2019 0x1429cc4b0: bAllowPluginPreCalcDataWipe. One definition, two functions: its dynamic initializer 0x1429cc4b0 and its atexit
+// destructor 0x142b69360.
+SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe("bAllowPluginPreCalcDataWipe:General", true);
+}   // namespace f4m_142b69360
+
+// @f4 0x142b69390
+// `dynamic atexit destructor for 'bDefaultCOCPlacement''
+namespace f4m_142b693a0 {
+// src: PC_PDB_2019 0x1429cc510: bDefaultCOCPlacement. One definition, two functions: its dynamic initializer 0x1429cc510 and its atexit
+// destructor 0x142b693a0.
+SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:General", false);
+}   // namespace f4m_142b693a0
+
+// @f4 0x142b693d0
+// `dynamic atexit destructor for 'bUseCombinedObjects''
+namespace f4m_142b693e0 {
+// src: PC_PDB_2019 0x1429cc570: bUseCombinedObjects. One definition, two functions: its dynamic initializer 0x1429cc570 and its atexit
+// destructor 0x142b693e0.
+SettingT<INISettingCollection> bUseCombinedObjects("bUseCombinedObjects:General", true);
+}   // namespace f4m_142b693e0
+
+// @f4 0x142b69410
+// `dynamic atexit destructor for 'bUseMultibounds''
+namespace f4m_142b69420 {
+// src: PC_PDB_2019 0x1429cc5d0: bUseMultibounds. One definition, two functions: its dynamic initializer 0x1429cc5d0 and its atexit
+// destructor 0x142b69420.
+SettingT<INISettingCollection> bUseMultibounds("bUseMultibounds:General", true);
+}   // namespace f4m_142b69420
+
+// @f4 0x142b694f0
+// `dynamic atexit destructor for 'fFlickeringLightDistance''
+namespace f4m_142b69500 {
+// src: PC_PDB_2019 0x1429cc650: fFlickeringLightDistance. One definition, two functions: its dynamic initializer 0x1429cc650 and its atexit
+// destructor 0x142b69500.
+SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistance:General", 1024.0f);
+}   // namespace f4m_142b69500
+
+// @f4 0x142b69530
+// `dynamic atexit destructor for 'fSmallObjectSize''
+namespace f4m_142b69540 {
+// src: PC_PDB_2019 0x1429cc740: fSmallObjectSize. One definition, two functions: its dynamic initializer 0x1429cc740 and its atexit
+// destructor 0x142b69540.
+SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.0f);
+}   // namespace f4m_142b69540
+
+// @f4 0x142b69570
+// `dynamic atexit destructor for 'iMaxAnimatedRefDelayFrames''
+namespace f4m_142b69580 {
+// src: PC_PDB_2019 0x1429cc7b0: iMaxAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc7b0 and its atexit
+// destructor 0x142b69580.
+SettingT<INISettingCollection> iMaxAnimatedRefDelayFrames("iMaxAnimatedRefDelayFrames:Animation", 1);
+}   // namespace f4m_142b69580
+
+// @f4 0x142b695b0
+// `dynamic atexit destructor for 'iMaxAnimatedRefPhysicsDelayFrames''
+namespace f4m_142b695c0 {
+// src: PC_PDB_2019 0x1429cc810: iMaxAnimatedRefPhysicsDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc810 and its atexit
+// destructor 0x142b695c0.
+SettingT<INISettingCollection> iMaxAnimatedRefPhysicsDelayFrames("iMaxAnimatedRefPhysicsDelayFrames:Animation", 1);
+}   // namespace f4m_142b695c0
+
+// @f4 0x142b695f0
+// `dynamic atexit destructor for 'iMinAnimatedRefDelayFrames''
+namespace f4m_142b69600 {
+// src: PC_PDB_2019 0x1429cc870: iMinAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc870 and its atexit
+// destructor 0x142b69600.
+SettingT<INISettingCollection> iMinAnimatedRefDelayFrames("iMinAnimatedRefDelayFrames:Animation", 1);
+}   // namespace f4m_142b69600
+
+// @f4 0x142b69630
+// `dynamic atexit destructor for 'iNumCellWorldExtents''
+namespace f4m_142b69640 {
+// src: PC_PDB_2019 0x1429cc8d0: iNumCellWorldExtents. One definition, two functions: its dynamic initializer 0x1429cc8d0 and its atexit
+// destructor 0x142b69640.
+SettingT<INISettingCollection> iNumCellWorldExtents("iNumCellWorldExtents:Havok", 128);
+}   // namespace f4m_142b69640
+
+// @f4 0x142b696f0
+// `dynamic atexit destructor for 'uDefaultCombinedObjectLevelsXY''
+namespace f4m_142b69700 {
+// src: PC_PDB_2019 0x1429cc9f0: uDefaultCombinedObjectLevelsXY. One definition, two functions: its dynamic initializer 0x1429cc9f0 and its atexit
+// destructor 0x142b69700.
+SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY("uDefaultCombinedObjectLevelsXY:General", 2u);
+}   // namespace f4m_142b69700
+
+// @f4 0x142b69730
+// `dynamic atexit destructor for 'uDefaultCombinedObjectLevelsZ''
+namespace f4m_142b69740 {
+// src: PC_PDB_2019 0x1429cca50: uDefaultCombinedObjectLevelsZ. One definition, two functions: its dynamic initializer 0x1429cca50 and its atexit
+// destructor 0x142b69740.
+SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ("uDefaultCombinedObjectLevelsZ:General", 4u);
+}   // namespace f4m_142b69740
+
+// @f4 0x142b69770
+// `dynamic atexit destructor for 'uDistantObjectExtraHideDelayMS''
+namespace f4m_142b69780 {
+// src: PC_PDB_2019 0x1429ccab0: uDistantObjectExtraHideDelayMS. One definition, two functions: its dynamic initializer 0x1429ccab0 and its atexit
+// destructor 0x142b69780.
+SettingT<INISettingCollection> uDistantObjectExtraHideDelayMS("uDistantObjectExtraHideDelayMS:LOD", 0u);
+}   // namespace f4m_142b69780

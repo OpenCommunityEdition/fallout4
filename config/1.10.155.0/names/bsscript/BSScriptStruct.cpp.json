@@ -85,7 +85,6 @@
 "?BSScript_Struct_PreSave@TypedObject@f4m_14271baf0@@QEAAXPEAVSerializer@2@@Z": "?PreSave@Struct@BSScript@@QEBAXAEAVIVMSaveLoadInterface@2@@Z",
 "?BSScript_Struct_Reset@f4m_14271c4b0@@YAX_J@Z": "?Reset@Struct@BSScript@@AEAAXXZ",
 "?BSScript_Struct_SaveEmptyStruct@OutputStream_14271be00@f4m_14271be00@@QEAA_NXZ": "?SaveEmptyStruct@Struct@BSScript@@SA_NAEAVBSStorage@@AEBVIVMSaveLoadInterface@2@@Z",
-"?BSScript_Struct_ctor@f4m_14271c440@@YAPEAUS@1@PEAU21@PEBUTypePtr@1@@Z": "??0Struct@BSScript@@AEAA@AEBV?$BSTSmartPointer@VStructTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?BSScript_Variable_Cleanup@f4m_14271b7e0@@YAXPEAX@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
 "?BSScript_Variable_Cleanup@f4m_14271c4b0@@YAX_K@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
 "?BSScript_Variable_Cleanup@f4m_14271c530@@YA_K_K@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",

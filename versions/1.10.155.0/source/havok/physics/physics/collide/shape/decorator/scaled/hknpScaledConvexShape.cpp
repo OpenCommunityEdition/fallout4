@@ -1,6 +1,16 @@
+#include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.local.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/source/physics/physics/collide/shape/decorator/hknpdecoratorshape.h"
+#include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
+#include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapesignals.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapeutil.h"
+#include "havok/source/physics/physics/hknptypes.h"
 
 namespace {
 
@@ -21,3 +31,41 @@ const hknpCollisionResult *hknpScaledConvexShapeScaleAndTransformCollector::getH
 }
 
 }  // namespace
+
+hknpScaledConvexShapeBase::hknpScaledConvexShapeBase(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                     hknpDecoratorShape(aFinishLoadedObjectFlag) {}
+
+int hknpScaledConvexShapeBase::calcSize() const {
+    return 96;
+}
+
+int hknpScaledConvexShapeBase::getLeafShapes(const unsigned int *apValue, int aiValue, hknpShapeCollector *apHknpShapeCollector) const {
+    apHknpShapeCollector->m_flags &= ~hknpShapeCollector::COLLECTOR_HAS_BEEN_RESET;
+    apHknpShapeCollector->m_shapeOut = this;
+    return 1;
+}
+
+int hknpScaledConvexShapeBase::getNumberOfSupportVertices() const {
+    return m_coreShape->getNumberOfSupportVertices();
+}
+
+void hknpScaledConvexShapeBase::queryPointImpl(hknpCollisionQueryContext *apHknpCollisionQueryContext,
+                                               const hknpPointQuery &arHknpPointQuery, const hknpQueryFilterData &arHknpQueryFilterData,
+                                               const hknpShapeQueryInfo &arHknpShapeQueryInfo,
+                                               hknpCollisionQueryCollector *apHknpCollisionQueryCollector) const {
+    hknpShapeUtil::queryPointUsingSphereShape(apHknpCollisionQueryContext, arHknpPointQuery, this, arHknpQueryFilterData,
+        arHknpShapeQueryInfo, apHknpCollisionQueryCollector);
+}
+
+int hknpScaledConvexShapeBase::getNumberOfFaces() const {
+    return m_coreShape->getNumberOfFaces();
+}
+
+hkResult hknpScaledConvexShapeBase::buildSurfaceGeometry(const hknpShape::BuildSurfaceGeometryConfig &arBuildSurfaceGeometryConfig,
+                                                         hkGeometry *apGeometry) const {
+    return hknpShapeUtil::createConvexHullGeometry(*this, arBuildSurfaceGeometryConfig.m_radiusMode, apGeometry, 0xFFFF);
+}
+
+hknpShapeSignals *hknpScaledConvexShape::getMutationSignals() {
+    return &m_mutationSignals;
+}

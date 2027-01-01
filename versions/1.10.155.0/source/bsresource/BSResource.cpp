@@ -1,11 +1,18 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsresource/bsresource.h"
 #include "bsresource/bsresource.local.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourcelocation.h"
 
 namespace BSResource { const char *SkipPrefix(const char *, const char *, const RemapTable &); }
 namespace BSResource { extern bool AllowRuntimeStreamCreation; }
+
+namespace BSResource {
+
+ArchiveRegisteredEvent::~ArchiveRegisteredEvent() {}
+
+}  // namespace BSResource
 
 namespace BSResource { namespace {
 
@@ -36,6 +43,10 @@ void GlobalLocations::Register(Location *apLocation, unsigned int auiPriority) {
 
 LocationTree::LocationTree(Location *apLhs, Location *apRhs) : pLhs(apLhs), pRhs(apRhs) {}
 
+LocationTree::~LocationTree() {}
+
+GlobalPaths::~GlobalPaths() {}
+
 void GlobalPaths::SetRootLocation(Location *apLocation) {
     pRootLocation = apLocation;
 }
@@ -63,6 +74,8 @@ ErrorCode DevNull::NullStream::DoWrite(const void *apBuffer, unsigned __int64 ai
 
 void DevNull::NullStream::DoClose() {}
 
+DevNull::~DevNull() {}
+
 ErrorCode DevNull::DoMount() {
     return EC_NONE;
 }
@@ -74,6 +87,8 @@ ErrorCode DevNull::DoTraversePrefix(const char *apString, LocationTraverser &arL
 }
 
 ExtensionToDB::~ExtensionToDB() {}
+
+EventSources::~EventSources() {}
 
 }}  // namespace BSResource
 

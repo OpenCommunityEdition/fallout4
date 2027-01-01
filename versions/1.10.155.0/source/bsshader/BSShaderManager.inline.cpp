@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSEffectShaderProperty;
+class __declspec(dllexport) BSParticleShader;
 class __declspec(dllexport) BSLightingShaderProperty;
 
 #include "bscore/bscoreutils.h"
@@ -23,12 +24,21 @@ class __declspec(dllexport) BSLightingShaderProperty;
 #include "bsshader/bsshadertextureset.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bsshader/shaders/bsparticleshader.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/gamebryoenums.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void BSSwap<NiTexture *>(NiTexture *&, NiTexture *&);
 template void BSTArray<BSGeometry *, BSTArrayHeapAllocator>::ConstructItems<BSGeometry *const &>(unsigned int, unsigned int, BSGeometry *const &);
@@ -95,6 +105,8 @@ template NiPointer<BSShader> & NiPointer<BSShader>::operator=(BSShader *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSTArray<BSGeometry *, BSTArrayHeapAllocator> *const &);
 template bool NiPointer<BSShader>::operator!=(BSShader *) const;
 template NiPointer<BSInstanceGroup> & BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSInstanceGroup>, BSInstanceGroup *>;
+template struct EmitConversion<NiPointer<BSShader>, BSShader *>;
 template BSInstanceGroup * NiPointer<BSInstanceGroup>::operator->() const;
 template BSShader * NiPointer<BSShader>::operator->() const;
 template BSInstanceGroup * NiPointer<BSInstanceGroup>::Acquire(BSInstanceGroup *);

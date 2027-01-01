@@ -6,6 +6,7 @@ class __declspec(dllexport) hkbLayer;
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/monitor/hkmonitorstream.h"
 #include "havok/source/behavior/behavior/generator/blender/layer/hkblayer.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;

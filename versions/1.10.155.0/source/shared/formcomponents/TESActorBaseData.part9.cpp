@@ -2060,50 +2060,6 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_destructor(TESActorBaseData* 
 }
 }   // namespace f4m_14014b930
 
-// @f4 0x14014bf10
-// TESActorBaseData::GetLevelExact   tesactorbasedata.h:319
-namespace f4m_14014bf20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
-};
-
-unsigned int TESActorBaseData_GetLevelExact(UnkObject* self) {
-    return self->unk0E;
-}
-}   // namespace f4m_14014bf20
-
-// @f4 0x14014c1a0
-// TESActorBaseData::QCalcForAllTemplates   tesactorbasedata.h:166
-namespace f4m_14014c1b0 {
-struct Record_14014c1b0
-{
-    unsigned __int64 unk00;
-    unsigned int flags;
-};
-unsigned char TESActorBaseData_QCalcForAllTemplates(const Record_14014c1b0* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_14014c1b0
-
-// @f4 0x14014c200
-// TESActorBaseData::QXPValueOffset   tesactorbasedata.h:353
-namespace f4m_14014c210 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-};
-
-unsigned int TESActorBaseData_QXPValueOffset(UnkObject* self) {
-    return self->unk0C;
-}
-}   // namespace f4m_14014c210
-
 // @f4 0x1429ab250
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429ab260 {

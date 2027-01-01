@@ -1,5 +1,6 @@
 #include "havok/cloth/cloth/buffer/usage/hclbufferusagetracker.h"
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
@@ -10,6 +11,10 @@
 hclAntiPinchConstraintSet::hclAntiPinchConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_ANTI_PINCH) {}
 
 hclAntiPinchConstraintSet::~hclAntiPinchConstraintSet() {}
+
+hkReferencedObject *hclAntiPinchConstraintSet::createInstanceData(const hclSimClothInstance *apHclSimClothInstance) const {
+    return new hclAntiPinchConstraintInstanceData(apHclSimClothInstance, this);
+}
 
 hkBool hclAntiPinchConstraintSet::spuSupported(const hclSimClothInstance *apHclSimClothInstance) const {
     return hkBool(true);

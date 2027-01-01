@@ -11,8 +11,5 @@
 "?hkbLuaBase_hklua_error@@YAHPEAUlua_State@hkbInternal@@_NPEBDZZ": "?hklua_error@hkbLuaBase@@CAHPEAUlua_State@hkbInternal@@_NPEBDZZ",
 "?hkbRagdollUtils_computeRagdollBalancedCom@@YAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV3@HHMAEAVhkVector4f@@@Z": "?computeRagdollBalancedCom@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@HHMAEAVhkVector4f@@@Z",
 "?hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose@@YAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV3@AEAVhkVector4f@@@Z": "?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z"
-},
-"3": {
-"?hkMath_quadReciprocal@f4m_141a7eb90@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal"
 }
 }

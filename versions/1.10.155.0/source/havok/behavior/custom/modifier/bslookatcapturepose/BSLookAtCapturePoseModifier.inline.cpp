@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSLookAtCapturePoseModifier;
 
+#include <xmmintrin.h>
 #include "havok/behavior/custom/modifier/bslookatcapturepose/bslookatcaptureposemodifier.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;

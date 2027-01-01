@@ -1,8 +1,12 @@
+#include "bsanimation/bsanimationloadorderevent.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
+#include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "shared/animation/animationsystemutils.h"
 #include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/animation/bgssynchronizedanimationmanager.local.h"
@@ -58,4 +62,13 @@ GetAnimTimeFunctor::GetAnimTimeFunctor(const BSFixedString &arAnimationName,
 
 }  // namespace
 
+BSEventNotifyControl BGSSynchronizedAnimationManager::ProcessEvent(const AnimationDataCleanupEvent &arAnimationDataCleanupEvent,
+                                                                   BSTEventSource<AnimationDataCleanupEvent> *apTEventSource) {
+    ClearAllSyncAnimData();
+    return Continue;
+}
+
 SynchronizedAnimationSingleton::~SynchronizedAnimationSingleton() {}
+
+void SynchronizedAnimationSingleton::SynchronizedAnimationCallbackImpl(hkbClipGenerator &arHkbClipGenerator,
+                                                                       const hkbContext &arHkbContext) {}

@@ -10,7 +10,16 @@ class __declspec(dllexport) BSiStateTaggingStateListener;
 #include "havok/source/behavior/custom/generator/bsistatetagging/bsistatetagginggenerator.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkRefPtr<BSiStateTaggingStateListener>::hkRefPtr();
 template hkRefPtr<BSiStateTaggingStateListener>::~hkRefPtr();
+template struct EmitConversion<hkRefPtr<BSiStateTaggingStateListener>, BSiStateTaggingStateListener *>;
 template void hkRefPtr<BSiStateTaggingStateListener>::setAndDontIncrementRefCount(BSiStateTaggingStateListener *);
 template BSiStateTaggingStateListener * hkRefPtr<BSiStateTaggingStateListener>::val() const;

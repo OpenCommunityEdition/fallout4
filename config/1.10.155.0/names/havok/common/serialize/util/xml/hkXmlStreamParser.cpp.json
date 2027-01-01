@@ -46,7 +46,6 @@
 "?hkString_atoll@f4m_141942780@@YA_KPEBDPEAPEBD@Z": "?atoll@hkString@@YA_JPEBDH@Z",
 "?hkXmlStreamParser_extractAttributes@Obj_141942c60@f4m_141942c60@@QEAAXXZ": "?_extractAttributes@hkXmlStreamParser@@IEAAXXZ",
 "?hkXmlStreamParser_getBlockName@f4m_141942ed0@@YA_K_K0@Z": "?getBlockName@hkXmlStreamParser@@QEBA?AUhkSubString@@XZ",
-"?hkXmlStreamParser_getLexeme@f4m_141942230@@YAPEA_J_JPEA_J@Z": "?getLexeme@hkXmlStreamParser@@QEBA?AUhkSubString@@XZ",
 "?hkXmlStreamParser_getRealAttribute@f4m_141942170@@YAPEAUParseResult_141942170@1@PEAXPEAU21@00@Z": "?getRealAttribute@hkXmlStreamParser@@QEBA?AUhkResult@@PEBDAEAM@Z",
 "?hkXmlStreamParser_getValue@f4m_141942170@@YAPEAUParseResult_141942170@1@PEAX00PEAUStringSpan_141942170@1@@Z": "?getValue@hkXmlStreamParser@@QEBA?AUhkResult@@PEBDAEAUhkSubString@@@Z",
 "?hkXmlStreamParser_getValue@f4m_141942200@@YAPEAHPEAXPEAHPEBDPEAUSubString@1@@Z": "?getValue@hkXmlStreamParser@@QEBA?AUhkResult@@PEBDAEAUhkSubString@@@Z",

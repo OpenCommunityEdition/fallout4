@@ -392,45 +392,6 @@ void RegisterProcedureUseIdleMarkerFactory() // src: RTTI
 }
 }   // namespace f4m_140709700
 
-// @f4 0x140709900
-// BGSProcedureUseIdleMarkerExecState::~BGSProcedureUseIdleMarkerExecState   bgsprocedureuseidlemarker.cpp:639
-namespace f4m_140709910 {
-uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
-class DispatchInterface140709910_42 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142cf9bf8[];
-extern unsigned char DAT_142cf9c48[];
-extern unsigned char DAT_142c4a1e8[];
-extern unsigned char DAT_142c49808[];
-
-uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(DAT_142cf9bf8);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = reinterpret_cast<uintptr_t>(DAT_142cf9c48);
-    TESObjectREFR_Events_UnregisterForPickNewIdleEvent((arg1 + 8));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142c4a1e8);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-        return reinterpret_cast<uintptr_t>(DAT_142c49808);
-    }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue5 != 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142c4a1e8);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-        return reinterpret_cast<uintptr_t>(DAT_142c49808);
-    }
-    reinterpret_cast<DispatchInterface140709910_42*>(value4)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142c4a1e8);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-    return reinterpret_cast<uintptr_t>(DAT_142c49808);
-}
-}   // namespace f4m_140709910
-
 // @f4 0x140709970
 // BGSProcedureUseIdleMarkerExecState::Process   bgsprocedureuseidlemarker.cpp:166
 namespace f4m_140709980 {
@@ -1527,71 +1488,6 @@ void TESIdleFormPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_14070b180
-
-// @f4 0x14070b410
-// BGSProcedureUseIdleMarkerExecState::`scalar deleting destructor'
-namespace f4m_14070b420 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    uint8_t pad10[0x20];
-    Object3* m30; // +0x30
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-struct Object3
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49808[];
-extern unsigned char DAT_142c4a1e8[];
-extern unsigned char DAT_142cf9bf8[];
-extern unsigned char DAT_142cf9c48[];
-extern unsigned char DAT_1438cc980[];
-void* TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object2*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cf9bf8;
-    Object2* sub = (Object2*)&apArg1->m8;
-    sub->m0 = DAT_142cf9c48;
-    TESObjectREFR_Events_UnregisterForPickNewIdleEvent(sub, apArg2);
-    if (apArg1->m30 != 0)
-    {
-        Object3* value3 = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
-        {
-            value3->vf0(1);
-        }
-    }
-    apArg1->m8 = DAT_142c4a1e8;
-    apArg1->m0 = DAT_142c49808;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14070b420
 
 // @f4 0x14070b4c0
 // BSAngleWrap   movementdefines.h:279

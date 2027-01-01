@@ -14,6 +14,14 @@ class __declspec(dllexport) hkXmlParser;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::constructWithCopy<hkXmlParser::Node *>(hkXmlParser::Node **, int, hkXmlParser::Node *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkXmlParser::Attribute>(hkXmlParser::Attribute *, int, hkXmlParser::Attribute const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkXmlParser::Node *>(hkXmlParser::Node **, int, hkTrait::TraitBool<1>);
@@ -36,6 +44,7 @@ template void * hkTree<hkRefPtr<hkXmlParser::Node>>::Node::operator new(unsigned
 template void hkTree<hkRefPtr<hkXmlParser::Node>>::Node::operator delete(void *, unsigned __int64);
 template hkXmlParser::Node *& hkArrayBase<hkXmlParser::Node *>::operator[](int);
 template hkXmlParser::Attribute const & hkArrayBase<hkXmlParser::Attribute>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkXmlParser::Node>, hkXmlParser::Node *>;
 template hkXmlParser::Node * hkRefPtr<hkXmlParser::Node>::operator->() const;
 template void hkArrayBase<hkXmlParser::Node *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkXmlParser::Attribute>::_clearAndDeallocate(hkMemoryAllocator &);

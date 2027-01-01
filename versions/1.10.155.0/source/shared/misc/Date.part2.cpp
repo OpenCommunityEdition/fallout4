@@ -5,38 +5,6 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x1401ce2d0
-// Date::Date   date.cpp:47
-namespace f4m_1401ce2e0 {
-// Value-initializes a two-halfword struct and returns this.
-// src: reasoned
-struct CompactPairHeader {
-    uint16_t first;
-    uint16_t second;
-    CompactPairHeader();
-};
-
-CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
-}   // namespace f4m_1401ce2e0
-
-// @f4 0x1401ce2e0
-// Date::Date   date.cpp:57
-namespace f4m_1401ce2f0 {
-// src: reasoned (a pair of 16-bit values)
-struct WordPair_1401ce2f0
-{
-    WordPair_1401ce2f0(uint16_t a, uint16_t b);
-
-    uint16_t first;  // 0x00
-    uint16_t second; // 0x02
-};
-
-// Constructor.
-WordPair_1401ce2f0::WordPair_1401ce2f0(uint16_t a, uint16_t b) : first(a), second(b)
-{
-}
-}   // namespace f4m_1401ce2f0
-
 // @f4 0x1401ce300
 // Date::Date   date.cpp:68
 namespace f4m_1401ce310 {
@@ -65,94 +33,6 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
     usYear = asYear;
 }
 }   // namespace f4m_1401ce310
-
-// @f4 0x1401ce370
-// Date::Date   date.cpp:77
-namespace f4m_1401ce380 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned short u0;
-	unsigned short u2;
-};
-
-struct Object
-{
-	unsigned short u0;
-	unsigned short u2;
-};
-
-
-
-Object* Date_ctor(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = (unsigned short)apArg1->u0;
-	apThis->u2 = (unsigned short)apArg1->u2;
-	return apThis;
-}
-}   // namespace f4m_1401ce380
-
-// @f4 0x1401ce390
-// Date::~Date   date.cpp:85
-namespace f4m_1401ce3a0 {
-// Does nothing (an empty override or callback).
-void Date_dtor()
-{
-}
-}   // namespace f4m_1401ce3a0
-
-// @f4 0x1401ce3a0
-// Date::GetDate   date.cpp:93
-namespace f4m_1401ce3b0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1401ce3b0 {
-    uint16_t value;
-};
-
-// Reads the value through argument 1.
-uint16_t Date_GetDate(Owner_1401ce3b0* p) { return p->value; }
-}   // namespace f4m_1401ce3b0
-
-// @f4 0x1401ce3b0
-// Date::GetYear   date.cpp:101
-namespace f4m_1401ce3c0 {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
-};
-
-unsigned int Date_GetYear(UnkObject* self) {
-    return self->unk02;
-}
-}   // namespace f4m_1401ce3c0
-
-// @f4 0x1401ce3c0
-// Date::GetFullDate   date.cpp:111
-namespace f4m_1401ce3d0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	unsigned short u0;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-unsigned __int64 Date_CalculateFullDate(unsigned int);
-
-Arg1* Date_GetFullDate(Object* apThis, Arg1* apArg1)
-{
-	unsigned __int64 r0 = Date_CalculateFullDate(apThis->u0);
-	apArg1->u0 = r0;
-	return apArg1;
-}
-}   // namespace f4m_1401ce3d0
 
 // @f4 0x1401ce3f0
 // Date::GetFullDateYear   date.cpp:119
@@ -258,34 +138,6 @@ HOLIDAY Date::IsHoliday() const
 }
 }   // namespace f4m_1401ce4a0
 
-// @f4 0x1401ce600
-// Date::operator=   date.cpp:222
-namespace f4m_1401ce610 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned short u0;
-	unsigned short u2;
-};
-
-struct Object
-{
-	unsigned short u0;
-	unsigned short u2;
-};
-
-
-
-Object* Date_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = (unsigned short)apArg1->u0;
-	apThis->u2 = (unsigned short)apArg1->u2;
-	return apThis;
-}
-}   // namespace f4m_1401ce610
-
 // @f4 0x1401ce620
 // Date::operator+=   date.cpp:234
 namespace f4m_1401ce630 {
@@ -340,43 +192,6 @@ extern "C" FUN_1401ce680_Struct* Date_op_subtract(FUN_1401ce680_Struct* self, ui
     return self;
 }
 }   // namespace f4m_1401ce680
-
-// @f4 0x1401ce6b0
-// Date::operator==   date.cpp:269
-namespace f4m_1401ce6c0 {
-struct TargetStruct
-{
-    uint16_t unk00;
-    uint16_t unk02;
-};
-
-extern "C" bool Date_op_equals(TargetStruct* self, TargetStruct* val)
-{
-    if (self->unk00 == val->unk00)
-    {
-        if (self->unk02 == val->unk02)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_1401ce6c0
-
-// @f4 0x1401ce6d0
-// Date::operator!=   date.cpp:281
-namespace f4m_1401ce6e0 {
-extern "C" bool Date_op_differs(uint16_t* self, uint16_t* other)
-{
-    if (self[0] == other[0] && self[1] == other[1])
-    {
-        return false;
-    }
-
-    return true;
-}
-}   // namespace f4m_1401ce6e0
 
 // @f4 0x1401ce6f0
 // Date::operator<   date.cpp:293
@@ -474,34 +289,6 @@ extern "C" bool Date_op_at_least(TargetStruct* self, TargetStruct* val)
 }
 }   // namespace f4m_1401ce790
 
-// @f4 0x1401ce7b0
-// Date::GetDaysInMonth   date.cpp:358
-namespace f4m_1401ce7c0 {
-extern const uint16_t Date_DaysInMonth[13];
-
-// The table value for 1..12; any other index gets entry 0.
-uint16_t Date_GetDaysInMonth(int index)
-{
-    if (index < 1 || index > 12)
-        return Date_DaysInMonth[0];
-    return Date_DaysInMonth[index];
-}
-}   // namespace f4m_1401ce7c0
-
-// @f4 0x1401ce7e0
-// Date::GetDaysBeforeMonth   date.cpp:373
-namespace f4m_1401ce7f0 {
-extern uint16_t Date_DaysBeforeMonth[13];
-
-// Reasoned: the value for 1..12, else the default (entry 0).
-uint16_t Date_GetDaysBeforeMonth(int32_t index)
-{
-    if ((uint32_t)(index - 1) <= 11)
-        return Date_DaysBeforeMonth[index];
-    return Date_DaysBeforeMonth[0];
-}
-}   // namespace f4m_1401ce7f0
-
 // @f4 0x1401ce810
 // Date::GetHolidayDate   date.cpp:388
 namespace f4m_1401ce820 {
@@ -523,17 +310,6 @@ SmallStatePacket GetIndexedSmallState(int32_t index) {
   return state;
 }
 }   // namespace f4m_1401ce820
-
-// @f4 0x1401ce850
-// Date::GetDaysInYear   date.cpp:407
-namespace f4m_1401ce860 {
-extern uint16_t Date_sDaysInYear;
-
-uint32_t Date_GetDaysInYear()
-{
-    return Date_sDaysInYear;
-}
-}   // namespace f4m_1401ce860
 
 // @f4 0x1401ce860
 // Date::CalculateDate   date.cpp:418

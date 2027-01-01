@@ -1234,31 +1234,6 @@ bool IAnimationGraphManagerHolder_14081e240::IAnimationGraphManagerHolder_Revert
 }
 }   // namespace f4m_14081e240
 
-// @f4 0x14081e2d0
-// IAnimationGraphManagerLoadingTask::~IAnimationGraphManagerLoadingTask   ianimationgraphmanagerholder.cpp:716
-namespace f4m_14081e2e0 {
-extern "C" void* DAT_142d05e48;
-extern "C" void* DAT_142d05f10;
-extern "C" void BShkbHkxDB_QueuedHandles_dtor(void* self);
-
-extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142d05e48;
-    *reinterpret_cast<void**>(p + 0x60) = &DAT_142d05f10;
-    int32_t count = 1;
-    uint8_t* q = p + 0x418;
-    do {
-        q -= 0x118;
-        if (*reinterpret_cast<void**>(q) != nullptr) {
-            *reinterpret_cast<void**>(q) = nullptr;
-        }
-        --count;
-    } while (count >= 0);
-    BShkbHkxDB_QueuedHandles_dtor(self);
-}
-}   // namespace f4m_14081e2e0
-
 // @f4 0x14081e760
 // IAnimationGraphManagerLoadingTask::CancelLoadingTask   ianimationgraphmanagerholder.cpp:818
 namespace f4m_14081e770 {
@@ -1548,46 +1523,6 @@ GraphLoadingTask_14081e920* IAnimationGraphManagerLoadingTask_ctor_2(GraphLoadin
     return task;
 }
 }   // namespace f4m_14081e920
-
-// @f4 0x14081e9e0
-// IAnimationGraphManagerLoadingTask::SetDefaultTargets   ianimationgraphmanagerholder.cpp:758
-namespace f4m_14081e9f0 {
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, bool flag);  // the follow-up
-
-// src: reasoned name. Gives virtual slot 22's answer.
-class Slot22Source {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void* Get();  // 16 (reasoned name)
-};
-
-// src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
-void IAnimationGraphManagerLoadingTask_SetDefaultTargets(Slot22Source* source)
-{
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets(source->Get(), true);
-}
-}   // namespace f4m_14081e9f0
 
 // @f4 0x14081eac0
 // IAnimationGraphManagerLoadingTask::DoOnCollectionFinished   ianimationgraphmanagerholder.cpp:834
@@ -2556,60 +2491,3 @@ uint32_t ResetVariableFunctor_op_call(AllAnswersVisitor* visitor)
     return 1;
 }
 }   // namespace f4m_140820920
-
-// @f4 0x140820a90
-// IAnimationGraphManagerLoadingTask::`scalar deleting destructor'
-namespace f4m_140820aa0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x58];
-    void* m60; // +0x60
-    uint8_t pad68[0x3b0];
-    unsigned char m418; // +0x418
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d05e48[];
-extern unsigned char DAT_142d05f10[];
-extern unsigned char DAT_1438cc980[];
-void* BShkbHkxDB_QueuedHandles_dtor(void*, int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* IAnimationGraphManagerLoadingTask_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d05e48;
-    apArg1->m60 = DAT_142d05f10;
-    int cur = 1;
-    void* cur2 = &apArg1->m418;
-    do
-    {
-        Object2* sub = (Object2*)((uint8_t*)cur2 - 0x118);
-        if (sub->m0 != 0)
-        {
-            sub->m0 = 0;
-        }
-        cur = cur - 1;
-        cur2 = sub;
-    } while ((cur) >= 0);
-    BShkbHkxDB_QueuedHandles_dtor(apArg1, apArg2, cur);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140820aa0

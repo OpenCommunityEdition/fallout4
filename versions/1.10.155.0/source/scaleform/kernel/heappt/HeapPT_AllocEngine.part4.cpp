@@ -569,38 +569,6 @@ void HeapPT_AllocEngine_GetHeapOtherStats(int64_t argument1,int64_t *argument2)
 }
 }   // namespace f4m_1422f4f80
 
-// @f4 0x1422f5000
-// Scaleform::HeapPT::AllocEngine::GetUsableSize   heappt_allocengine.cpp:938
-namespace f4m_1422f5010 {
-struct Param_1422f5010 {
-    uint8_t unk00[0x18];
-    uint32_t kind;      
-    uint8_t unk1c[0x30 - 0x1c];
-    uint64_t value;     
-};
-
-struct Context_1422f5010 {
-    uint8_t unk00[0x18];
-    uint64_t shift;     
-    uint8_t unk20[0x28 - 0x20];
-    uint8_t tail28;     
-};
-
-extern uint64_t HeapPT_AllocBitSet2_GetUsableSize(void* arg);
-
-uint64_t HeapPT_AllocEngine_GetUsableSize(Context_1422f5010* ctx, Param_1422f5010* param)
-{
-    uint32_t kind = param->kind;
-    if (kind <= 7)
-        return (uint64_t)(kind + 1) << ctx->shift;
-
-    if (kind == 0xa)
-        return HeapPT_AllocBitSet2_GetUsableSize(&ctx->tail28);
-
-    return param->value;
-}
-}   // namespace f4m_1422f5010
-
 // @f4 0x1422f5030
 // Scaleform::HeapPT::AllocEngine::GetUsableSize   heappt_allocengine.cpp:957
 namespace f4m_1422f5040 {

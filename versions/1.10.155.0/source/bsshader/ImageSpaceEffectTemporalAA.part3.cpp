@@ -265,23 +265,6 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
 }
 }   // namespace f4m_142873880
 
-// @f4 0x142874900
-// ImageSpaceEffectTemporalAA::IsActive   imagespaceeffecttemporalaa.cpp:297
-namespace f4m_142874910 {
-extern int32_t DAT_146541f98;
-extern int32_t DAT_146541f9c;
-struct Object_142874910 {
-    char pad00[8];
-    bool enabled;  // 08
-};
-
-// True in mode 1 with the object enabled and the second global clear.
-bool ImageSpaceEffectTemporalAA_IsActive(Object_142874910* object)
-{
-    return DAT_146541f98 == 1 && object->enabled && DAT_146541f9c == 0;
-}
-}   // namespace f4m_142874910
-
 // @f4 0x142874930
 // ImageSpaceEffectTemporalAA::Render   imagespaceeffecttemporalaa.cpp:302
 namespace f4m_142874940 {

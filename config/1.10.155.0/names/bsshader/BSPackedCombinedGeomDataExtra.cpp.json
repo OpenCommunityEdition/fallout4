@@ -133,7 +133,6 @@
 "?BSGraphics_Renderer_GetTriShapeDataAccess@GeometryBufferAccess@f4m_1428473f0@@QEAAPEAUMeshView@2@PEAUGeometryData@2@_N@Z": "?GetTriShapeDataAccess@Renderer@BSGraphics@@QEAAPEAVTriShapeDataAccess@2@PEAVTriShape@2@_N@Z",
 "?BSGraphics_Renderer_ReleaseTriShapeDataAccess@GeometryBufferAccess@f4m_1428473f0@@QEAAXPEAUMeshView@2@@Z": "?ReleaseTriShapeDataAccess@Renderer@BSGraphics@@QEAAXPEAVTriShapeDataAccess@2@@Z",
 "?BSGraphics_gRenderer@f4m_1428473f0@@3UGeometryBufferAccess@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?BSPackedCombinedGeomDataExtra_CreateObject@f4m_1428431d0@@YAPEAXXZ": "?CreateObject@BSPackedCombinedGeomDataExtra@@SAPEAVNiObject@@XZ",
 "?BSPackedCombinedGeomDataExtra_ForEachShape@f4m_142848450@@YAPEAXPEAUObject_142848450@1@PEAX@Z": "??$ForEachShape@V<lambda_5b59a85519ed233dc8b2c44f554ac6fe>@@@BSPackedCombinedGeomDataExtra@@QEBAXAEBV<lambda_5b59a85519ed233dc8b2c44f554ac6fe>@@@Z",
 "?BSPackedCombinedGeomDataExtra_ForEachShape_2@f4m_142848480@@YAPEAXPEAUObject_142848480@1@PEAX@Z": "??$ForEachShape@V<lambda_68707ef3a63e0fe12189b6cce3aa0a0d>@@@BSPackedCombinedGeomDataExtra@@QEBAXAEBV<lambda_68707ef3a63e0fe12189b6cce3aa0a0d>@@@Z",
 "?BSPackedCombinedGeomDataExtra_ForEachSrcShape@f4m_1428484b0@@YAPEAXPEAUObject_1428484b0@1@PEAX@Z": "??$ForEachSrcShape@V<lambda_77732676595522dbe41a97ff2e1c5df2>@@@BSPackedCombinedGeomDataExtra@@QEBAXAEBV<lambda_77732676595522dbe41a97ff2e1c5df2>@@@Z",

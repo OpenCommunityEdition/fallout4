@@ -600,36 +600,6 @@ void BGSQuestObjective::SetORedObjectiveStates(QUEST_OBJECTIVE_STATE aeNewState)
 }
 }   // namespace f4m_140577a40
 
-// @f4 0x140577bc0
-// ObjectiveState::RegisterSink   bgsquestobjective.cpp:41
-namespace f4m_140577bd0 {
-struct Object;
-struct Owner;
-Owner* ObjectiveState_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void ObjectiveState_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(ObjectiveState_QEventSource(object), object);
-}
-}   // namespace f4m_140577bd0
-
-// @f4 0x140577bf0
-// ObjectiveState::UnregisterSink   bgsquestobjective.cpp:46
-namespace f4m_140577c00 {
-struct Object;
-struct Owner;
-Owner* ObjectiveState_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void ObjectiveState_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(ObjectiveState_QEventSource(object), object);
-}
-}   // namespace f4m_140577c00
-
 // @f4 0x140577c20
 // ObjectiveState::NotifyOfObjectiveState   bgsquestobjective.cpp:51
 namespace f4m_140577c30 {

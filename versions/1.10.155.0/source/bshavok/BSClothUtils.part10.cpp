@@ -92,52 +92,6 @@ BSClothExtraData* CreateClothFor3d(NiAVObject& arCloth3d, const char* apModelPat
 }
 }   // namespace f4m_141daae30
 
-// @f4 0x141daaef0
-// BSClothUtils::CacheCurrentAVObjectName   bsclothutils.cpp:2501
-namespace f4m_141daaf00 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern char CachedNameExtraDataNameSC_f[];
-void MemoryManager_UpdateInitState(void*, void*);
-unsigned __int64 NiStringExtraData_ctor(unsigned __int64, void*);
-void NiExtraData_SetName(unsigned __int64, void*);
-void NiObjectNET_AddExtraData(Object*, unsigned __int64);
-
-void BSClothUtils_CacheCurrentAVObjectName(Object* apThis)
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	if (r1)
-	{
-	unsigned __int64 r2 = NiStringExtraData_ctor(r1, &apThis->k10);
-	v0 = r2;
-	}
-	else
-	{
-	v0 = 0;
-	}
-	NiExtraData_SetName(v0, CachedNameExtraDataNameSC_f);
-	NiObjectNET_AddExtraData(apThis, v0);
-}
-}   // namespace f4m_141daaf00
-
 // @f4 0x141daaf80
 // BSClothUtils::RemoveClothFromWorld   bsclothutils.cpp:2512
 namespace f4m_141daaf90 {
@@ -609,23 +563,6 @@ void BSClothUtils_BSTransformSet_getDebugDisplayTransform(Source_141daf340* sour
     dest->field10 = other;
 }
 }   // namespace f4m_141daf340
-
-// @f4 0x141daf370
-// BSClothUtils::BSTransformSet::GetRootTransform   bsclothutils.cpp:2416
-namespace f4m_141daf380 {
-extern char NiTransform_IDENTITY;  // the default entry
-
-// Returns the part at +0x70 of the object's current entry (index at +0x188 into the table at +0x88), or the default
-// NiTransform_IDENTITY without one.
-char* BSClothUtils_BSTransformSet_GetRootTransform(const char* object)
-{
-    uint32_t index = *reinterpret_cast<const uint32_t*>(object + 0x188);
-    if (index != 0xFFFFFFFF) {
-        return (*reinterpret_cast<char* const* const*>(object + 0x88))[index] + 0x70;
-    }
-    return &NiTransform_IDENTITY;
-}
-}   // namespace f4m_141daf380
 
 // @f4 0x141daf3d0
 // BSClothUtils::BSTransformSet::GatherDeformationBones   bsclothutils.cpp:2429

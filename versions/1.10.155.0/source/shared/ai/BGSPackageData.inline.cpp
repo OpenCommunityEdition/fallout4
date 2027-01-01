@@ -1,6 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPackageData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) IPackageData;
+class __declspec(dllexport) IAITarget;
+class __declspec(dllexport) IAIWorldLocationHandle;
+class __declspec(dllexport) BGSPackageDataRefOLD;
+class __declspec(dllexport) BGSPackageDataBool;
+
 #include "bscore/bscoreutils.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
@@ -141,6 +148,7 @@ template BSFixedString const & BGSPackageDataBasicTemplate<IAITarget, BSPointerH
 template BSFixedString const & BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName>::QTypeS();
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<IPackageData> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::Rehash();
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<IPackageData> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IPackageData> const *>>>::SetAt(BSFixedString const &, IBSTCreator<IPackageData> const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetAt(BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetAtImpl(BSFixedString const &, IBSTCreator<IPackageData> const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetTableCounters(unsigned int);

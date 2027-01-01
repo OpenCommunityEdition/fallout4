@@ -4,16 +4,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141748c40
-// hkRootLevelContainer::hkRootLevelContainer   hkrootlevelcontainer.cpp:28
-namespace f4m_141748c50 {
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
-void* hkRootLevelContainer_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141748c50
-
 // @f4 0x141748ea0
 // hkRootLevelContainer::findObjectByType   hkrootlevelcontainer.cpp:32
 namespace f4m_141748eb0 {

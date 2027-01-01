@@ -42,6 +42,7 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
@@ -114,7 +115,17 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template CombatPtr::operator CombatController *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::Box> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::Sphere> const &);
+template struct EmitConversion<CombatPtr, CombatController *>;
 template unsigned int BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::Add<CombatArea *>(CombatArea *);
 template unsigned int BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::Add<CombatObject *>(CombatObject *);
 template unsigned int ArrayPartitionRecursive<CombatTargetSelector *, int (*)(CombatTargetSelector const *, CombatTargetSelector const *), BSTArrayHeapAllocator>(BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator> &, int (*const &)(CombatTargetSelector const *, CombatTargetSelector const *), unsigned int, unsigned int);
@@ -324,6 +335,10 @@ template NiPointer<CombatObject> & BSTArray<NiPointer<CombatObject>, BSTArrayHea
 template NiPointer<CombatObject> const & BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatDelegateBase & BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>::operator[](unsigned int);
 template CombatDelegateBase const & BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int) const;
+template struct EmitConversion<CombatHandlePtr<Actor>, Actor &>;
+template struct EmitConversion<NiPointer<CombatArea>, CombatArea *>;
+template struct EmitConversion<NiPointer<CombatObject>, CombatObject *>;
+template struct EmitConversion<NiPointer<CombatTargetSelector>, CombatTargetSelector *>;
 template CombatArea * NiPointer<CombatArea>::operator->() const;
 template BSPathingNode const & BSTArrayConstIterator<BSPathingNode>::operator*() const;
 template CombatDelegateBase const & BSTArrayConstIterator<CombatDelegateBase>::operator*() const;
@@ -482,6 +497,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatB
 template void BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree const *>::SetValue(CombatBehaviorTree const *const &);
 template void BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>::SetValue(CombatBehaviorTree const *const &);
 template void BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<CombatTargetSelector *, 8>::Swap(CombatTargetSelector **, CombatTargetSelector **);
 template BSTArrayIterator<CombatAimController *> BSTArray<CombatAimController *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CombatViewController *> BSTArray<CombatViewController *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<StaticAvoidNode> BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::begin();

@@ -46,7 +46,9 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nigeometrydataiterators.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitconvertingstrideiterator.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/facegen/bsfacegendb.h"
@@ -65,6 +67,21 @@ class __declspec(dllexport) NiAVObject;
 #include "shared/tesforms/character/bgscharactertintdef.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> &);
 template bool BSResource::QBusy<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>(BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>> const &);
 template BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::BSQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *, bool);
@@ -84,6 +101,7 @@ template NiPointer<BSFaceGenModel>::NiPointer();
 template NiPointer<BSFaceGenNiNode>::NiPointer();
 template NiPointer<BSFaceGenPendingHeadData>::NiPointer(NiPointer<BSFaceGenPendingHeadData> const &);
 template NiPointer<BSFaceGenPendingHeadData>::NiPointer();
+template NiTConvertingStrideIterator<NiPoint3>::NiTConvertingStrideIterator(NiTConvertingStrideIterator<NiPoint3> const &);
 template BSTLocklessQueue::ObjMultiProdCons<BSFaceGenManager::PendingCustomizationData, 128, 0>::ObjMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::PtrMultiProdCons();
 template BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Page::Page(BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Page **&);
@@ -113,6 +131,8 @@ template bool BSTSmartPointer<BSFaceGenModelMeshData, ::BSTSmartPointerIntrusive
 template bool BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator!() const;
 template bool BSTSmartPointer<BSFaceGenUtils::FaceGenData, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSFaceGenUtils::FaceGenData const *) const;
 template bool BSTArrayConstIterator<TESNPC *>::operator!=(BSTArrayConstIterator<TESNPC *> const &) const;
+template struct EmitConversion<NiPointer<BSFaceGenModel>, BSFaceGenModel *>;
+template struct EmitConversion<NiPointer<BSFaceGenPendingHeadData>, BSFaceGenPendingHeadData *>;
 template BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::operator->();
 template BSFaceGenDB::TRI::QueuedHandles * BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
 template BSFaceGenNiNode * NiPointer<BSFaceGenNiNode>::operator->() const;
@@ -126,6 +146,7 @@ template BSFaceGenModel * NiPointer<BSFaceGenModel>::Acquire(BSFaceGenModel *);
 template unsigned int BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Add(BSFaceGenManager::PendingCustomizationData const &);
 template void BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::Add(BSFaceGenManager::PendingCustomizationData *);
 template BSFaceGenManager::PendingCustomizationData * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>, BSFaceGenManager::PendingCustomizationData, 128, 0>::AllocObject();
+template void NiTConvertingStrideIterator<NiPoint3>::CheckArrayBounds_debug(__int64) const;
 template void BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
 template void BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::Clear();
@@ -141,6 +162,7 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::GenerateKey();
 template int BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::GetNumElements() const;
 template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>, BSFaceGenManager::PendingCustomizationData, 128, 0>::GetNumQueuedElements() const;
+template void NiTConvertingStrideIterator<NiPoint3>::Next();
 template BSFaceGenManager::PendingCustomizationData * BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::Next();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::OnErrorImpl(BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>> const &, BSFixedString const &, BSResource::ErrorCode);
 template char const * BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::PageEnd(BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Page const *);

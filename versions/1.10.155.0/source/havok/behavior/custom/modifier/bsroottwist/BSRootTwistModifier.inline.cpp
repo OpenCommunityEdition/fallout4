@@ -4,6 +4,7 @@ class __declspec(dllexport) BSRootTwistModifier;
 
 #include <xmmintrin.h>
 #include "havok/behavior/custom/modifier/bsroottwist/bsroottwistmodifier.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

@@ -3,11 +3,13 @@
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavioravoidthreat.h"
 #include "game/ai/combat/combatbehavioravoidthreat.local.h"
+#include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortree.h"
+#include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
@@ -15,11 +17,13 @@
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatsharedpath.h"
+#include "game/ai/combat/combatthreatmap.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern BSFixedString CombatMovementResource;
@@ -68,6 +72,18 @@ void CombatBehaviorTreeAvoidThreat::Initialize() {
 }
 
 CombatBehaviorTreeAvoidThreat AvoidThreatTree;
+
+void CombatBehaviorContextAvoidThreat::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat,
+        CombatBehaviorContextBase> >::SaveGame(apSaveGameBuffer);
+    CombatThreat *pCombatThreat = spThreat;
+    unsigned int uiValue;
+    if (pCombatThreat)
+        uiValue = pCombatThreat->QThreatID();
+    else
+        uiValue = 0;
+    apSaveGameBuffer->SaveFormID(uiValue, 0);
+}
 
 void CombatBehaviorEvadeThreat::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatBehaviorAvoidThreatBase::LoadGame(apLoadGameBuffer);

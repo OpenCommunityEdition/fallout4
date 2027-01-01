@@ -5,67 +5,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x14252e190
-// MovementPathManagerAgentStaticAvoider::MovementPathManagerAgentStaticAvoider   movementpathmanageragentstaticavoider.cpp:82
-namespace f4m_14252e1a0 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x38];
-};
-
-struct Membera8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-	void** pVtable20;
-	void** pVtable28;
-	unsigned int u30;
-	char pad34[0x4];
-	unsigned __int64 u38;
-	Member40_Object k40;
-	unsigned int u78;
-	char pad7c[0x2c];
-	Membera8_Object ka8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned int uc0;
-};
-
-extern void* DAT_143032348[];
-extern void* DAT_1430323c8[];
-extern void* DAT_143032408[];
-extern void* DAT_143032430[];
-void MovementPathManagerAgent_ctor();
-void MovementErrorTracker_ctor(void*);
-void BSTArrayBase_ctor(void*);
-
-Object* MovementPathManagerAgentStaticAvoider_ctor(Object* apThis)
-{
-	MovementPathManagerAgent_ctor();
-	apThis->pVtable = DAT_143032348;
-	apThis->pVtable18 = DAT_1430323c8;
-	apThis->pVtable20 = DAT_143032408;
-	apThis->u30 = 0;
-	apThis->pVtable28 = DAT_143032430;
-	apThis->u38 = 0;
-	MovementErrorTracker_ctor(&apThis->k40);
-	apThis->u78 = 0x80000000;
-	BSTArrayBase_ctor(&apThis->ka8);
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	apThis->uc0 = 0;
-	return apThis;
-}
-}   // namespace f4m_14252e1a0
-
 // @f4 0x14252e420
 // MovementPathManagerAgentStaticAvoider::Activate   movementpathmanageragentstaticavoider.cpp:173
 namespace f4m_14252e430 {
@@ -265,56 +204,6 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
 }
 }   // namespace f4m_14252e520
 
-// @f4 0x14252eba0
-// MovementPathManagerAgentStaticAvoider::ClearPath   movementpathmanageragentstaticavoider.cpp:347
-namespace f4m_14252ebb0 {
-// src: modding community (a reference-counted object, deleting destructor in slot 0)
-struct Object_14252ebb0
-{
-    virtual void DeleteThis(uint32_t free); // slot 0
-
-    volatile long refCount; // 0x08
-};
-
-// src: RTTI
-class MovementPathManagerAgentStaticAvoider
-{
-public:
-    void MovementPathManagerAgentStaticAvoider_ClearPath();
-
-    uint8_t           unk00[0x98];
-    Object_14252ebb0* path; // 0x98
-};
-
-// Virtual slot 6: drops the path.
-void MovementPathManagerAgentStaticAvoider::MovementPathManagerAgentStaticAvoider_ClearPath()
-{
-    Object_14252ebb0* old = path;
-    if (old)
-    {
-        path = NULL;
-        if (_InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
-    }
-}
-}   // namespace f4m_14252ebb0
-
-// @f4 0x14252ebe0
-// MovementPathManagerAgentStaticAvoider::GetErrorTracker   movementpathmanageragentstaticavoider.cpp:483
-namespace f4m_14252ebf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* MovementPathManagerAgentStaticAvoider_GetErrorTracker(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_14252ebf0
-
 // @f4 0x14252ebf0
 // MovementPathManagerAgentStaticAvoider::GetIsBlocked   movementpathmanageragentstaticavoider.cpp:501
 namespace f4m_14252ec00 {
@@ -333,29 +222,6 @@ bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(MovementPathManagerAgent
     return true;
 }
 }   // namespace f4m_14252ec00
-
-// @f4 0x14252ec20
-// MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors   movementpathmanageragentstaticavoider.cpp:356
-namespace f4m_14252ec30 {
-struct Getter14252ec30 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    int f50;
-    unsigned char value54;
-};
-
-unsigned char MovementPathManagerAgentStaticAvoider_GetHadTimeToFindErrors(Getter14252ec30* self) {
-    return self->value54;
-}
-}   // namespace f4m_14252ec30
 
 // @f4 0x14252ec30
 // MovementPathManagerAgentStaticAvoider::ResetErrorTracker   movementpathmanageragentstaticavoider.cpp:489
@@ -497,72 +363,6 @@ void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStat
     agent->unkC0 = value;
 }
 }   // namespace f4m_14252ed60
-
-// @f4 0x14252f060
-// BSTSmallArray<BSPathingAvoidNode,1>::~BSTSmallArray<BSPathingAvoidNode,1>
-namespace f4m_14252f070 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_14252f070 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_14252f070 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_14252f070 allocator;  // 00
-    BSTArrayBase              base;       // 30
-};
-
-void SmallArray_14252f070::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_14252f070
-
-// @f4 0x14252f300
-// MovementPathManagerAgentStaticAvoider::`scalar deleting destructor'
-namespace f4m_14252f310 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementPathManagerAgentStaticAvoider_dtor(void*, int);
-
-void* MovementPathManagerAgentStaticAvoider_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementPathManagerAgentStaticAvoider_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14252f310
 
 // @f4 0x14252f360
 // BSTArray<BSPathingAvoidNode,BSTSmallArrayHeapAllocator<36> >::Add   bstarray.inl:602

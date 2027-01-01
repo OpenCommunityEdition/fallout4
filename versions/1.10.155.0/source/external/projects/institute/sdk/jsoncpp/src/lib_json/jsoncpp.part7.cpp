@@ -528,24 +528,6 @@ InlineString* Json_ValueConstIterator_ctor(InlineString* dest, const InlineStrin
 }
 }   // namespace f4m_141489ec0
 
-// @f4 0x141489ec0
-// Json::ValueConstIterator::ValueConstIterator   jsoncpp.cpp:2328
-namespace f4m_141489ed0 {
-struct Object
-{
-	volatile unsigned __int64 u0;
-	volatile unsigned char u8;
-};
-
-
-Object* Json_ValueConstIterator_ctor_2(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_141489ed0
-
 // @f4 0x141489ed0
 // Json::ValueIterator::ValueIterator   jsoncpp.cpp:2351
 namespace f4m_141489ee0 {
@@ -601,24 +583,6 @@ extern "C" TargetStruct* Json_ValueIterator_ctor_3(TargetStruct* self, TargetStr
 }
 }   // namespace f4m_141489f10
 
-// @f4 0x141489f20
-// Json::ValueIterator::ValueIterator   jsoncpp.cpp:2348
-namespace f4m_141489f30 {
-struct Object
-{
-	volatile unsigned __int64 u0;
-	volatile unsigned char u8;
-};
-
-
-Object* Json_ValueIterator_ctor_4(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_141489f30
-
 // @f4 0x141489f30
 // Json::ValueIteratorBase::ValueIteratorBase   jsoncpp.cpp:2226
 namespace f4m_141489f40 {
@@ -637,24 +601,6 @@ Slot_141489f40 Json_ValueIteratorBase_ctor(void* const& value)
     return slot;
 }
 }   // namespace f4m_141489f40
-
-// @f4 0x141489f40
-// Json::ValueIteratorBase::ValueIteratorBase   jsoncpp.cpp:2221
-namespace f4m_141489f50 {
-struct Object
-{
-	volatile unsigned __int64 u0;
-	volatile unsigned char u8;
-};
-
-
-Object* Json_ValueIteratorBase_ctor_2(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_141489f50
 
 // @f4 0x141489f50
 // Json::Writer::Writer

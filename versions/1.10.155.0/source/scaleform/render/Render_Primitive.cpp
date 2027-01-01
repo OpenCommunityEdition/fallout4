@@ -26,6 +26,11 @@ FillData::FillData(FillType aeFillType) : Type(aeFillType), Color(0), PrimFill(P
     }
 }
 
+FillData::FillData(unsigned long aiValue) : Type(Fill_SolidColor), Color(aiValue), PrimFill(PrimFill_SolidColor) {
+    FillMode.Fill = 0;
+    pVFormat = &VertexXY16i::Format;
+}
+
 FillData::FillData(GradientData *apGradientData) : Type(Fill_Gradient), pGradient(apGradientData), PrimFill(PrimFill_Texture_EAlpha) {
     FillMode.Fill = 3;
     pVFormat = &VertexXY16iCF32::Format;

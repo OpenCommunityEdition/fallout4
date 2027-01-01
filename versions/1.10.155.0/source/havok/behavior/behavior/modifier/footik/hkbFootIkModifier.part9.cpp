@@ -718,28 +718,6 @@ bool hkbFootIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 }   // namespace f4m_141ed9250
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ed9510
-// hkbFootIkModifier::cloneNode   hkbfootikmodifier.cpp:75
-namespace f4m_141ed9520 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbFootIkModifier_ctor(uint64_t, uint64_t);
-
-void hkbFootIkModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xe0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbFootIkModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ed9520
-
 // @f4 0x141edabf0
 // hkbFootIkModifier::alignWorldFromModelUpWithGroundNormal   hkbfootikmodifier.cpp:590
 #pragma push_macro("g_vectorfConstants")

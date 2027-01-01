@@ -1,5 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PowerArmor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) IMovementState;
+class __declspec(dllexport) LoadedReferenceMap;
+class __declspec(dllexport) TESHitEvent;
+namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
+class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) InventoryUpdateData;
+
 #include <limits>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
@@ -9,16 +16,23 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bsdevices/bsinputdevicemanager.h"
+#include "bshavok/bsconnectpoint.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/queuedfiles.h"
+#include "bspathfinding/imovementstate.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/powerarmor.h"
 #include "game/ai/powerarmor.local.h"
+#include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
@@ -26,6 +40,7 @@
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
@@ -108,6 +123,9 @@ template bool BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::InitialReserve(u
 template bool BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template struct Emit<float (HitData::*)() const, &HitData::QHealthDamage>;
+template BSInputDeviceManager & BSTSingletonSDM<BSInputDeviceManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSInputDeviceManager & BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>::QInstance();
+template BSInputDeviceManager *& BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>::QInstancePtr();
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)(), &PlayerCharacter::QLastUsedPowerArmor>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;

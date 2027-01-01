@@ -38,16 +38,5 @@
 "NiObject_CopyMembers": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "NiObject_ctor": "??0NiObject@@IEAA@XZ",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
-"3": {
-"?NiBSplineBasisData_GetDegree3Basis@f4m_141c35110@@YAPEAXPEAX@Z": "?GetDegree3Basis@NiBSplineBasisData@@QEAAAEAV?$NiBSplineBasis@M$02@@XZ",
-"DAT_142e20768": "??_7NiBSplineBasisData@@6B@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"NiObject_CopyMembers": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"NiObject_ctor": "??0NiObject@@IEAA@XZ",
-"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

@@ -1,6 +1,9 @@
 #include "scaleform/gfx/as3/abc/as3_abc.h"
+#include "scaleform/kernel/sf_memory.h"
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
+
+MethodBodyInfo::MethodBodyInfo() : method_info_ind(-1), max_stack(-1), local_reg_count(-1), init_scope_depth(-1), max_scope_depth(-1) {}
 
 MethodBodyInfo::~MethodBodyInfo() {}
 

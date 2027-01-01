@@ -57,29 +57,6 @@ void* hkpWrappedConstraintData_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_1419c8a50
 
-// @f4 0x1419c8aa0
-// hkpWrappedConstraintData::hkpWrappedConstraintData   hkpwrappedconstraintdata.cpp:16
-namespace f4m_1419c8ab0 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hkpConstraintData_ctor(ConstructedObject* object);
-
-extern const char DAT_142decb58;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hkpWrappedConstraintData_ctor_2(ConstructedObject* object)
-{
-    hkpConstraintData_ctor(object);
-    object->vtable = &DAT_142decb58;
-    return object;
-}
-}   // namespace f4m_1419c8ab0
-
 // @f4 0x1419c8b80
 // hkpWrappedConstraintData::SetWrappedConstraintData   hkpwrappedconstraintdata.cpp:57
 namespace f4m_1419c8b90 {

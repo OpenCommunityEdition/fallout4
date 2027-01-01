@@ -14,58 +14,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141b9fd80
-// BSTScatterTableEntry<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage>::operator=   bstscattertable.h:75
-namespace f4m_141b9fd90 {
-// Stand-in for BSFixedString; its copy constructor is BSFixedString_op_assign.
-class BSFixedString_FUN_141b41ed0
-{
-public:
-    BSFixedString_FUN_141b41ed0(const BSFixedString_FUN_141b41ed0& other) throw();
-
-    const char* data;
-};
-
-struct Entry_141b9fd90
-{
-    Entry_141b9fd90(const Entry_141b9fd90& other) throw();
-
-    uint32_t id;                            // 0x00
-    BSFixedString_FUN_141b41ed0 name;       // 0x08
-    uint64_t value;                         // 0x10
-};
-
-Entry_141b9fd90::Entry_141b9fd90(const Entry_141b9fd90& other) throw() : id(other.id), name(other.name), value(other.value)
-{
-}
-}   // namespace f4m_141b9fd90
-
-// @f4 0x141b9ff80
-// BSTHashMapBase<BSTHashMapTraits<unsigned int,BSFixedString,BSTDefaultScatterTable<unsigned int,BSFixedString> > >::CopyKV<BSTHashMapTraits<unsigned int,BSFixedString,BSTDefaultScatterTable<unsigned in   bsthashmap.h:435
-namespace f4m_141b9ff90 {
-void BSTScatterTableBase_SetAtImpl(void*);
-
-int BSTHashMapBase_CopyKV_op_call(void* apArg1)
-{
-    void* v1 = *(void**)apArg1;
-    v1 = (void*)((uintptr_t)v1 + 8);
-    BSTScatterTableBase_SetAtImpl(v1);
-    return 1;
-}
-}   // namespace f4m_141b9ff90
-
-// @f4 0x141b9ffa0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:137
-namespace f4m_141b9ffb0 {
-void BSFixedString_op_assign(void*, void*);
-
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_op_call(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSFixedString_op_assign(*(void**)apArg1, apArg3);
-    return true;
-}
-}   // namespace f4m_141b9ffb0
-
 // @f4 0x141ba03a0
 // BSTHashMapBase<BSTHashMapTraits<unsigned int,BSFixedString,BSTDefaultScatterTable<unsigned int,BSFixedString> > >::RemoveAt   bsthashmap.h:228
 namespace f4m_141ba03b0 {
@@ -101,27 +49,6 @@ void Owner_141ba03b0::BSTHashMapBase_RemoveAt(const uint32_t& a_key, void* a_val
 	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
 }
 }   // namespace f4m_141ba03b0
-
-// @f4 0x141ba0400
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:681
-namespace f4m_141ba0410 {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
-{
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt(a, b, c, d, &value);
-}
-}   // namespace f4m_141ba0410
 
 // @f4 0x141ba0430
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<un   bstscattertable.h:1442
@@ -206,17 +133,3 @@ Iter_141ba0440 Table_141ba0440::RemoveAtImpl(Iter_141ba0440 pos) {
     return ret;
 }
 }   // namespace f4m_141ba0440
-
-// @f4 0x141ba0530
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<un   bstscattertable.h:1150
-namespace f4m_141ba0540 {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
-struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl(Map* self, const uint32_t& key, void* val) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, self->m_table, hash, key, &tmp);
-}
-}   // namespace f4m_141ba0540

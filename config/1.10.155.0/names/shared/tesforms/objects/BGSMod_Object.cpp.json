@@ -291,7 +291,6 @@
 "?MemoryManager_UpdateInitState@f4m_1402f37b0@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1402f5cd0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1402f5ef0@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?Mod_Data_GetSaveSize@f4m_1402f1830@@YAPEAXXZ": "?GetSaveSize@Data@Mod@Attachment@BGSMod@@QEBAIXZ",
 "?Mod_Data_Load@f4m_1402f23b0@@YAXPEAUFormConfig@1@PEAUFormDataBuffer@1@@Z": "?Load@Data@Mod@Attachment@BGSMod@@QEAAXAEAVScrapStreamer@BSStreamer@@@Z",
 "?QSizeOfArray@BGSListForm@f4m_1402f2980@@QEBAIXZ": "?QSizeOfArray@BGSListForm@@QEBAIXZ",
 "?Queue@Mod@Attachment@BGSMod@f4m_1402f2df0@@QEAAIAEAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@f4m_1402f2df0@@@4@AEAUArgsType@DBTraits@BSModelDB@4@_N@Z": "?Queue@Mod@Attachment@BGSMod@@QEAAIAEAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@AEAUArgsType@DBTraits@BSModelDB@@_N@Z",

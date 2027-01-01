@@ -9,70 +9,6 @@
 #include "NiPoint3A.h"
 #include <DirectXMath.h>
 
-// @f4 0x141caaa10
-// BSMultiBoundRoom::CreateClone   bsmultiboundroom.cpp:343
-namespace f4m_141caaa20 {
-class BSMultiBoundRoom;
-
-int BSMultiBoundRoom_CreateClone(const BSMultiBoundRoom*)
-{
-    return 0;
-}
-}   // namespace f4m_141caaa20
-
-// @f4 0x141caaa20
-// BSMultiBoundRoom::LoadBinary   bsmultiboundroom.cpp:390
-namespace f4m_141caaa30 {
-class BSMultiBoundRoom;
-
-void BSMultiBoundRoom_LoadBinary(BSMultiBoundRoom*)
-{
-}
-}   // namespace f4m_141caaa30
-
-// @f4 0x141caaa30
-// BSMultiBoundRoom::LinkObject   bsmultiboundroom.cpp:387
-namespace f4m_141caaa40 {
-class BSMultiBoundRoom;
-
-void BSMultiBoundRoom_LinkObject(BSMultiBoundRoom*)
-{
-}
-}   // namespace f4m_141caaa40
-
-// @f4 0x141caaa40
-// BSMultiBoundRoom::RegisterStreamables   bsmultiboundroom.cpp:396
-namespace f4m_141caaa50 {
-class BSMultiBoundRoom;
-
-bool BSMultiBoundRoom_RegisterStreamables(const BSMultiBoundRoom*)
-{
-    return true;
-}
-}   // namespace f4m_141caaa50
-
-// @f4 0x141caaa50
-// BSMultiBoundRoom::SaveBinary   bsmultiboundroom.cpp:393
-namespace f4m_141caaa60 {
-class BSMultiBoundRoom;
-
-void BSMultiBoundRoom_SaveBinary(BSMultiBoundRoom*)
-{
-}
-}   // namespace f4m_141caaa60
-
-// @f4 0x141caaa60
-// BSMultiBoundRoom::IsEqual   bsmultiboundroom.cpp:349
-namespace f4m_141caaa70 {
-void NiObject_IsEqual();
-
-void BSMultiBoundRoom_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141caaa70
-
 // @f4 0x141caaa70
 // BSMultiBoundRoom::BSMultiBoundRoom   bsmultiboundroom.cpp:34
 namespace f4m_141caaa80 {
@@ -324,17 +260,6 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 	}
 }
 }   // namespace f4m_141caacd0
-
-// @f4 0x141caadf0
-// BSMultiBoundRoom::GetMultiBoundRoom   bsmultiboundroom.cpp:49
-namespace f4m_141caae00 {
-class BSMultiBoundRoom;
-
-BSMultiBoundRoom* BSMultiBoundRoom_GetMultiBoundRoom(BSMultiBoundRoom* self)
-{
-    return self;
-}
-}   // namespace f4m_141caae00
 
 // @f4 0x141caae00
 // BSMultiBoundRoom::AddOccluder   bsmultiboundroom.cpp:143
@@ -953,18 +878,6 @@ void BSMultiBoundRoom::UpdateWorldBound()
     }
 }
 }   // namespace f4m_141cab070
-
-// @f4 0x141cab210
-// BSMultiBoundRoom::UpdateDownwardPass   bsmultiboundroom.cpp:337
-namespace f4m_141cab220 {
-void NiNode_UpdateDownwardPass();
-
-void BSMultiBoundRoom_UpdateDownwardPass(void)
-{
-    NiNode_UpdateDownwardPass();
-    return;
-}
-}   // namespace f4m_141cab220
 
 // @f4 0x141cab340
 // NiTPointerList<BSOcclusionShape *>::~NiTPointerList<BSOcclusionShape *>

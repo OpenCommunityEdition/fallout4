@@ -1,5 +1,6 @@
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -18,10 +19,35 @@
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "shared/animation/animationsystemutils.h"
 #include "shared/animation/animationsystemutils.local.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsaction.h"
+#include "shared/tesforms/character/tesidleform.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 
 namespace AnimationSystemUtils { bool GetTimesForClipDataFromEvent(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData, const BSFixedString &arEventName, float &arfTime, float &arfCurrentTime, bool abRelativeToCurrent); }
 namespace AnimationSystemUtils { bool SumAnimationDataToTime(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData, float afTime, NiPoint3 &arTranslate, NiQuaternion &arRotation); }
 namespace AnimationSystemUtils { float GetAnimationEndTime(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData); }
+namespace { extern BGSDefaultObject ActionInitializeToBaseStateDO_SC; }
+namespace { extern BGSDefaultObject ActionInstantInitializeToBaseStateDO_SC; }
+namespace { extern BGSDefaultObject ActionInstantAttackReset_DO; }
+namespace { extern BGSDefaultObject ActionIdleFlavorDO_SC; }
+namespace { extern BGSDefaultObject ActionChangeAnimArchetypeDO_SC; }
+namespace { extern BGSDefaultObject ActionChangeAnimFlavorDO_SC; }
+namespace { extern BGSDefaultObject ActionEnterDialogueCameraStateDO_SC; }
+namespace { extern BGSDefaultObject ActionDeferredKillDO_SC; }
+namespace { extern BGSDefaultObject ActionUnconsciousStateStartDO_SC; }
+namespace { extern BGSDefaultObject ActionUnconsciousStateEndDO_SC; }
+namespace { extern BGSDefaultObject ActionPerkCannibalDO_SC; }
+namespace { extern BGSDefaultObject ActionPerkSandmanDO_SC; }
+namespace { extern BGSDefaultObject ActionFlinchStartDO_SC; }
+namespace { extern BGSDefaultObject RobotModCameraSwitchDO_SC; }
+namespace { extern BGSDefaultObject IdleMaleToFemaleSwitchDO_SC; }
+namespace { extern BGSDefaultObject IdleFemaleToMaleSwitchDO_SC; }
+namespace { extern BGSDefaultObject IdleFemaleFrontBodyMenuDO_SC; }
+namespace { extern BGSDefaultObject IdleMaleFrontBodyMenuDO_SC; }
+namespace { extern BGSDefaultObject IdleSurgeryMenuBodyCamStartDO_SC; }
+namespace { extern BGSDefaultObject IdleSurgeryMenuBodyCamEndDO_SC; }
+namespace { extern BSTSmartPointer<BShkbHkxDB::QueuedHandles, BSTSmartPointerGamebryoRefCount> spQueuedAnimationTextData; }
 
 namespace {
 
@@ -80,6 +106,23 @@ AnimationSystemUtils::UtilsClipData::~UtilsClipData() {
     etMemContextS = eValue;
 }
 
+namespace AnimationSystemUtils {
+
+UtilsClipData::UtilsClipData(const UtilsClipData &arCopy) : pClipData(arCopy.pClipData), pAnimData(arCopy.pAnimData),
+                             fPlaybackSpeed(arCopy.fPlaybackSpeed), fMotionWeight(arCopy.fMotionWeight),
+                             fCurrentTime(arCopy.fCurrentTime) {}
+
+UtilsClipData &UtilsClipData::operator=(const UtilsClipData &arCopy) {
+    pClipData = arCopy.pClipData;
+    pAnimData = arCopy.pAnimData;
+    fPlaybackSpeed = arCopy.fPlaybackSpeed;
+    fMotionWeight = arCopy.fMotionWeight;
+    fCurrentTime = arCopy.fCurrentTime;
+    return *this;
+}
+
+}  // namespace AnimationSystemUtils
+
 namespace {
 
 WillEventChangeStateFunctor::WillEventChangeStateFunctor(const BSFixedString &arEventToCheck, bool &arbWillChangeState) :
@@ -126,6 +169,134 @@ namespace {
 GraphInTransitionFunctor::GraphInTransitionFunctor() : bInTransition(false) {}
 
 }  // namespace
+
+namespace AnimationSystemUtils {
+
+BGSAction *GetDefaultObjectForActionInitializeToBaseState() {
+    if (ActionInitializeToBaseStateDO_SC.QForm() && ActionInitializeToBaseStateDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionInitializeToBaseStateDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionInstantInitializeToBaseState() {
+    if (ActionInstantInitializeToBaseStateDO_SC.QForm() && ActionInstantInitializeToBaseStateDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionInstantInitializeToBaseStateDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionInstantAttackReset() {
+    if (ActionInstantAttackReset_DO.QForm() && ActionInstantAttackReset_DO.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionInstantAttackReset_DO.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionIdleFlavor() {
+    if (ActionIdleFlavorDO_SC.QForm() && ActionIdleFlavorDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionIdleFlavorDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionChangeAnimArchetype() {
+    if (ActionChangeAnimArchetypeDO_SC.QForm() && ActionChangeAnimArchetypeDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionChangeAnimArchetypeDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionChangeAnimFlavor() {
+    if (ActionChangeAnimFlavorDO_SC.QForm() && ActionChangeAnimFlavorDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionChangeAnimFlavorDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionEnterDialogueCameraState() {
+    if (ActionEnterDialogueCameraStateDO_SC.QForm() && ActionEnterDialogueCameraStateDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionEnterDialogueCameraStateDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionDeferredKill() {
+    if (ActionDeferredKillDO_SC.QForm() && ActionDeferredKillDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionDeferredKillDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForUnconsciousStateStart() {
+    if (ActionUnconsciousStateStartDO_SC.QForm() && ActionUnconsciousStateStartDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionUnconsciousStateStartDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForUnconsciousStateEnd() {
+    if (ActionUnconsciousStateEndDO_SC.QForm() && ActionUnconsciousStateEndDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionUnconsciousStateEndDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionPerkCannibal() {
+    if (ActionPerkCannibalDO_SC.QForm() && ActionPerkCannibalDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionPerkCannibalDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionPerkSandman() {
+    if (ActionPerkSandmanDO_SC.QForm() && ActionPerkSandmanDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionPerkSandmanDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForActionFlinchStart() {
+    if (ActionFlinchStartDO_SC.QForm() && ActionFlinchStartDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(ActionFlinchStartDO_SC.QForm());
+    return 0;
+}
+
+BGSAction *GetDefaultObjectForRobotModCameraSwitch() {
+    if (RobotModCameraSwitchDO_SC.QForm() && RobotModCameraSwitchDO_SC.QForm()->GetFormTypeAsChar() == 6)
+        return static_cast<BGSAction *>(RobotModCameraSwitchDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetFemaleToMirrorFrontIdle() {
+    if (IdleMaleToFemaleSwitchDO_SC.QForm() && IdleMaleToFemaleSwitchDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleMaleToFemaleSwitchDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetMaleToMirrorFrontIdle() {
+    if (IdleFemaleToMaleSwitchDO_SC.QForm() && IdleFemaleToMaleSwitchDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleFemaleToMaleSwitchDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetFemaleFrontBodyMenuIdle() {
+    if (IdleFemaleFrontBodyMenuDO_SC.QForm() && IdleFemaleFrontBodyMenuDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleFemaleFrontBodyMenuDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetMaleFrontBodyMenuIdle() {
+    if (IdleMaleFrontBodyMenuDO_SC.QForm() && IdleMaleFrontBodyMenuDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleMaleFrontBodyMenuDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetSurgeryMenuBodyCamStartIdle() {
+    if (IdleSurgeryMenuBodyCamStartDO_SC.QForm() && IdleSurgeryMenuBodyCamStartDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleSurgeryMenuBodyCamStartDO_SC.QForm());
+    return 0;
+}
+
+TESIdleForm *GetSurgeryMenuBodyCamEndIdle() {
+    if (IdleSurgeryMenuBodyCamEndDO_SC.QForm() && IdleSurgeryMenuBodyCamEndDO_SC.QForm()->GetFormTypeAsChar() == 81)
+        return static_cast<TESIdleForm *>(IdleSurgeryMenuBodyCamEndDO_SC.QForm());
+    return 0;
+}
+
+void ClearPreloadedAnimationData() {
+    spQueuedAnimationTextData = 0;
+}
+
+}  // namespace AnimationSystemUtils
 
 BSContainer::ForEachResult AnimationSystemUtils::SyncFromTargetFunctor::operator()(const BSTSmartPointer<BShkbAnimationGraph> &aspGraph) {
     if (aspGraph.GetPtr()) {

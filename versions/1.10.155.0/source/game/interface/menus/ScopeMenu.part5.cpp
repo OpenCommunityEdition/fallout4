@@ -852,33 +852,6 @@ void *ObjectStub::ScopeMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140bb8060
 
-// @f4 0x140bb8120
-// ScopeMenuUtil::FadeCallback::Disable   scopemenu.cpp:81
-namespace f4m_140bb8130 {
-// Releases the held object.  src: reasoned name
-extern "C" void Scaleform_RefCountImpl_Release(void* aObject);
-
-// The object being reset.  src: reasoned name
-struct Self
-{
-    char pad000[0x10];
-    unsigned int m_u10;  // 0x10
-    char pad014[0x04];
-    void* m_p18;         // 0x18
-};
-
-// Releases the held object and clears the state.
-// src: reasoned name
-void ScopeMenuUtil_FadeCallback_Disable(Self* self)
-{
-    if (self->m_p18 != NULL)
-        Scaleform_RefCountImpl_Release(self->m_p18);
-    void** pObject = &self->m_p18;
-    *pObject = NULL;
-    self->m_u10 = 6;
-}
-}   // namespace f4m_140bb8130
-
 // @f4 0x140bb8250
 // UserEvents::QSteady   usereventdefines.h:206
 namespace f4m_140bb8260 {

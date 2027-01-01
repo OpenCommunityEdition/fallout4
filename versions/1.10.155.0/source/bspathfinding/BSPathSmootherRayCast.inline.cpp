@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathSmootherRayCast.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) EdgeFilterFunctor;
 struct __declspec(dllexport) AngleSinCos;
 
 #include "bscore/bscoremath.h"
@@ -9,7 +10,6 @@ struct __declspec(dllexport) AngleSinCos;
 #include "bscore/bstscattertable.h"
 #include "bspathfinding/anglesincos.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
-#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathsmootherraycast.h"
 #include "bspathfinding/bspathsmootherraycast.local.h"
 

@@ -43,8 +43,6 @@
 "??4BSFixedString@f4m_141309a60@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "??4BSFixedString@f4m_141309b10@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "??RLambda_141309990@f4m_141309990@@QEBAXAEAVBSFixedString@1@@Z": "<lambda_5b7ab3e59f7cb440b252086626e4a60d>::operator()",
-"?BSScript_Internal_CreateVarFromValue_2@f4m_141310150@@YAXPEAX@Z": "BSScript::Internal::CreateVarFromValue<BGSRefAlias>",
-"?BSScript_TypeTraits_CreateVarFromValue_2@f4m_141310150@@YAPEAXPEAX@Z": "?CreateVarFromValue@?$TypeTraits@PEBVBGSRefAlias@@@BSScript@@SA?AVVariable@2@PEBVBGSRefAlias@@AEAVIVirtualMachine@2@@Z",
 "?BSStringT_SPrintF@f4m_1413098e0@@YAXPEAUFormatBuffer_1413098e0@1@PEBDZZ": "?SPrintF@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",
 "?BSStringT_SPrintF@f4m_141309a60@@YAXPEAUTextBuffer_lambda_10a9a02b_op_call@1@PEBDZZ": "?SPrintF@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",
 "?BSStringT_SPrintF@f4m_141309b10@@YAXPEAUFUN_141309b10_Buffer@1@PEBDI1@Z": "?SPrintF@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAAHPEBDZZ",

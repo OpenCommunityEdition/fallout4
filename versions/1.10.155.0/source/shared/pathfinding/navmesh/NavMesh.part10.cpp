@@ -45,41 +45,6 @@ extern "C" NavMesh_14073d9d0* NavMesh_ctor(NavMesh_14073d9d0* self)
 }
 }   // namespace f4m_14073d9d0
 
-// @f4 0x14073da20
-// NavMesh::~NavMesh   navmesh.cpp:118
-namespace f4m_14073da30 {
-extern "C" void BSNavmeshInfo_SetNavMesh(void* self, uint32_t a);
-extern "C" void BSNavmesh_dtor(void* self);
-extern "C" void TESForm_dtor(void* self);
-extern "C" void* DAT_142cfe548;
-extern "C" void* DAT_142cfe7c0;
-extern "C" void* DAT_142cfe7d8;
-extern "C" void* DAT_142c85ec0;
-
-struct NavMesh_14073da30 {
-    void* vtable;
-    uint8_t unk08[0x18];
-    void* vtable20;
-    uint8_t unk28[0x1e8];
-    void* unk210;
-};
-
-extern "C" void NavMesh_dtor(NavMesh_14073da30* self)
-{
-    self->vtable = &DAT_142cfe548;
-    void* rdi = reinterpret_cast<uint8_t*>(self) + 0x28;
-    self->vtable20 = &DAT_142cfe7c0;
-    void* rcx = self->unk210;
-    *reinterpret_cast<void**>(rdi) = &DAT_142cfe7d8;
-    if (rcx != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 0x40) == rdi) {
-        BSNavmeshInfo_SetNavMesh(rcx, 0);
-    }
-    BSNavmesh_dtor(rdi);
-    self->vtable20 = &DAT_142c85ec0;
-    TESForm_dtor(self);
-}
-}   // namespace f4m_14073da30
-
 // @f4 0x14073daa0
 // NavMesh::GetParentCell   navmesh.cpp:141
 namespace f4m_14073dab0 {
@@ -164,58 +129,6 @@ uint64_t NavMesh_GetParentSpace(uint64_t arg1)
     }
 }
 }   // namespace f4m_14073daf0
-
-// @f4 0x14073db70
-// NavMesh::QNavmeshID   navmesh.cpp:188
-namespace f4m_14073db80 {
-// Stand-in for the 0x14 bytes of object state that precede the field handed in.
-struct NavMeshTrailingField {
-    int unk00;
-};
-
-int NavMesh_QNavmeshID(int* field)
-{
-    return field[-5];
-}
-}   // namespace f4m_14073db80
-
-// @f4 0x14073dbc0
-// NavMesh::ClearNavMesh   navmesh.cpp:216
-namespace f4m_14073dbd0 {
-extern "C" void BSNavmesh_DoClearNavMesh(void* self);
-extern "C" void* TES_GetNavMeshInfoMap(void* self);
-extern "C" void NavMeshInfoMap_DeleteNavMeshInfo(void* self, uint32_t id);
-extern "C" void* tes_f;
-
-struct Cls_14073dbd0 {
-    uint8_t unk00[0x28];
-    void* vtable28;
-    uint8_t unk30[0x1e0];
-    void* ptr210;
-};
-
-extern "C" void NavMesh_ClearNavMesh(Cls_14073dbd0* self)
-{
-    BSNavmesh_DoClearNavMesh(&self->unk00[0x28]);
-    if (self->ptr210 != nullptr) {
-        void* vtbl = self->vtable28;
-        uint32_t id = reinterpret_cast<uint32_t(__fastcall*)(void*)>(
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 8))(&self->unk00[0x28]);
-        void* obj = TES_GetNavMeshInfoMap(tes_f);
-        NavMeshInfoMap_DeleteNavMeshInfo(obj, id);
-        self->ptr210 = nullptr;
-    }
-}
-}   // namespace f4m_14073dbd0
-
-// @f4 0x14073e220
-// NavMesh::DeleteDoorPortalFromTriangle   navmesh.cpp:583
-namespace f4m_14073e230 {
-// Does nothing (an empty override or callback).
-void NavMesh_DeleteDoorPortalFromTriangle()
-{
-}
-}   // namespace f4m_14073e230
 
 // @f4 0x14073e230
 // NavMesh::DeleteDoorPortalFromTriangle   navmesh.cpp:490
@@ -3127,30 +3040,6 @@ int Ref_140745cb0::Transformer_op_call(Vec3_140745cb0* v)
 }
 }   // namespace f4m_140745cb0
 
-// @f4 0x140745f40
-// NavMesh::`scalar deleting destructor'
-namespace f4m_140745f50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void NavMesh_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NavMesh_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NavMesh_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140745f50
-
 // @f4 0x140746ea0
 // BSTArray<BSNavmeshEdgeExtraInfo,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_140746eb0 {
@@ -3357,19 +3246,6 @@ unsigned int BSNavmeshInfo_QConnectedDoorCount(UnkObject* self) {
 }
 }   // namespace f4m_140747a50
 
-// @f4 0x142a646e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a646f0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a646f0
-
 // @f4 0x142a646f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a64700 {
@@ -3397,16 +3273,6 @@ void init_sNavMeshFactory()
     atexit_f(destroy_sNavMeshFactory);
 }
 }   // namespace f4m_142a647a0
-
-// @f4 0x142bbd850
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bbd860 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbd860
 
 // @f4 0x142bbd860
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -6,6 +6,7 @@ class __declspec(dllexport) hkRefCountedProperties;
 #include <xmmintrin.h>
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

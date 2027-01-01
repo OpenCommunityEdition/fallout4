@@ -20,6 +20,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::GetAt<IBSTCreator<CombatObjectBase> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<CombatObjectBase> const *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<CombatObjectBase>>(BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, NiPointer<CombatObjectBase> &) const;
@@ -31,7 +39,7 @@ template NiPointer<CombatObjectBase>::NiPointer(NiPointer<CombatObjectBase> cons
 template NiPointer<CombatObjectBase>::NiPointer(CombatObjectBase *);
 template NiPointer<CombatObjectBase> & NiPointer<CombatObjectBase>::operator=(NiPointer<CombatObjectBase> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<CombatObjectBase> const &);
-template NiPointer<CombatObjectBase>::operator CombatObjectBase *() const;
+template struct EmitConversion<NiPointer<CombatObjectBase>, CombatObjectBase *>;
 template CombatObjectBase * NiPointer<CombatObjectBase>::Acquire(CombatObjectBase *);
 template BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, NiPointer<CombatObjectBase> const &);

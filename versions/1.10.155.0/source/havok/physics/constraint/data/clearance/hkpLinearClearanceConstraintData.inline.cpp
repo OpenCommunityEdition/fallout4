@@ -1,10 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpLinearClearanceConstraintData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkpLinearClearanceConstraintData;
-#endif
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/constraint/data/clearance/hkplinearclearanceconstraintdata.h"
 #include "havok/source/physics/constraint/data/clearance/hkplinearclearanceconstraintdata.h"
 

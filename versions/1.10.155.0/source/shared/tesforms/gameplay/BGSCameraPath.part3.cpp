@@ -978,31 +978,6 @@ void FUN_1404a03e0_Object::BGSCameraPath_SetZoomDisable()
 }
 }   // namespace f4m_1404a03e0
 
-// @f4 0x1404a06d0
-// BGSCameraPath::GetChildByIndex   bgscamerapath.cpp:878
-namespace f4m_1404a06e0 {
-class BGSCameraPath : public TESForm
-{
-};
-
-TESForm* NiFormArray_GetFormAt(void* p);
-
-struct Owner_1404a06e0
-{
-    char pad[0x40];
-    void* source;
-
-    BGSCameraPath* BGSCameraPath_GetChildByIndex();
-};
-
-BGSCameraPath* Owner_1404a06e0::BGSCameraPath_GetChildByIndex()
-{
-    if (source)
-        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(source));
-    return 0;
-}
-}   // namespace f4m_1404a06e0
-
 // @f4 0x1404a0740
 // BGSCameraPath::InsertChildAtIndex   bgscamerapath.cpp:907
 namespace f4m_1404a0750 {

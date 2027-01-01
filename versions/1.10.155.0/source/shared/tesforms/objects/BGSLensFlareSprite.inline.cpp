@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLensFlareSprite.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSLensFlareSpriteData;
+class __declspec(dllexport) BSLensFlareSpriteRenderData;
 
 #include "bsmain/bstexturedb.h"
 #include "bsshader/shaders/bsimagespaceshaderlensflare.h"

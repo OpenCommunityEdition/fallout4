@@ -3,8 +3,10 @@
 class __declspec(dllexport) BSIMusicType;
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbinaryheap.h"
+#include "bscore/bstbinaryheap.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstpriorityqueue.h"
 #include "bsmusic/bsimusictype.h"
@@ -12,6 +14,7 @@ class __declspec(dllexport) BSIMusicType;
 #include "bsmusic/bsmusicmanager.local.h"
 #ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarrayalg.inl"
 #endif
 
 template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSMusicEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSMusicEvent> *const &);
@@ -20,6 +23,7 @@ template unsigned int Find<BSTEventSink<BSMusicEvent> *, ArrayEqualFunctor<BSTEv
 template unsigned int Find<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &);
 template bool IsInArray<BSTEventSink<BSMusicEvent> *, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *> const &);
 template bool IsInArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSMusicEvent> *>(BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSMusicEvent> *const &);
+template bool BSTBinaryHeap<BSIMusicType *, TrackPriorityCompareFunctor, BSTArrayHeapAllocator>::RemoveAtImpl<InternalBinaryHeapAlg::FindFunctor<BSIMusicType *>>(InternalBinaryHeapAlg::FindFunctor<BSIMusicType *> const &);
 template BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>::BSTArrayConstIterator(BSTEventSink<BSMusicEvent> *const *);
@@ -28,6 +32,7 @@ template BSTBinaryHeap<BSIMusicType *, TrackPriorityCompareFunctor, BSTArrayHeap
 template BSTDefaultBinaryHeap<BSIMusicType *, TrackPriorityCompareFunctor>::BSTDefaultBinaryHeap(unsigned int);
 template BSTEventSource<BSMusicEvent>::BSTEventSource();
 template BSTPriorityQueue<BSIMusicType *, TrackPriorityCompareFunctor, ::BSTDefaultBinaryHeap>::BSTPriorityQueue(unsigned int);
+template InternalBinaryHeapAlg::FindFunctor<BSIMusicType *>::FindFunctor(BSIMusicType *const &);
 template BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSMusicEvent> *>::~BSTArrayConstIterator();
@@ -42,6 +47,7 @@ template BSIMusicType *const & BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::
 template BSTEventSink<BSMusicEvent> *& BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> & BSTArrayIterator<BSTEventSink<BSMusicEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSMusicEvent> *, BSTEventSink<BSMusicEvent> *>::operator()(BSTEventSink<BSMusicEvent> *const &, BSTEventSink<BSMusicEvent> *const &) const;
+template bool InternalBinaryHeapAlg::FindFunctor<BSIMusicType *>::operator()(BSIMusicType *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSMusicEvent> *const &);
 template unsigned int BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Add(BSIMusicType *const &);
 template unsigned int BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -66,6 +72,7 @@ template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::Rem
 template void BSTBinaryHeap<BSIMusicType *, TrackPriorityCompareFunctor, BSTArrayHeapAllocator>::RemoveImpl(BSIMusicType *const &);
 template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::RemoveLast();
 template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSIMusicType *, 8>::Swap(BSIMusicType **, BSIMusicType **);
 template void BSTEventSource<BSMusicEvent>::UnregisterSink(BSTEventSink<BSMusicEvent> *);
 template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::end();

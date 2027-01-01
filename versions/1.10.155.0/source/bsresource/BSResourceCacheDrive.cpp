@@ -60,6 +60,8 @@ void CacheDrive::CacheContext::SetCurrentPriority(unsigned int auiPriority) {
     ruiCurrentPriority = auiPriority;
 }
 
+CacheDrive::Impl::~Impl() {}
+
 bool CacheDrive::Impl::QExited() const {
     return uiState == 4;
 }
@@ -82,6 +84,8 @@ CacheDrive::CacheDrive(unsigned int auiMinimumAsyncPacketSize, bool abAsyncSuppo
     bAvailable = SetupDrive(abClearOnStartup);
 }
 
+CacheDrive::~CacheDrive() {}
+
 unsigned int CacheDrive::QNumPartitions() const {
     return uiNumPartitions;
 }
@@ -91,6 +95,9 @@ unsigned int CacheDrive::DoGetMinimumAsyncPacketSize() const {
 }
 
 void CacheDrive::Message(const char *apLogMessage) {}
+
+CacheDrive::Task::Task(const char *apCleanFilesList) : pCleanFilesList(apCleanFilesList), uiMaximumPacketAlign(0), uiMaximumBufferSize(0),
+                       bCancel(false), bInitialCachingCompleted(false) {}
 
 CleanFilesFunctor::CleanFilesFunctor(CacheDrive &arCacheDrive) : rCacheDrive(arCacheDrive) {}
 

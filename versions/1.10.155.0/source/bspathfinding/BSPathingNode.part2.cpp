@@ -32,39 +32,6 @@ Cls1424cac60* Cls1424cac60::BSPathingNode_ctor()
 }
 }   // namespace f4m_1424cac60
 
-// @f4 0x1424cac80
-// BSPathingNode::BSPathingNode   bspathingnode.cpp:43
-namespace f4m_1424cac90 {
-extern "C" void BSPathingLocation_ctor_2(void* self, void* other);
-
-struct RefCounted_1424cac90 {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
-
-struct Obj_1424cac90 {
-    uint8_t unk00[0x30];
-    RefCounted_1424cac90* ptr30;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
-};
-
-extern "C" Obj_1424cac90* BSPathingNode_ctor_2(Obj_1424cac90* self, Obj_1424cac90* other)
-{
-    BSPathingLocation_ctor_2(self, other);
-    self->ptr30 = other->ptr30;
-    if (other->ptr30 != nullptr) {
-        _InterlockedIncrement(&other->ptr30->refCount);
-    }
-    self->unk38 = other->unk38;
-    self->unk3c = other->unk3c;
-    self->unk40 = other->unk40;
-    return self;
-}
-}   // namespace f4m_1424cac90
-
 // @f4 0x1424cacd0
 // BSPathingNode::BSPathingNode   bspathingnode.cpp:53
 namespace f4m_1424cace0 {

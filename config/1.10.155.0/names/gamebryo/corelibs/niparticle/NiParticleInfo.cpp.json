@@ -1,7 +1,5 @@
 {
 "3": {
-"?NiParticleInfo_SaveBinary@f4m_141c7fd90@@YAXPEAURecord_141c7fd90@1@PEAVStream_141c7fd90@1@@Z": "?SaveBinary@NiParticleInfo@@QEAAXAEAVNiStream@@@Z",
-"?NiPoint3_SaveBinary@f4m_141c7fd90@@YAXPEAURecord_141c7fd90@1@PEAVStream_141c7fd90@1@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
 "NiParticleInfo_LoadBinary": "?LoadBinary@NiParticleInfo@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
 }

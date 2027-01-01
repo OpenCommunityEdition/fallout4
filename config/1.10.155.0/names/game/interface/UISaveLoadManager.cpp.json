@@ -59,7 +59,6 @@
 },
 "3": {
 "??$BSTScatterTableBase_ForEachImpl@UWork1f2d4251@f4m_1412bd940@@@StringTable@f4m_1412bd940@@QEAAXAEAUWork1f2d4251@1@@Z": "??$ForEachImpl@V<lambda_1f2d4251e3d5752285bb7ed3bee06bcd>@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@_KVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEBV<lambda_1f2d4251e3d5752285bb7ed3bee06bcd>@@@Z",
-"?BGSSaveLoadFileEntry_DeleteGame@f4m_1412bcc60@@YAXPEAX@Z": "?DeleteGame@BGSSaveLoadFileEntry@@QEAAXXZ",
 "?BGSSaveLoadFileEntry_GetNeedsSync@f4m_1412bc220@@YAE_K@Z": "?GetNeedsSync@BGSSaveLoadFileEntry@@QEBA_NXZ",
 "?BGSSaveLoadFileEntry_GetPlayerLevel@f4m_1412bcaf0@@YAIPEAX@Z": "?GetPlayerLevel@BGSSaveLoadFileEntry@@QEAAIXZ",
 "?BGSSaveLoadFileEntry_GetPlayerLevel@f4m_1412bd0b0@@YAIPEAUSoundEvent@1@@Z": "?GetPlayerLevel@BGSSaveLoadFileEntry@@QEAAIXZ",
@@ -68,7 +67,6 @@
 "?BGSSaveLoadFileEntry_LoadData@f4m_1412bcaf0@@YAXPEAXI0@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
 "?BGSSaveLoadFileEntry_LoadData@f4m_1412bd0b0@@YAXPEAUSoundEvent@1@@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
 "?BGSSaveLoadFileEntry_LoadData@f4m_1412bd150@@YAXPEAUBGSSaveLoadFileEntry@1@@Z": "?LoadData@BGSSaveLoadFileEntry@@IEAAXXZ",
-"?BGSSaveLoadFileEntry_SaveGame@f4m_1412bcab0@@YAXPEAUStackEntry@1@@Z": "?SaveGame@BGSSaveLoadFileEntry@@QEAA_NXZ",
 "?BGSSaveLoadManager_DeleteSaveGameList@BGSSaveLoadManager@f4m_1412bc190@@QEAAXXZ": "?DeleteSaveGameList@BGSSaveLoadManager@@QEAAXXZ",
 "?BGSSaveLoadManager_FillPlayerIDNameMap@f4m_1412bc7a0@@YAXPEAUSaveManager_1412bc7a0@1@@Z": "?FillPlayerIDNameMap@BGSSaveLoadManager@@QEAAXXZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142ad1390@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
@@ -119,11 +117,9 @@
 "?SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_1412bd150@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z",
 "?SetTexture@BSScaleformExternalTexture@f4m_1412bc0e0@@QEAA_NPEAVNiTexture@2@@Z": "?SetTexture@BSScaleformExternalTexture@@QEAA_NPEAVNiTexture@@@Z",
 "?Shutdown@UISaveLoadManager@f4m_1412bc0e0@@QEAAXXZ": "?Shutdown@UISaveLoadManager@@QEAAXXZ",
-"?UISaveLoadManager_DeleteSave@f4m_1412bcc60@@YAXPEAUActiveItem_1412bcc60@1@H@Z": "?DeleteSave@UISaveLoadManager@@QEAAXH@Z",
 "?UISaveLoadManager_GetContinueCharacter@f4m_1412bca50@@YAPEAXXZ": "?GetContinueCharacter@UISaveLoadManager@@QEBA_KXZ",
 "?UISaveLoadManager_IsSaveValid@f4m_1412bc220@@YAEPEAX_K@Z": "?IsSaveValid@UISaveLoadManager@@QEAA_NH@Z",
 "?UISaveLoadManager_LoadSavedGame@f4m_1412bcaf0@@YAXPEIAXH@Z": "?LoadSavedGame@UISaveLoadManager@@QEAAXI@Z",
-"?UISaveLoadManager_OverwriteSave@EntryStackView@f4m_1412bcab0@@QEAAXH@Z": "?OverwriteSave@UISaveLoadManager@@QEAAXI@Z",
 "?UISaveLoadManager_ParseDateString@UISaveLoadManager@f4m_1412bd010@@QEBA_NPEAVBGSSaveLoadFileEntry@2@AEAVBSString@2@@Z": "?ParseDateString@UISaveLoadManager@@IEBA_NPEAVBGSSaveLoadFileEntry@@AEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
 "?UISaveLoadManager_QueueLoadGame@f4m_1412bd0b0@@YAXPEAUAudioEventVisitor@1@PEAUSoundEvent@1@@Z": "?QueueLoadGame@UISaveLoadManager@@IEAAXPEAVBGSSaveLoadFileEntry@@@Z",
 "?UISaveLoadManager_SetSaveLoadListParams@f4m_1412bc290@@YAXPEAUState_1412bc290@1@PEAXE@Z": "?SetSaveLoadListParams@UISaveLoadManager@@QEAAXAEBVValue@GFx@Scaleform@@E@Z",
@@ -148,10 +144,8 @@
 "?pSaveLoadManager@f4m_1412bc7a0@@3PEAUSaveManager_1412bc7a0@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
 "?pSaveLoadManager@f4m_1412bc9c0@@3PEAVBGSSaveLoadManager@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
 "?pSaveLoadManager@f4m_1412bca50@@3PEAXEA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
-"?pSaveLoadManager@f4m_1412bcab0@@3PEAUEntryStack@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
 "?pSaveLoadManager@f4m_1412bcaf0@@3PEIAUObject@1@EIA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
 "?pSaveLoadManager@f4m_1412bcb90@@3PEAVBGSSaveLoadManager@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
-"?pSaveLoadManager@f4m_1412bcc60@@3PEAUGlobalItemList_1412bcc60@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA",
 "?pSaveLoadManager@f4m_1412bd0b0@@3PEAUAudioManager@1@EA": "?pSaveLoadManager@@3PEAVBGSSaveLoadManager@@EA"
 }
 }

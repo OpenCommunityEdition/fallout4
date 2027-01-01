@@ -57,9 +57,7 @@
 "?NiBezRotKey_RegisterLoader@f4m_141c4c5f0@@YAIXZ": "?RegisterLoader@NiBezRotKey@@SAHXZ",
 "?NiBezRotKey_RegisterLoader@f4m_142af1fb0@@YAIXZ": "?RegisterLoader@NiBezRotKey@@SAHXZ",
 "?NiBezRotKey_SaveToStream@f4m_141c4c5f0@@3PAEA": "?SaveToStream@NiBezRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
-"?NiBezRotKey_SaveToStream_2@f4m_141c4c840@@YAXPEAXPEAUEntry36_141c4c840@1@I@Z": "?SaveToStream@NiBezRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?NiBezRotKeyautoloaderresult@f4m_142af1fb0@@3IA": "?NiBezRotKeyautoloaderresult@@3HA",
-"?NiRotKey_SaveBinary@f4m_141c4c840@@YAXPEAXPEAUEntry36_141c4c840@1@@Z": "?SaveBinary@NiRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
 "?bRegistered@f4m_141c4c5f0@@3EA": "bRegistered",
 "?init_theNiBezRotKeyautoloader@f4m_142af1fb0@@YAXXZ": "`dynamic initializer for 'theNiBezRotKeyautoloader''",
 "__ImageBase": "_sub_140000000"

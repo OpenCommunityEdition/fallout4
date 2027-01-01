@@ -57,6 +57,11 @@ void NiLinPosKey::LoadBinary(NiStream &stream) {
     NiPosKey::LoadBinary(stream);
 }
 
+void NiLinPosKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+        NiPosKey::SaveBinary(stream, &pkKeys[i * 4]);
+}
+
 void NiLinPosKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiPosKey::SaveBinary(stream, pkKey);
 }

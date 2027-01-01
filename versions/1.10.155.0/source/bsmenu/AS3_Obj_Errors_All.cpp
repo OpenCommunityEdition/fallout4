@@ -1,3 +1,4 @@
+#include "scaleform/gfx/as3/obj/errors/as3_obj_errors_eoferror.h"
 #include "scaleform/gfx/as3/obj/errors/as3_obj_errors_illegaloperationerror.h"
 #include "scaleform/gfx/as3/obj/errors/as3_obj_errors_invalidswferror.h"
 #include "scaleform/gfx/as3/obj/errors/as3_obj_errors_ioerror.h"
@@ -6,6 +7,8 @@
 #include "scaleform/gfx/as3/obj/errors/as3_obj_errors_stackoverflowerror.h"
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_errors {
+
+EOFError::EOFError(VM &arVM, const ClassInfo &arClassInfo) : IOError(arVM, arClassInfo) {}
 
 IOError::IOError(VM &arVM, const ClassInfo &arClassInfo) : fl::Error(arVM, arClassInfo) {}
 

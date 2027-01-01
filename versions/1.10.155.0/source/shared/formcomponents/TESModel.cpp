@@ -4,6 +4,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesmodel.h"
 
@@ -21,6 +22,14 @@ TESModel::~TESModel() {
 void TESModel::SetModel(const char *apModel) {
     AutoMemContext tempMemContext46(MC_GAME_FORMS, false, __FILE__, __LINE__);
     cModel << apModel;
+}
+
+void TESModel::GetDistantModelName(char *apModelName, TESForm *apForm) {
+    if (apForm) {
+        TESModel *pModel = dynamic_cast<TESModel *>(apForm);
+        if (pModel)
+            pModel->GetDistantModelName(apModelName);
+    }
 }
 
 bool TESModel::IsModelChunk(CHUNK_ID aChunk) {

@@ -1,5 +1,6 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "game/misc/bgscreatedobjectmanager.local.h"
 #include "shared/fileio/tesdatahandler.h"
@@ -51,3 +52,14 @@ bool CreatedAlchemyItemFinder(const BGSCreatedObjectManager::CreatedMagicItemDat
 }
 
 }  // namespace
+
+namespace MagicItemCreationHelpers {
+
+EnchantmentItem *CreateNewEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA, bool abWeapon) {
+    EnchantmentItem *pEnchantmentItem = new EnchantmentItem;
+    BGSCreatedObjectManager::InitEnchantment(*pEnchantmentItem, arEffectDataA, abWeapon);
+    TESDataHandler::QInstance().AddFormToDataHandler(pEnchantmentItem);
+    return pEnchantmentItem;
+}
+
+}  // namespace MagicItemCreationHelpers

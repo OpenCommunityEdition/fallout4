@@ -5,95 +5,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141f51af0
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_141f51b00 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_141f51b00
-
-// @f4 0x141f51b10
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f51b20 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_141f51b20
-
-// @f4 0x141f51b40
-// hkbPinBonesGenerator::hkbPinBonesGenerator   hkbpinbonesgenerator.cpp:21
-namespace f4m_141f51b50 {
-class hkbNode_FUN_1418bb520 {
-public:
-    explicit hkbNode_FUN_1418bb520(int nodeType) throw();
-    virtual void Update();
-protected:
-    unsigned char nodeState[0x28];
-    uint64_t flags;                 // 0x30
-    unsigned char nodeTail[0x18];
-};
-
-class GeneratorState_FUN_141872490 {
-public:
-    GeneratorState_FUN_141872490() throw();
-private:
-    unsigned char state[0x28];
-};
-
-// src: RTTI.
-class hkbGenerator : public hkbNode_FUN_1418bb520 {
-protected:
-    explicit hkbGenerator(int nodeType) throw() : hkbNode_FUN_1418bb520(nodeType), output(0) {}
-private:
-    GeneratorState_FUN_141872490 generatorState;
-    void* output;
-    unsigned char generatorPadding[8];
-};
-
-struct PinBonesFields_141f51b50 {
-    PinBonesFields_141f51b50() throw() : m_referenceFrameGenerator(0), m_pinnedGenerator(0), m_boneIndices(0) {}
-    void* m_referenceFrameGenerator;    // 0x88
-    void* m_pinnedGenerator;            // 0x90
-    void* m_boneIndices;                // 0x98
-};
-
-struct Fraction_141f51b50 {
-    Fraction_141f51b50() throw() : value(1.0f) {}
-    float value;                        // 0xa0
-};
-
-// src: RTTI.
-class hkbPinBonesGenerator : public hkbGenerator {
-public:
-    hkbPinBonesGenerator();
-private:
-    PinBonesFields_141f51b50 m_fields;
-    float m_fraction;
-};
-
-// src: PC_PDB_2019 0x141f51b50
-hkbPinBonesGenerator::hkbPinBonesGenerator()
-    : hkbGenerator(0xd)
-{
-    m_fraction = 1.0f;
-}
-}   // namespace f4m_141f51b50
-
 // @f4 0x141f51dd0
 // hkbPinBonesGenerator::~hkbPinBonesGenerator   hkbpinbonesgenerator.cpp:57
 namespace f4m_141f51de0 {
@@ -215,28 +126,6 @@ void Node_141f51f50::getChildren(int flags, ChildrenInfo_141f51f50& childrenInfo
     }
 }
 }   // namespace f4m_141f51f50
-
-// @f4 0x141f520b0
-// hkbPinBonesGenerator::cloneNode   hkbpinbonesgenerator.cpp:108
-namespace f4m_141f520c0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbPinBonesGenerator_ctor(uint64_t, uint64_t);
-
-void hkbPinBonesGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xa8));
-  if (value1 == 0) {
-    return;
-  }
-  hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141f520c0
 
 // @f4 0x141f52100
 // hkbPinBonesGenerator::generate   hkbpinbonesgenerator.cpp:116
@@ -584,39 +473,3 @@ hkbPinBonesGenerator::hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag) throw(
         nodeState[0x3b] = 0xd;
 }
 }   // namespace f4m_141f52a80
-
-// @f4 0x141f52b40
-// hkbPinBonesGenerator::`scalar deleting destructor'
-namespace f4m_141f52b50 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbPinBonesGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f52b50(hkObj* self, uint32_t flags) {
-    hkbPinBonesGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xa8 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f52b50

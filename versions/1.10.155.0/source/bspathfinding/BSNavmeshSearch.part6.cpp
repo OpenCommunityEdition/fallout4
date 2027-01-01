@@ -35,20 +35,6 @@ Object* BSNavmeshSearch_ctor(Object* apThis)
 }
 }   // namespace f4m_14251a590
 
-// @f4 0x14251a5d0
-// BSNavmeshSearch::~BSNavmeshSearch   bsnavmeshsearch.cpp:64
-namespace f4m_14251a5e0 {
-struct DispatchObject14251a5e0 { const void* dispatch; };
-extern const char DAT_143031150[];
-void AStarSearch_dtor(DispatchObject14251a5e0* self);
-
-void BSNavmeshSearch_dtor(DispatchObject14251a5e0* self)
-{
-    self->dispatch = DAT_143031150;
-    AStarSearch_dtor(self);
-}
-}   // namespace f4m_14251a5e0
-
 // @f4 0x14251add0
 // BSNavmeshSearch::GetSearchedTriangles   bsnavmeshsearch.cpp:244
 namespace f4m_14251ade0 {
@@ -304,37 +290,3 @@ Unknown14251b010Result Unknown14251b010Policy::BSTBTreePolicy_IterateNode(const 
     return kUnknown14251b010Continue;
 }
 }   // namespace f4m_14251b010
-
-// @f4 0x14251b120
-// BSNavmeshSearch::`scalar deleting destructor'
-namespace f4m_14251b130 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void AStarSearch_dtor(void* object);
-
-// src: RTTI (BSNavmeshSearch, vtable slot 0 is its scalar deleting destructor)
-class BSNavmeshSearch
-{
-public:
-	virtual ~BSNavmeshSearch() { AStarSearch_dtor(this); }
-
-	void* BSNavmeshSearch_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSNavmeshSearch::~BSNavmeshSearch();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14251b130

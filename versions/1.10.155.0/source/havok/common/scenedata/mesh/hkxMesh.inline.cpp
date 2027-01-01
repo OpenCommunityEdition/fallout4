@@ -18,6 +18,14 @@ class __declspec(dllexport) hkxMesh;
 #include "havok/source/common/scenedata/mesh/hkxmesh.h"
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::constructWithCopy<hkxMaterial *>(hkxMaterial **, int, hkxMaterial *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkRefPtr<hkxMesh::UserChannelInfo>>(hkRefPtr<hkxMesh::UserChannelInfo> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRefPtr<hkxMeshSection>>(hkRefPtr<hkxMeshSection> *, int, hkTrait::TraitBool<0>);
@@ -35,6 +43,8 @@ template void hkRefPtr<hkxMesh::UserChannelInfo>::operator delete(void *, unsign
 template void hkRefPtr<hkxMeshSection>::operator delete(void *, unsigned __int64);
 template hkRefPtr<hkxMeshSection> & hkArrayBase<hkRefPtr<hkxMeshSection>>::operator[](int);
 template hkRefPtr<hkxMeshSection> const & hkArrayBase<hkRefPtr<hkxMeshSection>>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkxMaterial>, hkxMaterial *>;
+template struct EmitConversion<hkRefPtr<hkxMeshSection>, hkxMeshSection *>;
 template hkxMeshSection * hkRefPtr<hkxMeshSection>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkxMesh::UserChannelInfo>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkxMeshSection>>::_clearAndDeallocate(hkMemoryAllocator &);

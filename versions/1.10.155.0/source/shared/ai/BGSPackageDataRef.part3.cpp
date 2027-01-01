@@ -134,26 +134,6 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
 }
 }   // namespace f4m_1406b1210
 
-// @f4 0x1406b1370
-// BGSPackageDataRef::GetRefOrContainer   bgspackagedataref.cpp:158
-namespace f4m_1406b1380 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-};
-
-void PackageTarget_GetRef(unsigned __int64);
-
-unsigned __int64 BGSPackageDataRef_GetRefOrContainer(Object* apThis, unsigned __int64 auiArg1)
-{
-	PackageTarget_GetRef(apThis->u18);
-	return auiArg1;
-}
-}   // namespace f4m_1406b1380
-
 // @f4 0x1406b1430
 // BGSPackageDataRef::IsValidTarget   bgspackagedataref.cpp:196
 namespace f4m_1406b1440 {
@@ -314,53 +294,6 @@ bool BGSPackageDataRef::Validate(BGSPackageDataValidationContext& arContext) con
     return IsHandleValid(href.iBits);
 }
 }   // namespace f4m_1406b14f0
-
-// @f4 0x1406b1560
-// BGSPackageDataRef::RemapInterruptData   bgspackagedataref.cpp:259
-namespace f4m_1406b1570 {
-struct Object;
-struct Arg3;
-struct Local8;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-struct Arg3
-{
-	unsigned int u0;
-};
-
-struct Local8
-{
-	unsigned int u0;
-	char pad04[0x4];
-};
-
-unsigned int PackageTarget_GetTargType(unsigned __int64);
-unsigned int PackageTarget_GetTargInterruptData(unsigned __int64);
-void PackageTarget_SetTargType(unsigned __int64, unsigned int);
-void PackageTarget_SetTargReference(unsigned __int64, void*);
-
-void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, void*, Arg3* apArg3)
-{
-	Local8 kLocal8;
-	unsigned int r0 = PackageTarget_GetTargType(apThis->u10);
-	if ((unsigned int)r0 == 5)
-	{
-	unsigned int r1 = PackageTarget_GetTargInterruptData(apThis->u10);
-	if ((unsigned int)r1 == (unsigned int)auiArg1)
-	{
-	PackageTarget_SetTargType(apThis->u10, 0);
-	unsigned __int64 v0 = apThis->u10;
-	kLocal8.u0 = apArg3->u0;
-	PackageTarget_SetTargReference(v0, &kLocal8);
-	}
-	}
-}
-}   // namespace f4m_1406b1570
 
 // @f4 0x1406b1760
 // BGSPackageDataRef::InternalLoad   bgspackagedataref.cpp:58

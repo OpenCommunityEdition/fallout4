@@ -341,19 +341,6 @@ void Menu_140b9ac50::PipboyQuestData_ForEachQuest_2(void* target)
 }
 }   // namespace f4m_140b9ac50
 
-// @f4 0x140b9afb0
-// PipboyPrimitiveValue<BSFixedString>::operator BSFixedString   pipboyprimitivevalue.h:111
-namespace f4m_140b9afc0 {
-void BSFixedString_ctor(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_op_convert(char* arg0, char* arg1)
-{
-    BSFixedString_ctor(arg1, (arg0 + 0x18));
-    return arg1;
-}
-}   // namespace f4m_140b9afc0
-
 // @f4 0x142a88980
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a88990 {

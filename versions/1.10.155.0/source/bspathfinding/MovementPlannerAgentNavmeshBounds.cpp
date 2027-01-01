@@ -1,5 +1,8 @@
+#include <float.h>
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementplanneragentnavmeshbounds.h"
 #include "bspathfinding/movementplanneragentnavmeshbounds.local.h"
@@ -42,7 +45,25 @@ unsigned char MovementPlannerAgentNavmeshBounds::QClassAgentSaveType() {
     return 15;
 }
 
+const BSFixedString &MovementPlannerAgentNavmeshBounds::GetPlannerAgentType() const {
+    return GetAgentType();
+}
+
+const BSFixedString &MovementPlannerAgentNavmeshBounds::GetPathManagerAgentType() const {
+    return GetAgentType();
+}
+
 void MovementPlannerAgentNavmeshBounds::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
+
+void MovementPlannerAgentNavmeshBounds::SetNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                                   const BSTSmartPointer<BSPathingSolution,
+                                                   BSTSmartPointerIntrusiveRefCount> &aspSolution) {
+    float fDeceleration = aspRequest->QDefaultParameters()->GetDeceleration();
+    fTimeSinceLastRequest = FLT_MAX;
+    fNormalizedDeceleration = fDeceleration;
+    spPath = aspSolution;
+    fNormalizedPathSpeed = aspRequest->QDefaultParameters()->GetMaxSpeed();
+}
 
 namespace {
 

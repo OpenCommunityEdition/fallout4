@@ -4,6 +4,8 @@
 
 namespace GameScript {
 
+SavePatcher::~SavePatcher() {}
+
 void SavePatcher::PatchStackFrame(BSScript::StackFrame &arStackFrame, BSScript::IVirtualMachine &arIVirtualMachine) {}
 
 }  // namespace GameScript

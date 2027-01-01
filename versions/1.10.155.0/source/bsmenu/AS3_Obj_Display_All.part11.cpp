@@ -5654,6 +5654,122 @@ void AS3_ThunkFunc0_Func_14(int32_t first, void* second, Object* object, void* v
 }
 }   // namespace f4m_14223c690
 
+// @f4 0x14223ca90
+// Scaleform::GFx::AS3::Value::Value<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>   as3_value.h:396
+namespace f4m_14223caa0 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    int m0; // +0x0
+    uint8_t pad4[0x4];
+    void* m8; // +0x8
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+void AS3_Value_AssignUnsafe(Object*, void*);
+
+void* AS3_Value_ctor(Object* apArg1, Object2* apArg2)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    AS3_Value_AssignUnsafe(apArg1, apArg2->m0);
+    return apArg1;
+}
+}   // namespace f4m_14223caa0
+
+// @f4 0x14223cac0
+// Scaleform::GFx::AS3::Value::Value<Scaleform::GFx::AS3::Instances::fl_display::FrameLabel>   as3_value.h:396
+namespace f4m_14223cad0 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    int m0; // +0x0
+    uint8_t pad4[0x4];
+    void* m8; // +0x8
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+void AS3_Value_AssignUnsafe(Object*, void*);
+
+void* AS3_Value_ctor_2(Object* apArg1, Object2* apArg2)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    AS3_Value_AssignUnsafe(apArg1, apArg2->m0);
+    return apArg1;
+}
+}   // namespace f4m_14223cad0
+
+// @f4 0x14223caf0
+// Scaleform::GFx::AS3::Value::Value<Scaleform::GFx::AS3::Instances::fl_display::Scene>   as3_value.h:396
+namespace f4m_14223cb00 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    int m0; // +0x0
+    uint8_t pad4[0x4];
+    void* m8; // +0x8
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+void AS3_Value_AssignUnsafe(Object*, void*);
+
+void* AS3_Value_ctor_3(Object* apArg1, Object2* apArg2)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    AS3_Value_AssignUnsafe(apArg1, apArg2->m0);
+    return apArg1;
+}
+}   // namespace f4m_14223cb00
+
+// @f4 0x14223cb20
+// Scaleform::GFx::AS3::Value::Value<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>   as3_value.h:396
+namespace f4m_14223cb30 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    int m0; // +0x0
+    uint8_t pad4[0x4];
+    void* m8; // +0x8
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+void AS3_Value_AssignUnsafe(Object*, void*);
+
+void* AS3_Value_ctor_4(Object* apArg1, Object2* apArg2)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    AS3_Value_AssignUnsafe(apArg1, apArg2->m0);
+    return apArg1;
+}
+}   // namespace f4m_14223cb30
+
 // @f4 0x14223cb50
 // Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie>   as3_value.h:712
 namespace f4m_14223cb60 {
@@ -19289,33 +19405,6 @@ RefHolder_14224c150* Scaleform_Ptr_op_assign_4(RefHolder_14224c150* holder, RefT
 }
 }   // namespace f4m_14224c150
 
-// @f4 0x14224c180
-// Scaleform::Ptr<Scaleform::Render::ImageBase>::operator=   sf_refcount.h:455
-namespace f4m_14224c190 {
-struct ManagedObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
-
-struct ObjectSlot
-{
-    ManagedObject* object;
-};
-
-ObjectSlot* Scaleform_Ptr_op_assign_5(ObjectSlot* slot, ManagedObject* object)
-{
-    if (object)
-        object->unknown008();
-    ManagedObject* previous = slot->object;
-    if (previous)
-        previous->unknown010();
-    slot->object = object;
-    return slot;
-}
-}   // namespace f4m_14224c190
-
 // @f4 0x14224c240
 // Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>::operator=   as3_abc_type.h:193
 namespace f4m_14224c250 {
@@ -20373,16 +20462,6 @@ void GFx_Sprite_GetFrameCount(Object* apArg1)
 }
 }   // namespace f4m_142251c40
 
-// @f4 0x142251ca0
-// Scaleform::GFx::AS3::Instances::fl_display::Sprite::GetFrameScript   as3_obj_display_sprite.h:123
-namespace f4m_142251cb0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool fl_display_Sprite_GetFrameScript()
-{
-    return false;
-}
-}   // namespace f4m_142251cb0
-
 // @f4 0x142251cb0
 // Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::GetHeight   as3_obj_geom_rectangle.h:105
 namespace f4m_142251cc0 {
@@ -20400,16 +20479,6 @@ double fl_geom_Rectangle_GetHeight(const RectangleData* self) {
     return self->height;
 }
 }   // namespace f4m_142251cc0
-
-// @f4 0x142252890
-// Scaleform::GFx::AS3::Instances::fl_display::Sprite::HasFrameScript   as3_obj_display_sprite.h:122
-namespace f4m_1422528a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool fl_display_Sprite_HasFrameScript()
-{
-    return false;
-}
-}   // namespace f4m_1422528a0
 
 // @f4 0x1422528b0
 // Scaleform::Render::Rect<long>::Height   render_types2d.h:447
@@ -20452,16 +20521,6 @@ bool fl_display_MovieClip_IsMovieClip()
     return true;
 }
 }   // namespace f4m_142252b20
-
-// @f4 0x142252b20
-// Scaleform::GFx::AS3::Instances::fl_display::Sprite::IsMovieClip   as3_obj_display_sprite.h:124
-namespace f4m_142252b30 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool fl_display_Sprite_IsMovieClip()
-{
-    return false;
-}
-}   // namespace f4m_142252b30
 
 // @f4 0x142252b30
 // Scaleform::GFx::AS3::RefCountCollector<328>::IsReleaseOp   as3_gc.h:559

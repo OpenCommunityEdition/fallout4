@@ -165,28 +165,6 @@ bool hkbModifierList_isValid(ModifierList_141ef06b0* list, void* unused, void* l
 }
 }   // namespace f4m_141ef06b0
 
-// @f4 0x141ef06f0
-// hkbModifierList::cloneNode   hkbmodifierlist.cpp:106
-namespace f4m_141ef0700 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbModifierList_ctor(uint64_t, uint64_t);
-
-void hkbModifierList_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x68));
-  if (value1 == 0) {
-    return;
-  }
-  hkbModifierList_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef0700
-
 // @f4 0x141ef0740
 // hkbModifierList::modify   hkbmodifierlist.cpp:121
 namespace f4m_141ef0750 {

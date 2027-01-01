@@ -1,10 +1,16 @@
+#include "bscore/bstarray.h"
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsmtamanager.local.h"
 #include "bsshader/bsrenderpass.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 
 namespace BSMTAManager { extern bool Enabled; }
 namespace BSMTAManager { extern __declspec(thread) JobData *pJobDataTLS; }
+namespace BSGraphics { namespace Utility { void CalculateBoneMatrices(const BSGeometry &); } }
+namespace BSMTAManager { extern BSTArray<CalculateBoneMatricesTask, BSTArrayHeapAllocator> CalculateBoneMatricesTasksA; }
 
 namespace BSMTAManager {
 
@@ -18,6 +24,10 @@ CalculateBoneMatricesTask::CalculateBoneMatricesTask(BSGeometry *apGeometry) : p
 
 bool CalculateBoneMatricesTask::operator==(const CalculateBoneMatricesTask &arRhs) const {
     return pGeometry->QSkinInstance() == arRhs.pGeometry->QSkinInstance();
+}
+
+void CalculateBoneMatricesTask::Execute() {
+    BSGraphics::Utility::CalculateBoneMatrices(*pGeometry);
 }
 
 RegisterBatchRendererPassTask::RegisterBatchRendererPassTask(BSBatchRenderer *apBatchRenderer, BSRenderPass *apRenderPass) :
@@ -49,6 +59,21 @@ bool QEnabled() {
 
 void SetJobDataTLS(JobData *apJobData) {
     pJobDataTLS = apJobData;
+}
+
+void CalculateBoneMatrices() {
+    for (unsigned int i = 0; i < CalculateBoneMatricesTasksA.QSize(); ++i)
+        BSGraphics::Utility::CalculateBoneMatrices(*CalculateBoneMatricesTasksA[i].pGeometry);
+}
+
+bool HasSharedSkinInstance(const BSGeometry &arGeometry) {
+    return arGeometry.QSkinInstance() && arGeometry.QSkinInstance()->GetRefCount() > 1;
+}
+
+void DeferRegisterGeometryGroupPass(BSBatchRenderer *apBatchRenderer, BSRenderPass *apRenderPass,
+                                    BSBatchRenderer::GEOMETRY_GROUP_ENUM aGroup, BSBatchRenderer::GeometryGroup *apGeometryGroup,
+                                    bool aAddToFront) {
+    pJobDataTLS->RegisterGeometryGroupPassA.Add(apBatchRenderer, apRenderPass, aGroup, apGeometryGroup, aAddToFront);
 }
 
 }  // namespace BSMTAManager

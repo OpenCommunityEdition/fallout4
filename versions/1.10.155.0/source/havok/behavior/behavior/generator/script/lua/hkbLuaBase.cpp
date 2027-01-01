@@ -285,6 +285,12 @@ bool hkbLuaBase::hkQuaternion_isType(hkbInternal::lua_State *apLua_State, int ai
     return isUserData(apLua_State, aiValue, "Havok.hkQuaternion");
 }
 
+int hkbLuaBase::hkQuaternion___gc(hkbInternal::lua_State *apLua_State) {
+    hkQuaternionf &kHkQuaternion_check = hkQuaternion_check(apLua_State, 1);
+    delete &kHkQuaternion_check;
+    return 0;
+}
+
 int hkbLuaBase::hkQuaternion___tostring(hkbInternal::lua_State *apLua_State) {
     hkQuaternionf &kHkQuaternion_check = hkQuaternion_check(apLua_State, 1);
     hkbInternal::lua_pushfstring(apLua_State, "%f %f %f %f", kHkQuaternion_check.m_vec.m_quad.m128_f32[0],
@@ -297,8 +303,20 @@ bool hkbLuaBase::hkQsTransform_isType(hkbInternal::lua_State *apLua_State, int a
     return isUserData(apLua_State, aiValue, "Havok.hkQsTransform");
 }
 
+int hkbLuaBase::hkQsTransform___gc(hkbInternal::lua_State *apLua_State) {
+    hkQsTransformf &kHkQsTransform_check = hkQsTransform_check(apLua_State, 1);
+    delete &kHkQsTransform_check;
+    return 0;
+}
+
 bool hkbLuaBase::hkVector4_isType(hkbInternal::lua_State *apLua_State, int aiValue) {
     return isUserData(apLua_State, aiValue, "Havok.hkVector4");
+}
+
+int hkbLuaBase::hkVector4___gc(hkbInternal::lua_State *apLua_State) {
+    hkVector4f &kHkVector4_check = hkVector4_check(apLua_State, 1);
+    delete &kHkVector4_check;
+    return 0;
 }
 
 int hkbLuaBase::hkVector4___tostring(hkbInternal::lua_State *apLua_State) {

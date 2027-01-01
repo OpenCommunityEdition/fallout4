@@ -1,11 +1,4 @@
 {
-"2": {
-"??0hkbGeneratorPartitionInfo@f4m_141eef660@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
-"??0hkbModifierGenerator@f4m_141eef660@@QEAA@XZ": "??0hkbModifierGenerator@@QEAA@XZ",
-"??0hkbNode@f4m_141eef660@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
-"??_7hkbGenerator@f4m_141eef660@@6B@": "??_7hkbGenerator@@6B@",
-"??_7hkbModifierGenerator@f4m_141eef660@@6B@": "??_7hkbModifierGenerator@@6B@"
-},
 "3": {
 "??0hkbGeneratorPartitionInfo_hkbGeneratorPartitionInfo_ctor@f4m_141eef790@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "??0hkbModifierGenerator@f4m_141eef790@@QEAA@AEBV01@@Z": "??0hkbModifierGenerator@@AEAA@AEBV0@@Z",
@@ -16,7 +9,6 @@
 "?DAT_142dc2218@f4m_141eef6c0@@3PAEA": "??_7hkbGenerator@@6B@",
 "?DAT_142e9ff28@f4m_141eef6c0@@3PAEA": "??_7hkbModifierGenerator@@6B@",
 "?getChildren@hkbModifierGenerator@f4m_141eef940@@UEAAXHAEAUChildrenInfo@hkbNode@2@@Z": "?getChildren@hkbModifierGenerator@@UEAAXHAEAUChildrenInfo@hkbNode@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141eefb60@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141eefd70@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@f4m_141eefd70@@YAPEAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
 "?hkStringPtr_ctor@f4m_141eefea0@@YAPEAXPEAXPEAUObject@1@00@Z": "??0hkStringPtr@@QEAA@XZ",
@@ -26,10 +18,8 @@
 "?hkbBehaviorGraph_getNodeClone@f4m_141eefd70@@YAPEAUObject6@1@PEAX0@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
 "?hkbGeneratorPartitionInfo_ctor@f4m_141eef6c0@@YAXPEAX@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "?hkbGeneratorSyncInfo_ctor@f4m_141eefd70@@YAPEAXPEAX@Z": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
-"?hkbModifierGenerator_cloneNode@f4m_141eefb60@@YAX_K@Z": "?cloneNode@hkbModifierGenerator@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?hkbModifierGenerator_computePartitionInfo@f4m_141eefea0@@YAXPEAUObject2@1@PEAUObject@1@PEAUObject7@1@@Z": "?computePartitionInfo@hkbModifierGenerator@@UEAAXAEBV?$hkArray@UhkbNodeChildInfo@@UhkContainerHeapAllocator@@@@AEBVhkbContext@@@Z",
 "?hkbModifierGenerator_ctor@f4m_141eef6c0@@YAPEAXPEAUObject@1@PEAX1@Z": "??0hkbModifierGenerator@@QEAA@PEAVhkbModifier@@PEAVhkbGenerator@@@Z",
-"?hkbModifierGenerator_ctor_2@f4m_141eefb60@@YAX_K0@Z": "??0hkbModifierGenerator@@AEAA@AEBV0@@Z",
 "?hkbModifierGenerator_generate@hkbModifierGenerator@f4m_141eefbb0@@UEBAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@2@AEAV42@M@Z": "?generate@hkbModifierGenerator@@UEBAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@@AEAV3@M@Z",
 "?hkbModifierGenerator_updateSync@f4m_141eefd70@@YAXPEAUObject3@1@PEAUObject@1@@Z": "?updateSync@hkbModifierGenerator@@UEAAXAEBVhkbContext@@@Z",
 "?hkbNode_ctor@f4m_141eef6c0@@YAXPEAXH@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",

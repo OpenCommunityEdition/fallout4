@@ -11,15 +11,11 @@
 "?NiPSysModifier_ctor@f4m_141cfd830@@YAXPEAUBSPSysStripUpdateModifier@1@AEBVBSFixedString@1@I@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z"
 },
 "4": {
-"?BSPSysStripUpdateModifier_LoadBinary@f4m_141cfd670@@YA_K_K0@Z": "?LoadBinary@BSPSysStripUpdateModifier@@UEAAXAEAVNiStream@@@Z",
-"?BSPSysStripUpdateModifier_SaveBinary@Record@f4m_141cfd6e0@@QEAAXPEAUFile@2@@Z": "?SaveBinary@BSPSysStripUpdateModifier@@UEAAXAEAVNiStream@@@Z",
 "?BSPSysStripUpdateModifier_ms_RTTI@f4m_142af5980@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysStripUpdateModifier@@2VNiRTTI@@B",
 "?BSStripPSysData_GetPointLastUpdateTime@f4m_141cfd8b0@@YAMPEAUStripParticleData@1@G@Z": "?GetPointLastUpdateTime@BSStripPSysData@@QEBAMG@Z",
 "?BSStripPSysData_UpdatePoints@f4m_141cfd8b0@@YAXPEAUStripParticleData@1@GMPEAX1@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z",
 "?CreateGuardedProperty_141cfd590@f4m_141cfd590@@YAPEAXPEAX0@Z": "?CreateClone@BSPSysStripUpdateModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?Create_BSPSysStripUpdateModifier_141cfd780@f4m_141cfd780@@YAPEAXXZ": "?CreateObject@BSPSysStripUpdateModifier@@SAPEAVNiObject@@XZ",
-"?NiPSysModifier_LoadBinary@f4m_141cfd670@@YA_KXZ": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
-"?NiPSysModifier_SaveBinary@f4m_141cfd6e0@@YAXPEAURecord@1@PEAUFile@1@@Z": "?SaveBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_ms_RTTI@f4m_142af5980@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af5980@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?Update@f4m_141cfd8b0@@YA_NPEAVBSPSysStripUpdateModifier@1@MPEAUStripParticleData@1@PEAX22@Z": "?Update@BSPSysStripUpdateModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",

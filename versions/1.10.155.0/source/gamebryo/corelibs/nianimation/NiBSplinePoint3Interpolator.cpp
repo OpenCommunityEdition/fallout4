@@ -14,7 +14,9 @@ NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator(NiBSplineData *pkData, 
 }
 
 NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator(const NiPoint3 &kPoseValue) : NiBSplineInterpolator(0, 0),
-                                                         m_kPoint3Value(kPoseValue), m_kPoint3CPHandle(0xFFFF) {}
+    m_kPoint3Value(kPoseValue) {
+    m_kPoint3CPHandle = 65535;
+}
 
 bool NiBSplinePoint3Interpolator::IsPoint3ValueSupported() const {
     return true;
@@ -31,7 +33,7 @@ unsigned int NiBSplinePoint3Interpolator::GetControlHandle(unsigned short usChan
 }
 
 void NiBSplinePoint3Interpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
-    if (usChannel == 0)
+    if (!usChannel)
         m_kPoint3CPHandle = kControlHandle;
 }
 
@@ -63,4 +65,10 @@ void NiBSplinePoint3Interpolator::LinkObject(NiStream &kStream) {
 bool NiBSplinePoint3Interpolator::RegisterStreamables(NiStream &kStream) {
     bool bResult = NiBSplineInterpolator::RegisterStreamables(kStream);
     return bResult != false;
+}
+
+void NiBSplinePoint3Interpolator::SaveBinary(NiStream &kStream) {
+    NiBSplineInterpolator::SaveBinary(kStream);
+    m_kPoint3Value.SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_kPoint3CPHandle);
 }

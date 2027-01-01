@@ -1,23 +1,14 @@
 {
 "2": {
-"?BGSLoadGameBuffer_LoadDataEndian@f4m_1412bdbe0@@YAXPEADPEAEII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?DAT_1438cd038@f4m_142bf6930@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
 "?DAT_1459da118@f4m_1412bdb60@@3PEAVHelpMessageManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VHelpMessageManager@@U?$BSTSingletonSDMOpStaticBuffer@VHelpMessageManager@@@@@@@@CAAEAPEAVHelpMessageManager@@XZ@4PEAV3@EA",
-"?DAT_1459da118@f4m_1412bdbe0@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VHelpMessageManager@@U?$BSTSingletonSDMOpStaticBuffer@VHelpMessageManager@@@@@@@@CAAEAPEAVHelpMessageManager@@XZ@4PEAV3@EA",
 "?DAT_145a5fc90@f4m_1412bdb60@@3PEAVFavoritesManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VFavoritesManager@@U?$BSTSingletonSDMOpStaticBuffer@VFavoritesManager@@@@@@@@CAAEAPEAVFavoritesManager@@XZ@4PEAV3@EA",
-"?DAT_145a5fc90@f4m_1412bdbe0@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VFavoritesManager@@U?$BSTSingletonSDMOpStaticBuffer@VFavoritesManager@@@@@@@@CAAEAPEAVFavoritesManager@@XZ@4PEAV3@EA",
 "?DAT_145a67e60@f4m_1412bdb60@@3PEAVHolotapeDataManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VHolotapeDataManager@@U?$BSTSingletonSDMOpStaticBuffer@VHolotapeDataManager@@@@@@@@CAAEAPEAVHolotapeDataManager@@XZ@4PEAV3@EA",
-"?DAT_145a67e60@f4m_1412bdbe0@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VHolotapeDataManager@@U?$BSTSingletonSDMOpStaticBuffer@VHolotapeDataManager@@@@@@@@CAAEAPEAVHolotapeDataManager@@XZ@4PEAV3@EA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_1412bdb60@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?FavoritesManager_LoadGame@f4m_1412bdbe0@@YAXPEAD0@Z": "?LoadGame@FavoritesManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?HelpMessageManager_LoadGame@f4m_1412bdbe0@@YAXPEAD0@Z": "?LoadGame@HelpMessageManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?HolotapeDataManager_LoadGame@f4m_1412bdbe0@@YAXPEAD0@Z": "?LoadGame@HolotapeDataManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?QuestMenuUtils_SetDisplayingMiscObjectives@f4m_1412bdbe0@@YAXE@Z": "?SetDisplayingMiscObjectives@QuestMenuUtils@@SAX_N@Z",
 "?SaveGame@FavoritesManager@f4m_1412bdb60@@QEAAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@FavoritesManager@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
 "?SaveGame@HelpMessageManager@f4m_1412bdb60@@QEAAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@HelpMessageManager@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
 "?SaveGame@HolotapeDataManager@f4m_1412bdb60@@QEAAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@HolotapeDataManager@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
 "?SaveGame@UISaveLoadStaticData@f4m_1412bdb60@@YAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@UISaveLoadStaticData@@YAXPEAVBGSSaveGameBuffer@@@Z",
-"?UISaveLoadStaticData_LoadGame@f4m_1412bdbe0@@YAXPEAD@Z": "?LoadGame@UISaveLoadStaticData@@YAXPEAVBGSLoadGameBuffer@@@Z",
 "?destroy_HandleEntries@f4m_142bf6930@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "BSResource_Streamer_RescheduleEntry": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "DAT_1458cd0a0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"

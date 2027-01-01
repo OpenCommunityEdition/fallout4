@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) HUDModeType;
 class __declspec(dllexport) IMenu;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiColor;
+#endif
 
 #include <memory>
 #include "bscore/bstarray.h"
@@ -15,6 +18,17 @@ class __declspec(dllexport) IMenu;
 #include "game/interface/hud/hudmodes.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template std::default_delete<ButtonHintBar> && std::forward<std::default_delete<ButtonHintBar>>(std::default_delete<ButtonHintBar> &);
 template void BSGFxObject::make_unique_ptr<ButtonHintBar, BSGFxShaderFXTarget, char const *>(std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> &, BSGFxShaderFXTarget &, char const *&);
@@ -32,7 +46,7 @@ template BSTOptional<HUDModeType>::~BSTOptional();
 template std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::~unique_ptr();
 template std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> & std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::operator=(std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> &&);
 template bool BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator!=(BSTArrayConstIterator<BSGFxShaderFXTarget *> const &) const;
-template Scaleform::Ptr<Scaleform::GFx::Movie>::operator Scaleform::GFx::Movie *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::Movie>, Scaleform::GFx::Movie *>;
 template BSGFxShaderFXTarget *const & BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator*() const;
 template BSTArrayConstIterator<BSGFxShaderFXTarget *> & BSTArrayConstIterator<BSGFxShaderFXTarget *>::operator++();
 template void std::default_delete<ButtonHintBar>::operator()(ButtonHintBar *) const;

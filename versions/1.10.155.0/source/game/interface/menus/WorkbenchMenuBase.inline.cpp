@@ -5,6 +5,8 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhkconvert.h"
@@ -54,6 +56,7 @@ template void BSTTuple<BGSPerk *, unsigned int>::Set(BSTTuple<BGSPerk *, unsigne
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSInventoryItem, 16>::Swap(BGSInventoryItem *, BGSInventoryItem *);
 template BSTArrayConstIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::end() const;
 

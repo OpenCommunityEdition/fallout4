@@ -12,7 +12,7 @@ void TESHealthForm::InitializeDataComponent() {
 void TESHealthForm::ClearDataComponent() {}
 
 void TESHealthForm::CopyComponent(BaseFormComponent *apCopyFC) {
-    TESHealthForm *pCopy = dynamic_cast<TESHealthForm *>(apCopyFC);
-    if (pCopy)
-        SetFormHealth(pCopy->uiHealth);
+    TESHealthForm *pHealthForm = dynamic_cast<TESHealthForm *>(apCopyFC);
+    if (pHealthForm)
+        uiHealth = pHealthForm->uiHealth;
 }

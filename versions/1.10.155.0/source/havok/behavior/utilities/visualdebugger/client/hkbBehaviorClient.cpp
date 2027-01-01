@@ -4,6 +4,17 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+hkbClientCharacterState::hkbClientCharacterState(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                 hkReferencedObject(aFinishLoadedObjectFlag), m_deformableSkinIds(aFinishLoadedObjectFlag),
+                                                 m_rigidSkinIds(aFinishLoadedObjectFlag), m_externalEventIds(aFinishLoadedObjectFlag),
+                                                 m_auxiliaryInfo(aFinishLoadedObjectFlag), m_activeEventIds(aFinishLoadedObjectFlag),
+                                                 m_activeVariableIds(aFinishLoadedObjectFlag), m_instanceName(aFinishLoadedObjectFlag),
+                                                 m_templateName(aFinishLoadedObjectFlag), m_fullPathToProject(aFinishLoadedObjectFlag),
+                                                 m_localScriptsPath(aFinishLoadedObjectFlag), m_remoteScriptsPath(aFinishLoadedObjectFlag),
+                                                 m_behaviorData(aFinishLoadedObjectFlag), m_behaviorInternalState(aFinishLoadedObjectFlag),
+                                                 m_skeleton(aFinishLoadedObjectFlag), m_poseModelSpace(aFinishLoadedObjectFlag),
+                                                 m_rigidAttachmentTransforms(aFinishLoadedObjectFlag) {}
+
 hkbWorldEnums::SimulationState hkbBehaviorClient::getSimulationState() {
     return static_cast<hkbWorldEnums::SimulationState>(m_simulationState.val());
 }

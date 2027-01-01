@@ -3871,43 +3871,6 @@ add:
 }
 }   // namespace f4m_14075de00
 
-// @f4 0x140762700
-// BSNavmeshReferenceObstacleArray::~BSNavmeshReferenceObstacleArray   bsnavmeshobstacledata.h:148
-namespace f4m_140762710 {
-extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
-
-// src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    // Counts the object out.
-    virtual ~NiRefObject() { _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
-
-    uint32_t m_uiRefCount;
-};
-
-// The member destroyed by BSNavmeshReferenceObstacleArray's destructor.  src: reasoned
-struct BSNavmeshReferenceObstacleArrayMember {
-    void* data;
-};
-
-// destructor of the member
-void BSTArray_dtor(BSNavmeshReferenceObstacleArrayMember* member);
-
-// src: RTTI (BSNavmeshReferenceObstacleArray)
-class BSNavmeshReferenceObstacleArray : public NiRefObject {
-public:
-    virtual ~BSNavmeshReferenceObstacleArray();
-    uint8_t unk10[0x8];
-    BSNavmeshReferenceObstacleArrayMember member;
-};
-
-// src: RTTI (BSNavmeshReferenceObstacleArray vtable, then NiRefObject's)
-BSNavmeshReferenceObstacleArray::~BSNavmeshReferenceObstacleArray()
-{
-    BSTArray_dtor(&member);
-}
-}   // namespace f4m_140762710
-
 // @f4 0x140762da0
 // `anonymous namespace'::DebugTextPrinterFunctor::operator()   navmeshobstaclemanager.cpp:2309
 namespace f4m_140762db0 {

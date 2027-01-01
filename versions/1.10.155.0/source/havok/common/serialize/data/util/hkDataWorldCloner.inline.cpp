@@ -6,6 +6,7 @@ class __declspec(dllexport) hkDataArray_Value;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) hkDataArray_Value;
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkDataClass::Cinfo>(hkDataClass::Cinfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkDataClass::Cinfo>(hkDataClass::Cinfo *, int, hkTrait::TraitBool<0>);
 template hkArray<hkDataClass::Cinfo, hkContainerTempAllocator>::hkArray();

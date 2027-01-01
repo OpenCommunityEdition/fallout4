@@ -117,55 +117,6 @@ void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgen
 }
 }   // namespace f4m_1425513d0
 
-// @f4 0x1425514e0
-// MovementHandlerAgentStandard::GetHandlerAgentType   movementhandleragentstandard.cpp:134
-namespace f4m_1425514f0 {
-// The primary base: the first 0x18 bytes.
-struct Primary_1425514f0
-{
-    virtual void unk00();
-    virtual void Run(); // slot 1
-
-    uint8_t unk08[0x10];
-};
-
-// The secondary base whose interface forwards to the primary.
-struct Interface_1425514f0
-{
-    virtual void Forward();
-};
-
-struct Owner_1425514f0 : Primary_1425514f0, Interface_1425514f0
-{
-    virtual void Forward();
-};
-
-// Forwards the call to the primary base's Run.
-void Owner_1425514f0::Forward()
-{
-    Run();
-}
-}   // namespace f4m_1425514f0
-
-// @f4 0x142551500
-// MovementHandlerAgentStandard::GetTweenerAgentType   movementhandleragentstandard.cpp:143
-namespace f4m_142551510 {
-struct BSTArray_142551510
-{
-    void* vftable; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-};
-
-void MovementHandlerAgentStandard_GetTweenerAgentType(BSTArray_142551510* self)
-{
-    BSTArray_142551510* other = (BSTArray_142551510*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray_142551510*))other->vftable)[1](other);
-}
-}   // namespace f4m_142551510
-
 // @f4 0x142551550
 // MovementHandlerAgentStandard::Init   movementhandleragentstandard.cpp:266
 namespace f4m_142551560 {
@@ -271,28 +222,6 @@ void MovementHandlerAgentStandard::MovementHandlerAgentStandard_Init(MovementUpd
         controller->Apply(&unk60);
 }
 }   // namespace f4m_142551560
-
-// @f4 0x1425526b0
-// MovementHandlerAgentStandard::Update   movementhandleragentstandard.cpp:606
-namespace f4m_1425526c0 {
-class MovementHandlerAgentStandard;
-
-extern const float NiPoint3_ZERO[3];  // the zero point
-
-// src: RTTI (slot 2 of MovementHandlerAgentStandard's vtable); the function's name is not known. Writes the zero point
-// and the handler's point at +0x20 into the output.
-void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, void* unused, float* out)
-{
-    const uint32_t* point = reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(object) + 0x20);
-    uint32_t* target = reinterpret_cast<uint32_t*>(out + 3);
-    target[0] = point[0];
-    target[1] = point[1];
-    target[2] = point[2];
-    out[0] = NiPoint3_ZERO[0];
-    out[1] = NiPoint3_ZERO[1];
-    out[2] = NiPoint3_ZERO[2];
-}
-}   // namespace f4m_1425526c0
 
 // @f4 0x142552700
 // MovementHandlerAgentStandard::SaveGame   movementhandleragentstandard.cpp:614

@@ -7,8 +7,13 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/camera/dialoguecamerastate.h"
+#include "game/ai/camera/playercamera.h"
 #include "game/ai/camera/thirdpersonstate.h"
+#include "game/ai/playercharacter.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -16,12 +21,15 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/camera/tescamera.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/tesforms/gameplay/bgscamerapath.h"
+#include "shared/tesforms/gameplay/bgscamerapathmanager.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras;
-namespace { extern bool bDelayClearData; }
 namespace { extern unsigned int iInputLayerID; }
+extern BGSCameraPathManager *pCameraPathManager;
+namespace { extern bool bDelayClearData; }
 
 SettingT<INISettingCollection> fDialogueCameraNextSceneDelay("fDialogueCameraNextSceneDelay:Dialogue", 0.75f);
 SettingT<INISettingCollection> fDialogueCameraCutVoiceLength("fDialogueCameraCutVoiceLength:Dialogue", 1.2f);
@@ -66,6 +74,20 @@ DialogueCameraState::~DialogueCameraState() {
     TESObjectREFR *target = spDialogueTarget;
     Actor *player = spDialoguePlayer;
     NiAVObject *animatedBone = spAnimatedBone;
+}
+
+bool DialogueCameraState::FindNewCameraList() {
+    if (pForceCameraPath)
+        pCameraPath = pForceCameraPath;
+    else
+        pCameraPath = pCameraPathManager->GetCameraPathToPlay(spDialoguePrimary, spDialogueTarget, fDialoguePathMaxTime);
+    if (!pCameraPath && !pPlayer->Is3rdPersonVisible())
+        PlayerCamera::QInstance().Force3rdPerson();
+    if (pCameraPath)
+        pCameraList = pCameraPath->GetShotList();
+    else
+        pCameraList = 0;
+    return pCameraList != 0;
 }
 
 void DialogueCameraState::UpdateNumCameraShootActions() {
@@ -155,6 +177,11 @@ void DialogueCameraState::PlayEventCamera(BGSCameraShot *apCamera, TESObjectREFR
     pCameraList = 0;
     eDialogueCameraAction = eDialogueNewCameraAction = apCamera->GetCameraAction();
     bChangedSpeakerAndListener = false;
+}
+
+void DialogueCameraState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    ThirdPersonState::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&iInputLayerID, 4, 0);
 }
 
 void DialogueCameraState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

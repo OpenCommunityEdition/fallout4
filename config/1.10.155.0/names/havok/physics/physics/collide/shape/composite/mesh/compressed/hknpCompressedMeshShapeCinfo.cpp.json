@@ -2,13 +2,8 @@
 "2": {
 "??0hknpCompressedMeshShapeCinfo@f4m_141e13ba0@@QEAA@XZ": "??0hknpCompressedMeshShapeCinfo@@QEAA@XZ",
 "??_7hknpCompressedMeshShapeCinfo@f4m_141e13ba0@@6B@": "??_7hknpCompressedMeshShapeCinfo@@6B@",
-"?getConvexShapeTag@hknpDefaultCompressedMeshShapeCinfo@f4m_141e13cd0@@UEBAGH@Z": "?getConvexShapeTag@hknpDefaultCompressedMeshShapeCinfo@@UEBAGH@Z",
-"?getNumConvexShapes@hknpDefaultCompressedMeshShapeCinfo@f4m_141e13ca0@@UEBAHXZ": "?getNumConvexShapes@hknpDefaultCompressedMeshShapeCinfo@@UEBAHXZ",
 "?getVertex@hknpDefaultCompressedMeshShapeCinfo@f4m_141e13c30@@UEBAXHAEAVhkVector4f@2@@Z": "?getVertex@hknpDefaultCompressedMeshShapeCinfo@@UEBAXHAEAVhkVector4f@@@Z",
-"?hknpDefaultCompressedMeshShapeCinfo_getConvexShape@f4m_141e13cb0@@YAPEAXPEBUTable_141e13cb0@1@H@Z": "?getConvexShape@hknpDefaultCompressedMeshShapeCinfo@@UEBAAEBUhknpShapeInstance@@H@Z",
 "?hknpDefaultCompressedMeshShapeCinfo_getIndices@f4m_141e13c50@@YAX_JHPEAI@Z": "?getIndices@hknpDefaultCompressedMeshShapeCinfo@@UEBAXHPEAH@Z",
-"?hknpDefaultCompressedMeshShapeCinfo_getNumTriangles@f4m_141e13c10@@YAHPEBUhknpDefaultCompressedMeshShapeCinfo@1@@Z": "?getNumTriangles@hknpDefaultCompressedMeshShapeCinfo@@UEBAHXZ",
-"?hknpDefaultCompressedMeshShapeCinfo_getNumVertices@f4m_141e13bf0@@YAHPEBVhknpDefaultCompressedMeshShapeCinfo@1@@Z": "?getNumVertices@hknpDefaultCompressedMeshShapeCinfo@@UEBAHXZ",
 "?hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag@f4m_141e13c80@@YAGPEBUhknpDefaultCompressedMeshShapeCinfo@1@H@Z": "?getTriangleShapeTag@hknpDefaultCompressedMeshShapeCinfo@@UEBAGH@Z"
 }
 }

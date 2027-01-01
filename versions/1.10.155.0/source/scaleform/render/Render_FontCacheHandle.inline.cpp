@@ -10,9 +10,18 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHa
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/render/render_fontcachehandle.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void * Scaleform::NewOverrideBase<75>::operator new(unsigned __int64, Scaleform::MemoryHeap *);
 template void Scaleform::NewOverrideBase<75>::operator delete(void *);
 template Scaleform::Render::FontCacheHandleManager * Scaleform::AtomicPtr<Scaleform::Render::FontCacheHandleManager>::operator=(Scaleform::Render::FontCacheHandleManager *);
+template struct EmitConversion<Scaleform::AtomicPtr<Scaleform::Render::FontCacheHandleManager>, Scaleform::Render::FontCacheHandleManager *>;
 template void Scaleform::List<Scaleform::Render::FontCacheHandle, Scaleform::Render::FontCacheHandle>::Clear();
 template Scaleform::Render::FontCacheHandleManager * Scaleform::AtomicOps<Scaleform::Render::FontCacheHandleManager *>::Exchange_NoSync(Scaleform::Render::FontCacheHandleManager *volatile *, Scaleform::Render::FontCacheHandleManager *);
 template Scaleform::Render::FontCacheHandleManager * Scaleform::AtomicValueBase<Scaleform::Render::FontCacheHandleManager *>::Exchange_NoSync(Scaleform::Render::FontCacheHandleManager *);

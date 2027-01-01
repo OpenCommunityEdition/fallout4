@@ -17,6 +17,14 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuff
 #include "scaleform/render/render_textmeshprovider.h"
 #include "scaleform/render/render_textprimitivebundle.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> * Scaleform::ConstructAlt<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>>(void *, Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> const &);
 template void Scaleform::Destruct<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>>(Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> *);
 template void Scaleform::DestructArray<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>>(Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> *, unsigned __int64);
@@ -30,6 +38,8 @@ template Scaleform::Ptr<Scaleform::Render::TextPrimitiveBundle>::~Ptr();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 67>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
 template Scaleform::Ptr<Scaleform::Render::MaskPrimitive> const & Scaleform::Ptr<Scaleform::Render::MaskPrimitive>::operator=(Scaleform::Render::MaskPrimitive &);
 template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> & Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::operator[](unsigned __int64);
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, Scaleform::Render::TextLayerPrimitive *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::TextPrimitiveBundle>, Scaleform::Render::TextPrimitiveBundle *>;
 template Scaleform::Render::TextLayerPrimitive * Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>::operator->() const;
 template Scaleform::Render::MaskPrimitive * Scaleform::Ptr<Scaleform::Render::MaskPrimitive>::operator->() const;
 template void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::Clear();

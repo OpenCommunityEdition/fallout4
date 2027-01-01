@@ -41,6 +41,14 @@ NiQuaternion NiQuaternion::UnitInverse(const NiQuaternion &p) {
     return kQuaternion;
 }
 
+void NiQuaternion::Squad(float t, const NiQuaternion &p, const NiQuaternion &a, const NiQuaternion &b, const NiQuaternion &q) {
+    NiQuaternion kQuaternion;
+    kQuaternion.Slerp(t, p, q);
+    NiQuaternion kQuaternion2;
+    kQuaternion2.Slerp(t, a, b);
+    Slerp((1.0f - t) * (t * 2.0f), kQuaternion, kQuaternion2);
+}
+
 void NiQuaternion::FromAngleAxis(float angle, const NiPoint3 &axis) {
     float fHalfAngle = angle * 0.5f;
     float sinHalf = sinf(fHalfAngle);

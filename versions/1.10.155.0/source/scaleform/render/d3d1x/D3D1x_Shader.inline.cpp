@@ -19,6 +19,14 @@ namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dlle
 #include "scaleform/render/render_shader.h"
 #include "scaleform/render/render_vertex.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeHashF::operator()<Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>>(Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>> const &) const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeHashF::operator()<Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeRef>(Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeRef const &) const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeAltHashF::operator()<Scaleform::Render::SourceFormatHash>(Scaleform::Render::SourceFormatHash const &) const;
@@ -59,7 +67,9 @@ template Scaleform::Ptr<ID3D11InputLayout> const & Scaleform::Ptr<ID3D11InputLay
 template Scaleform::Ptr<ID3D11PixelShader> const & Scaleform::Ptr<ID3D11PixelShader>::operator=(ID3D11PixelShader *);
 template Scaleform::Ptr<ID3D11VertexShader> const & Scaleform::Ptr<ID3D11VertexShader>::operator=(ID3D11VertexShader *);
 template Scaleform::Ptr<Scaleform::Render::SystemVertexFormat> const & Scaleform::Ptr<Scaleform::Render::SystemVertexFormat>::operator=(Scaleform::Render::SystemVertexFormat &);
-template Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeRef::operator Scaleform::Render::SourceFormatHash const &() const;
+template struct EmitConversion<Scaleform::Ptr<ID3D11InputLayout>, ID3D11InputLayout *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::SystemVertexFormat>, Scaleform::Render::SystemVertexFormat *>;
+template struct EmitConversion<Scaleform::HashNode<Scaleform::Render::SourceFormatHash, Scaleform::Render::ResultFormat, Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>>::NodeRef, Scaleform::Render::SourceFormatHash const &>;
 template unsigned __int64 Scaleform::FixedSizeHash<Scaleform::Render::SourceFormatHash>::operator()(Scaleform::Render::SourceFormatHash const &) const;
 template Scaleform::Render::VertexFormat * Scaleform::Render::MultiKeyCollection<Scaleform::Render::VertexElement, Scaleform::Render::VertexFormat, 32, 8>::Add(Scaleform::Render::VertexElement **, Scaleform::Render::VertexElement *, unsigned int);
 template Scaleform::Render::VertexElement * Scaleform::Render::PagedItemBuffer<Scaleform::Render::VertexElement, 32>::AddItems(Scaleform::Render::VertexElement *, unsigned int);

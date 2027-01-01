@@ -24,8 +24,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr(Scaleform::Ptr<Scaleform::Render::DrawableImage> &);
-template Scaleform::Render::Rect<float>::operator Scaleform::Render::Rect<int>() const;
+template struct EmitConversion<Scaleform::Render::Rect<float>, Scaleform::Render::Rect<int>>;
 template void Scaleform::Destruct<Scaleform::Render::DICommand>(Scaleform::Render::DICommand *);
 template Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::List();
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr();
@@ -34,6 +42,7 @@ template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::RefCount
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::~RefCountBase();
 template bool Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator!=(Scaleform::Ptr<Scaleform::Render::DrawableImage> const &) const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>, Scaleform::Render::DICommandQueue::ExecuteCommand *>;
 template Scaleform::Render::DICommandQueue::ExecuteCommand * Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::operator->() const;
 template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::Clear();
 template Scaleform::Render::DIQueuePage * Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::GetFirst();

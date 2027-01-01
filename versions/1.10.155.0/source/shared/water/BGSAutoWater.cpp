@@ -1,5 +1,7 @@
 #include <float.h>
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/water/bgsautowater.h"
 #include "shared/water/bgsautowater.local.h"
 
 namespace {
@@ -11,3 +13,9 @@ bool SubBound::Contains(const NiPoint3 &arWaterPoint) const {
 }
 
 }  // namespace
+
+NiAVObject *BGSAutoWater::CloneWaterRipples() {
+    if (spDefaultCellWaterRipplesObject)
+        return static_cast<NiAVObject *>(spDefaultCellWaterRipplesObject->Clone());
+    return 0;
+}

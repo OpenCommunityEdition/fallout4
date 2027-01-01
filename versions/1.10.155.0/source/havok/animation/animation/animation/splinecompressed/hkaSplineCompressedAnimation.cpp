@@ -2,6 +2,7 @@
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 
 hkBool hkaSplineCompressedAnimation::TrackCompressionParams::validQuantization(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization aeRotationQuantization) {
     return hkBool(aeRotationQuantization >= POLAR32 && aeRotationQuantization <= UNCOMPRESSED);
@@ -23,6 +24,10 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 
 int hkaSplineCompressedAnimation::getNumOriginalFrames() const {
     return m_numFrames;
+}
+
+int hkaSplineCompressedAnimation::getSizeInBytes() const {
+    return m_data.getSize() + static_cast<__int64>(m_floatOffsets.getSize() + m_transformOffsets.getSize() + m_blockOffsets.getSize()) * 4 + 176;
 }
 
 int hkaSplineCompressedAnimation::getNumDataChunks(unsigned int auiValue, float afValue) const {

@@ -11,6 +11,13 @@
 
 hknpGunProjectile::~hknpGunProjectile() {}
 
+void hknpGunProjectile::destroy(hknpWorld *apHknpWorld) {
+    if ((m_flags.get() & 1) == 0) {
+        onDestroy(apHknpWorld);
+        m_flags.orWith(DESTROYED);
+    }
+}
+
 void hknpGunProjectile::removeFromWorld(hknpWorld *apHknpWorld) {
     if (m_bodyId.value() != 0x7FFFFFFF) {
         apHknpWorld->removeBodies(&m_bodyId, 1, hknpActivationMode::ACTIVATE);

@@ -1,11 +1,8 @@
 {
 "2": {
 "?getInternalState@hkbExtrapolatingTransitionEffect@f4m_141ed6de0@@UEBAXAEAVhkReferencedObject@@@Z": "?getInternalState@hkbExtrapolatingTransitionEffect@@UEBAXAEAVhkReferencedObject@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ed6da0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkString_memCpy@f4m_141ed6de0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_memCpy@f4m_141ed71e0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkbExtrapolatingTransitionEffectInternalState_ctor@f4m_141ed6da0@@YAX_K@Z": "??0hkbExtrapolatingTransitionEffectInternalState@@QEAA@XZ",
-"?hkbExtrapolatingTransitionEffect_createInternalState@f4m_141ed6da0@@YAXXZ": "?createInternalState@hkbExtrapolatingTransitionEffect@@UEAAPEAVhkReferencedObject@@XZ",
 "?setInternalState@hkbExtrapolatingTransitionEffect@f4m_141ed71e0@@UEAAXAEBVhkReferencedObject@@@Z": "?setInternalState@hkbExtrapolatingTransitionEffect@@UEAAXAEBVhkReferencedObject@@@Z"
 }
 }

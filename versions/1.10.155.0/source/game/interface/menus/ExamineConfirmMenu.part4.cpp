@@ -167,43 +167,6 @@ ExamineConfirmMenu::InitDataRepairFailure::InitDataRepairFailure(RequiredItemArr
 }
 }   // namespace f4m_140b14d40
 
-// @f4 0x140b14e50
-// ExamineConfirmMenu::~ExamineConfirmMenu   examineconfirmmenu.cpp:82
-namespace f4m_140b14e60 {
-extern "C" void* DAT_142d1bd98;
-extern "C" void* DAT_142d1be48;
-extern "C" void Value_ObjectInterface_ObjectRelease(void* a, void* b, void* c);
-extern "C" void GameMenuBase_dtor(void* self);
-
-struct ExamineConfirmMenu_140b14e60 {
-    void* vtable;
-    uint64_t unk08;
-    void* vtable10;
-    uint8_t unk18[0xc8];
-    void* unkE0;
-    uint32_t unkE8;
-    uint32_t unkEC;
-    void* unkF0;
-};
-
-extern "C" void ExamineConfirmMenu_dtor(ExamineConfirmMenu_140b14e60* self)
-{
-    self->vtable = &DAT_142d1bd98;
-    self->vtable10 = &DAT_142d1be48;
-    uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0xe0;
-    uint32_t eax = *reinterpret_cast<uint32_t*>(rbx + 8);
-    eax >>= 6;
-    if ((uint8_t)eax & 1) {
-        void* r8 = *reinterpret_cast<void**>(rbx + 0x10);
-        void* rcx = *reinterpret_cast<void**>(rbx);
-        Value_ObjectInterface_ObjectRelease(rcx, rbx, r8);
-        *reinterpret_cast<void**>(rbx) = nullptr;
-    }
-    *reinterpret_cast<uint32_t*>(rbx + 8) = 0;
-    GameMenuBase_dtor(self);
-}
-}   // namespace f4m_140b14e60
-
 // @f4 0x140b14f20
 // ExamineConfirmMenu::Call   examineconfirmmenu.cpp:202
 namespace f4m_140b14f30 {
@@ -1316,87 +1279,6 @@ void InstantiateVtable_140b16f38() {
 
 template void InstantiateVtable_140b16f38<ExamineConfirmMenu>();
 }   // namespace f4m_140b16f38
-
-// @f4 0x140b16f90
-// ExamineConfirmMenu::`scalar deleting destructor'
-#pragma push_macro("GameMenuBase_140b16fa0")
-#pragma push_macro("ObjectInterface_140b16fa0")
-#pragma push_macro("Value_140b16fa0")
-namespace f4m_140b16fa0 {
-// addr: 0x140b16fa0
-// src: RTTI, PC_PDB_2019 0x140b16fa0
-
-#define Value_140b16fa0 Value
-#define ObjectInterface_140b16fa0 ObjectInterface
-#define GameMenuBase_140b16fa0 GameMenuBase
-
-// ExamineConfirmMenu scalar deleting destructor: restores vtables, releases the confirm value,
-// runs the base destructor, then optionally frees the object.
-
-namespace Scaleform { namespace GFx {
-class Value_140b16fa0 {
-public:
-    class ObjectInterface_140b16fa0 {
-    public:
-        void ObjectRelease(Value_140b16fa0* apVal, void* apData);
-    };
-    bool IsManagedValue() const { return (Type >> 6) & 1; }
-    void Clear()
-    {
-        if (IsManagedValue()) {
-            pObjectInterface->ObjectRelease(this, mValue);
-            pObjectInterface = 0;
-        }
-        Type = 0;
-    }
-    ObjectInterface_140b16fa0* pObjectInterface;
-    uint32_t Type;
-    uint32_t pad;
-    void* mValue;
-};
-} }
-
-class Allocator_140b16fa0 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void Free(void* p);
-};
-
-extern Allocator_140b16fa0* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142d1bd98[];
-extern void* DAT_142d1be48[];
-
-class GameMenuBase_140b16fa0 {
-public:
-    uint8_t unk08[0xe0 - 0x08];
-protected:
-    virtual ~GameMenuBase_140b16fa0();
-};
-
-class ExamineConfirmMenu : public GameMenuBase_140b16fa0 {
-public:
-    Scaleform::GFx::Value_140b16fa0 ConfirmObj;
-    uint8_t unk100[0x20];
-    void* ExamineConfirmMenu_scalar_deleting_destructor(uint32_t flags);
-    ~ExamineConfirmMenu();
-};
-
-void* ExamineConfirmMenu::ExamineConfirmMenu_scalar_deleting_destructor(uint32_t flags)
-{
-    *(void***)this = DAT_142d1bd98;
-    *(void***)((uint8_t*)this + 0x10) = DAT_142d1be48;
-    ConfirmObj.Clear();
-    this->GameMenuBase::~GameMenuBase_140b16fa0();
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    return this;
-}
-}   // namespace f4m_140b16fa0
-#pragma pop_macro("GameMenuBase_140b16fa0")
-#pragma pop_macro("ObjectInterface_140b16fa0")
-#pragma pop_macro("Value_140b16fa0")
 
 // @f4 0x140b17090
 // ExamineConfirmMenu::InitDataBuild::`scalar deleting destructor'

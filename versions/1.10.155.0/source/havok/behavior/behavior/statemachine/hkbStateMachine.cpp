@@ -5,8 +5,13 @@
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+
+hkbNode *hkbStateMachine::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbStateMachine(*this, arHkbBehaviorGraph);
+}
 
 bool hkbStateMachine::canRecycleOutput() const {
     return true;

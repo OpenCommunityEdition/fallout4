@@ -36,3 +36,9 @@ float hkbGeneratorSyncInfo::computeActiveIntervalFraction(float afValue, float a
         return (afValue - afValue3) / (afValue2 - afValue3);
     return 0.0f;
 }
+
+hkbGeneratorSyncInfo::hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_activeInterval(aFinishLoadedObjectFlag) {}
+
+hkbReferencedGeneratorSyncInfo::hkbReferencedGeneratorSyncInfo(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                               hkReferencedObject(aFinishLoadedObjectFlag),
+                                                               m_syncInfo(aFinishLoadedObjectFlag) {}

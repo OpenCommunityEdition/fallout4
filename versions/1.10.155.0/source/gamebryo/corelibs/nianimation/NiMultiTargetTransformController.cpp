@@ -12,6 +12,7 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 unsigned short NiMultiTargetTransformController::GetInterpolatorCount() const {
     return m_usNumInterps;
@@ -83,6 +84,13 @@ NiObject *Create() {
 
 bool NiMultiTargetTransformController::RegisterStreamables(NiStream &kStream) {
     return NiInterpController::RegisterStreamables(kStream);
+}
+
+void NiMultiTargetTransformController::SaveBinary(NiStream &kStream) {
+    NiInterpController::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_usNumInterps);
+    for (unsigned short i = 0; i < m_usNumInterps; ++i)
+        kStream.SaveLinkID(m_ppkTargets[i]);
 }
 
 unsigned short NiMultiTargetTransformController::GetInterpolatorIndexFx(const BSFixedString &arName) const {

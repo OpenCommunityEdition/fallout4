@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CompactingStore.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace CompactingStore { class __declspec(dllexport) HandleType; }
+namespace CompactingStore { class __declspec(dllexport) Accessor; }
 
 #include "bscore/bstobjectarena.h"
+#include "bscore/compactingstore.h"
 #include "bscore/compactingstorecommon.h"
 
 template BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();

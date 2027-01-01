@@ -19,6 +19,7 @@ class __declspec(dllexport) ShadowSceneNode;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bscullingprocess.h"
@@ -43,6 +44,14 @@ class __declspec(dllexport) ShadowSceneNode;
 #include "shared/speedtree/bstreemanager.local.h"
 #include "shared/tesforms/objects/tesobjecttree.h"
 #include "shared/tesforms/objects/tesobjecttree_defs.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::Add<BSLeafAnimNode *>(BSLeafAnimNode *);
 template unsigned int BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::Add<BSTreeNode *>(BSTreeNode *);
@@ -82,7 +91,8 @@ template NiPointer<BSLeafAnimNode> & BSTArray<NiPointer<BSLeafAnimNode>, BSTArra
 template NiPointer<BSLeafAnimNode> const & BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSTreeNode> & BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiMatrix3 const & BSTArray<NiMatrix3, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template NiPointer<BSTreeNode>::operator BSTreeNode *() const;
+template struct EmitConversion<NiPointer<BSLeafAnimNode>, BSLeafAnimNode *>;
+template struct EmitConversion<NiPointer<BSTreeNode>, BSTreeNode *>;
 template bool ArrayEqualFunctor<NiMatrix3, NiMatrix3>::operator()(NiMatrix3 const &, NiMatrix3 const &) const;
 template BSTreeNode * NiPointer<BSTreeNode>::Acquire(BSTreeNode *);
 template unsigned int BSTArray<BSTreeNode *, BSTArrayHeapAllocator>::Add(BSTreeNode *const &);
@@ -110,3 +120,5 @@ template void BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::Remove
 template void BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTreeNode *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<NiAVObject *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTreeNode *, 8>::Swap(BSTreeNode **, BSTreeNode **);
+template void BSTArrayInternal::SwapItems<NiAVObject *, 8>::Swap(NiAVObject **, NiAVObject **);

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpHingeLimitsData;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
 #include "havok/source/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
 

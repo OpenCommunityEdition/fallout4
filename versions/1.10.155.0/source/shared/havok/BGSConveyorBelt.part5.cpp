@@ -929,75 +929,6 @@ uint64_t bhkAutoWorldMark_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_140058490
 
-// @f4 0x140058610
-// BGSConveyorBelt::ConveyorBelt::~ConveyorBelt
-namespace f4m_140058610 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    Object2* m8; // +0x8
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-};
-
-
-extern unsigned char DAT_142c4c6a8[];
-void* BSFixedString_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void BGSConveyorBelt_ConveyorBelt_dtor(Object* apArg1)
-{
-    BSFixedString_dtor(&apArg1->m18);
-    if (apArg1->m10 != 0)
-    {
-        HkRemoveReference(apArg1->m10);
-    }
-    apArg1->m10 = 0;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    (&apArg1->m0)[0] = DAT_142c4c6a8;
-    if (apArg1->m8 != 0)
-    {
-        apArg1->m8->vf0(1);
-        return;
-    }
-}
-}   // namespace f4m_140058610
-
 // @f4 0x1400586c0
 // bhkAutoWorldMark::~bhkAutoWorldMark   bhkautoworldmark.h:101
 namespace f4m_1400586c0 {
@@ -1015,57 +946,6 @@ void bhkAutoWorldMark_dtor(S* self)
     }
 }
 }   // namespace f4m_1400586c0
-
-// @f4 0x140058790
-// BGSConveyorBelt::ConveyorBelt::operator delete   bgsconveyorbelt.cpp:53
-namespace f4m_140058790 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-// src: uses the global memory manager's deallocator with the aligned flag set.
-void FreeAlignedAllocation(void* allocation)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, allocation, true);
-}
-}   // namespace f4m_140058790
-
-// @f4 0x140058a30
-// BGSConveyorBelt::ConveyorBelt::`scalar deleting destructor'
-namespace f4m_140058a30 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSConveyorBelt_ConveyorBelt_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSConveyorBelt_ConveyorBelt_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140058a30
-
-// @f4 0x140058cb0
-// BGSConveyorBelt::ConveyorBelt::GetType   bgsconveyorbelt.cpp:403
-namespace f4m_140058cb0 {
-// BGSConveyorBelt_ConveyorBelt_GetType: returns the constant 2.
-// src: reasoned â€” immediate-return shape.
-int BGSConveyorBelt_ConveyorBelt_GetType(void* self) { return 2; }
-}   // namespace f4m_140058cb0
 
 // @f4 0x140058d10
 // BGSConveyorBelt::ConveyorBelt::LoadGame   bgsconveyorbelt.cpp:370

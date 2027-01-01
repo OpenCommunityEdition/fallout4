@@ -1268,36 +1268,3 @@ namespace
 	}
 }
 }   // namespace f4m_140060870
-
-// @f4 0x140060d70
-// hknpShape::setProperty   hknpshape.inl:82
-namespace f4m_140060d70 {
-struct TlsBlock_140060d70 {
-    uint8_t unk00[0x58];
-    void* unk58;
-};
-
-struct TlsAllocator_140060d70 {
-    virtual void* unk00();
-    virtual void* unk08(uint32_t size);
-};
-
-extern DWORD hkMemoryRouter_s_memoryRouter;
-
-void* hkRefCountedProperties_ctor(void* object);
-void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, void* value, int unused);
-
-void hknpShape_setProperty(void* self, uint16_t index, void* value)
-{
-    if (*(void**)((uint8_t*)self + 0x20) == 0)
-    {
-        TlsBlock_140060d70* tls = (TlsBlock_140060d70*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsAllocator_140060d70* allocator = (TlsAllocator_140060d70*)tls->unk58;
-        void* object = allocator->unk08(0x10);
-        if (object)
-            object = hkRefCountedProperties_ctor(object);
-        *(void**)((uint8_t*)self + 0x20) = object;
-    }
-    hkRefCountedProperties_addPropertyInternal(*(void**)((uint8_t*)self + 0x20), index, value, 0);
-}
-}   // namespace f4m_140060d70

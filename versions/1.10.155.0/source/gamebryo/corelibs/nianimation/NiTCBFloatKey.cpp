@@ -50,6 +50,13 @@ void NiTCBFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     }
 }
 
+void NiTCBFloatKey::LoadBinary(NiStream &stream) {
+    NiFloatKey::LoadBinary(stream);
+    NiStreamLoadBinary(stream, m_fTension);
+    NiStreamLoadBinary(stream, m_fContinuity);
+    NiStreamLoadBinary(stream, m_fBias);
+}
+
 void NiTCBFloatKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiFloatKey::SaveBinary(stream, pkKey);
     NiStreamSaveBinary(stream, pkKey[2]);

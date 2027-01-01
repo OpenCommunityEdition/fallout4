@@ -5,6 +5,7 @@ struct __declspec(dllexport) hknpStaticCompoundShapeKeyMask;
 class __declspec(dllexport) hknpStaticCompoundShape;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/internal/collide/shape/composite/compound/static/hknpstaticcompoundshapeinternals.h"
 #include "havok/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"

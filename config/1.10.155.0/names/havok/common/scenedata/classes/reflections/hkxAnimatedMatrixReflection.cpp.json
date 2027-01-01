@@ -1,9 +1,7 @@
 {
 "2": {
-"??_7hkBaseObject@f4m_141ab99b0@@6B@": "??_7hkBaseObject@@6B@",
 "?DAT_142e075f8@f4m_141ab98a0@@3EA": "??_7hkxAnimatedMatrix@@6B@",
 "?DAT_142e075f8@f4m_141ab98d0@@3PAEA": "??_7hkxAnimatedMatrix@@6B@",
-"?DAT_142e075f8@f4m_141ab98e0@@3PAEA": "??_7hkxAnimatedMatrix@@6B@",
 "?DAT_143841068@f4m_142aeadf0@@3_KA": "hkxAnimatedMatrixClass_Members+0x38",
 "?DAT_145b0ce18@f4m_142aeae00@@3PEBDEB": "?hkxAnimatedMatrixTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_145b0ce20@f4m_142aeae00@@3P6AXXZEA": "?hkxAnimatedMatrixTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -17,16 +15,11 @@
 "?getVtablehkxAnimatedMatrix_f@f4m_141ab98d0@@YAPEAXXZ": "getVtablehkxAnimatedMatrix",
 "?getVtablehkxAnimatedMatrix_f@f4m_142aeae00@@YAPEAXXZ": "getVtablehkxAnimatedMatrix",
 "?hkClass_ctor@f4m_142aead80@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ab99b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ab99b0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142aead80@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkxAnimatedMatrixClass_Members_f@f4m_142aead80@@3PAEA": "hkxAnimatedMatrixClass_Members",
 "?hkxAnimatedMatrixClass_f@f4m_142aead80@@3PAEA": "?hkxAnimatedMatrixClass@@3VhkClass@@B",
 "?hkxAnimatedMatrixTypeInfo_f@f4m_142aeae00@@3PEBDEB": "?hkxAnimatedMatrixTypeInfo@@3VhkTypeInfo@@B",
-"?hkxAnimatedMatrix_ctor@f4m_141ab98e0@@YAPEAUObject@1@PEAU21@@Z": "??0hkxAnimatedMatrix@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkxAnimatedMatrix_scalar_deleting_destructor@hkxAnimatedMatrix@f4m_141ab99b0@@QEAAPEAXI@Z": "??_EhkxAnimatedMatrix@@UEAAPEAXI@Z",
 "?hkxAttributeHintEnum@f4m_142aeadf0@@3_KA": "?hkxAttributeHintEnum@@3PEBVhkClassEnum@@EB",
-"?imp_TlsGetValue@f4m_141ab99b0@@3P6APEAXK@ZEA": "__imp_TlsGetValue",
 "?init_hkxAnimatedMatrixClass@f4m_142aead80@@YAXXZ": "`dynamic initializer for 'hkxAnimatedMatrixClass''",
 "?init_hkxAnimatedMatrixClass_Members@f4m_142aeadf0@@YAXXZ": "`dynamic initializer for 'hkxAnimatedMatrixClass_Members''",
 "?init_hkxAnimatedMatrixTypeInfo@f4m_142aeae00@@YAXXZ": "`dynamic initializer for 'hkxAnimatedMatrixTypeInfo''"

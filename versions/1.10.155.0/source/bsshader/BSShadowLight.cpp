@@ -2,6 +2,18 @@
 
 void BSShadowLight::ClearShadowMapData(unsigned int auiClearIndex) {}
 
+void BSShadowLight::SetGodrayEmitter(bool abIsEmitter) {
+    bIsGodrayEmitter = abIsEmitter;
+}
+
+bool BSShadowLight::QIsGodrayEmitter() const {
+    return bIsGodrayEmitter;
+}
+
+void BSShadowLight::SetGodrayIntensity(float afIntensity) {
+    fGodrayIntensity = afIntensity;
+}
+
 float BSShadowLight::QGodrayIntensity() const {
     return fGodrayIntensity;
 }

@@ -18,9 +18,15 @@ class __declspec(dllexport) BGSLOSGenerator;
 #endif
 
 #ifdef BETAVERSION
+template void BGSLOSGenParallelTaskManager::RunParallelTask<BGSLOSGenLOSArray>(BGSLOSGenLOSArray *, void (BGSLOSGenLOSArray::*)()) const;
+template BGSLOSGenParallelTaskDelegate<BGSLOSGenLOSArray>::BGSLOSGenParallelTaskDelegate(BGSLOSGenLOSArray *, void (BGSLOSGenLOSArray::*)());
+template BGSLOSGenParallelTaskDispatcher<BGSLOSGenLOSArray>::BGSLOSGenParallelTaskDispatcher(BGSLOSGenParallelTaskManager const *);
+template BGSLOSGenParallelTaskDelegate<BGSLOSGenLOSArray>::~BGSLOSGenParallelTaskDelegate();
 template BSTPoint3<int, BSTPointDefaultOps<int>> BSTPoint3<int, BSTPointDefaultOps<int>>::operator>>(unsigned int) const;
 template bool BSTPoint2<int, BSTPointDefaultOps<int>>::operator!=(BSTPoint2<int, BSTPointDefaultOps<int>> const &) const;
 template float BSTPoint3<int, BSTPointDefaultOps<int>>::Length() const;
+template void BGSLOSGenParallelTaskDispatcher<BGSLOSGenLOSArray>::RunParallelTask(void (BGSLOSGenLOSArray::*)());
+template void BGSLOSGenParallelTaskDelegate<BGSLOSGenLOSArray>::RunTask();
 template int BSTPoint3<int, BSTPointDefaultOps<int>>::SqrLength() const;
 template float BSTPointDefaultOps<int>::SquareRoot(int);
 #endif

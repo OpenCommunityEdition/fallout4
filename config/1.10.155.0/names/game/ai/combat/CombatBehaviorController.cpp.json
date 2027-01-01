@@ -99,7 +99,6 @@
 "?GenerateCRC@BSCRC32@f4m_1410c0210@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?GenerateCRC@BSCRC32@f4m_1410c0de0@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?GetResourcePriority@CombatBehaviorController@f4m_1410c0210@@QEBAIAEBVBSFixedString@2@@Z": "?GetResourcePriority@CombatBehaviorController@@QEBAIAEBVBSFixedString@@@Z",
-"?GetThread@CombatBehaviorController@f4m_1410c0090@@QEBAPEAVCombatBehaviorThread@2@I@Z": "?GetThread@CombatBehaviorController@@QEBAPEAVCombatBehaviorThread@@I@Z",
 "?InitialReserve@ArrayBase_BSTArrayBase_ctor@f4m_1410bf5b0@@QEAA_NAEAUIAllocatorFunctor@BSTArrayBase@@II@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?MemoryManager_UpdateInitState@f4m_1410bf710@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?PublishValue@f4m_1410c0d90@@YAHPEAUHolder@1@PEAX0@Z": "<lambda_48cbd7fd5d52c59e0f3521b25e8a4f89>::operator()",

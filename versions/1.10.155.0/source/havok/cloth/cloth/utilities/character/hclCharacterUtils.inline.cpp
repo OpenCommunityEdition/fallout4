@@ -4,8 +4,10 @@ class __declspec(dllexport) hkMatrix4f;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/source/cloth/cloth/collide/hclcollidable.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothinstance.h"

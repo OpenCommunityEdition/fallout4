@@ -37,6 +37,10 @@ void hkbManualSelectorTransitionEffect::deactivate(const hkbContext &arHkbContex
     m_currentTransitionEffect = 0;
 }
 
+hkbNode *hkbManualSelectorTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbManualSelectorTransitionEffect(*this);
+}
+
 void hkbManualSelectorTransitionEffect::generate(const hkbContext &arHkbContext, const hkbGeneratorOutput **apHkbGeneratorOutput,
                                                  hkbGeneratorOutput &arHkbGeneratorOutput, float afValue) const {
     if (&arHkbGeneratorOutput != *apHkbGeneratorOutput)

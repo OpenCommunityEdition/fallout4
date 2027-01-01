@@ -4,6 +4,9 @@ class __declspec(dllexport) BGSSaveLoadThread;
 class __declspec(dllexport) BSSaveDataSystemUtilityImage;
 class __declspec(dllexport) SaveLoadMessageTypeEvent;
 class __declspec(dllexport) hkCommand;
+struct __declspec(dllexport) hknpBodyActivationEvent;
+struct __declspec(dllexport) hknpEvent;
+struct __declspec(dllexport) hknpUnaryBodyEvent;
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 class __declspec(dllexport) TESTrapListener;
 namespace BSScript { class __declspec(dllexport) ObjectBindPolicy; }
@@ -73,6 +76,7 @@ class __declspec(dllexport) LoadingMenu;
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"

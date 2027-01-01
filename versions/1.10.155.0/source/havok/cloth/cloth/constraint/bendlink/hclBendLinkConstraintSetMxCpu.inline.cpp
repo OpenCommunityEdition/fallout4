@@ -6,9 +6,12 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.inl"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -39,6 +42,20 @@ template hkArrayBase<hkMxVectorf<4>>::~hkArrayBase();
 template hkLocalArray<hkMxVectorf<4>>::~hkLocalArray();
 template hkMxVectorf<4> & hkArrayBase<hkMxVectorf<4>>::operator[](int);
 template void hkArrayBase<hkMxVectorf<4>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkMxVectorf_Implementation::dotH<2, 3>::apply(hkVector4f const *, hkVector4f const *, hkSimdFloat32 *);
+template void hkMxVectorf_Implementation::dotH<3, 3>::apply(hkVector4f const *, hkVector4f const *, hkSimdFloat32 *);
+template void hkMxVectorf_Implementation::dotH<4, 3>::apply(hkVector4f const *, hkVector4f const *, hkSimdFloat32 *);
+template void hkMxVectorf_Implementation::gatherUintH<1, 16>::apply(hkVector4f *, hkVector4f const *__restrict, unsigned short const *);
+template void hkMxVectorf_Implementation::gatherUintH<2, 16>::apply(hkVector4f *, hkVector4f const *__restrict, unsigned short const *);
+template void hkMxVectorf_Implementation::gatherUintH<3, 16>::apply(hkVector4f *, hkVector4f const *__restrict, unsigned short const *);
+template void hkMxVectorf_Implementation::gatherUintH<4, 16>::apply(hkVector4f *, hkVector4f const *__restrict, unsigned short const *);
+template void hkMxVectorf_Implementation::loadRH<2, 4>::apply(hkVector4f *, float const *);
+template void hkMxVectorf_Implementation::loadRH<3, 4>::apply(hkVector4f *, float const *);
+template void hkMxVectorf_Implementation::loadRH<4, 4>::apply(hkVector4f *, float const *);
+template void hkMxVectorf_Implementation::scatterUintH<1, 16>::apply(hkVector4f const *, hkVector4f *, unsigned short const *);
+template void hkMxVectorf_Implementation::scatterUintH<2, 16>::apply(hkVector4f const *, hkVector4f *, unsigned short const *);
+template void hkMxVectorf_Implementation::scatterUintH<3, 16>::apply(hkVector4f const *, hkVector4f *, unsigned short const *);
+template void hkMxVectorf_Implementation::scatterUintH<4, 16>::apply(hkVector4f const *, hkVector4f *, unsigned short const *);
 template hclBendLinkConstraintSetMx::Batch const * hkArrayBase<hclBendLinkConstraintSetMx::Batch>::begin() const;
 template hkMxVectorf<4> * hkArrayBase<hkMxVectorf<4>>::begin();
 template void hkArrayBase<hkMxVectorf<4>>::clear();

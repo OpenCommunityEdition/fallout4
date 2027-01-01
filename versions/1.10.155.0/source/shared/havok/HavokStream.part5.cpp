@@ -899,16 +899,6 @@ bool FileFilter::HavokError_isReportEnabled(const char* path, uint32_t id) const
 }
 }   // namespace f4m_140635890
 
-// @f4 0x140635960
-// hkStreamReader::isSeekTellSupported   hkstreamreader.h:45
-namespace f4m_140635970 {
-// src: PC_PDB_2019 0x140635970
-extern "C" int hkStreamReader_isSeekTellSupported()
-{
-    return 0;
-}
-}   // namespace f4m_140635970
-
 // @f4 0x140635970
 // hknpModifier::manifoldCreatedCallback   hknpmodifier.h:153
 namespace f4m_140635980 {
@@ -1064,32 +1054,6 @@ int HavokError::message(Message aMessage, int aiId, const char* apDescription,
 }
 }   // namespace f4m_1406359b0
 
-// @f4 0x140635aa0
-// hknpModifier::modifyMotionGravity   hknpmodifier.h:234
-namespace f4m_140635ab0 {
-class hknpSimulationThreadContext;
-struct hknpMotionId
-{
-    unsigned int m_id;   // 0x00
-};
-class hkVector4f;
-
-class hknpModifier
-{
-public:
-    virtual void modifyMotionGravity(hknpSimulationThreadContext const& tl,
-                                     hknpMotionId motionId,
-                                     hkVector4f& gravity);
-};
-
-// src: PC_PDB_2019 0x140635ab0
-void hknpModifier::modifyMotionGravity(hknpSimulationThreadContext const& tl,
-                                       hknpMotionId motionId,
-                                       hkVector4f& gravity)
-{
-}
-}   // namespace f4m_140635ab0
-
 // @f4 0x140635ab0
 // HavokStreambufFactory::openWriter   havokstreambuffactory.h:57
 namespace f4m_140635ac0 {
@@ -1114,111 +1078,6 @@ uint64_t HavokStreambufFactory_openWriter(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_140635ac0
-
-// @f4 0x140635af0
-// hknpModifier::postCompositeQueryAabb   hknpmodifier.h:226
-namespace f4m_140635b00 {
-// src: PC_PDB_2019 0x140635b00
-
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpAabbQuery;
-struct hknpShapeQueryInfo;
-
-class hknpModifier
-{
-public:
-    virtual int postCompositeQueryAabb(
-        hknpSimulationThreadContext const& tl,
-        hknpModifierSharedData const& sharedData,
-        hknpAabbQuery const& aabbQuery,
-        hknpShapeQueryInfo const& queryShapeInfo,
-        hknpShapeQueryInfo const& targetShapeInfo,
-        unsigned int* keys,
-        int numKeys,
-        int maxNumKeys);
-};
-
-int hknpModifier::postCompositeQueryAabb(
-    hknpSimulationThreadContext const& tl,
-    hknpModifierSharedData const& sharedData,
-    hknpAabbQuery const& aabbQuery,
-    hknpShapeQueryInfo const& queryShapeInfo,
-    hknpShapeQueryInfo const& targetShapeInfo,
-    unsigned int* keys,
-    int numKeys,
-    int maxNumKeys)
-{
-    return numKeys;
-}
-}   // namespace f4m_140635b00
-
-// @f4 0x140635b00
-// hknpModifier::postConstraintExport   hknpmodifier.h:217
-namespace f4m_140635b10 {
-class hknpSimulationThreadContext;
-struct hknpSolverInfo;
-struct hknpCdBodyBase;
-struct hknpManifoldCollisionCache;
-struct hknpStreamContactJacobian;
-
-class hknpModifier
-{
-public:
-    virtual void postContactJacobianReused(hknpSimulationThreadContext const& tl,
-                                           hknpSolverInfo const& solverInfo,
-                                           hknpCdBodyBase const& cdBodyA,
-                                           hknpCdBodyBase const& cdBodyB,
-                                           hknpManifoldCollisionCache* cache,
-                                           hknpStreamContactJacobian* jac);
-};
-
-// src: PC_PDB_2019 0x140635b10
-void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
-                                             hknpSolverInfo const& solverInfo,
-                                             hknpCdBodyBase const& cdBodyA,
-                                             hknpCdBodyBase const& cdBodyB,
-                                             hknpManifoldCollisionCache* cache,
-                                             hknpStreamContactJacobian* jac)
-{
-}
-}   // namespace f4m_140635b10
-
-// @f4 0x140635b10
-// hknpModifier::postContactImpulseClipped   hknpmodifier.h:210
-namespace f4m_140635b20 {
-class hknpSimulationThreadContext;
-
-class hknpModifier
-{
-public:
-    struct ContactSolverCallbackInput;
-    virtual void postContactImpulseClipped(hknpSimulationThreadContext const& tl,
-                                           ContactSolverCallbackInput const& input,
-                                           float const& sumContactImpulseUnclipped,
-                                           float const& sumContactImpulseClipped);
-};
-
-// src: PC_PDB_2019 0x140635b20
-void hknpModifier::postContactImpulseClipped(hknpSimulationThreadContext const& tl,
-                                             ContactSolverCallbackInput const& input,
-                                             float const& sumContactImpulseUnclipped,
-                                             float const& sumContactImpulseClipped)
-{
-}
-}   // namespace f4m_140635b20
-
-// @f4 0x140635b40
-// hknpModifier::postContactSolve   hknpmodifier.h:202
-namespace f4m_140635b50 {
-class HavokError {
-public:
-    virtual void programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine);
-};
-
-// src: PC_PDB_2019 0x140635b50
-void HavokError::programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine) {}
-}   // namespace f4m_140635b50
 
 // @f4 0x140635d30
 // HavokError::setEnabled   havokerror.h:81

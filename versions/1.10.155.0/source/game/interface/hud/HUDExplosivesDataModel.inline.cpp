@@ -8,7 +8,9 @@ class __declspec(dllexport) HUDExplosiveIndicatorDataArray;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bsthashmap.h"
@@ -29,8 +31,17 @@ class __declspec(dllexport) HUDExplosiveIndicatorDataArray;
 #include "game/ai/combat/projectile.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned int BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Add<ExplosiveIndicatorType, float, float>(ExplosiveIndicatorType, float, float);
 template bool CompareArrays<HUDExplosiveIndicatorData, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &);
@@ -109,6 +120,7 @@ template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *cons
 template BSTEventSink<ExplosiveIndicatorResultEvent> *const & BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HUDExplosiveIndicatorData & BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HUDExplosiveIndicatorData const & BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<Projectile>, Projectile *>;
 template HUDExplosiveIndicatorData const & BSTArrayConstIterator<HUDExplosiveIndicatorData>::operator*() const;
 template BSTEventSink<ExplosiveIndicatorResultEvent> *& BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::operator*() const;
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> & BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator*() const;
@@ -178,6 +190,7 @@ template void BSTOptional<HUDExplosiveIndicatorDataArray>::SetValue(HUDExplosive
 template bool BSTOptional<HUDExplosiveIndicatorDataArray>::SetValueIfDifferent(HUDExplosiveIndicatorDataArray const &);
 template bool BSTValueEventSource<ExplosiveIndicatorResultEvent>::SetValueIfDifferent(HUDExplosiveIndicatorDataArray const &);
 template void BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<HUDExplosiveIndicatorData, 12>::Swap(HUDExplosiveIndicatorData *, HUDExplosiveIndicatorData *);
 template void BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *);
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<HUDExplosiveIndicatorData> BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::begin() const;

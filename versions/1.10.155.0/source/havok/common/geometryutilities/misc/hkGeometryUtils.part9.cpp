@@ -1095,24 +1095,6 @@ bool sameTriangleConsideringWinding(const Object_1418355a0* lhs, const Object_14
 }
 }   // namespace f4m_1418355a0
 
-// @f4 0x1418355e0
-// hashTriangle   hkgeometryutils.cpp:469
-namespace f4m_1418355f0 {
-namespace hkGeometry {
-struct Triangle {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-};
-}
-
-// src: PC_PDB_2019 0x1418355f0
-unsigned __int64 hashTriangle(const hkGeometry::Triangle& t1)
-{
-    return (((unsigned __int64)(t1.a & 0x1fffff) << 21) | (t1.b & 0x1fffff)) << 21 | (t1.c & 0x1fffff);
-}
-}   // namespace f4m_1418355f0
-
 // @f4 0x141835610
 // _determinant3x3   hkgeometryutils.cpp:1427
 namespace f4m_141835620 {

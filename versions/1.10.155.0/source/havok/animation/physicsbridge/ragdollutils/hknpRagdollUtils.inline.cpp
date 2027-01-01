@@ -9,11 +9,13 @@ class __declspec(dllexport) hkaSkeleton;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/queue/hkqueue.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/collide/filter/group/hknpgroupcollisionfilter.h"
 #include "havok/source/animation/animation/rig/hkabone.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -49,6 +51,7 @@ template short & hkArray<short, hkContainerHeapAllocator>::expandOne();
 template hkQsTransformf & hkArray<hkQsTransformf, hkContainerHeapAllocator>::expandOne();
 template hkaBone & hkArray<hkaBone, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hknpRagdollUtils::ConstraintTreeNode *>::getCapacity() const;
+template int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::getNewSystemGroup();
 template int hkArrayBase<hknpRagdollUtils::ConstraintTreeNode *>::getSize() const;
 template void hkQueue<hknpRagdollUtils::ConstraintTreeNode const *>::increaseCapacity();
 template int hkArrayBase<hknpRagdollUtils::ConstraintTreeNode *>::indexOf(hknpRagdollUtils::ConstraintTreeNode *const &, int, int) const;

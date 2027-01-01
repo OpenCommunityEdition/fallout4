@@ -4,34 +4,6 @@
 #include <stdint.h>
 #include <float.h>
 
-// @f4 0x140390bf0
-// BGSWorldLocation::BGSWorldLocation   bgsworldlocation.cpp:30
-namespace f4m_140390c00 {
-uint64_t BSPathingLocation_GetCell(uint64_t);
-uint64_t PathingCell_GetParentSpace(uint64_t);
-
-uint64_t BGSWorldLocation_ctor(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value5;
-    const uint64_t callResult1 = BSPathingLocation_GetCell(arg2);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
-    if (!(value8 == 0)) {
-        const uint64_t callResult2 = BSPathingLocation_GetCell(arg2);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
-        const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult3;
-        return arg1;
-    }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-    return arg1;
-}
-}   // namespace f4m_140390c00
-
 // @f4 0x140390c60
 // BGSWorldLocation::GetCell   bgsworldlocation.cpp:40
 namespace f4m_140390c70 {
@@ -133,44 +105,6 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder_140390d00* self, Node_140
     return false;
 }
 }   // namespace f4m_140390d00
-
-// @f4 0x140390d30
-// BGSWorldLocation::IsLocationLoaded   bgsworldlocation.cpp:91
-namespace f4m_140390d40 {
-uint64_t BGSWorldLocation_GetCell();
-uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint32_t);
-
-extern uint64_t tes_f;
-
-uint64_t BGSWorldLocation_IsLocationLoaded()
-{
-    const uint64_t callResult1 = BGSWorldLocation_GetCell();
-    if (!(callResult1 != 0)) {
-        return callResult1;
-    }
-    const uint64_t value2 = tes_f;
-    return TES_IsCellLoaded(value2, callResult1, 0);
-}
-}   // namespace f4m_140390d40
-
-// @f4 0x140390d60
-// BGSWorldLocation::IsLocationAttached   bgsworldlocation.cpp:102
-namespace f4m_140390d70 {
-uint64_t BGSWorldLocation_GetCell();
-uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint8_t);
-
-extern uint64_t tes_f;
-
-uint64_t BGSWorldLocation_IsLocationAttached()
-{
-    const uint64_t callResult1 = BGSWorldLocation_GetCell();
-    if (!(callResult1 != 0)) {
-        return callResult1;
-    }
-    const uint64_t value2 = tes_f;
-    return TES_IsCellLoaded(value2, callResult1, 1);
-}
-}   // namespace f4m_140390d70
 
 // @f4 0x140390d90
 // BGSWorldLocation::GetDistanceSquared   bgsworldlocation.cpp:116

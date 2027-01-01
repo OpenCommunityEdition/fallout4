@@ -5,88 +5,6 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
-// @f4 0x14288ae10
-// BSCubeMapCamera::~BSCubeMapCamera   bscubemapcamera.cpp:53
-namespace f4m_14288ae20 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// src: RTTI (??_7BSCubeMapCamera@@6B@ at DAT_143099bd8, the vtable this teardown installs).
-extern const void* DAT_143099bd8;
-
-// The member at +0x1a0, torn down by BSTArray_dtor.
-struct CubeMapCameraMember
-{
-	void* m_data;  // 00
-
-	void BSTArray_dtor();
-};
-
-// A BSCubeMapCamera: the camera base part (torn down by NiCamera_dtor) up to +0x1a0, then a member and three
-// reference-counted pointers of its own.
-struct BSCubeMapCamera
-{
-	const void* m_vtable;  // 000
-	uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;  // 008-047
-	uint64_t unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080;  // 048-087
-	uint64_t unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0;  // 088-0C7
-	uint64_t unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100;  // 0C8-107
-	uint64_t unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140;  // 108-147
-	uint64_t unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180;  // 148-187
-	uint64_t unk188, unk190, unk198;                                          // 188-19F
-	CubeMapCameraMember    m_member;      // 1A0
-	uint64_t               unk1A8, unk1B0;  // 1A8-1B7
-	NiPointer<NiRefObject> m_object1B8;   // 1B8
-	NiPointer<NiRefObject> m_object1C0;   // 1C0
-	NiPointer<NiRefObject> m_object1C8;   // 1C8
-
-	void BSCubeMapCamera_dtor();
-	void NiCamera_dtor();
-};
-
-// The destructor written out: installs the class's vtable, releases the pointers at +0x1c8, +0x1c0 and +0x1b8, tears
-// down the member at +0x1a0, then the base part's teardown.
-void BSCubeMapCamera::BSCubeMapCamera_dtor()
-{
-	m_vtable = &DAT_143099bd8;
-	m_object1C8.Release();
-	m_object1C0.Release();
-	m_object1B8.Release();
-	m_member.BSTArray_dtor();
-	NiCamera_dtor();
-}
-}   // namespace f4m_14288ae20
-
 // @f4 0x14288aec0
 // BSCubeMapCamera::SetupTransformation   bscubemapcamera.cpp:178
 namespace f4m_14288aed0 {
@@ -409,30 +327,6 @@ void BSTArray_dtor_2(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
 }
 }   // namespace f4m_14288b880
-
-// @f4 0x14288b8a0
-// BSCubeMapCamera::`scalar deleting destructor'
-namespace f4m_14288b8b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSCubeMapCamera_dtor(void*, int);
-
-void* BSCubeMapCamera_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSCubeMapCamera_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14288b8b0
 
 // @f4 0x14288b900
 // BSTArray<BSCullingGroup,BSScrapArrayAllocator>::Clear   bstarray.inl:1188

@@ -21,14 +21,26 @@
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptloseventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptloseventhandler.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::Internal::LOSDetectionEventData *);
 template BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::Internal::LOSDirectEventData *);
+template BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> &);
 template void BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[19]>(char const (&)[19], BSScript::ErrorLogger::Severity) const;
 template BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
@@ -71,6 +83,7 @@ template GameScript::Internal::LOSEventData * BSTSmartPointerIntrusiveRefCount<G
 template unsigned int BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
+template BSScript::Variable BSScript::TypeTraits<TESObjectREFR *>::CreateVarFromValue(TESObjectREFR *, BSScript::IVirtualMachine &);
 template void BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>>);
 template GameScript::Internal::LOSEventData * BSTSmartPointer<GameScript::Internal::LOSEventData, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;

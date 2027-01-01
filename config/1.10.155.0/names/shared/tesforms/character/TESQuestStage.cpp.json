@@ -126,7 +126,6 @@
 "?TESQuestStageItem_ctor@TESQuestStageItem@f4m_1405f91b0@@QEAAPEAXXZ": "??0TESQuestStageItem@@QEAA@XZ",
 "?TESQuestStageItem_scalar_deleting_destructor@f4m_1405fa610@@YAPEAXPEAXI@Z": "??_GTESQuestStageItem@@QEAAPEAXI@Z",
 "?TESQuestStage_AddStageItem@f4m_1405f8e90@@YAXPEAUPointerArray@1@PEAX@Z": "?AddStageItem@TESQuestStage@@QEAAXPEAVTESQuestStageItem@@@Z",
-"?TESQuestStage_GetStageItemAt@List@f4m_1405f8ef0@@QEBAPEAXI@Z": "?GetStageItemAt@TESQuestStage@@QEBAPEAVTESQuestStageItem@@I@Z",
 "?TESQuestStage_Load@IndexedForm@f4m_1405f8f80@@QEAAXPEAUPluginFile@2@@Z": "?Load@TESQuestStage@@QEAAXPEAVTESFile@@@Z",
 "?TESQuestStage_RemoveStageItem@Object@f4m_1405f9050@@QEAAXPEAUNode@2@@Z": "?RemoveStageItem@TESQuestStage@@QEAAXPEAVTESQuestStageItem@@@Z",
 "?TESQuestStage_ctor@f4m_1405f8e10@@YAPEAUObject@1@PEAU21@@Z": "??0TESQuestStage@@QEAA@XZ",

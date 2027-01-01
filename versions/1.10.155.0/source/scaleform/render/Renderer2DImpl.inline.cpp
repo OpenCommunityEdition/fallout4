@@ -5,11 +5,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) HALNotify; 
 namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFillManager; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ToleranceParams; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeyManager; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TessBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) HAL; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }

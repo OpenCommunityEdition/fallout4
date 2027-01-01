@@ -34,32 +34,6 @@ extern "C" void* hknpMaterial_ctor_2(void* self, void* src)
 }
 }   // namespace f4m_1414b0970
 
-// @f4 0x1414b0e00
-// hknpRefMaterial::hknpRefMaterial   hknpmaterial.cpp:140
-namespace f4m_1414b0e10 {
-extern void* DAT_142dba168[];
-void hknpMaterial_ctor(void* apThis);
-
-void** hknpRefMaterial_ctor(void** apThis)
-{
-	*apThis = DAT_142dba168;
-	hknpMaterial_ctor(apThis + 2);
-	return apThis;
-}
-}   // namespace f4m_1414b0e10
-
-// @f4 0x1414b0e30
-// hknpMaterialDescriptor::hknpMaterialDescriptor   hknpmaterial.cpp:148
-namespace f4m_1414b0e40 {
-void hkStringPtr_ctor(void* apThis);
-
-void* hknpMaterialDescriptor_ctor(void* apThis)
-{
-	hkStringPtr_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_1414b0e40
-
 // @f4 0x1414b0f20
 // hkMath::max2<hkUFloat8,hkUFloat8>   hkssemathfuncs.inl:823
 namespace f4m_1414b0f30 {

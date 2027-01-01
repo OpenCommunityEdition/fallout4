@@ -5,6 +5,10 @@
 
 namespace Scaleform { namespace Render {
 
+void DICommand_Draw::ExecuteDiscard() {
+    pImage->GetContext()->AddTreeRootToKillList(pRoot);
+}
+
 void DICommand_Compare::ExecuteHWCopyAction(DICommandContext &arDICommandContext, Texture **apTexture,
                                             const Matrix2x4<float> *apMatrix2x4) const {
     *apTexture = pSource->GetRenderTarget()->GetTexture();

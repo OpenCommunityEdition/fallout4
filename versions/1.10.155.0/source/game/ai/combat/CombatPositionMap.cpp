@@ -6,8 +6,12 @@
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpositionmap.h"
+#include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fCombatPositionRadiusBuffer;
 
@@ -18,6 +22,11 @@ namespace {
 AutoRegisterCombatObject<CombatPositionTracker> registerCombatPositionTracker;
 
 }  // namespace
+
+void CombatPosition::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&Location, sizeof(Location), 0);
+    apSaveGameBuffer->SaveData(&fRadius, sizeof(fRadius), 0);
+}
 
 void CombatPosition::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(this, 12, 4);
@@ -49,4 +58,9 @@ bool CombatPositionMap::CheckReservedActorValid(Actor *apActor, Actor *apReserve
 
 void CombatPositionTracker::ProcessEvent(const CombatMovementEvent &arEvent) {
     CombatPositionMap::QInstance().ReservePosition(arEvent.QActor(), arEvent.QLocation(), CombatPositionMap::PRIMARY);
+}
+
+void CombatPositionTracker::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(hActor, 0);
 }

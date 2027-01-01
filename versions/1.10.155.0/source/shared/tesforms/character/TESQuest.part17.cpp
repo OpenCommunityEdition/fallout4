@@ -4136,26 +4136,6 @@ void Holder::TESQuest_ClearCachedTextDataOnAliases() throw()
 }
 }   // namespace f4m_1405d9880
 
-// @f4 0x1405d98d0
-// TESQuest::GetAlias   tesquest.cpp:743
-namespace f4m_1405d98e0 {
-extern "C" void* TESQuest_pPlayerDefaultAlias;
-extern "C" uint32_t TESQuest_GetAliasIndex(void* self, int id);
-
-extern "C" void* TESQuest_GetAlias(void* self, int id)
-{
-    if (id == -2) {
-        return TESQuest_pPlayerDefaultAlias;
-    }
-    uint32_t idx = TESQuest_GetAliasIndex(self, id);
-    if (idx != 0xFFFFFFFF) {
-        void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x70);
-        return table[idx];
-    }
-    return nullptr;
-}
-}   // namespace f4m_1405d98e0
-
 // @f4 0x1405d9920
 // TESQuest::GetAlias   tesquest.cpp:777
 namespace f4m_1405d9930 {
@@ -5505,32 +5485,6 @@ ReferenceHandle HandleTable::TESQuest_GetAliasCollectionRef(uint32_t key, uint32
 }
 }   // namespace f4m_1405dce70
 
-// @f4 0x1405dcef0
-// TESQuest::SwapAliasedRefs   tesquest.cpp:7116
-namespace f4m_1405dcf00 {
-// A 32-bit handle with its own copy constructor, so it travels through memory when passed by value.
-struct ObjectHandle {
-    ObjectHandle(const ObjectHandle& other) : value(other.value) {}
-
-    uint32_t value;
-};
-
-struct Registry {
-    void TESQuest_SwapAliasedRefs(void* key, const ObjectHandle& first, const ObjectHandle& second);
-    int32_t TESQuest_GetAliasIndex_2(void* key);
-    void TESQuest_SwapAliasedRefsAt(int32_t index, ObjectHandle first, ObjectHandle second);
-};
-
-// Looks the key up and, when it is there, passes copies of the two handles on for the entry at its index.
-void Registry::TESQuest_SwapAliasedRefs(void* key, const ObjectHandle& first, const ObjectHandle& second)
-{
-    int32_t index = TESQuest_GetAliasIndex_2(key);
-    if (index != -1) {
-        TESQuest_SwapAliasedRefsAt(index, first, second);
-    }
-}
-}   // namespace f4m_1405dcf00
-
 // @f4 0x1405dcfc0
 // TESQuest::IsAliasedRef   tesquest.cpp:4266
 namespace f4m_1405dcfd0 {
@@ -5775,90 +5729,6 @@ TESObjectREFR* TESQuest::GetAliasTestCharacter()
     return result;
 }
 }   // namespace f4m_1405dd1d0
-
-// @f4 0x1405dd3a0
-// TESQuest::GetAliasTestCharacterHandle   tesquest.cpp:2226
-namespace f4m_1405dd3b0 {
-extern "C" uint32_t TESQuest_hAliasTestCharacter;
-extern "C" uint32_t BSUntypedPointerHandle_hNull;
-extern "C" void TESQuest_GetAliasTestCharacter();
-
-extern "C" uint32_t* TESQuest_GetAliasTestCharacterHandle(uint32_t* self)
-{
-    uint32_t value = TESQuest_hAliasTestCharacter;
-    if (value == BSUntypedPointerHandle_hNull) {
-        TESQuest_GetAliasTestCharacter();
-        value = TESQuest_hAliasTestCharacter;
-    }
-    *self = value;
-    return self;
-}
-}   // namespace f4m_1405dd3b0
-
-// @f4 0x1405dd3e0
-// TESQuest::DestroyAliasTestCharacter   tesquest.cpp:2239
-namespace f4m_1405dd3f0 {
-struct ObjectHandle
-{
-    uint32_t value;
-};
-
-struct ReferenceCountedHandle
-{
-    virtual void Destroy();
-    virtual void DeleteThis();
-
-    long references;
-};
-
-struct ObjectReference
-{
-    void* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t fileIndex;
-    uint8_t formType;
-    ReferenceCountedHandle handle;
-};
-
-struct ReferenceTracker;
-
-extern ReferenceTracker* TESQuest_pAliasTestCharacter;
-extern ObjectHandle TESQuest_hAliasTestCharacter;
-extern ObjectHandle BSUntypedPointerHandle_hNull;
-extern ObjectReference* TESQuest_pLocationsTestCharacter;
-
-void BSPointerHandleManagerInterface_Destroy(ObjectHandle* handle);
-ObjectHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ObjectHandle* result);
-void BSPointerHandleManagerInterface_Destroy_2(ObjectHandle* handle);
-
-void TESQuest_DestroyAliasTestCharacter()
-{
-    if (TESQuest_pAliasTestCharacter)
-    {
-        TESQuest_pAliasTestCharacter = 0;
-        BSPointerHandleManagerInterface_Destroy(&TESQuest_hAliasTestCharacter);
-        TESQuest_hAliasTestCharacter = BSUntypedPointerHandle_hNull;
-    }
-
-    if (TESQuest_pLocationsTestCharacter)
-    {
-        {
-            ObjectHandle handle;
-            BSPointerHandleManagerInterface_Destroy_2(TESObjectREFR_GetHandle(TESQuest_pLocationsTestCharacter, &handle));
-        }
-        ObjectReference* reference = TESQuest_pLocationsTestCharacter;
-        if (reference)
-        {
-            ReferenceCountedHandle* counted = &reference->handle;
-            TESQuest_pLocationsTestCharacter = 0;
-            if (!(_InterlockedDecrement(&counted->references) & 0x3ff))
-                return counted->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_1405dd3f0
 
 // @f4 0x1405dd480
 // TESQuest::ClearConditionalAliasStateData   tesquest.cpp:2746
@@ -19312,17 +19182,6 @@ uint32_t CheckRefAgainstConditionsFunc_op_call(F02A0Visitor* visitor, F02A0Ref* 
 }
 }   // namespace f4m_1405f02a0
 
-// @f4 0x1405f0430
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::operator()   tesquest.cpp:2447
-namespace f4m_1405f0440 {
-void CheckRefAgainstConditionsFunc_op_call(void*, void*, void*);
-
-void CheckRefAgainstConditionsFunc_op_call_2(void* apArg1, void* apArg2, void* apArg3)
-{
-    CheckRefAgainstConditionsFunc_op_call(apArg1, apArg3, apArg3);
-}
-}   // namespace f4m_1405f0440
-
 // @f4 0x1405f0440
 // `anonymous namespace'::CheckUnloadedRefsFunctor::operator()   tesquest.cpp:2786
 namespace f4m_1405f0450 {
@@ -20230,28 +20089,6 @@ void* TESQuest::TESQuest_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_1405f1340
 
-// @f4 0x1405f1a10
-// TESQuest::AddAliasedRefAt   tesquest.cpp:623
-namespace f4m_1405f1a20 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xb8];
-	unsigned __int64 ub8;
-	char padc0[0x1f0];
-	unsigned int u2b0;
-};
-
-void BSTArray_Add(unsigned __int64, unsigned __int64);
-
-void TESQuest_AddAliasedRefAt(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	BSTArray_Add(apThis->ub8 + (((unsigned __int64)((unsigned int)auiArg1) * 3) * 8), auiArg2);
-	++apThis->u2b0;
-}
-}   // namespace f4m_1405f1a20
-
 // @f4 0x1405f2120
 // TESQuest::AddUniqueAliasedRefAt   tesquest.cpp:638
 namespace f4m_1405f2130 {
@@ -20988,31 +20825,6 @@ void ReferenceResolver::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(Reference
 }
 }   // namespace f4m_1405f5d90
 
-// @f4 0x1405f67e0
-// TESQuest::RemoveAliasedRefAt   tesquest.cpp:580
-namespace f4m_1405f67f0 {
-struct Entry_1405f67f0 {
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-};
-
-struct Owner_1405f67f0 {
-    uint8_t unk00[0xb8];         
-    Entry_1405f67f0* entries;    
-    uint8_t unkC0[0x2b0 - 0xc0]; 
-    int32_t pendingCount;        
-};
-
-void BSTArray_Remove_2(Entry_1405f67f0* entry, uint32_t value, int flag);
-
-void TESQuest_RemoveAliasedRefAt(Owner_1405f67f0* owner, uint32_t index, uint32_t value)
-{
-    BSTArray_Remove_2(&owner->entries[index], value, 1);
-    owner->pendingCount--;
-}
-}   // namespace f4m_1405f67f0
-
 // @f4 0x1405f6820
 // TESQuest::RemoveAliasedRefAtFast   tesquest.cpp:594
 namespace f4m_1405f6830 {
@@ -21207,32 +21019,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl(Tree_1405f7910* tree, const uint64_t& 
 }
 }   // namespace f4m_1405f7910
 
-// @f4 0x1405f7d10
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::SetOutputArray   tesquest.cpp:2517
-namespace f4m_1405f7d20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void CheckRefAgainstConditionsFunc_SetOutputArray(UnkObject* self, void* value) {
-    self->unk70 = value;
-}
-}   // namespace f4m_1405f7d20
-
 // @f4 0x1405f8190
 // TESQuest::SwapAliasedRefsAt   tesquest.cpp:730
 namespace f4m_1405f81a0 {
@@ -21298,17 +21084,6 @@ void InitIdentityMatrix_1429d7070()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429d7070
-
-// @f4 0x1429d70f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_1429d7100 {
-extern uint8_t destroy_MaxKeyValue_5;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_5(void) {
-    return atexit_f(&destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_1429d7100
 
 // @f4 0x1429d7100
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
@@ -21533,16 +21308,6 @@ void init_sQuestFactory()
 	atexit_f(destroy_sQuestFactory);
 }
 }   // namespace f4m_1429d74b0
-
-// @f4 0x142b6eed0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142b6eee0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_11()
-{
-}
-}   // namespace f4m_142b6eee0
 
 // @f4 0x142b6eee0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

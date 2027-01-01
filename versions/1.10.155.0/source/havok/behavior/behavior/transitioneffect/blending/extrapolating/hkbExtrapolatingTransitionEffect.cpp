@@ -4,6 +4,7 @@
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -30,4 +31,8 @@ float hkbExtrapolatingTransitionEffect::getTransitionDuration() const {
 
 bool hkbExtrapolatingTransitionEffect::isDone() {
     return 0.0f < m_timeInTransition && (m_fromGenerator == m_toGenerator || (0.0f >= m_timeRemaining && !m_isFromGeneratorActive));
+}
+
+hkbNode *hkbExtrapolatingTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbExtrapolatingTransitionEffect(*this);
 }

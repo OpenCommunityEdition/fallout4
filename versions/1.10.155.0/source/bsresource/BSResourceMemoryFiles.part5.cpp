@@ -166,44 +166,6 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *a1, ui
 }
 }   // namespace f4m_141b8d3f0
 
-// @f4 0x141b8d470
-// BSResource::MemoryFileLocation::DoCreateAsyncStream   bsresourcememoryfiles.cpp:303
-namespace f4m_141b8d480 {
-template <class T> class BSTSmartPointerIntrusiveRefCount;
-template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer;
-
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileLocation;
-class AsyncStream;
-class Location;
-class LocationTraverser;
-
-// DoCreateAsyncStream is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileLocation_DoCreateAsyncStream(MemoryFileLocation*, const char*, BSTSmartPointer<AsyncStream>&, Location*&, bool, LocationTraverser*)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8d480
-
-// @f4 0x141b8d480
-// BSResource::MemoryFileLocation::DoTraversePrefix   bsresourcememoryfiles.cpp:306
-namespace f4m_141b8d490 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileLocation;
-class LocationTraverser;
-
-// DoTraversePrefix is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileLocation_DoTraversePrefix(MemoryFileLocation*, const char*, LocationTraverser&)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8d490
-
 // @f4 0x141b8d4d0
 // BSResource::MkBuffer   bsresourcememoryfiles.cpp:45
 namespace f4m_141b8d4e0 {

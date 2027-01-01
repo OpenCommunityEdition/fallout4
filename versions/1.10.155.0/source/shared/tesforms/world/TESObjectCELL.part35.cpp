@@ -20048,23 +20048,6 @@ int lambda_51433d86e0ddbec6246f4d88a4553331::operator()(NiAVObject* const& arNod
 }
 }   // namespace f4m_1403cca00
 
-// @f4 0x1403ccaa0
-// <lambda_59306e80583516c659189474861a9262>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403ccab0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_59306e80_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403ccab0
-
 // @f4 0x1403ccc20
 // <lambda_42d163eac6f184953197950174818476>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403ccc30 {
@@ -20081,34 +20064,6 @@ bool lambda_42d163ea_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1403ccc30
-
-// @f4 0x1403cccf0
-// <lambda_879e4fc764a717f741c018fa00ddcd44>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403ccd00 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_879e4fc7_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1403ccd00
-
-// @f4 0x1403ccd10
-// <lambda_879e4fc764a717f741c018fa00ddcd44>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403ccd20 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_879e4fc7(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1403ccd20
 
 // @f4 0x1403ccf20
 // <lambda_c78ea2bf053a33010f5c66493be55bf1>::operator()   bsqueuedresourcecollection.h:251
@@ -21642,36 +21597,6 @@ void Owner_1403cee80::TESObjectCELL_ForEachAttachedTransitionCell()
 }
 }   // namespace f4m_1403cee80
 
-// @f4 0x1403cf4d0
-// NiNode::ForEachChild<CELLJobs::TransUpdateFunctor>   ninode.inl:64
-namespace f4m_1403cf4e0 {
-uint32_t CELLJobs_TransUpdateFunctor_op_call(void* context, void* entry);
-
-struct EntryContainer_1403cf4e0
-{
-    uint8_t unk000[0x128];
-    void** entries;
-    uint8_t unk130[0x2];
-    uint16_t entryCount;
-};
-
-uint32_t NiNode_ForEachChild_3(EntryContainer_1403cf4e0* container, void* context)
-{
-    uint32_t index = 0;
-    uint32_t result = 1;
-    do
-    {
-        if (index >= container->entryCount)
-            break;
-        void* entry = container->entries[index];
-        if (entry != 0)
-            result = CELLJobs_TransUpdateFunctor_op_call(context, entry);
-        ++index;
-    } while (result == 1);
-    return result;
-}
-}   // namespace f4m_1403cf4e0
-
 // @f4 0x1403cf740
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<BSMultiBoundNode>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPo   bstscattertable.h:1505
 namespace f4m_1403cf750 {
@@ -22681,171 +22606,6 @@ BSContainer::ForEachResult_140cf5760 TES_140cf5760::TES_ForEachLoadedCell(const 
     return result;
 }
 }   // namespace f4m_1403cfe40
-
-// @f4 0x1403cff50
-// TESObjectCELL::ForEachReference<`anonymous namespace'::BuildTeleportDoorsA>   tesobjectcell.h:798
-namespace f4m_1403cff60 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-int BuildTeleportDoorsA_op_call(void* context, void* entry);
-
-struct EntryOwner {
-    uint8_t field_00[0x70];
-    BSTArrayHeapAllocator entries;
-    BSTArrayBase entryCount;
-    uint8_t field_84[0x3c];
-    BSSpinLock lock;
-};
-
-int TESObjectCELL_ForEachReference(EntryOwner* owner, void* context)
-{
-    BSSpinLock* lock = &owner->lock;
-    BSSpinLock_Lock(lock, NULL);
-
-    int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
-        result = BuildTeleportDoorsA_op_call(context, &entries[i]);
-    }
-
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        if (lockCount - 1 == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-        } else {
-            _InterlockedDecrement((long*)&lock->lockCount);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1403cff60
-
-// @f4 0x1403cfff0
-// TESObjectCELL::ForEachReference<`anonymous namespace'::PickRandomTeleportDoorInSpaceFunctor>   tesobjectcell.h:798
-namespace f4m_1403d0000 {
-struct Reference;
-struct ReferenceVisitor;
-struct ReferenceHandle
-{
-    Reference* reference;
-};
-
-enum VisitResult
-{
-    Stop = 0,
-    Continue = 1
-};
-
-struct SpinLock
-{
-    uint32_t owner;
-    volatile long depth;
-
-    void Release()
-    {
-        const long previousDepth = depth;
-        const long remaining = previousDepth - 1;
-        if (remaining == 0)
-        {
-            owner = remaining;
-            _mm_mfence();
-            _InterlockedCompareExchange(&depth, remaining, previousDepth);
-        }
-        else
-        {
-            _InterlockedDecrement(&depth);
-        }
-    }
-};
-
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
-VisitResult PickRandomTeleportDoorInSpaceFunctor_op_call(ReferenceVisitor* visitor, const ReferenceHandle& handle);
-
-struct ReferenceArray
-{
-    ReferenceHandle* volatile entries;
-    uint32_t capacity;
-    uint32_t growth;
-    int32_t count;
-
-    const ReferenceHandle& At(uint32_t index) const { return entries[index]; }
-};
-
-struct ReferenceCollection
-{
-    uint8_t collectionHeader[0x70];
-    ReferenceArray references;
-    uint8_t collectionMetadata[0x38];
-    SpinLock lock;
-};
-
-struct ReferenceLockScope
-{
-    SpinLock* lock;
-    void Enter(SpinLock* target)
-    {
-        lock = target;
-        BSSpinLock_Lock(lock, 0);
-    }
-
-    void Leave()
-    {
-        if (lock)
-            lock->Release();
-    }
-};
-
-VisitResult TESObjectCELL_ForEachReference_2(ReferenceCollection* collection, ReferenceVisitor* visitor)
-{
-    ReferenceLockScope scope;
-    scope.Enter(&collection->lock);
-    VisitResult result = Continue;
-    for (int32_t index = collection->references.count - 1; index >= 0 && result == Continue; --index)
-        result = PickRandomTeleportDoorInSpaceFunctor_op_call(visitor, collection->references.At(index));
-    scope.Leave();
-    return result;
-}
-}   // namespace f4m_1403d0000
-
-// @f4 0x1403d0090
-// TESObjectCELL::ForEachReference<`anonymous namespace'::TestRefs>   tesobjectcell.h:798
-namespace f4m_1403d00a0 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-int TestRefs_op_call(void* context, void* entry);
-
-struct EntryOwner {
-    uint8_t field_00[0x70];
-    BSTArrayHeapAllocator entries;
-    BSTArrayBase entryCount;
-    uint8_t field_84[0x3c];
-    BSSpinLock lock;
-};
-
-int TESObjectCELL_ForEachReference_3(EntryOwner* owner, void* context)
-{
-    BSSpinLock* lock = &owner->lock;
-    BSSpinLock_Lock(lock, NULL);
-
-    int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
-        result = TestRefs_op_call(context, &entries[i]);
-    }
-
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        if (lockCount - 1 == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-        } else {
-            _InterlockedDecrement((long*)&lock->lockCount);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1403d00a0
 
 // @f4 0x1403d0690
 // NiObjectNET::GetOrCreateExtraData<<lambda_d3d174a356bcda56c563f7e787dfc086> >   niobjectnet.h:107
@@ -24136,142 +23896,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped(CollisionDetector* detector, 
 }
 }   // namespace f4m_1403d2400
 
-// @f4 0x1403d25b0
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::subscribe<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>   hksignalslots.hxx:97
-namespace f4m_1403d25c0 {
-// hkSignal2_subscribe: subscribes a member function of an FOCollisionListener to a Havok two-argument signal: a new member
-// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
-// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
-// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
-// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
-template <typename T>
-class hkThreadLocalData
-{
-public:
-    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
-
-    unsigned long m_slotID;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
-class hkMemoryRouter
-{
-public:
-    static inline hkMemoryRouter& getInstance();
-    inline hkMemoryAllocator& heap() { return *m_heap; }
-
-    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
-    hkMemoryAllocator* m_heap;
-};
-
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
-
-inline hkMemoryRouter& hkMemoryRouter::getInstance()
-{
-    return *hkMemoryRouter_s_memoryRouter.getData();
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
-template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
-class hkPtrAndInt
-{
-public:
-    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
-    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
-    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
-    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
-
-    uintptr_t m_ptrAndInt;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
-struct hkSlot
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
-
-    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
-    {
-        // Replaces the head of the list with this slot, keeping the list's flag bits.
-        slots.setPtr(this);
-    }
-    __forceinline virtual ~hkSlot() {}
-    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
-
-    mutable SlotList m_next;
-    void* m_object;
-};
-
-struct hkSignal
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
-
-    mutable SlotList m_slots;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
-template <typename P0, typename P1>
-struct hkSignal2 : hkSignal
-{
-    struct Slot : hkSlot
-    {
-        template <typename TYPE>
-        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
-        virtual ~Slot() {}
-        virtual void call(P0 p0, P1 p1) = 0;
-    };
-
-    template <typename TYPE, typename METHOD>
-    struct MemberSlot : Slot
-    {
-        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
-
-        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
-
-        virtual void call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
-
-        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
-        {
-            const bool sizeMatch = methodLength == sizeof(METHOD);
-            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
-            return sizeMatch && addrMatch;
-        }
-
-        METHOD m_method;
-    };
-
-    // Connects a member method to this signal (the SDK's subscribe).
-    template <typename TYPE, typename METHOD>
-    Slot* hkSignal2_subscribe(TYPE* object, METHOD method, const char* name)
-    {
-        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
-    }
-};
-
-struct hknpEventHandlerInput;
-struct hknpEvent;
-
-// src: RTTI (class name)
-class __multiple_inheritance FOCollisionListener;
-
-typedef hkSignal2<const hknpEventHandlerInput&, const hknpEvent&> hknpEventSignal;
-typedef void (FOCollisionListener::*CollisionHandler)(const hknpEventHandlerInput&, const hknpEvent&);
-
-template hknpEventSignal::Slot* hknpEventSignal::hkSignal2_subscribe<FOCollisionListener, CollisionHandler>(FOCollisionListener* object, CollisionHandler method, const char* name);
-}   // namespace f4m_1403d25c0
-
 // @f4 0x1403d26a0
 // BSScrapArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData>::BSScrapArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData>   bsscraparray.inl:23
 namespace f4m_1403d26b0 {
@@ -24445,38 +24069,6 @@ PagePool* BSTHashMapBase_ctor_2(PagePool* pool)
     return pool;
 }
 }   // namespace f4m_1403d2c90
-
-// @f4 0x1403d2e20
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>   bstobjectarena.h:145
-namespace f4m_1403d2e30 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_2(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1403d2e30
 
 // @f4 0x1403d3960
 // `anonymous namespace'::CollectedObjectData::CollectedObjectData   tesobjectcell.cpp:299
@@ -24679,143 +24271,6 @@ namespace {
 }
 }   // namespace f4m_1403d42f0
 
-// @f4 0x1403d45e0
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::~BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>   bstobjectarena.h:149
-namespace f4m_1403d45f0 {
-// BSTObjectArena_dtor  // src: PC_PDB_2019 0x1403d45f0
-// BSTObjectArena<CollectedObjectData, BSTObjectArenaScrapAlloc, 64>::~BSTObjectArena
-
-extern "C" void BSTObjectArena_dtor_2(void* arena);
-extern "C" void BSTObjectArena_dtor_3(void* arena);
-extern "C" void BSTObjectArena_dtor_4(void* arena);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* block);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* arena);
-
-struct ArenaPage
-{
-    char cBuffer[0x3000];
-    ArenaPage* pNext;
-};
-
-struct CollectedObjectArena
-{
-    void* pScrapAlloc;            // 0x00 BSTObjectArenaScrapAlloc
-    ArenaPage* pHead;             // 0x08
-    ArenaPage** ppTail;           // 0x10
-    ArenaPage* pCurr;             // 0x18
-    ArenaPage* pAvail;            // 0x20
-    char* pCurrAddPos;            // 0x28
-    char* pCurrHeadPos;           // 0x30
-    unsigned int Size;            // 0x38
-
-    void Deallocate(ArenaPage* page)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(this, page);
-    }
-};
-
-void BSTObjectArena_dtor(CollectedObjectArena* aArena)
-{
-    if (aArena->Size != 0)
-    {
-        ArenaPage** p_pHead = &aArena->pHead;
-        do
-        {
-            char* pCurrHeadPos = aArena->pCurrHeadPos;
-            BSTObjectArena_dtor_3(pCurrHeadPos + 0x80);
-            BSTObjectArena_dtor_2(pCurrHeadPos + 0x40);
-            BSTObjectArena_dtor_4(pCurrHeadPos);
-
-            ArenaPage* pPage = *p_pHead;
-            aArena->pCurrHeadPos += 0xC0;
-            if (aArena->pCurrHeadPos >= (char*)&pPage->pNext)
-            {
-                ArenaPage* pNextPage = pPage->pNext;
-                if (pPage == aArena->pCurr)
-                {
-                    aArena->pCurrAddPos = nullptr;
-                    aArena->pCurrHeadPos = nullptr;
-                    aArena->ppTail = p_pHead;
-                    aArena->pCurr = nullptr;
-                }
-                else
-                {
-                    aArena->pCurrHeadPos = (char*)pNextPage;
-                }
-                aArena->Deallocate(pPage);
-                *p_pHead = pNextPage;
-            }
-        } while (--aArena->Size != 0);
-    }
-
-    ArenaPage** v9 = &aArena->pHead;
-    while (aArena->pHead != nullptr)
-    {
-        ArenaPage* pNextPage = aArena->pHead->pNext;
-        if (aArena->pHead == aArena->pCurr)
-        {
-            aArena->pCurrAddPos = nullptr;
-            aArena->pCurrHeadPos = nullptr;
-            aArena->ppTail = v9;
-            aArena->pCurr = nullptr;
-        }
-        else
-        {
-            aArena->pCurrHeadPos = (char*)pNextPage;
-        }
-        aArena->Deallocate(aArena->pHead);
-        aArena->pHead = pNextPage;
-    }
-
-    aArena->pCurr = nullptr;
-    aArena->pCurrAddPos = nullptr;
-    aArena->pCurrHeadPos = nullptr;
-    aArena->ppTail = v9;
-    if (aArena->pAvail != nullptr)
-    {
-        ArenaPage* pNext;
-        do
-        {
-            pNext = aArena->pAvail->pNext;
-            aArena->Deallocate(aArena->pAvail);
-            aArena->pAvail = pNext;
-        } while (aArena->pAvail != nullptr);
-    }
-    BSTObjectArenaScrapAllocBase_dtor(aArena);
-}
-}   // namespace f4m_1403d45f0
-
-// @f4 0x1403d5830
-// `anonymous namespace'::CollectedObjectData::~CollectedObjectData
-namespace f4m_1403d5840 {
-struct Member40
-{
-	char data[0x40];
-};
-
-struct Member80
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x40];
-	Member40 k40;
-	Member80 k80;
-};
-void BSTObjectArena_dtor_3(void* apThis);
-void BSTObjectArena_dtor_2(void* apThis);
-void BSTObjectArena_dtor_4(Object* apThis);
-
-void CollectedObjectData_dtor(Object* apThis)
-{
-	BSTObjectArena_dtor_3(&apThis->k80);
-	BSTObjectArena_dtor_2(&apThis->k40);
-	BSTObjectArena_dtor_4(apThis);
-}
-}   // namespace f4m_1403d5840
-
 // @f4 0x1403d58d0
 // `anonymous namespace'::DecalApplier::~DecalApplier   tesobjectcell.cpp:9946
 namespace f4m_1403d58e0 {
@@ -24830,40 +24285,6 @@ void DecalApplier_dtor(void** apThis)
 	*apThis = DAT_142c87340;
 }
 }   // namespace f4m_1403d58e0
-
-// @f4 0x1403d5910
-// ExteriorCellSingleton::~ExteriorCellSingleton   exteriorcellsingleton.h:31
-namespace f4m_1403d5920 {
-// src: modding community (NiRefObject: reference count at 0x08)
-struct NiRefObject_1403d5920
-{
-    virtual ~NiRefObject_1403d5920();
-    virtual void DeleteThis(); // slot 1
-
-    volatile long refCount; // 0x08
-};
-
-extern void* DAT_1458d0a90; // the current instance
-
-// src: reasoned
-struct Holder_1403d5920
-{
-    void ExteriorCellSingleton_dtor();
-
-    NiRefObject_1403d5920* object; // 0x00
-};
-
-// Drops the held reference and clears the current instance.
-void Holder_1403d5920::ExteriorCellSingleton_dtor()
-{
-    NiRefObject_1403d5920* o = object;
-    if (o && _InterlockedDecrement(&o->refCount) == 0)
-    {
-        o->DeleteThis();
-    }
-    DAT_1458d0a90 = NULL;
-}
-}   // namespace f4m_1403d5920
 
 // @f4 0x1403d5970
 // LOADED_CELL_DATA::~LOADED_CELL_DATA
@@ -25153,334 +24574,6 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     BSTScatterTableBase_dtor_5(&apThis->m8);
 }
 }   // namespace f4m_1403d5980
-
-// @f4 0x1403d5c30
-// NavMeshArray::~NavMeshArray   navmesharray.h:179
-namespace f4m_1403d5c40 {
-void BSTArray_dtor(void*);
-void NavMeshArray_ClearAllMeshes(void*);
-
-void NavMeshArray_dtor(void* apArg1)
-{
-    NavMeshArray_ClearAllMeshes(apArg1);
-    BSTArray_dtor(apArg1);
-}
-}   // namespace f4m_1403d5c40
-
-// @f4 0x1403d5c70
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>::operator new   hksignalslots.hxx:51
-namespace f4m_1403d5c80 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
-void* hkSignal2_MemberSlot_op_new()
-{
-    return hkMemoryRouter::getInstance().heap().blockAlloc(0x28);
-}
-}   // namespace f4m_1403d5c80
-
-// @f4 0x1403d5ca0
-// bhkWorld::operator new   bhkworld.h:334
-namespace f4m_1403d5cb0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* bhkWorld_op_new(uint64_t size)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    return MemoryManager_Allocate(DAT_1438cc980, size, 16, true);
-}
-}   // namespace f4m_1403d5cb0
-
-// @f4 0x1403d5d00
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>::operator delete   hksignalslots.hxx:51
-namespace f4m_1403d5d10 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* object, unsigned int size);
-};
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    VirtualObject* unknown058;
-};
-
-void hkSignal2_MemberSlot_op_delete(void* object)
-{
-    if (object == NULL)
-        return;
-    ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    unsigned int size = 0x28;
-    void* target = object;
-    threadData->unknown058->unknown010(target, size);
-}
-}   // namespace f4m_1403d5d10
-
-// @f4 0x1403d5d40
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::Slot::operator delete   hksignalslots.hxx:19
-namespace f4m_1403d5d50 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
-void hkSignal2_Slot_op_delete(void* p)
-{
-    if (p)
-    {
-        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
-    }
-}
-}   // namespace f4m_1403d5d50
-
-// @f4 0x1403d5d80
-// hkSlot::operator delete   hksignalslots.h:39
-namespace f4m_1403d5d90 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
-void hkSlot_op_delete(void* p)
-{
-    if (p)
-    {
-        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
-    }
-}
-}   // namespace f4m_1403d5d90
 
 // @f4 0x1403d6080
 // bhkAutoWorldMark::operator=   bhkautoworldmark.h:85
@@ -25794,28 +24887,6 @@ uint64_t TestRef::operator()(Ref*& aspRef) const
 }
 }   // namespace f4m_1403d6d10
 
-// @f4 0x1403d7320
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>::`scalar deleting des
-namespace f4m_1403d7330 {
-extern const void* const DAT_142c86ac8[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI MemberSlotOfFOCollisionListener; REASONED destroys the object and conditionally releases its storage.
-void* DeleteMemberSlotOfFOCollisionListener(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c86ac8;
-    if (flags & 1) {
-        const uint32_t size = 40;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_1403d7330
-
 // @f4 0x1403d74c0
 // BGSTerrainVisibilityData::`scalar deleting destructor'
 namespace f4m_1403d74d0 {
@@ -25840,49 +24911,6 @@ void* BGSTerrainVisibilityData_scalar_deleting_destructor(void* object, uint32_t
     return object;
 }
 }   // namespace f4m_1403d74d0
-
-// @f4 0x1403d7520
-// `anonymous namespace'::CollectedObjectData::`scalar deleting destructor'
-namespace f4m_1403d7530 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-// Object made of three parts: a base block, a member at 0x40 and a member at 0x80.
-struct CompositeObject
-{
-    uint8_t baseData[0x40];
-    uint8_t middle[0x40];  // 0x40
-    uint8_t tail[0x40];    // 0x80
-};
-
-void BSTObjectArena_dtor_3(void* tail);
-void BSTObjectArena_dtor_2(void* middle);
-void BSTObjectArena_dtor_4(CompositeObject* object);
-
-// Deleting destructor: destroys the members in reverse order, then the base, and frees the object when asked to.
-CompositeObject* CollectedObjectData_scalar_deleting_destructor(CompositeObject* object, uint32_t flags)
-{
-    BSTObjectArena_dtor_3(object->tail);
-    BSTObjectArena_dtor_2(object->middle);
-    BSTObjectArena_dtor_4(object);
-    if (flags & 1)
-        GameHeapFree(object);
-    return object;
-}
-}   // namespace f4m_1403d7530
 
 // @f4 0x1403d7590
 // `anonymous namespace'::CollectedObjectEntry::`scalar deleting destructor'
@@ -26098,50 +25126,6 @@ void* NavMeshArray_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1403d77e0
 
-// @f4 0x1403d7830
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::Slot::`scalar deleting destructor'
-namespace f4m_1403d7840 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-struct HavokAllocator
-{
-    virtual void Destroy();
-    virtual void* Allocate(int32_t size);
-    virtual void Free(void* address, int32_t size);
-};
-
-struct HavokThreadMemory
-{
-    HavokAllocator* GetHeap() const
-    {
-        const size_t heapOffset = 0x58;
-        return *reinterpret_cast<HavokAllocator* const*>(
-            reinterpret_cast<const char*>(this) + heapOffset);
-    }
-};
-
-struct HavokSlot
-{
-    const void* const* vtable;
-    void* object;
-    void* callback;
-};
-
-extern const void* const DAT_142c86ac8[];
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-HavokSlot* hkSignal2_Slot_scalar_deleting_destructor(HavokSlot* slot, uint32_t deletionFlags)
-{
-    slot->vtable = DAT_142c86ac8;
-    if (deletionFlags & 1)
-    {
-        HavokThreadMemory* memory = static_cast<HavokThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        memory->GetHeap()->Free(slot, sizeof(HavokSlot));
-    }
-    return slot;
-}
-}   // namespace f4m_1403d7840
-
 // @f4 0x1403d7870
 // TESObjectCELL::`scalar deleting destructor'
 namespace f4m_1403d7880 {
@@ -26166,27 +25150,6 @@ void* TESObjectCELL_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1403d7880
-
-// @f4 0x1403d78d0
-// hkSlot::`scalar deleting destructor'
-namespace f4m_1403d78e0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142c86ac8[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkSlot_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142c86ac8);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x18));
-  }
-  return argument1;
-}
-}   // namespace f4m_1403d78e0
 
 // @f4 0x1403d7980
 // TESObjectCELL::ActorNode   tesobjectcell.h:1282
@@ -26259,47 +25222,6 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
 }
 }   // namespace f4m_1403d7ac0
 
-// @f4 0x1403d7de0
-// BSTList<NiPointer<TESObjectREFR>,BSTListScrapAllocator>::AddBack   bstlist.inl:311
-namespace f4m_1403d7df0 {
-// Node of a BSTList; the list head is a sentinel of the same type. // src: PDB 1.10.155
-struct BSTListNode
-{
-    BSTListNode* pNext;
-    BSTListNode* pPrev;
-};
-
-// Intrusive list storing NiPointer<TESObjectREFR> values. // src: PDB 1.10.155
-struct BSTList
-{
-    BSTListNode* pList;
-};
-
-// BSTList<NiPointer<TESObjectREFR>,BSTListScrapAllocator>::CreateList // src: PDB 1.10.155
-extern bool BSTList_CreateList(BSTList* self);
-
-// BSTList<NiPointer<TESObjectREFR>,BSTListScrapAllocator>::CreateNode // src: PDB 1.10.155
-extern BSTListNode* BSTList_CreateNode(BSTList* self, const void* aValue);
-
-// BSTList<NiPointer<TESObjectREFR>,BSTListScrapAllocator>::AddBack // src: PDB 1.10.155
-bool BSTList_AddBack(BSTList* self, const void* aValue)
-{
-    if (self->pList != nullptr || BSTList_CreateList(self))
-    {
-        BSTListNode* node = BSTList_CreateNode(self, aValue);
-        if (node != nullptr)
-        {
-            node->pNext = self->pList;
-            node->pPrev = self->pList->pPrev;
-            self->pList->pPrev->pNext = node;
-            self->pList->pPrev = node;
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1403d7df0
-
 // @f4 0x1403d8080
 // BSTArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_1403d8090 {
@@ -26338,22 +25260,6 @@ extern "C" void BSTBTreePolicy_EntryAccum_AdoptNodeEntry(FUN_1403d8190_Struct* s
     self->unk10 = *reinterpret_cast<uint64_t*>(src + static_cast<uint64_t>(i) * 8 + 0xa0);
 }
 }   // namespace f4m_1403d8190
-
-// @f4 0x1403d8220
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::Allocate   bstobjectarena.h:160
-namespace f4m_1403d8230 {
-void* BSTObjectArena_Reserve_9(void);
-void CollectedObjectData_ctor(void*);
-
-void BSTObjectArena_Allocate(void)
-{
-    void* result = BSTObjectArena_Reserve_9();
-    if (result != 0)
-    {
-        CollectedObjectData_ctor(result);
-    }
-}
-}   // namespace f4m_1403d8230
 
 // @f4 0x1403d8960
 // bhkWorldM::CheckForMove   bhkworldm.h:47
@@ -26460,33 +25366,6 @@ void ChunkQueue_PopFrontItem_1403d9770(ChunkQueue_1403d9770* q, bool freePages)
     --q->count;
 }
 }   // namespace f4m_1403d9770
-
-// @f4 0x1403d97f0
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::ClearFront   bstobjectarena.h:346
-namespace f4m_1403d9800 {
-uint64_t BSTObjectArena_dtor_3(uint64_t);
-uint64_t BSTObjectArena_dtor_2(uint64_t);
-uint64_t BSTObjectArena_dtor_4(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage(uint64_t, uint32_t);
-
-void BSTObjectArena_ClearFront(uint64_t arg1, uint8_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    BSTObjectArena_dtor_3(value1 + 0x80);
-    BSTObjectArena_dtor_2(value1 + 0x40);
-    BSTObjectArena_dtor_4(value1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0xc0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (!(value7 < (value5 + 0x3000))) {
-        BSTObjectArena_RemoveHeadPage(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
-        return;
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
-    return;
-}
-}   // namespace f4m_1403d9800
 
 // @f4 0x1403d9b10
 // BSTBTreePolicy<unsigned int,`anonymous namespace'::CollectedObjectData *,A0x08178118::CollectedObjectEntry,BSTObjectArenaScrapAlloc,256,1>::ClearImpl   bstbtree.h:401
@@ -26614,110 +25493,6 @@ bool CollectedTree_1403da9e0::BSTBTreePolicy_GetAtImpl(const unsigned int& arKey
 }
 }   // namespace f4m_1403da9e0
 
-// @f4 0x1403dad80
-// BGSCombinedCellGeometryDB::Data::GetClone   bgscombinedcellgeometrydb.h:170
-namespace f4m_1403dad90 {
-// BGSCombinedCellGeometryDB_Data_GetClone: looks a_key up in the map at +0x08 and writes the found value to a_value.
-
-struct HashCode
-{
-    unsigned int value;
-};
-
-void BSCRC32_GenerateCRC_2(HashCode* a_out, void* a_key, int a_unk);
-
-struct PointerMap
-{
-    bool BSTScatterTableKernel_GetAt_3(void* a_entries, unsigned int a_hash, void** a_key, void** a_value);
-
-    unsigned char pad00[0x20];
-    void* entries;
-};
-
-struct MapOwner
-{
-    bool BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value);
-
-    void* unk00;
-    PointerMap map;
-};
-
-bool MapOwner::BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value)
-{
-    PointerMap* table = &map;
-    HashCode hash;
-    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-    return table->BSTScatterTableKernel_GetAt_3(table->entries, hash.value, &a_key, a_value);
-}
-}   // namespace f4m_1403dad90
-
-// @f4 0x1403daed0
-// BSXFlags::GetFlags   bsxflags.h:140
-namespace f4m_1403daee0 {
-struct FUN_1403daee0_Data
-{
-    uint8_t  unk00[0x18];
-    uint32_t flags; // 0x18
-};
-
-struct FUN_1403daee0_Object;
-FUN_1403daee0_Data* BSXFlags_Find(FUN_1403daee0_Object* object);
-
-// Reasoned: the object's data flags under the mask, 0 without data.
-struct FUN_1403daee0_Object
-{
-    uint32_t BSXFlags_GetFlags(uint32_t mask);
-};
-
-uint32_t FUN_1403daee0_Object::BSXFlags_GetFlags(uint32_t mask)
-{
-    FUN_1403daee0_Data* data = BSXFlags_Find(this);
-    if (data)
-        return data->flags & mask;
-    return 0;
-}
-}   // namespace f4m_1403daee0
-
-// @f4 0x1403daf30
-// TESObjectCELL::GetFullySeen   tesobjectcell.h:723
-namespace f4m_1403daf40 {
-// Flags of the object: the low bit marks the state this accessor reports.
-struct FlagBits_1403daf40
-{
-    uint8_t unkbit0 : 1;            // bit 0
-    uint8_t unkRest : 7;            // bits 1-7
-};
-
-// Stand-in for the object whose flag byte at 0x40 is tested.
-struct FlagByte_1403daf40
-{
-    uint8_t unk00[0x40];
-    FlagBits_1403daf40 unk40;       // 0x40
-};
-
-// Reports whether the low flag bit is set.
-uint8_t TESObjectCELL_GetFullySeen(const FlagByte_1403daf40* self)
-{
-    return self->unk40.unkbit0;
-}
-}   // namespace f4m_1403daf40
-
-// @f4 0x1403daf50
-// TESForm::GetInPlaceableWater   tesform.h:531
-namespace f4m_1403daf60 {
-struct Record_1403daf60
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESForm_GetInPlaceableWater(const Record_1403daf60* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 6);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1403daf60
-
 // @f4 0x1403daf70
 // BSTArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData,BSScrapArrayAllocator>::GetIndex   bstarray.inl:865
 namespace f4m_1403daf80 {
@@ -26729,15 +25504,6 @@ ptrdiff_t Count10ByteEntriesFrom8To0(const Entry* const* start, const Entry* con
 }
 }   // namespace f4m_1403daf80
 
-// @f4 0x1403dafb0
-// NiCamera::GetLODAdjust   nicamera.inl:106
-namespace f4m_1403dafc0 {
-float NiCamera_GetLODAdjust(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x194);
-}
-}   // namespace f4m_1403dafc0
-
 // @f4 0x1403dafc0
 // TESWaterSystem::GetLastWaterCell   teswater.h:545
 namespace f4m_1403dafd0 {
@@ -26748,160 +25514,6 @@ struct Obj {
 
 void* TESWaterSystem_GetLastWaterCell(Obj* self) { return self->m_value; }
 }   // namespace f4m_1403dafd0
-
-// @f4 0x1403dafd0
-// TESObjectCELL::GetLoadedData   tesobjectcell.h:1527
-namespace f4m_1403dafe0 {
-struct Obj {
-    char m_pad_0x0[0xd0];
-    void* m_value;
-};
-
-void* TESObjectCELL_GetLoadedData(Obj* self) { return self->m_value; }
-}   // namespace f4m_1403dafe0
-
-// @f4 0x1403db200
-// BGSEncounterZone::GetNoZone   bgsencounterzone.h:141
-namespace f4m_1403db210 {
-extern void* BGSEncounterZone_pNoZone;
-
-void* BGSEncounterZone_GetNoZone()
-{
-    return BGSEncounterZone_pNoZone;
-}
-}   // namespace f4m_1403db210
-
-// @f4 0x1403db210
-// TESWorldSpace::GetNorthRotation   tesworldspace.h:643
-namespace f4m_1403db220 {
-float TESWorldSpace_GetNorthRotation(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x2b8);
-}
-}   // namespace f4m_1403db220
-
-// @f4 0x1403db2e0
-// BGSCombinedCellGeometryDB::Data::GetPhysicsNode   bgscombinedcellgeometrydb.h:174
-namespace f4m_1403db2f0 {
-struct RefCounted_1403db2f0
-{
-    virtual void unk00();
-    virtual void release();
-
-    long refCount;   
-};
-
-struct Holder_1403db2f0
-{
-    char unk00[0x60];
-    RefCounted_1403db2f0* ptr;   
-};
-
-void BGSCombinedCellGeometryDB_Data_GetPhysicsNode(Holder_1403db2f0* holder, RefCounted_1403db2f0** slot)
-{
-    RefCounted_1403db2f0* previous = *slot;
-    RefCounted_1403db2f0* incoming = holder->ptr;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        *slot = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->release();
-    }
-}
-}   // namespace f4m_1403db2f0
-
-// @f4 0x1403db330
-// BGSCombinedCellGeometryDB::Data::GetRootNode   bgscombinedcellgeometrydb.h:179
-namespace f4m_1403db340 {
-struct Object;
-struct Local8;
-
-struct Member38_Object
-{
-	char data[0x20];
-	unsigned __int64 u20;
-};
-
-struct Object
-{
-	char pad00[0x38];
-	Member38_Object k38;
-};
-
-struct Local8
-{
-	unsigned int u0;
-	char pad04[0x4];
-};
-
-void BSCRC32_GenerateCRC(void*, unsigned int, unsigned int);
-void BSTScatterTableKernel_GetAt_5(void*, unsigned __int64, unsigned int, void*, unsigned __int64);
-
-void BGSCombinedCellGeometryDB_Data_GetRootNode(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	Member38_Object* t = &apThis->k38;
-	Local8 kLocal8;
-	BSCRC32_GenerateCRC(&kLocal8, auiArg1, 0);
-	BSTScatterTableKernel_GetAt_5(t, t->u20, kLocal8.u0, &auiArg1, auiArg2);
-}
-}   // namespace f4m_1403db340
-
-// @f4 0x1403db710
-// NiMatrix3::MakeXRotation   nimatrix3.inl:491
-namespace f4m_1403db720 {
-namespace DirectX {
-void XMScalarSinCos(float* pSin, float* pCos, float Value);
-}
-
-extern "C" const __m128 DirectX_g_XMIdentityR0;
-extern "C" const __m128 DirectX_g_XMNegateY;
-
-struct XMMATRIX3_ { __m128 r[3]; };
-struct XMMATRIX_ { __m128 r[4]; };
-extern "C" const __m128 DirectX_g_XMMaskX;
-
-inline XMMATRIX_ XMMatrixRotationX_(float Angle)
-{
-    float fSinAngle;
-    float fCosAngle;
-    DirectX::XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
-
-    __m128 vSin = _mm_set_ss(fSinAngle);
-    __m128 vCos = _mm_set_ss(fCosAngle);
-    vCos = _mm_shuffle_ps(vCos, vSin, _MM_SHUFFLE(3, 0, 0, 3));
-    XMMATRIX_ M;
-    M.r[0] = DirectX_g_XMIdentityR0;
-    M.r[1] = vCos;
-    vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 1, 2, 0));
-    vCos = _mm_mul_ps(vCos, DirectX_g_XMNegateY);
-    M.r[2] = vCos;
-    M.r[3] = DirectX_g_XMMaskX;
-    return M;
-}
-
-class NiPoint4 {
-public:
-    __m128 m_kVector;
-};
-
-class NiMatrix3 {
-public:
-    void MakeXRotation(float fAngle);
-    NiPoint4 m_pEntry[3];
-};
-
-// src: PC_PDB_2019 0x1403db720
-void NiMatrix3::MakeXRotation(float fAngle)
-{
-    XMMATRIX_ kRot = XMMatrixRotationX_(-fAngle);
-    *(XMMATRIX3_*)this = *(XMMATRIX3_*)&kRot;
-}
-}   // namespace f4m_1403db720
 
 // @f4 0x1403db7b0
 // BSTArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData,BSScrapArrayAllocator>::MoveItems   bstarray.inl:1478
@@ -26983,13 +25595,6 @@ FreeNode* BSTBTreePolicy_NewNode(NodePool* pool)
     return node;
 }
 }   // namespace f4m_1403db900
-
-// @f4 0x1403db9c0
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::PageEnd   bstobjectarena.h:66
-namespace f4m_1403db9d0 {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_2(Obj* self) { return (Obj*)((char*)self + 0x3000); }
-}   // namespace f4m_1403db9d0
 
 // @f4 0x1403dbab0
 // `anonymous namespace'::DecalApplier::ProcessEvent   tesobjectcell.cpp:9955
@@ -27122,125 +25727,6 @@ void BSTArray_RemoveFast_3(void* self, uint32_t index, uint32_t count)
     base->size -= count;
 }
 }   // namespace f4m_1403dcc60
-
-// @f4 0x1403dcf00
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_1403dcf10 {
-// src: PDB 1.10.155
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::RemoveHeadPage
-
-void BSTObjectArenaScrapAlloc_Deallocate(void* a_arena, void* a_page); // src: PDB 1.10.155 (BSTObjectArenaScrapAlloc::Deallocate)
-
-struct FUN_1403dcf10_Page
-{
-	char cBuffer[0x3000]; // 00
-	FUN_1403dcf10_Page* pNext; // 3000
-};
-
-struct FUN_1403dcf10_Arena
-{
-	void* allocator; // 00
-	FUN_1403dcf10_Page* pHead; // 08
-	FUN_1403dcf10_Page** ppTail; // 10
-	FUN_1403dcf10_Page* pCurr; // 18
-	FUN_1403dcf10_Page* pAvail; // 20
-	char* pCurrAddPos; // 28
-	char* pCurrHeadPos; // 30
-};
-
-void BSTObjectArena_RemoveHeadPage(FUN_1403dcf10_Arena* a_this, bool a_abFreeMemory)
-{
-	FUN_1403dcf10_Page** p_pHead = &a_this->pHead;
-	FUN_1403dcf10_Page* pHead = a_this->pHead;
-	char* cBuffer = pHead->pNext->cBuffer;
-
-	if (pHead == a_this->pCurr)
-	{
-		a_this->ppTail = p_pHead;
-		a_this->pCurrAddPos = 0;
-		a_this->pCurrHeadPos = 0;
-		a_this->pCurr = 0;
-	}
-	else
-	{
-		a_this->pCurrHeadPos = cBuffer;
-	}
-
-	if (a_abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(a_this, pHead);
-		*p_pHead = (FUN_1403dcf10_Page*)cBuffer;
-	}
-	else
-	{
-		pHead->pNext = a_this->pAvail;
-		FUN_1403dcf10_Page* v6 = *p_pHead;
-		*p_pHead = (FUN_1403dcf10_Page*)cBuffer;
-		a_this->pAvail = v6;
-	}
-}
-}   // namespace f4m_1403dcf10
-
-// @f4 0x1403dd3f0
-// BSTObjectArena<`anonymous namespace'::CollectedObjectData,BSTObjectArenaScrapAlloc,64>::Reserve   bstobjectarena.h:72
-namespace f4m_1403dd400 {
-struct Pool_1403dd400;
-
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool_1403dd400* pool, unsigned int size);
-
-struct Block_1403dd400
-{
-    unsigned char data[0x3000];
-    Block_1403dd400* next;
-};
-
-struct Pool_1403dd400
-{
-    unsigned char pad_0[0x10];
-    Block_1403dd400** tail;
-    Block_1403dd400* current;
-    Block_1403dd400* recycled;
-    unsigned char* cursor;
-    Block_1403dd400* first;
-    unsigned int allocCount;
-};
-
-// src: reasoned name
-void* PoolAlloc_1403dd400(Pool_1403dd400* pool)
-{
-    Block_1403dd400* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x3000)
-    {
-        Block_1403dd400* fresh = pool->recycled;
-        if (fresh != 0)
-        {
-            pool->recycled = fresh->next;
-        }
-        else
-        {
-            fresh = (Block_1403dd400*)BSTObjectArenaScrapAlloc_Allocate(pool, 0x3008);
-        }
-        if (fresh != 0)
-        {
-            Block_1403dd400** link = &fresh->next;
-            *link = 0;
-            Block_1403dd400** oldTail = pool->tail;
-            *oldTail = fresh;
-            pool->tail = link;
-        }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
-        {
-            pool->first = fresh;
-        }
-    }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0xc0;
-    return result;
-}
-}   // namespace f4m_1403dd400
 
 // @f4 0x1403dd870
 // BSTArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451
@@ -27576,53 +26062,6 @@ void BSShaderManager_UpdateTimers(bool flag)
 }
 }   // namespace f4m_1403de9e0
 
-// @f4 0x1403dea70
-// BSSpinLock::Wait   bsspinlock.h:112
-namespace f4m_1403dea80 {
-// The thread yield used while spinning.  src: reasoned name (Win32 import)
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-// Spins until the lock is free, then issues a full barrier.  src: reasoned name
-void BSSpinLock_Wait(volatile BSSpinLock* self)
-{
-    uint32_t spinCount = 0;
-
-    while (self->lockCount != 0)
-    {
-        if (spinCount < 10000)
-        {
-            ++spinCount;
-            Sleep(0);
-        }
-        else
-        {
-            Sleep(1);
-        }
-    }
-
-    _mm_mfence();
-}
-}   // namespace f4m_1403dea80
-
-// @f4 0x1403def50
-// hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>::call   hksignalslots.hxx:58
-namespace f4m_1403def60 {
-// A bound callback: a function taking a pointer, and the target it is called on (base plus a byte offset).
-struct BoundCallback1403def60 {
-    void* unk00;
-    void* unk08;
-    char* base;
-    void (*function)(void* target);
-    int32_t offset;
-};
-
-// Calls the bound function on its target.
-void hkSignal2_MemberSlot_call(BoundCallback1403def60* callback)
-{
-    callback->function(callback->base + callback->offset);
-}
-}   // namespace f4m_1403def60
-
 // @f4 0x1403def90
 // BSTArray<`TESObjectCELL::RunAnimations'::`8'::AttachedRefData,BSScrapArrayAllocator>::end   bstarray.inl:308
 namespace f4m_1403defa0 {
@@ -27650,19 +26089,6 @@ Element** BSTArray_end_2(Object* object, Element** result)
     return result;
 }
 }   // namespace f4m_1403defa0
-
-// @f4 0x1403df280
-// hknpRayCastQueryResult::getShapeCollisionFilterInfo   hknpcollisionresult.inl:120
-namespace f4m_1403df290 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1403df290 {
-    uint8_t unknown0[76];
-    int value;
-};
-
-// Reads the value through argument 1.
-int hknpRayCastQueryResult_getShapeCollisionFilterInfo(Owner_1403df290* p) { return p->value; }
-}   // namespace f4m_1403df290
 
 // @f4 0x1403df290
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<FOCollisionListener,void (__cdecl FOCollisionListener::*)(hknpEventHandlerInput const &,hknpEvent const &)>::matchMethod   hksignalslots.hxx:61
@@ -27951,45 +26377,6 @@ void init_Identity()
 }
 }   // namespace f4m_1429cbf70
 
-// @f4 0x1429cbfd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429cbfe0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429cbfe0
-
-// @f4 0x1429cbfe0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSResourc   bsresourcestreamer.h:162
-namespace f4m_1429cbff0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429cbff0
-
-// @f4 0x1429cbff0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429cc000 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_1429cc000
-
 // @f4 0x1429cc000
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeomet   bsresourcestreamer.h:162
 namespace f4m_1429cc010 {
@@ -28134,18 +26521,6 @@ void init_Skip3DLoadOnVertibird_DO()
 }
 }   // namespace f4m_1429cc470
 
-// @f4 0x1429cc620
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429cc630 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429cc630
-
 // @f4 0x1429cc6b0
 // HavokWorldProps::`dynamic initializer for 'fIntHavokWorldSizeSC''   tesobjectcell.cpp:1023
 namespace f4m_1429cc6c0 {
@@ -28221,42 +26596,6 @@ void init_sCellFactory()
 }
 }   // namespace f4m_1429cc9c0
 
-// @f4 0x1429ccb00
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ccb10 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d6d64;
-extern "C" float DAT_1459d6d68;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d6d64 = v;
-    DAT_1459d6d68 = v;
-}
-}   // namespace f4m_1429ccb10
-
-// @f4 0x1429ccb30
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ccb40 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d6d54;
-extern "C" float DAT_1459d6d58;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d6d54 = v;
-    DAT_1459d6d58 = v;
-}
-}   // namespace f4m_1429ccb40
-
 // @f4 0x142b68fa0
 // `dynamic atexit destructor for 'TESObjectCELL::AutoWaterReflectList''
 namespace f4m_142b68fb0 {
@@ -28267,36 +26606,6 @@ void BSSimpleList_dtor(void *object);
 
 void destroy_AutoWaterReflectList() { BSSimpleList_dtor(&TESObjectCELL_AutoWaterReflectList); }
 }   // namespace f4m_142b68fb0
-
-// @f4 0x142b69040
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSR
-namespace f4m_142b69050 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b69050
-
-// @f4 0x142b69050
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b69060 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b69060
-
-// @f4 0x142b69060
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCell
-namespace f4m_142b69070 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b69070
 
 // @f4 0x142b69070
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

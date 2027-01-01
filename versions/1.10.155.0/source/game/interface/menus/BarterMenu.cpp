@@ -1,18 +1,24 @@
+#include "bsmain/bspointerhandle.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/interface/menus/bartermenu.h"
 #include "game/interface/menus/bartermenu.local.h"
 #include "game/interface/menus/containermenubase.h"
 #include "game/interface/uimessagedata.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace InterfaceStrings { const BSFixedString &QBarterMenu(); }
 
 OpenBarterMenuMessage::~OpenBarterMenuMessage() {}
 
 namespace nsBarterMenu {
+
+ValidFunc::ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, Actor *apVendor,
+                     ContainerMenuBase &arMenu) : ContainerMenuBase::IValidFunc(ahInventoryRef, arMenu), pVendor(apVendor) {}
 
 VendorCapsTooLowCallback::VendorCapsTooLowCallback(BarterMenu *apThisMenu) : pThisMenu(apThisMenu) {}
 

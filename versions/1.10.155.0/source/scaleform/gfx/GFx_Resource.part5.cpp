@@ -254,75 +254,6 @@ void* GFx_ResourceFileInfo_ctor_2(Object* apArg1)
 }
 }   // namespace f4m_142127050
 
-// @f4 0x142127080
-// Scaleform::GFx::ResourceKey::ResourceKey   gfx_resource.cpp:535
-namespace f4m_142127090 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1(void*);
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-void* GFx_ResourceKey_ctor(Object3* apArg1, Object* apArg2)
-{
-    if (apArg2->m0 != 0)
-    {
-        apArg2->m0->vf1(apArg2->m8);
-    }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    return apArg1;
-}
-}   // namespace f4m_142127090
-
-// @f4 0x1421270c0
-// Scaleform::GFx::ResourceKey::ResourceKey   gfx_resource.cpp:527
-namespace f4m_1421270d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1(void*, void*);
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-void* GFx_ResourceKey_ctor_2(Object2* apArg1, Object* apArg2, void* apArg3)
-{
-    if (apArg2 != 0)
-    {
-        apArg2->vf1(apArg3, apArg3);
-    }
-    apArg1->m8 = apArg3;
-    apArg1->m0 = apArg2;
-    return apArg1;
-}
-}   // namespace f4m_1421270d0
-
 // @f4 0x142127120
 // Scaleform::GFx::ResourceLib::ResourceLib   gfx_resource.cpp:77
 namespace f4m_142127130 {
@@ -989,56 +920,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1421276c0
-
-// @f4 0x142127970
-// Scaleform::GFx::ResourceKey::operator=   gfx_resource.cpp:544
-namespace f4m_142127980 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1(void*);
-};
-
-struct Object3
-{
-    Object4* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*);
-};
-
-
-void* GFx_ResourceKey_op_assign(Object3* apArg1, Object* apArg2)
-{
-    if (apArg2->m0 != 0)
-    {
-        apArg2->m0->vf1(apArg2->m8);
-    }
-    if (apArg1->m0 != 0)
-    {
-        apArg1->m0->vf2(apArg1->m8);
-    }
-    apArg1->m0 = (Object4*)apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    return apArg1;
-}
-}   // namespace f4m_142127980
 
 // @f4 0x142127a90
 // Scaleform::GFx::ResourceWeakLib::ResourceNode::operator==   gfx_resource.h:825

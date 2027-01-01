@@ -1199,124 +1199,6 @@ uint32_t lambda_c20c7763_op_call(char* arg0, char* arg1, char* arg2)
 }
 }   // namespace f4m_1412cc5c0
 
-// @f4 0x1412ccab0
-// BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
-namespace f4m_1412ccac0 {
-struct Shared
-{
-    virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
-    uint32_t field_0c;
-    uint8_t field_10;
-};
-
-struct Node
-{
-    void* field_00;
-    Shared* shared;
-};
-
-struct Wrapper
-{
-    Node* node;
-};
-
-struct Allocator
-{
-    virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
-};
-
-struct Registry;
-extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
-
-struct Query
-{
-    virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
-    virtual void slot_40();
-    virtual void slot_48();
-    virtual void slot_50();
-    virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
-    virtual void slot_b0();
-    virtual void slot_b8();
-    virtual void slot_c0();
-    virtual void slot_c8();
-    virtual void slot_d0();
-    virtual void slot_d8();
-    virtual void slot_e0();
-    virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
-    virtual void slot_128();
-    virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
-    virtual void slot_168();
-    virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
-    virtual void slot_198();
-    virtual void slot_1a0();
-    virtual Registry* slot_1a8();
-};
-
-// Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
-{
-    Shared* shared = 0;
-    uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
-    }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
-        }
-    }
-    if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
-            shared->destroy(1);
-        }
-    }
-}
-}   // namespace f4m_1412ccac0
-
 // @f4 0x1412ccb80
 // std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
 namespace f4m_1412ccb90 {
@@ -3510,26 +3392,6 @@ GameScript_AnimationEventArguments_ctor::GameScript_AnimationEventArguments_ctor
 }
 }   // namespace f4m_1412cf930
 
-// @f4 0x1412cf960
-// GameScript::`anonymous namespace'::AnimationEventArguments::AnimationEventArguments   bgsgamescriptanimcallbackmgr.cpp:41
-namespace f4m_1412cf970 {
-// Adds a reference to the object held by the source slot and stores it in the destination slot.
-void BSFixedString_ctor_2(void** destination, void** source);
-
-struct FnStruct {
-    void* field0;
-    void* field8;
-    void* field10;
-};
-
-FnStruct* GameScript_AnimationEventArguments_ctor_2(FnStruct* self, void* value, void** source, void* owner) {
-    self->field0 = value;
-    BSFixedString_ctor_2(&self->field8, source);
-    self->field10 = owner;
-    return self;
-}
-}   // namespace f4m_1412cf970
-
 // @f4 0x1412cfaf0
 // GameScript::`anonymous namespace'::CleanupCallbacksFunctor::CleanupCallbacksFunctor   bgsgamescriptanimcallbackmgr.cpp:211
 namespace f4m_1412cfb00 {
@@ -3556,24 +3418,6 @@ char* GameScript_CleanupCallbacksFunctor_ctor(char* arg0, char* arg1)
     return arg0;
 }
 }   // namespace f4m_1412cfb00
-
-// @f4 0x1412cfb50
-// GameScript::`anonymous namespace'::CleanupListFunctor::CleanupListFunctor   bgsgamescriptanimcallbackmgr.cpp:183
-namespace f4m_1412cfb60 {
-void BSScript_Object_IncRef(void* ptr);
-
-struct RefPtr_1412cfb60 {
-    void* pointee;
-};
-
-RefPtr_1412cfb60* GameScript_CleanupListFunctor_ctor(RefPtr_1412cfb60* self, const RefPtr_1412cfb60* rhs)
-{
-    self->pointee = rhs->pointee;
-    if (rhs->pointee)
-        BSScript_Object_IncRef(rhs->pointee);
-    return self;
-}
-}   // namespace f4m_1412cfb60
 
 // @f4 0x1412d0230
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_3dbd811ff149bd5578ab6a4d127170a7> >::~CachedErrorMessageImpl<<lambda_3dbd811ff149bd5578ab6a4d127170a7> >

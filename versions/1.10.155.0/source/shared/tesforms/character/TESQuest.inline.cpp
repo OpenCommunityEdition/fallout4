@@ -39,7 +39,9 @@ class __declspec(dllexport) TESConditionItem;
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -116,6 +118,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSContainer::ForEachResult ForEachReferenceFunc<CheckRefAgainstConditionsFunc>::operator()<TESObjectCELL>(TESObjectCELL &) const;
 template BSContainer::ForEachResult ForEachReferenceFunc<CheckRefAgainstConditionsFunc>::operator()<TESObjectCELL>(TESObjectCELL *) const;
@@ -483,6 +493,7 @@ template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & B
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1> & BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSInstancedQuestObjective const & BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<QueuedPromoteQuestTask>, QueuedPromoteQuestTask *>;
 template QueuedPromoteQuestTask * NiPointer<QueuedPromoteQuestTask>::operator->() const;
 template TESQuestStageItem *const & BSTArrayConstIterator<TESQuestStageItem *>::operator*() const;
 template TESTopic *const & BSTArrayConstIterator<TESTopic *>::operator*() const;
@@ -812,6 +823,9 @@ template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TES
 template void BSTArray<BGSLocation *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<TESQuest *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSLocation *, 8>::Swap(BGSLocation **, BGSLocation **);
+template void BSTArrayInternal::SwapItems<TESQuest *, 8>::Swap(TESQuest **, TESQuest **);
+template void BSTArrayInternal::SwapItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 4>::Swap(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> *);
 template void BSTEventSource<QuestStatus::Event>::UnregisterSink(BSTEventSink<QuestStatus::Event> *);
 template void BSTEventSource<TESQuestEvent::Event>::UnregisterSink(BSTEventSink<TESQuestEvent::Event> *);
 template BSTArrayIterator<SharedConditionCache *> BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::begin();

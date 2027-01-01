@@ -781,7 +781,6 @@
 "?Actor_ResetDamagePerSecond@Actor_140dfe930@f4m_140dfe930@@QEAAXPEAV12@@Z": "?ResetDamagePerSecond@Actor@@QEAAXPEAV1@@Z",
 "?Actor_SetAttackState@Actor@f4m_140e012e0@@QEAAXUBGSEquipIndex@2@HI@Z": "?SetAttackState@Actor@@QEAAXVBGSEquipIndex@@W4ATTACK_STATE_ENUM@@@Z",
 "?Actor_SetAttackState@f4m_140e00870@@YAXPEAUActorStandIn@?A0x@1@UBGSEquipIndex@31@I@Z": "?SetAttackState@Actor@@QEAAXVBGSEquipIndex@@W4ATTACK_STATE_ENUM@@@Z",
-"?Actor_UpdateBleedout@FUN_140e07830_Object@f4m_140e07830@@QEAAXXZ": "?UpdateBleedout@Actor@@IEAAXM@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AnticipateMeleeAttack@Actor@f4m_140e01370@@QEAAXUBGSEquipIndex@2@@Z": "?AnticipateMeleeAttack@Actor@@QEAAXVBGSEquipIndex@@@Z",
 "?ApplyActorRotation@ActorUtils@f4m_140e044d0@@YAXAEBVNiPoint3@2@AEAV32@@Z": "?ApplyActorRotation@ActorUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",

@@ -868,54 +868,6 @@ void EquippedWeaponData_StopLoopingFireSounds(Object_140e6f5d0* object)
 }
 }   // namespace f4m_140e6f5d0
 
-// @f4 0x140e6f6d0
-// EquippedWeaponData::SaveGame   aiprocess_middlehigh.cpp:979
-namespace f4m_140e6f6e0 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct EquippedWeaponSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(EquippedWeaponSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
-
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void EquippedWeaponWrite(EquippedWeaponSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, size);
-    }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
-
-void BGSSaveGameBuffer_SaveFormID(EquippedWeaponSaveBuffer* buffer, void* form, int unk);  // writes a form reference
-void BGSSaveGameBuffer_SaveDataEndian(EquippedWeaponSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
-
-// src: RTTI (.?AVEquippedWeaponData@@); fields from this function
-struct EquippedWeaponDataSaveView {
-    void* vtable;
-    void* unk08;
-    void* form;        // 10
-    uint32_t unk18;    // 18
-    uint8_t unk1C[0x38 - 0x1c];
-    uint32_t unk38;    // 38
-};
-
-// src: RTTI (slot 2 of EquippedWeaponData's vtable); the function's name is not known. Saves the weapon form, the
-// value at +0x18 and the value at +0x38.
-void EquippedWeaponData_SaveGame(EquippedWeaponDataSaveView* data, EquippedWeaponSaveBuffer* buffer)
-{
-    BGSSaveGameBuffer_SaveFormID(buffer, data->form, 0);
-    EquippedWeaponWrite(buffer, data->unk18);
-    BGSSaveGameBuffer_SaveDataEndian(buffer, &data->unk38, 4, 4, 0);
-}
-}   // namespace f4m_140e6f6e0
-
 // @f4 0x140e6f8a0
 // EquippedWeaponData::GetObjectType   aiprocess_middlehigh.cpp:1003
 namespace f4m_140e6f8b0 {
@@ -3142,102 +3094,6 @@ void AIProcess_SetupSubgraphData(Owner_140e724a0* owner, void* arg, RefCounted_1
         local->unk00(1);
 }
 }   // namespace f4m_140e724a0
-
-// @f4 0x140e72810
-// AIProcess::GetStanceData   aiprocess_middlehigh.cpp:2234
-namespace f4m_140e72820 {
-// src: RTTI
-class IAnimationStanceData
-{
-public:
-    virtual ~IAnimationStanceData() throw();
-
-    long refCount;  // src: Intrusive reference count used by stance data owners.
-};
-
-// src: PC_PDB_2019 0x140e72820
-struct BSTSmartPointerIntrusiveRefCount
-{
-    template <class T>
-    static void Acquire(T* ptr) throw()
-    {
-        if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
-    }
-
-    template <class T>
-    static void Release(T* ptr) throw()
-    {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
-            delete ptr;
-    }
-};
-
-// src: PC_PDB_2019 0x140e72820
-template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() throw() : pPtr(nullptr) {}
-
-    BSTSmartPointer(const BSTSmartPointer& other) throw()
-    {
-        T* ptr = other.pPtr;
-        pPtr = ptr;
-        RefCount::Acquire(ptr);
-    }
-
-    ~BSTSmartPointer() throw()
-    {
-        RefCount::Release(pPtr);
-    }
-
-    BSTSmartPointer& operator=(BSTSmartPointer&& other) throw()
-    {
-        if (pPtr != other.pPtr)
-        {
-            T* previous = pPtr;
-            pPtr = other.pPtr;
-            other.pPtr = previous;
-        }
-        return *this;
-    }
-
-    operator bool() const throw() { return pPtr != nullptr; }
-
-private:
-    T* pPtr;
-};
-
-class MiddleLowProcessData;
-
-// src: PC_PDB_2019 0x140e72820
-struct MiddleHighProcessData
-{
-    std::aligned_storage<0x350, 8>::type precedingProcessData;  // src: Opaque layout before the stance data member.
-    BSTSmartPointer<IAnimationStanceData> spStanceData;  // src: Stance data retrieved by AIProcess.
-};
-
-// src: PC_PDB_2019 0x140e72820
-class AIProcess
-{
-public:
-    bool GetStanceData(BSTSmartPointer<IAnimationStanceData>& arspStanceData) const throw();
-
-private:
-    MiddleLowProcessData* pMiddleLow;
-    MiddleHighProcessData* pMiddleHigh;
-};
-
-// src: PC_PDB_2019 0x140e72820
-bool AIProcess::GetStanceData(BSTSmartPointer<IAnimationStanceData>& arspStanceData) const throw()
-{
-    arspStanceData = pMiddleHigh
-        ? BSTSmartPointer<IAnimationStanceData>(pMiddleHigh->spStanceData)
-        : BSTSmartPointer<IAnimationStanceData>();
-    return static_cast<bool>(arspStanceData);
-}
-}   // namespace f4m_140e72820
 
 // @f4 0x140e728e0
 // AIProcess::GetNodeLocationData   aiprocess_middlehigh.cpp:2243
@@ -5994,34 +5850,6 @@ void AIProcess::CloseEyesInstantly(Actor& arActor)
         pFaceNode->FaceFlags() |= 0x100;
 }
 }   // namespace f4m_140e78c70
-
-// @f4 0x140e78cf0
-// AIProcess::GetCurrentEmotionalExpression   aiprocess_middlehigh.cpp:1507
-namespace f4m_140e78d00 {
-extern "C" void* AIProcess_GetFaceAnimationData();
-extern "C" void* BSFaceGenAnimationData_GetEmotionalExpression(void* self);
-extern "C" void BSFixedString_ctor(void* self, void* name);
-extern "C" void atexit_f(void* self);
-extern "C" uint32_t DAT_1458d4178;
-extern "C" char DAT_1458d4170;
-extern "C" char DAT_142c4bb83;
-extern "C" char QEmptyString_2_destroy_empty;
-
-extern "C" void* AIProcess_GetCurrentEmotionalExpression()
-{
-    void* result = AIProcess_GetFaceAnimationData();
-    if (result != nullptr) {
-        return BSFaceGenAnimationData_GetEmotionalExpression(result);
-    }
-    uint32_t flags = DAT_1458d4178;
-    if ((flags & 1) == 0) {
-        DAT_1458d4178 = flags | 1;
-        BSFixedString_ctor(&DAT_1458d4170, &DAT_142c4bb83);
-        atexit_f(&QEmptyString_2_destroy_empty);
-    }
-    return &DAT_1458d4170;
-}
-}   // namespace f4m_140e78d00
 
 // @f4 0x140e78dc0
 // AIProcess::GetReactedToDeadBody   aiprocess_middlehigh.cpp:6124
@@ -9552,61 +9380,6 @@ void BSTArray<T>::MiddleHighUtil_ClearCommandedActors()
 struct Element;
 template class BSTArray<Element*>;
 }   // namespace f4m_140e85350
-
-// @f4 0x140e85370
-// MiddleHighUtil::SaveQueuedItems   aiprocess_middlehigh.cpp:490
-namespace f4m_140e85380 {
-extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, void* a, uint32_t b);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" void ObjectEquipParams_SaveGame(void* self, void* writer);
-
-struct Cls_140e85380 {
-    Cls_140e85380* next;
-    void* unk08;
-    uint32_t unk10;
-    uint8_t unk14[0x24];
-    uint8_t unk38;
-};
-
-struct Writer_140e85380 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
-};
-
-extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(Cls_140e85380* self, Writer_140e85380* writer)
-{
-    uint32_t count = 0;
-    if (self != nullptr) {
-        do {
-            BGSSaveGameBuffer_SaveFormID(writer, self->unk08, 0);
-            uint32_t edi = writer->unk14 + 4;
-            uint32_t r15d = self->unk10;
-            if (edi > writer->capacity) {
-                BGSSaveGameBuffer_ExpandBuffer(writer, edi);
-            }
-            uint32_t ecx = writer->unk14;
-            uint8_t* rax = writer->data;
-            *reinterpret_cast<uint32_t*>(rax + ecx) = r15d;
-            writer->unk14 = edi;
-            uint8_t r15b = self->unk38;
-            ++edi;
-            if (edi > writer->capacity) {
-                BGSSaveGameBuffer_ExpandBuffer(writer, edi);
-            }
-            uint32_t r8d = writer->unk14;
-            uint8_t* rdx = writer->data;
-            *reinterpret_cast<uint8_t*>(rdx + r8d) = r15b;
-            writer->unk14 = edi;
-            ObjectEquipParams_SaveGame(&self->unk10, writer);
-            self = self->next;
-            ++count;
-        } while (self != nullptr);
-    }
-    return count;
-}
-}   // namespace f4m_140e85380
 
 // @f4 0x140e85430
 // MiddleHighUtil::LoadQueuedItems   aiprocess_middlehigh.cpp:502

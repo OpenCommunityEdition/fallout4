@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/physics/extensions/vehicle/suspension/default/hknpvehicledefaultsuspension.h"
 #include "havok/physics/physics/extensions/vehicle/suspension/hknpvehiclesuspension.h"
 #include "havok/source/common/base/container/array/hkarray.h"

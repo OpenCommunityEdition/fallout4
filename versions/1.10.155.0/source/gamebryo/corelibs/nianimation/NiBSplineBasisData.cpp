@@ -9,6 +9,10 @@ void NiBSplineBasisData::SetBasis(const NiBSplineBasis<float, 3> *pkBasisDegree3
     m_kBasisDegree3 = *pkBasisDegree3;
 }
 
+NiBSplineBasis<float, 3> &NiBSplineBasisData::GetDegree3Basis() {
+    return m_kBasisDegree3;
+}
+
 void NiBSplineBasisData::CopyMembers(NiBSplineBasisData *pkDest, NiCloningProcess &kCloning) {
     NiObject::CopyMembers(pkDest, kCloning);
     pkDest->m_kBasisDegree3 = m_kBasisDegree3;

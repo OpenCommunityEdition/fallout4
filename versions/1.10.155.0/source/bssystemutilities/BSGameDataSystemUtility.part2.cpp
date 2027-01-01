@@ -227,24 +227,6 @@ int BSGameDataSystemUtility_IsCCFile(__int64 filename)
 }
 }   // namespace f4m_14292baa0
 
-// @f4 0x14292bb20
-// BSGameDataSystemUtility::GetCCFile   bsgamedatasystemutility.cpp:227
-namespace f4m_14292bb30 {
-extern unsigned int DAT_146733988;
-extern unsigned __int64 DAT_146733978;
-unsigned int BSFixedString_QString(unsigned __int64);
-
-unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
-{
-	if ((unsigned int)auiArg0 < DAT_146733988)
-	{
-	return BSFixedString_QString(DAT_146733978 + ((unsigned __int64)((unsigned int)auiArg0) * 8));
-
-	}
-	return 0;
-}
-}   // namespace f4m_14292bb30
-
 // @f4 0x14292bb50
 // BSGameDataSystemUtility::IsDLCMasterFile   bsgamedatasystemutility.cpp:242
 namespace f4m_14292bb60 {

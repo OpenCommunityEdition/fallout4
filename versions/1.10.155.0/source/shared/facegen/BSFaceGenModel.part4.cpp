@@ -9,60 +9,6 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 
-// @f4 0x14067e880
-// BSFaceGenModelMeshData::BSFaceGenModelMeshData   bsfacegenmodel.cpp:66
-namespace f4m_14067e890 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20_14067e890(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    return fields;
-}
-}   // namespace f4m_14067e890
-
-// @f4 0x14067ea80
-// BSFaceGenModel::BSFaceGenModel   bsfacegenmodel.cpp:87
-namespace f4m_14067ea90 {
-struct RefCounted_14067ea90
-{
-    long refCount;   
-};
-
-// src: RTTI
-struct BSFaceGenModel
-{
-    void* vtable;              
-    uint32_t unk08;            
-    uint32_t unk0c;            
-    RefCounted_14067ea90* unk10;         
-    uint32_t unk18;            
-};
-
-extern void* DAT_142c4cc38;
-extern void* DAT_142ceacf0;
-extern long NiRefObject_ms_uiObjects;
-
-BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, BSFaceGenModel* source)
-{
-    self->vtable = &DAT_142c4cc38;
-    self->unk08 = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-
-    self->vtable = &DAT_142ceacf0;
-
-    self->unk10 = source->unk10;
-    RefCounted_14067ea90* ref = source->unk10;
-    if (ref)
-        _InterlockedIncrement(&ref->refCount);
-
-    self->unk18 = 0;
-    return self;
-}
-}   // namespace f4m_14067ea90
-
 // @f4 0x14067eb00
 // BSFaceGenModel::GetSkinInstance   bsfacegenmodel.cpp:104
 namespace f4m_14067eb10 {
@@ -502,24 +448,6 @@ void BSFaceGenModel::UnloadMeshData() {
     }
 }
 }   // namespace f4m_14067f080
-
-// @f4 0x14067f4f0
-// BSFaceGenModelExtraData::InitSDM   bsfacegenmodel.cpp:308
-namespace f4m_14067f500 {
-extern "C" void* BSFixedString_ctor(void* self, const char* str);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSFixedString_op_assign_2(void* self, void* str);
-extern "C" char DAT_142ceae80;
-extern "C" char BSFaceGenModelExtraData_sTag;
-
-extern "C" void BSFaceGenModelExtraData_InitSDM()
-{
-    char buffer[8];
-    void* str = BSFixedString_ctor(buffer, &DAT_142ceae80);
-    BSFixedString_op_assign_2(&BSFaceGenModelExtraData_sTag, str);
-    BSFixedString_dtor(buffer);
-}
-}   // namespace f4m_14067f500
 
 // @f4 0x14067f740
 // BSFaceGenDB::TRI::DBTraits::ArgsType::ArgsType   bsfacegendb.h:61

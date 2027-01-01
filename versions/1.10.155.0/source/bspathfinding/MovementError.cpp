@@ -5,6 +5,8 @@ MovementErrorTracker::MovementErrorTracker() : fTimeWindow(2.0f), fTotalTime(FLT
                                            fTotalPredictedDisplacement(FLT_MAX), fTotalActualDisplacement(FLT_MAX), ErrorBufferSize(0),
                                            ErrorFrameCurrentIndex(0), Buffering(false) {}
 
+MovementErrorTracker::~MovementErrorTracker() {}
+
 void MovementErrorTracker::IncrementCurrentIndex() {
     ++ErrorFrameCurrentIndex;
     if (ErrorFrameCurrentIndex >= ErrorBufferSize) {

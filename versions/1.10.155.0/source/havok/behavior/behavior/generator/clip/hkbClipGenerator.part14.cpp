@@ -12,16 +12,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x1418aa020
-// hkbClipTrigger::hkbClipTrigger   hkbclipgenerator.cpp:1864
-namespace f4m_1418aa030 {
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
-void* hkbClipTrigger_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1418aa030
-
 // @f4 0x1418ab250
 // hkbClipGenerator::deactivate   hkbclipgenerator.cpp:1159
 namespace f4m_1418ab260 {
@@ -363,28 +353,6 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
     return false;
 }
 }   // namespace f4m_1418ab4f0
-
-// @f4 0x1418ab690
-// hkbClipGenerator::cloneNode   hkbclipgenerator.cpp:1301
-namespace f4m_1418ab6a0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
-
-void hkbClipGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x160));
-  if (value1 == 0) {
-    return;
-  }
-  hkbClipGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_1418ab6a0
 
 // @f4 0x1418abdb0
 // hkbClipGenerator::setLocalTime   hkbclipgenerator.cpp:1306

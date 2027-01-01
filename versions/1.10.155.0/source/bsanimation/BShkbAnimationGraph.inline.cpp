@@ -170,6 +170,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -854,14 +862,18 @@ template hkaBone const & hkArrayBase<hkaBone>::operator[](int) const;
 template hkbVariableValue & hkArrayBase<hkbVariableValue>::operator[](int);
 template hkbVariableValue const & hkArrayBase<hkbVariableValue>::operator[](int) const;
 template CachedBodyInitData & hkFixedArray<CachedBodyInitData>::operator[](int);
-template hkPadSpu<CachedBodyInitData *>::operator CachedBodyInitData *() const;
-template hkPadSpu<hkbGeneratorOutputUtils::TrackInfo *>::operator hkbGeneratorOutputUtils::TrackInfo *() const;
-template hkRefPtr<hkbAnimationBindingSet>::operator hkbAnimationBindingSet *() const;
-template hkRefPtr<hkbCharacterStringData>::operator hkbCharacterStringData *() const;
-template hkRefPtr<hkbHandIkDriver>::operator hkbHandIkDriver *() const;
-template hkRefPtr<hkbRagdollDriver>::operator hkbRagdollDriver *() const;
-template hkRefPtr<hkbSymbolIdMap>::operator hkbSymbolIdMap *() const;
-template hkRefPtr<hkbnpPhysicsInterface>::operator hkbnpPhysicsInterface *() const;
+template struct EmitConversion<hkPadSpu<CachedBodyInitData *>, CachedBodyInitData *>;
+template struct EmitConversion<hkPadSpu<hkbGeneratorOutputUtils::TrackInfo *>, hkbGeneratorOutputUtils::TrackInfo *>;
+template struct EmitConversion<hkRefPtr<hkaSkeleton const>, hkaSkeleton const *>;
+template struct EmitConversion<hkRefPtr<hkaSkeletonMapper const>, hkaSkeletonMapper const *>;
+template struct EmitConversion<hkRefPtr<hkbAnimationBindingSet>, hkbAnimationBindingSet *>;
+template struct EmitConversion<hkRefPtr<hkbCharacterStringData>, hkbCharacterStringData *>;
+template struct EmitConversion<hkRefPtr<hkbHandIkDriver>, hkbHandIkDriver *>;
+template struct EmitConversion<hkRefPtr<hkbHandIkDriverInfo>, hkbHandIkDriverInfo *>;
+template struct EmitConversion<hkRefPtr<hkbRagdollDriver>, hkbRagdollDriver *>;
+template struct EmitConversion<hkRefPtr<hkbSymbolIdMap>, hkbSymbolIdMap *>;
+template struct EmitConversion<hkRefPtr<hkbnpPhysicsInterface>, hkbnpPhysicsInterface *>;
+template struct EmitConversion<hkRefPtr<hknpPhysicsSystem>, hknpPhysicsSystem *>;
 template hkaSkeletonMapper const * hkRefPtr<hkaSkeletonMapper const>::operator->() const;
 template hkbBehaviorGraph * hkRefPtr<hkbBehaviorGraph>::operator->() const;
 template BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData> * BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
@@ -1634,7 +1646,7 @@ template hkLocalBuffer<hkQsTransformf>::hkLocalBuffer(int, char const *);
 template hkPadSpu<hkQsTransformf *>::hkPadSpu();
 template hkLocalBuffer<hkQsTransformf>::~hkLocalBuffer();
 template void hkPadSpu<hkQsTransformf *>::operator=(hkQsTransformf *);
-template hkPadSpu<hkQsTransformf *>::operator hkQsTransformf *() const;
+template struct EmitConversion<hkPadSpu<hkQsTransformf *>, hkQsTransformf *>;
 template unsigned int BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::Add(BSTTuple<BSFixedString, float> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::AddUninitialized();
 template LoadedBehavior const & BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<16>>::GetAt(unsigned int) const;

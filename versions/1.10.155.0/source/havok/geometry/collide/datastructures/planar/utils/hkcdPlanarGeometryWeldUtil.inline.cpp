@@ -5,6 +5,7 @@
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/largeint/hksimdint.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 __m128d (*phkMath_twoFabs)(const __m128d &) = &hkMath::twoFabs;

@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiBSplineColorInterpolator::NiBSplineColorInterpolator(NiBSplineData *pkData, unsigned int kColorACPHandle,
     NiBSplineBasisData *pkBasisData) : NiBSplineInterpolator(pkData, pkBasisData) {
@@ -57,6 +58,12 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiBSplineColorInterpolator
 
+void NiBSplineColorInterpolator::LoadBinary(NiStream &kStream) {
+    NiBSplineInterpolator::LoadBinary(kStream);
+    m_kColorAValue.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_kColorACPHandle);
+}
+
 void NiBSplineColorInterpolator::LinkObject(NiStream &kStream) {
     NiBSplineInterpolator::LinkObject(kStream);
 }
@@ -64,6 +71,12 @@ void NiBSplineColorInterpolator::LinkObject(NiStream &kStream) {
 bool NiBSplineColorInterpolator::RegisterStreamables(NiStream &kStream) {
     bool bResult = NiBSplineInterpolator::RegisterStreamables(kStream);
     return bResult != false;
+}
+
+void NiBSplineColorInterpolator::SaveBinary(NiStream &kStream) {
+    NiBSplineInterpolator::SaveBinary(kStream);
+    m_kColorAValue.SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_kColorACPHandle);
 }
 
 bool NiBSplineColorInterpolator::IsEqual(NiObject *pkObject) {

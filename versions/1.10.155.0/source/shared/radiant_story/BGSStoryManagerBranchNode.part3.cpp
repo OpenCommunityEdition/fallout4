@@ -159,33 +159,6 @@ bool BGSStoryManagerBranchNode::RemoveChild(BGSStoryManagerNodeBase* apChild, bo
 }
 }   // namespace f4m_1407f12a0
 
-// @f4 0x1407f13f0
-// BGSStoryManagerBranchNode::GetQuestsStarted   bgsstorymanagerbranchnode.cpp:152
-namespace f4m_1407f1400 {
-struct Cls_1407f1400 {
-    uint8_t unk00[0x48];
-    void** items;
-    uint8_t unk50[0x8];
-    uint32_t count;
-};
-
-extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls_1407f1400* self)
-{
-    uint32_t total = 0;
-    uint32_t i = 0;
-    if (self->count > 0) {
-        do {
-            void* obj = self->items[i];
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            typedef uint32_t (__fastcall *Fn)(void*);
-            total += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
-            ++i;
-        } while (i < self->count);
-    }
-    return total;
-}
-}   // namespace f4m_1407f1400
-
 // @f4 0x142a6b1e0
 // `anonymous namespace'::`dynamic initializer for 'sBranchNodeFactory''   bgsstorymanagerbranchnode.cpp:19
 namespace f4m_142a6b1f0 {

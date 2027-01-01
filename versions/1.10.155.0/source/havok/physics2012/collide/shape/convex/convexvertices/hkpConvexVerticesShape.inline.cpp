@@ -1,17 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpConvexVerticesShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkFourTransposedPointsf;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkSphere;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -24,9 +22,7 @@ class __declspec(dllexport) hkSphere;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -70,4 +66,3 @@ template hkBool hkArrayBase<hkVector4f>::isEmpty() const;
 template void hkArrayBase<hkVector4f>::removeAt(int);
 template void hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkVector4f>::wasReallocated() const;
-#endif

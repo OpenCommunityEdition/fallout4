@@ -11,6 +11,7 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Requeste
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
@@ -26,6 +27,13 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Requeste
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #endif
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Add<BSFixedString const &, float>(BSFixedString const &, float);
 template unsigned int BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>::Add<float, AnimationSpeedInformationTypes::RequestedSpeed>(float, AnimationSpeedInformationTypes::RequestedSpeed);
 template unsigned int AddUnique<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapArrayAllocator>(BSTArray<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapArrayAllocator> &, AnimationSpeedInformationTypes::RequestedSpeed const &);

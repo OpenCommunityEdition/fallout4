@@ -83,50 +83,6 @@ PathingRequestClosePoint::PathingRequestClosePoint() :
 }
 }   // namespace f4m_14078e5e0
 
-// @f4 0x14078e640
-// PathingRequestClosePoint::PathingRequestClosePoint   pathingrequestclosepoint.cpp:55
-namespace f4m_14078e650 {
-extern "C" void PathingRequest_ctor(void* self, void* other);
-extern "C" void BSPathingLocation_ctor(void* dst, void* src);
-extern "C" void* DAT_142d00438;
-
-struct RefCounted_14078e650 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-struct Cls_14078e650 {
-    uint8_t unk00[0x140];
-    void* unk140;
-    uint8_t unk148[0x30];
-    uint32_t unk178;
-    uint32_t unk17c;
-    uint8_t unk180;
-    uint8_t unk181;
-    uint8_t unk182;
-    uint8_t unk183;
-};
-
-extern "C" Cls_14078e650* PathingRequestClosePoint_ctor(Cls_14078e650* self, Cls_14078e650* other)
-{
-    PathingRequest_ctor(self, other);
-    *reinterpret_cast<void**>(self) = &DAT_142d00438;
-    self->unk140 = other->unk140;
-    void* rax = other->unk140;
-    if (rax != nullptr) {
-        _InterlockedIncrement(&reinterpret_cast<RefCounted_14078e650*>(rax)->refCount);
-    }
-    BSPathingLocation_ctor(&self->unk148, &other->unk148);
-    self->unk178 = other->unk178;
-    self->unk17c = other->unk17c;
-    self->unk180 = other->unk180;
-    self->unk181 = other->unk181;
-    self->unk182 = other->unk182;
-    self->unk183 = other->unk183;
-    return self;
-}
-}   // namespace f4m_14078e650
-
 // @f4 0x14078e6f0
 // PathingRequestClosePoint::CopyTo   pathingrequestclosepoint.cpp:64
 namespace f4m_14078e700 {
@@ -209,33 +165,6 @@ void GraphData::PathingRequestClosePoint_CopyTo(GraphData* target) {
     target->flag183 = flag183;
 }
 }   // namespace f4m_14078e700
-
-// @f4 0x14078e7d0
-// PathingRequestClosePoint::ValidateGoal   pathingrequestclosepoint.cpp:138
-namespace f4m_14078e7e0 {
-class FUN_14078e7e0_Check
-{
-public:
-    virtual void Unk00();
-    virtual bool Passes(); // 0x08
-};
-
-// Reasoned: the check at 0x140 (true without one).
-struct FUN_14078e7e0_Owner
-{
-    bool PathingRequestClosePoint_ValidateGoal();
-
-    uint8_t               unk000[0x140];
-    FUN_14078e7e0_Check* check; // 0x140
-};
-
-bool FUN_14078e7e0_Owner::PathingRequestClosePoint_ValidateGoal()
-{
-    if (check)
-        return check->Passes();
-    return true;
-}
-}   // namespace f4m_14078e7e0
 
 // @f4 0x14078e7f0
 // PathingRequestClosePoint::GetType   pathingrequestclosepoint.cpp:83
@@ -756,48 +685,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
     return creator;
 }
 }   // namespace f4m_14078ed80
-
-// @f4 0x14078edc0
-// PathingRequestClosePoint::`scalar deleting destructor'
-namespace f4m_14078edd0 {
-extern "C" void BSPathingLocation_dtor(void* self);
-extern "C" void PathingRequest_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct FUN_14078edd0_Ref {
-    void* vtable;
-    volatile long refCount;
-};
-
-extern "C" void* PathingRequestClosePoint_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x148);
-
-    FUN_14078edd0_Ref* ref = *reinterpret_cast<FUN_14078edd0_Ref**>(p + 0x140);
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (*ReleaseFn)(FUN_14078edd0_Ref*, int);
-            ReleaseFn fn = *reinterpret_cast<ReleaseFn*>(ref->vtable);
-            fn(ref, 1);
-        }
-    }
-
-    PathingRequest_dtor(self);
-
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-
-    return self;
-}
-}   // namespace f4m_14078edd0
 
 // @f4 0x142a65e40
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestClosePoint''   pathingrequestclosepoint.cpp:19

@@ -18,6 +18,8 @@
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptdistanceeventhandler.h"
@@ -25,6 +27,8 @@
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template void BSTArray<BSTSmartPointer<GameScript::Internal::DistanceEventData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<GameScript::Internal::DistanceEventData, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<GameScript::Internal::DistanceEventData, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[24]>(char const (&)[24], BSScript::ErrorLogger::Severity) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[97]>(char const (&)[97], BSScript::ErrorLogger::Severity) const;

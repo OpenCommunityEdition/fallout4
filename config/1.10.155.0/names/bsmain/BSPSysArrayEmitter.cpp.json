@@ -28,8 +28,6 @@
 "?BSFixedString_dtor@f4m_142bfe530@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSPSysArrayEmitter_ClearAll@f4m_141cc1e40@@YAXPEAUItemArray_141cc1e40@1@@Z": "?ClearAll@BSPSysArrayEmitter@@QEAAXXZ",
 "?BSPSysArrayEmitter_GetAPoint@f4m_141cc1fc0@@YAXPEAUCoverPath@1@PEAMPEAX@Z": "?GetAPoint@BSPSysArrayEmitter@@IEAAXAEAVNiPoint3@@0@Z",
-"?BSPSysArrayEmitter_SetEmitterObj@f4m_141cc1a40@@YAXPEAURecord_141cc1a40@1@PEAX@Z": "?SetEmitterObj@BSPSysArrayEmitter@@UEAAXPEAVNiAVObject@@@Z",
-"?BSPSysArrayEmitter_SetupArray@f4m_141cc1a40@@YAXPEAURecord_141cc1a40@1@@Z": "?SetupArray@BSPSysArrayEmitter@@QEAAXXZ",
 "?BSPSysArrayEmitter_SetupArray@f4m_141cc1c20@@YAXPEAUOwner_141cc1c20@1@@Z": "?SetupArray@BSPSysArrayEmitter@@QEAAXXZ",
 "?BSPSysArrayEmitter_ms_RTTI@f4m_142af4920@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysArrayEmitter@@2VNiRTTI@@B",
 "?CopyMembers@BSPSysArrayEmitter@f4m_141cc16f0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSPSysArrayEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",

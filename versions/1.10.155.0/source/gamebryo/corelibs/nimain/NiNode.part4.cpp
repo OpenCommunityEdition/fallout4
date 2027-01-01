@@ -128,59 +128,6 @@ Array children;void NiAVObject_CopyMembers(Object*,Clone*);void NiNode_CopyMembe
 void Object::NiNode_CopyMembers(Object* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
 }   // namespace f4m_141b984c0
 
-// @f4 0x141b98550
-// NiNode::LoadBinary   ninode.cpp:902
-namespace f4m_141b98560 {
-// Loads the node as any object, skips its two link IDs (the second only in older streams) and clears flag bit 44.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// BSStreamHeader after CommonLibF4 NiStream.h.
-struct BSStreamHeader
-{
-    uint32_t version;   // 000
-};
-
-// src: RTTI (NiStream); bsStreamHeader after CommonLibF4 NiStream.h
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    void NiStream_ReadMultipleLinkIDs();   // skips a link ID
-
-    BSStreamHeader bsStreamHeader;   // 008
-};
-
-// src: RTTI (NiAVObject); flags after CommonLibF4 NiAVObject.h
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    void NiAVObject_LoadBinary(NiStream& stream);   // NiAVObject's LoadBinary
-
-    unsigned char unknown008[0x100];
-    uint64_t flags;   // 108
-};
-
-// src: RTTI (NiNode)
-class NiNode : public NiAVObject
-{
-public:
-    void NiNode_LoadBinary(NiStream& stream);   // LoadBinary
-};
-
-void NiNode::NiNode_LoadBinary(NiStream& stream)
-{
-    NiAVObject::NiAVObject_LoadBinary(stream);
-    stream.NiStream_ReadMultipleLinkIDs();
-    if (stream.bsStreamHeader.version < 0x6B)
-        stream.NiStream_ReadMultipleLinkIDs();
-    flags &= ~(1ull << 44);
-}
-}   // namespace f4m_141b98560
-
 // @f4 0x141b985a0
 // NiNode::LinkObject   ninode.cpp:918
 namespace f4m_141b985b0 {

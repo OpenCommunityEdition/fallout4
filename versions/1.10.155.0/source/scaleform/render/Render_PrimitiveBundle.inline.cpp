@@ -14,6 +14,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Primitive; 
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) RQPrepareBuffer; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntry; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -26,6 +27,14 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) RQPrepareB
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_primitivebundle.h"
 #include "scaleform/render/render_queue.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -86,7 +95,15 @@ template bool Scaleform::Ptr<Scaleform::Render::Bundle>::operator!=(Scaleform::R
 template Scaleform::Render::BundleEntry *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator Scaleform::Render::ComplexMesh *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::BlendModeBundle>, Scaleform::Render::BlendModeBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ComplexMesh>, Scaleform::Render::ComplexMesh *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ComplexPrimitiveBundle>, Scaleform::Render::ComplexPrimitiveBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::DrawableBundle>, Scaleform::Render::DrawableBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::FilterBundle>, Scaleform::Render::FilterBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MaskBundle>, Scaleform::Render::MaskBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ProjectionMatrix3DBundle>, Scaleform::Render::ProjectionMatrix3DBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::UserDataBundle>, Scaleform::Render::UserDataBundle *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ViewMatrix3DBundle>, Scaleform::Render::ViewMatrix3DBundle *>;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Construct(void *, Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const &);

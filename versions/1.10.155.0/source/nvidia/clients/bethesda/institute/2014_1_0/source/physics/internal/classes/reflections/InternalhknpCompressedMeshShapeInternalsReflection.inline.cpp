@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -13,7 +14,5 @@ __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpCompressedMeshShapeTreeDataRun>::hkArrayBase(hkFinishLoadedObjectFlag);
 
-#ifdef BETAVERSION
 template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<unsigned __int64>::hkArrayBase(hkFinishLoadedObjectFlag);
-#endif

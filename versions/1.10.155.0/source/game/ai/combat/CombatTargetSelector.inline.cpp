@@ -41,7 +41,15 @@ class __declspec(dllexport) CombatUnreachableTargetAddedEvent;
 #include "game/ai/combat/combatdefs.h"
 #endif
 
-template CombatPtr::operator CombatTargetSelectorStandard *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatPtr, CombatTargetSelectorStandard *>;
 template CombatDelegateUtilities::CombatDelegateFactory1<CombatTargetSelectorStandard, void, CombatUnreachableTargetAddedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatTargetSelectorStandard, void, CombatUnreachableTargetAddedEvent const &>(void (CombatTargetSelectorStandard::*)(CombatUnreachableTargetAddedEvent const &));
 template void CombatEventSource::Register<CombatUnreachableTargetAddedEvent const>(CombatDelegate<void (CombatUnreachableTargetAddedEvent const &)> const &);
 template void CombatEventSource::Unregister<CombatUnreachableTargetAddedEvent const>(CombatPtr const &);

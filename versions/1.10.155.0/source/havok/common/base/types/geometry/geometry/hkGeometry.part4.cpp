@@ -3,25 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x14182f110
-// hkGeometry::hkGeometry   hkgeometry.cpp:26
-namespace f4m_14182f120 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142c68178[];
-
-Object* hkGeometry_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142c68178;
-    return apArg1;
-}
-}   // namespace f4m_14182f120
-
 // @f4 0x14182f130
 // hkGeometry::clear   hkgeometry.cpp:32
 namespace f4m_14182f140 {

@@ -3609,36 +3609,6 @@ void ModManager_StartInitModManager(const Unknown140b64dc0Value& first, const Un
 }
 }   // namespace f4m_140b64dc0
 
-// @f4 0x140b65720
-// ModManager::onLoginSuccess   mainmenu_modmanager.cpp:1281
-namespace f4m_140b65730 {
-
-extern uint32_t ModManager_QueuedActions;
-
-void ModManager_ShowSpinnerText(const char*);
-
-void ModManager_onLoginSuccess()
-{
-    ModManager_ShowSpinnerText("$Waiting for data...");
-    ModManager_QueuedActions |= 2;
-}
-}   // namespace f4m_140b65730
-
-// @f4 0x140b65b30
-// ModManager::onInitEULAAccepted   mainmenu_modmanager.cpp:1330
-namespace f4m_140b65b40 {
-
-extern uint32_t ModManager_QueuedActions;
-
-void ModManager_ShowSpinnerText(const char*);
-
-void ModManager_onInitEULAAccepted()
-{
-    ModManager_ShowSpinnerText("$Waiting for data...");
-    ModManager_QueuedActions |= 2;
-}
-}   // namespace f4m_140b65b40
-
 // @f4 0x140b67a10
 // ModManager::InitModsStagingFolders   mainmenu_modmanager.cpp:1083
 namespace f4m_140b67a20 {
@@ -6737,21 +6707,6 @@ uint32_t lambda_62b8d407_op_call(uint64_t a0, uint64_t a1)
 }
 }   // namespace f4m_140b74250
 
-// @f4 0x140b74880
-// ModManager::VirtualKeyboardDone   mainmenu_modmanager.cpp:4231
-namespace f4m_140b74890 {
-extern unsigned int ModManager_QueuedActions;
-extern char ModManager_strEnteredText[];
-unsigned __int64 BSStringT_Set(void*, unsigned __int64, unsigned int);
-
-void ModManager_VirtualKeyboardDone(void*, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = BSStringT_Set(ModManager_strEnteredText, auiArg1, 0);
-	unsigned __int64 v0 = r0;
-	ModManager_QueuedActions = ModManager_QueuedActions | 8;
-}
-}   // namespace f4m_140b74890
-
 // @f4 0x140b748b0
 // ModManager::ConfirmCloseManager   mainmenu_modmanager.cpp:4255
 #pragma push_macro("SF_INLINE")
@@ -7087,114 +7042,6 @@ int Find_2(SearchArray* array, SearchValue* target, uint32_t startIndex)
     return found;
 }
 }   // namespace f4m_140b75720
-
-// @f4 0x140b75800
-// Find<BSStringT<char,-1,DynamicMemoryManagementPol>,ArrayEqualFunctor<BSStringT<char,-1,DynamicMemoryManagementPol>,BSStringT<char,-1,DynamicMemoryManagementPol> >,BSTArrayHeapAllocator,BSStringT<char,   bstarrayalg.h:197
-namespace f4m_140b75810 {
-template<class Char, int Max> class DynamicMemoryManagementPol {};
-template<class Char, int Max, template<class, int> class Policy>
-class BSStringT : public Policy<Char, Max> {
-    Char* pString;
-    unsigned short sLen, sMaxLen;
-public:
-    const Char* c_str() const { return pString ? pString : ""; }
-
-    int StrCmp(const BSStringT& arString, bool abIgnoreCase) const {
-        const Char* rhs = arString.c_str();
-        const Char* lhs = c_str();
-        int result = 0;
-        if (rhs)
-            result = abIgnoreCase ? _stricmp(lhs, rhs) : strcmp(lhs, rhs);
-        else if (pString)
-            result = 1;
-        return result;
-    }
-
-    bool operator==(const BSStringT& other) const {
-        return !StrCmp(other, true);
-    }
-};
-
-template<class T, class U> struct ArrayEqualFunctor {
-    bool operator()(const T& lhs, const U& rhs) const { return lhs == rhs; }
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
-
-template<class T, class Functor, class Allocator, class Value>
-// src: PC_PDB_2019 0x140b75810
-unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
-              unsigned aiStartIndex, const Functor& arFunctor)
-{
-    unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
-        if (arFunctor(arArray[i], arValue))
-            found = i;
-    }
-    return found;
-}
-
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-typedef ArrayEqualFunctor<BSString, BSString> StringEqual;
-template unsigned Find<BSString, StringEqual, BSTArrayHeapAllocator, BSString>(
-    const BSTArray<BSString, BSTArrayHeapAllocator>&, const BSString&, unsigned, const StringEqual&);
-}   // namespace f4m_140b75810
-
-// @f4 0x140b758a0
-// Find<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator,BSStringT<char,-1,DynamicMemoryManagementPol> >   bstarrayalg.h:220
-namespace f4m_140b758b0 {
-template<class Char, int Max> class DynamicMemoryManagementPol {};
-template<class Char, int Max, template<class, int> class Policy>
-class BSStringT : public Policy<Char, Max> {
-    Char* pString;
-    unsigned short sLen, sMaxLen;
-public:
-    const Char* c_str() const { return pString ? pString : ""; }
-
-    int StrCmp(const BSStringT& arString, bool abIgnoreCase) const {
-        const Char* rhs = arString.c_str();
-        const Char* lhs = c_str();
-        int result = 0;
-        if (rhs)
-            result = abIgnoreCase ? _stricmp(lhs, rhs) : strcmp(lhs, rhs);
-        else if (pString)
-            result = 1;
-        return result;
-    }
-
-    bool operator==(const BSStringT& other) const {
-        return !StrCmp(other, true);
-    }
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
-
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-template<class T, class Allocator, class Value>
-unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue);
-
-template<>
-// src: PC_PDB_2019 0x140b758b0
-unsigned Find<BSString, BSTArrayHeapAllocator, BSString>(const BSTArray<BSString, BSTArrayHeapAllocator>& arArray, const BSString& arValue)
-{
-    unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = 0; i < size && found == ~0u; ++i) {
-        if (arArray[i] == arValue)
-            found = i;
-    }
-    return found;
-}
-}   // namespace f4m_140b758b0
 
 // @f4 0x140b759a0
 // BSTArray<BSFixedString,BSTArrayHeapAllocator>::ForEach<<lambda_62b8d407030e50810453455d6c549fd9> >   bstarray.h:700
@@ -8318,40 +8165,6 @@ void ModManager_StringStringRequest_dtor(uint64_t *argument1)
 }
 }   // namespace f4m_140b78070
 
-// @f4 0x140b78410
-// ModManager::DeleteLibraryMod_ConfirmCallback::operator()   mainmenu_modmanager.cpp:3775
-namespace f4m_140b78420 {
-extern "C" {
-    extern void ModManager_DoDeleteModFromLibrary(void* rcx);
-}
-
-extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_op_call(void* rcx, uint8_t dl)
-{
-    if (dl == 1)
-    {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0x10);
-        ModManager_DoDeleteModFromLibrary(next_rcx);
-    }
-}
-}   // namespace f4m_140b78420
-
-// @f4 0x140b78420
-// ModManager::DeleteMod_ConfirmCallback::operator()   mainmenu_modmanager.cpp:3754
-namespace f4m_140b78430 {
-extern "C" {
-    extern void ModManager_DoDeleteMod(void* rcx);
-}
-
-extern "C" void ModManager_DeleteMod_ConfirmCallback_op_call(void* rcx, uint8_t dl)
-{
-    if (dl == 1)
-    {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0x10);
-        ModManager_DoDeleteMod(next_rcx);
-    }
-}
-}   // namespace f4m_140b78430
-
 // @f4 0x140b78430
 // ModManager::ModsChanged_ConfirmResetCallback::operator()   mainmenu_modmanager.cpp:1069
 namespace f4m_140b78440 {
@@ -8382,25 +8195,6 @@ void FUN_140b78440_Object::ModManager_ModsChanged_ConfirmResetCallback_op_call(b
     }
 }
 }   // namespace f4m_140b78440
-
-// @f4 0x140b78450
-// ModManager::ReportMod_CategoryCallback::operator()   mainmenu_modmanager.cpp:2023
-namespace f4m_140b78460 {
-uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
-
-void ModManager_ReportMod_CategoryCallback_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(static_cast<uint8_t>(arg2) != 7)) {
-        ModManager_DoReportMod((arg1 + 16), 0);
-        return;
-    }
-    if (!(static_cast<uint8_t>(arg2) == 8)) {
-        ModManager_DoReportMod((arg1 + 16), (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(arg2)))) + 1));
-        return;
-    }
-    return;
-}
-}   // namespace f4m_140b78460
 
 // @f4 0x140b78750
 // ModManager::DownloadedTextureData::`vector deleting destructor'
@@ -9184,26 +8978,6 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }
 }   // namespace f4m_140b79950
 
-// @f4 0x140b79a00
-// ModManager::DownloadedTextureData::GetUsage   mainmenu_modmanager.cpp:432
-namespace f4m_140b79a10 {
-// The 32-bit value the object keeps at +0x18.
-struct UnkObject_140b7a1a0 {
-    int32_t unk00;  // +0x00
-    int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
-    int32_t unk0c;  // +0x0c
-    int32_t unk10;  // +0x10
-    int32_t unk14;  // +0x14
-    int32_t unk18;  // +0x18
-};
-
-int32_t ModManager_DownloadedTextureData_GetUsage(UnkObject_140b7a1a0 *object)
-{
-    return object->unk18;
-}
-}   // namespace f4m_140b79a10
-
 // @f4 0x140b79ae0
 // ModManager::DownloadedTextureData::IsTextureNameMatch   mainmenu_modmanager.cpp:489
 namespace f4m_140b79af0 {
@@ -9228,19 +9002,6 @@ extern "C" bool ModManager_DownloadedTextureData_IsTextureNameMatch(void* self, 
     return false;
 }
 }   // namespace f4m_140b79af0
-
-// @f4 0x140b79f70
-// ModManager::DownloadedTextureData::SetTexture   mainmenu_modmanager.cpp:442
-namespace f4m_140b79f80 {
-void BSScaleformExternalTexture_SetTexture(void*);
-void BSScaleformExternalTexture_QGamebryoTexture(void*);
-
-void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
-{
-    BSScaleformExternalTexture_SetTexture(apArg1);
-    BSScaleformExternalTexture_QGamebryoTexture(apArg1);
-}
-}   // namespace f4m_140b79f80
 
 // @f4 0x142a86010
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

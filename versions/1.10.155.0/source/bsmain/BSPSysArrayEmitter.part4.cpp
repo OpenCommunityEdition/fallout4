@@ -281,23 +281,6 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 }
 }   // namespace f4m_141cc1880
 
-// @f4 0x141cc1a30
-// BSPSysArrayEmitter::SetEmitterObj   bspsysarrayemitter.cpp:595
-namespace f4m_141cc1a40 {
-struct Record_141cc1a40
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68;
-    void* object;
-};
-extern void BSPSysArrayEmitter_SetupArray(Record_141cc1a40* record);
-
-void BSPSysArrayEmitter_SetEmitterObj(Record_141cc1a40* record, void* object)
-{
-    record->object = object;
-    BSPSysArrayEmitter_SetupArray(record);
-}
-}   // namespace f4m_141cc1a40
-
 // @f4 0x141cc1c10
 // BSPSysArrayEmitter::SetupArray   bspsysarrayemitter.cpp:356
 namespace f4m_141cc1c20 {

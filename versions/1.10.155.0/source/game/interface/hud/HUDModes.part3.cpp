@@ -61,35 +61,6 @@ extern "C" void* GetTopMode_f(Cls_140a4ee40* self)
 }
 }   // namespace f4m_140a4ee40
 
-// @f4 0x140a4eea0
-// HUDModes::HUDModes   hudmodes.cpp:483
-namespace f4m_140a4eeb0 {
-// The allocator constructor at 0x141b10fd0: clears the block pointer and capacity.  src: shared header note
-extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator);
-
-// The array-base constructor at 0x141b10d00: clears the element count.  src: shared header note
-extern "C" void* BSTArrayBase_ctor(void* base);
-
-// The object built here: a heap-backed array header, then a count and a flag.  src: reasoned name
-struct ArrayHolder {
-    BSTArrayHeapAllocator heap;  // 0x00
-    BSTArrayBase base;           // 0x10
-    char pad14[4];               // 0x14
-    uint32_t field18;            // 0x18
-    uint8_t field1c;             // 0x1c
-};
-
-// Initializes the array header and clears the holder's count and flag.  src: reasoned name
-void* InitArrayHolder(ArrayHolder* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->heap);
-    BSTArrayBase_ctor(&self->base);
-    self->field18 = 0;
-    self->field1c = 0;
-    return self;
-}
-}   // namespace f4m_140a4eeb0
-
 // @f4 0x140a4f490
 // nsHUDModes::GetCharGenHUDMode   hudmodes.cpp:556
 namespace f4m_140a4f4a0 {

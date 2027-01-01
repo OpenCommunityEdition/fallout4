@@ -16,9 +16,12 @@
 #include "bscore/bsttuple.h"
 #include "bscore/memorymanager.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkragdollpenetrationutil.h"
 #include "bshavok/bsclothextradata.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsutilities.h"
+#include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -46,16 +49,22 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "shared/ai/bgsattackdata.h"
 #include "shared/ai/package.h"
+#include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/formcomponents/bgspreloadable.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
@@ -65,13 +74,16 @@
 #include "shared/misc/globalfunc.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/character/tesidleform.h"
+#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgsautoweaponsounddef.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
@@ -160,6 +172,21 @@ void ClearDeferredHideLimbs(MiddleHighProcessData &arData) {
     arData.pHeadDeferredHideLimb = 0;
 }
 
+unsigned int SaveQueuedItems(QueuedItem *apHead, BGSSaveFormBuffer *apSaveGameBuffer) {
+    unsigned int uicount = 0;
+    if (apHead) {
+        do {
+            apSaveGameBuffer->SaveFormID(apHead->pObject, 0);
+            apSaveGameBuffer->SaveData(&apHead->EquipParams.uiStackID, 4, 0);
+            apSaveGameBuffer->SaveData(&apHead->bEquip, 1, 0);
+            apHead->EquipParams.SaveGame(apSaveGameBuffer);
+            apHead = apHead->pNext;
+            ++uicount;
+        } while (apHead);
+    }
+    return uicount;
+}
+
 }  // namespace MiddleHighUtil
 
 void QueuedItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
@@ -209,6 +236,12 @@ void EquippedWeaponData::ReleaseSounds(bool abImmediate) {
         }
         hIdleSound.Release(true);
     }
+}
+
+void EquippedWeaponData::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer, const EquippedItem &) const {
+    apSaveGameBuffer->SaveFormID(pAmmo, 0);
+    apSaveGameBuffer->SaveData(&uiAmmoCount, 4, 0);
+    apSaveGameBuffer->SaveData(reinterpret_cast<const hkVector4f *>(&eAttackState), 4, 0);
 }
 
 MagicItem *AIProcess::GetCurrentPackageSpell() {
@@ -273,6 +306,13 @@ bool AIProcess::TransitionToExpression(Actor &arActor, const BSFixedString &arEx
     return true;
 }
 
+const BSFixedString &AIProcess::GetCurrentEmotionalExpression(Actor &arActor) {
+    BSFaceGenAnimationData *panimData = GetFaceAnimationData(arActor);
+    if (panimData)
+        return panimData->GetEmotionalExpression();
+    return BSFixedString::QEmptyString();
+}
+
 void AIProcess::ResetFaceData(Actor &arActor, float afOverTime) {
     BSFaceGenAnimationData *panimData = GetFaceAnimationData(arActor);
     if (panimData)
@@ -287,6 +327,22 @@ bool AIProcess::DidFaceChangeLastUpdate(Actor &arActor) {
 }
 
 SetAmmoItemInfoFunctor::SetAmmoItemInfoFunctor(TESBoundObject *apAmmoObj) : pAmmoObj(apAmmoObj) {}
+
+void AIProcess::QueueBodyPartData(const Actor &arActor, IO_TASK_PRIORITY aePriority) {
+    if (pMiddleHigh) {
+        BGSBodyPartData *pbdata = arActor.GetBodyPartData();
+        if (pbdata) {
+            pMiddleHigh->spBodyPartPreload = new QueuedFile(aePriority, 0, true);
+            BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> autoq(aePriority,
+                pMiddleHigh->spBodyPartPreload);
+            pbdata->QueueModels(autoq, aePriority, pMiddleHigh->spBodyPartPreload, 0);
+            if (arActor.GetRace())
+                arActor.GetRace()->QueueModels(autoq, aePriority, pMiddleHigh->spBodyPartPreload, 0);
+        }
+    } else {
+        arActor.GetEditorDead();
+    }
+}
 
 void AIProcess::ResolveEquipmentQueue(Actor *apActor) {
     if (!pMiddleHigh || !pMiddleHigh->pListItemstoEquipUnequip)
@@ -360,6 +416,11 @@ bool CompareSubGraphIdleRootDataByID(const SubGraphIdleRootData &arRootData, con
 }
 
 }  // namespace
+
+bool AIProcess::GetStanceData(BSTSmartPointer<IAnimationStanceData> &arspStanceData) const {
+    arspStanceData = pMiddleHigh ? pMiddleHigh->spStanceData : BSTSmartPointer<IAnimationStanceData>();
+    return arspStanceData.GetPtr() != 0;
+}
 
 const BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3> >> *AIProcess::GetNodeLocationDataArray() const {
     return pMiddleHigh ? &pMiddleHigh->NodeLocationArray : 0;
@@ -454,6 +515,12 @@ ActorPackage *AIProcess::GetActorPackageThatIsRunning() {
             return &ptr->RunOncePackage;
     }
     return &CurrentPackage;
+}
+
+bool AIProcess::GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil> &arRagdollPen) const {
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spempty;
+    arRagdollPen = *(pMiddleHigh ? &pMiddleHigh->spPenetrationDetectUtil : &spempty);
+    return arRagdollPen.GetPtr() ? true : false;
 }
 
 void AIProcess::ProcessGetUpOneHour(Actor *apActor) {
@@ -874,6 +941,11 @@ void AIProcess::SetTorchEvalTimer(float afTime) {
 void AIProcess::SetSleepingTimer(float afTime) {
     if (pMiddleHigh)
         pMiddleHigh->fSleepingTimer = afTime;
+}
+
+BSLightingShaderProperty *AIProcess::GetLightingShaderProperty() {
+    MiddleHighProcessData *sd = pMiddleHigh;
+    return *(sd ? &NiPointer<BSLightingShaderProperty>(sd->pLightingProperty) : &NiPointer<BSLightingShaderProperty>());
 }
 
 void AIProcess::SetLightingShaderProperty(BSLightingShaderProperty *apProp) {

@@ -11,6 +11,12 @@ bool BSUserContent::IsDownloadable() const {
     return bResult;
 }
 
+unsigned __int64 BSUserContent::GetDetailedImageSize(unsigned int auiImage) const {
+    if (auiImage < DetailedImages.QSize())
+        return DetailedImages[auiImage].QSize();
+    return 0;
+}
+
 void BSUserContent::GetPlatforms(BSTArray<BNetPlatform, BSTArrayHeapAllocator> &arPlatformsOut) const {
     Platforms.CopyTo(arPlatformsOut);
 }
@@ -35,6 +41,12 @@ void BSUserContent::ReleaseNote::Clear() {
     sUpdated.Set("", 0);
     sId.Set("", 0);
     iVersion = 0;
+}
+
+unsigned __int64 BSCreation::GetDetailedImageSize(unsigned int auiImage) const {
+    if (auiImage < DetailedImages.QSize())
+        return DetailedImages[auiImage].QSize();
+    return 0;
 }
 
 void BSCreation::GetCategories(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arCategoriesOut) const {

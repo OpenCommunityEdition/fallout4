@@ -2,6 +2,7 @@
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "sdk/directx/include/d3d9types.h"
+#include "sdk/directx/include/x3daudio.h"
 #include "sdk/directx/include/xaudio2.h"
 
 namespace {
@@ -21,6 +22,12 @@ void X3DVectorToNiPoint3(const _D3DVECTOR &arX3DVector, NiPoint3 &arPoint3) {
 }
 
 }  // namespace
+
+void BSXAudio2GameSound::GetEmitterPositionImpl(NiPoint3 &arPosition) const {
+    arPosition.x = Emitter.Position.x;
+    arPosition.y = Emitter.Position.z;
+    arPosition.z = Emitter.Position.y;
+}
 
 void BSXAudio2GameSound::WaitForSyncedSeek() {
     PauseImpl();

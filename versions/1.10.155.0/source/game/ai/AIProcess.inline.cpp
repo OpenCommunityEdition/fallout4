@@ -23,7 +23,9 @@ class __declspec(dllexport) Calendar;
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -66,6 +68,8 @@ template unsigned int ArrayPartitionRecursive<TESPackage *, int (TESPackage *, T
 template void ArrayQuickSortRecursive<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *), unsigned int, unsigned int);
 template void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::ConstructItems<ObjectstoAcquire const &>(unsigned int, unsigned int, ObjectstoAcquire const &);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::ConstructItems<EquippedItem const &>(unsigned int, unsigned int, EquippedItem const &);
+template unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<EquippedItem>, BSTArrayHeapAllocator, EquippedItem>(BSTArray<EquippedItem, BSTArrayHeapAllocator> const &, EquippedItem const &, ArrayQuickSortFunctor<EquippedItem> const &);
+template unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<EquippedItem>, BSTArrayHeapAllocator, EquippedItem>(BSTArray<EquippedItem, BSTArrayHeapAllocator> const &, EquippedItem const &, ArrayQuickSortFunctor<EquippedItem> const &, bool &);
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &) const;
 template void BGSInventoryList::ForEach<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &) const;
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
@@ -75,6 +79,7 @@ template void TESObjectREFR::ForEachInventoryItem<AIProcessPriv::AddIfHelper>(AI
 template void TESObjectREFR::ForEachInventoryItem<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &, bool) const;
 template void TESObjectREFR::ForEachInventoryItem<EvaluateInventoryFunctor>(EvaluateInventoryFunctor &, bool) const;
 template void QuickSort<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *));
+template unsigned int SortedInsert<EquippedItem, ArrayQuickSortFunctor<EquippedItem>, BSTArrayHeapAllocator>(BSTArray<EquippedItem, BSTArrayHeapAllocator> &, EquippedItem const &, ArrayQuickSortFunctor<EquippedItem> const &);
 template unsigned int SortedInsert<EquippedItem, BSTArrayHeapAllocator>(BSTArray<EquippedItem, BSTArrayHeapAllocator> &, EquippedItem const &);
 template BSScrapArray<ObjectstoAcquire>::BSScrapArray();
 template BSSimpleList<ObjectstoAcquire *>::BSSimpleList(ObjectstoAcquire *const &);
@@ -89,6 +94,7 @@ template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(Eq
 template TESPackage *& BSTArray<TESPackage *, BSScrapArrayAllocator>::operator[](unsigned int);
 template EquippedItem & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template int ArrayQuickSortFunctor<EquippedItem>::operator()(EquippedItem const &, EquippedItem const &) const;
 template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Add(ObjectstoAcquire const &);
 template void BSSimpleList<ObjectstoAcquire *>::AddHead(ObjectstoAcquire *const &, BSSimpleList<ObjectstoAcquire *> * (*)(ObjectstoAcquire *, void *), void *);
 template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
@@ -109,5 +115,6 @@ template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, N
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSSimpleList<ObjectstoAcquire *>::SetItem(ObjectstoAcquire *const &);
 template void BSTArray<TESPackage *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESPackage *, 8>::Swap(TESPackage **, TESPackage **);
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::end();

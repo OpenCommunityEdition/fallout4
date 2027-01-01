@@ -5,6 +5,7 @@ struct __declspec(dllexport) hkpDeformableLinConstraintAtom;
 class __declspec(dllexport) hkpDeformableFixedConstraintData;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/symmetricmatrix/hksymmetricmatrix3.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"

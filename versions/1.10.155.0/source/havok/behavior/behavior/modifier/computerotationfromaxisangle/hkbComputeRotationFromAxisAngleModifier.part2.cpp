@@ -38,40 +38,6 @@ void* hkbComputeRotationFromAxisAngleModifier_ctor(Object* apArg1)
 }
 }   // namespace f4m_141ece440
 
-// @f4 0x141ece480
-// hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier   hkbcomputerotationfromaxisanglemodifier.cpp:25
-namespace f4m_141ece490 {
-struct ModifierObject_141ece490;
-
-void hkbNode_ctor_2(ModifierObject_141ece490* self, const ModifierObject_141ece490* source);
-
-extern char DAT_142def588;
-extern char DAT_142e9df28;
-
-struct ModifierObject_141ece490
-{
-    void* vtable;                       
-    uint8_t unk08[0x50 - 0x08];         
-    uint8_t unk50;                      
-    uint8_t unk51[0x60 - 0x51];         
-    __m128 unk60;                       
-    __m128 unk70;                       
-    uint32_t unk80;                     
-};
-
-ModifierObject_141ece490* hkbComputeRotationFromAxisAngleModifier_ctor_2(ModifierObject_141ece490* self, const ModifierObject_141ece490* source)
-{
-    hkbNode_ctor_2(self, source);
-    self->vtable = &DAT_142def588;
-    self->unk50 = source->unk50;
-    self->vtable = &DAT_142e9df28;
-    self->unk60 = source->unk60;
-    self->unk70 = source->unk70;
-    self->unk80 = source->unk80;
-    return self;
-}
-}   // namespace f4m_141ece490
-
 // @f4 0x141ece4e0
 // hkbComputeRotationFromAxisAngleModifier::activate   hkbcomputerotationfromaxisanglemodifier.cpp:37
 namespace f4m_141ece4f0 {
@@ -88,28 +54,6 @@ void hkbComputeRotationFromAxisAngleModifier_activate(Object_141ece4f0* object)
     object->field60 = DAT_143828650;
 }
 }   // namespace f4m_141ece4f0
-
-// @f4 0x141ece500
-// hkbComputeRotationFromAxisAngleModifier::cloneNode   hkbcomputerotationfromaxisanglemodifier.cpp:43
-namespace f4m_141ece510 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeRotationFromAxisAngleModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbComputeRotationFromAxisAngleModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x90));
-  if (value1 == 0) {
-    return;
-  }
-  hkbComputeRotationFromAxisAngleModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ece510
 
 // @f4 0x141ece550
 // hkbComputeRotationFromAxisAngleModifier::modify   hkbcomputerotationfromaxisanglemodifier.cpp:48

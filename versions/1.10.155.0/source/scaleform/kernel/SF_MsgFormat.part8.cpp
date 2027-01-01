@@ -3452,40 +3452,6 @@ unsigned __int64 ScaleformLongFormatter::Scaleform_LongFormatter_GetSizeInternal
 }
 }   // namespace f4m_1421b8760
 
-// @f4 0x1421b87a0
-// Scaleform::DoubleFormatter::InitString   sf_msgformat.cpp:1374
-namespace f4m_1421b87b0 {
-// src: PC_PDB_2019 0x1421b87b0
-namespace Scaleform {
-
-struct LongFormatter {
-    unsigned __int64 unk08;    // offset 0x08
-    const char* pData;        // offset 0x10
-
-    virtual void InitString(char* pbuffer, unsigned __int64 size) const;
-};
-
-void LongFormatter::InitString(char* pbuffer, unsigned __int64 size) const
-{
-    const unsigned char* pHeader = reinterpret_cast<const unsigned char*>(this) - 8;
-    if (*pHeader)
-        memcpy(pbuffer, pData, size);
-}
-
-} // namespace Scaleform
-}   // namespace f4m_1421b87b0
-
-// @f4 0x1421b87c0
-// Scaleform::LongFormatter::InitString   sf_msgformat.cpp:944
-namespace f4m_1421b87d0 {
-// src: PC_PDB_2019 0x1421b87d0
-void Scaleform_LongFormatter_InitString(const void* self, char* pbuffer, unsigned __int64 size)
-{
-    if (*(const unsigned char*)((const char*)self - 8))
-        memcpy(pbuffer, *(const void* const*)((const char*)self + 0x10), size);
-}
-}   // namespace f4m_1421b87d0
-
 // @f4 0x1421b87e0
 // Scaleform::MsgFormat::InitString   sf_msgformat.cpp:2501
 namespace f4m_1421b87f0 {

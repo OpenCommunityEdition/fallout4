@@ -505,17 +505,6 @@ int hkBufferedStreamWriter::flushBuffer() {
 }
 }   // namespace f4m_1418975a0
 
-// @f4 0x1418976b0
-// hkBufferedStreamWriter::getClassType   hkbufferedstreamwriter.h:55
-namespace f4m_1418976c0 {
-extern unsigned char hkBufferedStreamWriterClass_f[];
-
-void* hkBufferedStreamWriter_getClassType()
-{
-    return hkBufferedStreamWriterClass_f;
-}
-}   // namespace f4m_1418976c0
-
 // @f4 0x142ae21c0
 // `dynamic initializer for 'hkBufferedStreamWriterClass''   hkbufferedstreamwriter.cpp:25
 namespace f4m_142ae21d0 {

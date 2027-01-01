@@ -4,6 +4,8 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor() : MyID(0) {}
+
 MovementPathManagerAgentLoadedAreaMonitor::~MovementPathManagerAgentLoadedAreaMonitor() {}
 
 const BSFixedString &MovementPathManagerAgentLoadedAreaMonitor::GetAgentType() const {

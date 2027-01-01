@@ -8,6 +8,7 @@ class __declspec(dllexport) hkaAnimation;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -20,6 +21,14 @@ class __declspec(dllexport) hkaAnimation;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void hkArrayUtil::constructWithArray<hkRefPtr<hkbGenerator>>(hkRefPtr<hkbGenerator> *, int, hkRefPtr<hkbGenerator> const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkSimdFloat32>(hkSimdFloat32 *, int, hkSimdFloat32 const *, hkTrait::TraitBool<0>);
@@ -40,6 +49,7 @@ template hkBool hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum, sig
 template hkBool hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum, signed char>::operator!=(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum) const;
 template hkRefPtr<hkbGenerator> & hkArrayBase<hkRefPtr<hkbGenerator>>::operator[](int);
 template hkRefPtr<hkbGenerator> const & hkArrayBase<hkRefPtr<hkbGenerator>>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkbParametricMotionGenerator::MotionSpaceType, signed char>, hkbParametricMotionGenerator::MotionSpaceType>;
 template void hkArrayBase<hkRefPtr<hkbGenerator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkSimdFloat32 * hkArrayBase<hkSimdFloat32>::_expandBy(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkRefPtr<hkbGenerator>>::_reserve(hkMemoryAllocator &, int);

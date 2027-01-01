@@ -5,7 +5,11 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combattacticalutilities.h"
+#include "game/ai/combat/projectile.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern CombatBlackboardKey<CombatSuppressiveFireBehavior *> CombatSuppressiveFireBehaviorKey;
@@ -20,6 +24,26 @@ AutoRegisterCombatObject<CombatSuppressiveFireBehavior> registerCombatSuppressiv
 
 CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior() {
     ClearSuppressor();
+}
+
+void CombatSuppressiveFireBehavior::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&ThreatLocation, sizeof(ThreatLocation), 0);
+    apSaveGameBuffer->SaveFormID(hSuppressor, 0);
+    apSaveGameBuffer->SaveFormID(hRequester, 0);
+    apSaveGameBuffer->SaveDataEndian(&eType, sizeof(eType), sizeof(eType), 0);
+    Flags.SaveGame(apSaveGameBuffer);
+    WaitTimer.SaveGame(apSaveGameBuffer);
+}
+
+void CombatSuppressiveFireBehavior::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&ThreatLocation, sizeof(ThreatLocation));
+    apLoadGameBuffer->LoadFormID(hSuppressor);
+    apLoadGameBuffer->LoadFormID(hRequester);
+    apLoadGameBuffer->LoadDataEndian(&eType, sizeof(eType), sizeof(eType));
+    Flags.LoadGame(apLoadGameBuffer);
+    WaitTimer.LoadGame(apLoadGameBuffer);
 }
 
 bool CombatTacticalUtilities::IsSuppressing(Actor *apActor) {

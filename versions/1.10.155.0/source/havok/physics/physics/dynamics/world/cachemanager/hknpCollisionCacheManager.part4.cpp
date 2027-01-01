@@ -414,23 +414,3 @@ struct hkArray_14176f0e0 {
 
 template struct hkArray_14176f0e0<Elem_14176f0e0>;
 }   // namespace f4m_14176f0e0
-
-// @f4 0x14176f380
-// hknpGrid<hkBlockStreamBase::Range>::setSize   hknpgrid.inl:29
-namespace f4m_14176f390 {
-struct Elem16 {
-    void* m_ptr;
-    int m_8;
-    int m_c;
-    Elem16() : m_c(0) {}
-};
-
-void hknpGrid_setSize(hkArray<Elem16>* arr, int n) {
-    arr->setSize(n);
-    for (int i = 0; i < arr->getSize(); ++i) {
-        Elem16& e = (*arr)[i];
-        e.m_ptr = 0;
-        e.m_c = 0;
-    }
-}
-}   // namespace f4m_14176f390

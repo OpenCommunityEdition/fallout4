@@ -14,11 +14,9 @@
 "?Interpolate@NiStepColorKey@f4m_141c50b40@@KAXMPEBVNiAnimationKey@2@0PEAX@Z": "?Interpolate@NiStepColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z"
 },
 "4": {
-"?NiColorKey_SaveBinary@f4m_141c507b0@@YAXPEAUNiStream@1@PEAUNiColorKey@1@@Z": "?SaveBinary@NiColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
 "?NiStepColorKey_Copy@f4m_141c50810@@YAXPEAI0@Z": "?Copy@NiStepColorKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiStepColorKey_RegisterLoader@f4m_142af2150@@YAIXZ": "?RegisterLoader@NiStepColorKey@@SAHXZ",
 "?NiStepColorKeyautoloaderresult@f4m_142af2150@@3IA": "?NiStepColorKeyautoloaderresult@@3HA",
-"?SaveToStream@NiStepColorKey@f4m_141c507b0@@SAXPEAUNiStream@2@PEAUNiAnimationKey@2@I@Z": "?SaveToStream@NiStepColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?init_theNiStepColorKeyautoloader@f4m_142af2150@@YAXXZ": "`dynamic initializer for 'theNiStepColorKeyautoloader''",
 "__ImageBase": "_sub_140000000"
 }

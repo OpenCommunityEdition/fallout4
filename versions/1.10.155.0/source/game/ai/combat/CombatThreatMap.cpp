@@ -7,7 +7,9 @@
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combatthreatmap.local.h"
+#include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
@@ -74,6 +76,25 @@ float CombatThreat::GetThreatHeading() const {
     if (0.0f < fLength)
         return ThreatAngle.z;
     return CachedLinearVelocity.GetZAngleFromVector();
+}
+
+void CombatThreat::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveFormID(iThreatID, 0);
+    apSaveGameBuffer->SaveFormID(hThreatRef, 0);
+    apSaveGameBuffer->SaveData(&fRadius, sizeof(fRadius), 0);
+    fStartTimeStamp.SaveGame(apSaveGameBuffer);
+    fEndTimeStamp.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fDamage, sizeof(fDamage), 0);
+    apSaveGameBuffer->SaveData(&ThreatLocation, sizeof(ThreatLocation), 0);
+    apSaveGameBuffer->SaveData(&ThreatAngle, sizeof(ThreatAngle), 0);
+    apSaveGameBuffer->SaveData(&fLength, sizeof(fLength), 0);
+    apSaveGameBuffer->SaveData(&fHeight, sizeof(fHeight), 0);
+    apSaveGameBuffer->SaveData(&fAngle, sizeof(fAngle), 0);
+    apSaveGameBuffer->SaveData(&fGravity, sizeof(fGravity), 0);
+    apSaveGameBuffer->SaveData(&CachedLinearVelocity, sizeof(CachedLinearVelocity), 0);
+    apSaveGameBuffer->SaveFormID(hOwner, 0);
+    apSaveGameBuffer->SaveFormID(hTarget, 0);
+    Flags.SaveGame(apSaveGameBuffer);
 }
 
 void CombatThreat::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {

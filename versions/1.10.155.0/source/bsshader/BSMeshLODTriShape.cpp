@@ -1,5 +1,16 @@
 #include "bsshader/bsmeshlodtrishape.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+void BSMeshLODTriShape::CopyMembers(BSMeshLODTriShape *pkDest, NiCloningProcess &kCloning) {
+    BSTriShape::CopyMembers(pkDest, kCloning);
+    pkDest->uiNumPrimitivesA[0] = uiNumPrimitivesA[0];
+    pkDest->uiNumPrimitivesA[1] = uiNumPrimitivesA[1];
+    pkDest->uiNumPrimitivesA[2] = uiNumPrimitivesA[2];
+}
 
 namespace CreateNS_BSMeshLODTriShape {
 
@@ -8,3 +19,29 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_BSMeshLODTriShape
+
+void BSMeshLODTriShape::LoadBinary(NiStream &kStream) {
+    BSTriShape::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, uiNumPrimitivesA, 3);
+}
+
+void BSMeshLODTriShape::LinkObject(NiStream &kStream) {
+    BSTriShape::LinkObject(kStream);
+}
+
+bool BSMeshLODTriShape::RegisterStreamables(NiStream &kStream) {
+    return BSTriShape::RegisterStreamables(kStream);
+}
+
+void BSMeshLODTriShape::SaveBinary(NiStream &kStream) {
+    BSTriShape::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiNumPrimitivesA, 3);
+}
+
+bool BSMeshLODTriShape::IsEqual(NiObject *pkObject) {
+    return BSTriShape::IsEqual(pkObject);
+}
+
+unsigned int BSMeshLODTriShape::GetRenderableTris(unsigned int auiLODMode) {
+    return GetNumPrimitivesAtLodMode(auiLODMode);
+}

@@ -574,31 +574,6 @@ bool BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode, B
 }
 }   // namespace f4m_140f4e310
 
-// @f4 0x140f4f040
-// IStaticAvoidNodeManager::`scalar deleting destructor'
-namespace f4m_140f4f050 {
-struct MenuShaderTarget;
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void IStaticAvoidNodeManager_dtor(MenuShaderTarget* target);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-MenuShaderTarget* IStaticAvoidNodeManager_scalar_deleting_destructor(MenuShaderTarget* target, uint32_t flags)
-{
-    IStaticAvoidNodeManager_dtor(target);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, target, false);
-    }
-    return target;
-}
-}   // namespace f4m_140f4f050
-
 // @f4 0x140f4f0a0
 // StaticAvoidNodeArray::`scalar deleting destructor'
 namespace f4m_140f4f0b0 {

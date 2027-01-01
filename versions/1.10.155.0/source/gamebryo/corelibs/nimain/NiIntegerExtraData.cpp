@@ -27,6 +27,11 @@ NiObject *NiIntegerExtraData::CreateObject() {
     return new NiIntegerExtraData;
 }
 
+void NiIntegerExtraData::LoadBinary(NiStream &kStream) {
+    NiExtraData::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_iValue);
+}
+
 void NiIntegerExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);
 }

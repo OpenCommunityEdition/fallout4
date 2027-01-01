@@ -14,6 +14,7 @@
 #include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace BSSystemFileStreamer { void UncacheAll(bool); }
 namespace BSDFDecals_Compute { void ReloadShaders(); }
@@ -28,6 +29,8 @@ SettingT<INISettingCollection> fMipBias("fMipBias:Display", 0.0f);
 SettingT<INIPrefSettingCollection> sAntiAliasing("sAntiAliasing:Display", "TAA");
 SettingT<INIPrefSettingCollection> fTessFactorMinDistanceScale("fTessFactorMaxDistanceScale:Display", 100.0f);
 SettingT<INIPrefSettingCollection> fTessFactorMaxDistanceScale("fTessFactorMaxDistanceScale:Display", 500.0f);
+
+BSShaderManager::State::~State() {}
 
 void BSShaderManager::SetInterior(bool abIsInterior) {
     St.bInterior = abIsInterior;

@@ -1,3 +1,5 @@
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsmain/xinisetting.h"
@@ -113,6 +115,10 @@ void TESObjectLAND::SetColorA(int aiBlock, int index, const NiColorA &arColor) {
     pLoadedData->pColors[aiBlock][index][0] = static_cast<unsigned char>(static_cast<__int64>(arColor.r * 255.0f));
     pLoadedData->pColors[aiBlock][index][1] = static_cast<unsigned char>(static_cast<__int64>(arColor.g * 255.0f));
     pLoadedData->pColors[aiBlock][index][2] = static_cast<unsigned char>(static_cast<__int64>(arColor.b * 255.0f));
+}
+
+TESForm *TESObjectLAND::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap) {
+    return dynamic_cast<TESObjectLAND *>(TESForm::CreateDuplicateForm(false, apCopyMap));
 }
 
 void TESObjectLAND::ClearData() {

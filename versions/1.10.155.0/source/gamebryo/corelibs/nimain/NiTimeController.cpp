@@ -7,6 +7,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+NiTimeController::~NiTimeController() {}
+
 unsigned int NiTimeController::ItemsInList() const {
     unsigned int uiCount = 0;
     for (const NiTimeController *pkControl = this; pkControl; pkControl = pkControl->m_spNext)

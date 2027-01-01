@@ -28,7 +28,15 @@ class __declspec(dllexport) AITimer;
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatviewcontroller.h"
 
-template CombatPtr::operator CombatViewControllerPath *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatPtr, CombatViewControllerPath *>;
 template CombatDelegate<void (CombatPathStateChangeEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath, void, CombatPathStateChangeEvent const &>::CreateDelegate<&CombatViewControllerPath::ProcessEvent>(CombatViewControllerPath *);
 template CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath, void, CombatPathStateChangeEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatViewControllerPath, void, CombatPathStateChangeEvent const &>(void (CombatViewControllerPath::*)(CombatPathStateChangeEvent const &));
 template AutoRegisterCombatObject<CombatViewControllerGlance>::AutoRegisterCombatObject();

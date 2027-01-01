@@ -3,49 +3,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140658b90
-// SkyObject::~SkyObject   skyobject.cpp:34
-namespace f4m_140658ba0 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface140658ba0_46 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface140658ba0_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_142cc0228[];
-
-void SkyObject_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cc0228);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-        const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue401 != 0)) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface140658ba0_31*>(value231)->Invoke();
-        }
-    }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value521 == 0)) {
-        const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
-        if (!(atomicValue611 != 0)) {
-            const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
-            reinterpret_cast<DispatchInterface140658ba0_46*>(value521)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_140658ba0
-
 // @f4 0x140658c00
 // SkyObject::InitSkyObj   skyobject.cpp:52
 namespace f4m_140658c10 {
@@ -214,59 +171,3 @@ extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
     }
 }
 }   // namespace f4m_140658ce0
-
-// @f4 0x140658cf0
-// SkyObject::`scalar deleting destructor'
-namespace f4m_140658d00 {
-extern "C" const void* const DAT_142cc0228[];
-
-extern "C" int DAT_1438cce00;
-extern "C" uint64_t DAT_1438cc980;
-
-struct RefCountedHandle_140658d00
-{
-    virtual void unk00();
-    virtual void unk08();
-
-    long refCount;              
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
-
-// src: RTTI
-class SkyObject
-{
-public:
-    const void* const* vtable;  
-    RefCountedHandle_140658d00* unk08;    
-
-    void* SkyObject_scalar_deleting_destructor(uint32_t flags);
-};
-
-void* SkyObject::SkyObject_scalar_deleting_destructor(uint32_t flags)
-{
-    vtable = DAT_142cc0228;
-
-    RefCountedHandle_140658d00* old = unk08;
-    if (old) {
-        unk08 = 0;
-        long count0 = _InterlockedDecrement(&old->refCount);
-        if (count0 == 0)
-            old->unk08();
-    }
-
-    RefCountedHandle_140658d00* current = unk08;
-    if (current) {
-        if (_InterlockedDecrement(&current->refCount) == 0)
-            current->unk08();
-    }
-
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140658d00

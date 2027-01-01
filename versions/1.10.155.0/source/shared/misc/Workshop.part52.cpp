@@ -15,24 +15,6 @@
 #include "MemoryManager.h"
 #include <vector>
 
-// @f4 0x140251280
-// Workshop::ForwardCastCollector::addHit   workshop.cpp:10318
-namespace f4m_140251290 {
-extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
-extern "C" bool TESObjectREFR_IsSpline(void* self);
-extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
-
-extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arg)
-{
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg) + 0x40);
-    void* obj = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
-    if (obj != nullptr && TESObjectREFR_IsSpline(obj)) {
-        return;
-    }
-    hknpClosestHitCollector_addHit(self, arg);
-}
-}   // namespace f4m_140251290
-
 // @f4 0x1402512d0
 // Workshop::GroundIntersectCollector::addHit   workshop.cpp:10991
 namespace f4m_1402512e0 {

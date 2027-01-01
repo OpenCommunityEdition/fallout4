@@ -19,7 +19,9 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
@@ -98,6 +100,7 @@ template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFire
 template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<NiPoint3>::QGridStart() const;
 template void BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, unsigned int>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BGSHeadPart const *, 8>::Swap(BGSHeadPart const **, BGSHeadPart const **);
 template BSTArrayIterator<BGSHeadPart const *> BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BGSHeadPart const *> BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::end();
 #endif

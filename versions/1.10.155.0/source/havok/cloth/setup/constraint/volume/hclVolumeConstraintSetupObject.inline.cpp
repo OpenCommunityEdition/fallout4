@@ -1,11 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclVolumeConstraintSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclVolumeConstraint;
 class __declspec(dllexport) hclVolumeConstraintMx;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraint.h"
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraintmx.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -15,9 +12,7 @@ class __declspec(dllexport) hclVolumeConstraintMx;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hclVolumeConstraintMx::ApplyBatchData>(hclVolumeConstraintMx::ApplyBatchData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclVolumeConstraintMx::ApplySingleData>(hclVolumeConstraintMx::ApplySingleData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclVolumeConstraintMx::FrameBatchData>(hclVolumeConstraintMx::FrameBatchData *, int, hkTrait::TraitBool<0>);
@@ -47,4 +42,3 @@ template void hkArray<hclVolumeConstraintMx::ApplyBatchData, hkContainerHeapAllo
 template void hkArray<hclVolumeConstraintMx::ApplySingleData, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclVolumeConstraintMx::FrameBatchData, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclVolumeConstraintMx::FrameSingleData, hkContainerHeapAllocator>::setSize(int);
-#endif

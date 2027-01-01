@@ -21,6 +21,14 @@ class __declspec(dllexport) bhkCharProxyController;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSCRC32::CRC<bhkCharProxyController *>(bhkCharProxyController *const &, unsigned int);
 template unsigned int BSCRC32::CRC<bhkCharProxyController *>(bhkCharProxyController *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkCharProxyController *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkCharProxyController *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, bhkCharProxyController *const &, BSTScatterTableKernel<BSTScatterTableTraits<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkCharProxyController *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
@@ -46,7 +54,7 @@ template bhkCharProxyController *& BSTArray<bhkCharProxyController *, BSTArrayHe
 template bhkCharProxyController *const & BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bhkCharProxyManager::ThreadLocalCharRBDeferredCmds & BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
 template BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> & BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<bhkCharProxyController>::operator bhkCharProxyController *() const;
+template struct EmitConversion<NiPointer<bhkCharProxyController>, bhkCharProxyController *>;
 template bool ArrayEqualFunctor<bhkCharProxyController *, NiPointer<bhkCharProxyController>>::operator()(bhkCharProxyController *const &, NiPointer<bhkCharProxyController> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkCharProxyController *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(bhkCharProxyController *const &, unsigned int const &) const;
 template unsigned int BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator>::Add(bhkCharProxyController *const &);

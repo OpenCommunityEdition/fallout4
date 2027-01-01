@@ -1,3 +1,5 @@
+#include "bscore/memorymanager.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/packagedata.h"
 #include "shared/ai/packagedataeat.h"
 #include "shared/ai/packagelocation.h"
@@ -9,6 +11,21 @@ TESEatPackageData::TESEatPackageData() {
 
 TESEatPackageData::~TESEatPackageData() {
     delete pSearchLocation;
+}
+
+void TESEatPackageData::Copy(TESPackageData *apPackageData, TESForm *apForm) {
+    TESEatPackageData *pEatPackageData = dynamic_cast<TESEatPackageData *>(apPackageData);
+    if (pEatPackageData) {
+        if (pSearchLocation) {
+            delete pSearchLocation;
+            pSearchLocation = 0;
+        }
+        if (pEatPackageData->pSearchLocation) {
+            PackageLocation *pPackageLocation = new PackageLocation;
+            pSearchLocation = pPackageLocation;
+            pPackageLocation->Copy(pEatPackageData->pSearchLocation, false);
+        }
+    }
 }
 
 bool TESEatPackageData::Compare(TESPackageData *apCompare) {
@@ -24,4 +41,14 @@ bool TESEatPackageData::Compare(TESPackageData *apCompare) {
 }
 
 void TESEatPackageData::InitItem(TESForm *) {
+}
+
+void TESEatPackageData::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    bool bResult = false;
+    apLoadGameBuffer->LoadDataEndian(&bResult, 1, 1);
+    if (bResult) {
+        PackageLocation *pPackageLocation = new PackageLocation;
+        pSearchLocation = pPackageLocation;
+        pPackageLocation->LoadGame(apLoadGameBuffer);
+    }
 }

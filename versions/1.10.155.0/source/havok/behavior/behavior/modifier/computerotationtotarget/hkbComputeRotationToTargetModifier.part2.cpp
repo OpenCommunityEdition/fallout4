@@ -328,63 +328,6 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier() :
 }   // namespace f4m_141ece700
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ece780
-// hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier   hkbcomputerotationtotargetmodifier.cpp:34
-namespace f4m_141ece790 {
-struct hkbComputeRotationToTargetModifier;
-struct Object2;
-
-struct hkbComputeRotationToTargetModifier
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-};
-
-
-extern unsigned char DAT_142def588[];
-extern unsigned char DAT_142e9e008[];
-void hkbNode_ctor(void*, void*);
-
-void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier* apThis, Object2* mod)
-{
-    hkbNode_ctor(apThis, mod);
-    apThis->m0 = DAT_142def588;
-    apThis->m50 = mod->m50;
-    apThis->m0 = DAT_142e9e008;
-    apThis->m60 = mod->m60;
-    apThis->m70 = mod->m70;
-    apThis->m80 = mod->m80;
-    apThis->m90 = mod->m90;
-    apThis->ma0 = mod->ma0;
-    apThis->mb0 = mod->mb0;
-    apThis->mc0 = mod->mc0;
-    return apThis;
-}
-}   // namespace f4m_141ece790
-
 // @f4 0x141ece820
 // hkbComputeRotationToTargetModifier::activate   hkbcomputerotationtotargetmodifier.cpp:47
 namespace f4m_141ece830 {
@@ -401,28 +344,6 @@ void hkbComputeRotationToTargetModifier_activate(Object_141ece830* object)
     object->field60 = DAT_143828650;
 }
 }   // namespace f4m_141ece830
-
-// @f4 0x141ece840
-// hkbComputeRotationToTargetModifier::cloneNode   hkbcomputerotationtotargetmodifier.cpp:53
-namespace f4m_141ece850 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeRotationToTargetModifier_ctor(uint64_t, uint64_t);
-
-void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbComputeRotationToTargetModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ece850
 
 // @f4 0x141ece8a0
 // hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier   hkbcomputerotationtotargetmodifier.cpp:39

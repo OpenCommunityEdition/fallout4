@@ -176,12 +176,3 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 	return result;
 }
 }   // namespace f4m_1419359f0
-
-// @f4 0x141935a60
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141935a70 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141935a70

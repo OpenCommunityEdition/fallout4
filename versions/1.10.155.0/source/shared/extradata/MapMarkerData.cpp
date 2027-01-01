@@ -2,6 +2,10 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesfullname.h"
 
+MapMarkerData::MapMarkerData() : cFlags(0), cOriginalFlags(0), sType(0) {}
+
+MapMarkerData::~MapMarkerData() {}
+
 bool MapMarkerData::Load(TESFile *apFile) {
     if (!apFile || apFile->GetTESChunk() != XMRK_ID || !apFile->NextChunk())
         return false;
@@ -33,11 +37,19 @@ void MapMarkerData::SetVisible(bool abVal) {
         cFlags &= ~0x1;
 }
 
+bool MapMarkerData::GetTravelLoc() const {
+    return (cFlags & 2) ? true : false;
+}
+
 void MapMarkerData::SetTravelLoc(bool abVal) {
     if (abVal)
         cFlags |= 2;
     else
         cFlags &= ~0x2;
+}
+
+bool MapMarkerData::GetHidden() const {
+    return (cFlags & 4) ? true : false;
 }
 
 void MapMarkerData::SetHidden(bool abVal) {

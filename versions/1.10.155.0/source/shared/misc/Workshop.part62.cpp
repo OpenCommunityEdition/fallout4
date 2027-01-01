@@ -286,98 +286,6 @@ unsigned char TerminalUtils_IsTerminalLink(Object* apThis)
 }
 }   // namespace f4m_140204520
 
-// @f4 0x140204570
-// TerminalUtils::LinkToTerminal   workshop.cpp:4289
-namespace f4m_140204580 {
-struct BGSKeyword;
-struct TESObjectCELL;
-struct ActorValueSink;
-
-struct FormHeader
-{
-    const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t id;
-    uint16_t runtimeFlags;
-    uint8_t type;
-};
-
-struct SinkStorage
-{
-    ActorValueSink** entries;
-    uint32_t capacity;
-};
-
-struct SinkArray
-{
-    SinkStorage storage;
-    uint32_t count;
-};
-
-struct ActorValueEventSource
-{
-    SinkArray sinks;
-    SinkArray pendingRegistrations;
-    SinkArray pendingRemovals;
-    uint32_t lockOwner;
-    uint32_t lockCount;
-    bool notifying;
-};
-
-struct __declspec(align(16)) Point3A
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct TESObjectREFR
-{
-    FormHeader form;
-    const void* handleVtable;
-    uint32_t packedRefCount;
-    const void* activeGraphSinkVtable;
-    const void* animationGraphSinkVtable;
-    const void* inventorySinkVtable;
-    const void* animationManagerVtable;
-    const void* keywordVtable;
-    const void* actorValueVtable;
-    ActorValueEventSource actorValueEvents;
-    TESObjectCELL* parentCell;
-    Point3A rotation;
-    Point3A position;
-    FormHeader* baseObject;
-};
-
-BGSKeyword* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR* reference);
-void TESObjectREFR_SetLinkedRef(TESObjectREFR* source, TESObjectREFR* target, BGSKeyword* keyword);
-
-void TerminalUtils_LinkToTerminal(TESObjectREFR* target, TESObjectREFR* source)
-{
-    BGSKeyword* keyword = TerminalUtils_GetTerminalLinkKeyword(source);
-    if (target->baseObject->type == 0x37 && keyword)
-    {
-        TESObjectREFR_SetLinkedRef(source, target, keyword);
-    }
-}
-}   // namespace f4m_140204580
-
-// @f4 0x1402045c0
-// TerminalUtils::UnlinkFromTerminal   workshop.cpp:4300
-namespace f4m_1402045d0 {
-void* TerminalUtils_GetTerminalLinkKeyword(void*);
-void TESObjectREFR_SetLinkedRef(void*, int, void*);
-
-void TerminalUtils_UnlinkFromTerminal(void* object)
-{
-    void* result = TerminalUtils_GetTerminalLinkKeyword(object);
-    if (result != 0) {
-        TESObjectREFR_SetLinkedRef(object, 0, result);
-    }
-}
-}   // namespace f4m_1402045d0
-
 // @f4 0x140204b20
 // <lambda_f54552cd66e5556fa0eab40c781023e7>::operator()   workshop.cpp:4353
 namespace f4m_140204b30 {
@@ -457,25 +365,6 @@ int Visitor_140204b30::lambda_f54552cd_op_call(const uint32_t* handle)
     return 1;
 }
 }   // namespace f4m_140204b30
-
-// @f4 0x140204d80
-// Workshop::StartBuildTimer   workshop.cpp:4590
-namespace f4m_140204d90 {
-extern float DAT_1436dbe70;
-extern float DAT_1436dbe88;
-extern float Workshop_BuildTimer;
-
-uint8_t Workshop_IsResourceObject();
-
-void Workshop_StartBuildTimer()
-{
-    if (Workshop_IsResourceObject() != 0) {
-        Workshop_BuildTimer = DAT_1436dbe88;
-        return;
-    }
-    Workshop_BuildTimer = DAT_1436dbe70;
-}
-}   // namespace f4m_140204d90
 
 // @f4 0x140204e70
 // <lambda_09033b360aa59d8c0bfd0730523e16da>::operator()   workshop.cpp:4925

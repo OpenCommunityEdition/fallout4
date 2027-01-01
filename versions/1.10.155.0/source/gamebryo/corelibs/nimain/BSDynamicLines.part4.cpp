@@ -103,33 +103,6 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_1429769f0
 
-// @f4 0x142976dd0
-// BSDynamicLines::UnlockDynamicData   bsdynamiclines.cpp:81
-namespace f4m_142976de0 {
-// The object whose spin lock is released.  src: reasoned name
-struct LockOwner
-{
-    char pad0[0x174];
-    BSSpinLock m_lock;  // +0x174
-};
-
-// Releases the lock, taking the owning-thread field with the last count.
-// src: reasoned name
-void BSDynamicLines_UnlockDynamicData(LockOwner* self)
-{
-    BSSpinLock* lock = &self->m_lock;
-    uint32_t oldCount = lock->lockCount;
-    uint32_t newCount = oldCount - 1;
-    if (newCount == 0) {
-        lock->owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, newCount, oldCount);
-    } else {
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-}
-}   // namespace f4m_142976de0
-
 // @f4 0x142976e60
 // BSDynamicLines::UpdateDynamicPositions   bsdynamiclines.cpp:102
 namespace f4m_142976e70 {

@@ -11104,38 +11104,6 @@ void AllocatorArray::BSScrapArray_dtor_3()
 }
 }   // namespace f4m_141038ee0
 
-// @f4 0x141039660
-// BSTSmartPointer<BSPathingLOSGridMap,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_141039670 {
-// A reference-counted object with a virtual destructor; the count lives at +0x80.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x78];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_141039670
-
 // @f4 0x141039b20
 // BSTSmartPointer<BSPathingLOSGridMap,BSTSmartPointerIntrusiveRefCount>::operator void (__cdecl*)(void)   bstsmartpointer.h:264
 namespace f4m_141039b30 {
@@ -11149,15 +11117,6 @@ void* BSTSmartPointer_op_convert(void** object)
     return function;
 }
 }   // namespace f4m_141039b30
-
-// @f4 0x141039b50
-// NiPointer<CombatGroupDetectionListener>::operator CombatGroupDetectionListener *   nismartpointer.h:125
-namespace f4m_141039b60 {
-__int64 NiPointer_op_convert_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141039b60
 
 // @f4 0x141039e10
 // BSTSetBase<BSTSetTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_399298759e1c8ef4cb2d8d   bstset.h:155

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/collide/narrowphase/welding/hknpweldingutil.h"
 #include "havok/source/physics/physics/collide/narrowphase/hknpmanifold.h"

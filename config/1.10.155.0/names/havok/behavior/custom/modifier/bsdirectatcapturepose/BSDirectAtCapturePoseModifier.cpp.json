@@ -12,10 +12,8 @@
 },
 "3": {
 "??0BSDirectAtCapturePoseModifier@f4m_141f65240@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSDirectAtCapturePoseModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0BSDirectAtCapturePoseModifier@f4m_141f656e0@@QEAA@AEBU01@@Z": "??0BSDirectAtCapturePoseModifier@@IEAA@AEBV0@@Z",
 "??0hkbNode@f4m_141f65240@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7BSDirectAtCapturePoseModifier@f4m_141f65240@@6B@": "??_7BSDirectAtCapturePoseModifier@@6B@",
-"?AllocAndConstruct_141f65280@f4m_141f65280@@YAPEAXPEAX@Z": "?cloneNode@BSDirectAtCapturePoseModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSDirectAtCapturePoseModifier_ctor@f4m_141f65200@@YAPEAXPEAUObject@1@@Z": "??0BSDirectAtCapturePoseModifier@@QEAA@XZ",
 "?BSDirectAtCapturePoseModifier_getActiveEvents@f4m_141f652e0@@YAXPEAVBSDirectAtCapturePoseModifier@1@PEAX@Z": "?getActiveEvents@BSDirectAtCapturePoseModifier@@UEBAXAEAV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@@Z",
 "?BSDirectAtCapturePoseModifier_handleEvent@f4m_141f65310@@YAXPEAVBSDirectAtCapturePoseModifier@1@PEADPEBH@Z": "?handleEvent@BSDirectAtCapturePoseModifier@@UEAAXAEBVhkbContext@@VhkbEvent@@@Z",

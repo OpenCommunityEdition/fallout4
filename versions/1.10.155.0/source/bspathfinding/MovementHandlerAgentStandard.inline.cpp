@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentStandard.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
+
 #include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementquerydeltas.h"
@@ -8,6 +10,7 @@
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementhandleragentstandard.h"
+#include "bspathfinding/movementlargedelta.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"

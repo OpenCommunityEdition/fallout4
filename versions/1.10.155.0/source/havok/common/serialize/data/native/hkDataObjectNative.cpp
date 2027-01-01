@@ -3,19 +3,28 @@
 #include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/reflection/util/hkvariantdatautil.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.local.h"
 #include "havok/common/serialize/typemanager/hktypemanager.h"
+#include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
+#include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
+#include "havok/source/common/base/reflection/registry/hkvtableclassregistry.h"
 
 namespace hkString { void memCpy(void *, const void *, int); }
+namespace hkDataObjectUtil { hkTypeManager::Type *getTypeFromMemberType(hkTypeManager &, hkClassMember::Type, hkClassMember::Type, const hkClass *, int); }
 
 hkDataClassNative::hkDataClassNative(const hkClass *apClass, hkDataWorldNative *apDataWorldNative) {
     m_memSizeAndExternalCount = 0xFFFF0000;
     m_count = 0;
     m_class = apClass;
     m_world = apDataWorldNative;
+}
+
+const hkDataWorld *hkDataClassNative::getWorld() const {
+    return m_world;
 }
 
 const char *hkDataClassNative::getName() const {
@@ -56,12 +65,33 @@ void hkDataClassNative::getMemberInfo(int aiValue, hkDataClass_MemberInfo &arDat
     arDataClass_MemberInfo.m_valuePtr = m_class->getDefault(aiValue);
 }
 
+hkDataArrayNative::hkDataArrayNative(hkDataWorldNative *apDataWorldNative, void *apBuffer, int aiValue, int aiValue2,
+                                     hkClassMember::Type aeType, hkClassMember::Type aeType2, const hkClass *apClass, int aiValue3,
+                                     void *apBuffer2) : m_world(apDataWorldNative), m_address(apBuffer), m_arraySize(aiValue),
+                                     m_elementStride(aiValue2), m_nativeType(aeType), m_nativeSubType(aeType2), m_class(apClass),
+                                     m_tupleCount(aiValue3), m_arrayObject(apBuffer2) {
+    m_dataType = apDataWorldNative->getTypeFromMemberType(aeType, aeType2, apClass, aiValue3);
+}
+
 hkTypeManager::Type *hkDataArrayNative::getType() const {
     return m_dataType;
 }
 
+hkDataWorld *hkDataArrayNative::getWorld() const {
+    return m_world;
+}
+
+void hkDataArrayNative::clear() {
+    hkVariantDataUtil::clearArray(m_world->m_infoReg, m_arrayObject, m_nativeType, m_class);
+}
+
 void hkDataArrayNative::reserve(int aiValue) {
     m_address = hkVariantDataUtil::reserveArray(m_arrayObject, m_nativeType, m_class, aiValue);
+}
+
+void hkDataArrayNative::setSize(int aiValue) {
+    if (aiValue != getSize())
+        m_address = hkVariantDataUtil::setArraySize(m_world->m_infoReg, m_arrayObject, m_nativeType, m_class, aiValue);
 }
 
 int hkDataArrayNative::getSize() const {
@@ -165,6 +195,11 @@ int hkDataObjectNative::getNextMember(int aiValue) const {
 
 void hkDataObjectNative::destroy() {}
 
+void hkDataObjectNative::assign(const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle,
+                                const hkDataObject_Value &arDataObject_Value) {
+    hkDataObjectImpl::assignValueImpl(this, ap_hkDataObject_MemberHandle, arDataObject_Value);
+}
+
 void hkDataObjectNative::assign(const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle, hkDataArrayImpl *apDataArrayImpl) {}
 
 void hkDataObjectNative::getMemberInfo(const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle,
@@ -178,3 +213,28 @@ unsigned int hkDataObjectNative::createdDuringPatching() const {
 }
 
 void hkDataObjectNative::destroyMember(const char *apString) {}
+
+hkTypeManager::Type *hkDataWorldNative::getTypeFromMemberType(hkClassMember::Type aeType, hkClassMember::Type aeType2,
+                                                              const hkClass *apClass, int aiValue) {
+    return hkDataObjectUtil::getTypeFromMemberType(m_typeManager, aeType, aeType2, apClass, aiValue);
+}
+
+void hkDataWorldNative::setContents(void *apBuffer, const hkClass &arClass) {
+    m_contents.m_object = apBuffer;
+    const hkClass *pClassByName = m_reg->getClassByName(arClass.getName());
+    if (arClass.hasVtable())
+        m_contents.m_class = hkVariantDataUtil::findMostDerivedClass(apBuffer, m_vtable, m_reg);
+    else
+        m_contents.m_class = pClassByName;
+    if (!m_contents.m_class)
+        m_contents.m_object = 0;
+}
+
+hkDataClassImpl *hkDataWorldNative::newClass(const hkDataClass::Cinfo &arCinfo) {
+    return 0;
+}
+
+hkDataArrayImpl *hkDataWorldNative::newArray(hkDataObject &arDataObject, const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle,
+                                             const hkDataClass_MemberInfo &arDataClass_MemberInfo) const {
+    return 0;
+}

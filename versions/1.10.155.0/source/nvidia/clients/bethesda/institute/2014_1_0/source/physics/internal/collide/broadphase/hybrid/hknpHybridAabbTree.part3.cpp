@@ -11,51 +11,6 @@
 #include <new>
 #include <type_traits>
 
-// @f4 0x141915fd0
-// hkMath::prefetch128   hkssemathfuncs.inl:639
-namespace f4m_141915fe0 {
-void hkMath_prefetch128(const void* p)
-{
-    _mm_prefetch((const char*)p, _MM_HINT_NTA);
-}
-}   // namespace f4m_141915fe0
-
-// @f4 0x141915fe0
-// hkMath::max2<unsigned short,unsigned int>   hkssemathfuncs.inl:823
-namespace f4m_141915ff0 {
-int hkMath_max2(unsigned short apArg1, unsigned short apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141915ff0
-
-// @f4 0x141916000
-// hkMath::min2<unsigned short,unsigned int>   hkssemathfuncs.inl:856
-namespace f4m_141916010 {
-int hkMath_min2(unsigned short apArg1, unsigned short apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141916010
-
-// @f4 0x141916020
-// hkMath::max2<unsigned short,unsigned short>   hkssemathfuncs.inl:823
-namespace f4m_141916030 {
-int hkMath_max2_2(unsigned short apArg1, unsigned short apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141916030
-
-// @f4 0x141916040
-// hkMath::min2<unsigned short,unsigned short>   hkssemathfuncs.inl:856
-namespace f4m_141916050 {
-int hkMath_min2_2(unsigned short apArg1, unsigned short apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141916050
-
 // @f4 0x141916050
 // hknpHybridAabbTreeUtil::combine<hkAabb16>   hknphybridaabbtree.cpp:49
 namespace f4m_141916060 {
@@ -95,14 +50,6 @@ void hkArrayUtil_construct()
 {
 }
 }   // namespace f4m_1419160e0
-
-// @f4 0x1419160f0
-// hkArrayUtil::construct<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair>   hkarrayutil.inl:15
-namespace f4m_141916100 {
-void hkArrayUtil_construct_3()
-{
-}
-}   // namespace f4m_141916100
 
 // @f4 0x141916130
 // hkArrayUtil::constructWithCopy<OptimizeStruct<unsigned int,unsigned int,hkAabb16> >   hkarrayutil.inl:33
@@ -660,39 +607,6 @@ struct hkArrayBase_141917160 {
 template struct hkArrayBase_141917160<Elem_141917160>;
 }   // namespace f4m_141917160
 
-// @f4 0x141917210
-// hkArrayBase<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair>::_expandOne   hkarray.inl:361
-namespace f4m_141917220 {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-class hkMemoryAllocator;
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-struct hkVector4f1414f8f70 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct hkArrayBase1414f8f70 {
-    hkVector4f1414f8f70* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f1414f8f70& hkArrayBase_expandOne(hkArrayBase1414f8f70* array, hkMemoryAllocator& allocator)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f1414f8f70));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace f4m_141917220
-
 // @f4 0x1419172b0
 // hkArrayBase<OptimizeStruct<unsigned int,unsigned int,hkAabb16> >::_pushBack   hkarray.inl:274
 namespace f4m_1419172c0 {
@@ -880,79 +794,6 @@ void hkArrayBase<Elem_141917470>::_setSize(hkMemoryAllocator& alloc, int n) {
     m_size = n;
 }
 }   // namespace f4m_141917470
-
-// @f4 0x1419174c0
-// hkArrayBase<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair>::_setSize   hkarray.inl:310
-namespace f4m_1419174d0 {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    void _setSize(hkMemoryAllocator& alloc, int n);
-    void _reserveImpl(hkMemoryAllocator& alloc, int n) {
-        const int cap = getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            hkArrayUtil::_reserve(alloc, this, cc, sizeof(T));
-        }
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-
-struct hkAabb16 { uint16_t m_min[4]; uint16_t m_max[4]; };
-template <class A, class B, class C> class hknpHybridAabbTree { public: struct PtrPair { void* m_a; void* m_b; }; };
-typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair HPtrPair;
-
-// src: PC_PDB_2019 0x1419174d0
-template <>
-void hkArrayBase<HPtrPair>::_setSize(hkMemoryAllocator& alloc, int n) {
-    _reserveImpl(alloc, n);
-    m_size = n;
-}
-}   // namespace f4m_1419174d0
 
 // @f4 0x141917540
 // hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::build   hknphybridaabbtree.cpp:184
@@ -1483,57 +1324,6 @@ struct __declspec(align(8)) hknpHybridAabbTree {
 
 template struct hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>;
 }   // namespace f4m_141918920
-
-// @f4 0x141918eb0
-// hkArray<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_141918ec0 {
-struct hkAabb16;
-
-template <class Key, class Value, class Bounds>
-class hknpHybridAabbTree
-{
-public:
-    struct PtrPair;
-};
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x141918ec0
-template <>
-hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair& hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair, hkContainerHeapAllocator>::expandOne()
-{
-    const int elementSize = 16;
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, elementSize);
-    unsigned char* data = reinterpret_cast<unsigned char*>(m_data);
-    return *reinterpret_cast<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair*>(data + elementSize * static_cast<ptrdiff_t>(m_size++));
-}
-}   // namespace f4m_141918ec0
 
 // @f4 0x141918f00
 // hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::fixupVolume   hknphybridaabbtree.cpp:425
@@ -2447,15 +2237,6 @@ void Manager::hknpHybridAabbTree_NodeManager_reserveFreeListBy(unsigned int coun
 }
 }   // namespace f4m_14191a900
 
-// @f4 0x14191a910
-// hkAabb16::set   hkaabb16.inl:53
-namespace f4m_14191a920 {
-// hkAabb16_set: copy one aligned 16-byte SSE vector from src to dst.
-void hkAabb16_set(__m128* dst, const __m128* src) {
-    *dst = *src;
-}
-}   // namespace f4m_14191a920
-
 // @f4 0x14191a920
 // hkArray<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::LeafData,hkContainerHeapAllocator>::setSize   hkarray.h:348
 namespace f4m_14191a930 {
@@ -2543,47 +2324,3 @@ void hkArray<Elem_14191a990, Alloc_14191a990>::setSize(int n) {
     m_size = n;
 }
 }   // namespace f4m_14191a990
-
-// @f4 0x14191a9e0
-// hkArray<hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_14191a9f0 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_14191a9f0 {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem_14191a9f0 {
-    uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x14191a9f0
-template <>
-void hkArray<Elem_14191a9f0, Alloc_14191a9f0>::setSize(int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_14191a9f0::get(), this, newCap, static_cast<int>(sizeof(Elem_14191a9f0)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_14191a9f0

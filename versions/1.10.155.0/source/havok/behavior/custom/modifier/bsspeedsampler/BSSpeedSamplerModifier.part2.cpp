@@ -91,32 +91,6 @@ Self* BSSpeedSamplerModifier_ctor(Self* self, IntRef a2)
 }
 }   // namespace f4m_141f75b90
 
-// @f4 0x141f75bc0
-// BSSpeedSamplerModifier::cloneNode   bsspeedsamplermodifier.cpp:62
-namespace f4m_141f75bd0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSSpeedSamplerModifier_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f75bd0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x68);
-    return mem ? BSSpeedSamplerModifier_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f75bd0
-
 // @f4 0x141f75c10
 // BSSpeedSamplerModifier::update   bsspeedsamplermodifier.cpp:70
 namespace f4m_141f75c20 {

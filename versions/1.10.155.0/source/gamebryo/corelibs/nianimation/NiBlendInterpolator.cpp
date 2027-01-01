@@ -1,7 +1,9 @@
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 unsigned char NiBlendInterpolator::GetHighestWeightedIndex() const {
     if (m_ucInterpCount == 1)
@@ -17,6 +19,14 @@ unsigned char NiBlendInterpolator::GetHighestWeightedIndex() const {
     if (ucHighIndex == 255)
         return 255;
     return ucHighIndex;
+}
+
+void NiBlendInterpolator::InterpArrayItem::SaveBinary(NiStream &kStream) {
+    kStream.SaveLinkID(m_spInterpolator);
+    NiStreamSaveBinary(kStream, m_fWeight);
+    NiStreamSaveBinary(kStream, m_fNormalizedWeight);
+    NiStreamSaveBinary(kStream, m_cPriority);
+    NiStreamSaveBinary(kStream, m_fEaseSpinner);
 }
 
 void NiBlendInterpolator::InterpArrayItem::RegisterStreamables(NiStream &kStream) {

@@ -156,7 +156,6 @@
 "?DAT_146721cc4@f4m_1409c01e0@@3IA": "?St@BSShaderManager@@0UState@1@A+0x154",
 "?EyeTrackingService_AddEyeTarget@f4m_1409bfdb0@@YAIAEBUEyeNodePtr@1@000@Z": "?AddEyeTarget@EyeTrackingService@@YAIAEBV?$NiPointer@VBSGeometry@@@@AEBV?$NiPointer@VNiNode@@@@AEBV?$NiPointer@VNiAVObject@@@@AEBV?$NiPointer@VBSFaceGenAnimationData@@@@@Z",
 "?EyeTrackingService_TrackTargetFor@f4m_1409c0360@@YAXIM@Z": "?TrackTargetFor@EyeTrackingService@@YAXIM@Z",
-"?GetEyeWorldSpaceTransforms@?A0x@f4m_1409be340@@YAXPEBV?$NiPointer@VBSGeometry@f4m_1409be340@@@2@PEBV?$NiPointer@VNiNode@f4m_1409be340@@@2@IPEAVNiPoint3@2@PEAPEBVNiMatrix3@2@@Z": "?GetEyeWorldSpaceTransforms@?A0x16f076da@@YAXPEBV?$NiPointer@VBSGeometry@@@@PEBV?$NiPointer@VNiNode@@@@IPEAVNiPoint3@@PEAPEBVNiMatrix3@@@Z",
 "?KillSDM@EyeTrackingService@f4m_1409bfa90@@SAXXZ": "?KillSDM@EyeTrackingService@@YAXXZ",
 "?NiPoint3_ZERO@f4m_1409bf7d0@@3PAEA": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_1409bfa90@@3UPoint3@GlobalData_1409bfa90@1@A": "?ZERO@NiPoint3@@2V1@B",

@@ -4,14 +4,10 @@ class __declspec(dllexport) hkpVelocityConstraintMotor;
 
 #include "havok/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
 #include "havok/source/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
-#ifdef BETAVERSION
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/motor/hkpconstraintmotor.h"
 #include "havok/physics/constraint/motor/limitedforce/hkplimitedforceconstraintmotor.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
-#endif
 
-#ifdef BETAVERSION
 template hkEnum<hkpConstraintMotor::MotorType, signed char>::hkEnum();
-#endif

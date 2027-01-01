@@ -8,8 +8,6 @@
 "?predictWorldFromModelWithBone@hkbPosePredictionUtils@f4m_141a895b0@@SAXAEBVhkbCharacter@2@MAEAVhkQsTransformf@@HPEAV4@@Z": "?predictWorldFromModelWithBone@hkbPosePredictionUtils@@SAXAEBVhkbCharacter@@MAEAVhkQsTransformf@@HPEAV3@@Z"
 },
 "3": {
-"?hkMath_quadReciprocal@f4m_141a89560@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_141a89580@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?predictWorldFromModel@hkbPosePredictionUtils@f4m_141a89790@@SAXAEBVhkbCharacter@2@MAEAVhkQsTransformf@2@@Z": "?predictWorldFromModel@hkbPosePredictionUtils@@SAXAEBVhkbCharacter@@MAEAVhkQsTransformf@@@Z",
 "?predictWorldFromModel@hkbPosePredictionUtils@f4m_141a89860@@SAXAEBVhkbCharacter@2@MAEAVhkQsTransformf@@@Z": "?predictWorldFromModel@hkbPosePredictionUtils@@SAXAEBVhkbCharacter@@MAEAVhkQsTransformf@@@Z",
 "?predictWorldFromModelError@hkbPosePredictionUtils@f4m_141a89860@@SAXAEBVhkbCharacter@2@MAEBVhkQsTransformf@@1AEAV4@PEAV4@@Z": "?predictWorldFromModelError@hkbPosePredictionUtils@@SAXAEBVhkbCharacter@@MAEBVhkQsTransformf@@1AEAV3@PEAV3@@Z",

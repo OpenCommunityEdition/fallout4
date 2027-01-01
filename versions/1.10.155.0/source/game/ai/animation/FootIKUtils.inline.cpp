@@ -28,13 +28,22 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BShkbAnimationGraph::GetVariable<NiPoint3A>(BSFixedString const &, NiPoint3A &) const;
 template bool BShkbAnimationGraph::GetVariable<hkQuaternionf>(BSFixedString const &, hkQuaternionf &) const;
 template void BSAnimationGraphManager::VisitActiveGraph<AnimationSystemUtils::VisithkbGraphFunctor<FootIKUtils::FootIKUtilFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<FootIKUtils::FootIKUtilFunctor> const &) const;
 template struct Emit<float (*)(float, float, float), &hkMath::clamp<float, float, float>>;
 template AnimationSystemUtils::VisithkbGraphFunctor<FootIKUtils::FootIKUtilFunctor>::VisithkbGraphFunctor(FootIKUtils::FootIKUtilFunctor &);
-template hkRefPtr<hkbCharacterData>::operator hkbCharacterData *() const;
-template hkRefPtr<hkbCharacterSetup>::operator hkbCharacterSetup *() const;
+template struct EmitConversion<hkRefPtr<hkbCharacterData>, hkbCharacterData *>;
+template struct EmitConversion<hkRefPtr<hkbCharacterSetup>, hkbCharacterSetup *>;
+template struct EmitConversion<hkRefPtr<hkbFootIkDriverInfo>, hkbFootIkDriverInfo *>;
 template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<FootIKUtils::FootIKUtilFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template hkbCharacterData * hkRefPtr<hkbCharacterData>::val() const;
 template hkbCharacterSetup * hkRefPtr<hkbCharacterSetup>::val() const;

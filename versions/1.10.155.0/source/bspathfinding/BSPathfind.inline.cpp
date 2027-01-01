@@ -6,16 +6,19 @@ struct __declspec(dllexport) BSFastNavmeshEdgeLocation;
 class __declspec(dllexport) FindMatchingEdgeFunctorKeepSmartPointers;
 struct __declspec(dllexport) IPathSmootherRayCast;
 struct __declspec(dllexport) ITrianglePathSplitter;
+class __declspec(dllexport) PathSmootherActorWidthCast;
 class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPathingLOSMap;
 class __declspec(dllexport) BSPathingLOSGridMap;
 class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
+struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedscraparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -40,6 +43,7 @@ class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/bspathsmootherraycast.h"
 #include "bspathfinding/bsprecomputednavmeshinfopath.h"
 #include "bspathfinding/ipathsmootherraycast.h"
 #include "bspathfinding/itrianglepathsplitter.h"
@@ -68,6 +72,7 @@ template void BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefC
 template void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<BSNavmesh *, unsigned short, int, NiPoint3>(unsigned int, unsigned int, BSNavmesh *, unsigned short, int, NiPoint3);
 template void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle, NiPoint3>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle, NiPoint3);
 template bool BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::CopyTo<BSNavmeshInfo const *, BSScrapArrayAllocator>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> &) const;
+template unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BSScrapArrayAllocator, float>(BSTArray<float, BSScrapArrayAllocator> const &, float const &, ArrayQuickSortFunctor<float> const &, bool &);
 template unsigned int FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator> const &, float const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IPathBuilderFactoryBase const *>(BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IPathBuilderFactoryBase const *&) const;
 template bool BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Insert<BSNavmesh *, unsigned short, int, NiPoint3>(unsigned int, BSNavmesh *, unsigned short, int, NiPoint3);

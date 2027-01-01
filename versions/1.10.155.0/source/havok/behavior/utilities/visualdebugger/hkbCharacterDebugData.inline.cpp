@@ -1,14 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbCharacterDebugData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkbCharacterDebugData;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -20,9 +18,15 @@ class __declspec(dllexport) hkbCharacterDebugData;
 #include "havok/source/behavior/utilities/visualdebugger/hkbcharacterdebugdata.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#endif
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hkbCharacterDebugData::AttachmentIdPair>(hkbCharacterDebugData::AttachmentIdPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkbCharacterDebugData::MeshBodyIdPair>(hkbCharacterDebugData::MeshBodyIdPair *, int, hkTrait::TraitBool<0>);
@@ -51,6 +55,7 @@ template void hkRefPtr<hkaBoneAttachment>::operator=(hkaBoneAttachment *);
 template hkbCharacterDebugData::AttachmentIdPair & hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::operator[](int);
 template hkbCharacterStringData::FileNameMeshNamePair const & hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::operator[](int) const;
 template hkbCharacterDebugData::MeshBodyIdPair & hkArrayBase<hkbCharacterDebugData::MeshBodyIdPair>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkbCharacter>, hkbCharacter *>;
 template hkbCharacter * hkRefPtr<hkbCharacter>::operator->() const;
 template void hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbCharacterDebugData::MeshBodyIdPair>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -74,4 +79,3 @@ template void hkArrayBase<hkbCharacterDebugData::AttachmentIdPair>::removeAtAndC
 template void hkArrayBase<hkbCharacterDebugData::MeshBodyIdPair>::removeAtAndCopy(int);
 template void hkArrayBase<unsigned __int64>::removeAtAndCopy(int);
 template hkbCharacter * hkRefPtr<hkbCharacter>::val() const;
-#endif

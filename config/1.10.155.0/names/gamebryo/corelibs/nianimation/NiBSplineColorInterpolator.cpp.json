@@ -25,15 +25,9 @@
 "4": {
 "?NiBSplineColorInterpolator_GetDegree@NiBSplineColorInterpolator@f4m_141c36890@@QEBAIG@Z": "?GetDegree@NiBSplineColorInterpolator@@UEBAIG@Z",
 "?NiBSplineColorInterpolator_GetDimension@NiBSplineColorInterpolator@f4m_141c36870@@QEBAIG@Z": "?GetDimension@NiBSplineColorInterpolator@@UEBAIG@Z",
-"?NiBSplineColorInterpolator_LoadBinary@NiBSplineColorInterpolator@f4m_141c36460@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiBSplineColorInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiBSplineColorInterpolator_SaveBinary@NiBSplineColorInterpolator@f4m_141c364e0@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBSplineColorInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiBSplineColorInterpolator_SetPoseValue@Stand141c36810@f4m_141c36810@@QEAAXAEBURect141c36810@2@@Z": "?SetPoseValue@NiBSplineColorInterpolator@@QEAAXAEAVNiColorA@@@Z",
 "?NiBSplineColorInterpolator_ms_RTTI@f4m_142af1610@@3UTypeRegistration@1@A": "?ms_RTTI@NiBSplineColorInterpolator@@2VNiRTTI@@B",
-"?NiBSplineInterpolator_LoadBinary@NiBSplineInterpolator@f4m_141c36460@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiBSplineInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiBSplineInterpolator_SaveBinary@NiBSplineInterpolator@f4m_141c364e0@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBSplineInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiBSplineInterpolator_ms_RTTI@f4m_142af1610@@3UTypeInfo@1@A": "?ms_RTTI@NiBSplineInterpolator@@2VNiRTTI@@B",
-"?NiColorA_LoadBinary@NiColorA@f4m_141c36460@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
-"?NiColorA_SaveBinary@NiColorA@f4m_141c364e0@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
 "?NiRTTI_ctor@f4m_142af1610@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af1610@@YAXXZ": "`dynamic initializer for 'NiBSplineColorInterpolator::ms_RTTI''"
 }

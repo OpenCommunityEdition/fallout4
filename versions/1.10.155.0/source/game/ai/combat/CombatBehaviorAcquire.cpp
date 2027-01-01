@@ -14,8 +14,12 @@
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreRatioMax;
@@ -80,6 +84,15 @@ void CombatBehaviorContextAcquireObject::Update() {
             return;
     }
     Fail();
+}
+
+void CombatBehaviorContextAcquireObject::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    const CombatBehaviorContextAcquireObject *pCombatBehaviorContextAcquireObject = this;
+    const_cast<CombatBehaviorContextAcquireObject *>(pCombatBehaviorContextAcquireObject)->CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase> >::SaveGame(apSaveGameBuffer);
+    pCombatBehaviorContextAcquireObject->Object.SaveGame(apSaveGameBuffer);
+    pCombatBehaviorContextAcquireObject->SecondaryObject.SaveGame(apSaveGameBuffer);
+    CombatObject *v = pCombatBehaviorContextAcquireObject->spPath;
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, v);
 }
 
 CombatBehaviorFindObject::SearchData::~SearchData() {}

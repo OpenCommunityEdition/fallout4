@@ -53,54 +53,6 @@ void hclAntiPinchConstraintInstanceData::step(float timeStep)
 }
 }   // namespace f4m_141f78520
 
-// @f4 0x141f78650
-// hclAntiPinchConstraintSet::createInstanceData   hclantipinchconstraintsetcpu.cpp:77
-namespace f4m_141f78660 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-// Per-thread block allocator interface.
-class BlockAllocator
-{
-public:
-    virtual ~BlockAllocator();
-    virtual void* Allocate(int size);
-    virtual void Free(void* memory, int size);
-};
-
-// Per-thread state; the heap allocator is at 0x58.
-struct ThreadState
-{
-    uint8_t unknown00[0x58];
-    BlockAllocator* heap;  // 0x58
-};
-
-class hclAntiPinchConstraintSet;
-struct hclAntiPinchConstraintSetInstance;
-
-hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintInstanceData_ctor(void* memory, void* context, const hclAntiPinchConstraintSet* set);
-
-// Cloth constraint set that keeps vertices from pinching together.
-class hclAntiPinchConstraintSet
-{
-public:
-    virtual ~hclAntiPinchConstraintSet();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet_createInstanceData(void* context) const;
-};
-
-// Creates a runtime instance of this set in a 0x48-byte block from the thread's heap.
-hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_createInstanceData(void* context) const
-{
-    ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = state->heap->Allocate(0x48);
-    return memory ? hclAntiPinchConstraintInstanceData_ctor(memory, context, this) : 0;
-}
-}   // namespace f4m_141f78660
-
 // @f4 0x141f78740
 // hclAntiPinchConstraintSet::apply   hclantipinchconstraintsetcpu.cpp:84
 namespace f4m_141f78750 {

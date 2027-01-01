@@ -5,3 +5,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::advance() {
     m_token = e_advance;
     return e_advance;
 }
+
+hkSubString hkXmlStreamParser::getLexeme() const {
+    return m_lex.getLexeme();
+}

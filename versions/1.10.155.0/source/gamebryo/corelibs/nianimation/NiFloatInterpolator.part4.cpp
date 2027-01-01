@@ -5,61 +5,6 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 
-// @f4 0x141c1dc40
-// NiFloatInterpolator::LoadBinary   nifloatinterpolator.cpp:245
-namespace f4m_141c1dc50 {
-uint64_t NiKeyBasedInterpolator_LoadBinary();
-class DispatchInterface141c1dc50_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-uint64_t NiStream_ResolveLinkID(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141c1dc50_64 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t NiFloatInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(arg1 + 0x18, 4);
-    *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
-    const uint64_t callResult591 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (value641 == callResult591) {
-        return callResult591;
-    } else {
-        if (!(callResult591 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = callResult591;
-        if (value641 == 0) {
-            return callResult591;
-        } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
-            if (atomicValue911 != 0) {
-                return callResult591;
-            } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->Invoke();
-                return callResult1001;
-            }
-        }
-    }
-}
-}   // namespace f4m_141c1dc50
-
 // @f4 0x141c1de00
 // NiFloatInterpolator::CreateObject   nifloatinterpolator.cpp:242
 namespace f4m_141c1de10 {
@@ -115,62 +60,6 @@ NiFloatInterpolator* NiFloatInterpolator_CreateObject()
     return obj;
 }
 }   // namespace f4m_141c1de10
-
-// @f4 0x141c1dec0
-// NiFloatInterpolator::NiFloatInterpolator   nifloatinterpolator.cpp:25
-namespace f4m_141c1ded0 {
-// Interpolator's "no value yet" marker (-FLT_MAX).
-extern float NiInterpolator_INVALID_FLOAT;
-
-// src: RTTI vtable ??_7NiFloatInterpolator@@6B@
-extern const void* DAT_142e1ced8[];
-
-class NiFloatData
-{
-public:
-    virtual ~NiFloatData();
-
-    long refCount;  // 08
-};
-
-struct NiFloatDataPtr
-{
-    NiFloatData* object;
-    void Set(NiFloatData* p)
-    {
-        object = p;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-    }
-};
-
-class NiFloatInterpolator
-{
-public:
-    NiFloatInterpolator* NiFloatInterpolator_ctor(NiFloatData* data);
-
-    // Base NiKeyBasedInterpolator constructor.
-    void NiKeyBasedInterpolator_ctor();
-
-    const void* const* vtable;  // 00
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-    float value;                // 18
-    NiFloatDataPtr floatData;   // 20
-    uint32_t lastIndex;         // 28
-};
-
-// Constructs the interpolator over a float key set, holding a reference to it.
-NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor(NiFloatData* data)
-{
-    NiKeyBasedInterpolator_ctor();
-    vtable = DAT_142e1ced8;
-    value = NiInterpolator_INVALID_FLOAT;
-    floatData.Set(data);
-    lastIndex = 0;
-    return this;
-}
-}   // namespace f4m_141c1ded0
 
 // @f4 0x141c1e0b0
 // NiFloatInterpolator::GetKeyType   nifloatinterpolator.cpp:54

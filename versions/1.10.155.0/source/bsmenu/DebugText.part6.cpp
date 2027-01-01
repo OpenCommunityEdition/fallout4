@@ -93,42 +93,6 @@ extern "C" float DebugText_GetDebugTextFontHeight()
 }
 }   // namespace f4m_14211ab40
 
-// @f4 0x14211abb0
-// DebugText::Reset   debugtext.cpp:338
-namespace f4m_14211abc0 {
-extern char DebugText_bFullHelp;
-extern int DAT_143867c10;
-extern int DAT_143867c28;
-extern int DAT_146541f68;
-
-class DebugText
-{
-public:
-    virtual void Unk00();
-    virtual void DebugText_Reset();
-
-    float DebugText_GetDebugTextFontHeight();
-
-    char pad08[0x38];
-    int cellSize;           // 0x40
-    int columns[3];         // 0x44
-    int field50;
-    int field54;
-    int field58;
-};
-
-void DebugText::DebugText_Reset()
-{
-    cellSize = (int)DebugText_GetDebugTextFontHeight();
-    for (int i = 0; i < 3; ++i)
-        columns[i] = (DebugText_bFullHelp ? 4 : 1) * cellSize + DAT_143867c10;
-    int height = DAT_146541f68 - DAT_143867c28;
-    field54 = height;
-    field50 = DAT_143867c28;
-    field58 = ((height - DAT_143867c28) >> 1) + DAT_143867c28;
-}
-}   // namespace f4m_14211abc0
-
 // @f4 0x14211ac80
 // DebugText::PrintX   debugtext.cpp:386
 namespace f4m_14211ac90 {

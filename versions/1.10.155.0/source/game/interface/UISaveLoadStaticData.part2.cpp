@@ -108,37 +108,6 @@ void UISaveLoadStaticData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_1412bdb60
 
-// @f4 0x1412bdbd0
-// UISaveLoadStaticData::LoadGame   uisaveloadstaticdata.cpp:45
-namespace f4m_1412bdbe0 {
-void BGSLoadGameBuffer_LoadDataEndian(char*, uint8_t*, uint32_t, uint32_t);
-void QuestMenuUtils_SetDisplayingMiscObjectives(uint8_t);
-void HelpMessageManager_LoadGame(char*, char*);
-void FavoritesManager_LoadGame(char*, char*);
-void HolotapeDataManager_LoadGame(char*, char*);
-extern char* DAT_1459da118;
-extern char* DAT_145a5fc90;
-extern char* DAT_145a67e60;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void UISaveLoadStaticData_LoadGame(char* arg0)
-{
-    uint8_t out1;
-    if (arg0 != 0) {
-        out1 = 0x0;
-        BGSLoadGameBuffer_LoadDataEndian(arg0, &out1, 1, 1);
-        uint8_t value2 = out1;
-        QuestMenuUtils_SetDisplayingMiscObjectives(value2);
-        char* value4 = DAT_1459da118;
-        HelpMessageManager_LoadGame(value4, arg0);
-        char* value6 = DAT_145a5fc90;
-        FavoritesManager_LoadGame(value6, arg0);
-        char* value8 = DAT_145a67e60;
-        HolotapeDataManager_LoadGame(value8, arg0);
-    }
-}
-}   // namespace f4m_1412bdbe0
-
 // @f4 0x142bf6920
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bf6930 {

@@ -1,6 +1,7 @@
 #include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthread.h"
+#include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
@@ -309,11 +310,33 @@ void JobThread::Deactivate(unsigned int aState) {
     NextAvailStateIndex = aState;
 }
 
+JobList::~JobList() {
+    JobListLocal::Free(this);
+    JobListLocal *pJob2 = pJob;
+    delete pJob2;
+}
+
 }  // namespace BSJobs
 
 void BSJobs::JobList::InsertSyncPoint(BSJobs::SyncType aeSyncType) {
     pJob->InsertSyncPoint(aeSyncType);
 }
+
+namespace BSJobs {
+
+void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads) {
+    pJob->SetConcurrencyParameters(aPriority, aNumThreads);
+}
+
+unsigned int JobList::GetNumPendingJobsInList() const {
+    return pJob->QNumJobs();
+}
+
+unsigned int JobList::GetNumUsedThreads() const {
+    return pJob->QNumUsedThreads();
+}
+
+}  // namespace BSJobs
 
 void BSJobs::JobList::Wait() {
     if (pJob)
@@ -340,6 +363,10 @@ namespace BSJobs {
 
 void ShutdownSystem() {
     JobThread::ShutDown();
+}
+
+unsigned int GetNumJobThreads() {
+    return JobThread::QNumJobThreads();
 }
 
 }  // namespace BSJobs

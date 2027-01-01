@@ -36,35 +36,6 @@ extern "C" TESLevSpell_14031e250* TESLevSpell_ctor(TESLevSpell_14031e250* self)
 }
 }   // namespace f4m_14031e250
 
-// @f4 0x14031e760
-// TESLevSpell::GetLeveledSpell   teslevspell.cpp:172
-namespace f4m_14031e770 {
-class SpellItem : public TESForm {
-public:
-	virtual ~SpellItem();
-};
-
-class TESLevSpell;
-
-// src: PC_PDB_2019 0x14031e770
-class TESLevSpell {
-public:
-	SpellItem* GetLeveledSpell(int aeSchool, short asLevel);
-};
-
-void TESLevSpell_CalculateCurrentForm(TESLevSpell* self, int aeSchool, short asLevel, TESForm** presultForm, short* pLevel, bool abFlag);
-
-SpellItem* TESLevSpell::GetLeveledSpell(int aeSchool, short asLevel)
-{
-	TESForm* presultForm = nullptr;
-	short scount;
-	TESLevSpell_CalculateCurrentForm(this, aeSchool, asLevel, &presultForm, &scount, true);
-	if (presultForm)
-		return dynamic_cast<SpellItem*>(presultForm);
-	return nullptr;
-}
-}   // namespace f4m_14031e770
-
 // @f4 0x14031e7c0
 // TESLevSpell::GetLeveledSpells   teslevspell.cpp:193
 namespace f4m_14031e7d0 {

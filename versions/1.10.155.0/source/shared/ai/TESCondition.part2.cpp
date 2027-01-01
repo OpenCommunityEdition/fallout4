@@ -4,64 +4,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x14072a710
-// ConditionCheckParams::ConditionCheckParams   tescondition.cpp:59
-namespace f4m_14072a720 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    fields[100] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
-    return fields;
-}
-}   // namespace f4m_14072a720
-
-// @f4 0x14072a8c0
-// ConditionCheckParams::Clear   tescondition.cpp:134
-namespace f4m_14072a8d0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    fields[100] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
-}
-}   // namespace f4m_14072a8d0
-
-// @f4 0x14072a900
-// ConditionCheckParams::ClearExtraForms   tescondition.cpp:147
-namespace f4m_14072a910 {
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
-}
-}   // namespace f4m_14072a910
-
 // @f4 0x14072a920
 // ConditionCheckParams::AddExtraForm   tescondition.cpp:175
 namespace f4m_14072a930 {
@@ -98,43 +40,6 @@ extern "C" void ConditionCheckParams_AddExtraForm(FUN_14072a930_Struct* self, vo
     ++self->count;
 }
 }   // namespace f4m_14072a930
-
-// @f4 0x14072a9f0
-// TESCondition::TESCondition   tescondition.cpp:192
-namespace f4m_14072aa00 {
-void* TESCondition_ctor(void** self) { *self = NULL; return self; }
-}   // namespace f4m_14072aa00
-
-// @f4 0x14072aa10
-// TESCondition::~TESCondition   tescondition.cpp:201
-namespace f4m_14072aa20 {
-void TESCondition_ClearAllConditionItems();
-
-void TESCondition_dtor(void)
-{
-    TESCondition_ClearAllConditionItems();
-    return;
-}
-}   // namespace f4m_14072aa20
-
-// @f4 0x14072aad0
-// TESCondition::InitItem   tescondition.cpp:239
-namespace f4m_14072aae0 {
-extern "C" void TESConditionItem_InitItem(void* self, void* arg);
-
-struct Node_14072aae0 {
-    Node_14072aae0* next;
-};
-
-extern "C" void TESCondition_InitItem(Node_14072aae0** head, void* arg)
-{
-    Node_14072aae0* node = *head;
-    while (node != nullptr) {
-        TESConditionItem_InitItem(node, arg);
-        node = node->next;
-    }
-}
-}   // namespace f4m_14072aae0
 
 // @f4 0x14072ad80
 // TESCondition::RemoveConditionItem   tescondition.cpp:455

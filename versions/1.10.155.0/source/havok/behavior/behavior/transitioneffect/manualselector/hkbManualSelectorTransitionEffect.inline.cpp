@@ -7,6 +7,7 @@ class __declspec(dllexport) hkbManualSelectorTransitionEffect;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) hkbManualSelectorTransitionEffect;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+unsigned char (*phkMath_clamp_unsigned_char_unsigned_char_unsigned_char)(unsigned char, unsigned char, unsigned char) = &hkMath::clamp<unsigned char, unsigned char, unsigned char>;
 template hkbTransitionEffect ** hkMemoryAllocator::_bufAlloc<hkbTransitionEffect *>(int &);
 template void hkMemoryAllocator::_bufFree<hkbTransitionEffect *>(void *, int);
 template void hkArrayUtil::destruct<hkbTransitionEffect *>(hkbTransitionEffect **, int, hkTrait::TraitBool<1>);

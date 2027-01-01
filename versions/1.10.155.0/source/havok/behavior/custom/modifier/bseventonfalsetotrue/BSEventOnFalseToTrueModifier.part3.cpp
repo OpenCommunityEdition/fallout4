@@ -281,32 +281,6 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
 }
 }   // namespace f4m_141f67450
 
-// @f4 0x141f67600
-// BSEventOnFalseToTrueModifier::cloneNode   bseventonfalsetotruemodifier.cpp:109
-namespace f4m_141f67610 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSEventOnFalseToTrueModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f67610(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0xa8);
-    return mem ? BSEventOnFalseToTrueModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f67610
-
 // @f4 0x141f678e0
 // BSEventOnFalseToTrueModifier::~BSEventOnFalseToTrueModifier
 namespace f4m_141f678f0 {

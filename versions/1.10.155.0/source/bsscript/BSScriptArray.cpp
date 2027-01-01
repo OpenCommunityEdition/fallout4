@@ -3,6 +3,8 @@
 
 namespace BSScript {
 
+Array::~Array() {}
+
 bool Array::SaveEmptyArray(BSStorage &arStorage, const IVMSaveLoadInterface &arIVMSaveLoadInterface) {
     return true;
 }

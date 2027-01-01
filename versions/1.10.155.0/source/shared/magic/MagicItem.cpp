@@ -60,6 +60,13 @@ unsigned int MagicItem::GetMagicItemFormID() {
     return GetFormID();
 }
 
+MagicItem *MagicItem::GetMagicItemByNumericID(unsigned int aiFormID) {
+    TESForm *pFormByNumericID = TESForm::GetFormByNumericID(aiFormID);
+    if (pFormByNumericID && pFormByNumericID->IsMagicItem())
+        return dynamic_cast<MagicItem *>(pFormByNumericID);
+    return 0;
+}
+
 namespace {
 
 PreloadCountVisitor::PreloadCountVisitor() : uiCount(0) {}

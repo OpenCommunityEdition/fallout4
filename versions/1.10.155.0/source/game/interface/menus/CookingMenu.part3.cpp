@@ -57,27 +57,6 @@ void CookingMenu::AdvanceMovie(float seconds, uint64_t currentTime) {
 }
 }   // namespace f4m_140b10d60
 
-// @f4 0x140b10da0
-// CookingMenu::AttachModToPreview   cookingmenu.cpp:69
-namespace f4m_140b10db0 {
-extern void ExamineMenu_AttachModToPreview(void* context, unsigned int value);
-void CookingMenu_AttachModToPreview(void* context)
-{
-    ExamineMenu_AttachModToPreview(context, 0);
-}
-}   // namespace f4m_140b10db0
-
-// @f4 0x140b10ff0
-// CookingMenu::BuildPossibleModList   cookingmenu.cpp:126
-namespace f4m_140b11000 {
-class CookingMenu;
-
-// src: RTTI (slot 32 of CookingMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void CookingMenu_BuildPossibleModList(CookingMenu* object)
-{
-}
-}   // namespace f4m_140b11000
-
 // @f4 0x140b11000
 // CookingMenu::CreateModdedInventoryItem   cookingmenu.cpp:132
 namespace f4m_140b11010 {
@@ -146,32 +125,6 @@ void CookingMenu_CreateModdedInventoryItem(CookingMenuView* menu)
         BSTSmartPointer_op_assign(&menu->selection->context, inventory);
 }
 }   // namespace f4m_140b11010
-
-// @f4 0x140b11070
-// CookingMenu::GetIsValidInventoryItem   cookingmenu.cpp:179
-namespace f4m_140b11080 {
-class CookingMenu;
-
-bool CookingMenu_GetIsValidInventoryItem(const CookingMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140b11080
-
-// @f4 0x140b11080
-// CookingMenu::GetMenuName   cookingmenu.cpp:187
-namespace f4m_140b11090 {
-struct Arg;
-struct Result;
-Result* InterfaceStrings_QCookingMenu(Arg* arg);
-void BSFixedString_QString(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void CookingMenu_GetMenuName(Arg* arg)
-{
-    BSFixedString_QString(InterfaceStrings_QCookingMenu(arg));
-}
-}   // namespace f4m_140b11090
 
 // @f4 0x140b11280
 // CookingMenu::RevertToInventoryItem   cookingmenu.cpp:218
@@ -267,19 +220,6 @@ void CookingMenu_RevertToInventoryItem(CookingMenuView* menu)
     menu->Slot46(0);
 }
 }   // namespace f4m_140b11290
-
-// @f4 0x140b11300
-// CookingMenu::SwitchMod   cookingmenu.cpp:229
-namespace f4m_140b11310 {
-void ExamineMenu_SwitchMod(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CookingMenu_SwitchMod(char* p0)
-{
-    *reinterpret_cast<uint8_t*>((p0 + 0x829)) = 0x1;
-    ExamineMenu_SwitchMod(p0);
-}
-}   // namespace f4m_140b11310
 
 // @f4 0x140b11a20
 // CookingMenu::FindValidRecipesAndCategories   cookingmenu.cpp:139

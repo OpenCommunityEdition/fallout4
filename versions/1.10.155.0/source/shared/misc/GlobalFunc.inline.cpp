@@ -78,6 +78,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template std::allocator<Json::Value **>::allocator(std::allocator<Json::Value *> const &);
 template std::_Wrap_alloc<std::allocator<Json::Value **>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Value *>> const &);
 template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo *>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>> const &);
@@ -118,7 +126,7 @@ template NiPointer<NiAVObjectPalette>::~NiPointer();
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::~basic_string();
 template NiPointer<NiAVObjectPalette> & NiPointer<NiAVObjectPalette>::operator=(NiAVObjectPalette *);
 template NiTFlags<unsigned short, NiProperty> & NiTFlags<unsigned short, NiProperty>::operator=(unsigned short const &);
-template NiPointer<NiTextKeyExtraData>::operator NiTextKeyExtraData *() const;
+template struct EmitConversion<NiPointer<NiTextKeyExtraData>, NiTextKeyExtraData *>;
 template NiAVObjectPalette * NiPointer<NiAVObjectPalette>::Acquire(NiAVObjectPalette *);
 template void NiPointer<NiAVObjectPalette>::Release(NiAVObjectPalette *);
 template void NiTFlags<unsigned short, NiProperty>::SetBit(bool, unsigned short);

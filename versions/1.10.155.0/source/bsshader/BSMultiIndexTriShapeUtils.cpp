@@ -2,7 +2,9 @@
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsmultiindextrishapeutils.local.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/gamebryoenums.h"
 
 namespace BSMultiIndexTriShapeUtils { extern bool bUseInverseWorldTransform; }
 
@@ -33,5 +35,12 @@ DoProcessShaderProperty::DoProcessShaderProperty(BSMaterialObject *apMaterial, B
                                                  pFadeNode(apFadeNode) {}
 
 DoClearMultiIndexData::DoClearMultiIndexData() {}
+
+BSVisit::BSVisitControl DoClearMultiIndexData::operator()(BSGeometry *apGeom) {
+    BSMultiIndexTriShape *pMultiIndexTriShape = apGeom->IsMultiIndexTriShape();
+    if (pMultiIndexTriShape)
+        pMultiIndexTriShape->RemoveAdditionalTriList();
+    return BSVisit::Continue;
+}
 
 }  // namespace BSMultiIndexTriShapeUtils

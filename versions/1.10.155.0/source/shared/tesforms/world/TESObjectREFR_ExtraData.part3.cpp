@@ -252,45 +252,6 @@ float TESObjectREFR::GetRadius() const
 }
 }   // namespace f4m_14047e610
 
-// @f4 0x14047e910
-// TESObjectREFR::GetFade   tesobjectrefr_extradata.cpp:1470
-namespace f4m_14047e920 {
-extern float DAT_142c48d68; // the "no value" marker
-
-float ExtraDataList_GetLightFade(void* value);
-
-// src: reasoned
-struct Form_14047e920
-{
-    uint8_t unk00[0x1A];
-    uint8_t formType; // 0x1A
-};
-
-// src: reasoned
-struct Owner_14047e920
-{
-    float TESObjectREFR_GetFade(float base);
-
-    uint8_t         unk000[0xE0];
-    Form_14047e920* form;   // 0xE0
-    uint8_t         unk0E8[0x18];
-    void*           value;  // 0x100
-};
-
-// For form type 0x22, adds the owner's value to the base (keeping the "no value" marker); otherwise the base.
-float Owner_14047e920::TESObjectREFR_GetFade(float base)
-{
-    if (form->formType == 0x22)
-    {
-        float v = ExtraDataList_GetLightFade(value);
-        if (v == DAT_142c48d68)
-            return DAT_142c48d68;
-        return v + base;
-    }
-    return base;
-}
-}   // namespace f4m_14047e920
-
 // @f4 0x14047e9d0
 // TESObjectREFR::GetEndDistanceCap   tesobjectrefr_extradata.cpp:1517
 namespace f4m_14047e9e0 {

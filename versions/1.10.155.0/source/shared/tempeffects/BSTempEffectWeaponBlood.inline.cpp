@@ -9,6 +9,14 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tempeffects/bstempeffectweaponblood.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSCRC32::CRC<NiAVObject *>(NiAVObject *const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiAVObject *>(NiAVObject *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
@@ -50,7 +58,7 @@ template NiPointer<BSTempEffectWeaponBlood> & NiPointer<BSTempEffectWeaponBlood>
 template NiPointer<BSTempEffectWeaponBlood> & NiPointer<BSTempEffectWeaponBlood>::operator=(BSTempEffectWeaponBlood *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<BSTempEffectWeaponBlood> const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
-template NiPointer<BSTempEffectWeaponBlood>::operator BSTempEffectWeaponBlood *() const;
+template struct EmitConversion<NiPointer<BSTempEffectWeaponBlood>, BSTempEffectWeaponBlood *>;
 template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(NiAVObject *const &, NiPointer<BSTempEffectWeaponBlood> const &) const;
 template BSTempEffectWeaponBlood * NiPointer<BSTempEffectWeaponBlood>::Acquire(BSTempEffectWeaponBlood *);

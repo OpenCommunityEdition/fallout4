@@ -1,10 +1,14 @@
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatviewcontroller.h"
+#include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace {
 
@@ -17,7 +21,20 @@ AutoRegisterCombatObject<CombatViewControllerPath> registerCombatViewControllerP
 void CombatViewController::Update() {
 }
 
+void CombatViewController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&ViewLocation, sizeof(ViewLocation), 0);
+    apSaveGameBuffer->SaveDataEndian(&ePriority, sizeof(ePriority), sizeof(ePriority), 0);
+    Flags.SaveGame(apSaveGameBuffer);
+}
+
 void CombatViewController::FinishLoadGame(BGSLoadGameBuffer *) {
+}
+
+void CombatViewControllerGlance::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatViewController::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(hRef, 0);
+    Timer.SaveGame(apSaveGameBuffer);
 }
 
 void CombatViewControllerPath::ProcessEvent(const CombatPathStateChangeEvent &arEvent) {

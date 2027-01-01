@@ -5,19 +5,16 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextCharacter; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) LineBuffer; } } }
 namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) LineBufferGeometry; } } }
 
 #include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/gfx/gfx_statictext.h"
-#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraystaticbuff.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_font.h"
@@ -35,6 +32,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template int Scaleform::Render::RoundTwips<float>(float);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextRecord *, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord *, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -76,7 +81,8 @@ template Scaleform::GFx::StaticTextSnapshotData::CharRef & Scaleform::ArrayBase<
 template Scaleform::GFx::StaticTextSnapshotData::CharRef const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextSnapshotData::CharRef, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextSnapshotData::CharRef, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::GFx::StaticTextRecord::GlyphEntry & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextRecord::GlyphEntry, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord::GlyphEntry, 258>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::StaticTextRecord::GlyphEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextRecord::GlyphEntry, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord::GlyphEntry, 258>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator Scaleform::GFx::StaticTextDef *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>, Scaleform::GFx::StaticTextCharacter *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::StaticTextDef>, Scaleform::GFx::StaticTextDef *>;
 template Scaleform::GFx::StaticTextDef * Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator->() const;
 template Scaleform::Render::Point<float> const & Scaleform::Render::Point<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void * Scaleform::AllocatorBaseLH<258>::Alloc(void const *, unsigned __int64, char const *, unsigned int);

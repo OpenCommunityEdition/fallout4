@@ -30,6 +30,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::StoreCast<char const *>(char const *);
@@ -138,6 +146,8 @@ template hkMonitorStreamFrameInfo & hkArrayBase<hkMonitorStreamFrameInfo>::opera
 template hkMonitorStreamFrameInfo const & hkArrayBase<hkMonitorStreamFrameInfo>::operator[](int) const;
 template hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::operator[](int);
 template hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator> const & hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>, hkMonitorStreamFrameInfo::AbsoluteTimeCounter>;
+template struct EmitConversion<hkEnum<hkMonitorStreamAnalyzer::Node::NodeType, unsigned short>, hkMonitorStreamAnalyzer::Node::NodeType>;
 template void hkArrayBase<double>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStreamAnalyzerPrintByTypeInfo *>::_clearAndDeallocate(hkMemoryAllocator &);

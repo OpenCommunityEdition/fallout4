@@ -9,6 +9,8 @@ class __declspec(dllexport) hkpVelocityAccumulator;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -28,13 +30,21 @@ class __declspec(dllexport) hkpVelocityAccumulator;
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath_max2_int_unsigned_int)(int, unsigned int) = &hkMath::max2<int, unsigned int>;
 template void hkArrayUtil::construct<hknpConstraintAtomSolverSetup::ConstraintGroup>(hknpConstraintAtomSolverSetup::ConstraintGroup *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hknpConstraintAtomSolverSetup::ConstraintState>(hknpConstraintAtomSolverSetup::ConstraintState *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpConstraintAtomSolverSetup::ConstraintState>(hknpConstraintAtomSolverSetup::ConstraintState *, int, hknpConstraintAtomSolverSetup::ConstraintState const &, hkTrait::TraitBool<1>);
 template hkpJacobianSchema * hkAddByteOffset<hkpJacobianSchema>(hkpJacobianSchema *, __int64);
-template void hkVector4f::load<4, 1>(hkHalf const *);
+template void hkVector4f::load<4, (hkMathIoMode)1>(hkHalf const *);
 template int * hkBlockStream<unsigned char>::Writer::reserve<int>();
 template hkpJacobianSchema * hkBlockStream<unsigned char>::Writer::reserve<hkpJacobianSchema>(int);
 template hkArray<hknpConstraintAtomSolverSetup::ConstraintState, hkContainerHeapAllocator>::hkArray();
@@ -59,6 +69,7 @@ template void hkPadSpu<hkpVelocityAccumulator const *>::operator=(hkpVelocityAcc
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const & hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::operator[](int) const;
 template hknpConstraintAtomSolverSetup::ConstraintState & hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::operator[](int);
 template hknpConstraintAtomSolverSetup::ConstraintState const & hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::operator[](int) const;
+template struct EmitConversion<hkPadSpu<hkpJacobianSchema *>, hkpJacobianSchema *>;
 template hkResult hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintGroup>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::_setSize(hkMemoryAllocator &, int);

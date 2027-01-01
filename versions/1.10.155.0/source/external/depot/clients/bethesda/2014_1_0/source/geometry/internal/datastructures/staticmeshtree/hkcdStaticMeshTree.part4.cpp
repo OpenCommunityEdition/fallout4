@@ -159,20 +159,6 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
 }
 }   // namespace f4m_14186f310
 
-// @f4 0x14186f510
-// hkcdStaticMeshTreeBase::hkcdStaticMeshTreeBase   hkcdstaticmeshtree.cpp:68
-namespace f4m_14186f520 {
-// src: PC_PDB_2019 0x14186f520  hkcdStaticMeshTreeBase::hkcdStaticMeshTreeBase(hkFinishLoadedObjectFlag f)
-struct hkcdStaticMeshTreeBase_ctor
-{
-    hkcdStaticMeshTreeBase_ctor();
-};
-
-hkcdStaticMeshTreeBase_ctor::hkcdStaticMeshTreeBase_ctor()
-{
-}
-}   // namespace f4m_14186f520
-
 // @f4 0x14186f520
 // hkcdStaticMeshTreeBase::initializeFilter   hkcdstaticmeshtree.cpp:72
 namespace f4m_14186f530 {

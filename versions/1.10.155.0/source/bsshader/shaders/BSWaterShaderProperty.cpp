@@ -3,11 +3,13 @@
 #include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/bsshaderpropertylightdata.h"
 #include "bsshader/shaders/bswatershaderproperty.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern MEM_CONTEXT etMemContextS;
 
@@ -30,6 +32,11 @@ bool BSWaterShaderProperty::RegisterStreamables(NiStream &kStream) {
     return BSShaderProperty::RegisterStreamables(kStream);
 }
 
+void BSWaterShaderProperty::SaveBinary(NiStream &kStream) {
+    BSShaderProperty::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiWaterFlags);
+}
+
 bool BSWaterShaderProperty::IsEqual(NiObject *apObject) {
     return false;
 }
@@ -38,8 +45,20 @@ void BSWaterShaderProperty::PostLinkObject(NiStream &kStream) {
     NiObjectNET::PostLinkObject(kStream);
 }
 
+BSWaterShaderProperty::BSWaterShaderProperty() : uiWaterFlags(0), iStencilMask(0) {}
+
+BSWaterShaderProperty::~BSWaterShaderProperty() {}
+
 int BSWaterShaderProperty::QShader() const {
     return 10;
+}
+
+NiObject *BSWaterShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
+    BSWaterShaderProperty *pWaterShaderProperty = new BSWaterShaderProperty;
+    BSShaderProperty::CopyMembers(pWaterShaderProperty, arCloneData);
+    pWaterShaderProperty->uiWaterFlags = uiWaterFlags;
+    pWaterShaderProperty->iStencilMask = iStencilMask;
+    return pWaterShaderProperty;
 }
 
 void BSWaterShaderProperty::CopyMembers(BSWaterShaderProperty *pDest, NiCloningProcess &arCloneData) {

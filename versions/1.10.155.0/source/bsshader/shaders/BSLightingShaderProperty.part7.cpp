@@ -12,111 +12,6 @@
 #include "BSSpinLock.h"
 #include <float.h>
 
-// @f4 0x1427cc230
-// BSLightingShaderProperty::CopyMembers   bslightingshaderproperty.cpp:708
-namespace f4m_1427cc240 {
-// src: PC_PDB_2019 0x1427cc240
-
-class NiCloningProcess;
-
-class NiColor
-{
-public:
-    float r, g, b;
-};
-
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
-
-class BSShaderProperty
-{
-public:
-    void CopyMembers(BSShaderProperty* pDest, NiCloningProcess& arCloneData);
-
-    uint8_t pad00[0x30];
-    unsigned long long uiFlags;         // 0x30
-    uint8_t pad38[0x38];
-};
-
-class BSLightingShaderProperty : public BSShaderProperty
-{
-public:
-    void CopyMembers(BSLightingShaderProperty* pDest, NiCloningProcess& arCloneData);
-    void ReplaceEmitColor(NiColor* pColor);
-
-    NiColorA kProjectedUVParams;        // 0x70
-    NiColorA kProjectedUVColor;         // 0x80
-    uint8_t pad90[0x28];                // 0x90
-    NiColor* pEmitColor;                // 0xb8
-    uint8_t padC0[8];                   // 0xc0 (rootName)
-    float fEmitColorScale;              // 0xc8
-};
-
-void BSLightingShaderProperty::CopyMembers(BSLightingShaderProperty* pDest, NiCloningProcess& arCloneData)
-{
-    BSShaderProperty::CopyMembers(pDest, arCloneData);
-
-    if ((uiFlags & 0x400000) > 0) {
-        *pDest->pEmitColor = *pEmitColor;
-    } else {
-        pDest->ReplaceEmitColor(pEmitColor);
-    }
-
-    pDest->kProjectedUVParams = kProjectedUVParams;
-    pDest->kProjectedUVColor = kProjectedUVColor;
-    pDest->fEmitColorScale = fEmitColorScale;
-}
-}   // namespace f4m_1427cc240
-
-// @f4 0x1427cc2f0
-// BSLightingShaderProperty::CreateObject   bslightingshaderproperty.cpp:202
-namespace f4m_1427cc300 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSLightingShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_1427cc300 {
-    uint32_t prev;
-
-    AutoTag_1427cc300(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_1427cc300()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_1427cc300()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0xe8-byte object under TLS tag 0x3b.
-// src: reasoned name
-void* AllocWithTag_1427cc300()
-{
-    AutoTag_1427cc300 guard(0x3b);
-    void* obj = MemoryManager_Allocate(GetMemMgr_1427cc300(), 0xe8, 0, false);
-    if (obj) {
-        return BSLightingShaderProperty_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_1427cc300
-
 // @f4 0x1427cc380
 // BSLightingShaderProperty::LoadBinary   bslightingshaderproperty.cpp:205
 namespace f4m_1427cc390 {
@@ -827,20 +722,6 @@ void BSLightingShaderProperty_InitINISettings()
 }
 }   // namespace f4m_1427ccad0
 
-// @f4 0x1427ccb40
-// BSLightingShaderProperty::SetupGeometry   bslightingshaderproperty.cpp:725
-namespace f4m_1427ccb50 {
-// src: reasoned name
-
-void BSLightingShaderProperty_MakeValidForRendering();
-
-bool BSLightingShaderProperty_SetupGeometry()
-{
-    BSLightingShaderProperty_MakeValidForRendering();
-    return 1;
-}
-}   // namespace f4m_1427ccb50
-
 // @f4 0x1427ccde0
 // BSLightingShaderProperty::ClearUnusedMaterialValues   bslightingshaderproperty.cpp:1071
 namespace f4m_1427ccdf0 {
@@ -894,31 +775,6 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
     return value941;
 }
 }   // namespace f4m_1427ccdf0
-
-// @f4 0x1427cd1f0
-// BSLightingShaderProperty::LoadTextureSet   bslightingshaderproperty.cpp:2748
-namespace f4m_1427cd200 {
-class BSShaderMaterial;
-
-void BSLightingShaderMaterialBase_LoadTextureSet(BSShaderMaterial* material, uint32_t unk1, uint32_t unk2, bool unk3);
-
-// A lighting shader property: flags at 0x30, its material at 0x58.  src: modding community (F4SE BSShaderProperty)
-class BSLightingShaderProperty {
-public:
-    void LoadTextureSet(uint32_t unk1);
-
-    char unk00[0x30];
-    uint64_t flags;
-    char unk38[0x20];
-    BSShaderMaterial* shaderMaterial;
-};
-
-// Loads the material's textures (callers usually pass 0).  src: modding community (F4SE 0.6.23)
-void BSLightingShaderProperty::LoadTextureSet(uint32_t unk1)
-{
-    BSLightingShaderMaterialBase_LoadTextureSet(shaderMaterial, unk1, 0, (flags & 0x1000) <= 0);
-}
-}   // namespace f4m_1427cd200
 
 // @f4 0x1427cd210
 // BSLightingShaderProperty::FindPerPixelLighting   bslightingshaderproperty.cpp:2821

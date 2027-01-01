@@ -50,123 +50,6 @@ void* Scaleform_AsString(void* arg1, void* arg2)
 }
 }   // namespace f4m_142051760
 
-// @f4 0x142052140
-// Scaleform::Format<long>   sf_msgformat.h:1237
-namespace f4m_142052150 {
-struct MsgFormat
-{
-    char m_pad[0x10];
-    unsigned __int64 m_result;
-    char m_rest[0x3df];
-};
-
-extern "C" void Scaleform_MsgFormat_ctor(void* self, const void* sink);
-extern "C" void Scaleform_MsgFormat_Parse(void* self, const char* format);
-extern "C" void Scaleform_MsgFormat_FormatD1_2(void* self, const long* value);
-extern "C" void Scaleform_MsgFormat_FinishFormatD(void* self);
-extern "C" void Scaleform_MsgFormat_dtor(void* self);
-
-// src: PC_PDB_2019 0x142052150
-unsigned __int64 Scaleform_Format(const void* sink, const char* format, const long& value)
-{
-    MsgFormat msg;
-    Scaleform_MsgFormat_ctor(&msg, sink);
-    Scaleform_MsgFormat_Parse(&msg, format);
-    Scaleform_MsgFormat_FormatD1_2(&msg, &value);
-    Scaleform_MsgFormat_FinishFormatD(&msg);
-    unsigned __int64 result = msg.m_result;
-    Scaleform_MsgFormat_dtor(&msg);
-    return result;
-}
-}   // namespace f4m_142052150
-
-// @f4 0x1420521d0
-// Scaleform::Format<unsigned long>   sf_msgformat.h:1237
-namespace f4m_1420521e0 {
-namespace Scaleform
-{
-namespace MsgFormat
-{
-class Sink
-{
-public:
-    uint8_t data[0x18];
-};
-
-class MsgFormat
-{
-public:
-    uint8_t data[0x400];
-};
-}
-
-uint64_t Format(MsgFormat::Sink const& result, const char* fmt, const unsigned long& v1);
-}
-
-void Scaleform_MsgFormat_ctor(Scaleform::MsgFormat::MsgFormat* parsedFormat, Scaleform::MsgFormat::Sink const& result);
-void Scaleform_MsgFormat_Parse(Scaleform::MsgFormat::MsgFormat* parsedFormat, const char* fmt);
-void Scaleform_MsgFormat_FormatD1(Scaleform::MsgFormat::MsgFormat* parsedFormat, const unsigned long& v1);
-void Scaleform_MsgFormat_FinishFormatD(Scaleform::MsgFormat::MsgFormat* parsedFormat);
-void Scaleform_MsgFormat_dtor(Scaleform::MsgFormat::MsgFormat* parsedFormat);
-
-// src: PC_PDB_2019 0x1420521e0
-uint64_t Scaleform::Format(MsgFormat::Sink const& result, const char* fmt, const unsigned long& v1)
-{
-    MsgFormat::MsgFormat parsed_format;
-    Scaleform_MsgFormat_ctor(&parsed_format, result);
-    Scaleform_MsgFormat_Parse(&parsed_format, fmt);
-    Scaleform_MsgFormat_FormatD1(&parsed_format, v1);
-    Scaleform_MsgFormat_FinishFormatD(&parsed_format);
-    uint64_t value = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(&parsed_format) + 0x10);
-    Scaleform_MsgFormat_dtor(&parsed_format);
-    return value;
-}
-}   // namespace f4m_1420521e0
-
-// @f4 0x142052260
-// Scaleform::Format<double>   sf_msgformat.h:1237
-namespace f4m_142052270 {
-namespace Scaleform {
-
-class MsgFormat {
-public:
-    class Sink {
-    public:
-        int Kind;
-        char* pBuffer;
-        uint64_t BufferSize;
-    };
-
-    MsgFormat(const Sink& sink) throw();
-    virtual ~MsgFormat() throw();
-    void Parse(const char* fmt) throw();
-    template <class T> void FormatD1(const T& v) throw();
-    void FinishFormatD() throw();
-
-    uint64_t GetResultLength() const { return ResultLength; }
-
-private:
-    char data0[8];
-    uint64_t ResultLength;      // 0x10
-    char data[0x3e8];
-};
-
-// src: PC_PDB_2019 0x142052270
-template <class T1>
-uint64_t Format(const MsgFormat::Sink& result, const char* fmt, const T1& v1)
-{
-    MsgFormat parsed_format(result);
-    parsed_format.Parse(fmt);
-    parsed_format.FormatD1(v1);
-    parsed_format.FinishFormatD();
-    return parsed_format.GetResultLength();
-}
-
-template uint64_t Format<double>(const MsgFormat::Sink& result, const char* fmt, const double& v1);
-
-}
-}   // namespace f4m_142052270
-
 // @f4 0x1420726b0
 // Scaleform::operator<<   as3_aotc2.cpp:36
 namespace f4m_1420726c0 {
@@ -2442,43 +2325,6 @@ bool Value::ObjectInterface::GetDisplayInfo(void* pdata, Value::DisplayInfo* pin
 } // namespace Scaleform
 }   // namespace f4m_1420a5240
 
-// @f4 0x1420ab740
-// Scaleform::GFx::AS3::ShapeObject::GetRectBounds   as3_avmdisplayobj.h:248
-namespace f4m_1420ab750 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0xc8];
-    Object2* mc8; // +0xc8
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(void*, float);
-};
-
-void* Render_Matrix2x4_EncloseTransform(void*, void*, void*);
-
-void* AS3_ShapeObject_GetRectBounds(Object* apArg1, void* apArg2, void* apArg3)
-{
-    // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
-    unsigned char tmp[16];
-    void* result = apArg1->mc8->vf8(tmp, 0.0f);
-    Render_Matrix2x4_EncloseTransform(apArg3, apArg2, result);
-    return apArg2;
-}
-}   // namespace f4m_1420ab750
-
 // @f4 0x1420adc40
 // Scaleform::GFx::AS3::AvmBitmap::GetTopMostMouseEntity   as3_avmbitmap.cpp:135
 namespace f4m_1420adc50 {
@@ -2950,42 +2796,6 @@ bool Value::ObjectInterface::GetWorldMatrix(void* pdata, Render::Matrix2x4<float
 }
 }
 }   // namespace f4m_1420af350
-
-// @f4 0x1420b0320
-// Scaleform::GFx::DisplayObjectBase::HasScale9Grid   gfx_displayobject.h:310
-namespace f4m_1420b0330 {
-namespace Scaleform {
-namespace Render {
-
-template <class T>
-class Rect
-{
-public:
-    bool IsEmpty() const { return x1 >= x2 || y1 >= y2; }
-
-    T x1, y1, x2, y2;
-};
-
-}
-
-namespace GFx {
-
-class DisplayObjectBase
-{
-public:
-    Render::Rect<float> GetScale9Grid() const;
-    bool HasScale9Grid() const;
-};
-
-// src: PC_PDB_2019 0x1420b0330
-bool DisplayObjectBase::HasScale9Grid() const
-{
-    return !GetScale9Grid().IsEmpty();
-}
-
-}
-}
-}   // namespace f4m_1420b0330
 
 // @f4 0x1420be420
 // Scaleform::GFx::AS3::AvmBitmap::PointTestLocal   as3_avmbitmap.cpp:166
@@ -4670,27 +4480,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1420d0380
-
-// @f4 0x1420d5f40
-// Scaleform::Render::ShapeDataInterface::SkipPathData   render_shapedatadefs.h:256
-namespace f4m_1420d5f50 {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-extern uint64_t security_cookie;
-
-void Render_ShapeDataInterface_SkipPathData(int64_t *argument1,uint64_t argument2)
-{
-  int value1;
-  uint8_t buffer48 [32];
-  uint8_t buffer28 [24];
-  uint64_t frame10;
-
-  frame10 = security_cookie ^ (uint64_t)buffer48;
-  do {
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
-  } while (value1 != 0);
-  return;
-}
-}   // namespace f4m_1420d5f50
 
 // @f4 0x1420dcde0
 // Scaleform::GFx::AS3::TR::State::exec_applytype   as3_tracer.cpp:402

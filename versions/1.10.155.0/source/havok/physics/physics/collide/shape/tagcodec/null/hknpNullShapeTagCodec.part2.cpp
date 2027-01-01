@@ -29,18 +29,6 @@ Object* hknpNullShapeTagCodec_ctor(Object* apArg1)
 }
 }   // namespace f4m_14176a6d0
 
-// @f4 0x14176a6e0
-// hknpNullShapeTagCodec::decode   hknpnullshapetagcodec.cpp:21
-namespace f4m_14176a6f0 {
-class hkBaseObject {
-public:
-    virtual void hknpNullShapeTagCodec_decode();
-};
-
-// src: PC_PDB_2019 0x14176a6f0
-void hkBaseObject::hknpNullShapeTagCodec_decode() {}
-}   // namespace f4m_14176a6f0
-
 // @f4 0x14176a700
 // hknpShapeTagCodec::hknpShapeTagCodec   hknpshapetagcodec.h:44
 namespace f4m_14176a710 {

@@ -3,7 +3,6 @@
 class __declspec(dllexport) hclBoneSpaceDeformer;
 
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -11,9 +10,7 @@ class __declspec(dllexport) hclBoneSpaceDeformer;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::destruct<hclBoneSpaceDeformer::FourBlendEntryBlock>(hclBoneSpaceDeformer::FourBlendEntryBlock *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclBoneSpaceDeformer::OneBlendEntryBlock>(hclBoneSpaceDeformer::OneBlendEntryBlock *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclBoneSpaceDeformer::ThreeBlendEntryBlock>(hclBoneSpaceDeformer::ThreeBlendEntryBlock *, int, hkTrait::TraitBool<0>);
@@ -50,4 +47,3 @@ template int hkArrayBase<hclBoneSpaceDeformer::FourBlendEntryBlock>::getCapacity
 template int hkArrayBase<hclBoneSpaceDeformer::OneBlendEntryBlock>::getCapacity() const;
 template int hkArrayBase<hclBoneSpaceDeformer::ThreeBlendEntryBlock>::getCapacity() const;
 template int hkArrayBase<hclBoneSpaceDeformer::TwoBlendEntryBlock>::getCapacity() const;
-#endif

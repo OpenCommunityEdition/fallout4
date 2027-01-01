@@ -105,61 +105,6 @@ SoulGemForm* TESSoulGem_ctor(SoulGemForm* gem)
 }
 }   // namespace f4m_14035b6f0
 
-// @f4 0x14035b7c0
-// TESSoulGem::~TESSoulGem   tessoulgem.cpp:44
-namespace f4m_14035b7d0 {
-extern void* DAT_142c81a98[];
-extern void* DAT_142c81de8[];
-extern void* DAT_142c81e38[];
-extern void* DAT_142c81e98[];
-extern void* DAT_142c81ef8[];
-extern void* DAT_142c81f38[];
-extern void* DAT_142c81f78[];
-extern void* DAT_142c81fb8[];
-extern void* DAT_142c81ff8[];
-extern void* DAT_142c82038[];
-extern void* DAT_142c82080[];
-extern void* DAT_142c820a8[];
-struct Form{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void TESObjectMISC_ClearData();void TESObjectMISC_dtor();void TESSoulGem_dtor();};
-void Form::TESSoulGem_dtor(){field0=DAT_142c81a98;field68=DAT_142c81de8;field78=DAT_142c81e38;fieldb8=DAT_142c81e98;fieldc8=DAT_142c81ef8;fieldd8=DAT_142c81f38;fielde8=DAT_142c81f78;fieldf8=DAT_142c81fb8;field110=DAT_142c81ff8;field128=DAT_142c82038;field130=DAT_142c82080;field148=DAT_142c820a8;TESObjectMISC_ClearData();TESObjectMISC_dtor();}
-}   // namespace f4m_14035b7d0
-
-// @f4 0x14035b880
-// TESSoulGem::InitializeData   tessoulgem.cpp:51
-namespace f4m_14035b890 {
-// Sets a soul gem form's data to its defaults: no linked soul gem, empty and without capacity, then the form's own
-// defaults.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h.
-class TESForm
-{
-public:
-    void TESForm_InitializeData();                // TESForm::InitializeData
-};
-
-// src: RTTI (TESSoulGem)
-class TESSoulGem : public TESForm
-{
-public:
-    void TESSoulGem_InitializeData();
-
-    unsigned char unknown000[0x168];
-    TESSoulGem* linkedSoulGem;
-    int8_t currentSoul;
-    int8_t soulCapacity;
-};
-
-void TESSoulGem::TESSoulGem_InitializeData()
-{
-    linkedSoulGem = 0;
-    currentSoul = 0;
-    soulCapacity = 0;
-    TESForm::TESForm_InitializeData();
-}
-}   // namespace f4m_14035b890
-
 // @f4 0x14035b8a0
 // TESSoulGem::GetDefaultKeyword   tessoulgem.cpp:181
 namespace f4m_14035b8b0 {
@@ -531,31 +476,6 @@ void TESSoulGem_InitItemImpl(uint64_t arg1, uint64_t arg2)
     return;
 }
 }   // namespace f4m_14035ba70
-
-// @f4 0x14035bdf0
-// TESSoulGem::`scalar deleting destructor'
-namespace f4m_14035be00 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESSoulGem_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESSoulGem_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESSoulGem_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14035be00
 
 // @f4 0x1429ca780
 // `anonymous namespace'::`dynamic initializer for 'sSoulGemFactory''   tessoulgem.cpp:17

@@ -1,19 +1,26 @@
+#include <windows.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/bstexturedb.local.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bssystem/bsarchive.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace BSTextureStreamer { BSResource::ErrorCode WaitForStreamedHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > &); }
 namespace BSTextureDB { extern int iMaxTexturesToPurge; }
 extern MEM_CONTEXT etMemContextS;
+namespace BSTextureDB { extern __declspec(thread) bool bForceRelease; }
+namespace BSTextureDB { BSResource::ErrorCode StreamerRequest(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>, BSResource::EntryDB<DBTraits> > &, const char *, bool, unsigned int, unsigned int, bool); }
 
 namespace BSTextureDB {
 
@@ -34,6 +41,19 @@ BSContainer::ForEachResult OnShutdownFunctor::operator()(const BSResource::ID &a
 
 namespace BSTextureDB {
 
+bool IsNameCubeMap(const char *apName) {
+    return strstr(const_cast<char *>(apName), "_e.dd") != 0;
+}
+
+unsigned int GetTextureRefCount(const BSGraphics::Texture *apTexture) {
+    return apTexture->uiRefCount;
+}
+
+bool DBTraits::IsReleasable(const BSResource::ID &arID, const NiPointer<NiTexture> &arPointer) {
+    return bForceRelease || !arPointer || (arPointer->GetRefCount() == 1 && (!arPointer->QRendererTexture() ||
+        arPointer->QRendererTexture()->uiRefCount == 1));
+}
+
 void DBTraits::Destroy(NiPointer<NiTexture> &arpTexture) {
     AutoMemContext memContext(MC_GB_TEXTURE, true, __FILE__, __LINE__);
     arpTexture = 0;
@@ -43,6 +63,15 @@ bool CanDegrade() {
     return BSResource::EntryDB<DBTraits>::QInstance().QCachedSize() != 0;
 }
 
+bool GetTexture(const BSFileEntry *apName, NiPointer<NiTexture> &arTexture) {
+    arTexture = 0;
+    return false;
+}
+
+void PurgeUnusedTextures(bool abFullFlush) {
+    BSResource::EntryDB<DBTraits>::QInstance().FlushReleases(abFullFlush);
+}
+
 int GetMaxTexturesToPurge() {
     return iMaxTexturesToPurge;
 }
@@ -50,6 +79,8 @@ int GetMaxTexturesToPurge() {
 void SetMaxTexturesToPurge(int aiMaxTexturesToPurge) {
     iMaxTexturesToPurge = aiMaxTexturesToPurge;
 }
+
+QueuedHandles::~QueuedHandles() {}
 
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
                                 BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
@@ -64,6 +95,14 @@ BSResource::ErrorCode WaitForStreamed(const BSResource::RHandleType<BSResource::
                                       BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
                                       BSResource::EntryDB<DBTraits> > &arHandle) {
     return BSTextureStreamer::WaitForStreamedHandle(arHandle);
+}
+
+BSResource::ErrorCode RequestStreamerPrefetch(const char *apNameText,
+                                              BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
+                                              BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
+                                              BSResource::EntryDB<DBTraits> > &aResult, bool abIsCubeMap, unsigned int auiLoadLevel,
+                                              unsigned int auiPriority, bool abIsSRGB, bool aAllowDegrade) {
+    return StreamerRequest(aResult, apNameText, abIsSRGB, auiLoadLevel, auiPriority, aAllowDegrade);
 }
 
 unsigned int Degrade(unsigned int auiValue) {

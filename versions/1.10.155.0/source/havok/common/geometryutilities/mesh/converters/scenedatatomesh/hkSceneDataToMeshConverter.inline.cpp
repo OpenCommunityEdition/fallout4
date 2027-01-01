@@ -1,15 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkSceneDataToMeshConverter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkSkinBinding;
-#endif
 
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
@@ -20,9 +18,7 @@ class __declspec(dllexport) hkSkinBinding;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -63,4 +59,3 @@ template int hkArrayBase<hkMeshSection>::getSize() const;
 template int hkArrayBase<hkMeshSectionCinfo>::getSize() const;
 template hkMeshVertexBuffer * hkPointerMap<hkxVertexBuffer *, hkMeshVertexBuffer *, hkContainerHeapAllocator>::getWithDefault(hkxVertexBuffer *, hkMeshVertexBuffer *) const;
 template unsigned int hkPointerMap<hkxVertexBuffer *, hkMeshVertexBuffer *, hkContainerHeapAllocator>::insert(hkxVertexBuffer *, hkMeshVertexBuffer *);
-#endif

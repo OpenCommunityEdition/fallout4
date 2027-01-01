@@ -249,23 +249,3 @@ void hknpMotionProperties::mergeWith(const hknpMotionProperties& other)
     }
 }
 }   // namespace f4m_1417bf3e0
-
-// @f4 0x1417bf550
-// hkMath::min2<unsigned char,unsigned char>   hkssemathfuncs.inl:856
-namespace f4m_1417bf560 {
-// src: PC_PDB_2019 0x1417bf560
-
-namespace hkMath
-{
-
-// Returns the smaller of the two arguments, comparing them in their common type.
-template <class T, class U>
-T min2(T x, U y)
-{
-    return x < y ? x : y;
-}
-
-template unsigned char min2<unsigned char, unsigned char>(unsigned char x, unsigned char y);
-
-}  // namespace hkMath
-}   // namespace f4m_1417bf560

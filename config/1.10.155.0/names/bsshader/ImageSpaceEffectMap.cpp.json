@@ -16,9 +16,6 @@
 "?DAT_14309e0b8@f4m_1428d4e30@@3QBQEBXB": "??_7ImageSpaceEffectMap@@6B@",
 "?DestroyImageSpaceEffectMap@f4m_1428d4e30@@YAXPEAUImageSpaceEffectMap_Object@1@@Z": "??1ImageSpaceEffectMap@@UEAA@XZ",
 "?ImageSpaceEffectMap_IsActive@f4m_1428d50b0@@YAXPEAUObject_1428d50b0@1@@Z": "?IsActive@ImageSpaceEffectMap@@UEBA_NXZ",
-"?ImageSpaceEffectMap_UpdateParams@f4m_1428d4fe0@@YA_NPEAUImageSpaceEffectMapView@1@PEAX@Z": "?UpdateParams@ImageSpaceEffectMap@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
-"?ImageSpaceEffect_dtor@f4m_1428d4e30@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ",
-"?ImageSpaceShaderParam_SetPixelConstant@f4m_1428d4fe0@@YAXPEAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?ImageSpaceTexture_GetDimensions@f4m_1428d4fe0@@YAXPEAXPEAH1@Z": "?GetDimensions@ImageSpaceTexture@@QEBAXAEAH0@Z"
+"?ImageSpaceEffect_dtor@f4m_1428d4e30@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ"
 }
 }

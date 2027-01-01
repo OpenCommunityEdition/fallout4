@@ -2,8 +2,10 @@
 #include "bshavok/bhkcollisionquery.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bsprocedurallightningcontroller.h"
+#include "bsmain/bsutilities.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/beamprojectile.h"
 #include "game/ai/combat/beamprojectile.local.h"
 #include "game/ai/combat/projectile.h"
@@ -13,6 +15,8 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/gamebryoenums.h"
 #include "shared/ai/actorcause.h"
 #include "shared/extradata/extradatalist.h"
@@ -20,6 +24,7 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace ScaleBeamUtil { void ScaleYRotation(NiAVObject &arGeometry, float afScale); }
+static BSFixedString stbeamEnd;
 namespace ScaleBeamUtil { void UpdateBound(BSGeometry &, float); }
 
 namespace {
@@ -66,6 +71,19 @@ void BeamProjectile::ScaleBeam3D(NiAVObject *ap3D) {
         fValue /= fbaseLength;
         ScaleBeamUtil::ScaleYRotation(*ap3D, fValue);
     }
+}
+
+float BeamProjectile::FindBeamLength(NiAVObject *) {
+    float flength = fBaseModelLength;
+    if (flength <= 0.0f) {
+        static BSFixedString stbeamEnd("BeamEnd");
+        NiAVObject *pbeamEnd = BSUtilities::GetObjectByName(Get3D(), stbeamEnd);
+        if (pbeamEnd) {
+            flength = pbeamEnd->GetLocalTransform().m_Translate.y;
+            fBaseModelLength = flength;
+        }
+    }
+    return flength;
 }
 
 BSEventNotifyControl BeamProjectile::ProcessEvent(const BSProceduralGeomEvent &, BSTEventSource<BSProceduralGeomEvent> *) {

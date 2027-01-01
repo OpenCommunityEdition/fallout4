@@ -20,12 +20,21 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<BGSAttackDataMap>::NiPointer(NiPointer<BGSAttackDataMap> const &);
 template NiPointer<BGSAttackDataMap>::NiPointer(BGSAttackDataMap *);
 template NiPointer<BGSAttackDataMap>::NiPointer();
 template NiPointer<BGSAttackDataMap>::~NiPointer();
 template NiPointer<BGSAttackDataMap> & NiPointer<BGSAttackDataMap>::operator=(NiPointer<BGSAttackDataMap> const &);
 template NiPointer<BGSAttackDataMap> & NiPointer<BGSAttackDataMap>::operator=(BGSAttackDataMap *);
+template struct EmitConversion<NiPointer<BGSAttackDataMap>, BGSAttackDataMap *>;
 template BGSAttackDataMap * NiPointer<BGSAttackDataMap>::operator->() const;
 template BGSAttackDataMap * NiPointer<BGSAttackDataMap>::Acquire(BGSAttackDataMap *);
 template struct Emit<const NiPointer<BGSAttackDataMap> & (BGSAttackDataForm::*)() const, &BGSAttackDataForm::QAttackDataMap>;

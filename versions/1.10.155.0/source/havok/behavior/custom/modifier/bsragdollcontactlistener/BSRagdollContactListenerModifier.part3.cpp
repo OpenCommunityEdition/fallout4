@@ -166,32 +166,6 @@ BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 }
 }   // namespace f4m_141f71de0
 
-// @f4 0x141f71ee0
-// BSRagdollContactListenerModifier::cloneNode   bsragdollcontactlistenermodifier.cpp:79
-namespace f4m_141f71ef0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSRagdollContactListenerModifier_ctor_3(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f71ef0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x78);
-    return mem ? BSRagdollContactListenerModifier_ctor_3(mem, arg) : 0;
-}
-}   // namespace f4m_141f71ef0
-
 // @f4 0x141f72300
 // BSRagdollContactListenerModifier::update   bsragdollcontactlistenermodifier.cpp:114
 namespace f4m_141f72310 {

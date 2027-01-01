@@ -134,19 +134,6 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 }
 }   // namespace f4m_140a81770
 
-// @f4 0x140a818b0
-// HUDPlayerHealthMeter::UpdateDisplayObject   hudplayerhealthmeter.cpp:54
-namespace f4m_140a818c0 {
-void HUDMeter_UpdateDisplayObject(void*);
-void HUDPlayerHealthMeter_UpdateRadsBar(void*);
-
-void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
-{
-    HUDPlayerHealthMeter_UpdateRadsBar(apArg1);
-    HUDMeter_UpdateDisplayObject(apArg1);
-}
-}   // namespace f4m_140a818c0
-
 // @f4 0x140a818e0
 // HUDPlayerHealthMeter::SetColor   hudplayerhealthmeter.cpp:61
 namespace f4m_140a818f0 {

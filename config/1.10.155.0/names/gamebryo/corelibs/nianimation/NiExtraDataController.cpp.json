@@ -1,31 +1,17 @@
 {
-"2": {
-"??1BSFixedString@f4m_141c550a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??1NiExtraDataController@f4m_141c550a0@@UEAA@XZ": "??1NiExtraDataController@@UEAA@XZ",
-"??1NiTimeController@f4m_141c550a0@@UEAA@XZ": "??1NiTimeController@@UEAA@XZ",
-"??_7NiExtraDataController@f4m_141c550a0@@6B@": "??_7NiExtraDataController@@6B@"
-},
 "3": {
-"?BSFixedString_dtor@f4m_141c55550@@YAPEAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_op_not@BSFixedString@f4m_141c553f0@@QEBA_NXZ": "??7BSFixedString@@QEBA_NXZ",
 "?BSReadWriteLock_LockForRead@BSReadWriteLock@f4m_141c553f0@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
 "?BSReadWriteLock_UnlockRead@BSReadWriteLock@f4m_141c553f0@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
-"?DAT_142e24fb8@f4m_141c55550@@3PAEA": "??_7NiExtraDataController@@6B@",
-"?DAT_1438cc980@f4m_141c55550@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c55550@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GenerateCRC@BSCRC32@f4m_141c551a0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?InterpTargetIsCorrectType@NiExtraDataController@f4m_141c553f0@@QEBA_NPEAVNiObjectNET@2@@Z": "?InterpTargetIsCorrectType@NiExtraDataController@@MEBA_NPEAVNiObjectNET@@@Z",
 "?IsEqual@f4m_141c55020@@YA_NPEAVNiExtraDataController@1@0@Z": "?IsEqual@NiExtraDataController@@UEAA_NPEAVNiObject@@@Z",
-"?MemoryManager_Deallocate@f4m_141c55550@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c55550@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiExtraDataController_ms_RTTI@f4m_142af22d0@@3UTypeRegistration@1@A": "?ms_RTTI@NiExtraDataController@@2VNiRTTI@@B",
-"?NiExtraDataController_scalar_deleting_destructor@f4m_141c55550@@YAPEAXPEAUObject@1@H@Z": "??_ENiExtraDataController@@UEAAPEAXI@Z",
 "?NiExtraData_GetName@NiExtraData@f4m_141c553f0@@QEBAAEBVBSFixedString@2@XZ": "?GetName@NiExtraData@@QEBAAEBVBSFixedString@@XZ",
 "?NiObjectNET_ms_RTTI@f4m_141c553f0@@3VNiRTTI@1@B": "?ms_RTTI@NiObjectNET@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af22d0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiSingleInterpController_IsEqual@f4m_141c55020@@YA_NPEAVNiExtraDataController@1@0@Z": "?IsEqual@NiSingleInterpController@@UEAA_NPEAVNiObject@@@Z",
 "?NiSingleInterpController_ms_RTTI@f4m_142af22d0@@3UTypeInfo@1@A": "?ms_RTTI@NiSingleInterpController@@2VNiRTTI@@B",
-"?NiTimeController_dtor@f4m_141c55550@@YAPEAXPEAX@Z": "??1NiTimeController@@UEAA@XZ",
 "?ProcessClone@NiExtraDataController@f4m_141c551a0@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiExtraDataController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?ProcessClone@NiSingleInterpController@f4m_141c551a0@@UEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiSingleInterpController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?init_ms_RTTI@f4m_142af22d0@@YAXXZ": "`dynamic initializer for 'NiExtraDataController::ms_RTTI''"

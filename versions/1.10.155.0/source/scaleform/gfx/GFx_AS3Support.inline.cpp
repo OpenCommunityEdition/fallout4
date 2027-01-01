@@ -33,6 +33,14 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::Ptr(Scaleform::Ptr<Scaleform::GFx::ASIMEManager> &);
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::Ptr(Scaleform::GFx::ASIMEManager &);
 template Scaleform::Ptr<Scaleform::GFx::ASMovieRootBase>::Ptr(Scaleform::GFx::ASMovieRootBase &);
@@ -56,10 +64,10 @@ template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 263>::ope
 template Scaleform::Ptr<Scaleform::GFx::AS3::ASRefCountCollector> const & Scaleform::Ptr<Scaleform::GFx::AS3::ASRefCountCollector>::operator=(Scaleform::GFx::AS3::ASRefCountCollector &);
 template Scaleform::Ptr<Scaleform::GFx::ASStringManager> const & Scaleform::Ptr<Scaleform::GFx::ASStringManager>::operator=(Scaleform::GFx::ASStringManager &);
 template Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> const & Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator=(Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> const &);
-template Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator Scaleform::GFx::AS3::AbcDataBuffer *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>, Scaleform::GFx::AS3::AbcDataBuffer *>;
 template Scaleform::GFx::AS3::AbcDataBuffer * Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator->() const;
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::~Ptr();
 template Scaleform::GFx::ASIMEManager * Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::operator->() const;
 #endif

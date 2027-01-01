@@ -1117,38 +1117,6 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
 }
 }   // namespace f4m_14006f970
 
-// @f4 0x14006fb00
-// EffectSetting::CreateFilter   effectsetting.cpp:619
-namespace f4m_14006fb00 {
-// src: PC_PDB_2019 0x14006fb00 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1438cce00[];
-uint8_t* EffectSetting_ctor(uint8_t*);
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
-
-uint8_t* EffectSetting_CreateFilter()
-{
-    uint8_t* v0;
-    uint8_t* r0;
-    uint8_t* r1;
-    if ((*(uint32_t*)DAT_1438cce00 != 2)) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00);
-    }
-    r0 = MemoryManager_Allocate(DAT_1438cc980, (uint64_t)0x1b0, 0, false);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        r1 = EffectSetting_ctor(r0);
-        v0 = r1;
-    } else {
-        v0 = 0;
-    }
-    *(uint32_t*)(v0 + 0x70) = 0;
-    *(uint64_t*)(v0 + 0x80) = (uint64_t)0;
-    return v0;
-}
-}   // namespace f4m_14006fb00
-
 // @f4 0x14006fb70
 // EffectSetting::FilterCompare   effectsetting.cpp:636
 namespace f4m_14006fb70 {
@@ -1461,37 +1429,6 @@ bool EffectSetting_IsExplosionScaleOverridden(Self* self)
 }
 }   // namespace f4m_140070040
 
-// @f4 0x140070070
-// EffectSetting::RewardsSkillUseWithoutTarget   effectsetting.cpp:961
-namespace f4m_140070070 {
-bool EffectArchetypes_IsFlagSet(int index, int mask);
-
-// Stand-in for the owner class until include/ defines it.
-struct FlagTestOwner {
-    uint8_t unknown0[0xd0];
-    int flagIndex; // selects an entry in the global flag array
-};
-
-// Tests whether flag 0x100 is set on the entry this object indexes.
-bool EffectSetting_RewardsSkillUseWithoutTarget(FlagTestOwner* self)
-{
-    return EffectArchetypes_IsFlagSet(self->flagIndex, 0x100);
-}
-}   // namespace f4m_140070070
-
-// @f4 0x140070150
-// EffectSetting::QueueAssociatedItem   effectsetting.cpp:687
-namespace f4m_140070150 {
-// Decrements the signed 32-bit counter stored at offset 0x1a4 when it is not positive.
-void EffectSetting_QueueAssociatedItem(char* self)
-{
-    int32_t* counter = reinterpret_cast<int32_t*>(self + 0x1a4);
-    if (*counter <= 0) {
-        --*counter;
-    }
-}
-}   // namespace f4m_140070150
-
 // @f4 0x140070170
 // EffectSetting::QueueAssociatedItemFinished   effectsetting.cpp:699
 namespace f4m_140070170 {
@@ -1548,16 +1485,6 @@ void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
     dst->q8 = tmp.v;
 }
 }   // namespace f4m_140070270
-
-// @f4 0x140070310
-// EffectSettingDataSaveStruct::EffectSettingDataSaveStruct   effectsetting.cpp:56
-namespace f4m_140070310 {
-// src: reasoned name; clears an eight-byte value and returns its storage.
-void* ClearValueStorage(void* storage)
-{
-    return memset(storage, 0, sizeof(uint64_t));
-}
-}   // namespace f4m_140070310
 
 // @f4 0x140070320
 // EffectSettingDataSaveStruct::EffectSettingDataSaveStruct   effectsetting.cpp:61

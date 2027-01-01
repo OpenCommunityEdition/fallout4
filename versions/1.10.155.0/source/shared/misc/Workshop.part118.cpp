@@ -1,55 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1401f30e0
-// Workshop::DumpPowerGrids   workshop.cpp:15460
-namespace f4m_1401f30f0 {
-// Always false (a trivial override).
-bool Workshop_DumpPowerGrids()
-{
-    return false;
-}
-}   // namespace f4m_1401f30f0
-
-// @f4 0x1401f3b40
-// Workshop::UnstackItem   workshop.cpp:5277
-namespace f4m_1401f3b50 {
-extern "C" {
-    extern void* DAT_1458df790;
-    extern void TESObjectREFR_SetLinkedRef(void* rcx, uint32_t rdx, void* r8);
-}
-
-extern "C" void Workshop_UnstackItem(void* rcx, uint32_t rdx, void* r8)
-{
-    void* ptr = DAT_1458df790;
-
-    if (ptr != nullptr)
-    {
-        TESObjectREFR_SetLinkedRef(rcx, 0, ptr);
-    }
-}
-}   // namespace f4m_1401f3b50
-
-// @f4 0x1401f3bd0
-// Workshop::GetWorkshopPickRef   workshop.cpp:5641
-namespace f4m_1401f3be0 {
-extern uint32_t Workshop_hPlacementItem; // the default value
-
-struct Object_1401f3be0
-{
-    Object_1401f3be0* Workshop_GetWorkshopPickRef();
-
-    uint32_t value; // 0x00
-};
-
-// Constructor: starts with the default value.
-Object_1401f3be0* Object_1401f3be0::Workshop_GetWorkshopPickRef()
-{
-    value = Workshop_hPlacementItem;
-    return this;
-}
-}   // namespace f4m_1401f3be0
-
 // @f4 0x1401f3dc0
 // Workshop::RegisterForItemPlaced   workshop.cpp:16682
 namespace f4m_1401f3dd0 {
@@ -229,18 +180,6 @@ void Workshop_UnregisterForPowerOn(Object* object)
     BSTEventSource_UnregisterSink_6(Workshop_QSource_6(object), object);
 }
 }   // namespace f4m_1401f3fe0
-
-// @f4 0x140207a10
-// Workshop::SetPowerConnectionItem   workshop.cpp:9675
-namespace f4m_140207a20 {
-extern uint32_t Workshop_hCurrentPowerConnection;
-
-// Stores the value globally.
-void Workshop_SetPowerConnectionItem(const uint32_t* value)
-{
-    Workshop_hCurrentPowerConnection = *value;
-}
-}   // namespace f4m_140207a20
 
 // @f4 0x140207a20
 // Workshop::DeleteWorkshopItem   workshop.cpp:14291
@@ -1555,18 +1494,6 @@ void Workshop_init_WorkshopWallMaterialTypes()
 }
 }   // namespace f4m_1429babd0
 
-// @f4 0x1429baf00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429baf10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429baf10
-
 // @f4 0x1429bb1e0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429bb1f0 {
@@ -1578,42 +1505,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15;
 }
 }   // namespace f4m_1429bb1f0
-
-// @f4 0x1429bd0e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429bd0f0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e0a14;
-extern "C" float DAT_1458e0a18;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e0a14 = v;
-    DAT_1458e0a18 = v;
-}
-}   // namespace f4m_1429bd0f0
-
-// @f4 0x1429bd110
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429bd120 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e0a04;
-extern "C" float DAT_1458e0a08;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e0a04 = v;
-    DAT_1458e0a08 = v;
-}
-}   // namespace f4m_1429bd120
 
 // @f4 0x142b5eff0
 // Workshop::`dynamic atexit destructor for 'WorkshopContainerLinkKeyword''

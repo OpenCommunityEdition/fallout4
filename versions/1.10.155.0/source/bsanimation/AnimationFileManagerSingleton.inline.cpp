@@ -29,6 +29,14 @@ class __declspec(dllexport) BShkbAnimationGraph;
 #include "bssystem/bsfixedstring.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSResource::QAvailable<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>> const &);
 template BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::BSTArray();
@@ -68,6 +76,7 @@ template bool BSTArrayConstIterator<LoadingIdleAnimData>::operator!=(BSTArrayCon
 template LoadedIdleAnimData & BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template LoadingIdleAnimData & BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template LoadingIdleAnimData const & BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<hkRefPtr<hkbAnimationBindingWithTriggers>, hkbAnimationBindingWithTriggers *>;
 template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::operator->() const;
 template LoadingIdleAnimData const & BSTArrayConstIterator<LoadingIdleAnimData>::operator*() const;
 template LoadedIdleAnimData & BSTArrayIterator<LoadedIdleAnimData>::operator*() const;

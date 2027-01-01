@@ -1,5 +1,7 @@
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"
+#include "havok/source/cloth/cloth/simcloth/hclsimclothinstance.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 hclSimClothData::ParticleData::ParticleData() : m_mass(1.0f), m_invMass(1.0f), m_radius(0.0f), m_friction(0.5f) {}
@@ -10,6 +12,10 @@ void hclSimClothData::ParticleData::setMass(float afValue) {
 }
 
 hclSimClothData::CollidableTransformMap::CollidableTransformMap() : m_transformSetIndex(-1) {}
+
+hclSimClothInstance *hclSimClothData::createInstance(const hkTransformf &arTransformf) const {
+    return new hclSimClothInstance(this, arTransformf);
+}
 
 void hclSimClothData::enableTransferMotion(hclSimClothData::TransferMotionData &arTransferMotionData) {
     m_simulationInfo.m_transferMotionEnabled = true;

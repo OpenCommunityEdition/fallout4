@@ -56,8 +56,6 @@
 "?Render_Matrix3x4_Identity@@3IA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
 },
 "5": {
-"??0TreeCacheContainer@Render@Scaleform@f4m_1421cca00@@QEAA@PEAVTreeNode@123@PEAVRenderer2DImpl@123@I@Z": "??0TreeCacheContainer@Render@Scaleform@@QEAA@PEAVTreeNode@12@PEAVRenderer2DImpl@12@I@Z",
-"??0TreeCacheNode@Render@Scaleform@f4m_1421cca00@@QEAA@PEAVTreeNode@123@PEAVRenderer2DImpl@123@I@Z": "??0TreeCacheNode@Render@Scaleform@@QEAA@PEAVTreeNode@12@PEAVRenderer2DImpl@12@I@Z",
 "??0TreeCacheNode@Render@Scaleform@f4m_1421d0320@@QEAA@PEAVTreeNode@123@PEAVRenderer2DImpl@123@I@Z": "??0TreeCacheNode@Render@Scaleform@@QEAA@PEAVTreeNode@12@PEAVRenderer2DImpl@12@I@Z",
 "??_7RefCountImplCore@Scaleform@f4m_1421cf7c0@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
 "??_7RefCountImplCore@Scaleform@f4m_1421cf8e0@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
@@ -102,7 +100,6 @@
 "?DAT_142ec9550@f4m_1421cf410@@3QBEB": "??_7?$Matrix4x4Ref@M@Render@Scaleform@@6B@",
 "?DAT_142ec9560@f4m_1421cc7d0@@3PAEA": "??_7Data@UserDataState@Render@Scaleform@@6B@",
 "?DAT_142ec9570@Render@Scaleform@f4m_1421d0320@@3QBDB": "??_7TreeCacheContainer@Render@Scaleform@@6B@",
-"?DAT_142ec9570@f4m_1421cca00@@3QBQEBXB": "??_7TreeCacheContainer@Render@Scaleform@@6B@",
 "?DAT_142ec95e0@Scaleform@f4m_1421d0470@@3PAPEBXA": "??_7?$RectRef@M@Render@Scaleform@@6B@",
 "?GetFilter@FilterSet@Render@Scaleform@f4m_1421cfd30@@QEBAPEBVFilter@234@_K@Z": "?GetFilter@FilterSet@Render@Scaleform@@QEBAPEBVFilter@23@_K@Z",
 "?GetFilters@FilterState@Render@Scaleform@f4m_1421cfd30@@QEBAPEBVFilterSet@234@XZ": "?GetFilters@FilterState@Render@Scaleform@@QEBAPEBVFilterSet@23@XZ",
@@ -174,8 +171,6 @@
 "?Render_StateBag_SetStateVoid@f4m_1421cf7c0@@YAXPEAX00@Z": "?SetStateVoid@StateBag@Render@Scaleform@@QEAAXPEAVInterface@StateData@23@PEAX@Z",
 "?Render_StateBag_SetStateVoid@f4m_1421cf8e0@@YAXPEAX00@Z": "?SetStateVoid@StateBag@Render@Scaleform@@QEAAXPEAVInterface@StateData@23@PEAX@Z",
 "?Render_StateBag_SetStateVoid@f4m_1421d02c0@@YAX_K00@Z": "?SetStateVoid@StateBag@Render@Scaleform@@QEAAXPEAVInterface@StateData@23@PEAX@Z",
-"?Render_TreeCacheContainer_dtor@f4m_1421cd230@@YAXPEAXH@Z": "??1TreeCacheContainer@Render@Scaleform@@UEAA@XZ",
-"?Render_TreeCacheContainer_scalar_deleting_destructor@f4m_1421cd230@@YAPEAXPEAXH@Z": "??_ETreeCacheContainer@Render@Scaleform@@UEAAPEAXI@Z",
 "?Render_TreeContainer_Insert@f4m_1421ce370@@YA_NPEAUContext_1421ce370@1@PEAXPEAUState_1421ce370@1@@Z": "?Insert@TreeContainer@Render@Scaleform@@QEAA_N_KPEAVTreeNode@23@@Z",
 "?Render_TreeNodeArray_Insert@f4m_1421ce370@@YA_NPEAX0PEAUState_1421ce370@1@@Z": "?Insert@TreeNodeArray@Render@Scaleform@@QEAA_N_KPEAVTreeNode@23@@Z",
 "?Render_TreeNodeArray_allocByCapacity@f4m_1421cfc10@@YAX_K_J0@Z": "?allocByCapacity@TreeNodeArray@Render@Scaleform@@QEAAPEAUArrayData@123@_K0@Z",
@@ -204,7 +199,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cd010@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cd190@@3PEAUManager_1421c5040@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cd1f0@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_1421cd230@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421ce3e0@@3PEAVIMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cf410@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cf7c0@@3PEAUAllocator@?A0x@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",

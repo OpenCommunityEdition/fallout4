@@ -19,88 +19,6 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141da6030
-// BSClothExtraData::LinkObject   bsclothextradata.cpp:109
-namespace f4m_141da6040 {
-void NiExtraData_LinkObject();
-
-void BSClothExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141da6040
-
-// @f4 0x141da6040
-// BSClothExtraData::RegisterStreamables   bsclothextradata.cpp:116
-namespace f4m_141da6050 {
-void NiExtraData_RegisterStreamables();
-
-void BSClothExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141da6050
-
-// @f4 0x141da6220
-// BSClothExtraData::IsEqual   bsclothextradata.cpp:123
-namespace f4m_141da6230 {
-void NiObject_IsEqual();
-
-void BSClothExtraData_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141da6230
-
-// @f4 0x141da6230
-// BSClothExtraData::CreateObject   bsclothextradata.cpp:101
-namespace f4m_141da6240 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSClothExtraData_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_141da6240 {
-    uint32_t prev;
-
-    AutoTag_141da6240(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_141da6240()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_141da6240()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0x80-byte object under TLS tag 0x32.
-// src: reasoned name
-void* AllocWithTag_141da6240()
-{
-    AutoTag_141da6240 guard(0x32);
-    void* obj = MemoryManager_Allocate(GetMemMgr_141da6240(), 0x80, 0, false);
-    if (obj) {
-        return BSClothExtraData_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_141da6240
-
 // @f4 0x141da6400
 // BSClothExtraData::BSClothExtraData   bsclothextradata.cpp:37
 namespace f4m_141da6410 {
@@ -132,17 +50,6 @@ void* BSClothExtraData_ctor(void* self)
     return self;
 }
 }   // namespace f4m_141da6410
-
-// @f4 0x141da6870
-// BSClothExtraData::KeepForExport   bsclothextradata.cpp:163
-namespace f4m_141da6880 {
-class BSClothExtraData;
-
-bool BSClothExtraData_KeepForExport(const BSClothExtraData*)
-{
-    return true;
-}
-}   // namespace f4m_141da6880
 
 // @f4 0x141da6bf0
 // BSClothExtraData::ReleaseInstances   bsclothextradata.cpp:458

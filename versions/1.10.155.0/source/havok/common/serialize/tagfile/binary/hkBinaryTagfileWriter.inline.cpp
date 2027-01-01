@@ -10,6 +10,7 @@ class __declspec(dllexport) hkDataClass;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -19,6 +20,7 @@ class __declspec(dllexport) hkDataClass;
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkDataObject *>(hkDataObject **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<Writer::ObjectDetails>(Writer::ObjectDetails *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<Writer::TodoItem>(Writer::TodoItem *, int, hkTrait::TraitBool<0>);

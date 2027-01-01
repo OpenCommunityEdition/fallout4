@@ -233,40 +233,6 @@ void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBound
 }
 }   // namespace f4m_142549260
 
-// @f4 0x142549360
-// MovementPlannerAgentNavmeshBounds::GetPlannerAgentType   movementplanneragentnavmeshbounds.cpp:168
-namespace f4m_142549370 {
-struct Virtual2
-{
-	virtual void F0();
-	virtual void F1();
-};
-
-void MovementPlannerAgentNavmeshBounds_GetPlannerAgentType(char* apThis)
-{
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
-}
-}   // namespace f4m_142549370
-
-// @f4 0x142549380
-// MovementPlannerAgentNavmeshBounds::GetPathManagerAgentType   movementplanneragentnavmeshbounds.cpp:175
-namespace f4m_142549390 {
-struct BSTArray_142549390
-{
-    void* vftable; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-};
-
-void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(BSTArray_142549390* self)
-{
-    BSTArray_142549390* other = (BSTArray_142549390*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray_142549390*))other->vftable)[1](other);
-}
-}   // namespace f4m_142549390
-
 // @f4 0x1425493a0
 // MovementPlannerAgentNavmeshBounds::UpdateSmallDelta   movementplanneragentnavmeshbounds.cpp:184
 namespace f4m_1425493b0 {
@@ -308,48 +274,6 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
     }
 }
 }   // namespace f4m_1425493b0
-
-// @f4 0x1425493f0
-// MovementPlannerAgentNavmeshBounds::SetNewPath   movementplanneragentnavmeshbounds.cpp:211
-namespace f4m_142549400 {
-// src: reasoned layout: the agent's movement data (slot 1 and slot 3 give two of its values)
-class NavmeshBoundsData {
-public:
-    virtual void Slot00();
-    virtual float Slot01();  // slot 1
-    virtual void Slot02();
-    virtual float Slot03();  // slot 3
-};
-
-// src: reasoned layout from this function: the movement agent (its data at +0x100)
-struct NavmeshBoundsAgent {
-    uint8_t unk000[0x100];
-    NavmeshBoundsData* data;  // 100
-};
-
-// src: RTTI (.?AVMovementPlannerAgentNavmeshBounds@@); fields from this function
-struct NavmeshBoundsPlannerView {
-    uint8_t unk000[0x24];
-    float unk24;          // 24
-    float unk28;          // 28 (FLT_MAX after a reset)
-    uint8_t unk02C[0x2e8 - 0x2c];
-    uint8_t unk2E8[8];    // 2E8
-    float unk2F0;         // 2F0
-};
-
-void BSTSmartPointer_op_assign(void* target, void* source);  // copies the given value into the planner's member
-
-// src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Resets the
-// planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
-void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** agent, void* value)
-{
-    float first = (*agent)->data->Slot03();
-    planner->unk28 = FLT_MAX;
-    planner->unk24 = first;
-    BSTSmartPointer_op_assign(planner->unk2E8, value);
-    planner->unk2F0 = (*agent)->data->Slot01();
-}
-}   // namespace f4m_142549400
 
 // @f4 0x142549700
 // MovementPlannerAgentNavmeshBounds::ClearPath   movementplanneragentnavmeshbounds.cpp:519

@@ -614,57 +614,6 @@ Object* BSSegmentDataStorage_scalar_deleting_destructor(Object* apThis, unsigned
 }
 }   // namespace f4m_141cd56b0
 
-// @f4 0x141cd5720
-// BSSubIndexTriShape::`scalar deleting destructor'
-namespace f4m_141cd5730 {
-struct FUN_141cd5730_RefObject {
-    virtual void Unknown00();
-    virtual void Destroy();
-    volatile long refCount;
-};
-
-struct FUN_141cd5730_Object {
-    void** vtable;
-    uint8_t base[0x168];
-    FUN_141cd5730_RefObject* shared;
-    void* segments;
-    uint32_t segmentCount;
-};
-
-void BSGraphics_Renderer_DecRef(void* pool, void* segments);
-void BSTriShape_dtor(FUN_141cd5730_Object* object);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, bool aligned);
-
-extern void* DAT_142e314e8[];
-extern char BSGraphics_gRenderer;
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-// Scalar deleting destructor of the sub-index shape: frees its segment data and shared reference, then the base shape.
-FUN_141cd5730_Object* BSSubIndexTriShape_scalar_deleting_destructor(FUN_141cd5730_Object* object, uint32_t flags)
-{
-    object->vtable = DAT_142e314e8;
-    if (object->segments) {
-        BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, object->segments);
-        object->segments = 0;
-        object->segmentCount = 0;
-    }
-    FUN_141cd5730_RefObject* shared = object->shared;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
-        shared->Destroy();
-    }
-    BSTriShape_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141cd5730
-
 // @f4 0x141cd58b0
 // BSSubIndexTriShape::SetSegmentData   bssubindextrishape.h:63
 namespace f4m_141cd58c0 {

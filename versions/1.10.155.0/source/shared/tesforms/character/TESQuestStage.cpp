@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/fileio/tesfile.h"
@@ -21,6 +22,16 @@ void StageItemFinishedCallback::operator()() {
 const BSFixedString &StageItemFinishedCallback::GetType() const {
     return sCallbackTypeC;
 }
+
+}  // namespace
+
+TESQuestStageItem *TESQuestStage::GetStageItemAt(unsigned int auiItemNumber) const {
+    if (ListStageItemsA.QSize() > auiItemNumber)
+        return ListStageItemsA[auiItemNumber];
+    return 0;
+}
+
+namespace {
 
 QUEST_STAGE_DATA_OLD::QUEST_STAGE_DATA_OLD() : ucIndex(0), ucFlags(0) {}
 

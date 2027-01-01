@@ -9,6 +9,13 @@ NiObject *BSPositionData::CreateClone(NiCloningProcess &) {
     return this;
 }
 
+void BSPositionData::LoadBinary(NiStream &arStream) {
+    NiExtraData::LoadBinary(arStream);
+    int iValue = 0;
+    NiStreamLoadBinary(arStream, iValue);
+    LoadData(arStream, iValue);
+}
+
 void BSPositionData::LinkObject(NiStream &arStream) {
     NiExtraData::LinkObject(arStream);
 }

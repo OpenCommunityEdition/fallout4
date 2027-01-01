@@ -3,6 +3,7 @@
 #include "bscore/memorydefs.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesdescription.h"
 #include "shared/formcomponents/tesdescription.local.h"
 #include "shared/formcomponents/tesform.h"
@@ -43,6 +44,16 @@ void TESDescription::LoadDescriptionData(TESDescription *apDesc, TESFile *apFile
         apDesc->DescriptionText.LoadChunk(*apFile);
         apDesc->uiFileOffset = apFile->GetOffset();
         apDesc->uiChunkOffset = apFile->GetOffsetChunk();
+    }
+}
+
+void TESDescription::CopyComponent(BaseFormComponent *apCopyFC) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    TESDescription *pDescription = dynamic_cast<TESDescription *>(apCopyFC);
+    if (pDescription) {
+        DescriptionText = pDescription->DescriptionText;
+        uiFileOffset = pDescription->uiFileOffset;
+        uiChunkOffset = pDescription->uiChunkOffset;
     }
 }
 

@@ -9,6 +9,7 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
@@ -66,3 +67,4 @@ template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::MoveItems(unsign
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESLoadScreen *, 8>::Swap(TESLoadScreen **, TESLoadScreen **);

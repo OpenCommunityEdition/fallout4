@@ -5,6 +5,10 @@
 
 extern const float fAbsoluteMaxDistC;
 
+BGSSoundOutput::~BGSSoundOutput() {
+    BGSSoundOutput::ClearData();
+}
+
 namespace {
 
 void SetupFadeOutOnly(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType &arNewData, float afMin, float afMax,

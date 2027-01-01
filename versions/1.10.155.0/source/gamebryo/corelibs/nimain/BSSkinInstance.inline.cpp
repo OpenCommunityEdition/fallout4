@@ -32,6 +32,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiTransform const *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray(unsigned int, unsigned int);
@@ -52,6 +60,7 @@ template NiPointer<BSSkin::BoneData>::~NiPointer();
 template NiPointer<BSSkin::BoneData> & NiPointer<BSSkin::BoneData>::operator=(NiPointer<BSSkin::BoneData> const &);
 template NiPointer<BSSkin::BoneData> & NiPointer<BSSkin::BoneData>::operator=(BSSkin::BoneData *);
 template bool BSTArrayConstIterator<BSSkin::BoundTransform>::operator!=(BSTArrayConstIterator<BSSkin::BoundTransform> const &) const;
+template struct EmitConversion<NiPointer<BSSkin::BoneData>, BSSkin::BoneData *>;
 template BSSkin::BoundTransform * BSTArrayIterator<BSSkin::BoundTransform>::operator->() const;
 template BSSkin::BoneData * NiPointer<BSSkin::BoneData>::operator->() const;
 template NiAVObject const *& BSTArrayIterator<NiAVObject const *>::operator*() const;
@@ -88,4 +97,5 @@ template BSTArrayIterator<BSSkin::BoundTransform> BSTArray<BSSkin::BoundTransfor
 
 #ifdef BETAVERSION
 template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<NiSkinData>, NiSkinData *>;
 #endif

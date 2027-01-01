@@ -25,10 +25,19 @@ class __declspec(dllexport) Actor;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template NiPointer<BSMultiBoundSphere>::NiPointer();
 template NiPointer<BSMultiBoundSphere>::~NiPointer();
 template NiPointer<BSMultiBoundSphere> & NiPointer<BSMultiBoundSphere>::operator=(BSMultiBoundSphere *);
 template bool NiPointer<BSMultiBoundSphere>::operator==(BSMultiBoundSphere *) const;
+template struct EmitConversion<NiPointer<BSMultiBoundSphere>, BSMultiBoundSphere *>;
 template BSMultiBoundSphere * NiPointer<BSMultiBoundSphere>::operator->() const;
 template BSMultiBoundSphere * NiPointer<BSMultiBoundSphere>::Acquire(BSMultiBoundSphere *);
 template void NiPointer<BSMultiBoundSphere>::Release(BSMultiBoundSphere *);

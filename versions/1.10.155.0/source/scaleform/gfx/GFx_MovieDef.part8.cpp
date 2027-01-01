@@ -1436,64 +1436,6 @@ void FreeList_1421f3690(Holder_1421f3690* pC)
 }
 }   // namespace f4m_1421f3690
 
-// @f4 0x1421f3850
-// Scaleform::GFx::GFxMovieDataDefFileKeyData::~GFxMovieDataDefFileKeyData
-namespace f4m_1421f3860 {
-struct MemoryManager_1421f7e50;
-struct Object_1421f3d80;
-
-struct Block_1421f3860
-{
-    uint64_t unk00;
-    long refCount;
-};
-
-struct Owner_1421f3860
-{
-    uint8_t unk00[0x10];
-    uint64_t taggedBlock;
-    void* unk18;
-    uint8_t unk20[0x8];
-    void* unk28;
-};
-
-struct Allocator_1421f3860
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern MemoryManager_1421f7e50* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountImpl_Release(void* ptr);
-void Scaleform_RefCountImplCore_dtor(Object_1421f3d80*);
-
-void GFx_GFxMovieDataDefFileKeyData_dtor(Owner_1421f3860* owner)
-{
-    if (owner->unk28 != 0)
-        Scaleform_RefCountImpl_Release(owner->unk28);
-    if (owner->unk18 != 0)
-        Scaleform_RefCountImpl_Release(owner->unk18);
-
-    Block_1421f3860* block = (Block_1421f3860*)(owner->taggedBlock & ~(uint64_t)3);
-    if (_InterlockedDecrement(&block->refCount) == 0)
-        (*reinterpret_cast<Allocator_1421f3860**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
-
-    Scaleform_RefCountImplCore_dtor(reinterpret_cast<Object_1421f3d80*>(owner));
-}
-}   // namespace f4m_1421f3860
-
 // @f4 0x1421f38b0
 // Scaleform::GFx::GFxMovieDefImplKey::~GFxMovieDefImplKey
 namespace f4m_1421f38c0 {
@@ -1674,56 +1616,6 @@ void* GFx_MovieDataDef_dtor(Object* apArg1)
     return DAT_142eafc20;
 }
 }   // namespace f4m_1421f3f10
-
-// @f4 0x1421f3f90
-// Scaleform::GFx::MovieDefImpl::~MovieDefImpl   gfx_moviedef.cpp:1211
-namespace f4m_1421f3fa0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
-};
-
-extern unsigned char DAT_142eae6e8[];
-extern unsigned char DAT_142eafc20[];
-extern unsigned char DAT_142eca370[];
-extern unsigned char DAT_142eca458[];
-void Scaleform_RefCountImpl_Release(void*);
-void MovieDefImpl_BindTaskData_OnMovieDefRelease(void*);
-
-void* GFx_MovieDefImpl_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eca370;
-    apArg1->m18 = DAT_142eca458;
-    MovieDefImpl_BindTaskData_OnMovieDefRelease(apArg1->m38);
-    if (apArg1->m38 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m38);
-    }
-    if (apArg1->m30 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m30);
-    }
-    if (apArg1->m28 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m28);
-    }
-    if (apArg1->m20 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
-    }
-    apArg1->m18 = DAT_142eae6e8;
-    apArg1->m0 = DAT_142eafc20;
-    return DAT_142eafc20;
-}
-}   // namespace f4m_1421f3fa0
 
 // @f4 0x1421f40d0
 // Scaleform::GFx::TempBindData::~TempBindData
@@ -1910,71 +1802,6 @@ void* GFx_FontDataUseNode_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421f5b60
-
-// @f4 0x1421f5b90
-// Scaleform::GFx::GFxMovieDataDefFileKeyData::`scalar deleting destructor'
-namespace f4m_1421f5ba0 {
-struct MemoryManager_1421f7e50;
-struct Object_1421f3d80;
-
-struct RefCounted_1421f5ba0
-{
-    uint32_t unk00;         
-    uint32_t unk04;         
-    uint32_t refCount;      
-};
-
-struct Object_1421f5ba0
-{
-    uint64_t unk00;         
-    uint64_t unk08;         
-    uint64_t unk10;         
-    void* unk18;            
-    uint64_t unk20;         
-    void* unk28;            
-};
-
-struct Allocator_1421f5ba0
-{
-    virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Free(void* ptr);
-};
-
-extern MemoryManager_1421f7e50* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountImpl_Release(void* ptr);
-void Scaleform_RefCountImplCore_dtor(Object_1421f3d80*);
-
-Object_1421f5ba0* GFx_GFxMovieDataDefFileKeyData_scalar_deleting_destructor(Object_1421f5ba0* object, int flags)
-{
-    if (object->unk28)
-        Scaleform_RefCountImpl_Release(object->unk28);
-    if (object->unk18)
-        Scaleform_RefCountImpl_Release(object->unk18);
-
-    RefCounted_1421f5ba0* ref = (RefCounted_1421f5ba0*)(object->unk10 & 0xfffffffffffffffc);
-    if (_InterlockedDecrement((long*)&ref->refCount) == 0)
-        (*reinterpret_cast<Allocator_1421f5ba0**>(&Scaleform_Memory_pGlobalHeap))->Free(ref);
-
-    Scaleform_RefCountImplCore_dtor(reinterpret_cast<Object_1421f3d80*>(object));
-
-    if (flags & 1)
-        (*reinterpret_cast<Allocator_1421f5ba0**>(&Scaleform_Memory_pGlobalHeap))->Free(object);
-
-    return object;
-}
-}   // namespace f4m_1421f5ba0
 
 // @f4 0x1421f5c10
 // Scaleform::GFx::GFxMovieDataDefFileKeyInterface::`scalar deleting destructor'
@@ -2725,29 +2552,6 @@ uint64_t * GFx_DataAllocator_AllocIndividual(int64_t argument1,int64_t argument2
   return value1 + 1;
 }
 }   // namespace f4m_1421f6800
-
-// @f4 0x1421f6b00
-// Scaleform::GFx::MovieDataDef::LoadTaskData::BeginSWFLoading   gfx_moviedef.cpp:494
-namespace f4m_1421f6b10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-    uint8_t pad51[0x97];
-    int me8; // +0xe8
-};
-
-void GFx_MovieHeaderData_op_assign(void*);
-void MovieDataDef_LoadTaskData_UpdateLoadState(void*, int, int);
-
-void MovieDataDef_LoadTaskData_BeginSWFLoading(Object* apArg1)
-{
-    GFx_MovieHeaderData_op_assign(&apArg1->m50);
-    MovieDataDef_LoadTaskData_UpdateLoadState(apArg1, apArg1->me8, 1);
-}
-}   // namespace f4m_1421f6b10
 
 // @f4 0x1421f8440
 // Scaleform::GFx::MovieDataDef::CreateMovieFileKey   gfx_moviedef.cpp:1149
@@ -4159,34 +3963,6 @@ int BGSActionData::ResourceKey_KeyInterface_GetFileURL() {
 }
 }   // namespace f4m_1421f9dc0
 
-// @f4 0x1421f9e60
-// Scaleform::GFx::MovieDataDef::LoadTaskData::GetFontData   gfx_moviedef.cpp:845
-namespace f4m_1421f9e70 {
-// src: PC_PDB_2019 0x1421f9e70
-namespace Scaleform {
-namespace Render { struct Font { char unk00[56]; }; }
-namespace GFx { struct ResourceId { volatile unsigned long Id; }; }
-}
-struct FontNode {
-    unsigned long Id;
-    unsigned int unk04;
-    Scaleform::Render::Font* pFont;
-    void* unk10;
-    FontNode* pNext;
-};
-struct LoadTaskDataStandIn { char unk00[0x120]; FontNode* pResources; };
-Scaleform::Render::Font* MovieDataDef_LoadTaskData_GetFontData(LoadTaskDataStandIn* pThis, const Scaleform::GFx::ResourceId* __restrict rid)
-{
-    FontNode* p = pThis->pResources;
-    while (p) {
-        if (p->Id == rid->Id)
-            return p->pFont;
-        p = p->pNext;
-    }
-    return 0;
-}
-}   // namespace f4m_1421f9e70
-
 // @f4 0x1421fa910
 // Scaleform::GFx::GFxMovieDataDefFileKeyData::GetHashCode   gfx_moviedef.cpp:1090
 namespace f4m_1421fa920 {
@@ -4867,138 +4643,6 @@ namespace Scaleform {
 }
 }   // namespace f4m_1421fb600
 
-// @f4 0x1421fb6d0
-// Scaleform::GFx::MovieDataDef::LoadTaskData::GetScene   gfx_moviedef.cpp:992
-namespace f4m_1421fb6e0 {
-struct Entry
-{
-    uint8_t unknown000[0x38];
-};
-
-struct ArrayData
-{
-    Entry* entries;
-    uint64_t count;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x200];
-    ArrayData* data;
-};
-
-Entry* MovieDataDef_LoadTaskData_GetScene(Object* object, uint64_t index)
-{
-    ArrayData* data = object->data;
-    if (data != NULL && index < data->count)
-        return data->entries + index;
-    return NULL;
-}
-}   // namespace f4m_1421fb6e0
-
-// @f4 0x1421fb6f0
-// Scaleform::GFx::MovieDataDef::LoadTaskData::GetScene   gfx_moviedef.cpp:973
-namespace f4m_1421fb700 {
-struct Entry
-{
-    uint8_t unknown000[0x38];
-};
-
-struct ArrayData
-{
-    Entry* entries;
-    uint64_t count;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x200];
-    ArrayData* data;
-};
-
-Entry* MovieDataDef_LoadTaskData_GetScene_2(Object* object, uint64_t index)
-{
-    ArrayData* data = object->data;
-    if (data != NULL && index < data->count)
-        return data->entries + index;
-    return NULL;
-}
-}   // namespace f4m_1421fb700
-
-// @f4 0x1421fb710
-// Scaleform::GFx::MovieDataDef::LoadTaskData::GetScenes   gfx_moviedef.cpp:997
-namespace f4m_1421fb720 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x200];
-    Object2* m200; // +0x200
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-};
-
-
-void* MovieDataDef_LoadTaskData_GetScenes(Object* apArg1, Object3* apArg2)
-{
-    if (apArg1->m200 != 0)
-    {
-        apArg2->m0 = apArg1->m200->m8;
-        return apArg1->m200->m0;
-    }
-    apArg2->m0 = 0;
-    return 0;
-}
-}   // namespace f4m_1421fb720
-
-// @f4 0x1421fb740
-// Scaleform::GFx::MovieDataDef::LoadTaskData::GetScenes   gfx_moviedef.cpp:980
-namespace f4m_1421fb750 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x200];
-    Object2* m200; // +0x200
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-};
-
-
-void* MovieDataDef_LoadTaskData_GetScenes_2(Object* apArg1, Object3* apArg2)
-{
-    if (apArg1->m200 != 0)
-    {
-        apArg2->m0 = apArg1->m200->m8;
-        return apArg1->m200->m0;
-    }
-    apArg2->m0 = 0;
-    return 0;
-}
-}   // namespace f4m_1421fb750
-
 // @f4 0x1421fba00
 // Scaleform::GFx::MovieDataDef::LoadTaskData::InitEmptyMovieDef   gfx_moviedef.cpp:373
 namespace f4m_1421fba10 {
@@ -5253,37 +4897,6 @@ void MovieDataDef_LoadTaskData_NotifyFrameUpdated(Object* apArg1)
     }
 }
 }   // namespace f4m_1421fc2a0
-
-// @f4 0x1421fc350
-// Scaleform::GFx::MovieDataDef::LoadTaskData::OnMovieDataDefRelease   gfx_moviedef.cpp:365
-namespace f4m_1421fc360 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-namespace GFx {
-
-class MovieDataDef
-{
-public:
-    class LoadTaskData
-    {
-    public:
-        uint8_t unknown000[0xe4];
-        int32_t unknown0e4;
-        uint8_t unknown0e8[4];
-        uint8_t unknown0ec;
-    };
-};
-
-}
-}
-
-void MovieDataDef_LoadTaskData_OnMovieDataDefRelease(Scaleform::GFx::MovieDataDef::LoadTaskData* object)
-{
-    if (object->unknown0e4 <= 1)
-        object->unknown0ec = 1;
-}
-}   // namespace f4m_1421fc360
 
 // @f4 0x1421fc370
 // Scaleform::GFx::MovieDefImpl::BindTaskData::OnMovieDefRelease   gfx_moviedef.cpp:1899
@@ -6136,26 +5749,6 @@ const String* MovieDataDef::TranslateNumberToFrameString(
 }
 }}
 }   // namespace f4m_1421fe670
-
-// @f4 0x1421fe770
-// Scaleform::GFx::MovieDefImpl::BindTaskData::UpdateBindingFrame   gfx_moviedef.cpp:1966
-namespace f4m_1421fe780 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xf0];
-    int mf0; // +0xf0
-    int mf4; // +0xf4
-};
-
-
-void MovieDefImpl_BindTaskData_UpdateBindingFrame(Object* apArg1, int apArg2, int apArg3)
-{
-    apArg1->mf4 = apArg3;
-    apArg1->mf0 = apArg2;
-}
-}   // namespace f4m_1421fe780
 
 // @f4 0x1421fe780
 // Scaleform::GFx::MovieDataDef::LoadTaskData::UpdateLoadState   gfx_moviedef.cpp:726

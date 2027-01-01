@@ -14,6 +14,7 @@
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace GameScript { namespace { bool PersistObject(unsigned __int64); } }
@@ -41,6 +42,12 @@ TESForm *FindBaseObjVisitor::QFoundObj() const {
     return pFoundObj;
 }
 
+BSContainer::ForEachResult FindBaseObjVisitor::operator()(const BGSInventoryItem &arItem) {
+    pCurrentObj = arItem.QObject();
+    arItem.ForEachExtraList(*this);
+    return static_cast<BSContainer::ForEachResult>(!pFoundObj);
+}
+
 BSContainer::ForEachResult FindBaseObjVisitor::operator()(const ExtraDataList &arItem) {
     unsigned short usValue = 0;
     unsigned int uiValue = 0;
@@ -52,6 +59,10 @@ BSContainer::ForEachResult FindBaseObjVisitor::operator()(const ExtraDataList &a
 
 FindRefrObjVisitor::FindRefrObjVisitor(unsigned short ausTargetInventoryID) : pFoundRef(0), eResult(BSContainer::Continue),
                                        usTargetInventoryID(ausTargetInventoryID) {}
+
+TESObjectREFR *FindRefrObjVisitor::QFoundObj() const {
+    return pFoundRef;
+}
 
 FindUniqueIDVisitor::FindUniqueIDVisitor(const TESObjectREFR *apRefr) : pRefr(apRefr), eResult(BSContainer::Continue), usUniqueID(0) {}
 

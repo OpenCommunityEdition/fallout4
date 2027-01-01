@@ -23,8 +23,6 @@
 "?shiftBroadPhase@hknpWorldShiftUtil@f4m_1417896a0@@SAXPEAVhknpWorld@2@AEBVhkVector4f@@AEAV4@PEAV?$hkArray@UhknpBodyId@f4m_1417896a0@@UhkContainerHeapAllocator@@@@@Z": "?shiftBroadPhase@hknpWorldShiftUtil@@SAXPEAVhknpWorld@@AEBVhkVector4f@@AEAV3@PEAV?$hkArray@UhknpBodyId@@UhkContainerHeapAllocator@@@@@Z"
 },
 "4": {
-"?hkSignal2_fire@f4m_141789ea0@@YAXPEA_KPEAX1@Z": "?_fire@?$hkSignal2@PEAVhknpWorld@@AEBVhkVector4f@@@@QEAAXPEAVhknpWorld@@AEBVhkVector4f@@@Z",
-"?hkSignal2_fire_2@f4m_141789f80@@YAXPEA_KPEAX1@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@AEBVhkVector4f@@@@QEAAXPEAVhknpWorld@@AEBVhkVector4f@@@Z",
 "?shiftConstraint_f@f4m_141789ce0@@YAXPEAVhkpConstraintData@1@AEBVhkVector4f@@AEBUhknpBodyId@1@2@Z": "shiftConstraint",
 "__ImageBase": "_sub_140000000"
 }

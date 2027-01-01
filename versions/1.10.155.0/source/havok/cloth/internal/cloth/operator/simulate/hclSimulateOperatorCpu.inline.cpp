@@ -23,6 +23,14 @@ class __declspec(dllexport) hclClothData;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 float (*phkMath_pow)(const float, const float) = &hkMath::pow;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
@@ -38,7 +46,7 @@ template void hkPadSpu<hclSimulateOperator::ParticleInterpolation *>::operator=(
 template hkBool hkEnum<hclShapeType, int>::operator==(hclShapeType) const;
 template hclAction const *const & hkArrayBase<hclAction const *>::operator[](int) const;
 template hclSimulateOperator::ParticleInterpolation & hkFixedArray<hclSimulateOperator::ParticleInterpolation>::operator[](int);
-template hkPadSpu<hclSimulateOperator::ParticleInterpolation *>::operator hclSimulateOperator::ParticleInterpolation *() const;
+template struct EmitConversion<hkPadSpu<hclSimulateOperator::ParticleInterpolation *>, hclSimulateOperator::ParticleInterpolation *>;
 template hclCollisionConvexes::Convex const * hkArrayBase<hclCollisionConvexes::Convex>::begin() const;
 template hclCollisionTriangles::Triangle const * hkArrayBase<hclCollisionTriangles::Triangle>::begin() const;
 template hclCollisionConvexes::Convex const * hkArrayBase<hclCollisionConvexes::Convex>::end() const;

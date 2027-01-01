@@ -10,6 +10,7 @@ class __declspec(dllexport) MovementArbiter;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -103,6 +104,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCre
 template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<MovementArbiter> const *>::SetValue(IBSTCreator<MovementArbiter> const *const &);
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<MovementArbiter> const *const &);
 template void BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<IMovementHandlerAgent *, 8>::Swap(IMovementHandlerAgent **, IMovementHandlerAgent **);
 template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerOutputDataSmallDelta const &);
 template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerUpdateDataSmallDelta const &);
 

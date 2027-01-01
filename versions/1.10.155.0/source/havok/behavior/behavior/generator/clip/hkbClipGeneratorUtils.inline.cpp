@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbClipGenerator;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 

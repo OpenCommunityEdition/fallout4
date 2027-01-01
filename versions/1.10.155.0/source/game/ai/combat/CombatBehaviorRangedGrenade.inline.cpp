@@ -83,11 +83,19 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGrenade, float (CombatBehaviorContextGrenade::*)() const>>::operator float() const;
-template CombatBehaviorMemberFunc<CombatBehaviorContextGrenade, float (CombatBehaviorContextGrenade::*)() const>::operator float() const;
-template CombatPtr::operator CombatBehaviorContextGrenade *() const;
-template CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>::operator bool() const;
-template CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>::operator bool() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGrenade, float (CombatBehaviorContextGrenade::*)() const>>, float>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatBehaviorContextGrenade, float (CombatBehaviorContextGrenade::*)() const>, float>;
+template struct EmitConversion<CombatPtr, CombatBehaviorContextGrenade *>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>, bool>;
+template struct EmitConversion<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>, bool>;
 template unsigned int BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::Add<float, CombatController *>(float, CombatController *);
 template unsigned int BSTArray<BSTTuple<NiPointer<Actor>, NiPoint3>, BSScrapArrayAllocator>::Add<Actor *, NiPoint3>(Actor *, NiPoint3);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSelectorNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>>(char const *, CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>> const &, CombatBehaviorTreeNode *);
@@ -243,7 +251,9 @@ template NiPointer<CombatProjectileAimController>::~NiPointer();
 template NiPointer<CombatProjectileAimController> & NiPointer<CombatProjectileAimController>::operator=(CombatProjectileAimController *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatBlackboardMemberBase const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatBlackboardMemberBase const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatBlackboardMemberBase const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
 template bool BSTArrayConstIterator<BSTTuple<NiPointer<Actor>, NiPoint3>>::operator!=(BSTArrayConstIterator<BSTTuple<NiPointer<Actor>, NiPoint3>> const &) const;
-template NiPointer<CombatInventoryItem>::operator CombatInventoryItem *() const;
+template struct EmitConversion<CombatHandlePtrProxy<Actor>, Actor *>;
+template struct EmitConversion<NiPointer<CombatInventoryItem>, CombatInventoryItem *>;
+template struct EmitConversion<NiPointer<CombatProjectileAimController>, CombatProjectileAimController *>;
 template CombatProjectileAimController * NiPointer<CombatProjectileAimController>::operator->() const;
 template CombatSuppressiveFireBehavior * NiPointer<CombatSuppressiveFireBehavior>::operator->() const;
 template BSTTuple<NiPointer<Actor>, NiPoint3> & BSTArrayIterator<BSTTuple<NiPointer<Actor>, NiPoint3>>::operator*() const;

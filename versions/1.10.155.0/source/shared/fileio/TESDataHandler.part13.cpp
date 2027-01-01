@@ -341,32 +341,6 @@ void TESDataHandler::UpdateAutoCalcNPCs()
 }
 }   // namespace f4m_14010efa0
 
-// @f4 0x140112520
-// TESDataHandler::EnumReferencesCloseToPoint   tesdatahandler.cpp:1628
-namespace f4m_140112530 {
-class EventTarget;
-class EventSource;
-struct EventManager {
-    uint8_t unk00[0x58];
-    EventTarget* override;
-};
-
-extern EventManager* tes_f;
-void TESObjectCELL_EnumReferencesCloseToPointFromInterior(EventTarget* target, void* sender, float value, void* data, float weight, void* extra, void* context);
-EventSource* TES_GetWorldSpace(EventManager* manager);
-void TESWorldSpace_EnumReferencesCloseToPoint(EventSource* source, void* sender, float value, void* data, float weight, void* extra, void* context);
-
-// Forwards the event to the manager's override target when one is set, otherwise to its current source.
-void TESDataHandler_EnumReferencesCloseToPoint(void* unused, void* sender, float value, void* data, float weight, void* extra, void* context) {
-    EventManager* manager = tes_f;
-    if (manager->override) {
-        TESObjectCELL_EnumReferencesCloseToPointFromInterior(manager->override, sender, value, data, weight, extra, context);
-    } else if (TES_GetWorldSpace(manager)) {
-        TESWorldSpace_EnumReferencesCloseToPoint(TES_GetWorldSpace(tes_f), sender, value, data, weight, extra, context);
-    }
-}
-}   // namespace f4m_140112530
-
 // @f4 0x1401125d0
 // TESDataHandler::EnumReferencesCloseToPoint   tesdatahandler.cpp:11043
 namespace f4m_1401125e0 {
@@ -395,32 +369,6 @@ void TESDataHandler_EnumReferencesCloseToPoint_2(void* a, Obj* b, void* c, float
     }
 }
 }   // namespace f4m_1401125e0
-
-// @f4 0x140112750
-// TESDataHandler::GetFormOfTypeAtIndex   tesdatahandler.cpp:2088
-namespace f4m_140112760 {
-// One array of pointers per category (24 bytes: items, capacity, size).
-struct ItemArray140112760 {
-    void** items;
-    uint32_t capacity;
-    uint32_t unk0C;
-    uint32_t size;
-    uint32_t unk14;
-};
-
-struct Owner140112760 {
-    uint8_t unk00[0x68];
-    ItemArray140112760 arrays[1];
-};
-
-// The item at the index in the category's array, or nothing past its end.
-void* TESDataHandler_GetFormOfTypeAtIndex(Owner140112760* owner, uint8_t category, uint32_t index)
-{
-    if (index < owner->arrays[category].size)
-        return owner->arrays[category].items[index];
-    return nullptr;
-}
-}   // namespace f4m_140112760
 
 // @f4 0x140112780
 // TESDataHandler::GetIndexOfTypeForm   tesdatahandler.cpp:2096
@@ -1925,52 +1873,6 @@ void TESDataHandler_MoveFileAfterFileInFileList(EntryOwner *owner, Entry *argume
   }
 }
 }   // namespace f4m_140116710
-
-// @f4 0x140116a60
-// TESDataHandler::CreateThreadSafeFiles   tesdatahandler.cpp:3516
-namespace f4m_140116a70 {
-// src: PC_PDB_2019 0x140116a70
-// Shared/FileIO/TESDataHandler.cpp
-// Creates the thread-safe copy of every loaded file in the handler's file list.
-
-class TESFile
-{
-public:
-    bool GetChecked() const;                            // 0x140132040
-    TESFile* GetThreadSafeFile(unsigned int auiFlags);  // 0x1401322b0
-};
-
-class TESDataHandler
-{
-public:
-    void CreateThreadSafeFiles();
-
-private:
-    unsigned char aucUnknown0000[0xFB0]; // +0x0000
-    BSSimpleList<TESFile*> listFiles;    // +0x0FB0
-};
-
-// The file reader's per-thread current chunk marker.
-extern __declspec(thread) unsigned int etMemContextS;
-
-void TESDataHandler::CreateThreadSafeFiles()
-{
-    unsigned int savedChunk[1];
-    savedChunk[0] = etMemContextS;
-    etMemContextS = 0x61;
-
-    for (BSSimpleList<TESFile*>* pNode = &listFiles;
-         pNode && (pNode->m_pkNext || pNode->m_item);
-         pNode = pNode->m_pkNext)
-    {
-        TESFile* pFile = pNode->m_item;
-        if (pFile->GetChecked())
-            pFile->GetThreadSafeFile(0x4000);
-    }
-
-    etMemContextS = savedChunk[0];
-}
-}   // namespace f4m_140116a70
 
 // @f4 0x140116b20
 // TESDataHandler::CountCheckedFiles   tesdatahandler.cpp:3657

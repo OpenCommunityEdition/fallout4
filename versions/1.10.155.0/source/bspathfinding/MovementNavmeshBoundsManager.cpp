@@ -12,6 +12,8 @@ SettingT<INISettingCollection> iMaxObstacleBuildPerFrame("iMaxObstacleBuildPerFr
 
 }  // namespace
 
+MovementNavmeshBoundsManager::~MovementNavmeshBoundsManager() {}
+
 bool MovementNavmeshBoundsManager::BuildVOsFromNavmeshEdges(BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,
                                                             BSTSmartPointerIntrusiveRefCount> &aspObstacleQuery) {
     return VelocityObstacle::Utilities::BuildVOsFromNavmeshEdges(aspObstacleQuery->Location, aspObstacleQuery->fDistance,

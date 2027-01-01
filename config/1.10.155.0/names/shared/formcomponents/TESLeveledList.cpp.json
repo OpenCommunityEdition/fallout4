@@ -101,14 +101,6 @@
 "?UnsignedInt@BSRandom@f4m_14015d6d0@@YAIII@Z": "?UnsignedInt@BSRandom@@YAIII@Z",
 "?pPlayer@f4m_14015d6d0@@3PEAVActor@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 },
-"6": {
-"?ContainerItemExtra_dtor@@YAXPEAE@Z": "??1ContainerItemExtra@@QEAA@XZ",
-"?DAT_1438cc980@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?LEVELED_OBJECT_dtor@@YAXPEAE@Z": "??1LEVELED_OBJECT@@QEAA@XZ",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "7": {
 "??$Add@PEAVBGSKeyword@f4m_14015b370@@I@?$BSTArray@U?$BSTTuple@PEAVBGSKeyword@f4m_14015b370@@I@f4m_14015b370@@VBSScrapArrayAllocator@2@@f4m_14015b370@@QEAAIPEAVBGSKeyword@1@I@Z": "??$Add@PEAVBGSKeyword@@I@?$BSTArray@U?$BSTTuple@PEAVBGSKeyword@@I@@VBSScrapArrayAllocator@@@@QEAAIPEAVBGSKeyword@@I@Z",
 "??$CompareArrays@U?$BSTTuple@PEAVBGSKeyword@f4m_14015df70@@I@f4m_14015df70@@U?$ArrayEqualFunctor@U?$BSTTuple@PEAVBGSKeyword@f4m_14015df70@@I@f4m_14015df70@@U12@@2@VBSScrapArrayAllocator@@V4@@f4m_14015df70@@YA_NAEBV?$BSTArray@U?$BSTTuple@PEAVBGSKeyword@f4m_14015df70@@I@f4m_14015df70@@VBSScrapArrayAllocator@@@0@0AEBU?$ArrayEqualFunctor@U?$BSTTuple@PEAVBGSKeyword@f4m_14015df70@@I@f4m_14015df70@@U12@@0@@Z": "??$CompareArrays@U?$BSTTuple@PEAVBGSKeyword@@I@@U?$ArrayEqualFunctor@U?$BSTTuple@PEAVBGSKeyword@@I@@U1@@@VBSScrapArrayAllocator@@V3@@@YA_NAEBV?$BSTArray@U?$BSTTuple@PEAVBGSKeyword@@I@@VBSScrapArrayAllocator@@@@0AEBU?$ArrayEqualFunctor@U?$BSTTuple@PEAVBGSKeyword@@I@@U1@@@@Z",
@@ -185,11 +177,9 @@
 "?SetSpecialGlobal@TESLeveledList@f4m_14015b8b0@@QEAAXPEAVTESGlobal@2@@Z": "?SetSpecialGlobal@TESLeveledList@@QEAAXPEAVTESGlobal@@@Z",
 "?Swap@LEVELED_OBJECT@f4m_14015b560@@QEAAXAEAU12@@Z": "?Swap@LEVELED_OBJECT@@QEAAXAEAU1@@Z",
 "?TESForm_GetFormByNumericID@f4m_14015d5a0@@YAPEAUSavedForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?TESLeveledList_AddCalcedObject@Owner_14015cbd0@f4m_14015cbd0@@QEAAX_KIPEAX10@Z": "?AddCalcedObject@TESLeveledList@@SAPEAV1@AEAV?$BSScrapArray@UCALCED_OBJECT@@@@PEAVTESBoundObject@@HPEBVContainerItemExtra@@PEBUINSTANCE_FILTER@@PEBD@Z",
 "?TESLeveledList_AddKeywordChancesToInstanceFilter@f4m_14015ba20@@YA_K_K0@Z": "?AddKeywordChancesToInstanceFilter@TESLeveledList@@QEBAXAEAUINSTANCE_FILTER@@@Z",
 "?TESLeveledList_AddScriptAddedLeveledObject@f4m_14015d5a0@@YAXPEAUFormImportTable@1@PEAUSavedForm@1@GG1@Z": "?AddScriptAddedLeveledObject@TESLeveledList@@QEAAXPEAVTESForm@@GG0@Z",
 "?TESLeveledList_AppendPointerToScriptAddedList@ItemList@f4m_14015c850@@QEAAXPEAX@Z": "?AppendPointerToScriptAddedList@TESLeveledList@@QEAAXPEAULEVELED_OBJECT@@@Z",
-"?TESLeveledList_CombineCalcedObjects@Owner_14015cbd0@f4m_14015cbd0@@QEAAXPEAUArray_14015cbd0@2@@Z": "?CombineCalcedObjects@TESLeveledList@@SAXAEAV?$BSScrapArray@UCALCED_OBJECT@@@@AEBV2@@Z",
 "?TESLeveledList_LoadGame@f4m_14015d5a0@@YAXPEAUFormImportTable@1@PEAUImportStream@1@@Z": "?LoadGame@TESLeveledList@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESLeveledList_RemoveAllScriptAddedLeveledObjects@f4m_14015d5a0@@YAXPEAUFormImportTable@1@@Z": "?RemoveAllScriptAddedLeveledObjects@TESLeveledList@@QEAAXXZ",
 "?UnsignedInt@BSRandom@f4m_14015dac0@@YAII@Z": "?UnsignedInt@BSRandom@@YAII@Z",

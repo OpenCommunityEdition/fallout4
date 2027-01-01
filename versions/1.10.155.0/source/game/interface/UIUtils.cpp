@@ -3,12 +3,17 @@
 #include "bsdevices/controlmap.h"
 #include "bsmenu/idebugtext.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/interface/uiutils.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/ai/actorvalue.h"
 
 namespace { extern const ActorValueInfo *pSPECIAL_ActorValues[7]; }
+namespace UIUtils { extern NiAVObject *pScreenTarget; }
 
 namespace UIUtils {
+
+void ShowTrainingMenu(Actor *apTrainer) {}
 
 bool GetButtonFromUserEvent(const BSFixedString &arEventName, BSFixedStringCS &arOutButtonName, unsigned int aInputContextIdx) {
     if (BSInputDeviceManager::QInstance().QUsingGamepad())
@@ -26,6 +31,10 @@ void GetAllButtonsForUserEvent(const BSFixedString &arEventName, BSFixedStringCS
 
 const ActorValueInfo &GetSPECIALActorValueInfo(unsigned int auiIndex) {
     return *pSPECIAL_ActorValues[auiIndex];
+}
+
+void SetScreenGeometry(NiAVObject *apMouseTarget) {
+    pScreenTarget = apMouseTarget;
 }
 
 void DisplayMouseScreenPos(IDebugText *apDebugText) {}

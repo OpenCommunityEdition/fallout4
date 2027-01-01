@@ -37,6 +37,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSPathingAvoidNode && std::move<BSPathingAvoidNode &>(BSPathingAvoidNode &);
 template ConcreteTempEffectFactory<SummonPlacementEffect, 11>::ConcreteTempEffectFactory();
 template NiPointer<SummonPlacementEffect>::NiPointer();
@@ -44,6 +52,7 @@ template ConcreteTempEffectFactory<SummonPlacementEffect, 11>::~ConcreteTempEffe
 template NiPointer<SummonPlacementEffect>::~NiPointer();
 template NiPointer<SummonPlacementEffect> & NiPointer<SummonPlacementEffect>::operator=(SummonPlacementEffect *);
 template bool NiPointer<SummonPlacementEffect>::operator!=(SummonPlacementEffect *) const;
+template struct EmitConversion<NiPointer<SummonPlacementEffect>, SummonPlacementEffect *>;
 template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::operator->() const;
 template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::Acquire(SummonPlacementEffect *);
 template BSTempEffect * ConcreteTempEffectFactory<SummonPlacementEffect, 11>::Create();

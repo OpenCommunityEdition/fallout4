@@ -416,22 +416,6 @@ bool PathingCell::operator==(const PathingCellHandle& other) const {
 }
 }   // namespace f4m_1407765a0
 
-// @f4 0x1407766d0
-// PathingCell::GetBhkWorld   pathingcell.cpp:88
-namespace f4m_1407766e0 {
-void* PathingCell_GetCell(void);
-void TESObjectCELL_GetbhkWorld(void*);
-
-void PathingCell_GetBhkWorld(void)
-{
-    void* result = PathingCell_GetCell();
-    if (result != 0)
-    {
-        TESObjectCELL_GetbhkWorld(result);
-    }
-}
-}   // namespace f4m_1407766e0
-
 // @f4 0x140776720
 // PathingCell::QAttached   pathingcell.cpp:111
 namespace f4m_140776730 {

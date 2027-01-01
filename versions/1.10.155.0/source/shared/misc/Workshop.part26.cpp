@@ -557,18 +557,6 @@ void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& a
 } // namespace Workshop
 }   // namespace f4m_1401f45f0
 
-// @f4 0x1401f4740
-// Workshop::AutoItemRecipeMaps::AutoItemRecipeMaps   workshop.cpp:7562
-namespace f4m_1401f4750 {
-void Workshop_InitItemRecipeMaps(void* apThis);
-
-void* Workshop_AutoItemRecipeMaps_ctor(void* apThis)
-{
-	Workshop_InitItemRecipeMaps(apThis);
-	return apThis;
-}
-}   // namespace f4m_1401f4750
-
 // @f4 0x1401f4770
 // Workshop::HasRecipe   workshop.cpp:7928
 namespace f4m_1401f4780 {
@@ -846,23 +834,6 @@ uint64_t Workshop_CollectScrapRewards(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_1401f4b90
-
-// @f4 0x1401f4bc0
-// Workshop::IsScrappingBlocked   workshop.cpp:7655
-namespace f4m_1401f4bd0 {
-extern void *DAT_1458dfb28;
-// src: reasoned — dispatches the embedded interface to the current global
-// observer.
-bool DispatchToCurrentObserver(void *object) {
-  if (DAT_1458dfb28) {
-    void *component = static_cast<uint8_t *>(object) + 0x50;
-    typedef bool (*Dispatch)(void *, void *, uint32_t);
-    Dispatch *methods = *static_cast<Dispatch **>(component);
-    return methods[1](component, DAT_1458dfb28, 0);
-  }
-  return false;
-}
-}   // namespace f4m_1401f4bd0
 
 // @f4 0x1401f4bf0
 // Workshop::WorkshopCanCreateRef   workshop.cpp:8033

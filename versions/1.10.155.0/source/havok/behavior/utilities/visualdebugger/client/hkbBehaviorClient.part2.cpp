@@ -117,65 +117,6 @@ hkbClientCharacterState::hkbClientCharacterState(unsigned long long characterId)
 }
 }   // namespace f4m_141f437c0
 
-// @f4 0x141f43930
-// hkbClientCharacterState::hkbClientCharacterState   hkbbehaviorclient.cpp:69
-namespace f4m_141f43940 {
-// src: PC_PDB_2019 0x141f43940 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint8_t pad08[0x8];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-class hkbClientCharacterState : public hkReferencedObject
-{
-public:
-    hkbClientCharacterState(hkFinishLoadedObjectFlag);
-
-    uint8_t m_deformableSkinIds[0x10];   // 10 hkArray<unsigned __int64,hkContainerHeapAllocator>
-    uint8_t m_rigidSkinIds[0x10];   // 20 hkArray<unsigned __int64,hkContainerHeapAllocator>
-    uint8_t m_externalEventIds[0x10];   // 30 hkArray<short,hkContainerHeapAllocator>
-    uint8_t m_auxiliaryInfo[0x10];   // 40 hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>,hkContainerHeapAllocator>
-    uint8_t m_activeEventIds[0x10];   // 50 hkArray<short,hkContainerHeapAllocator>
-    uint8_t m_activeVariableIds[0x10];   // 60 hkArray<short,hkContainerHeapAllocator>
-    unsigned __int64 m_characterId;   // 70
-    hkStringPtr m_instanceName;   // 78
-    hkStringPtr m_templateName;   // 80
-    hkStringPtr m_fullPathToProject;   // 88
-    hkStringPtr m_localScriptsPath;   // 90
-    hkStringPtr m_remoteScriptsPath;   // 98
-    uint8_t m_behaviorData[0x8];   // A0 hkRefPtr<hkbBehaviorGraphData>
-    uint8_t m_behaviorInternalState[0x8];   // A8 hkRefPtr<hkbBehaviorGraphInternalState>
-    void* m_nodeIdToInternalStateMap;   // B0 hkPointerMap<unsigned short,hkReferencedObject *,hkContainerHeapAllocator>*
-    uint8_t m_visible[0x4];   // B8 hkBool
-    float m_elapsedSimulationTime;   // BC
-    uint8_t m_skeleton[0x10];   // C0 hkRefPtr<hkaSkeleton>
-    uint8_t m_worldFromModel[0x30];   // D0 hkQsTransformf
-    uint8_t m_poseModelSpace[0x10];   // 100 hkArray<hkQsTransformf,hkContainerHeapAllocator>
-    uint8_t m_rigidAttachmentTransforms[0x10];   // 110 hkArray<hkQsTransformf,hkContainerHeapAllocator>
-};
-
-hkbClientCharacterState::hkbClientCharacterState(hkFinishLoadedObjectFlag flag)
-    : m_instanceName(flag), m_templateName(flag), m_fullPathToProject(flag), m_localScriptsPath(flag), m_remoteScriptsPath(flag)
-{
-}
-}   // namespace f4m_141f43940
-
 // @f4 0x141f439a0
 // hkbClientCharacterState::~hkbClientCharacterState   hkbbehaviorclient.cpp:73
 namespace f4m_141f439b0 {

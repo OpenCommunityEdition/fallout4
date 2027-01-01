@@ -6,51 +6,6 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 
-// @f4 0x140c79830
-// PeakValueModifierEffect::~PeakValueModifierEffect   peakvaluemodifiereffect.cpp:47
-namespace f4m_140c79840 {
-// A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
-class RefObject {
-public:
-    virtual void Destroy(int32_t flag);
-
-    volatile long refCount;   // 0x08
-};
-
-// A strong reference that releases the object when the last reference goes away.  src: reasoned name
-struct SmartRef {
-    RefObject* object;
-
-    ~SmartRef()
-    {
-        RefObject* obj = object;
-        if (obj && _InterlockedDecrement(&obj->refCount) == 0)
-            obj->Destroy(1);
-    }
-};
-
-// The effect object; the reference is the last member.   src: RTTI (??_7PeakValueModifierEffect@@6B@)
-struct PeakValueModifierEffect {
-    void* vtable;            // 0x00
-    uint8_t unknown08[0xa0];
-    SmartRef peakValue;      // 0xa8
-};
-
-void ActiveEffect_ClearTarget(void* self);
-void ActiveEffect_dtor(void* self);
-extern uint8_t DAT_142d311c8[];   // vtable of PeakValueModifierEffect
-
-// Destroying the effect releases its detach point, drops the peak value reference, then destroys the base.
-// src: RTTI (??_7PeakValueModifierEffect@@6B@)
-void destroyPeakValueModifierEffect(PeakValueModifierEffect* self)
-{
-    self->vtable = DAT_142d311c8;
-    ActiveEffect_ClearTarget(self);
-    self->peakValue.~SmartRef();
-    ActiveEffect_dtor(self);
-}
-}   // namespace f4m_140c79840
-
 // @f4 0x140c79880
 // PeakValueModifierEffect::ClearTargetImpl   peakvaluemodifiereffect.cpp:53
 namespace f4m_140c79890 {
@@ -1120,59 +1075,6 @@ void MagicTarget_ForEachActiveEffect_3(Source* source, Arg* arg)
     }
 }
 }   // namespace f4m_140c7a9a0
-
-// @f4 0x140c7a9d0
-// PeakValueModifierEffect::`scalar deleting destructor'
-namespace f4m_140c7a9e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xa0];
-    Object2* ma8; // +0xa8
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d311c8[];
-extern unsigned char DAT_1438cc980[];
-void* ActiveEffect_dtor(void*);
-void* ActiveEffect_ClearTarget(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* PeakValueModifierEffect_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d311c8;
-    ActiveEffect_ClearTarget(apArg1, apArg2);
-    if (apArg1->ma8 != 0)
-    {
-        Object2* value2 = apArg1->ma8;
-        if (_InterlockedDecrement((long*)&apArg1->ma8->m8) == 0)
-        {
-            value2->vf0(1);
-        }
-    }
-    ActiveEffect_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c7a9e0
 
 // @f4 0x142a97a50
 // `anonymous namespace'::`dynamic initializer for 'peakValueRegistrar''   peakvaluemodifiereffect.cpp:33

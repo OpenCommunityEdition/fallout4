@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiQuatTransform kPoseValue) : NiBSplineInterpolator(0, 0),
     m_kTransformValue(kPoseValue), m_kTransCPHandle(65535), m_kRotCPHandle(65535), m_kScaleCPHandle(65535) {
@@ -116,6 +117,14 @@ NiObject *NiBSplineTransformInterpolator::CreateObject() {
     return pkObject;
 }
 
+void NiBSplineTransformInterpolator::LoadBinary(NiStream &kStream) {
+    NiBSplineInterpolator::LoadBinary(kStream);
+    m_kTransformValue.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_kTransCPHandle);
+    NiStreamLoadBinary(kStream, m_kRotCPHandle);
+    NiStreamLoadBinary(kStream, m_kScaleCPHandle);
+}
+
 void NiBSplineTransformInterpolator::LinkObject(NiStream &kStream) {
     NiBSplineInterpolator::LinkObject(kStream);
 }
@@ -123,6 +132,14 @@ void NiBSplineTransformInterpolator::LinkObject(NiStream &kStream) {
 bool NiBSplineTransformInterpolator::RegisterStreamables(NiStream &kStream) {
     bool bResult = NiBSplineInterpolator::RegisterStreamables(kStream);
     return bResult != false;
+}
+
+void NiBSplineTransformInterpolator::SaveBinary(NiStream &kStream) {
+    NiBSplineInterpolator::SaveBinary(kStream);
+    m_kTransformValue.SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_kTransCPHandle);
+    NiStreamSaveBinary(kStream, m_kRotCPHandle);
+    NiStreamSaveBinary(kStream, m_kScaleCPHandle);
 }
 
 bool NiBSplineTransformInterpolator::IsEqual(NiObject *pkObject) {

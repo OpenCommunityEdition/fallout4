@@ -19,6 +19,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -43,6 +44,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
@@ -98,11 +107,12 @@ template float & hkFixedArray<float>::operator[](int);
 template hkbRagdollDriver::KeyframeInfo & hkFixedArray<hkbRagdollDriver::KeyframeInfo>::operator[](int);
 template hkQsTransformf & hkFixedArray<hkQsTransformf>::operator[](int);
 template hkVector4f & hkFixedArray<hkVector4f>::operator[](int);
-template hkPadSpu<int *>::operator int *() const;
-template hkPadSpu<float *>::operator float *() const;
-template hkPadSpu<hkbRagdollDriver::KeyframeInfo *>::operator hkbRagdollDriver::KeyframeInfo *() const;
-template hkPadSpu<hkQsTransformf *>::operator hkQsTransformf *() const;
-template hkPadSpu<hkVector4f *>::operator hkVector4f *() const;
+template struct EmitConversion<hkEnum<hkbWorldFromModelModeData::WorldFromModelMode, signed char>, hkbWorldFromModelModeData::WorldFromModelMode>;
+template struct EmitConversion<hkPadSpu<int *>, int *>;
+template struct EmitConversion<hkPadSpu<float *>, float *>;
+template struct EmitConversion<hkPadSpu<hkbRagdollDriver::KeyframeInfo *>, hkbRagdollDriver::KeyframeInfo *>;
+template struct EmitConversion<hkPadSpu<hkQsTransformf *>, hkQsTransformf *>;
+template struct EmitConversion<hkPadSpu<hkVector4f *>, hkVector4f *>;
 template unsigned int hkPointerMapCast<unsigned int, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<unsigned int, unsigned __int64>::StoreCast(unsigned int);
 template unsigned __int64 hkPointerMapCast<hkReferencedObject *, unsigned __int64>::StoreCast(hkReferencedObject *);

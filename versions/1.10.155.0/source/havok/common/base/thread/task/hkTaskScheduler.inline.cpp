@@ -27,6 +27,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkTaskScheduler::TaskInfo * hkMemoryAllocator::_bufAlloc<hkTaskScheduler::TaskInfo>(int &);
 template void hkArrayUtil::construct<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkTaskScheduler::TaskDepth>(hkTaskScheduler::TaskDepth *, int, hkTrait::TraitBool<0>);
@@ -48,7 +56,7 @@ template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkAr
 template hkTaskGraph::Dependency const & hkArrayBase<hkTaskGraph::Dependency>::operator[](int) const;
 template hkTaskScheduler::TaskDepth & hkArrayBase<hkTaskScheduler::TaskDepth>::operator[](int);
 template hkTaskScheduler::TaskInfo & hkArrayBase<hkTaskScheduler::TaskInfo>::operator[](int);
-template hkRefPtr<hkTask>::operator hkTask *() const;
+template struct EmitConversion<hkRefPtr<hkTask>, hkTask *>;
 template void hkArrayBase<hkTaskScheduler::TaskDepth>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hkResult hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_reserve(hkMemoryAllocator &, int);

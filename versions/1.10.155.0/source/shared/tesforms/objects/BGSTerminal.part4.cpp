@@ -29,38 +29,6 @@ Obj* BGSTerminal_BodyTextItem_ctor(Obj* a, Obj* b)
 }
 }   // namespace f4m_140306ec0
 
-// @f4 0x140307070
-// BGSTerminal::MenuItem::~MenuItem   bgsterminal.cpp:667
-namespace f4m_140307080 {
-struct Member8
-{
-	char data[0x10];
-};
-
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8 k8;
-	Member18 k18;
-};
-void BGSTerminal_MenuItem_ClearExistingResult(Object* apThis);
-void TESCondition_dtor(void* apThis);
-void BSFixedStringCS_dtor(void* apThis);
-
-void BGSTerminal_MenuItem_dtor(Object* apThis)
-{
-	BGSTerminal_MenuItem_ClearExistingResult(apThis);
-	TESCondition_dtor(&apThis->k18);
-	BSFixedStringCS_dtor(&apThis->k8);
-	BSFixedStringCS_dtor(apThis);
-}
-}   // namespace f4m_140307080
-
 // @f4 0x1403070f0
 // BGSTerminal::MenuItem::ClearExistingResult   bgsterminal.cpp:690
 namespace f4m_140307100 {

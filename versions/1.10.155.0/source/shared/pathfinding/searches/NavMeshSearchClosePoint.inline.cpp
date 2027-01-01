@@ -2,16 +2,20 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSFastNavmeshTriLocation;
 struct __declspec(dllexport) BSNavmeshFlagFilters;
+struct __declspec(dllexport) NavmeshSearchDoorFilter;
 struct __declspec(dllexport) BSFastNavmeshTriHandle;
+struct __declspec(dllexport) NavmeshSearchTriangleFlagFilter;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) PathingRequestClosePoint;
 struct __declspec(dllexport) BSNavmeshTriangle;
+class __declspec(dllexport) BSPathingActorAttributes;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -27,7 +31,9 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshflagfilters.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshsearchfilters.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -35,6 +41,14 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Allocate<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation const &);
 template void AllocateSufficient<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> &, unsigned int);
@@ -111,6 +125,7 @@ template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocatio
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *& BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts const & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BSPathingAvoidNodeArray>, BSPathingAvoidNodeArray *>;
 template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::operator->() const;
 template PathingRequestClosePoint & BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo *>::operator()(BSNavmeshInfo const *const &, BSNavmeshInfo *const &) const;
@@ -203,6 +218,8 @@ template void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>:
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSFastNavmeshEdgeHandle, 24>::Swap(BSFastNavmeshEdgeHandle *, BSFastNavmeshEdgeHandle *);
+template void BSTArrayInternal::SwapItems<BSFastNavmeshTriLocation, 32>::Swap(BSFastNavmeshTriLocation *, BSFastNavmeshTriLocation *);
 
 #ifdef BETAVERSION
 template BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> * AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::QAStarNodeMap();

@@ -4,6 +4,7 @@
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviorusepotion.h"
 #include "game/ai/combat/combatbehaviorusepotion.local.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/magic/alchemyitem.h"
@@ -34,4 +35,9 @@ CombatBehaviorTreeUsePotion UsePotionTree;
 void CombatBehaviorContextUsePotion::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatBehaviorContextMagic::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveFormID(pPotion, 0);
+}
+
+void CombatBehaviorContextUsePotion::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatBehaviorContextMagic::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadFormID(pPotion);
 }

@@ -116,49 +116,6 @@ int BSFaceGenUtils_FaceGenData_FindLayer(Self* self, const Key* keys)
 }
 }   // namespace f4m_140687890
 
-// @f4 0x1406879f0
-// BSFaceGenUtils::FaceGenData::Reset   bsfacegenutils.cpp:3661
-namespace f4m_140687a00 {
-uint64_t memset_f(uint64_t, uint32_t, uint32_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface140687a00_49 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void BSFaceGenUtils_FaceGenData_Reset(uint64_t arg1)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x234) = 0;
-    const uint64_t callResult411 = memset_f((arg1 + 0x34), 0, 0x200);
-    uint64_t loopValue1 = callResult411;
-    uint64_t loopValue2 = (arg1 + 8);
-    uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x4));
-    for (;;) {
-        const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue2);
-        if (!(value531 == 0)) {
-            *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
-            const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
-            if (!(atomicValue641 != 0)) {
-                const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value531);
-                loopValue1 = value701;
-                const uint64_t callResult731 = reinterpret_cast<DispatchInterface140687a00_49*>(value531)->Invoke();
-                loopValue1 = callResult731;
-            }
-        }
-        loopValue2 = (loopValue2 + 8);
-        loopValue3 = (loopValue3 - 1);
-        if (!(loopValue3 != 0)) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_140687a00
-
 // @f4 0x140687a60
 // BSFaceGenUtils::GetFaceGenMorphText   bsfacegenutils.cpp:184
 namespace f4m_140687a70 {
@@ -2342,28 +2299,6 @@ void BSFaceGenUtils_ApplyBlendedSkinTintToObject(SceneNode* node)
     }
 }
 }   // namespace f4m_14068cec0
-
-// @f4 0x14068ded0
-// BSFaceGenUtils::RemoveHairHighlight   bsfacegenutils.cpp:2740
-namespace f4m_14068dee0 {
-uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
-
-extern unsigned char bted_f[];
-
-void BSFaceGenUtils_RemoveHairHighlight(uint64_t arg1)
-{
-    if (!(arg1 == 0)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
-        if (!(value141 == 0)) {
-            const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value141 + 0x30);
-            if (!((value261 & 2) <= 0)) {
-                NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted_f));
-                *reinterpret_cast<uint32_t*>(value141 + 0x2c) = 0x7fffffff;
-            }
-        }
-    }
-}
-}   // namespace f4m_14068dee0
 
 // @f4 0x14068df20
 // BSFaceGenUtils::RemoveHairHighlight   bsfacegenutils.cpp:2755
@@ -7338,24 +7273,6 @@ uint32_t PointerCollector_140693640::BSFaceGenUtils_CopyOutHeadParts_op_call(voi
 }
 }   // namespace f4m_140693640
 
-// @f4 0x1406936a0
-// BSFaceGenUtils::CopyToBackBufferFunctor::operator()   bsfacegenutils.cpp:674
-namespace f4m_1406936b0 {
-extern "C" void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* a, void* b);
-extern "C" void* DAT_1458d0880;
-
-extern "C" int BSFaceGenUtils_CopyToBackBufferFunctor_op_call(uint8_t* self, void* obj)
-{
-    if (*self != 0) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        void* saved = DAT_1458d0880;
-        void* result = reinterpret_cast<void*(*)(void*)>(vtable[0x50 / 8])(obj);
-        BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(saved, result);
-    }
-    return 0;
-}
-}   // namespace f4m_1406936b0
-
 // @f4 0x1406936e0
 // BSFaceGenUtils::DoUpdateBodyTint::operator()   bsfacegenutils.cpp:911
 namespace f4m_1406936f0 {
@@ -7409,138 +7326,6 @@ uint32_t BSFaceGenUtils_DoUpdateBodyTint_op_call(uint64_t arg1, uint64_t arg2)
     return 0;
 }
 }   // namespace f4m_1406936f0
-
-// @f4 0x140693770
-// BSFaceGenUtils::RemoveHeadPartFromNodeFunctor::operator()   bsfacegenutils.cpp:1152
-namespace f4m_140693780 {
-extern uint8_t BSFaceGenNiNode_ms_RTTI;
-
-struct Context_140693780;
-
-struct Type_140693780
-{
-    virtual void d0();
-    virtual void d1();
-    virtual void* GetType();   // +0x10
-};
-
-struct Node_140693780
-{
-    char pad00[0x10];
-    void* owner;               // 0x10
-    char pad18[0x10];
-    Type_140693780* type;      // 0x28
-};
-
-struct Message_140693780
-{
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual Node_140693780* GetNode();   // +0x40
-};
-
-struct Context_140693780
-{
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual void d10();
-    virtual void d11();
-    virtual void d12();
-    virtual void d13();
-    virtual void d14();
-    virtual void d15();
-    virtual void d16();
-    virtual void d17();
-    virtual void d18();
-    virtual void d19();
-    virtual void d20();
-    virtual void d21();
-    virtual void d22();
-    virtual void d23();
-    virtual void d24();
-    virtual void d25();
-    virtual void d26();
-    virtual void d27();
-    virtual void d28();
-    virtual void d29();
-    virtual void d30();
-    virtual void d31();
-    virtual void d32();
-    virtual void d33();
-    virtual void d34();
-    virtual void d35();
-    virtual void d36();
-    virtual void d37();
-    virtual void d38();
-    virtual void d39();
-    virtual void d40();
-    virtual void d41();
-    virtual void d42();
-    virtual void d43();
-    virtual void d44();
-    virtual void d45();
-    virtual void d46();
-    virtual void d47();
-    virtual void d48();
-    virtual void d49();
-    virtual void d50();
-    virtual void d51();
-    virtual void d52();
-    virtual void d53();
-    virtual void d54();
-    virtual void d55();
-    virtual void d56();
-    virtual void d57();
-    virtual void d58();
-    virtual void d59();
-    virtual void d60();
-    virtual void Handle(Node_140693780* node);   // +0x1e8
-};
-
-struct Owner_140693780
-{
-    char pad00[0x170];
-    void* ownerKey;            // 0x170
-};
-
-void TESNPC_RemoveHeadPart(void* a, void* b, int c);
-
-struct Handler_140693780
-{
-    void* target;              // 0x00
-    Context_140693780* context;// 0x08
-    Owner_140693780* owner;    // 0x10
-
-    int BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_op_call(Message_140693780* msg);
-};
-
-int Handler_140693780::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_op_call(Message_140693780* msg)
-{
-    Node_140693780* node = msg->GetNode();
-    if (node && node->type && node->type->GetType() == &BSFaceGenNiNode_ms_RTTI
-        && (void*)node->type == (void*)context && node->owner == owner->ownerKey)
-    {
-        context->Handle(node);
-        TESNPC_RemoveHeadPart(target, owner, 0);
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_140693780
 
 // @f4 0x140693800
 // BSFaceGenUtils::RemoveHeadPartOnActorFunctor::operator()   bsfacegenutils.cpp:1235

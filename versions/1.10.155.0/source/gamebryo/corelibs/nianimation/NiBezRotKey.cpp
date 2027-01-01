@@ -43,6 +43,11 @@ void NiBezRotKey::LoadBinary(NiStream &stream) {
     NiRotKey::LoadBinary(stream);
 }
 
+void NiBezRotKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+        NiRotKey::SaveBinary(stream, &pkKeys[i * 9]);
+}
+
 void NiBezRotKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiRotKey::SaveBinary(stream, pkKey);
 }

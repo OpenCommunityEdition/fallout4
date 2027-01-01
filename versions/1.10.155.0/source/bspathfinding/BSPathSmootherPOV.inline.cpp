@@ -1,12 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathSmootherPOV.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) AngleSinCosArc;
+struct __declspec(dllexport) BSFastNavmeshVertHandle;
+struct __declspec(dllexport) BSPathSmootherPOVNode;
+struct __declspec(dllexport) Segment;
+struct __declspec(dllexport) Sphere;
+struct __declspec(dllexport) BSPathSmootherPOV;
+struct __declspec(dllexport) AngleSinCos;
+
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "bspathfinding/anglesincos.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/astarnodeheap.h"
@@ -16,10 +29,14 @@
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshdef.h"
+#include "bspathfinding/bsnavmeshprimitives.h"
+#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathsmootherpov.h"
 #include "bspathfinding/bspathsmootherpov.local.h"
 #include "bspathfinding/bspathsmootherpovdata.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
+#include "bspathfinding/movementdefines.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template unsigned int BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::Add<AngleSinCos, AngleSinCos, ANGLE_DIRECTION>(AngleSinCos, AngleSinCos, ANGLE_DIRECTION);
 template unsigned int AddUnique<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> &, BSFastNavmeshEdgeHandle const &);
@@ -72,3 +89,170 @@ template BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BST
 template BSTArray<BSNavmesh *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<PathEdgeVert, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArrayConstIterator<BSPathSmootherPOV *>::BSTArrayConstIterator(BSPathSmootherPOV *const *);
+template BSTArrayIterator<BSPathSmootherPOV *>::BSTArrayIterator(BSPathSmootherPOV **);
+template BSTBTree<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTree();
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::BSTHashMapBase();
+template BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena();
+template BSTSmallArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, 12>::BSTSmallArray();
+template BSTTuple<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *>::BSTTuple(BSTTuple<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *> const &);
+template BSTTuple<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *>::BSTTuple();
+template CopyConstructNodeHelper<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::CopyConstructNodeHelper(AStarNodeHeap<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 512> &, BSPathSmootherPOVNode const &);
+template NiPointer<BSPathingAvoidNodeArray>::NiPointer(NiPointer<BSPathingAvoidNodeArray> const &);
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor &);
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::EntryAccum();
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor::ExtractValueFunctor(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *&);
+template AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::MapEntry(AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry const &);
+template AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::MapEntry();
+template BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Page::Page(BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Page **&);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::~AStarNode();
+template AStarNodeHeap<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 512>::~AStarNodeHeap();
+template AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::~AStarQueue();
+template AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::~AStarSearch();
+template BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::~BSTArray();
+template BSTArray<BSNavmesh *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<PathEdgeVert, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSPathSmootherPOV *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSPathSmootherPOV *>::~BSTArrayIterator();
+template BSTBTree<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTree();
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::~BSTHashMapBase();
+template BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
+template BSTSmallArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, 12>::~BSTSmallArray();
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::~EntryAccum();
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor> const & BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>::operator=(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const & BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::operator=(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);
+template AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry const & AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::operator=(AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry const &);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor::operator=(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template bool BSTArrayConstIterator<BSPathSmootherPOV *>::operator!=(BSTArrayConstIterator<BSPathSmootherPOV *> const &) const;
+template BSPathSmootherPOV *& BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSPathSmootherPOV *const & BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *& BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::operator[](unsigned int);
+template BSNavmesh *const & BSTArray<BSNavmesh *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template AngleSinCosArc & BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSFastNavmeshEdgeLocation const & BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSPathSmootherPOVLink const & BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSPathSmootherPOVNode const & BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template PathEdgeVert const & BSTArray<PathEdgeVert, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSPathSmootherPOV *& BSTArrayIterator<BSPathSmootherPOV *>::operator*() const;
+template BSTArrayIterator<BSPathSmootherPOV *> & BSTArrayIterator<BSPathSmootherPOV *>::operator++();
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSPathSmootherPOV>::operator()(BSPathSmootherPOV *);
+template bool ArrayEqualFunctor<BSNavmesh *, BSNavmesh *>::operator()(BSNavmesh *const &, BSNavmesh *const &) const;
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor::operator()(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template BSContainer::ForEachResult BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor::operator()(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template unsigned int BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::Add(BSPathSmootherPOV *const &);
+template unsigned int BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::Add(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template unsigned int BSTArray<BSNavmesh *, BSScrapArrayAllocator>::Add(BSNavmesh *const &);
+template unsigned int BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::Add(BSPathSmootherPOVLink const &);
+template unsigned int BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::Add(BSPathSmootherPOVNode const &);
+template void AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::AddNode(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::AddNode(unsigned __int64, BSPathSmootherPOVNode const &, float, float);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::AddStartNode(unsigned __int64, BSPathSmootherPOVNode const &, float);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::AddStartNode(unsigned __int64, BSPathSmootherPOVNode const &, float, float);
+template unsigned int BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::AddUninitialized();
+template unsigned int BSTArray<BSNavmesh *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<PathEdgeVert, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarNodeHeap<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 512>::AllocateNode(BSPathSmootherPOVNode const &);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::BuildNodePath();
+template void AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::BuildPathStart();
+template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::BuildPathStep();
+template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::CheckSearchTimer() const;
+template void BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::Clear(bool);
+template void BSTArray<BSNavmesh *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<PathEdgeVert, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Clear(bool);
+template void BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::ClearFront(bool);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ClearImpl(bool);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * CopyConstructNodeHelper<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::Create() const;
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::DeleteNode(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, bool);
+template void BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSNavmesh *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<PathEdgeVert, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::GetAt(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *&) const;
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::GetAtImpl(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *&) const;
+template unsigned int AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::GetBucketForNode(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *);
+template BSFastNavmeshEdgeLocation & BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::GetFirst();
+template BSPathSmootherPOVLink const & BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::GetFirst() const;
+template BSNavmesh *& BSTArray<BSNavmesh *, BSScrapArrayAllocator>::GetLast();
+template BSPathSmootherPOVLink const & BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::GetLast() const;
+template PathEdgeVert & BSTArray<PathEdgeVert, BSScrapArrayAllocator>::GetLast();
+template CREATE_ASTARNODE_RESULT AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::GetOrCreateAStarNode(unsigned __int64, float, BSPathSmootherPOVNode const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *&);
+template bool BSTArray<BSNavmesh *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<PathEdgeVert, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::MoveToNode(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node * BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NewNode();
+template char const * BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::PageEnd(BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Page const *);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::PopFront();
+template unsigned int BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::QAllocSize() const;
+template unsigned int BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::QAllocSize() const;
+template float AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QCost() const;
+template bool BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::QEmpty() const;
+template float AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QFitness() const;
+template float AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QHeuristic() const;
+template bool BSTSingletonExplicit<IStaticAvoidNodeManager>::QInitialized();
+template unsigned __int64 AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::QKey() const;
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node * BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::QLeftEntryNode(unsigned int) const;
+template BSPathSmootherPOVNode const & AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QNodeData() const;
+template BSPathSmootherPOVLink & AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QParentLink();
+template BSPathSmootherPOVLink const & AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::QParentLink() const;
+template BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node * BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::QRightEntryNode(unsigned int) const;
+template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::QSearchFinished() const;
+template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::QSearchStarted() const;
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::QValue() const;
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::RemoveHeadPage(bool);
+template void AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::RemoveNode(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *);
+template void * BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Reserve();
+template void BSTTuple<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *>::Set(BSTTuple<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *> const &);
+template void AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::Set(unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *);
+template bool BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::SetAt(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template void AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::SetCost(float);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);
+template void AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::SetHeuristic(float);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *);
+template void AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry::SetValue(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *);
+template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<AngleSinCosArc, 20>::Swap(AngleSinCosArc *, AngleSinCosArc *);
+template void BSTArrayInternal::SwapItems<BSPathSmootherPOVLink, 96>::Swap(BSPathSmootherPOVLink *, BSPathSmootherPOVLink *);
+template void BSTArrayInternal::SwapItems<BSPathSmootherPOVNode, 16>::Swap(BSPathSmootherPOVNode *, BSPathSmootherPOVNode *);
+template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::begin();
+template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+#endif

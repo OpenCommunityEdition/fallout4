@@ -32,3 +32,5 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::getName(hkStringBuf &arSt
 }
 
 }  // namespace
+
+bhkCharProxyManager::~bhkCharProxyManager() {}

@@ -46,24 +46,6 @@ void BSResource_GetModulePath(char* buffer, uint32_t size)
 }
 }   // namespace f4m_141b87fa0
 
-// @f4 0x141b88090
-// BSResource::GetCacheDrive   bsresource_win32.cpp:82
-namespace f4m_141b880a0 {
-// src: reasoned; the global at 0x145c08c40 keeps a pointer at +0x20
-struct Manager_145c08c40 {
-    char unk00[0x20];
-    void* current;  // 20
-};
-
-extern Manager_145c08c40* DAT_145c08c40;
-
-// src: reasoned; copies the global manager current pointer into *result. Name unknown.
-void BSResource_GetCacheDrive(void** result)
-{
-    *result = DAT_145c08c40->current;
-}
-}   // namespace f4m_141b880a0
-
 // @f4 0x141b880b0
 // BSResource::Private::RegisterDefaultLocations   bsresource_win32.cpp:69
 namespace f4m_141b880c0 {

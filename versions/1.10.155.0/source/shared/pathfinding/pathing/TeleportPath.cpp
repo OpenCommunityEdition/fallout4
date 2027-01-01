@@ -5,6 +5,8 @@ TeleportPath::TeleportPath() {
     bWorldMapOnly = false;
 }
 
+TeleportPath::~TeleportPath() {}
+
 TeleportPath::TeleportPath(const TeleportPath &aPath) {
     aPath.Spaces.CopyTo(Spaces);
     aPath.Doors.CopyTo(Doors);

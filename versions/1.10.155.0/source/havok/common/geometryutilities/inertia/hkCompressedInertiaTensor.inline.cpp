@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkIntVector;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hkmatrix3util.h"
 #include "havok/common/base/math/vector/hkintvector.h"

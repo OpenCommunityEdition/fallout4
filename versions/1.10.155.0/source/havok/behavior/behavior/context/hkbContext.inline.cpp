@@ -27,11 +27,17 @@ class __declspec(dllexport) hkbEventBase;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/queue/hkqueue.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/queue/hkqueue.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template unsigned __int64 hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::StoreCast<hkbNode const *>(hkbNode const *);
 template void hkArrayUtil::constructWithCopy<hkbSharedEventQueue::QueueEntry>(hkbSharedEventQueue::QueueEntry *, int, hkbSharedEventQueue::QueueEntry const &, hkTrait::TraitBool<0>);
@@ -41,7 +47,7 @@ template hkRefPtr<hkbPhysicsInterface>::hkRefPtr();
 template hkRefPtr<hkbPhysicsInterface>::~hkRefPtr();
 template void hkRefPtr<hkbPhysicsInterface>::operator=(hkRefPtr<hkbPhysicsInterface> const &);
 template void hkRefPtr<hkbPhysicsInterface>::operator=(hkbPhysicsInterface *);
-template hkRefPtr<hkbPhysicsInterface>::operator hkbPhysicsInterface *() const;
+template struct EmitConversion<hkRefPtr<hkbPhysicsInterface>, hkbPhysicsInterface *>;
 template unsigned __int64 hkPointerMapCast<hkbNode const *, unsigned __int64>::StoreCast(hkbNode const *);
 template void hkArrayBase<hkbSharedEventQueue::QueueEntry>::_pushBack(hkMemoryAllocator &, hkbSharedEventQueue::QueueEntry const &);
 template unsigned int hkFlags<hkbNodeInfo::Flags, signed char>::anyIsSet(signed char) const;
@@ -50,9 +56,7 @@ template hkBool hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::ha
 template void hkArray<hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::pushBack(hkbSharedEventQueue::QueueEntry const &);
 template hkbPhysicsInterface * hkRefPtr<hkbPhysicsInterface>::val() const;
 
-#ifdef BETAVERSION
 template hkbEvent * hkAllocateChunk<hkbEvent>(int, int);
 template void hkQueue<hkbEvent>::enqueue(hkbEvent const &);
 template void hkQueue<hkbEvent>::increaseCapacity();
 template void hkQueue<hkbEvent>::setCapacity(int);
-#endif

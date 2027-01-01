@@ -1407,21 +1407,6 @@ void** SKI_MaskEnd_RQII_EndMask_scalar_deleting_destructor(void** apThis, unsign
 }
 }   // namespace f4m_142399c60
 
-// @f4 0x142399c80
-// Scaleform::Render::SKI_BlendMode::`scalar deleting destructor'
-namespace f4m_142399c90 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_BlendMode_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399c90
-
 // @f4 0x142399cb0
 // Scaleform::Render::SKI_ComplexPrimitive::`scalar deleting destructor'
 namespace f4m_142399cc0 {
@@ -1437,51 +1422,6 @@ void** Render_SKI_ComplexPrimitive_scalar_deleting_destructor(void** apThis, uns
 }
 }   // namespace f4m_142399cc0
 
-// @f4 0x142399ce0
-// Scaleform::Render::SKI_Filter::`scalar deleting destructor'
-namespace f4m_142399cf0 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_Filter_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399cf0
-
-// @f4 0x142399d10
-// Scaleform::Render::SKI_MaskEnd::`scalar deleting destructor'
-namespace f4m_142399d20 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_MaskEnd_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399d20
-
-// @f4 0x142399d40
-// Scaleform::Render::SKI_MaskStart::`scalar deleting destructor'
-namespace f4m_142399d50 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_MaskStart_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399d50
-
 // @f4 0x142399d70
 // Scaleform::Render::SKI_Primitive::`scalar deleting destructor'
 namespace f4m_142399d80 {
@@ -1496,51 +1436,6 @@ void** Render_SKI_Primitive_scalar_deleting_destructor(void** apThis, unsigned i
 	return apThis;
 }
 }   // namespace f4m_142399d80
-
-// @f4 0x142399da0
-// Scaleform::Render::SKI_ProjectionMatrix3D::`scalar deleting destructor'
-namespace f4m_142399db0 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_ProjectionMatrix3D_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399db0
-
-// @f4 0x142399dd0
-// Scaleform::Render::SKI_UserData::`scalar deleting destructor'
-namespace f4m_142399de0 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_UserData_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399de0
-
-// @f4 0x142399e00
-// Scaleform::Render::SKI_ViewMatrix3D::`scalar deleting destructor'
-namespace f4m_142399e10 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_ViewMatrix3D_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399e10
 
 // @f4 0x142399e90
 // Scaleform::Render::UserDataBundle::`scalar deleting destructor'
@@ -3716,19 +3611,6 @@ int64_t Render_TreeCacheMeshBase_GetMatrixSafe(int64_t argument1)
 }
 }   // namespace f4m_14239aa40
 
-// @f4 0x14239aa90
-// Scaleform::Render::RenderQueueProcessor::GetMeshCache   render_queue.h:201
-namespace f4m_14239aaa0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* Render_RenderQueueProcessor_GetMeshCache(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14239aaa0
-
 // @f4 0x14239aad0
 // Scaleform::Render::SKI_BlendMode::GetRangeTransition   render_primitivebundle.cpp:547
 namespace f4m_14239aae0 {
@@ -4132,61 +4014,6 @@ void FUN_14239b020_Owner::Render_SKI_ComplexPrimitive_Release(FUN_14239b020_Obje
         object->Unk02();
 }
 }   // namespace f4m_14239b020
-
-// @f4 0x14239b410
-// Scaleform::Render::BundleEntry::SetBundle   render_bundle.h:590
-namespace f4m_14239b420 {
-namespace Scaleform {
-class RefCountNTSImpl;
-namespace Render {
-class Bundle;
-class BundleEntry;
-}
-}
-namespace Scaleform {
-namespace Render {
-class Bundle {
-public:
-    void RemoveEntry(Scaleform::Render::BundleEntry *);
-};
-class BundleEntry {
-public:
-    void SetBundle(Scaleform::Render::Bundle * b, unsigned __int64 indexHint);
-};
-}
-class RefCountNTSImpl {
-public:
-    void Release() const;
-};
-}
-
-// src: PC_PDB_2019 0x14239b420
-void Scaleform::Render::BundleEntry::SetBundle(Scaleform::Render::Bundle * b, unsigned __int64 indexHint)
-{
-    uint8_t *self = (uint8_t *)this;
-    uint8_t * a1 = (uint8_t *)b;
-    struct { uint8_t *v; } w_v1;
-
-    w_v1.v = *(uint8_t **)(self + 0x28);
-    if ((w_v1.v != (uint8_t *)0x0) && (w_v1.v != a1)) {
-        *(int *)(w_v1.v + 8) = *(int *)(w_v1.v + 8) + 1;
-        w_v1.v = *(uint8_t **)(self + 0x28);
-        ((Scaleform::Render::Bundle *)(w_v1.v))->RemoveEntry((Scaleform::Render::BundleEntry *)(self));
-        if (w_v1.v != (uint8_t *)0x0) {
-            ((Scaleform::RefCountNTSImpl *)((uint8_t *)w_v1.v))->Release();
-        }
-    }
-    if (a1 != (uint8_t *)0x0) {
-        *(int *)(a1 + 8) = *(int *)(a1 + 8) + 1;
-    }
-    if (*(uint8_t **)(self + 0x28) != (uint8_t *)0x0) {
-        ((Scaleform::RefCountNTSImpl *)(*(uint8_t **)(self + 0x28)))->Release();
-    }
-    *(short *)(self + 0x12) = (short)indexHint;
-    *(uint8_t **)(self + 0x28) = a1;
-    return;
-}
-}   // namespace f4m_14239b420
 
 // @f4 0x14239b560
 // Scaleform::Render::SKI_BlendMode::UpdateBundleEntry   render_primitivebundle.cpp:556

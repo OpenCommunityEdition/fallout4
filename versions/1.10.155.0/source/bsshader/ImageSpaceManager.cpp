@@ -415,6 +415,12 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(NiPointer<NiT
     return ec;
 }
 
+void ImageSpaceManager::ShutdownGeometry() {
+    spScreenTriShape = 0;
+    spPartialScreenTriShape = 0;
+    spDynamicScreenTriShape = 0;
+}
+
 void ImageSpaceManager::AddEffect(ImageSpaceManager::ImageSpaceEffectEnum aiIndex, ImageSpaceEffect *apEffect) {
     pEffectList.SetAt(aiIndex, apEffect);
 }

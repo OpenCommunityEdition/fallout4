@@ -297,7 +297,6 @@
 "?NiObjectNET_GetExtraData@f4m_140040340@@YAPEAUInfo_140040340@1@PEAX0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
 "?NiObjectNET_GetExtraData@f4m_1400403f0@@YAPEAUSceneFormLink@1@PEAUSceneObject@1@PEBUFixedString@1@@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
 "?NiObject_Clone@f4m_14003de60@@YAPEAVNiNode@1@PEAX@Z": "?Clone@NiObject@@QEAAPEAV1@XZ",
-"?NiPointer_op_convert@f4m_140042be0@@YAPEAXPEAUFirstPointer@1@@Z": "??B?$NiPointer@VBSGeometry@@@@QEBAPEAVBSGeometry@@XZ",
 "?QueuedReference_GetRequestedHandle3D@f4m_14003de60@@YAPEAXPEAXI@Z": "?GetRequestedHandle3D@QueuedReference@@QEBAPEAVNiAVObject@@I@Z",
 "?RandomFloat0To1@f4m_140043db0@@YAMXZ": "?RandomFloat0To1@@YAMXZ",
 "?RemoveModGeometry_f@f4m_14003e9e0@@YAXPEAX0@Z": "?RemoveModGeometry@?A0x33952c69@@YAXPEAVBSFadeNode@@PEBVMod@Attachment@BGSMod@@@Z",

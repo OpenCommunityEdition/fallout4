@@ -23,6 +23,14 @@ struct __declspec(dllexport) hkbNodeInfo;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 __m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
@@ -50,7 +58,7 @@ template hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::~hkPoin
 template hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template void hkPadSpu<hkbEvent *>::operator=(hkbEvent *);
 template hkbEvent & hkFixedArray<hkbEvent>::operator[](int);
-template hkPadSpu<hkbEvent *>::operator hkbEvent *() const;
+template struct EmitConversion<hkPadSpu<hkbEvent *>, hkbEvent *>;
 template hkbEventPayload * hkPointerMapCast<hkbEventPayload *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkbEventPayload *, unsigned __int64>::StoreCast(hkbEventPayload *);
 template unsigned __int64 hkPointerMapCast<bool, unsigned __int64>::StoreCast(bool);

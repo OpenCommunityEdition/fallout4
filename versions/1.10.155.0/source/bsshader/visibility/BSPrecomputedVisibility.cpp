@@ -1,6 +1,7 @@
 #include <windows.h>
 #include "bscore/bsautolock.h"
 #include "bscore/bscriticalsection.h"
+#include "bscore/bsspinlock.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
@@ -122,6 +123,14 @@ void MultiCellVisibilityData::Pause() {
 
 void MultiCellVisibilityData::Resume() {
     bIsPaused = false;
+}
+
+void MultiCellVisibilityData::StageTomeBuildJobResult() {
+    if (spTomeCollectionBuildTask->spTomeCollection) {
+        BSAutoLock<BSSpinLock> autoLock(kUpdateTomeLock);
+        spPendingUmbraTomeCollection = spTomeCollectionBuildTask->spTomeCollection;
+    }
+    spTomeCollectionBuildTask = 0;
 }
 
 void MultiCellVisibilityData::TomeCollectionBuildTask::Finish() {}

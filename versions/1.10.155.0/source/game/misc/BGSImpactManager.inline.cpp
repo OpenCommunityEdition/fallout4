@@ -16,6 +16,7 @@ class __declspec(dllexport) BGSFootstep;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstlist.h"
+#include "bscore/bstlistalg.inl"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -89,6 +90,7 @@ template BSTArrayIterator<BGSFootstepSet *> & BSTArrayIterator<BGSFootstepSet *>
 template BSTArrayIterator<BGSImpactManagerDebugDatum> & BSTArrayIterator<BGSImpactManagerDebugDatum>::operator++();
 template BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem> & BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem>::operator++();
 template bool ArrayEqualFunctor<BGSFootstepSet *, BGSFootstepSet *>::operator()(BGSFootstepSet *const &, BGSFootstepSet *const &) const;
+template bool ListEqualFunctor<BGSImpactManager::CollisionSoundHistoryItem, BGSImpactManager::CollisionSoundHistoryItem>::operator()(BGSImpactManager::CollisionSoundHistoryItem const &, BGSImpactManager::CollisionSoundHistoryItem const &) const;
 template unsigned int BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::Add(BGSFootstepSet *const &);
 template unsigned int BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>::Add(BGSImpactManager::SoundHandlePool::HandleEntry &&);
 template void BSTList<BGSImpactManager::CollisionSoundHistoryItem, ::BSTListHeapAllocator>::AddBack(BSTListNode<BGSImpactManager::CollisionSoundHistoryItem> *);

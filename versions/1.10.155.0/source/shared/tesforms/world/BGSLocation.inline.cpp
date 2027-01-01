@@ -68,6 +68,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool operator==<BGSLocationRefType *, unsigned int>(BSTTuple<BGSLocationRefType *, unsigned int> const &, BSTTuple<BGSLocationRefType *, unsigned int> const &);
 template unsigned int BGSStoryEventManager::AddEvent<BGSClearLocationEvent>(BGSClearLocationEvent const &);
 template unsigned int BGSStoryEventManager::AddEvent<BGSLocationLoadedStoryEvent>(BGSLocationLoadedStoryEvent const &);
@@ -303,6 +311,7 @@ template BGSLocation::KEYWORD_DATA & BSTArray<BGSLocation::KEYWORD_DATA, BSTArra
 template SpecialRefData & BSTArray<SpecialRefData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template UniqueNPCData & BSTArray<UniqueNPCData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template UnloadedRefData & BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<QueuedPromoteLocationReferencesTask>, QueuedPromoteLocationReferencesTask *>;
 template QueuedPromoteLocationReferencesTask * NiPointer<QueuedPromoteLocationReferencesTask>::operator->() const;
 template BGSLocationRefType *const & BSTArrayConstIterator<BGSLocationRefType *>::operator*() const;
 template BSTTuple<unsigned int, unsigned int> const & BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>>::operator*() const;

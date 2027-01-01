@@ -1817,21 +1817,6 @@ ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, 
 }
 }   // namespace f4m_140052320
 
-// @f4 0x140052450
-// BSStreamer::ScrapAllocator::ScrapAllocator   bsbasicstreamer.h:81
-namespace f4m_140052450 {
-struct ManagedByteBuffer { BSTArrayHeapAllocator storage; };
-extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
-
-// src: reasoned name; allocates the requested number of buffer bytes.
-ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint32_t bytes)
-{
-    buffer->storage.capacity = bytes;
-    BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
-    return buffer;
-}
-}   // namespace f4m_140052450
-
 // @f4 0x140052470
 // BSStreamer::ScrapStreamer::ScrapStreamer   bsbasicstreamer.h:313
 namespace f4m_140052470 {
@@ -1921,45 +1906,6 @@ bool BGSMod::Template::Item::HasNameKeyword(BGSKeyword const* apKeyword) const
     return found;
 }
 }   // namespace f4m_1400529a0
-
-// @f4 0x140052a40
-// BSStreamer::ScrapAllocator::QBuffer   bsbasicstreamer.h:76
-namespace f4m_140052a40 {
-// src: reasoned; reads the pointer the object starts with.
-void* BSStreamer_ScrapAllocator_QBuffer(void* const* self)
-{
-    return self[0];
-}
-}   // namespace f4m_140052a40
-
-// @f4 0x140052a60
-// BSStreamer::ScrapAllocator::QMaxSize   bsbasicstreamer.h:78
-namespace f4m_140052a60 {
-// src: reasoned; reads the 32-bit field at 8.
-uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
-{
-    return self[2];
-}
-}   // namespace f4m_140052a60
-
-// @f4 0x140052a90
-// BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Reset   bsbasicstreamer.h:129
-namespace f4m_140052a90 {
-// A cursor that remembers where it started.
-struct Cursor140052a90 {
-    void* current;
-    void* unk08;
-    void* saved;
-
-    void BSStreamer_BaseT_Reset();
-};
-
-// Saves the current position into the saved slot.
-void Cursor140052a90::BSStreamer_BaseT_Reset()
-{
-    saved = current;
-}
-}   // namespace f4m_140052a90
 
 // @f4 0x1429a28d0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

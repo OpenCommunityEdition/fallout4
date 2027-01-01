@@ -4,11 +4,13 @@ class __declspec(dllexport) BSImagespaceShaderCopyParam;
 struct __declspec(dllexport) GFSDK_SSAO_InputViewport;
 class __declspec(dllexport) BSCullingGroup;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
+class __declspec(dllexport) BSDFCompositeShader;
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSPortalGraphEntry;
 class __declspec(dllexport) BSShadowFrustumLight;
+class __declspec(dllexport) BSDFLightShader;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSShaderAccumulator;
@@ -35,6 +37,8 @@ class __declspec(dllexport) NiCullingProcess;
 #include "bsshader/bsshadowfrustumlight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shaders/bsdfcompositeshader.h"
+#include "bsshader/shaders/bsdflightshader.h"
 #include "bsshader/shaders/bsimagespaceshadercopy.h"
 #include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
@@ -51,6 +55,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::ConstructItems<BSDeferredDecal::BSDFDecal *const &>(unsigned int, unsigned int, BSDeferredDecal::BSDFDecal *const &);
 template unsigned int FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal *, int (BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *), BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal *>(BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator> const &, BSDeferredDecal::BSDFDecal *const &, int (&)(BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *));
@@ -74,6 +86,7 @@ template BSDeferredDecal::BSDFDecal *& BSTArray<BSDeferredDecal::BSDFDecal *, BS
 template BSDeferredDecal::BSDFDecal *const & BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSShadowLight::ShadowMapData & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSCullingGroup & BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template struct EmitConversion<NiPointer<BSShadowFrustumLight>, BSShadowFrustumLight *>;
 template BSShadowFrustumLight * NiPointer<BSShadowFrustumLight>::operator->() const;
 template NiPointer<NiAVObject> const & BSTArrayConstIterator<NiPointer<NiAVObject>>::operator*() const;
 template BSCullingGroup & BSTArrayIterator<BSCullingGroup>::operator*() const;

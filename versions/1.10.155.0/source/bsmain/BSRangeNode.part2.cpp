@@ -132,57 +132,6 @@ bool BSRangeNode_RegisterStreamables()
 }
 }   // namespace f4m_141cbfea0
 
-// @f4 0x141cbfeb0
-// BSRangeNode::SaveBinary   bsrangenode.cpp:141
-namespace f4m_141cbfec0 {
-// src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
-class RangeNodeBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
-    virtual void Slot05();
-    virtual size_t Write(const void* buffer, size_t bytes);   // slot 6
-
-    uint64_t bytesDone;  // 08
-};
-
-// src: modding community (NiStream: its output stream at +0x3A0)
-struct RangeNodeStream {
-    uint8_t unk000[0x3a0];
-    RangeNodeBinaryStream* output;   // 3A0
-};
-
-// src: modding community (NiStreamSaveBinary, inlined)
-template <class T>
-inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
-{
-    RangeNodeBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
-}
-
-// src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves
-struct BSRangeNodeView {
-    uint8_t unk000[0x141];
-    uint8_t unk141;   // 141
-    uint8_t unk142;   // 142
-    uint8_t unk143;   // 143
-};
-
-void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiNode::SaveBinary
-
-// src: RTTI (slot 30 of BSRangeNode's vtable) and Gamebryo (SaveBinary): the base node, then the bytes at +0x142,
-// +0x143 and +0x141.
-void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
-{
-    NiNode_SaveBinary(node, stream);
-    uint8_t value = node->unk142;
-    RangeNodeSaveBinary(stream, value);
-    value = node->unk143;
-    RangeNodeSaveBinary(stream, value);
-    value = node->unk141;
-    RangeNodeSaveBinary(stream, value);
-}
-}   // namespace f4m_141cbfec0
-
 // @f4 0x141cbff60
 // BSRangeNode::IsEqual   bsrangenode.cpp:161
 namespace f4m_141cbff70 {

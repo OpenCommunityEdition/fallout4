@@ -13,6 +13,10 @@ bool hkTriangle_isDegenerate(const hkGeometry::Triangle &arTriangle) {
 
 }  // namespace
 
+unsigned __int64 hashTriangle(const hkGeometry::Triangle &arTriangle) {
+    return (static_cast<__int64>(arTriangle.m_a & 0x1FFFFF) << 21 | (arTriangle.m_b & 0x1FFFFF)) << 21 | (arTriangle.m_c & 0x1FFFFF);
+}
+
 unsigned int sortByKey::operator()(const triInfo &arTriInfo, const triInfo &arTriInfo2) {
     if (arTriInfo.m_key >= arTriInfo2.m_key && (arTriInfo.m_key != arTriInfo2.m_key || arTriInfo.m_index >= arTriInfo2.m_index))
         return 0;

@@ -3,6 +3,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bscore/bsttuple.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/imenu.h"
@@ -22,6 +23,7 @@ extern BSTimer appTimer;
 extern SettingT<GameSettingCollection> sCannotBuildMessage;
 namespace SendHUDMessage { void ShowHUDMessage(const char *, const char *, bool, bool); }
 namespace BGSTypedFormValuePair { void Copy(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *&, BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *); }
+namespace BSGraphics { extern State gState; }
 
 SettingT<INISettingCollection> fExamine3DScreenPositionX("fExamine3DScreenPositionX:Interface", 0.5f);
 SettingT<INISettingCollection> fExamine3DScreenPositionY("fExamine3DScreenPositionY:Interface", 0.35f);
@@ -135,4 +137,8 @@ WorkbenchMenuBase::ModChoiceData &WorkbenchMenuBase::ModChoiceData::operator=(co
         arCopy.RequiredPerksA.CopyTo(RequiredPerksA);
     }
     return *this;
+}
+
+void WorkbenchMenuBase::OnHideMenu() {
+    --BSGraphics::gState.TaaDisableCounter;
 }

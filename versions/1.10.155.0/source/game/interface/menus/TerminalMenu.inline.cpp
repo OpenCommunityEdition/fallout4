@@ -14,7 +14,9 @@ class __declspec(dllexport) BGSHackTerminal;
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
@@ -62,6 +64,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(TerminalMenuUtils::HolotapeSelectionCallback *);
 template BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(TerminalRunResultsCallback *);
@@ -135,6 +145,7 @@ template HackingGame::WordMapping const & BSTArray<HackingGame::WordMapping, BST
 template BSFixedStringCS const & BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HackingGame::WordBucket & BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HackingGame::WordBucket const & BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, 21, ::FixedLengthMemoryManagementPol>, char const *>;
 template BGSTerminal::MenuItem const & BSTArrayConstIterator<BGSTerminal::MenuItem>::operator*() const;
 template BSFixedStringCS & BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTArrayConstIterator<BGSTerminal::MenuItem> & BSTArrayConstIterator<BGSTerminal::MenuItem>::operator++();
@@ -229,6 +240,8 @@ template void BSTScatterTableEntry<void *, unsigned int, ::BSTScatterTableDefaul
 template void BSTArray<HackingGame::WordMapping, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<HackingGame::WordMapping, 16>::Swap(HackingGame::WordMapping *, HackingGame::WordMapping *);
+template void BSTArrayInternal::SwapItems<BSFixedStringCS, 8>::Swap(BSFixedStringCS *, BSFixedStringCS *);
 template BSTArrayConstIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::begin() const;
 template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTArrayConstIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::end() const;

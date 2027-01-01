@@ -1,6 +1,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsnodevisitation.h"
@@ -32,6 +33,10 @@ namespace BSDismember {
 unsigned __int64 GenerateTriID(unsigned short aui0, unsigned short aui1, unsigned short aui2) {
     return ((static_cast<unsigned __int64>(aui2) << 16 | aui1) << 16) | aui0;
 }
+
+ConnectedTRI::ConnectedTRI(unsigned __int64 auiTriID) : uiMyTriID(auiTriID), bVisited(false) {}
+
+ConnectedTRI::~ConnectedTRI() {}
 
 FindLoopFunctor::FindLoopFunctor(BSScrapArray<ConnectedTRI> &arConnectivityA, MeatCapData *apMeatCapData) :
                                  rConnectivityA(arConnectivityA), pMeatCapData(apMeatCapData), LastTri(0xFFFFFFFF), Connected(0),

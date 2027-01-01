@@ -19,6 +19,16 @@ NiVectorExtraData::NiVectorExtraData(const float *pfVector4) {
     m_afVector[3] = pfVector4[3];
 }
 
+NiVectorExtraData::NiVectorExtraData(NiPoint3 pfVector4) {
+    float fX = pfVector4.x;
+    float fY = pfVector4.y;
+    float fZ = pfVector4.z;
+    m_afVector[3] = 0.0f;
+    m_afVector[0] = fX;
+    m_afVector[1] = fY;
+    m_afVector[2] = fZ;
+}
+
 void NiVectorExtraData::SetValue(const float *pfVector4) {
     m_afVector[0] = *pfVector4;
     m_afVector[1] = pfVector4[1];

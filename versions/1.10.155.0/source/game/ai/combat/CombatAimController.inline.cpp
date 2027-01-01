@@ -72,7 +72,15 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BGSObjectInstance::operator MagicItem *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<BGSObjectInstance, MagicItem *>;
 template float CombatUtilities::CalculateDistance<TESObjectREFR *, NiPoint3>(TESObjectREFR *const &, NiPoint3 const &);
 template float CombatUtilities::CalculateXYDistance<NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &);
 template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<TESObjectREFR *, NiPoint3>(TESObjectREFR *const &, NiPoint3 const &);
@@ -150,7 +158,7 @@ template bool BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>
 template CombatProjectileDebugData::ProjectileData *& BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatProjectileDebugData::ProjectileData *const & BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<NiPoint3, NiPoint3> & BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template CombatHandlePtr<TESObjectREFR>::operator TESObjectREFR *() const;
+template struct EmitConversion<CombatHandlePtr<TESObjectREFR>, TESObjectREFR *>;
 template TESObjectREFR * CombatHandlePtr<TESObjectREFR>::operator->() const;
 template CombatProjectileDebugData::ProjectileData *& BSTArrayIterator<CombatProjectileDebugData::ProjectileData *>::operator*() const;
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> & BSTArrayIterator<CombatProjectileDebugData::ProjectileData *>::operator++();

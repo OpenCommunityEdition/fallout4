@@ -14,6 +14,12 @@ unsigned __int64 BSFile::GetFileSize() const {
     return uiFileSize;
 }
 
+unsigned __int64 BSFile::DoWrite(const void *apBuffer, unsigned __int64 auiBytes) {
+    unsigned __int64 uiDoWrite = NiFile::DoWrite(apBuffer, auiBytes);
+    uiTrueFilePos += uiDoWrite;
+    return uiDoWrite;
+}
+
 unsigned __int64 BSFile::GetLine(char *pBuffer, unsigned __int64 uiMaxBytes, wchar_t cMark) {
     unsigned __int64 uiBytesRead = 0;
     unsigned __int64 i = 0;

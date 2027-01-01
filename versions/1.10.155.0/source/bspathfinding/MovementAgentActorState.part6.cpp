@@ -125,71 +125,6 @@ void* Object::MovementAgentActorState_ctor()
 }
 }   // namespace f4m_142502540
 
-// @f4 0x142502670
-// MovementAgentActorState::~MovementAgentActorState   movementagentactorstate.cpp:60
-namespace f4m_142502680 {
-extern "C" void IMovementInterface_dtor(void* self);
-extern "C" void MovementPlannerAgent_dtor(void* self);
-extern "C" void* IMovementSetState_TypeString;
-extern "C" void* IMovementQueryState_TypeString;
-extern "C" void* DAT_1430302b8;
-extern "C" void* DAT_143030330;
-extern "C" void* DAT_143030358;
-extern "C" void* DAT_143030378;
-extern "C" void* DAT_142d485b0;
-extern "C" void* DAT_143030290;
-
-struct Cls_142502680 {
-    void* vtbl00;
-    uint8_t unk08[0x10];
-    void* vtbl18;
-    void* vtbl20;
-    void* vtbl28;
-    uint8_t unk30[0x20];
-    void* unk50;
-    uint8_t unk58[8];
-    void* unk60;
-};
-
-struct RefCounted_142502680 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" void MovementAgentActorState_dtor(Cls_142502680* self)
-{
-    self->vtbl00 = &DAT_1430302b8;
-    self->vtbl18 = &DAT_143030330;
-    self->vtbl20 = &DAT_143030358;
-    self->vtbl28 = &DAT_143030378;
-
-    void* p50 = self->unk50;
-    if (p50 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p50);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[4])(p50, &IMovementSetState_TypeString);
-        void* p50b = self->unk50;
-        void** vtbl2 = *reinterpret_cast<void***>(p50b);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl2[4])(p50b, &IMovementQueryState_TypeString);
-        self->unk50 = nullptr;
-    }
-
-    void* p60 = self->unk60;
-    if (p60 != nullptr) {
-        RefCounted_142502680* rc = reinterpret_cast<RefCounted_142502680*>(p60);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(p60);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p60, 1);
-        }
-    }
-
-    self->vtbl28 = &DAT_142d485b0;
-    IMovementInterface_dtor(&self->vtbl28);
-    self->vtbl20 = &DAT_143030290;
-    IMovementInterface_dtor(&self->vtbl20);
-    MovementPlannerAgent_dtor(self);
-}
-}   // namespace f4m_142502680
-
 // @f4 0x142502740
 // MovementAgentActorState::RegisterWithController   movementagentactorstate.cpp:70
 namespace f4m_142502750 {
@@ -213,35 +148,6 @@ void MovementAgentActorState_RegisterWithController(MovementAgentActorState* obj
     (*reinterpret_cast<Registry_142502750**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
 }
 }   // namespace f4m_142502750
-
-// @f4 0x142502790
-// MovementAgentActorState::UnregisterWithController   movementagentactorstate.cpp:86
-namespace f4m_1425027a0 {
-class MovementAgentActorState;
-
-extern const void* IMovementSetState_TypeString;  // an interface id
-extern const void* IMovementQueryState_TypeString;  // an interface id
-
-struct Registry_1425027a0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 10 of MovementAgentActorState's vtable); the function's name is not known. Withdraws its two
-// interfaces from the registry kept at +0x50 and forgets the registry.
-void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* object)
-{
-    Registry_1425027a0*& registry = *reinterpret_cast<Registry_1425027a0**>(reinterpret_cast<char*>(object) + 0x50);
-    if (registry) {
-        registry->Remove(&IMovementSetState_TypeString);
-        registry->Remove(&IMovementQueryState_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_1425027a0
 
 // @f4 0x1425027e0
 // MovementAgentActorState::Activate   movementagentactorstate.cpp:99
@@ -298,101 +204,6 @@ void MovementAgentActorState_Init(Object* object, Source* source)
     object->unknown058 = flag ? 1 : 2;
 }
 }   // namespace f4m_142502820
-
-// @f4 0x142502870
-// MovementAgentActorState::GetAgentType   movementagentactorstate.cpp:121
-namespace f4m_142502880 {
-struct FixedString;
-
-extern FixedString typeString_f;
-extern uint32_t DAT_1465948a8;
-void QClassAgentType_2_destroy_typeString();
-
-void BSFixedString_ctor(FixedString* text, const char* value);
-int atexit_f(void (*callback)());
-
-FixedString* MovementAgentActorState_GetAgentType()
-{
-    FixedString* label = &typeString_f;
-    if (!(DAT_1465948a8 & 1))
-    {
-        DAT_1465948a8 |= 1;
-        BSFixedString_ctor(label, "Actor State");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return label;
-}
-}   // namespace f4m_142502880
-
-// @f4 0x1425028d0
-// MovementAgentActorState::QClassAgentType   movementagentactorstate.cpp:128
-namespace f4m_1425028e0 {
-extern int DAT_1465948a8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString_2();
-
-void* MovementAgentActorState_QClassAgentType()
-{
-    if ((DAT_1465948a8 & 1) == 0)
-    {
-        DAT_1465948a8 = DAT_1465948a8 | 1;
-        BSFixedString_ctor(typeString_f, "Actor State");
-        atexit_f(QClassAgentType_2_destroy_typeString_2);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1425028e0
-
-// @f4 0x142502930
-// MovementAgentActorState::GetAgentSaveType   movementagentactorstate.cpp:136
-namespace f4m_142502940 {
-// Reports the object's type tag.
-char MovementAgentActorState_GetAgentSaveType()
-{
-    return 0x0A;
-}
-}   // namespace f4m_142502940
-
-// @f4 0x142502940
-// MovementAgentActorState::QClassAgentSaveType   movementagentactorstate.cpp:143
-namespace f4m_142502950 {
-// Returns a small constant tag.
-unsigned char MovementAgentActorState_QClassAgentSaveType()
-{
-    return 0x0A;
-}
-}   // namespace f4m_142502950
-
-// @f4 0x142502b50
-// MovementAgentActorState::UpdateLargeDelta   movementagentactorstate.cpp:189
-namespace f4m_142502b60 {
-class MovementAgentActorState;
-
-void MovementAgentActorState_UpdateLargeDelta(MovementAgentActorState*)
-{
-}
-}   // namespace f4m_142502b60
-
-// @f4 0x142502b60
-// MovementAgentActorState::SetFaceTarget   movementagentactorstate.cpp:195
-namespace f4m_142502b70 {
-extern const float DAT_142c48d60;  // a float constant
-extern const float DAT_1438a5da0;  // a float setting
-
-struct Self_142502b70 {
-    virtual void Unused0();
-    virtual void Update(void* context, float first, float second);
-};
-
-// src: RTTI (slot 2 of MovementAgentActorState's vtable); the function's name is not known. Calls the object's second
-// virtual function with the context it is given, DAT_1438a5da0 and DAT_142c48d60.
-void MovementAgentActorState_SetFaceTarget(Self_142502b70* object, void* context)
-{
-    object->Update(context, DAT_1438a5da0, DAT_142c48d60);
-}
-}   // namespace f4m_142502b70
 
 // @f4 0x142502c50
 // MovementAgentActorState::QFaceTarget   movementagentactorstate.cpp:228
@@ -484,30 +295,6 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, Moveme
 }
 }   // namespace f4m_142502e00
 
-// @f4 0x142503500
-// MovementAgentActorState::`scalar deleting destructor'
-namespace f4m_142503510 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgentActorState_dtor(void*, int);
-
-void* MovementAgentActorState_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementAgentActorState_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142503510
-
 // @f4 0x142b3aa60
 // `dynamic initializer for 'IMovementQueryState::TypeString''   movementagentactorstate.cpp:40
 namespace f4m_142b3aa70 {
@@ -579,14 +366,3 @@ void destroy_autoRegisterMovementAgentActorState()
     DAT_146594898 = &DAT_142c69048;
 }
 }   // namespace f4m_142c027c0
-
-// @f4 0x142c02800
-// `MovementAgentActorState::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c02810 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString_2() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c02810

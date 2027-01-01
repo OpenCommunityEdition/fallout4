@@ -57,6 +57,10 @@ BGSTerminal::MenuItem::MenuItem() : usID(0xFFFF), ucFlags(4) {
     unSelectionResult.pSubMenu = 0;
 }
 
+BGSTerminal::MenuItem::~MenuItem() {
+    ClearExistingResult();
+}
+
 BGSTerminal::MenuItem::Flag BGSTerminal::MenuItem::GetResultType(bool abSilent) const {
     if ((ucFlags & TMIFLAG_IMAGE) != 0)
         return TMIFLAG_SUBMENU;

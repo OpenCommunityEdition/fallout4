@@ -3520,12 +3520,6 @@ void TES::AddTemporaryParticleObjectToCache(NiAVObject* apObject)
 }
 }   // namespace f4m_1400fdaf0
 
-// @f4 0x1400fdf20
-// TES::SetNavMeshInfoMap   tes.cpp:8842
-namespace f4m_1400fdf30 {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Renderer{virtual ~Renderer();};struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;Renderer* renderer;void TES_SetNavMeshInfoMap(Renderer*);};void Owner::TES_SetNavMeshInfoMap(Renderer* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
-}   // namespace f4m_1400fdf30
-
 // @f4 0x1400fdfc0
 // TES::InitSDM   tes.cpp:8859
 namespace f4m_1400fdfd0 {
@@ -5869,24 +5863,6 @@ uint32_t VisitReferenceIfOwnerMatches(const uintptr_t* context, void* reference)
     return result;
 }
 }   // namespace f4m_140107750
-
-// @f4 0x14010d670
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>,BSResource::E   bsresourcestreamer.h:133
-namespace f4m_14010d680 {
-extern "C" void StreamerTraits_RBTNodeAccess_SetRed(void* rcx, uint8_t r8)
-{
-    uint64_t* target = (uint64_t*)((uint8_t*)rcx + 0x28);
-
-    if (r8 != 0)
-    {
-        *target &= 0xfffffffffffffffe;
-    }
-    else
-    {
-        *target |= 1;
-    }
-}
-}   // namespace f4m_14010d680
 
 // @f4 0x1429a7c10
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

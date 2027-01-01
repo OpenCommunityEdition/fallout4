@@ -190,42 +190,6 @@ void ASString::operator=(const char* pstr)
 } }
 }   // namespace f4m_1421ab6f0
 
-// @f4 0x1421ab740
-// Scaleform::GFx::operator==   gfx_asstring.cpp:557
-namespace f4m_1421ab750 {
-// src: PC_PDB_2019 0x1421ab750
-namespace Scaleform { namespace GFx {
-
-struct ASStringNode {
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
-
-struct ASStringKey {
-    const char* pStr;
-    unsigned __int64 HashValue;
-    unsigned __int64 Length;
-};
-
-extern "C" int strncmp(const char* a, const char* b, size_t n);
-
-bool operator==(ASStringNode* pnode, const ASStringKey& str)
-{
-    unsigned __int64 length = str.Length;
-    if (pnode->Size != length)
-        return false;
-    if (!strncmp(pnode->pData, str.pStr, length))
-        return true;
-    return false;
-}
-
-}}
-}   // namespace f4m_1421ab750
-
 // @f4 0x1421ab770
 // Scaleform::GFx::ASString::operator+   gfx_asstring.cpp:262
 namespace f4m_1421ab780 {
@@ -2544,30 +2508,6 @@ unsigned long ASConstString::GetFirstCharAt(uint64_t index, const char** offset)
 }
 }   // namespace f4m_1421ac650
 
-// @f4 0x1421ac6a0
-// Scaleform::GFx::ASConstString::GetLength   gfx_asstring.cpp:54
-namespace f4m_1421ac6b0 {
-extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
-
-uint64_t GFx_ASConstString_GetLength(int64_t *argument1)
-{
-  uint32_t value1;
-  uint64_t *value2;
-  uint64_t value3;
-
-  value2 = (uint64_t *)*argument1;
-  value1 = *(uint32_t *)(value2 + 4);
-  if ((*(uint32_t *)((int64_t)value2 + 0x1c) & 0x8000000) != 0) {
-    return (uint64_t)value1;
-  }
-  value3 = Scaleform_UTF8Util_GetLength((uint64_t)(*value2), (uint64_t)((uint64_t)value1));
-  if ((uint32_t)value3 == value1) {
-    *(uint32_t *)(*argument1 + 0x1c) = *(uint32_t *)(*argument1 + 0x1c) | 0x8000000;
-  }
-  return value3;
-}
-}   // namespace f4m_1421ac6b0
-
 // @f4 0x1421ac6f0
 // Scaleform::GFx::ASConstString::GetNextChar   gfx_asstring.cpp:123
 namespace f4m_1421ac700 {
@@ -2613,20 +2553,6 @@ unsigned long GFx::ASConstString::GFx_ASConstString_GetNextChar(char const ** ch
 
 }
 }   // namespace f4m_1421ac700
-
-// @f4 0x1421ac740
-// Scaleform::GFx::ASConstString::HashFunction   gfx_asstring.cpp:31
-namespace f4m_1421ac750 {
-// addr: 0x1421ac750
-// src: public symbol map name at this address
-
-extern "C" unsigned __int64 Scaleform_String_BernsteinHashFunctionCIS(void const* data, unsigned __int64 length, unsigned __int64 init);
-
-unsigned __int64 GFx_ASConstString_HashFunction(char const* data, unsigned __int64 length)
-{
-    return Scaleform_String_BernsteinHashFunctionCIS(data, length, 0x1505u) & 0xFFFFFFu;
-}
-}   // namespace f4m_1421ac750
 
 // @f4 0x1421ac760
 // Scaleform::GFx::ASStringManager::InitBuiltinArray   gfx_asstring.cpp:739
@@ -2685,37 +2611,6 @@ void ASStringManager::InitBuiltinArray(ASStringNodeHolder* nodes, const char** s
 
 }}
 }   // namespace f4m_1421ac770
-
-// @f4 0x1421ac9a0
-// Scaleform::GFx::ASStringManager::ReleaseBuiltinArray   gfx_asstring.cpp:752
-namespace f4m_1421ac9b0 {
-struct RefCounted_1421a64f0;
-
-struct RefCounted_1421ac9b0
-{
-    uint8_t unk00[0x18];
-    int refCount;                
-};
-void GFx_ASStringNode_ReleaseNode(RefCounted_1421a64f0*);
-
-void GFx_ASStringManager_ReleaseBuiltinArray(void* unused, RefCounted_1421ac9b0** slots, uint32_t count)
-{
-    if (count == 0)
-        return;
-
-    uint64_t remaining = count;
-    RefCounted_1421ac9b0** current = slots;
-    do
-    {
-        RefCounted_1421ac9b0* object = *current;
-        if (--object->refCount == 0)
-            GFx_ASStringNode_ReleaseNode((RefCounted_1421a64f0*)object);
-        *current = 0;
-        ++current;
-        --remaining;
-    } while (remaining != 0);
-}
-}   // namespace f4m_1421ac9b0
 
 // @f4 0x1421ac9f0
 // Scaleform::GFx::ASStringNode::ReleaseNode   gfx_asstring.cpp:336
@@ -2994,40 +2889,6 @@ namespace Scaleform
 	}
 }
 }   // namespace f4m_1421acc00
-
-// @f4 0x1421accb0
-// Scaleform::GFx::ASConstString::ToLowerNode   gfx_asstring.cpp:230
-namespace f4m_1421accc0 {
-// addr: 0x1421accc0
-// src: reasoned from game routine layout
-
-struct DataHolder_1421accc0
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-
-    void GFx_ASStringNode_ResolveLowercase_Impl();
-};
-
-struct Wrapper_1421accc0
-{
-    DataHolder_1421accc0* data;
-};
-
-void* GFx_ASConstString_ToLowerNode(Wrapper_1421accc0* wrapper)
-{
-    DataHolder_1421accc0* data = wrapper->data;
-    if (data->unk10 == 0)
-        data->GFx_ASStringNode_ResolveLowercase_Impl();
-
-    data = wrapper->data;
-    if (data->unk10 != 0)
-        return data->unk10;
-
-    return (uint8_t*)data->unk08 + 0x40;
-}
-}   // namespace f4m_1421accc0
 
 // @f4 0x1421acda0
 // Scaleform::GFx::ASConstString::TruncateWhitespaceNode   gfx_asstring.cpp:212

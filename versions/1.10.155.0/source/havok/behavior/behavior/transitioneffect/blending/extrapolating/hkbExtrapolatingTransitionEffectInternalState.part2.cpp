@@ -4,28 +4,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x141ed6d90
-// hkbExtrapolatingTransitionEffect::createInternalState   hkbextrapolatingtransitioneffectinternalstate.cpp:16
-namespace f4m_141ed6da0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t);
-
-void hkbExtrapolatingTransitionEffect_createInternalState(void)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x180));
-  if (value1 == 0) {
-    return;
-  }
-  hkbExtrapolatingTransitionEffectInternalState_ctor((uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_141ed6da0
-
 // @f4 0x141ed6dd0
 // hkbExtrapolatingTransitionEffect::getInternalState   hkbextrapolatingtransitioneffectinternalstate.cpp:21
 namespace f4m_141ed6de0 {

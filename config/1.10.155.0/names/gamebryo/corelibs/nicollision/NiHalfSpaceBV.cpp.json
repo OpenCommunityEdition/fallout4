@@ -27,18 +27,11 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142c48d60@f4m_141bf0550@@3MB": "__real@3f800000",
 "?DAT_142c4b190@f4m_141bf0550@@3MB": "__real@358637bd",
-"?DAT_1438cc980@f4m_141bee4c0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bee4c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?FindHalfSpaceSphereContact@f4m_141beeed0@@YA_NMAEBUCollisionHalfSpace@1@AEBUCollisionVector@1@AEBUCollisionSphere@1@1AEAMAEAU31@_N44@Z": "?HalfSpaceSphereFindIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
 "?HalfSpaceTriTestIntersect@NiHalfSpaceBV@f4m_141beed60@@SA_NMAEBVNiBoundingVolume@2@AEBUNiPoint3@2@1111@Z": "?HalfSpaceTriTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111@Z",
-"?MemoryManager_UpdateInitState@f4m_141bee4c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiHalfSpaceBV_Copy@NiHalfSpaceBV@f4m_141bee730@@QEBA_NAEBV12@@Z": "?Copy@NiHalfSpaceBV@@UEAAXAEBVNiBoundingVolume@@@Z",
-"?NiHalfSpaceBV_CreateFromStream@f4m_141bee4c0@@YAPEAVResult2@1@_K@Z": "?CreateFromStream@NiHalfSpaceBV@@SAPEAVNiBoundingVolume@@AEAVNiStream@@@Z",
 "?NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect@f4m_141beec50@@YA_NMAEBUNiHalfSpaceBV@1@AEBVNiPoint3@1@01@Z": "?HalfSpaceHalfSpaceTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
 "?NiHalfSpaceBV_SetPlane@NiHalfSpaceBV@f4m_141bee730@@QEBA_NAEBUNiPlane@2@@Z": "?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z",
-"?NiHalfSpaceBV_UpdateWorldData@Plane@f4m_141bee660@@QEAAXAEBU12@AEBUTransform@2@@Z": "?UpdateWorldData@NiHalfSpaceBV@@UEAAXAEBVNiBoundingVolume@@AEBVNiTransform@@@Z",
-"?NiHalfSpaceBV_ctor@f4m_141bee4c0@@YAPEAVResult2@1@_KPEAX1@Z": "??0NiHalfSpaceBV@@QEAA@AEBVNiPoint3@@0@Z",
-"?NiPoint3_UNIT_Y@f4m_141bee4c0@@3PADA": "?UNIT_Y@NiPoint3@@2V1@B",
-"?NiPoint3_ZERO@f4m_141bee4c0@@3PADA": "?ZERO@NiPoint3@@2V1@B"
+"?NiHalfSpaceBV_UpdateWorldData@Plane@f4m_141bee660@@QEAAXAEBU12@AEBUTransform@2@@Z": "?UpdateWorldData@NiHalfSpaceBV@@UEAAXAEBVNiBoundingVolume@@AEBVNiTransform@@@Z"
 }
 }

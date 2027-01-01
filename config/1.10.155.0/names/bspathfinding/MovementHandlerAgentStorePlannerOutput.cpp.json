@@ -23,7 +23,6 @@
 "?DAT_145c08da8@f4m_1425509b0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
 "?DAT_146594f58@f4m_142c03cc0@@3PEAXEA": "?autoRegisterMovementHandlerAgentStorePlannerOutput@?A0xbfeba835@@3U?$AutoRegisterMovementAgentCreator@VMovementHandlerAgentStorePlannerOutput@@@@A",
 "?IMovementQueryDesiredDeltas_dtor@Inner_142551040@f4m_142551040@@QEAAXXZ": "??1IMovementQueryDesiredDeltas@@UEAA@XZ",
-"?MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed@f4m_142550c70@@YAMPEAUObj@1@@Z": "?GetDesiredMovementSpeed@MovementHandlerAgentStorePlannerOutput@@EEBAMXZ",
 "?MovementHandlerAgentStorePlannerOutput_LoadGame@Output_142550dd0@f4m_142550dd0@@QEAAXPEAVStream_142550dd0@2@@Z": "?LoadGame@MovementHandlerAgentStorePlannerOutput@@EEAAXAEAVBSPathingStreamRead@@@Z",
 "?MovementHandlerAgentStorePlannerOutput_SaveGame@f4m_142550d40@@YAXPEAUSettings_142550d40@1@PEAVWriter_142550d40@1@@Z": "?SaveGame@MovementHandlerAgentStorePlannerOutput@@EEBAXAEAVBSPathingStreamWrite@@@Z",
 "?MovementHandlerAgentStorePlannerOutput_ctor@f4m_1425509b0@@YAPEAXPEAUObject@1@@Z": "??0MovementHandlerAgentStorePlannerOutput@@QEAA@XZ",

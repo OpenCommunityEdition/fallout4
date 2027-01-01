@@ -76,31 +76,6 @@ void Calendar_dtor(char* arg0)
 }
 }   // namespace f4m_140d1d820
 
-// @f4 0x140d1d9e0
-// Calendar::GetYear   calendar.cpp:233
-namespace f4m_140d1d9f0 {
-// Data record holding a float value at offset 0x30.
-struct ValueRecord {
-    uint8_t pad[0x30];
-    float value;
-};
-
-// Wrapper holding an optional record pointer at offset 8.
-struct ValueRecordHolder {
-    void* vtbl;
-    ValueRecord* record;
-};
-
-// Returns the record's value truncated to an integer, or 77 when there is no record.
-int64_t Calendar_GetYear(ValueRecordHolder* holder)
-{
-    ValueRecord* record = holder->record;
-    if (record)
-        return (int64_t)record->value;
-    return 77;
-}
-}   // namespace f4m_140d1d9f0
-
 // @f4 0x140d1da00
 // Calendar::GetSeason   calendar.cpp:240
 namespace f4m_140d1da10 {
@@ -152,32 +127,6 @@ int Calendar_GetSeason(D1DA10Owner* self)
 }
 }   // namespace f4m_140d1da10
 
-// @f4 0x140d1da90
-// Calendar::GetMonth   calendar.cpp:275
-namespace f4m_140d1daa0 {
-struct FUN_140d1daa0_Data
-{
-    uint8_t unk00[0x30];
-    float   value; // 0x30
-};
-
-// Reasoned: the data's value (0x10) as a 16-bit count, or 8 without data.
-struct FUN_140d1daa0_Owner
-{
-    uint32_t Calendar_GetMonth() const;
-
-    uint8_t             unk00[0x10];
-    FUN_140d1daa0_Data* data; // 0x10
-};
-
-uint32_t FUN_140d1daa0_Owner::Calendar_GetMonth() const
-{
-    if (data)
-        return (uint16_t)data->value;
-    return 8;
-}
-}   // namespace f4m_140d1daa0
-
 // @f4 0x140d1dab0
 // Calendar::GetDay   calendar.cpp:282
 namespace f4m_140d1dac0 {
@@ -207,35 +156,6 @@ extern "C" int32_t Calendar_GetDay(FUN_140d1dac0_Struct* self) {
 }
 }   // namespace f4m_140d1dac0
 
-// @f4 0x140d1dad0
-// Calendar::GetHour   calendar.cpp:289
-namespace f4m_140d1dae0 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// The part's value at +0x30.  src: reasoned name
-struct Part {
-    char unknown000[0x30];
-    float value;
-};
-
-// An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
-    char unknown000[0x20];
-    Part* part;
-
-    float Calendar_GetHour() const;
-};
-
-// The part's value, or the default when there is no part.
-float Owner::Calendar_GetHour() const
-{
-    return part ? part->value : 12.0f;
-}
-}   // namespace f4m_140d1dae0
-
 // @f4 0x140d1daf0
 // Calendar::GetDaysPassed   calendar.cpp:297
 namespace f4m_140d1db00 {
@@ -263,35 +183,6 @@ int64_t FUN_140d1db00_Owner::Calendar_GetDaysPassed() const
     return (int64_t)DAT_142c48d60;
 }
 }   // namespace f4m_140d1db00
-
-// @f4 0x140d1db10
-// Calendar::GetDaysPassedExact   calendar.cpp:305
-namespace f4m_140d1db20 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// The part's value at +0x30.  src: reasoned name
-struct Part {
-    char unknown000[0x30];
-    float value;
-};
-
-// An object with an optional part at +0x28.  src: reasoned name
-struct Owner {
-    char unknown000[0x28];
-    Part* part;
-
-    float Calendar_GetDaysPassedExact() const;
-};
-
-// The part's value, or the default when there is no part.
-float Owner::Calendar_GetDaysPassedExact() const
-{
-    return part ? part->value : 1.0f;
-}
-}   // namespace f4m_140d1db20
 
 // @f4 0x140d1db90
 // Calendar::GetHoursPassedExact   calendar.cpp:322
@@ -324,33 +215,6 @@ float Calendar_GetHoursPassedExact(Owner* self)
     return _mm_cvtss_f32(_mm_mul_ss(fallback, scale));
 }
 }   // namespace f4m_140d1dba0
-
-// @f4 0x140d1dbc0
-// Calendar::GetMidnightsPassed   calendar.cpp:329
-namespace f4m_140d1dbd0 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-};
-int Calendar_GetMidnightsPassed(const UnknownRecord* record)
-{
-    return record->unk38;
-}
-}   // namespace f4m_140d1dbd0
 
 // @f4 0x140d1dbd0
 // Calendar::GetDayOfTheWeek   calendar.cpp:337
@@ -424,99 +288,6 @@ const char* Calendar_GetDayOfWeekString(Object* object)
     return pGSDay[day]->name;
 }
 }   // namespace f4m_140d1dc30
-
-// @f4 0x140d1dc80
-// Calendar::GetTimeScale   calendar.cpp:111
-namespace f4m_140d1dc90 {
-struct Inner_140d1dc90
-{
-    uint8_t unk00[0x30];
-    float value; // 0x30
-};
-
-struct Object_140d1dc90
-{
-    float Calendar_GetTimeScale() const;
-
-    uint8_t unk00[0x30];
-    Inner_140d1dc90* inner; // 0x30
-};
-
-// Returns the inner object's value.
-float Object_140d1dc90::Calendar_GetTimeScale() const
-{
-    return inner->value;
-}
-}   // namespace f4m_140d1dc90
-
-// @f4 0x140d1dea0
-// Calendar::GetDateFromDaysPassed   calendar.cpp:498
-namespace f4m_140d1deb0 {
-struct TuningValue {
-    char pad00[0x30];
-    float value;            // +0x30
-};
-struct TuningTable {
-    void* f00;
-    TuningValue* first;         // +0x08
-    TuningValue* second;        // +0x10
-    TuningValue* third;         // +0x18
-    void* f20;
-    TuningValue* offset;        // +0x28
-};
-
-extern unsigned char g_142c48d60[]; // float default for TuningTable::offset
-extern unsigned char g_142d3a630[]; // float default for TuningTable::third
-extern unsigned char g_1458d0ac0[]; // TuningTable*
-__int64 Date_ctor(int* out, int a, int b, int c);
-void Date_dtor(int* obj);
-void Date_op_assign(__int64 target, __int64 value);
-void Date_op_add(__int64 target, int value);
-
-void Calendar_GetDateFromDaysPassed(__int64 target, float value)
-{
-    TuningTable* settings = *(TuningTable**)g_1458d0ac0;
-    TuningValue* s = settings->first;
-    unsigned int first = s ? (unsigned int)(__int64)s->value : 77;     // Q14: float goes through __int64 as in the original
-    s = settings->second;
-    unsigned int second = s ? (unsigned short)(__int64)s->value : 8;
-    s = settings->third;
-    float third = s ? s->value : *(float*)g_142d3a630;
-    {   // Q14: address-taken local lives in a block that ends before the final call
-        int obj;
-        Date_op_assign(target, Date_ctor(&obj, (signed char)(int)third, (unsigned short)second, (unsigned short)first));
-        Date_dtor(&obj);
-    }
-    s = (*(TuningTable**)g_1458d0ac0)->offset;
-    float offset = s ? s->value : *(float*)g_142c48d60;
-    Date_op_add(target, (int)(value - offset));
-}
-}   // namespace f4m_140d1deb0
-
-// @f4 0x140d1df70
-// Calendar::GetHourFromDaysPassed   calendar.cpp:514
-namespace f4m_140d1df80 {
-float Calendar_GetHourFromDaysPassed(float value)
-{
-    return fmodf(value, 1.0f) * 24.0f;
-}
-}   // namespace f4m_140d1df80
-
-// @f4 0x140d1dfa0
-// Calendar::GetMinutesFromDaysPassed   calendar.cpp:522
-namespace f4m_140d1dfb0 {
-extern "C" float DAT_142c48d60;
-extern "C" float DAT_142cb8f90;
-extern "C" float DAT_142c4b1c0;
-
-float Calendar_GetMinutesFromDaysPassed(float x)
-{
-    float a = fmodf(x, DAT_142c48d60);
-    float b = a * DAT_142cb8f90;
-    float c = fmodf(b, DAT_142c48d60);
-    return c * DAT_142c4b1c0;
-}
-}   // namespace f4m_140d1dfb0
 
 // @f4 0x140d1e3a0
 // Calendar::ComputeDaysbetween   calendar.cpp:354

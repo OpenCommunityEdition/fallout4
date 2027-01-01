@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 #include "game/interface/menus/levelupmenu.h"
 #include "game/interface/menus/levelupmenu.local.h"
+#include "scaleform/gfx/gfx_player.h"
 
 namespace nsLevelUpMenu { extern bool ShouldPlayLevelUpSound; }
 namespace nsLevelUpMenu { void ShowMenu(bool); }
@@ -29,3 +30,5 @@ void LevelUpMenu::PreDisplay() {
 void LevelUpMenu::StopPerkSound() {
     hPerkSound.Stop();
 }
+
+PerkAccumulatorFunc::PerkAccumulatorFunc(Scaleform::GFx::Value &arPerkArray) : rPerkObjArray(arPerkArray) {}

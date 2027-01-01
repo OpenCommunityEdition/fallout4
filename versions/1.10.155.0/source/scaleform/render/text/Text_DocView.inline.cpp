@@ -46,6 +46,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::operator==<Scaleform::Render::Text::TextFormat const *>(Scaleform::Render::Text::TextFormat const *const &) const;
 template bool Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::operator==<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef>(Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef const &) const;
 template unsigned __int64 Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeAltHashF::operator()<Scaleform::Render::Text::TextFormat const *>(Scaleform::Render::Text::TextFormat const *const &) const;
@@ -124,12 +132,13 @@ template bool Scaleform::Ptr<Scaleform::Render::Text::FontHandle>::operator!=(Sc
 template Scaleform::Render::Text::LineBuffer::Line *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::Text::DocView::ImageSubstitutor::Element & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, Scaleform::AllocatorLH<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::Text::DocView::ImageSubstitutor::Element const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, Scaleform::AllocatorLH<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::Render::Text::CompositionStringBase>::operator Scaleform::Render::Text::CompositionStringBase *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentListener>::operator Scaleform::Render::Text::DocView::DocumentListener *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentText>::operator Scaleform::Render::Text::DocView::DocumentText *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>::operator Scaleform::Render::Text::EditorKitBase *() const;
-template Scaleform::Ptr<Scaleform::Render::Text::FontManagerBase>::operator Scaleform::Render::Text::FontManagerBase *() const;
-template Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef::operator Scaleform::Render::Text::TextFormat const *const &() const;
+template struct EmitConversion<Scaleform::Render::Text::CachedPrimValue<unsigned int>, unsigned int>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::CompositionStringBase>, Scaleform::Render::Text::CompositionStringBase *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentListener>, Scaleform::Render::Text::DocView::DocumentListener *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentText>, Scaleform::Render::Text::DocView::DocumentText *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>, Scaleform::Render::Text::EditorKitBase *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Text::FontManagerBase>, Scaleform::Render::Text::FontManagerBase *>;
+template struct EmitConversion<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeRef, Scaleform::Render::Text::TextFormat const *const &>;
 template Scaleform::Render::Text::CompositionStringBase * Scaleform::Ptr<Scaleform::Render::Text::CompositionStringBase>::operator->() const;
 template Scaleform::Render::Text::DocView::DocumentListener * Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentListener>::operator->() const;
 template Scaleform::Render::Text::EditorKitBase * Scaleform::Ptr<Scaleform::Render::Text::EditorKitBase>::operator->() const;

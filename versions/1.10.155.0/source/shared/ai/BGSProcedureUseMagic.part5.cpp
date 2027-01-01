@@ -485,52 +485,6 @@ void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
 }
 }   // namespace f4m_14070cc60
 
-// @f4 0x14070cdc0
-// BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState   bgsprocedureusemagic.cpp:984
-namespace f4m_14070cdd0 {
-class IProcedureTreeExecState {public:virtual ~IProcedureTreeExecState();};
-template<class T,class B> class BGSTypedItem:public B {};
-template<class T> class BSTEventSink {public:virtual ~BSTEventSink();};
-struct TESSpellCastEvent;
-class TESObjectREFR;
-class IAIWorldLocation;
-class BGSProcedureTravelExecState;
-class MagicItem;
-extern unsigned int BSUntypedPointerHandle_hNull;
-template<unsigned IndexBits,unsigned AgeBits> class BSUntypedPointerHandle {
-public:unsigned int uiHandle;BSUntypedPointerHandle():uiHandle(BSUntypedPointerHandle_hNull) {}
-};
-template<class T,class H> class BSPointerHandle:public H {};
-namespace MagicSystem {enum CastingSource {};}
-extern "C" void TESObjectREFR_Events_RegisterForSpellCast(BSTEventSink<TESSpellCastEvent>* sink);
-class BGSProcedureUseMagicExecState:public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,public BSTEventSink<TESSpellCastEvent> {
-public:
-    enum USEMAGIC_MOVEMENT_STATE {};
-    enum USEMAGIC_CASTING_STATE {};
-    enum USEMAGIC_FAILURE_REASON {};
-    USEMAGIC_MOVEMENT_STATE eMovementState;
-    USEMAGIC_CASTING_STATE eCastingState;
-    USEMAGIC_FAILURE_REASON eCastFailureInfo;
-    const IAIWorldLocation* pLocation;
-    const IAIWorldLocation* pTargetLocation;
-    BGSProcedureTravelExecState* pTravelExecState;
-    MagicItem* pMagic;
-    unsigned int uiSpellType;
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hCaster,hTarget;
-    MagicSystem::CastingSource eCastingSource;
-    short sSpellsToCast;
-    float fTimer,fMaxRange;
-    BGSProcedureUseMagicExecState();
-    virtual ~BGSProcedureUseMagicExecState();
-};
-// src: PC_PDB_2019 0x14070cdd0
-BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState()
-    :eMovementState(static_cast<USEMAGIC_MOVEMENT_STATE>(3)),eCastingState(static_cast<USEMAGIC_CASTING_STATE>(2)),eCastFailureInfo(static_cast<USEMAGIC_FAILURE_REASON>(0)),
-    pLocation(0),pTargetLocation(0),pTravelExecState(0),pMagic(0),uiSpellType(0),eCastingSource(static_cast<MagicSystem::CastingSource>(1)),sSpellsToCast(0),fTimer(0),fMaxRange(0) {
-    TESObjectREFR_Events_RegisterForSpellCast(this);
-}
-}   // namespace f4m_14070cdd0
-
 // @f4 0x14070cea0
 // BGSProcedureUseMagicExecState::ProcessEvent   bgsprocedureusemagic.cpp:1001
 namespace f4m_14070ceb0 {
@@ -1681,40 +1635,6 @@ void AccessLockedKeyTable_14070e550(LockedKeyCollection* collection, uintptr_t k
     }
 }
 }   // namespace f4m_14070e550
-
-// @f4 0x14070e8e0
-// BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_14070e8f0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14070e8f0
 
 // @f4 0x142a60ba0
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName''   bgsprocedure.h:361

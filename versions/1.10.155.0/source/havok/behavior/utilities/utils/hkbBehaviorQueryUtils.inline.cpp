@@ -9,6 +9,7 @@ struct __declspec(dllexport) hkbAssetBundleStringData;
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"

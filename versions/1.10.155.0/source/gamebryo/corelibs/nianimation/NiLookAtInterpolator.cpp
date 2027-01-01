@@ -1,12 +1,17 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilookatinterpolator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 bool NiLookAtInterpolator::IsTransformValueSupported() const {
     return true;
@@ -46,6 +51,13 @@ bool NiLookAtInterpolator::AlwaysUpdate() const {
     return true;
 }
 
+NiObject *NiLookAtInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiLookAtInterpolator *pLookAtInterpolator = new NiLookAtInterpolator(0, X, false);
+    CopyMembers(pLookAtInterpolator, kCloning);
+    return pLookAtInterpolator;
+}
+
 namespace CreateNS_NiLookAtInterpolator {
 
 NiObject *Create() {
@@ -57,6 +69,18 @@ NiObject *Create() {
 NiObject *NiLookAtInterpolator::CreateObject() {
     AutoMemContext tempMemContext7(MC_GB_ANIMATION, false, __FILE__, __LINE__);
     return new NiLookAtInterpolator(0, X, false);
+}
+
+void NiLookAtInterpolator::LoadBinary(NiStream &kStream) {
+    NiInterpolator::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uFlags);
+    m_pkLookAt = static_cast<NiAVObject *>(kStream.ResolveLinkID());
+    kStream.LoadFixedString(m_kLookAtName);
+    m_kTransformValue.LoadBinary(kStream);
+    for (unsigned int i = 0; i < 3; ++i) {
+        NiObject *pResolveLinkID = kStream.ResolveLinkID();
+        m_aspInterpolators[i] = static_cast<NiInterpolator *>(pResolveLinkID);
+    }
 }
 
 void NiLookAtInterpolator::LinkObject(NiStream &kStream) {
@@ -72,4 +96,14 @@ bool NiLookAtInterpolator::RegisterStreamables(NiStream &kStream) {
     }
     kStream.RegisterFixedString(m_kLookAtName);
     return true;
+}
+
+void NiLookAtInterpolator::SaveBinary(NiStream &kStream) {
+    NiInterpolator::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_uFlags);
+    kStream.SaveLinkID(m_pkLookAt);
+    kStream.SaveFixedString(m_kLookAtName);
+    m_kTransformValue.SaveBinary(kStream);
+    for (unsigned int i = 0; i < 3; ++i)
+        kStream.SaveLinkID(m_aspInterpolators[i]);
 }

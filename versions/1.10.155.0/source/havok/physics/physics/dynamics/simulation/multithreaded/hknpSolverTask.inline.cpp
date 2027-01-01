@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverTask.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpIdxRange;
 class __declspec(dllexport) hknpSolverStepInfo;
 class __declspec(dllexport) hknpSolverTask;
-struct __declspec(dllexport) hknpIdxRange;
 class __declspec(dllexport) hknpConstraintManager;
 struct __declspec(dllexport) hknpSpaceSplitterData;
 
@@ -37,6 +37,7 @@ struct __declspec(dllexport) hknpSpaceSplitterData;
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 
+template void hkArrayUtil::construct<hknpIdxRange>(hknpIdxRange *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpIdxRange>(hknpIdxRange *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpSolverSchedulerTask>(hknpSolverSchedulerTask *, int, hkTrait::TraitBool<0>);
 template unsigned int * hkAllocateChunk<unsigned int>(int, int);
@@ -51,6 +52,7 @@ template hkArrayBase<hknpIdxRange>::hkArrayBase();
 template hkArrayBase<hknpSolverSchedulerTask>::hkArrayBase();
 template hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::hkHandle();
 template hkLocalArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::hkLocalArray(int);
+template hknpGrid<hknpIdxRange>::hknpGrid();
 template hkArray<hknpIdxRange, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpIdxRange>::~hkArrayBase();
@@ -68,19 +70,22 @@ template void hkArrayBase<hknpSolverSchedulerTask>::_clearAndDeallocate(hkMemory
 template hkResult hkArrayBase<hknpIdxRange>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hknpSolverSchedulerTask>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_setSize(hkMemoryAllocator &, int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
+template void hkArrayBase<hknpIdxRange>::_setSize(hkMemoryAllocator &, int);
 template hknpIdxRange * hkArrayBase<hknpIdxRange>::begin();
 template hknpMotionId * hkArrayBase<hknpMotionId>::begin();
 template void hkArrayBase<hknpIdxRange>::clear();
 template void hkArrayBase<hknpSolverSchedulerTask>::clear();
 template void hkArray<hknpIdxRange, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hknpGrid<hknpIdxRange>::clearGrid();
 template int hkArrayBase<hknpIdxRange>::getCapacity() const;
 template int hkArrayBase<hknpSolverSchedulerTask>::getCapacity() const;
 template hkResult hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::setSize(int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
+template void hkArray<hknpIdxRange, hkContainerHeapAllocator>::setSize(int);
+template void hknpGrid<hknpIdxRange>::setSize(int);
 template hkBool hkLocalArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::hkArray();
@@ -92,4 +97,3 @@ template hkResult hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskI
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::clear();
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::getCapacity() const;
-#endif

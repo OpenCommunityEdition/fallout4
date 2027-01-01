@@ -19,6 +19,14 @@ BSSubIndexTriShape::BSSubIndexTriShape() {
     ucType = 8;
 }
 
+BSSubIndexTriShape::~BSSubIndexTriShape() {
+    if (pCustomIndexBuffer) {
+        BSGraphics::gRenderer.DecRef(pCustomIndexBuffer);
+        pCustomIndexBuffer = 0;
+        uiNumCustomIndices = 0;
+    }
+}
+
 void BSSubIndexTriShape::CreateCustomIndexBuffer(BSScrapArray<unsigned short> &arBuffer) {
     BSGraphics::IndexBuffer *pCustomIndexBuffer2 = pCustomIndexBuffer;
     if (pCustomIndexBuffer2) {

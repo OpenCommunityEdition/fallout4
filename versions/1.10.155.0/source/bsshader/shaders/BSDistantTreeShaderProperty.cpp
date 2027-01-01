@@ -5,6 +5,11 @@
 #include "bsshader/shaders/bsdistanttreeshader.h"
 #include "bsshader/shaders/bsdistanttreeshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
+
+BSDistantTreeShaderProperty::~BSDistantTreeShaderProperty() {
+    spTexture[0] = 0;
+}
 
 int BSDistantTreeShaderProperty::QShader() const {
     return 2;

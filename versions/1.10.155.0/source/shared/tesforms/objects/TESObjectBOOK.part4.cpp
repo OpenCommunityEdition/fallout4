@@ -666,18 +666,6 @@ void TESObjectBOOK::TESObjectBOOK_InitializeData()
 }
 }   // namespace f4m_1403361e0
 
-// @f4 0x140336200
-// TESObjectBOOK::ClearData   tesobjectbook.cpp:130
-namespace f4m_140336210 {
-void TESForm_ClearData();
-
-void TESObjectBOOK_ClearData(void)
-{
-    TESForm_ClearData();
-    return;
-}
-}   // namespace f4m_140336210
-
 // @f4 0x140336210
 // TESObjectBOOK::Load   tesobjectbook.cpp:196
 namespace f4m_140336220 {
@@ -1474,60 +1462,6 @@ bool TESObjectBOOK::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAc
   return true;
 }
 }   // namespace f4m_140336b00
-
-// @f4 0x140336df0
-// TESObjectBOOK::GetActivateText   tesobjectbook.cpp:419
-namespace f4m_140336e00 {
-// The object whose flags choose the log label.  src: reasoned name
-struct Object
-{
-    uint8_t pad000[0x170];
-    uint8_t field170;   // +0x170
-    uint8_t pad171[7];
-    void*   field178;   // +0x178
-};
-
-// The item being described.  src: reasoned name
-struct Item
-{
-    uint8_t pad000[8];
-};
-
-// The log destination.  src: reasoned name
-struct Log
-{
-    uint8_t pad000[8];
-};
-
-// The action labels.  src: strings in the executable
-extern "C" char* DAT_14372fc08;   // "Take"
-extern "C" char* DAT_14372f590;   // "Steal"
-extern "C" char* DAT_14372fbd8;   // "Read"
-
-// The line format.  src: string in the executable
-extern "C" char DAT_142c72c24[];  // "%s\n%s"
-
-extern "C" bool TESObjectREFR_IsCrimeToActivate(Item* item);
-extern "C" char* TESObjectREFR_GetDisplayFullName(Item* item);
-extern "C" void BSStringT_SPrintF(Log* log, const char* format, const char* name,
-                              const char* action);
-
-// Logs the action that applies to the item.  src: reasoned name
-bool TESObjectBOOK_GetActivateText(Object* self, Item* item, Log* log)
-{
-    if ((self->field170 & 4) != 0 && self->field178 != NULL)
-    {
-        const char* action = TESObjectREFR_IsCrimeToActivate(item) ? DAT_14372f590 : DAT_14372fc08;
-        const char* name = TESObjectREFR_GetDisplayFullName(item);
-        BSStringT_SPrintF(log, DAT_142c72c24, name, action);
-        return true;
-    }
-
-    const char* name = TESObjectREFR_GetDisplayFullName(item);
-    BSStringT_SPrintF(log, DAT_142c72c24, name, DAT_14372fbd8);
-    return true;
-}
-}   // namespace f4m_140336e00
 
 // @f4 0x140337130
 // TESObjectBOOK::SaveGame   tesobjectbook.cpp:530

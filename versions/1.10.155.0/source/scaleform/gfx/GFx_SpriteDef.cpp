@@ -1,9 +1,16 @@
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_charposinfo.h"
 #include "scaleform/gfx/gfx_moviedef.h"
+#include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/gfx/gfx_spritedef.h"
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_hash.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_stringhash.h"
 
 namespace Scaleform { namespace GFx {
+
+SpriteDef::SpriteDef(MovieDataDef *apMovieDataDef) : pMovieDef(apMovieDataDef), FrameCount(0), LoadingFrame(0), pScale9Grid(0), Flags(0) {}
 
 bool SpriteDef::DefPointTestLocal(const Render::Point<float> &arPoint, bool abValue, const DisplayObjectBase *apDisplayObjectBase) const {
     return false;

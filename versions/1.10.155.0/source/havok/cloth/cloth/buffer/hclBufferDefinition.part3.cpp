@@ -152,25 +152,3 @@ unsigned char buffersOverlap(Object* apThis, Arg1* apArg1)
 	return apArg1->u0 < ((unsigned __int64)apThis->uc + apThis->u0);
 }
 }   // namespace f4m_141f80740
-
-// @f4 0x141f80760
-// hkMath::max2<unsigned int,unsigned int>   hkssemathfuncs.inl:823
-namespace f4m_141f80770 {
-// Returns the larger of two unsigned values.
-unsigned int hkMath_max2(unsigned int a, unsigned int b)
-{
-    if (a > b) {
-        b = a;
-    }
-    return b;
-}
-}   // namespace f4m_141f80770
-
-// @f4 0x141f80770
-// hkEnum<enum hclBufferLayout::TriangleFormat,unsigned char>::operator enum hclBufferLayout::TriangleFormat   hkbasetypes.h:759
-namespace f4m_141f80780 {
-unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned char* value)
-{
-    return *value;
-}
-}   // namespace f4m_141f80780

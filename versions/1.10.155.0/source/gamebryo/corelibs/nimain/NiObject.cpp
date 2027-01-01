@@ -2,10 +2,13 @@
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobject.local.h"
 #include "gamebryo/corelibs/nimain/niobjectgroup.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitlargearray.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiObject::NiObject() {
 }
@@ -34,6 +37,22 @@ NiObject *NiObject::Clone(NiCloningProcess &kCloning) {
 NiObject *NiObject::CreateClone(NiCloningProcess &) {
     return this;
 }
+
+namespace {
+
+void DeepCopyStream::SaveHeader() {
+    unsigned int uiSize = m_kObjects.GetSize();
+    NiStreamSaveBinary(*this, uiSize);
+}
+
+bool DeepCopyStream::LoadHeader() {
+    int iValue;
+    NiStreamLoadBinary(*this, iValue);
+    m_kObjects.SetSize(iValue);
+    return true;
+}
+
+}  // namespace
 
 void NiObject::LoadBinary(NiStream &) {
 }

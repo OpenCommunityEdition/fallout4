@@ -6,6 +6,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkconvert.h"
@@ -30,4 +31,5 @@ template BSTArray<BSPathManager::PathBuiltDebugStruct, BSScrapArrayAllocator>::B
 template BSPathManager::PathBuiltDebugStruct & BSTArray<BSPathManager::PathBuiltDebugStruct, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSPathManager::PathBuiltDebugStruct, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BSPathManager::PathBuiltDebugStruct, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSPathManager::PathBuiltDebugStruct, 32>::Swap(BSPathManager::PathBuiltDebugStruct *, BSPathManager::PathBuiltDebugStruct *);
 #endif

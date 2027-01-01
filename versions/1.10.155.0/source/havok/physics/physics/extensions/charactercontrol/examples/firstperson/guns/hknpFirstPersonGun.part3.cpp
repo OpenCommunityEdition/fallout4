@@ -219,31 +219,6 @@ void hknpFirstPersonGun_dtor(hknpFirstPersonGun* gun)
 }
 }   // namespace f4m_141f8bb10
 
-// @f4 0x141f8bbf0
-// hknpFirstPersonGun::quitGun   hknpfirstpersongun.cpp:47
-namespace f4m_141f8bc00 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-};
-
-
-void hknpFirstPersonGun_quitGun(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
-    return;
-}
-}   // namespace f4m_141f8bc00
-
 // @f4 0x141f8bc00
 // hknpFirstPersonGun::getName   hknpfirstpersongun.cpp:42
 namespace f4m_141f8bc10 {

@@ -1,12 +1,6 @@
 {
-"2": {
-"??0hkStringPtr@f4m_141a97eb0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkxMaterial@f4m_141a97eb0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkxMaterial@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkxMaterial@f4m_141a97eb0@@6B@": "??_7hkxMaterial@@6B@"
-},
 "3": {
 "??1hkRefPtr_141a97bf0@f4m_141a97bf0@@QEAA@XZ": "cleanupLoadedObjecthkxMaterialTextureStage",
-"??1hkxMaterial@f4m_141a98340@@UEAA@XZ": "??1hkxMaterial@@UEAA@XZ",
 "?DAT_142de0460@f4m_142ae9e90@@3PADA": "??_C@_0M@KPMFHEI@hkxMaterial?$AA@",
 "?DAT_142e04888@f4m_141a97c80@@3PEAXEA": "??_7hkxMaterial@@6B@",
 "?DAT_142e04938@f4m_142ae9e90@@3PADA": "??_C@_0N@BALFEFNF@?$CBhkxMaterial?$AA@",
@@ -30,7 +24,6 @@
 "?hkClass_ctor@f4m_142ae9d40@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142ae9dc0@@YAXPEAXPEBDHI_JH2H1I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142ae9e20@@YAXPEAUhkClass@1@PEBDPEBU21@HPEAPEBU21@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBXPEBUhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a98340@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@f4m_141a97c80@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkxAttributeHolderClass@f4m_142ae9d40@@3PAEA": "?hkxAttributeHolderClass@@3VhkClass@@B",
 "?hkxMaterialClass_f@f4m_142ae9d40@@3PAEA": "?hkxMaterialClass@@3VhkClass@@B",
@@ -46,7 +39,6 @@
 "?hkxMaterial_Members@f4m_142ae9d40@@3PAEA": "?Members@hkxMaterial@@2QBUhkInternalClassMember@@B",
 "?hkxMaterial_PropertyClass_Members@f4m_142ae9dc0@@3QBDB": "hkxMaterial_PropertyClass_Members",
 "?hkxMaterial_TextureStageClass_Members_f@f4m_142ae9e20@@3UhkClassMember@1@A": "hkxMaterial_TextureStageClass_Members",
-"?hkxMaterial_scalar_deleting_destructor@hkxMaterial@f4m_141a98340@@QEAAPEAXI@Z": "??_EhkxMaterial@@UEAAPEAXI@Z",
 "?init_Members@f4m_142ae9d20@@YAXXZ": "`dynamic initializer for 'hkxMaterial::Members''",
 "?init_hkxMaterialClass@f4m_142ae9d40@@YAXXZ": "`dynamic initializer for 'hkxMaterialClass''",
 "?init_hkxMaterialPropertyClass@f4m_142ae9dc0@@YAXXZ": "`dynamic initializer for 'hkxMaterialPropertyClass''",

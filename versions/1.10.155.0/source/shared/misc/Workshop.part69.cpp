@@ -3,22 +3,6 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x1401f6530
-// Workshop::GetIsWireArt   workshop.cpp:14132
-namespace f4m_1401f6540 {
-extern void *DAT_1458df870;
-// src: reasoned — dispatches an optional object's embedded observer interface.
-bool DispatchOptionalObjectObserver(void *object) {
-  if (object) {
-    void *component = static_cast<uint8_t *>(object) + 0x70;
-    typedef bool (*Dispatch)(void *, void *, uint32_t);
-    Dispatch *methods = *static_cast<Dispatch **>(component);
-    return methods[1](component, DAT_1458df870, 0);
-  }
-  return false;
-}
-}   // namespace f4m_1401f6540
-
 // @f4 0x1401f6570
 // Workshop::InitWorkshopItem   workshop.cpp:15105
 namespace f4m_1401f6580 {
@@ -51,19 +35,6 @@ extern "C" void Workshop_InitWorkshopItem(Cls_1401f6580* self)
     AddUnique(&AllWorkshopsA, r);
 }
 }   // namespace f4m_1401f6580
-
-// @f4 0x1401f65d0
-// Workshop::QAllWorkshopsArray   workshop.cpp:15114
-namespace f4m_1401f65e0 {
-// src: reasoned name
-
-extern unsigned char AllWorkshopsA[];
-
-void* Workshop_QAllWorkshopsArray()
-{
-    return AllWorkshopsA;
-}
-}   // namespace f4m_1401f65e0
 
 // @f4 0x1401f6710
 // Workshop::AddStoredItem   workshop.cpp:9710

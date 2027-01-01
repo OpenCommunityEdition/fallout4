@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSLookIKNote::BSLookIKNote(float afTime, float afGain, BSLookIKNote::LOOKIK_STATE aeState) {
     fTime = afTime;
@@ -32,6 +33,12 @@ void BSLookIKNote::CopyMembers(BSLookIKNote *pDest, NiCloningProcess &arCloneDat
     pDest->eState = eState;
 }
 
+void BSLookIKNote::LoadBinary(NiStream &arStream) {
+    BSAnimNote::LoadBinary(arStream);
+    NiStreamLoadBinary(arStream, fGain);
+    NiStreamLoadBinary(arStream, eState);
+}
+
 void BSLookIKNote::LinkObject(NiStream &arStream) {
     BSAnimNote::LinkObject(arStream);
 }
@@ -39,6 +46,12 @@ void BSLookIKNote::LinkObject(NiStream &arStream) {
 bool BSLookIKNote::RegisterStreamables(NiStream &arStream) {
     bool bResult = BSAnimNote::RegisterStreamables(arStream);
     return bResult != false;
+}
+
+void BSLookIKNote::SaveBinary(NiStream &arStream) {
+    BSAnimNote::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, fGain);
+    NiStreamSaveBinary(arStream, eState);
 }
 
 bool BSLookIKNote::IsEqual(NiObject *apObject) {

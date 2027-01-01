@@ -3,5 +3,4 @@
 class __declspec(dllexport) hkcdPlanarGeometryPlanesCollection;
 
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
-#include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 

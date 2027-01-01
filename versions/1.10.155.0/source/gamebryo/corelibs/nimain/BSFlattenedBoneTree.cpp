@@ -1,4 +1,5 @@
 #include <intrin.h>
+#include "bscore/bsthashmap.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
@@ -34,6 +35,9 @@ bool IsCollapsibleNodeType(const NiAVObject *apObj) {
 }
 
 }  // namespace
+
+BSFlattenedBoneTree::BSFlattenedBoneTree(unsigned int auiNumChildren) : NiNode(auiNumChildren), iBoneCount(0), iExpandedBoneCount(0),
+                                         pBoneA(0) {}
 
 void BSFlattenedBoneTree::UpdateDownwardPass(NiUpdateData &arUpdateData, unsigned int auFlags) {
     AttachDeferredNodes();

@@ -236,24 +236,6 @@ void PipboyStatsData_DoClearSink(void* data)
 }
 }   // namespace f4m_140c40b40
 
-// @f4 0x140c40bf0
-// PipboyStatsData::ProcessEvent   pipboystatsdata.cpp:445
-namespace f4m_140c40c00 {
-void PipboyDataGroup_LockDataGroup(char*);
-void PipboyDataGroup_UnlockDataGroup(char*);
-void PipboyStatsData_UpdateEntry(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyStatsData_ProcessEvent(char* arg0, char* arg1)
-{
-    PipboyDataGroup_LockDataGroup((arg0 - 0x98));
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    PipboyStatsData_UpdateEntry((arg0 - 0x98), value2);
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0x98));
-    return 0;
-}
-}   // namespace f4m_140c40c00
-
 // @f4 0x140c40c40
 // PipboyStatsData::ProcessEvent   pipboystatsdata.cpp:456
 namespace f4m_140c40c50 {

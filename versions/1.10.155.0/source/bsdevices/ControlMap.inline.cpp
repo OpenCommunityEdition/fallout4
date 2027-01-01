@@ -6,6 +6,7 @@ class __declspec(dllexport) IDEvent;
 #include <xmemory0>
 #include <xstring>
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
@@ -80,6 +81,7 @@ template void BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::Rem
 template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>);
 template bool BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<ControlMap::UserEventMapping, 24>::Swap(ControlMap::UserEventMapping *, ControlMap::UserEventMapping *);
 template BSTArrayIterator<int> BSTArray<int, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<ControlMap::LinkedMapping> BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::begin();
 template void std::basic_string<char, std::char_traits<char>, std::allocator<char>>::clear();

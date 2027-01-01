@@ -64,6 +64,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int AddUnique<NiPointer<NiAVObject>, BSTArrayHeapAllocator>(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> &, NiPointer<NiAVObject> const &);
 template NiStringsExtraData * BSBetaDyncast<NiStringsExtraData *, NiExtraData *>(NiExtraData *);
 template unsigned int BSCRC32::CRC<NiPointer<NiAVObject>>(NiPointer<NiAVObject> const &, unsigned int);
@@ -133,7 +141,8 @@ template BSPSysArrayEmitter *const & BSTArray<BSPSysArrayEmitter *, BSTArrayHeap
 template NiAVObject const *& BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiTransform const *& BSTArray<NiTransform const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<NiAVObject> const & BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template NiPointer<NiPSysModifier>::operator NiPSysModifier *() const;
+template struct EmitConversion<NiPointer<NiPSysModifier>, NiPSysModifier *>;
+template struct EmitConversion<NiPointer<NiStringsExtraData>, NiStringsExtraData *>;
 template NiStringsExtraData * NiPointer<NiStringsExtraData>::operator->() const;
 template NiPointer<NiAVObject> & BSTArrayIterator<NiPointer<NiAVObject>>::operator*() const;
 template BSTArrayIterator<NiPointer<NiAVObject>> & BSTArrayIterator<NiPointer<NiAVObject>>::operator++();

@@ -526,48 +526,6 @@ bool BSScript::Internal::VirtualMachine::RegisterObjectType(unsigned int auiType
 }
 }   // namespace f4m_142732100
 
-// @f4 0x1427324c0
-// BSScript::Internal::VirtualMachine::GetScriptObjectType   bsscriptinternalvirtualmachine.cpp:1871
-namespace f4m_1427324d0 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct MemoryContextScope_1427324d0 {
-    explicit MemoryContextScope_1427324d0(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
-    ~MemoryContextScope_1427324d0() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-class BSFixedString;
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
-
-namespace BSScript {
-class ObjectTypeInfo;
-namespace Internal {
-class VirtualMachine {
-public:
-    virtual bool GetScriptObjectType(const BSFixedString& asName, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arObjType);
-
-private:
-    bool GetObjectTypeImpl(const BSFixedString& a_name, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& a_type);
-
-public:
-    uint8_t unk08[0xb8];
-    BSSpinLock typeInfoLock;   // +0xc0
-};
-}
-}
-
-// src: PC_PDB_2019 0x1427324d0
-// Looks the script type up under the type lock, with the memory context set to 0x12.
-bool BSScript::Internal::VirtualMachine::GetScriptObjectType(const BSFixedString& asName, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arObjType)
-{
-    MemoryContextScope_1427324d0 context(0x12);
-    BSAutoLock<BSSpinLock> guard(typeInfoLock);
-    return GetObjectTypeImpl(asName, arObjType);
-}
-}   // namespace f4m_1427324d0
-
 // @f4 0x142732570
 // BSScript::Internal::VirtualMachine::GetScriptObjectTypeNoLoad   bsscriptinternalvirtualmachine.cpp:1880
 namespace f4m_142732580 {

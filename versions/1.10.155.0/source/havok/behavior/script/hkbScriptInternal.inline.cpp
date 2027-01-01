@@ -31,15 +31,16 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) MemoryManage
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) ApiStack; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) Method; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StringTable; } }
+namespace hkbInternal { namespace hks { struct __declspec(dllexport) UserData; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) HashTable; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CodeGenerator; } }
-namespace hkbInternal { namespace hks { struct __declspec(dllexport) UserData; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CompilerLexer; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) LookaheadReader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkHeader; } }
-namespace hkbInternal { namespace hks { class __declspec(dllexport) GenericChunkHeader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StaticStringCache; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) GenericChunkHeader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) GarbageCollector; } }
+namespace hkbInternal { namespace hks { struct __declspec(dllexport) Metatable; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) Preprocessor; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport; } }
 
@@ -55,6 +56,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport
 #include "havok/script/vm/luaplus/luastate.h"
 #include "havok/script/vm/luaplus/luatableiterator.h"
 #include "havok/script/vm/platform/hksutil.h"
+#include "havok/script/vm/platform/timers/hkstimerswin.inl"
 #include "havok/script/vm/virtualmachine/compiler/bytecodereader.h"
 #include "havok/script/vm/virtualmachine/compiler/compilerlexer.h"
 #include "havok/script/vm/virtualmachine/compiler/compilerparseacceptor.h"
@@ -67,6 +69,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport
 #include "havok/script/vm/virtualmachine/kernel/callstack.h"
 #include "havok/script/vm/virtualmachine/kernel/closure.h"
 #include "havok/script/vm/virtualmachine/kernel/instruction.h"
+#include "havok/script/vm/virtualmachine/kernel/interpreter.h"
 #include "havok/script/vm/virtualmachine/kernel/method.h"
 #include "havok/script/vm/virtualmachine/kernel/upvalue.h"
 #include "havok/script/vm/virtualmachine/kstable/table.h"
@@ -75,6 +78,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport
 #include "havok/script/vm/virtualmachine/memory/memorychunk.h"
 #include "havok/script/vm/virtualmachine/memory/memorymanager.h"
 #include "havok/script/vm/virtualmachine/memoryutils.h"
+#include "havok/script/vm/virtualmachine/metamethod.h"
 #include "havok/script/vm/virtualmachine/serialization/serializer.h"
 #include "havok/script/vm/virtualmachine/state.h"
 #include "havok/script/vm/virtualmachine/string/internstring.h"
@@ -97,6 +101,8 @@ unsigned int (*phkbInternal_hks_GET_OPERAND_B)(unsigned int) = &hkbInternal::hks
 unsigned int (*phkbInternal_hks_GET_OPERAND_BK)(unsigned int) = &hkbInternal::hks::GET_OPERAND_BK;
 unsigned int (*phkbInternal_hks_GET_OPERAND_C)(unsigned int) = &hkbInternal::hks::GET_OPERAND_C;
 unsigned int (*phkbInternal_hks_GET_OPERAND_CK)(unsigned int) = &hkbInternal::hks::GET_OPERAND_CK;
+unsigned __int64 (*phkbInternal_hks_getPerfCounter)() = &hkbInternal::hks_getPerfCounter;
+double (*phkbInternal_hks_getPerfCounterFreq)() = &hkbInternal::hks_getPerfCounterFreq;
 void (*phkbInternal_hks_pushstrerror)(hkbInternal::lua_State *, const char *) = &hkbInternal::hks::pushstrerror;
 template void hkbInternal::LuaPlus::LuaFunction<void>::operator()<hkbInternal::LuaPlus::LuaObject>(hkbInternal::LuaPlus::LuaObject);
 template void hkbInternal::LuaPlus::LuaFunction<void>::operator()<hkbInternal::LuaPlus::LuaObject, int>(hkbInternal::LuaPlus::LuaObject, int);
@@ -466,6 +472,4 @@ template hkbInternal::hks::CodeGenerator::FunctionGenerationState & hkbInternal:
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::unsafeIndex(unsigned int) const;
 template hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry const & hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::unsafeIndex(unsigned int) const;
 
-#ifdef BETAVERSION
 template char * hkMemHeapBlockAlloc<char>(int);
-#endif

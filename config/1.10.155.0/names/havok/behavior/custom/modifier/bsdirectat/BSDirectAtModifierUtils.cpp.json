@@ -3,9 +3,7 @@
 "?GetClampedSourceWSCounterActAngle_f@f4m_1420078c0@@YAMMM@Z": "?GetClampedSourceWSCounterActAngle@?A0x7d225c61@@YAMMM@Z",
 "?HasHeadingLimits@f4m_142007e20@@YA?AVhkBool@@AEBVBSDirectAtModifier@1@@Z": "?HasHeadingLimits@?A0x7d225c61@@YA?AVhkBool@@AEBVBSDirectAtModifier@@@Z",
 "?Wrap@BSCustomUtils@f4m_142007e20@@YAXAEAMMM@Z": "?Wrap@BSCustomUtils@@YAXAEAMMM@Z",
-"?WrapForNoYawLimit@f4m_142007e20@@YA?AVhkBool@@AEAVBSDirectAtModifier@1@AEAM@Z": "?WrapForNoYawLimit@?A0x7d225c61@@YA?AVhkBool@@AEAVBSDirectAtModifier@@AEAM@Z",
-"?hkMath_clamp@f4m_1420078f0@@YAMMHM@Z": "hkMath::clamp<float,int,float>",
-"?hkMath_clamp_2@f4m_142007910@@YAMMMH@Z": "hkMath::clamp<float,float,int>"
+"?WrapForNoYawLimit@f4m_142007e20@@YA?AVhkBool@@AEAVBSDirectAtModifier@1@AEAM@Z": "?WrapForNoYawLimit@?A0x7d225c61@@YA?AVhkBool@@AEAVBSDirectAtModifier@@AEAM@Z"
 },
 "3": {
 "?CalcTimeDeltaAdjustedGain@BSCustomUtils@f4m_142007960@@YAMMM@Z": "?CalcTimeDeltaAdjustedGain@BSCustomUtils@@YAMMM@Z",

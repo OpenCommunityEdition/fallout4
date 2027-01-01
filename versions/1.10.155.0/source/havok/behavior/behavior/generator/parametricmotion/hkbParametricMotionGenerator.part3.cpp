@@ -608,28 +608,6 @@ bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStri
 }
 }   // namespace f4m_1419b13c0
 
-// @f4 0x1419b1840
-// hkbParametricMotionGenerator::cloneNode   hkbparametricmotiongenerator.cpp:94
-namespace f4m_1419b1850 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbParametricMotionGenerator_ctor(uint64_t, uint64_t);
-
-void hkbParametricMotionGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xf0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbParametricMotionGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_1419b1850
-
 // @f4 0x1419b1c50
 // hkbParametricMotionGenerator::computeBlendWeights   hkbparametricmotiongenerator.cpp:334
 #pragma push_macro("g_vectorfConstants")

@@ -467,33 +467,6 @@ void FUN_140598ae0_Object::BGSSceneActionDialogue_OnDelete()
 }
 }   // namespace f4m_140598ae0
 
-// @f4 0x14059a1a0
-// BGSSceneActionDialogue::LoadGame   bgssceneactiondialogue.cpp:740
-namespace f4m_14059a1b0 {
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BGSSceneAction_LoadGame(uint64_t, uint64_t, uint64_t);
-uint64_t BSInputEnableManager_GetLayerFromIDAlways(uint64_t, uint32_t, uint64_t);
-
-extern uint64_t DAT_1458d0780;
-
-uint64_t BGSSceneActionDialogue_LoadGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    uint32_t outputValue1;
-    BGSLoadGameBuffer_LoadDataEndian(arg3, arg1 + 0x48, 4, 4);
-    outputValue1 = 0xffffffffu;
-    BGSLoadGameBuffer_LoadDataEndian(arg3, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
-    const uint32_t value4 = outputValue1;
-    if (value4 == 0xffffffffu) {
-        const uint64_t callResult3 = BGSSceneAction_LoadGame(arg1, arg2, arg3);
-        return callResult3;
-    }
-    const uint64_t value5 = DAT_1458d0780;
-    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(value5, value4, arg1 + 0x68);
-    const uint64_t callResult4 = BGSSceneAction_LoadGame(arg1, arg2, arg3);
-    return callResult4;
-}
-}   // namespace f4m_14059a1b0
-
 // @f4 0x14059a230
 // BGSSceneActionDialogue::SaveGame   bgssceneactiondialogue.cpp:752
 namespace f4m_14059a240 {

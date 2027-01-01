@@ -11,42 +11,6 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 
-// @f4 0x140c57fd0
-// CommandEffect::CommandEffect   commandeffect.cpp:34
-namespace f4m_140c57fe0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x90];
-	volatile unsigned int uiValue;
-};
-extern void* DAT_142d2dd58[];
-void ActiveEffect_ctor(Object* apThis);
-
-Object* CommandEffect_ctor(Object* apThis)
-{
-	ActiveEffect_ctor(apThis);
-	apThis->pVtable = DAT_142d2dd58;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_140c57fe0
-
-// @f4 0x140c58010
-// CommandEffect::~CommandEffect   commandeffect.cpp:39
-namespace f4m_140c58020 {
-extern void* DAT_142d2dd58[];
-void ActiveEffect_ClearTarget(void* apThis);
-void ActiveEffect_dtor(void* apThis);
-
-void CommandEffect_dtor(void** apThis)
-{
-	*apThis = DAT_142d2dd58;
-	ActiveEffect_ClearTarget(apThis);
-	ActiveEffect_dtor(apThis);
-}
-}   // namespace f4m_140c58020
-
 // @f4 0x140c58130
 // CommandEffect::OnAdd   commandeffect.cpp:66
 namespace f4m_140c58140 {
@@ -227,20 +191,6 @@ void CommandEffect_SaveGame(CommandEffectSaveView* effect, CommandSaveBuffer* bu
 }
 }   // namespace f4m_140c58310
 
-// @f4 0x140c58390
-// CommandEffect::LoadGame   commandeffect.cpp:151
-namespace f4m_140c583a0 {
-void BGSLoadGameBuffer_LoadFormID(void*, char*);
-void ActiveEffect_LoadGame(char*, void*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CommandEffect_LoadGame(char* arg0, void* arg1)
-{
-    BGSLoadGameBuffer_LoadFormID(arg1, (arg0 + 0x98));
-    ActiveEffect_LoadGame(arg0, arg1);
-}
-}   // namespace f4m_140c583a0
-
 // @f4 0x140c583d0
 // CommandEffect::FinishLoadGame   commandeffect.cpp:159
 namespace f4m_140c583e0 {
@@ -335,33 +285,3 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, void* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_140c583e0
-
-// @f4 0x140c58880
-// CommandEffect::`scalar deleting destructor'
-namespace f4m_140c58890 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	void** pVtable;
-};
-extern void* DAT_142d2dd58[];
-void ActiveEffect_ClearTarget(Object* apThis);
-void ActiveEffect_dtor(Object* apThis);
-
-Object* CommandEffect_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142d2dd58;
-	ActiveEffect_ClearTarget(apThis);
-	ActiveEffect_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140c58890

@@ -262,28 +262,6 @@ void Node_141f54a10::getChildren(int flags, ChildrenInfo_141f54a10& childrenInfo
 }
 }   // namespace f4m_141f54a10
 
-// @f4 0x141f54ae0
-// hkbStateDependentModifier::cloneNode   hkbstatedependentmodifier.cpp:102
-namespace f4m_141f54af0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbStateDependentModifier_ctor(uint64_t, uint64_t);
-
-void hkbStateDependentModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x88));
-  if (value1 == 0) {
-    return;
-  }
-  hkbStateDependentModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141f54af0
-
 // @f4 0x141f54b90
 // hkbStateDependentModifier::setModifier   hkbstatedependentmodifier.cpp:46
 namespace f4m_141f54ba0 {

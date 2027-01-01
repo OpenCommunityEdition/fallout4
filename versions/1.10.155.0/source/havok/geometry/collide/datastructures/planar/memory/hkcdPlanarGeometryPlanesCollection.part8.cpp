@@ -290,175 +290,6 @@ int hkIntVector::horizontalMinS32<3>() const {
 }
 }   // namespace f4m_141f280e0
 
-// @f4 0x141f28200
-// hkIntVector::setPermutation<17>   hksseintvector.inl:976
-namespace f4m_141f28210 {
-class hkIntVector
-{
-public:
-	template <int P> void setPermutation(const hkIntVector& v);
-	__m128i m_quad;
-};
-
-// src: PC_PDB_2019 0x141f28210
-template <>
-void hkIntVector::setPermutation<17>(const hkIntVector& v)
-{
-	m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(1, 1, 0, 0));
-}
-}   // namespace f4m_141f28210
-
-// @f4 0x141f28210
-// hkIntVector::setPermutation<8755>   hksseintvector.inl:976
-namespace f4m_141f28220 {
-class hkIntVector
-{
-public:
-	template <int P> void setPermutation(const hkIntVector& v);
-	__m128i m_quad;
-};
-
-// src: PC_PDB_2019 0x141f28220
-template <>
-void hkIntVector::setPermutation<8755>(const hkIntVector& v)
-{
-	m_quad = _mm_shuffle_epi32(v.m_quad, _MM_SHUFFLE(3, 3, 2, 2));
-}
-}   // namespace f4m_141f28220
-
-// @f4 0x141f28220
-// hkInt64Vector4::setPermutation<13107>   hksseint64vector4.inl:539
-namespace f4m_141f28230 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkQuadUlong
-{
-    __m128i lower;
-    __m128i upper;
-};
-
-class hkInt64Vector4
-{
-public:
-    hkQuadUlong m_quad;
-
-    void hkInt64Vector4_setPermutation(const hkInt64Vector4& v);
-};
-
-void hkInt64Vector4::hkInt64Vector4_setPermutation(const hkInt64Vector4& v)
-{
-    __m128d upper = _mm_load_pd((const double*)&v.m_quad.upper);
-    __m128d swapped = _mm_shuffle_pd(upper, upper, 3);
-    __m128i value = _mm_castpd_si128(swapped);
-    _mm_store_si128(&m_quad.upper, value);
-    _mm_store_si128(&m_quad.lower, value);
-}
-}   // namespace f4m_141f28230
-
-// @f4 0x141f28240
-// hkInt64Vector4::setShiftLeft<4>   hksseint64vector4.inl:225
-namespace f4m_141f28250 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkQuadUlong
-{
-    __m128i unknown000;
-    __m128i unknown010;
-};
-
-struct hkInt64Vector4
-{
-    hkQuadUlong m_quad;
-
-    void hkInt64Vector4_setShiftLeft(const hkInt64Vector4& v);
-};
-
-void hkInt64Vector4::hkInt64Vector4_setShiftLeft(const hkInt64Vector4& v)
-{
-    m_quad.unknown000 = _mm_slli_epi64(v.m_quad.unknown000, 4);
-    m_quad.unknown010 = _mm_slli_epi64(v.m_quad.unknown010, 4);
-}
-}   // namespace f4m_141f28250
-
-// @f4 0x141f28260
-// hkInt64Vector4::setShiftRight<1>   hksseint64vector4.inl:285
-namespace f4m_141f28270 {
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
-
-class hkInt64Vector4
-{
-public:
-    template <int Component>
-    void setComponent(__int64 value);
-
-    template <int Mode>
-    void setShiftRight(const hkInt64Vector4& v, int shift);
-
-private:
-    hkQuadUlong m_quad;
-};
-
-// src: PC_PDB_2019 0x141f28270
-template <>
-void hkInt64Vector4::setShiftRight<1>(const hkInt64Vector4& v, int shift)
-{
-    m_quad.xy = _mm_srli_epi64(v.m_quad.xy, shift);
-    m_quad.zw = _mm_srli_epi64(v.m_quad.zw, shift);
-}
-}   // namespace f4m_141f28270
-
-// @f4 0x141f28290
-// hkInt64Vector4::setShiftRight<0>   hksseint64vector4.inl:279
-namespace f4m_141f282a0 {
-class hkInt64Vector4
-{
-public:
-    __m128i m_quad[2];  // 0x00, 0x10
-
-    template <int SHIFT>
-    void setShiftRight(const hkInt64Vector4& v)
-    {
-        m_quad[0] = _mm_srli_epi64(v.m_quad[0], SHIFT);
-        m_quad[1] = _mm_srli_epi64(v.m_quad[1], SHIFT);
-    }
-};
-
-void hkInt64Vector4_setShiftRight(hkInt64Vector4* pThis, const hkInt64Vector4* pValue)
-{
-    pThis->setShiftRight<0>(*pValue);
-}
-}   // namespace f4m_141f282a0
-
-// @f4 0x141f282b0
-// hkSimdInt<128>::setShiftRight<25,1>   hkssesimdint128.inl:305
-namespace f4m_141f282c0 {
-void hkSimdInt_setShiftRight(__m128i* result, const __m128i* source)
-{
-    __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
-    __m128i high = _mm_slli_epi64(shifted, 0x3f);
-    __m128i low = _mm_srli_epi64(shifted, 1);
-    high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
-    _mm_store_si128(result, _mm_or_si128(high, low));
-}
-}   // namespace f4m_141f282c0
-
-// @f4 0x141f282e0
-// hkSimdInt<128>::setShiftRight<25>   hkssesimdint128.inl:311
-namespace f4m_141f282f0 {
-void hkSimdInt_setShiftRight_2(__m128i* result, const __m128i* source)
-{
-    __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
-    __m128i high = _mm_slli_epi64(shifted, 0x3f);
-    __m128i low = _mm_srli_epi64(shifted, 1);
-    high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
-    _mm_store_si128(result, _mm_or_si128(high, low));
-}
-}   // namespace f4m_141f282f0
-
 // @f4 0x141f28370
 // hkcdPlanarGeometryPredicates::OrientationCacheBase<12>::~OrientationCacheBase<12>
 namespace f4m_141f28380 {
@@ -546,42 +377,6 @@ hkArr* target_141f284f0(hkArr* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141f284f0
-
-// @f4 0x141f28560
-// hkcdPlanarGeometryPlanesCollection::`scalar deleting destructor'
-namespace f4m_141f28570 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdPlanarGeometryPlanesCollection_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f28570(hkObj* self, uint32_t flags) {
-    hkcdPlanarGeometryPlanesCollection_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f28570
 
 // @f4 0x141f28780
 // hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_expandBy   hkarray.inl:351
@@ -760,13 +555,6 @@ namespace f4m_141f28a50 {
 void (hkcdPlanarGeometryPrimitives::Plane::*force_emit)() = &hkcdPlanarGeometryPrimitives::Plane::computeApproxEquation;
 }   // namespace f4m_141f28a50
 
-// @f4 0x141f28eb0
-// hkSimdInt<128>::countTrailingZeros   hkssesimdint128.inl:362
-namespace f4m_141f28ec0 {
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
-int (hkSimdInt<128>::*force_emit)() const = &hkSimdInt<128>::countTrailingZeros;
-}   // namespace f4m_141f28ec0
-
 // @f4 0x141f29110
 // hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator>::expandBy   hkarray.h:352
 namespace f4m_141f29120 {
@@ -833,34 +621,6 @@ GPlane* hkArray<GPlane, hkContainerHeapAllocator>::expandBy(int n) {
 }
 }   // namespace f4m_141f29120
 
-// @f4 0x141f29260
-// hkInt64Vector4::set   hksseint64vector4.inl:38
-namespace f4m_141f29270 {
-// addr: 0x141f29270
-// src: Fallout standard vector store implementation
-
-struct DataBlock_141f29270_141f29270 {
-    uint64_t v0;
-    uint64_t v1;
-    uint64_t v2;
-    uint64_t v3;
-};
-
-void hkInt64Vector4_set(DataBlock_141f29270_141f29270* dst, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack50)
-{
-    __m128i x0;
-    x0.m128i_u64[0] = rdx;
-    x0.m128i_u64[1] = r8;
-    
-    __m128i x1;
-    x1.m128i_u64[0] = r9;
-    x1.m128i_u64[1] = stack50;
-
-    _mm_store_si128((__m128i*)&dst->v0, x0);
-    _mm_store_si128((__m128i*)&dst->v2, x1);
-}
-}   // namespace f4m_141f29270
-
 // @f4 0x141f292c0
 // hkcdPlanarGeometryPrimitives::Plane::setExactEquation   hkcdplanargeometryprimitives.inl:53
 namespace f4m_141f292d0 {
@@ -925,38 +685,6 @@ namespace f4m_141f29ed0 {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
 void (hkSimdInt<128>::*force_emit)(const hkSimdInt<128>&, const hkSimdInt<128>&) = &hkSimdInt<128>::setUnsignedDiv;
 }   // namespace f4m_141f29ed0
-
-// @f4 0x141f2a290
-// hkInt64Vector4::setUnsignedDiv   hksseint64vector4.inl:758
-namespace f4m_141f2a2a0 {
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
-
-class hkInt64Vector4
-{
-public:
-    void setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector4& b);
-
-private:
-    hkQuadUlong m_quad;
-};
-
-// src: PC_PDB_2019 0x141f2a2a0
-void hkInt64Vector4::setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector4& b)
-{
-    __declspec(align(16)) const unsigned __int64 quotients[4] = {
-        a.m_quad.xy.m128i_u64[0] / b.m_quad.xy.m128i_u64[0],
-        a.m_quad.xy.m128i_u64[1] / b.m_quad.xy.m128i_u64[1],
-        a.m_quad.zw.m128i_u64[0] / b.m_quad.zw.m128i_u64[0],
-        a.m_quad.zw.m128i_u64[1] / b.m_quad.zw.m128i_u64[1]
-    };
-    m_quad.xy = _mm_load_si128(reinterpret_cast<const __m128i*>(quotients));
-    m_quad.zw = _mm_load_si128(reinterpret_cast<const __m128i*>(quotients + 2));
-}
-}   // namespace f4m_141f2a2a0
 
 // @f4 0x141f2a370
 // hkcdPlanarGeometryPrimitives::Plane::simplify   hkcdplanargeometryprimitives.inl:186

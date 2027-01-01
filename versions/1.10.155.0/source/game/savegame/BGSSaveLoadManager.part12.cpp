@@ -4791,23 +4791,6 @@ int SavefileMetadata_GetSaveNumber(SaveNameInfo_140cfa650* info)
 }
 }   // namespace f4m_140cfa650
 
-// @f4 0x140cfb2e0
-// `anonymous namespace'::PlayerIDUpdater::ProcessEvent   bgssaveloadmanager.cpp:317
-namespace f4m_140cfb2f0 {
-extern unsigned char MainMenu_bLoadFromMainMenu;
-extern void* pSaveLoadManager;
-void BGSSaveLoadManager_UpdateCurrentPlayerID(void*, unsigned char);
-
-int PlayerIDUpdater_ProcessEvent()
-{
-    if (MainMenu_bLoadFromMainMenu == 0)
-    {
-        BGSSaveLoadManager_UpdateCurrentPlayerID(pSaveLoadManager, 1);
-    }
-    return 0;
-}
-}   // namespace f4m_140cfb2f0
-
 // @f4 0x142a9ce90
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a9cea0 {

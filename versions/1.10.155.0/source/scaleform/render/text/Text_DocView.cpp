@@ -1,8 +1,13 @@
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/render/render_font.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_docview.h"
 #include "scaleform/render/text/text_docview.local.h"
+#include "scaleform/render/text/text_fontmanager.h"
 #include "scaleform/render/text/text_linebuffer.h"
 #include "scaleform/render/text/text_styledtext.h"
+
+namespace Scaleform { unsigned __int64 SFwcslen(const wchar_t *); }
 
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -16,6 +21,12 @@ void DocView::SetText(const char *apString, unsigned __int64 aiValue) {
 void DocView::SetText(const wchar_t *apValue, unsigned __int64 aiValue) {
     pDocument->SetText(apValue, aiValue);
     OnDocumentChanged(262);
+}
+
+void DocView::SetTextFormat(const TextFormat &arTextFormat, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
+    RTFlags &= ~0x10;
+    pDocument->SetTextFormat(arTextFormat, aiValue, aiValue2);
+    OnDocumentChanged(1);
 }
 
 void DocView::SetParagraphFormat(const ParagraphFormat &arParagraphFormat, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
@@ -59,6 +70,13 @@ StringBuffer &DocView::GetHtml(StringBuffer *apStringBuffer) const {
     return pDocument->GetHtml(apStringBuffer);
 }
 
+void DocView::AppendHtml(const wchar_t *apValue, unsigned __int64 aiValue, bool abValue,
+                         ArrayDH<StyledText::HTMLImageTagInfo, 2, ArrayDefaultPolicy> *apArrayDH) {
+    pDocument->ParseHtml(apValue, aiValue == 0xFFFFFFFFFFFFFFFF ? SFwcslen(apValue) : aiValue, apArrayDH,
+        (Flags & ViewNotify_ScrollingParamsChange) ? true : false, abValue, 0, 0, 0);
+    OnDocumentChanged(6);
+}
+
 unsigned __int64 DocView::InsertText(const wchar_t *apValue, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
     return pDocument->InsertString(apValue, aiValue, aiValue2, StyledText::NLP_ReplaceCRLF);
 }
@@ -67,6 +85,13 @@ unsigned __int64 DocView::ReplaceTextA(const wchar_t *apValue, unsigned __int64 
                                        unsigned __int64 aiValue3) {
     pDocument->Remove(aiValue, aiValue2 >= aiValue ? aiValue2 - aiValue : 0);
     return pDocument->InsertString(apValue, aiValue, aiValue3, StyledText::NLP_ReplaceCRLF);
+}
+
+void DocView::OnDocumentChanged(unsigned int auiValue) {
+    if ((auiValue & 0x100) != 0)
+        RTFlags |= ViewNotify_TextChange;
+    else
+        RTFlags |= ViewNotify_FormatChange;
 }
 
 RightToLeftIterator::RightToLeftIterator() : pParagraph(0), ParaText(0), IndexMap(0), MirroredBits(0), ParaLen(0), Index(-1), VIndex(0) {
@@ -90,8 +115,16 @@ const wchar_t *RightToLeftIterator::GetRemainingTextPtr(unsigned __int64 *apValu
     return 0;
 }
 
+GFxLineCursor::~GFxLineCursor() {}
+
 bool GFxLineCursor::IsRightToLeft() const {
     return RightToLeft;
+}
+
+float GFxLineCursor::GetPrevGlyphAdvanceAdj(wchar_t aiValue) const {
+    if (pPrevGrec)
+        return pLastFont->GetFont()->GetKerningAdjustment(LastCharCode, aiValue);
+    return 0.0f;
 }
 
 void GFxLineCursor::Reset() {
@@ -118,6 +151,22 @@ const wchar_t *GFxLineCursor::GetRemainingTextPtr(unsigned __int64 *apValue) con
     return CharIter.GetRemainingTextPtr(apValue);
 }
 
+bool DocView::SetHScrollOffset(unsigned int auiValue) {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    unsigned int uiMaxHScrollValue = GetMaxHScrollValue();
+    unsigned int uiValue = auiValue > uiMaxHScrollValue ? uiMaxHScrollValue : auiValue;
+    if (mLineBuffer.Geom.HScrollOffset != uiValue) {
+        mLineBuffer.SetHScrollOffset(uiValue);
+        if (pDocumentListener)
+            pDocumentListener->View_OnHScroll(*this, uiValue);
+        return true;
+    }
+    return false;
+}
+
 bool DocView::SetVScrollOffset(unsigned int auiValue) {
     unsigned int uiMaxVScroll = GetMaxVScroll();
     unsigned int uiValue = auiValue > uiMaxVScroll ? uiMaxVScroll : auiValue;
@@ -130,10 +179,115 @@ bool DocView::SetVScrollOffset(unsigned int auiValue) {
     return false;
 }
 
+unsigned int DocView::GetHScrollOffset() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return mLineBuffer.Geom.HScrollOffset;
+}
+
+unsigned int DocView::GetVScrollOffset() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return mLineBuffer.Geom.FirstVisibleLinePos;
+}
+
+float DocView::GetTextWidth() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    if (TextWidth != 0)
+        return static_cast<float>(TextWidth);
+    return 0.0f;
+}
+
+float DocView::GetTextHeight() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    if (TextHeight != 0)
+        return static_cast<float>(TextHeight);
+    return 0.0f;
+}
+
+unsigned int DocView::GetLinesCount() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return mLineBuffer.GetSize();
+}
+
+unsigned int DocView::GetMaxVScrollValue() const {
+    return MaxVScroll.Value;
+}
+
+unsigned int DocView::GetMaxHScroll() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return GetMaxHScrollValue();
+}
+
+bool DocView::IsReadOnly() const {
+    return !pEditorKit || pEditorKit->IsReadOnly();
+}
+
+bool DocView::ForceReformat() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+        return true;
+    }
+    return false;
+}
+
+const Rect<float> &DocView::GetViewRect() {
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return ViewRect;
+}
+
+unsigned __int64 DocView::GetCursorPosInLine(unsigned int auiValue, float afValue) {
+    if (auiValue >= mLineBuffer.GetSize())
+        return 0xFFFFFFFFFFFFFFFF;
+    if ((RTFlags & 3) != 0) {
+        Format();
+        RTFlags &= ~0x3;
+    }
+    return GetCursorPosInLineByOffset(auiValue, afValue);
+}
+
 bool DocView::RemoveHighlight(int aiValue) {
     if (pHighlight)
         return pHighlight->HighlightManager.FreeHighlighter(aiValue);
     return false;
+}
+
+unsigned __int64 DocView::TextPos2GlyphOffset(unsigned __int64 aiValue) {
+    if (pEditorKit)
+        return pEditorKit->TextPos2GlyphOffset(aiValue);
+    return aiValue;
+}
+
+unsigned __int64 DocView::TextPos2GlyphPos(unsigned __int64 aiValue) {
+    if (pEditorKit)
+        return pEditorKit->TextPos2GlyphPos(aiValue);
+    return aiValue;
+}
+
+unsigned __int64 DocView::GlyphPos2TextPos(unsigned __int64 aiValue) {
+    if (pEditorKit)
+        return pEditorKit->GlyphPos2TextPos(aiValue);
+    return aiValue;
 }
 
 }}}  // namespace Scaleform::Render::Text

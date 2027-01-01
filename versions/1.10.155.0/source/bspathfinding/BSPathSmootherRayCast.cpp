@@ -4,6 +4,7 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathsmootherraycast.h"
 #include "bspathfinding/bspathsmootherraycast.local.h"
 #include "bspathfinding/ipathsmootherraycast.h"
@@ -28,6 +29,10 @@ PathTriangleArePreferredFunctor::PathTriangleArePreferredFunctor(const BSTHashMa
 
 PathSmootherActorWidthCast::ArcCastFunctor::ArcCastFunctor(const PathSmootherActorWidthCast &arActorWidthCast) :
                                                            rActorWidthCast(arActorWidthCast) {}
+
+PathSmootherRayCastUsePreferredTris::~PathSmootherRayCastUsePreferredTris() {}
+
+PathSmootherRayCastUseTrianglePath::~PathSmootherRayCastUseTrianglePath() {}
 
 bool PathSmootherActorWidthCast::CheckSegmentAgainstNavMeshAndComputeCost(const BSFastNavmeshEdgeLocation &arStartLocation,
                                                                           const NiPoint3 &arEndLocation,

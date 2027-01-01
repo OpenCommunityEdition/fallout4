@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_GlyphCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphRaster; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphShape; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokeScaler; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureUpdatePacker; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) VectorGlyphKey; } }
@@ -13,7 +14,6 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphScanli
 namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphTextureMapper; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Rasterizer; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphShape; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphFitter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphCache; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
@@ -43,6 +43,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RQCacheInte
 #include "scaleform/render/render_pathdatapacker.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_rasterizer.h"
+#include "scaleform/render/render_shapedatadefs.h"
 #include "scaleform/render/render_shapedatapacked.h"
 #include "scaleform/render/render_stroker.h"
 #include "scaleform/render/render_textmeshprovider.h"
@@ -53,6 +54,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void Scaleform::HashSet<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::Add<Scaleform::Render::VectorGlyphShape *>(Scaleform::Render::VectorGlyphShape *const &);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::Add<Scaleform::Render::VectorGlyphShape *>(void *, Scaleform::Render::VectorGlyphShape *const &);
@@ -94,6 +103,8 @@ template Scaleform::RefCountBase<Scaleform::Render::FontCacheHandleManager, 75>:
 template Scaleform::RefCountBase<Scaleform::Render::GlyphCache, 2>::RefCountBase();
 template Scaleform::RefCountBaseNTS<Scaleform::Render::GlyphRaster, 75>::RefCountBaseNTS();
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 75>::RefCountBaseStatImpl();
+template Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ShapeDataPacked(Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> *, unsigned int, float);
+template Scaleform::Render::ShapeDataPackedDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ShapeDataPackedDecoder(Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> const *, float);
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 75>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<float, Scaleform::AllocatorLH_POD<float, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 75>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
@@ -143,10 +154,11 @@ template Scaleform::Render::GlyphFitter::VertexType const & Scaleform::Render::A
 template Scaleform::Render::GlyphCache::UpdateRect & Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::GlyphCache::UpdateRect, 2>>::operator[](unsigned __int64);
 template short & Scaleform::Render::ArrayUnsafe<short>::operator[](unsigned __int64);
 template Scaleform::Render::Texture::UpdateDesc & Scaleform::ArrayUnsafeBase<Scaleform::Render::Texture::UpdateDesc, Scaleform::AllocatorLH_POD<Scaleform::Render::Texture::UpdateDesc, 2>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>::operator Scaleform::Render::VectorGlyphShape *() const;
-template Scaleform::Ptr<Scaleform::Render::GlyphRaster>::operator Scaleform::Render::GlyphRaster *() const;
-template Scaleform::Ptr<Scaleform::Render::GlyphShape>::operator Scaleform::Render::GlyphShape *() const;
-template Scaleform::Ptr<Scaleform::Render::GlyphTextureImage>::operator Scaleform::Render::GlyphTextureImage *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::FontCacheHandleManager>, Scaleform::Render::FontCacheHandleManager *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::GlyphRaster>, Scaleform::Render::GlyphRaster *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::GlyphShape>, Scaleform::Render::GlyphShape *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::GlyphTextureImage>, Scaleform::Render::GlyphTextureImage *>;
 template Scaleform::Render::VectorGlyphShape * Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>::operator->() const;
 template Scaleform::Render::FontCacheHandleManager * Scaleform::Ptr<Scaleform::Render::FontCacheHandleManager>::operator->() const;
 template Scaleform::Render::GlyphRaster * Scaleform::Ptr<Scaleform::Render::GlyphRaster>::operator->() const;
@@ -184,6 +196,8 @@ template void Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::Ve
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::Render::GlyphParamHash, Scaleform::Render::GlyphNode *, Scaleform::Render::GlyphParamHash>, Scaleform::HashNode<Scaleform::Render::GlyphParamHash, Scaleform::Render::GlyphNode *, Scaleform::Render::GlyphParamHash>::NodeHashF>::Free();
 template unsigned __int64 Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>::GetCachedHash(unsigned __int64) const;
 template unsigned __int64 Scaleform::ArrayDataBase<float, Scaleform::AllocatorLH_POD<float, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template void Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const;
+template unsigned int Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetFillStyleCount() const;
 template Scaleform::Render::VectorGlyphShape * Scaleform::List<Scaleform::Render::VectorGlyphShape, Scaleform::Render::VectorGlyphShape>::GetFirst();
 template Scaleform::Render::TextMeshProvider * Scaleform::List<Scaleform::Render::TextMeshProvider, Scaleform::Render::TextMeshProvider>::GetFirst();
 template Scaleform::Render::GlyphTextureImage * Scaleform::Ptr<Scaleform::Render::GlyphTextureImage>::GetPtr() const;
@@ -192,8 +206,12 @@ template unsigned __int64 Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCach
 template unsigned __int64 Scaleform::Render::ArrayUnsafe<short>::GetSize() const;
 template unsigned __int64 Scaleform::Render::ArrayUnsafe<Scaleform::Render::Rasterizer::SortedY>::GetSize() const;
 template unsigned __int64 Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::GetSize() const;
+template unsigned int Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStartingPos() const;
+template void Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const;
+template unsigned int Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyleCount() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>::IsEmpty() const;
 template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::Render::GlyphParamHash, Scaleform::Render::GlyphNode *, Scaleform::Render::GlyphParamHash>, Scaleform::HashNode<Scaleform::Render::GlyphParamHash, Scaleform::Render::GlyphNode *, Scaleform::Render::GlyphParamHash>::NodeHashF>::IsEmpty() const;
+template bool Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::IsEmpty() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>::IsEndOfChain() const;
 template bool Scaleform::ConstructorPOD<float>::IsMovable();
 template bool Scaleform::List<Scaleform::Render::VectorGlyphShape, Scaleform::Render::VectorGlyphShape>::IsNull(Scaleform::Render::VectorGlyphShape const *) const;
@@ -202,6 +220,9 @@ template void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRec
 template void Scaleform::List<Scaleform::Render::VectorGlyphShape, Scaleform::Render::VectorGlyphShape>::PushBack(Scaleform::Render::VectorGlyphShape *);
 template void Scaleform::List<Scaleform::Render::TextMeshProvider, Scaleform::Render::TextMeshProvider>::PushBack(Scaleform::Render::TextMeshProvider *);
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadEdge(unsigned int, int *) const;
+template Scaleform::Render::PathEdgeType Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadEdge(Scaleform::Render::ShapePosInfo *, float *) const;
+template Scaleform::Render::ShapePathType Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const;
+template Scaleform::Render::ShapePathType Scaleform::Render::ShapeDataPackedDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const;
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadRawEdge(unsigned int, unsigned char *) const;
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadSInt30(unsigned int, int *) const;
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadUInt15(unsigned int, unsigned int *) const;

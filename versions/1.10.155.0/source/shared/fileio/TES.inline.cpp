@@ -233,6 +233,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSContainer::ForEachResult ForEachReferenceFunc<TES::FilterRefsByRadius<FilterReferencesForAllKeywordsOfSet<CollectReferences>>>::operator()<TESObjectCELL>(TESObjectCELL &) const;
 template BSContainer::ForEachResult ForEachReferenceFunc<TES::FilterRefsByRadius<FilterReferencesForAllKeywordsOfSet<CollectReferences>>>::operator()<TESObjectCELL>(TESObjectCELL *) const;
@@ -447,11 +455,16 @@ template BSTTuple<TESActorBase *, unsigned short> & BSTArray<BSTTuple<TESActorBa
 template NiPointer<BSMultiBoundRoom> const & BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<TESObjectREFR> & BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<TESObjectREFR> & BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<BSMultiBoundNode>::operator BSMultiBoundNode *() const;
-template NiPointer<BSMultiBoundShape>::operator BSMultiBoundShape *() const;
-template NiPointer<BSPortalSharedNode>::operator BSPortalSharedNode *() const;
-template NiPointer<NiTexture>::operator NiTexture *() const;
-template NiPointer<bhkWorldM>::operator bhkWorldM *() const;
+template struct EmitConversion<NiPointer<AddCellGrassTask>, AddCellGrassTask *>;
+template struct EmitConversion<NiPointer<BSDeferredDecal::BSDFDecal>, BSDeferredDecal::BSDFDecal *>;
+template struct EmitConversion<NiPointer<BSFadeNode>, BSFadeNode *>;
+template struct EmitConversion<NiPointer<BSMultiBoundNode>, BSMultiBoundNode *>;
+template struct EmitConversion<NiPointer<BSMultiBoundShape>, BSMultiBoundShape *>;
+template struct EmitConversion<NiPointer<BSPortalSharedNode>, BSPortalSharedNode *>;
+template struct EmitConversion<NiPointer<LoadedAreaBound>, LoadedAreaBound *>;
+template struct EmitConversion<NiPointer<NiDirectionalLight>, NiDirectionalLight *>;
+template struct EmitConversion<NiPointer<NiTexture>, NiTexture *>;
+template struct EmitConversion<NiPointer<bhkWorldM>, bhkWorldM *>;
 template BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::operator->();
 template TESModelDB::TESQueuedHandles * BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
 template BSFadeNode * NiPointer<BSFadeNode>::operator->() const;
@@ -716,6 +729,7 @@ template void BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleT
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetParent(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest::SetPriority(unsigned int);
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest::SetPriority(unsigned int);
+template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetRed(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, bool);
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetRightChild(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetRootPtr(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest **);
 template bool BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -791,8 +805,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigne
 template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template NiPointer<TESWaterObject> & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiPointer<BSTreeNode>::operator BSTreeNode *() const;
-template NiPointer<NiLight>::operator NiLight *() const;
+template struct EmitConversion<NiPointer<BSTreeNode>, BSTreeNode *>;
+template struct EmitConversion<NiPointer<NiLight>, NiLight *>;
 template TESWaterObject * NiPointer<TESWaterObject>::operator->() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSContainer::ForEachResult TES::FilterRefsByRadius<FilterReferencesOfBaseObject<FindClosestReference>>::operator()(TESObjectREFR *) const;

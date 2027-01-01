@@ -2,47 +2,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x14028f7c0
-// TESRegionDataSound::TESRegionDataSound   tesregiondatasound.cpp:49
-namespace f4m_14028f7d0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// What one kind of region data has in common.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class TESRegionData {
-public:
-    TESRegionData();
-    virtual ~TESRegionData();
-
-    uint64_t unknown08;
-};
-
-// The sounds of a region.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class TESRegionDataSound : public TESRegionData {
-public:
-    TESRegionDataSound();
-
-    ~TESRegionDataSound();
-    void* music;
-    BSTArray sounds;
-};
-
-// src: modding community (Buffout 4 PDB)
-TESRegionDataSound::TESRegionDataSound() : music(0)
-{
-}
-}   // namespace f4m_14028f7d0
-
 // @f4 0x14028f870
 // TESRegionDataSound::TESRegionDataSound   tesregiondatasound.cpp:59
 namespace f4m_14028f880 {

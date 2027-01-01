@@ -130,28 +130,6 @@ bool hkbDockingGenerator_isValid(GeneratorData_141ecfbc0* data, void* unused, vo
 }
 }   // namespace f4m_141ecfbc0
 
-// @f4 0x141ecfc60
-// hkbDockingGenerator::cloneNode   hkbdockinggenerator.cpp:141
-namespace f4m_141ecfc70 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbDockingGenerator_ctor(uint64_t, uint64_t);
-
-void hkbDockingGenerator_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xe0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbDockingGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ecfc70
-
 // @f4 0x141ed00a0
 // hkbDockingGenerator::updateSync   hkbdockinggenerator.cpp:146
 namespace f4m_141ed00b0 {

@@ -1033,30 +1033,6 @@ void UI::BeginMenuStateChange()
 }
 }   // namespace f4m_142043b70
 
-// @f4 0x142043cb0
-// UI::EndMenuStateChange   ui.cpp:703
-namespace f4m_142043cc0 {
-extern "C" volatile long DAT_1465774c4;
-extern "C" uint32_t DAT_1465774c0;
-
-// Releases one reference and clears the owner when it is the last one.
-extern "C" void UI_EndMenuStateChange()
-{
-    long count = DAT_1465774c4;
-    long next = count - 1;
-    if (next == 0)
-    {
-        DAT_1465774c0 = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange(&DAT_1465774c4, next, count);
-    }
-    else
-    {
-        _InterlockedDecrement(&DAT_1465774c4);
-    }
-}
-}   // namespace f4m_142043cc0
-
 // @f4 0x142043e10
 // UI::IsMenuRegistered   ui.cpp:1102
 namespace f4m_142043e20 {
@@ -3731,33 +3707,6 @@ void BSScrapArray_dtor(Object* object)
     BSTArrayBase_dtor(&object->count);
 }
 }   // namespace f4m_142047410
-
-// @f4 0x142047cb0
-// UIMenuEntry::operator=   ui.cpp:61
-namespace f4m_142047cc0 {
-extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
-extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
-
-struct Cls_142047cc0 {
-    void* ptr00;
-    void* ptr08;
-    void* ptr10;
-};
-
-extern "C" Cls_142047cc0* UIMenuEntry_op_assign(Cls_142047cc0* self, Cls_142047cc0* other)
-{
-    if (other->ptr00 != nullptr) {
-        Scaleform_RefCountImpl_AddRef(other->ptr00);
-    }
-    if (self->ptr00 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr00);
-    }
-    self->ptr00 = other->ptr00;
-    self->ptr08 = other->ptr08;
-    self->ptr10 = other->ptr10;
-    return self;
-}
-}   // namespace f4m_142047cc0
 
 // @f4 0x142047f70
 // `anonymous namespace'::CloseAllMenusFunctor::operator()   ui.cpp:1274

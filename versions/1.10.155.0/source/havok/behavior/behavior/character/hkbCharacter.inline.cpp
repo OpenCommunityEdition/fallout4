@@ -11,11 +11,10 @@ class __declspec(dllexport) hkbRagdollDriver;
 class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkVector4f;
 struct __declspec(dllexport) hkSimplePropertyValue;
-#ifdef BETAVERSION
+class __declspec(dllexport) hkStringPtr;
 class __declspec(dllexport) hkbWorld;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbPhysicsUtils;
-#endif
 
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/event/hkbeventqueue.h"
@@ -23,6 +22,7 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -47,14 +47,21 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
-#ifdef BETAVERSION
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/behavior/behavior/character/hkbmirroredskeletoninfo.h"
 #include "havok/source/behavior/behavior/driver/handik/hkbhandikdriverinfo.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsutils.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
@@ -110,8 +117,8 @@ template void hkRefPtr<hkbRagdollDriver>::operator=(hkbRagdollDriver *);
 template void hkRefPtr<hkbRagdollInterface>::operator=(hkbRagdollInterface *);
 template hkbCharacter *& hkArrayBase<hkbCharacter *>::operator[](int);
 template hkbWorldListener *const & hkArrayBase<hkbWorldListener *>::operator[](int) const;
-template hkRefPtr<hkbCharacterControllerDriver>::operator hkbCharacterControllerDriver *() const;
-template hkRefPtr<hkbDockingDriver>::operator hkbDockingDriver *() const;
+template struct EmitConversion<hkRefPtr<hkbCharacterControllerDriver>, hkbCharacterControllerDriver *>;
+template struct EmitConversion<hkRefPtr<hkbDockingDriver>, hkbDockingDriver *>;
 template hkbCharacterControllerDriver * hkRefPtr<hkbCharacterControllerDriver>::operator->() const;
 template hkbFootIkDriver * hkRefPtr<hkbFootIkDriver>::operator->() const;
 template hkbHandIkDriver * hkRefPtr<hkbHandIkDriver>::operator->() const;
@@ -141,14 +148,14 @@ template void hkRefPtr<hkbRagdollDriver>::setAndDontIncrementRefCount(hkbRagdoll
 template hkbCharacterControllerDriver * hkRefPtr<hkbCharacterControllerDriver>::val() const;
 template hkbDockingDriver * hkRefPtr<hkbDockingDriver>::val() const;
 
-#ifdef BETAVERSION
 template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkRefPtr<hkbBehaviorGraph> const &);
-template hkRefPtr<hkbHandIkDriver>::operator hkbHandIkDriver *() const;
-template hkRefPtr<hkbPhysicsInterface>::operator hkbPhysicsInterface *() const;
-template hkRefPtr<hkbRagdollDriver>::operator hkbRagdollDriver *() const;
+template struct EmitConversion<hkRefPtr<hkbHandIkDriver>, hkbHandIkDriver *>;
+template struct EmitConversion<hkRefPtr<hkbHandIkDriverInfo>, hkbHandIkDriverInfo *>;
+template struct EmitConversion<hkRefPtr<hkbMirroredSkeletonInfo>, hkbMirroredSkeletonInfo *>;
+template struct EmitConversion<hkRefPtr<hkbPhysicsInterface>, hkbPhysicsInterface *>;
+template struct EmitConversion<hkRefPtr<hkbRagdollDriver>, hkbRagdollDriver *>;
 template hkbHandIkDriver * hkRefPtr<hkbHandIkDriver>::val() const;
 template hkbHandIkDriverInfo * hkRefPtr<hkbHandIkDriverInfo>::val() const;
 template hkbMirroredSkeletonInfo * hkRefPtr<hkbMirroredSkeletonInfo>::val() const;
 template hkbPhysicsInterface * hkRefPtr<hkbPhysicsInterface>::val() const;
 template hkbRagdollDriver * hkRefPtr<hkbRagdollDriver>::val() const;
-#endif

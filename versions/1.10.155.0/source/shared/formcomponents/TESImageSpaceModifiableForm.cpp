@@ -10,7 +10,7 @@ void TESImageSpaceModifiableForm::InitializeDataComponent() {
 void TESImageSpaceModifiableForm::ClearDataComponent() {}
 
 void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent *apCopyFC) {
-    TESImageSpaceModifiableForm *pcopy = dynamic_cast<TESImageSpaceModifiableForm *>(apCopyFC);
-    if (pcopy)
-        SetFormImageSpaceModifying(pcopy->pFormImageSpaceModifying);
+    TESImageSpaceModifiableForm *pImageSpaceModifiableForm = dynamic_cast<TESImageSpaceModifiableForm *>(apCopyFC);
+    if (pImageSpaceModifiableForm)
+        pFormImageSpaceModifying = pImageSpaceModifiableForm->pFormImageSpaceModifying;
 }

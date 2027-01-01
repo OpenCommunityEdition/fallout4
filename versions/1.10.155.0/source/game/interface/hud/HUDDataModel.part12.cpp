@@ -212,37 +212,6 @@ bool GameUIModel_GetFaderColor(const GameUIModelLayout* self, NiColorA& arFaderC
 }
 }   // namespace f4m_140a510c0
 
-// @f4 0x140a51160
-// GameUIModel::OnIdle_PollControls   huddatamodel.cpp:85
-namespace f4m_140a51170 {
-uint64_t BSInputEventQueue_StartInputProcessing(uint64_t, uint64_t);
-
-extern uint8_t Main_bGameDataLoaded;
-extern uint64_t appMain;
-extern uint64_t DAT_145a60a30;
-extern uint64_t DAT_145a5fa60;
-
-void GameUIModel_OnIdle_PollControls()
-{
-    const uint8_t value1 = Main_bGameDataLoaded;
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t value2 = appMain;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x28);
-    if (value3 == 0) {
-        return;
-    }
-    const uint64_t value4 = DAT_145a60a30;
-    if (value4 == 0) {
-        return;
-    }
-    const uint64_t value5 = DAT_145a5fa60;
-    BSInputEventQueue_StartInputProcessing(value5, value4);
-    return;
-}
-}   // namespace f4m_140a51170
-
 // @f4 0x140a511a0
 // GameUIModel::UpdateSaveLoadMessage   huddatamodel.cpp:99
 namespace f4m_140a511b0 {
@@ -461,18 +430,6 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
 }
 }   // namespace f4m_140a512d0
 
-// @f4 0x140a514b0
-// GameUIModel::ProcessEvent   huddatamodel.cpp:200
-namespace f4m_140a514c0 {
-void GameUIModel_SetGameColors();
-
-int GameUIModel_ProcessEvent()
-{
-    GameUIModel_SetGameColors();
-    return 0;
-}
-}   // namespace f4m_140a514c0
-
 // @f4 0x140a514d0
 // GameUIModel::ProcessEvent   huddatamodel.cpp:209
 namespace f4m_140a514e0 {
@@ -522,25 +479,6 @@ uint32_t GameUIModel_ProcessEvent_3()
     return 0;
 }
 }   // namespace f4m_140a51530
-
-// @f4 0x140a51550
-// GameUIModel::ProcessEvent   huddatamodel.cpp:229
-namespace f4m_140a51560 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a51560 {
-    char unk0[0x80];
-    uint32_t value;  // 80
-};
-
-extern uint32_t DAT_143766ea0;  // the default value
-
-// src: reasoned name. Resets the value at +0x80 to the default and returns 0.
-uint32_t GameUIModel_ProcessEvent_4(Record_140a51560* record)
-{
-    record->value = DAT_143766ea0;
-    return 0;
-}
-}   // namespace f4m_140a51560
 
 // @f4 0x140a51570
 // GameUIModel::SetGameColors   huddatamodel.cpp:235
@@ -852,133 +790,6 @@ HUDDataModel::HUDDataModel() : CompassMarkerArrayLock(InitializedSpinLock())
     static_assert(sizeof(HUDDataModel) == 5024, "HUD model layout");
 }
 }   // namespace f4m_140a51910
-
-// @f4 0x140a51b50
-// HUDDataModel::UpdateHUDModels   huddatamodel.cpp:286
-namespace f4m_140a51b60 {
-struct Object;
-struct Local8;
-
-struct Member5c0_Object
-{
-	char data[0xd8];
-};
-
-struct Member698_Object
-{
-	char data[0x278];
-};
-
-struct Member910_Object
-{
-	char data[0x58];
-};
-
-struct Member968_Object
-{
-	char data[0x78];
-};
-
-struct Member9e0_Object
-{
-	char data[0x28];
-};
-
-struct Membera08_Object
-{
-	char data[0x160];
-};
-
-struct Memberb68_Object
-{
-	char data[0xd8];
-};
-
-struct Memberc40_Object
-{
-	char data[0x280];
-};
-
-struct Memberec0_Object
-{
-	char data[0x460];
-};
-
-struct Member1320_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x5c0];
-	Member5c0_Object k5c0;
-	Member698_Object k698;
-	Member910_Object k910;
-	Member968_Object k968;
-	Member9e0_Object k9e0;
-	Membera08_Object ka08;
-	Memberb68_Object kb68;
-	Memberc40_Object kc40;
-	Memberec0_Object kec0;
-	Member1320_Object k1320;
-};
-
-struct Local8
-{
-	char pad00[0x8];
-};
-
-void HUDTargetHealthModel_UpdateHUDModel(void*);
-void HUDRadiationModel_UpdateHUDModel(void*);
-void HUDExplosivesDataModel_UpdateHUDModel(void*);
-void HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(void*);
-void HUDAmmoCountModel_UpdateHUDModel(void*);
-void HUDMessagesModel_UpdateHUDModel(void*);
-void HUDPerkVaultBoyModel_UpdateHUDModel(void*);
-void HUDNotificationsModel_UpdateHUDModel(void*);
-void HUDActiveEffectsModel_UpdateHUDModel(void*);
-void nsStatsMenuUtils_ConditionBoyFunctor_ctor(void*);
-void BSTValueEventSource_SetValueIfDifferent(void*, void*);
-void HUDDataModel_UpdateCompassModel(Object*);
-
-void HUDDataModel_UpdateHUDModels(Object* apThis)
-{
-	Local8 kLocal8;
-	HUDTargetHealthModel_UpdateHUDModel(&apThis->k5c0);
-	HUDRadiationModel_UpdateHUDModel(&apThis->k698);
-	HUDExplosivesDataModel_UpdateHUDModel(&apThis->k910);
-	HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(&apThis->k968);
-	HUDAmmoCountModel_UpdateHUDModel(&apThis->k9e0);
-	HUDMessagesModel_UpdateHUDModel(&apThis->ka08);
-	HUDPerkVaultBoyModel_UpdateHUDModel(&apThis->kb68);
-	HUDNotificationsModel_UpdateHUDModel(&apThis->kc40);
-	HUDActiveEffectsModel_UpdateHUDModel(&apThis->kec0);
-	nsStatsMenuUtils_ConditionBoyFunctor_ctor(&kLocal8);
-	BSTValueEventSource_SetValueIfDifferent(&apThis->k1320, &kLocal8);
-	HUDDataModel_UpdateCompassModel(apThis);
-}
-}   // namespace f4m_140a51b60
-
-// @f4 0x140a51c00
-// HUDDataModel::PerformInputProcessing   huddatamodel.cpp:279
-namespace f4m_140a51c10 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a51c10 {
-    char unk0[0x18];
-    void* part;  // 18
-};
-
-void HUDRolloverModel_ProcessInputEventQueue(void* part);  // first step
-void HUDRolloverModel_UpdateHUDModel(void* part);  // second step
-
-// src: reasoned name. Runs both steps on the part at +0x18.
-void HUDDataModel_PerformInputProcessing(Record_140a51c10* record)
-{
-    HUDRolloverModel_ProcessInputEventQueue(&record->part);
-    HUDRolloverModel_UpdateHUDModel(&record->part);
-}
-}   // namespace f4m_140a51c10
 
 // @f4 0x140a57b40
 // HUDAmmoCountModel::HUDAmmoCountModel

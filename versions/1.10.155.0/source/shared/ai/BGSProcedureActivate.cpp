@@ -1,3 +1,5 @@
+#include "bspathfinding/bspathingrequest.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgsprocedureactivate.h"
 #include "shared/ai/bgsprocesscontext.h"
@@ -53,4 +55,12 @@ void BGSProcedureActivateExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBu
 
 void BGSProcedureActivateExecState::SetExternalTarget(IAITarget *apTarget) {
     pActivateItem = apTarget;
+}
+
+void BGSProcedureActivateExecState::SetPathRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &arNewPath) {
+    spRequest = arNewPath;
+}
+
+void BGSProcedureActivateExecState::GetPathingRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &arRequestOut) {
+    arRequestOut = spRequest;
 }

@@ -1,6 +1,7 @@
 #include "bscore/abstractheap.h"
 #include "bscore/heapblocks.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memoryreportingstructs.h"
 
 AbstractHeap::~AbstractHeap() {}
 
@@ -38,6 +39,15 @@ void AbstractHeap::AddBlockToList(HeapBlock *apNewBlock) {
     else
         pBlockHead = apNewBlock;
     pBlockTail = apNewBlock;
+}
+
+void AbstractHeap::GetMemoryStats(MemoryStats *apStats) {
+    apStats->pName = pName;
+    apStats->uiUsedSize = static_cast<unsigned int>(iMemAllocated);
+    apStats->uiCommittedSize = static_cast<unsigned int>(iCurrentSize);
+    apStats->uiReservedSize = static_cast<unsigned int>(MemHeapSize);
+    apStats->uiOverhead = (iNumBlocks << 5) + 680;
+    apStats->uiFreeSize = static_cast<unsigned int>(iCurrentSize) - static_cast<unsigned int>(iBlockMemAllocated);
 }
 
 bool AbstractHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext) {

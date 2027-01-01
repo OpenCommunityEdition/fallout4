@@ -99,5 +99,11 @@ void IAnimationGraphManagerHolder::PreLoadAnimationGraphManager(const BSTSmartPo
 void IAnimationGraphManagerHolder::PostLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager> &) {
 }
 
+IAnimationGraphManagerLoadingTask::~IAnimationGraphManagerLoadingTask() {}
+
+void IAnimationGraphManagerLoadingTask::SetDefaultTargets() {
+    GetGraphManagerToLoad().SetAnimationGraphTargets(true);
+}
+
 void IAnimationGraphManagerLoadingTask::ReportTaskFinished() {
 }

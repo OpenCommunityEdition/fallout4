@@ -3,10 +3,21 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/magic/spellitem.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/objects/teslevspell.h"
 
 TESLevSpell::~TESLevSpell() {
     TESForm::ClearData();
+}
+
+SpellItem *TESLevSpell::GetLeveledSpell(MagicSystem::School aeSchool, short asLevel) {
+    TESForm *pForm = 0;
+    unsigned short usValue;
+    CalculateCurrentForm(aeSchool, asLevel, pForm, usValue, true);
+    if (pForm)
+        return dynamic_cast<SpellItem *>(pForm);
+    return 0;
 }
 
 bool TESLevSpell::GetCanContainFormsOfType(ENUM_FORM_ID aucType) const {

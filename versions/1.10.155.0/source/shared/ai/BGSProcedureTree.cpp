@@ -1,7 +1,13 @@
+#include "bscore/bstarray.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/ai/custompackages/custompackage.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsproceduretree.h"
@@ -23,6 +29,20 @@ void BGSProcedureTreeConditionalItem::InitItem(TESForm *apOwner) {
 void BGSProcedureTreeConditionalItem::Load(TESFile *apFile) {
     Condition.LoadCompact(apFile);
     apFile->NextChunk();
+}
+
+IProcedureTreeExecState *BGSProcedureTreeConditionalItem::CreateExecState() const {
+    const BSFixedString &kType = QType();
+    const IBSTCreator<IProcedureTreeExecState> *pFactory = BSTSingletonImplicit<BSTFactoryManager<BSFixedString,
+        IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> >::QInstance().GetFactory(kType);
+    if (pFactory)
+        return pFactory->Create();
+    return 0;
+}
+
+bool BGSProcedureTreeConditionalItem::ValidateExecState(const IProcedureTreeExecState &arState) const {
+    const BSFixedString &kType = arState.QType();
+    return QType() == kType;
 }
 
 BGSProcedureTreeProcedure::BGSProcedureTreeProcedure() {
@@ -96,6 +116,39 @@ void BGSProcedureTreeProcedure::ReceiveVisitor(IProcedureTreeVisitor &arVisitor)
     arVisitor.EndVisitTreeNode(this);
 }
 
+void BGSProcedureTreeBranch::InitItem(TESForm *apForm) {
+    QCondition().InitItem(apForm);
+    unsigned int uiSize = ChildrenA.QSize();
+    for (unsigned int i = 0; i < uiSize; ++i)
+        ChildrenA[i]->InitItem(apForm);
+}
+
+void BGSProcedureTreeBranch::SetParameterListToPointerMode(const BGSPackageDataList &aPackageDataList, bool bmode) {
+    unsigned int uiSize = ChildrenA.QSize();
+    for (unsigned int i = 0; i < uiSize; ++i)
+        ChildrenA[i]->SetParameterListToPointerMode(aPackageDataList, bmode);
+}
+
+void BGSProcedureTreeBranch::ReceiveVisitor(IProcedureTreeVisitor &arVisitor) const {
+    arVisitor.VisitTreeNode(this);
+    unsigned int uiSize = ChildrenA.QSize();
+    for (unsigned int i = 0; i < uiSize; ++i) {
+        if (arVisitor.IsDone())
+            break;
+        ChildrenA[i]->ReceiveVisitor(arVisitor);
+    }
+    arVisitor.EndVisitTreeNode(this);
+}
+
+void BGSProcedureTreeOneChildExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer, CustomActorPackageData *apCustomData) {
+    if (pChildState) {
+        apSaveGameBuffer->SaveString(pChildState->QType().QString(), 0);
+        pChildState->SaveGame(apSaveGameBuffer, apCustomData);
+    } else {
+        apSaveGameBuffer->SaveString("", 0);
+    }
+}
+
 void BGSProcedureTreeOneChildExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     if (pChildState)
         pChildState->InitLoadGame(apLoadGameBuffer);
@@ -133,6 +186,13 @@ void BGSProcedureTreeSimultaneous::SetFlagOverrides(BGSPackageFlagOverrides *apO
 void BGSProcedureTreeSimultaneousExecState::ChildInfo::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     if (pExecState)
         pExecState->InitLoadGame(apLoadGameBuffer);
+}
+
+void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer, CustomActorPackageData *apCustomData) {
+    unsigned int uiLoadVariableSizedValue = apLoadGameBuffer->LoadVariableSizedValue();
+    ChildInfoA.SetSize(uiLoadVariableSizedValue);
+    for (unsigned int i = 0; i < uiLoadVariableSizedValue; ++i)
+        ChildInfoA[i].LoadGame(apLoadGameBuffer, apCustomData);
 }
 
 void BGSProcedureTreeRandomExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

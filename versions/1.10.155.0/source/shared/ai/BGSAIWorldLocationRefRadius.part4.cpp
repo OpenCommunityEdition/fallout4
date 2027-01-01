@@ -672,30 +672,6 @@ extern "C" void* BGSAIWorldLocationRefRadius_GetParentCell(Cls_140008f10* self)
 }
 }   // namespace f4m_14000b8c0
 
-// @f4 0x14000bac0
-// BGSAIWorldLocationRefRadius::GetAsRef   bgsaiworldlocationrefradius.cpp:314
-namespace f4m_14000bac0 {
-// BGSAIWorldLocationRefRadius_GetAsRef: returns the 32-bit handle at +0x08 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_14000bac0 {
-    Handle_14000bac0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_14000bac0 {
-    uint64_t unk00;  // 00
-    uint32_t handle;  // 08
-
-    Handle_14000bac0 BGSAIWorldLocationRefRadius_GetAsRef();
-};
-
-Handle_14000bac0 Object_14000bac0::BGSAIWorldLocationRefRadius_GetAsRef()
-{
-    return Handle_14000bac0(handle);
-}
-}   // namespace f4m_14000bac0
-
 // @f4 0x14000bae0
 // BGSAIWorldLocationRefRadius::GetWorldLocation   bgsaiworldlocationrefradius.cpp:336
 namespace f4m_14000bae0 {

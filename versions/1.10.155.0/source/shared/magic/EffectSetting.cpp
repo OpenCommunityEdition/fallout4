@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
@@ -17,6 +18,9 @@
 
 namespace EffectArchetypes { void GetEffectSettingFlags(EffectArchetypes::ArchetypeID aeID, unsigned int &aruiOverride, unsigned int &aruiDisable); }
 namespace EffectArchetypes { const char *GetArchetypeName(EffectArchetypes::ArchetypeID aeID); }
+namespace EffectArchetypes { bool IsFlagSet(ArchetypeID, unsigned int); }
+
+EffectSettingDataSaveStruct::EffectSettingDataSaveStruct() : iFlags(0), fBaseCost(0.0f) {}
 
 void EffectSetting::SetProjectile(BGSProjectile *apProjectile) {
     data.pProjectileBase = apProjectile;
@@ -24,6 +28,13 @@ void EffectSetting::SetProjectile(BGSProjectile *apProjectile) {
         data.iFlags |= 0x2000000;
     else
         data.iFlags &= ~0x2000000;
+}
+
+EffectSetting *EffectSetting::CreateFilter() {
+    EffectSetting *pEffectSetting = new EffectSetting;
+    pEffectSetting->data.iFlags = 0;
+    pEffectSetting->data.pAssociatedSkill = 0;
+    return pEffectSetting;
 }
 
 int EffectSetting::IncAssociatedItemLoadedCount() {
@@ -50,6 +61,12 @@ int EffectSetting::DecAssociatedItemLoadedCount() {
         iAssociatedItemLoadedCount = v;
     }
     return v;
+}
+
+int EffectSetting::QueueAssociatedItem() {
+    if (iAssociatedItemLoadedCount <= 0)
+        --iAssociatedItemLoadedCount;
+    return iAssociatedItemLoadedCount;
 }
 
 bool EffectSetting::IsAssociatedItemLoaded() {
@@ -209,6 +226,10 @@ bool EffectSetting::IsHitEffectArtScaleOverridden() const {
     if (state && state->QHitEffectArt() && !state->IsFlagSet(BGSDualCastData::HITEFFECT_INHERIT_SCALE))
         return true;
     return false;
+}
+
+bool EffectSetting::RewardsSkillUseWithoutTarget() const {
+    return EffectArchetypes::IsFlagSet(data.eArchetype, 256);
 }
 
 bool EffectSetting::CheckConditions(TESObjectREFR *apEffectTarget, TESObjectREFR *apSpellCaster) {

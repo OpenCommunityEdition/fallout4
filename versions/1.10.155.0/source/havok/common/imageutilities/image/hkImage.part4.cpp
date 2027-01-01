@@ -90,28 +90,6 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t argument1)
 }
 }   // namespace f4m_142038750
 
-// @f4 0x1420387d0
-// hkImage::createImage   hkimage.cpp:128
-namespace f4m_1420387e0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkDefaultImage_ctor(uint64_t, uint64_t);
-
-void hkImage_createImage(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x38));
-  if (value1 == 0) {
-    return;
-  }
-  hkDefaultImage_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_1420387e0
-
 // @f4 0x142038820
 // hkImage::getSizeOf   hkimage.cpp:40
 namespace f4m_142038830 {
@@ -220,15 +198,6 @@ hkDefaultImage::hkDefaultImage(const hkImage::Descriptor& imgInfo) throw()
 }
 }   // namespace f4m_142038860
 
-// @f4 0x142038950
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_142038960 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_142038960
-
 // @f4 0x142038a00
 // hkDefaultImage::~hkDefaultImage
 namespace f4m_142038a10 {
@@ -280,37 +249,6 @@ void hkDefaultImage_dtor(Object* apArg1)
     hkImage_dtor(apArg1);
 }
 }   // namespace f4m_142038a10
-
-// @f4 0x142038a90
-// hkDefaultImage::operator new   hkimage.cpp:62
-namespace f4m_142038aa0 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkDefaultImage_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_142038aa0
 
 // @f4 0x142038ac0
 // hkDefaultImage::operator delete   hkimage.cpp:62

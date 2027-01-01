@@ -5,10 +5,11 @@ class __declspec(dllexport) hkUnionFind;
 class __declspec(dllexport) hknpDeactivatedIsland;
 class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpMotionManager;
+struct __declspec(dllexport) hknpGskCollisionCache;
+struct __declspec(dllexport) hknpSetShapeKeyACollisionCache;
 namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 struct __declspec(dllexport) hknpCollisionCache;
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
-struct __declspec(dllexport) hknpGskCollisionCache;
 struct __declspec(dllexport) hknpDeactivationState;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
@@ -24,6 +25,7 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/memory/util/hkmemutil.h"
@@ -32,6 +34,7 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
@@ -56,6 +59,7 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
@@ -78,7 +82,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+void (*phknpCollisionCacheUtils_getLeafShapeKeys)(const hknpCollisionCache *, unsigned int *, unsigned int *) = &hknpCollisionCacheUtils::getLeafShapeKeys;
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<unsigned __int64>(unsigned __int64);
 template hknpBodyIdPair const * hkBlockStream<hknpBodyIdPair>::Reader::access<hknpBodyIdPair>();
 template hknpBodyIdPair const * hkBlockStream<hknpBodyIdPair>::Reader::advanceAndAccessNext<hknpBodyIdPair>();
@@ -146,6 +159,9 @@ template hknpIdxRange & hkArrayBase<hknpIdxRange>::operator[](int);
 template hknpIdxRange const & hkArrayBase<hknpIdxRange>::operator[](int) const;
 template hknpMotionId const & hkArrayBase<hknpMotionId>::operator[](int) const;
 template hknpCollisionCacheRange & hkArrayBase<hknpCollisionCacheRange>::operator[](int);
+template struct EmitConversion<hkEnum<hknpCollisionCacheType::Enum, unsigned char>, hknpCollisionCacheType::Enum>;
+template struct EmitConversion<hkPadSpu<hknpWorld *>, hknpWorld *>;
+template struct EmitConversion<hkPadSpu<hknpMaterial const *>, hknpMaterial const *>;
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::operator<(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>) const;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::operator<(hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>) const;
 template unsigned int hkAlgorithm::less<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::operator()(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const &, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const &);
@@ -204,11 +220,9 @@ template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBa
 template hkResult hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(unsigned __int64);
 template hknpCollisionCache * hkBlockStream<hknpCollisionCache>::Writer::reserve(int);
 
-#ifdef BETAVERSION
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
-template hkPadSpu<int *>::operator int *() const;
+template struct EmitConversion<hkPadSpu<int *>, int *>;
 template int * hkFixedArray<int>::begin();
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getWithDefault(unsigned __int64, int) const;
-#endif

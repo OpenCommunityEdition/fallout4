@@ -5,9 +5,12 @@
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator() {
     NiBlendAccumTransformInterpolator::AccumArrayItem *pAccumArrayItem = m_pkAccumArray;
@@ -20,6 +23,13 @@ bool NiBlendAccumTransformInterpolator::IsTransformValueSupported() const {
 
 bool NiBlendAccumTransformInterpolator::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const {
     return pkInterpolator->IsTransformValueSupported();
+}
+
+NiObject *NiBlendAccumTransformInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiBlendAccumTransformInterpolator *pBlendAccumTransformInterpolator = new NiBlendAccumTransformInterpolator;
+    CopyMembers(pBlendAccumTransformInterpolator, kCloning);
+    return pBlendAccumTransformInterpolator;
 }
 
 namespace CreateNS_NiBlendAccumTransformInterpolator {

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkTrackerLayoutBlock;
 class __declspec(dllexport) hkTrackerScanSnapshot;
+class __declspec(dllexport) hkTrackerLayoutCalculator;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"

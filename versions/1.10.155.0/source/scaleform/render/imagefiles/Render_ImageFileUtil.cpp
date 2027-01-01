@@ -5,6 +5,8 @@
 
 namespace Scaleform { namespace Render {
 
+FileImageSource::~FileImageSource() {}
+
 bool FileImageSource::seekFileToDecodeStart() const {
     return pFile && pFile->LSeek(FilePos, 0) == FilePos;
 }

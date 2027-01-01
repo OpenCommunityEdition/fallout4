@@ -13,9 +13,11 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"
@@ -30,6 +32,7 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hksignalslots.hxx"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
@@ -61,16 +64,19 @@ template hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::hkArrayBase(
 template hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::hkFreeListArray(hkFinishLoadedObjectFlag);
 template hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::hkFreeListArray();
 template hkLocalArray<unsigned int>::hkLocalArray(int);
+template hkSignal1<hknpMotionPropertiesId>::hkSignal1(char const *);
 template hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::~hkArrayBase();
 template hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::~hkBitFieldBase();
 template hkBitFieldStorage<hkLocalArray<unsigned int>>::~hkBitFieldStorage();
 template hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::~hkFreeListArray();
 template hkLocalArray<unsigned int>::~hkLocalArray();
+template hkSignal1<hknpMotionPropertiesId>::~hkSignal1();
 template hkFreeListArrayElement<hknpMotionProperties> & hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::operator[](int);
 template hknpMotionProperties & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::operator[](hknpMotionPropertiesId);
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::_clear(hkTrait::TraitBool<1>);
 template void hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkSignal1<hknpMotionPropertiesId>::_fire(hknpMotionPropertiesId);
 template unsigned int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::_isAllocated(hknpMotionPropertiesId, hkTrait::TraitBool<1>) const;
 template hkResult hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::assignAll(int);

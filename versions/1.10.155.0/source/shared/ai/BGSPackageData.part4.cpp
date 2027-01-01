@@ -37,34 +37,6 @@ int lambda_83efdad9_op_call(Target** slot)
 }
 }   // namespace f4m_1406a94b0
 
-// @f4 0x1406a94e0
-// BGSPackageDataBool::GetDescription   bgspackagedata.cpp:647
-namespace f4m_1406a94f0 {
-// The string the caller hands in. This only passes it on; nothing here looks inside it.
-struct StringBuffer;
-
-// Writes text into target, replacing whatever it held. A length of 0 means the helper takes the
-// length from the terminator itself.
-extern bool BSStringT_Set(StringBuffer* target, const char* text, unsigned __int64 length);
-
-// A package data value holding a single boolean. The vpointer takes the first eight bytes, so the
-// state byte below sits where this function reads it.
-struct BGSPackageDataBool {
-    virtual bool GetValueAsString(StringBuffer* target);
-
-    unsigned char field_8;  // +0x08: bit 1 is the stored value
-};
-
-// Renders the stored value as the game's own "True" / "False" text.
-// src: reasoned name
-bool BGSPackageDataBool::GetValueAsString(StringBuffer* target)
-{
-    unsigned char value = field_8 >> 1;
-
-    return BSStringT_Set(target, (value & 1) ? "True" : "False", 0);
-}
-}   // namespace f4m_1406a94f0
-
 // @f4 0x1406a9510
 // BGSPackageDataBool::Copy   bgspackagedata.cpp:653
 namespace f4m_1406a9520 {
@@ -414,32 +386,6 @@ extern "C" void BGSPackageDataRefOLD_InitItem(Cls_1406a9910* self)
     self->field10 = BSUntypedPointerHandle_hNull;
 }
 }   // namespace f4m_1406a9910
-
-// @f4 0x1406a9a20
-// BGSPackageDataRefOLD::GetRefOrContainer   bgspackagedata.cpp:78
-namespace f4m_1406a9a30 {
-// BGSPackageDataRefOLD_GetRefOrContainer: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1406a9a30 {
-    Handle_1406a9a30(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1406a9a30 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
-
-    Handle_1406a9a30 BGSPackageDataRefOLD_GetRefOrContainer();
-};
-
-Handle_1406a9a30 Object_1406a9a30::BGSPackageDataRefOLD_GetRefOrContainer()
-{
-    return Handle_1406a9a30(handle);
-}
-}   // namespace f4m_1406a9a30
 
 // @f4 0x1406a9a30
 // BGSPackageDataRefOLD::GetObjectA   bgspackagedata.cpp:83
@@ -837,28 +783,6 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
     }
 }
 }   // namespace f4m_1406aa060
-
-// @f4 0x1406aa170
-// BGSPackageDataLocationWrapper::GetDescription   bgspackagedata.cpp:441
-namespace f4m_1406aa180 {
-extern "C" int BSStringT_SPrintF(void* bsString, const char* format, ...);
-extern "C" const char* BSFixedString_QString(void* self);
-extern "C" const char DAT_142ceec70[];
-
-struct Obj_1406aa180 {
-    uint64_t unk00;
-    void* inner;
-};
-
-extern "C" int BGSPackageDataLocationWrapper_GetDescription(Obj_1406aa180* self, void* bsString)
-{
-    void* inner = self->inner;
-    void** vtbl = *reinterpret_cast<void***>(inner);
-    const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xB8 / 8])(inner);
-    const char* resolved = BSFixedString_QString(const_cast<char*>(name));
-    return BSStringT_SPrintF(bsString, DAT_142ceec70, resolved);
-}
-}   // namespace f4m_1406aa180
 
 // @f4 0x1406aa270
 // BGSPackageDataTargetSelector::InternalLoad   bgspackagedata.cpp:496

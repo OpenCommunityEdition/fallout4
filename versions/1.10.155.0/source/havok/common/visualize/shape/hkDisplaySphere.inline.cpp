@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkDisplaySphere;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/common/visualize/shape/hkdisplaysphere.h"
 

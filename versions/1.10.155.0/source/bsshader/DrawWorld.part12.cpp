@@ -3619,18 +3619,6 @@ void BSCullingGroup_op_delete(void* block)
 }
 }   // namespace f4m_142858cf0
 
-// @f4 0x142858dc0
-// NiPointer<BSShadowFrustumLight>::operator BSShadowFrustumLight *   nismartpointer.h:125
-namespace f4m_142858dd0 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* NiPointer_op_convert(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_142858dd0
-
 // @f4 0x142858e20
 // NiPointer<BSShadowFrustumLight>::`vector deleting destructor'
 namespace f4m_142858e30 {

@@ -149,13 +149,6 @@ void Data::Load(BSStreamer::ScrapStreamer& arStream)
 }
 }   // namespace f4m_1402f1740
 
-// @f4 0x1402f1820
-// BGSMod::Attachment::Mod::Data::GetSaveSize   bgsmod_object.cpp:307
-namespace f4m_1402f1830 {
-extern "C" void* Container_Data_GetSaveSize();
-void* Mod_Data_GetSaveSize() { return (char*)Container_Data_GetSaveSize() + 0x8; }
-}   // namespace f4m_1402f1830
-
 // @f4 0x1402f1840
 // BGSMod::Attachment::Mod::Mod   bgsmod_object.cpp:196
 namespace f4m_1402f1850 {

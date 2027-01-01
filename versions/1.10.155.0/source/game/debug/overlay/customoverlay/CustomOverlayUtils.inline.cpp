@@ -4,9 +4,18 @@
 #include <functional>
 #include <xtr1common>
 #include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
 template void BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::ConstructItems<BSFixedStringCS const &>(unsigned int, unsigned int, BSFixedStringCS const &);
@@ -17,6 +26,7 @@ template BSTArrayIterator<BSFixedStringCS>::BSTArrayIterator(BSFixedStringCS *);
 template BSTArrayConstIterator<BSFixedStringCS>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSFixedStringCS>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSFixedStringCS>::operator!=(BSTArrayConstIterator<BSFixedStringCS> const &) const;
+template struct EmitConversion<BSStringT<char, 512, ::FixedLengthMemoryManagementPol>, char const *>;
 template BSFixedStringCS & BSTArrayIterator<BSFixedStringCS>::operator*() const;
 template BSTArrayIterator<BSFixedStringCS> & BSTArrayIterator<BSFixedStringCS>::operator++();
 template bool std::_Func_class<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSFixedString const &, BSFixedStringCS &) const;

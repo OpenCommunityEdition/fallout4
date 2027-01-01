@@ -1,5 +1,6 @@
 #include <deque>
 #include <iosfwd>
+#include <utility>
 #include <windows.h>
 #include <xmemory0>
 #include <xstring>
@@ -27,6 +28,12 @@ bool OurReader::good() const {
 }
 
 OurCharReader::OurCharReader(bool abValue, const OurFeatures &arOurFeatures) : collectComments_(abValue), reader_(arOurFeatures) {}
+
+ValueIteratorBase::ValueIteratorBase() : isNull_(true) {}
+
+ValueConstIterator::ValueConstIterator() {}
+
+ValueIterator::ValueIterator() {}
 
 Exception::~Exception() {}
 
@@ -56,6 +63,14 @@ unsigned int Value::CZString::length() const {
 
 bool Value::CZString::isStaticString() const {
     return storage_.policy_ == noDuplication;
+}
+
+bool Value::operator<=(const Value &arValue) const {
+    return !(arValue < *this);
+}
+
+bool Value::operator>=(const Value &arValue) const {
+    return !(*this < arValue);
 }
 
 bool Value::operator>(const Value &arValue) const {
@@ -193,5 +208,7 @@ StreamWriter::StreamWriter() : sout_(0) {}
 StreamWriter::~StreamWriter() {}
 
 StreamWriter::Factory::~Factory() {}
+
+StreamWriterBuilder::~StreamWriterBuilder() {}
 
 }  // namespace Json

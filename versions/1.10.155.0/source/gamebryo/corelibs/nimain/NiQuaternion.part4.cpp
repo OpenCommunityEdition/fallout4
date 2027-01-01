@@ -8,21 +8,6 @@
 #include "NiObject.h"
 #include <stddef.h>
 
-// @f4 0x141ba91f0
-// NiQuaternion::Squad   niquaternion.cpp:88
-namespace f4m_141ba9200 {
-void NiQuaternion_Slerp(void*, float, void*, void*);
-
-void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
-{
-    unsigned char tmp[16];
-    unsigned char tmp2[16];
-    NiQuaternion_Slerp(tmp, apArg2, apArg3, apArg6);
-    NiQuaternion_Slerp(tmp2, apArg2, apArg4, apArg5);
-    NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), tmp, tmp2);
-}
-}   // namespace f4m_141ba9200
-
 // @f4 0x141ba9360
 // NiQuaternion::FromEulerAnglesXYZ   niquaternion.cpp:239
 namespace f4m_141ba9370 {

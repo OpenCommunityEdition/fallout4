@@ -12,6 +12,7 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
@@ -39,8 +40,12 @@ class __declspec(dllexport) PlayerCharacter;
 
 template BGSPerk * BSBetaDyncast<BGSPerk *, TESForm *>(TESForm *);
 template void BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::ConstructItems<BGSPerk const *const &>(unsigned int, unsigned int, BGSPerk const *const &);
+template unsigned int FindFirstGreaterEqualSorted<BGSPerk const *, ArrayQuickSortFunctor<BGSPerk const *>, BSTArrayHeapAllocator, BGSPerk const *>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> const &, BGSPerk const *const &, ArrayQuickSortFunctor<BGSPerk const *> const &);
+template unsigned int FindFirstGreaterEqualSorted<BGSPerk const *, ArrayQuickSortFunctor<BGSPerk const *>, BSTArrayHeapAllocator, BGSPerk const *>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> const &, BGSPerk const *const &, ArrayQuickSortFunctor<BGSPerk const *> const &, bool &);
 template void TESDataHandler::ForEachFormOfType<PerkAccumulatorFunc>(ENUM_FORM_ID, PerkAccumulatorFunc &);
+template unsigned int SortedFind<BGSPerk const *, ArrayQuickSortFunctor<BGSPerk const *>, BSTArrayHeapAllocator, BGSPerk const *>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> const &, BGSPerk const *const &, ArrayQuickSortFunctor<BGSPerk const *> const &);
 template unsigned int SortedFind<BGSPerk const *, BSTArrayHeapAllocator>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> const &, BGSPerk const *const &);
+template unsigned int SortedInsert<BGSPerk const *, ArrayQuickSortFunctor<BGSPerk const *>, BSTArrayHeapAllocator>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> &, BGSPerk const *const &, ArrayQuickSortFunctor<BGSPerk const *> const &);
 template unsigned int SortedInsert<BGSPerk const *, BSTArrayHeapAllocator>(BSTArray<BGSPerk const *, BSTArrayHeapAllocator> &, BGSPerk const *const &);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[26]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[26]);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[31]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[31]);
@@ -51,6 +56,7 @@ template TMenuFactory<LevelUpMenu, g_pLevelUpMenuNameA>::TMenuFactory(void (*)()
 template BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTEventSink<PerkAdded::Event>::~BSTEventSink();
 template BGSPerk const *const & BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template int ArrayQuickSortFunctor<BGSPerk const *>::operator()(BGSPerk const *const &, BGSPerk const *const &) const;
 template void BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::Clear(bool);
 template IMenu * TMenuFactory<LevelUpMenu, g_pLevelUpMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

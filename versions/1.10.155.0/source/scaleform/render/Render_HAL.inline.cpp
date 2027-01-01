@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_HAL.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) BeginDisplayData; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BundleIterator; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFill; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) PrimitiveFillData; } }
@@ -7,10 +8,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileModi
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueItem; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) StereoParams; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) HAL; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntry; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MaskPrimitive; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StereoImplBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 
 #include "scaleform/kernel/sf_allocator.h"
@@ -32,6 +35,21 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueue
 #include "scaleform/render/render_queue.h"
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_types2d.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template Scaleform::Render::Matrix4x4<float> const Scaleform::Render::operator*<float>(Scaleform::Render::Matrix4x4<float> const &, Scaleform::Render::Matrix4x4<float> const &);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::UserDataState::Data const *, Scaleform::AllocatorLH<Scaleform::Render::UserDataState::Data const *, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::ArrayBase();
@@ -88,6 +106,7 @@ template Scaleform::Ptr<Scaleform::Render::MatrixState> const & Scaleform::Ptr<S
 template Scaleform::Ptr<Scaleform::Render::StereoImplBase> const & Scaleform::Ptr<Scaleform::Render::StereoImplBase>::operator=(Scaleform::Render::StereoImplBase &);
 template bool Scaleform::Render::Rect<int>::operator!=(Scaleform::Render::Rect<int> const &) const;
 template Scaleform::Render::HAL::MaskStackEntry & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::MaskStackEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::MaskStackEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::operator[](unsigned __int64);
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MaskPrimitive>, Scaleform::Render::MaskPrimitive *>;
 template Scaleform::Render::Point<int> const Scaleform::Render::Point<int>::operator-(Scaleform::Render::Point<int> const &) const;
 template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator-(Scaleform::Render::Point<float> const &) const;
 template Scaleform::Render::BeginDisplayData * Scaleform::ListAllocBase<Scaleform::Render::BeginDisplayData, 127, Scaleform::AllocatorLH_POD<Scaleform::Render::BeginDisplayData, 2>>::Alloc(Scaleform::Render::BeginDisplayData const &);
@@ -104,6 +123,7 @@ template Scaleform::Render::Matrix4x4<float> & Scaleform::ArrayBase<Scaleform::A
 template Scaleform::Render::Point<int> Scaleform::Render::Rect<int>::Center() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::MaskStackEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::MaskStackEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>>::Clear();
+template struct Emit<void (Scaleform::Render::HAL::Stats::*)(), &Scaleform::Render::HAL::Stats::Clear>;
 template void Scaleform::ConstructorMov<Scaleform::Render::UserDataState::Data const *>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::UserDataState::Data const *>::Construct(void *, Scaleform::Render::UserDataState::Data const *const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::HAL::FilterStackEntry>::Construct(void *);

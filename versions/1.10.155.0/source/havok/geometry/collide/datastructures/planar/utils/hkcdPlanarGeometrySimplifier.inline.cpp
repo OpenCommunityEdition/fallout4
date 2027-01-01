@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarGeometrySimplifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkcdConvexCellsTree2D;
+
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -11,20 +13,25 @@
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h"
+#include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree2d.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
+#include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 #include "havok/geometry/collide/datastructures/planar/utils/hkcdplanargeometrysimplifier.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
 
+bool (*phkcdPlanarGeometryPrimitives_coplanarPlaneIds)(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>) = &hkcdPlanarGeometryPrimitives::coplanarPlaneIds;
 template void hkArrayUtil::construct<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkndPlanarSimplificationImpl::EdgePolyPair>(hkndPlanarSimplificationImpl::EdgePolyPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkndPlanarSimplificationImpl::PolyMtlPair>(hkndPlanarSimplificationImpl::PolyMtlPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkndPlanarSimplificationImpl::EdgePolyPair>(hkndPlanarSimplificationImpl::EdgePolyPair *, int, hkndPlanarSimplificationImpl::EdgePolyPair const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkndPlanarSimplificationImpl::EdgePolyPair>(hkndPlanarSimplificationImpl::EdgePolyPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkndPlanarSimplificationImpl::PolyMtlPair>(hkndPlanarSimplificationImpl::PolyMtlPair *, int, hkTrait::TraitBool<0>);
+template hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> hkcdVertexGeometry::Line::getPlaneId<1>() const;
+template hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> hkcdVertexGeometry::Line::getPlaneId<0>() const;
 template hkndPlanarSimplificationImpl::EdgePolyPair const * hkAddByteOffsetConst<hkndPlanarSimplificationImpl::EdgePolyPair>(hkndPlanarSimplificationImpl::EdgePolyPair const *, __int64);
 template hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> * hkAllocateStack<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>(int, char const *);
 template void hkDeallocateStack<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> *, int);

@@ -1001,39 +1001,6 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
 }
 }   // namespace f4m_14128a810
 
-// @f4 0x14128b440
-// Inventory3DManager::GetModelAvailable   inventory3dmanager.cpp:316
-namespace f4m_14128b450 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x40];
-	unsigned int u40;
-	char pad44[0x64];
-	unsigned __int64 ua8;
-	char padb0[0x88];
-	unsigned char u138;
-};
-
-
-
-unsigned char Inventory3DManager_GetModelAvailable(Object* apThis)
-{
-	if (!apThis->ua8)
-	{
-	if (apThis->u40)
-	{
-	if (!apThis->u138)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14128b450
-
 // @f4 0x14128b470
 // Inventory3DManager::GetModelTranslate   inventory3dmanager.cpp:323
 namespace f4m_14128b480 {
@@ -1266,48 +1233,6 @@ float Object_14128b5e0::Inventory3DManager_GetModelScale() const
 }
 }   // namespace f4m_14128b5e0
 
-// @f4 0x14128b620
-// Inventory3DManager::SetModelScreenPosition   inventory3dmanager.cpp:343
-namespace f4m_14128b630 {
-// Inventory3DManager  // src: PDB 1.10.155
-struct Inventory3DManager
-{
-    unsigned char pad0[0x10];
-    signed char bUseBoundForScale : 1;
-    signed char bStartedZoomThisFrame : 1;
-    signed char bUseStoredModelPosition : 1;
-    signed char bRotating : 1;
-    signed char bModelPositionInScreenCoords : 1;
-    signed char bCenterOnBoundCenter : 1;
-    NiPoint3 ModelPosition;
-};
-
-// Inventory3DManager::SetModelScreenPosition  // src: PDB 1.10.155
-void Inventory3DManager_SetModelScreenPosition(Inventory3DManager* self, const NiPoint3* arPosition, bool abScreenCoords)
-{
-    NiPoint3* pos = &self->ModelPosition;
-    pos->x = arPosition->x;
-    pos->y = arPosition->y;
-    pos->z = arPosition->z;
-    self->bModelPositionInScreenCoords = abScreenCoords;
-}
-}   // namespace f4m_14128b630
-
-// @f4 0x14128b650
-// Inventory3DManager::SetModelScale   inventory3dmanager.cpp:351
-namespace f4m_14128b660 {
-struct Self14128b660 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x20
-void Inventory3DManager_SetModelScale(Self14128b660* self, float value)
-{
-    self->value = value;
-}
-}   // namespace f4m_14128b660
-
 // @f4 0x14128b660
 // Inventory3DManager::EnableRendering   inventory3dmanager.cpp:685
 namespace f4m_14128b670 {
@@ -1484,30 +1409,6 @@ void Inventory3DManager_SetAllRenderingDisabled(unsigned char a1)
     BSTScatterTableBase_ForEachImpl(DAT_143807fc0, &p);
 }
 }   // namespace f4m_14128b7e0
-
-// @f4 0x14128b810
-// Inventory3DManager::StartMouseRotation   inventory3dmanager.cpp:880
-namespace f4m_14128b820 {
-struct Record_14128b820
-{
-    unsigned char unknown[0x139];
-    unsigned char value;
-};
-
-void Inventory3DManager_StartMouseRotation(Record_14128b820* self)
-{
-    self->value = 1;
-}
-}   // namespace f4m_14128b820
-
-// @f4 0x14128b820
-// Inventory3DManager::StopMouseRotation   inventory3dmanager.cpp:886
-namespace f4m_14128b830 {
-// src: REASONED sets the field to the observed constant.
-void SetByteAt139To0(uint8_t* fields) {
-    fields[313] = 0x0;
-}
-}   // namespace f4m_14128b830
 
 // @f4 0x14128b830
 // Inventory3DManager::ShouldHandleEvent   inventory3dmanager.cpp:1033
@@ -2016,59 +1917,6 @@ void Inventory3DManager::StoreModelXRotation()
 }
 }   // namespace f4m_14128be80
 
-// @f4 0x14128c6d0
-// Inventory3DManager::ClearModel   inventory3dmanager.cpp:1194
-namespace f4m_14128c6e0 {
-extern "C" void* Interface3D_Renderer_GetByName(void* self);
-extern "C" void Interface3D_Renderer_Offscreen_Clear3D(void* self);
-extern "C" void Interface3D_Renderer_Offscreen_ClearLights(void* self);
-
-struct Cls_14128c6e0 {
-    uint8_t unk00[0xb0];
-    void* ptr0b0;
-    uint8_t unk0b8[0x08];
-    uint8_t unk0c0[0x7c];
-    uint8_t flag13c;
-};
-
-extern "C" void Inventory3DManager_ClearModel(Cls_14128c6e0* self)
-{
-    void* p = Interface3D_Renderer_GetByName(&self->unk0c0[0]);
-    if (p != nullptr) {
-        Interface3D_Renderer_Offscreen_Clear3D(p);
-        Interface3D_Renderer_Offscreen_ClearLights(p);
-        void* q = self->ptr0b0;
-        self->flag13c = 0;
-        if (q != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(q);
-            typedef void (*Fn)(void*, int, bool);
-            Fn fn = reinterpret_cast<Fn>(vtbl[0x440 / 8]);
-            fn(q, 0, true);
-        }
-    }
-}
-}   // namespace f4m_14128c6e0
-
-// @f4 0x14128c740
-// Inventory3DManager::QueueLoad3D   inventory3dmanager.cpp:1366
-namespace f4m_14128c750 {
-void BGSInventoryItem_ShareWith(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Inventory3DManager_QueueLoad3D(char* arg0, char* arg1, uint32_t arg2, char* arg3)
-{
-    BGSInventoryItem_ShareWith(arg1, (arg0 + 0xC8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD8)) = arg2;
-    if (arg3 != 0) {
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = arg3;
-    } else {
-        char* value2 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = value2;
-    }
-    *reinterpret_cast<uint8_t*>((arg0 + 0x138)) = 1;
-}
-}   // namespace f4m_14128c750
-
 // @f4 0x14128c7c0
 // Inventory3DManager::GetBoundObj   inventory3dmanager.cpp:851
 namespace f4m_14128c7d0 {
@@ -2171,69 +2019,6 @@ TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
   return (TESBoundObject*)apItemBase;
 }
 }   // namespace f4m_14128c7d0
-
-// @f4 0x14128dae0
-// Inventory3DManager::UpdateItemTransition   inventory3dmanager.cpp:1024
-namespace f4m_14128daf0 {
-extern "C" void LoadedInventoryModel_Update(void* self);
-
-struct FUN_14128daf0_Struct {
-    uint64_t unk00[6];
-    void* unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-};
-
-extern "C" void Inventory3DManager_UpdateItemTransition(FUN_14128daf0_Struct* self)
-{
-    uint32_t i = 0;
-    if (self->unk40 > 0) {
-        do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->unk30) + (static_cast<uint64_t>(i) * 0xA0));
-            ++i;
-        } while (i < self->unk40);
-    }
-}
-}   // namespace f4m_14128daf0
-
-// @f4 0x14128e110
-// nsInventory3DManager::WorkshopMenuItemLoadTask::~WorkshopMenuItemLoadTask   inventory3dmanager.cpp:184
-namespace f4m_14128e120 {
-class TESObjectREFR;
-class NiAVObject;
-
-namespace nsInventory3DManager {
-    class WorkshopMenuItemLoadTask;
-}
-
-typedef nsInventory3DManager::WorkshopMenuItemLoadTask WorkshopLoadTask;
-
-extern const void* const DAT_142d28d58[];
-extern const void* const DAT_142d28e10[];
-
-uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* reference, uint32_t* handle);
-void DeferredDeleter_Add(const uint32_t* handle);
-void nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(WorkshopLoadTask* task);
-
-// src: RTTI (WorkshopMenuItemLoadTask) and the reference cleanup before base destruction.
-void DestroyWorkshopMenuItemLoadTask(WorkshopLoadTask* task)
-{
-    unsigned char* storage = reinterpret_cast<unsigned char*>(task);
-    *reinterpret_cast<const void* const**>(storage) = DAT_142d28d58;
-    *reinterpret_cast<const void* const**>(storage + 0x60) = DAT_142d28e10;
-    TESObjectREFR*& preview = *reinterpret_cast<TESObjectREFR**>(storage + 0xe0);
-
-    if (preview) {
-        typedef void (*Set3D)(TESObjectREFR*, NiAVObject*, bool);
-        Set3D* dispatch = *reinterpret_cast<Set3D**>(preview);
-        dispatch[136](preview, nullptr, true);
-
-        uint32_t handle;
-        DeferredDeleter_Add(TESObjectREFR_GetHandle(preview, &handle));
-    }
-    nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(task);
-}
-}   // namespace f4m_14128e120
 
 // @f4 0x14128e490
 // nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask::QueueMaterialSwap   inventory3dmanager.cpp:1647
@@ -5208,27 +4993,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_1412928d0* object, void* visitor
     return result;
 }
 }   // namespace f4m_1412928d0
-
-// @f4 0x141292f10
-// BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>   bstsmartpointer.h:116
-namespace f4m_141292f20 {
-extern "C" bool TESForm_IsCreated(void* obj);
-extern "C" void BGSCreatedObjectManager_IncrementRef(void* mgr, void* obj);
-extern "C" void* DAT_1458d0788;
-
-extern "C" void** BSTSmartPointer_ctor(void** self, void* obj)
-{
-    *self = obj;
-    if (obj != nullptr) {
-        if (TESForm_IsCreated(obj)) {
-            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x30) {
-                BGSCreatedObjectManager_IncrementRef(DAT_1458d0788, obj);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_141292f20
 
 // @f4 0x1412933f0
 // BSTArray<LoadedInventoryModel,BSTArrayHeapAllocator>::~BSTArray<LoadedInventoryModel,BSTArrayHeapAllocator>   bstarray.inl:155

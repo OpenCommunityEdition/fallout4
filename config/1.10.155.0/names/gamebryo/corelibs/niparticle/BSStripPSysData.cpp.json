@@ -40,7 +40,6 @@
 "?UpdatePoints@BSStripPSysData@f4m_141c7d930@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@2@@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z"
 },
 "5": {
-"?BSStripPSysData_GetPointSize@f4m_141c7e000@@YAMPEAUObject@1@GG@Z": "?GetPointSize@BSStripPSysData@@QEBAMGG@Z",
 "?CopyMembers@BSStripPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSStripPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CopyMembers@NiPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CreatePointData@BSStripPSysData@f4m_141c7d2c0@@IEAAXG@Z": "?CreatePointData@BSStripPSysData@@IEAAXG@Z",
@@ -48,9 +47,7 @@
 "?LoadBinary@NiPSysData@f4m_141c7d2c0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
 "?NiMalloc@f4m_141c7d160@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiMalloc@f4m_141c7d2c0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiPSysData_SaveBinary@f4m_141c7d3f0@@YAXPEAUBSStripPSysDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
 "?RegisterType_BSStripPSysData@f4m_142af3ef0@@YAXXZ": "`dynamic initializer for 'BSStripPSysData::ms_RTTI''",
-"?SaveBinary@f4m_141c7d3f0@@YAXPEAUBSStripPSysDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@BSStripPSysData@@UEAAXAEAVNiStream@@@Z",
 "BSStripPSysData_GetPointColor": "?GetPointColor@BSStripPSysData@@QEBAPEBVNiColorA@@GG@Z",
 "BSStripPSysData_InitializePoint": "?InitializePoint@BSStripPSysData@@QEAAXG@Z",
 "BSStripPSysData_ctor": "??0BSStripPSysData@@IEAA@XZ",

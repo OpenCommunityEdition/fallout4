@@ -3,8 +3,11 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/niparticle/nimeshpsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
+
+NiMeshPSysData::NiMeshPSysData() : m_bFillPoolsOnLoad(false), m_uiDefaultPoolSize(0) {}
 
 void NiMeshPSysData::CopyMembers(NiMeshPSysData *pkDest, NiCloningProcess &kCloning) {
     NiPSysData::CopyMembers(pkDest, kCloning);

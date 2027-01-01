@@ -149,7 +149,6 @@
 "?hkMapBase_getWithDefault@f4m_1417f2df0@@YAHPEAXUhkDataObject_Handle@1@H@Z": "?getWithDefault@?$hkMapBase@UhkDataObject_Handle@@HUHandleOps@?A0x8f7e67c7@@@@QEBAHUhkDataObject_Handle@@H@Z",
 "?hkMapBase_init@HandleMap@f4m_1417f2f90@@QEAAXPEAXH@Z": "?init@?$hkMapBase@UhkDataObject_Handle@@HUHandleOps@?A0x8f7e67c7@@@@QEAAXPEAXH@Z",
 "?hkMapBase_init@f4m_1417f1cc0@@YAXPEAX@Z": "?init@?$hkMapBase@UhkDataObject_Handle@@HUHandleOps@?A0x8f7e67c7@@@@QEAAXPEAXH@Z",
-"?hkMath_max2@f4m_1417f1070@@YAHHH@Z": "hkMath::max2<int,int>",
 "hkCachedHashMap_dtor": "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMapBase_clearAndDeallocate": "?clearAndDeallocate@?$hkMapBase@UhkDataObject_Handle@@HUHandleOps@?A0x8f7e67c7@@@@QEAAXAEAVhkMemoryAllocator@@@Z",

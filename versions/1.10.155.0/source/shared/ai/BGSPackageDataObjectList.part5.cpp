@@ -118,31 +118,6 @@ bool ObjectListItem::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjec
 }
 }   // namespace f4m_1406ae6c0
 
-// @f4 0x1406ae7d0
-// ObjectListItem::GetRefOrContainer   bgspackagedataobjectlist.cpp:207
-namespace f4m_1406ae7e0 {
-// ObjectListItem_GetRefOrContainer: returns the 32-bit handle at +0x10 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1406ae7e0 {
-    Handle_1406ae7e0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1406ae7e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint32_t handle;  // 10
-
-    Handle_1406ae7e0 ObjectListItem_GetRefOrContainer();
-};
-
-Handle_1406ae7e0 Object_1406ae7e0::ObjectListItem_GetRefOrContainer()
-{
-    return Handle_1406ae7e0(handle);
-}
-}   // namespace f4m_1406ae7e0
-
 // @f4 0x1406ae7e0
 // ObjectListItem::GetObjectA   bgspackagedataobjectlist.cpp:217
 namespace f4m_1406ae7f0 {
@@ -324,67 +299,6 @@ bool ObjectListItem::Validate(BGSPackageDataValidationContext&) const
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(reference);
 }
 }   // namespace f4m_1406ae8d0
-
-// @f4 0x1406ae920
-// ObjectListItem::ObjectListItem   bgspackagedataobjectlist.cpp:43
-namespace f4m_1406ae930 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The handle value that points at nothing.  src: reasoned (.data)
-extern uint32_t BSUntypedPointerHandle_hNull;
-
-// A handle to a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct ObjectRefHandle {
-    ObjectRefHandle() : handle(BSUntypedPointerHandle_hNull) {}
-
-    uint32_t handle;
-};
-
-// The default search radius.  src: reasoned (.data)
-extern float DAT_14371b438;
-
-// A place an AI package can go to.  src: modding community (Buffout 4 PDB, name)
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-// The data of an AI package.  src: modding community (Buffout 4 PDB, name)
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
-// One object an actor package can pick from a list.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ObjectListItem : public IAIWorldLocationHandle, public IPackageData {
-public:
-    ObjectListItem();
-
-    ~ObjectListItem();
-    ObjectRefHandle ref;
-    void* form;
-    uint32_t count;
-    int32_t index;
-    uint32_t flags;
-    float radius;
-};
-
-// src: modding community (Buffout 4 PDB)
-ObjectListItem::ObjectListItem() : form(0), count(1), index(-1), flags(0), radius(DAT_14371b438)
-{
-}
-}   // namespace f4m_1406ae930
 
 // @f4 0x1406ae970
 // ObjectListItem::operator<   bgspackagedataobjectlist.cpp:61
@@ -694,55 +608,6 @@ Arg1* ObjectListIterInterface_End(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_1406aeda0
 
-// @f4 0x1406aedc0
-// BGSPackageDataObjectList::Copy   bgspackagedataobjectlist.cpp:359
-namespace f4m_1406aedd0 {
-extern unsigned char DAT_143734e60[];
-extern unsigned char DAT_143736150[];
-
-struct BGSPackageDataObjectList;
-struct IPackageData;
-
-extern "C" {
-    BGSPackageDataObjectList* RTDynamicCast(const IPackageData* apSource, int vfDelta, const void* pSrcType, const void* pTargetType, int isReference);
-    void BSTArray_CopyTo(void* pSrcArray, void* pDstArray);
-}
-
-// Layout of BGSPackageDataObjectList
-struct BGSPackageDataObjectList {
-    void* vtblLocation;               // 0x00
-    void* vtblPackage;                // 0x08
-    uint64_t nameAndFlags;            // 0x10
-    void* iterInterface;              // 0x18
-    BSTArrayHeapAllocator arrayAlloc; // 0x20
-    BSTArrayBase arrayBase;           // 0x30
-    uint32_t pad34;                   // 0x34
-    float fRadius;                    // 0x38
-};
-
-// Layout from IPackageData subobject (+8)
-struct IPackageData {
-    void* vtblPackage;                // 0x00 (+0x08)
-    uint64_t nameAndFlags;            // 0x08 (+0x10)
-    void* iterInterface;              // 0x10 (+0x18)
-    BSTArrayHeapAllocator arrayAlloc; // 0x18 (+0x20)
-    BSTArrayBase arrayBase;           // 0x28 (+0x30)
-    uint32_t pad2C;                   // 0x2C (+0x34)
-    float fRadius;                    // 0x30 (+0x38)
-};
-
-// src: PDB 1.10.155  BGSPackageDataObjectList::Copy
-void BGSPackageDataObjectList_Copy(IPackageData* thisPtr, const IPackageData* apSource)
-{
-    BGSPackageDataObjectList* source = RTDynamicCast(apSource, 0, DAT_143734e60, DAT_143736150, 0);
-    if (source != nullptr)
-    {
-        BSTArray_CopyTo(&source->arrayAlloc, &thisPtr->arrayAlloc);
-        thisPtr->fRadius = source->fRadius;
-    }
-}
-}   // namespace f4m_1406aedd0
-
 // @f4 0x1406aeed0
 // BGSPackageDataObjectList::Load   bgspackagedataobjectlist.cpp:403
 namespace f4m_1406aeee0 {
@@ -901,43 +766,6 @@ int32_t* BGSPackageDataObjectList_GetRefOrContainer(Object* object, int32_t* res
 }
 }   // namespace f4m_1406af360
 
-// @f4 0x1406af400
-// BGSPackageDataObjectList::GetAcquireType   bgspackagedataobjectlist.cpp:526
-namespace f4m_1406af410 {
-struct TargetStruct_1406af410
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-};
-
-struct SubStruct_1406af410
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-};
-
-extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct_1406af410* self)
-{
-    if (self->unk30 == 0)
-    {
-        return -1;
-    }
-
-    SubStruct_1406af410* sub = (SubStruct_1406af410*)self->unk20;
-    return (int32_t)sub->unk24;
-}
-}   // namespace f4m_1406af410
-
 // @f4 0x1406af420
 // BGSPackageDataObjectList::IsValidTarget   bgspackagedataobjectlist.cpp:544
 namespace f4m_1406af430 {
@@ -956,47 +784,6 @@ bool BGSPackageDataObjectList_IsValidTarget(Owner1406af430* owner, void* b, void
     return Find_f(&owner->table, c, NULL, &out) != -1;
 }
 }   // namespace f4m_1406af430
-
-// @f4 0x1406af480
-// BGSPackageDataObjectList::GetCount   bgspackagedataobjectlist.cpp:571
-namespace f4m_1406af490 {
-// The object behind the owner; only the virtual getter is modelled.
-// src: reasoned name
-class Base {
-public:
-    virtual void* Slot0();
-    virtual void* Slot1();
-    virtual void* Slot2();
-    virtual void* Slot3();
-    virtual void* Slot4();
-    virtual void* Slot5();
-    virtual void* Slot6();
-    virtual void* Slot7();
-    virtual void* Slot8();
-    virtual void* Slot9();
-    virtual void* Get();  // vtable slot 0x50
-
-    uint8_t m_pad08[8];
-};
-
-// The owner of the object.  src: reasoned name
-struct Owner {
-    uint8_t m_pad00[0x20];
-    Base* m_object;     // +0x20
-    uint8_t m_pad28[8];
-    uint32_t m_count;   // +0x30
-};
-
-// Returns the object's value, or NULL when the owner has no entries.
-// src: reasoned name
-void* GetValue(Owner* self)
-{
-    if (self->m_count == 0)
-        return 0;
-
-    return self->m_object->Get();
-}
-}   // namespace f4m_1406af490
 
 // @f4 0x1406af4e0
 // BGSPackageDataObjectList::Clear   bgspackagedataobjectlist.cpp:589
@@ -1482,18 +1269,6 @@ uint32_t HandleArray_1406b0060::Find_f(Reference_1406b0060* target, uint32_t sta
 }
 }   // namespace f4m_1406b0060
 
-// @f4 0x1406b0110
-// FindFirstGreaterEqualSorted<ObjectListItem,ArrayQuickSortFunctor<ObjectListItem>,BSTArrayHeapAllocator,ObjectListItem>   bstarrayalg.inl:262
-namespace f4m_1406b0120 {
-void FindFirstGreaterEqualSorted_f(void* apA, void* apB, void* apC, void* apOut);
-
-void FindFirstGreaterEqualSorted_2(void* apA, void* apB, void* apC)
-{
-	char acBuffer[8];
-	FindFirstGreaterEqualSorted_f(apA, apB, apC, acBuffer);
-}
-}   // namespace f4m_1406b0120
-
 // @f4 0x1406b0220
 // IsInArray<ObjectListItem,ObjectListValidTargetFunctor,BSTArrayHeapAllocator,TESObjectREFR>   bstarrayalg.h:305
 namespace f4m_1406b0230 {
@@ -1504,23 +1279,6 @@ bool IsInArray_f(void* self, void* arg0, void* arg2)
     return Find_f(self, arg0, 0, arg2) != -1;
 }
 }   // namespace f4m_1406b0230
-
-// @f4 0x1406b0240
-// SortedInsert<ObjectListItem,ArrayQuickSortFunctor<ObjectListItem>,BSTArrayHeapAllocator>   bstarrayalg.inl:336
-namespace f4m_1406b0250 {
-extern "C" int32_t FindFirstGreaterEqualSorted_f(void* self, void* param_rdx, void* param_r8, void** out);
-extern "C" void BSTArray_Insert(void* self, uint32_t index, void* value);
-
-extern "C" int32_t SortedInsert_f(void* self, void* param_rdx, void* param_r8)
-{
-    void* local;
-    int32_t index = FindFirstGreaterEqualSorted_f(self, param_rdx, param_r8, &local);
-    if (index != -1) {
-        BSTArray_Insert(self, (uint32_t)index, param_rdx);
-    }
-    return index;
-}
-}   // namespace f4m_1406b0250
 
 // @f4 0x1406b0290
 // SortedInsert<ObjectListItem,BSTArrayHeapAllocator>   bstarrayalg.inl:346
@@ -1648,58 +1406,6 @@ bool Owner_1406b0750::ObjectListValidTargetFunctor_op_call(Holder_1406b0750* hol
     return same;
 }
 }   // namespace f4m_1406b0750
-
-// @f4 0x1406b0b00
-// BSTArray<ObjectListItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1406b0b10 {
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class IAITarget : public IPackageDataAIWorldLocationHandle {};
-class TESForm;
-class ObjectRefHandle {
-    unsigned value;
-public:
-    ObjectRefHandle(const ObjectRefHandle& other) : value(other.value) {}
-};
-extern const ObjectRefHandle BSUntypedPointerHandle_hNull;
-extern const float DAT_14371b438;
-
-class ObjectListItem : public IAITarget {
-    ObjectRefHandle handle;
-    TESForm* form;
-    unsigned count;
-    int index;
-    unsigned flags;
-    float percent;
-public:
-    virtual ~ObjectListItem();
-    ObjectListItem()
-        : handle(BSUntypedPointerHandle_hNull), form(0), count(1), index(-1), flags(0), percent(DAT_14371b438) {}
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-template<>
-// src: PC_PDB_2019 0x1406b0b10
-void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    ObjectListItem* next = static_cast<ObjectListItem*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ObjectListItem;
-}
-}   // namespace f4m_1406b0b10
 
 // @f4 0x142a569c0
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57

@@ -81,90 +81,6 @@ void DisguiseEffect::EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate)
 }
 }   // namespace f4m_140c5b2a0
 
-// @f4 0x140c5b320
-// DisguiseEffect::SaveGame   disguiseeffect.cpp:126
-namespace f4m_140c5b330 {
-// Saves the effect as any active effect, then the value at +0x98.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSSaveFormBuffer)
-class BGSSaveFormBuffer
-{
-public:
-    void BGSSaveGameBuffer_SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t option);   // writes data
-};
-
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    void ActiveEffect_SaveGame(BGSSaveFormBuffer* buffer) const;   // the active effect's own SaveGame
-};
-
-// src: RTTI (DisguiseEffect); the value is named by its offset
-class DisguiseEffect : public ActiveEffect
-{
-public:
-    void DisguiseEffect_SaveGame(BGSSaveFormBuffer* buffer) const;   // SaveGame
-
-    unsigned char unknown008[0x90];
-    uint32_t unknown098;   // 098
-};
-
-void DisguiseEffect::DisguiseEffect_SaveGame(BGSSaveFormBuffer* buffer) const
-{
-    ActiveEffect::ActiveEffect_SaveGame(buffer);
-    buffer->BGSSaveGameBuffer_SaveDataEndian(&unknown098, 4, 4, 0);
-}
-}   // namespace f4m_140c5b330
-
-// @f4 0x140c5b370
-// DisguiseEffect::LoadGame   disguiseeffect.cpp:134
-namespace f4m_140c5b380 {
-struct Object;
-
-struct Member98_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x98];
-	Member98_Object k98;
-};
-
-void ActiveEffect_LoadGame();
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void DisguiseEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	ActiveEffect_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k98, 4, 4);
-}
-}   // namespace f4m_140c5b380
-
-// @f4 0x140c5b3b0
-// DisguiseEffect::FinishLoadGame   disguiseeffect.cpp:142
-namespace f4m_140c5b3c0 {
-void ActiveEffect_FinishLoadGame();
-void DisguiseEffect_InitiateDetectionCheck(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void DisguiseEffect_FinishLoadGame(char* arg0)
-{
-    ActiveEffect_FinishLoadGame();
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x98));
-    if (value2 <= 1) {
-        DisguiseEffect_InitiateDetectionCheck(arg0);
-    }
-}
-}   // namespace f4m_140c5b3c0
-
 // @f4 0x140c5b3e0
 // DisguiseEffect::InitiateDetectionCheck   disguiseeffect.cpp:210
 namespace f4m_140c5b3f0 {
@@ -591,57 +507,6 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_op_call(Cls_140c5b
 }
 }   // namespace f4m_140c5b820
 
-// @f4 0x140c5b8a0
-// DisguiseEffect::Start   disguiseeffect.cpp:183
-namespace f4m_140c5b8b0 {
-extern "C" void* MagicTarget_GetTargetAsActor(void* self);
-extern "C" void PlayerCharacter_SetAssumedIdentity(void* a, void* b);
-extern "C" bool Actor_IsInCombatWithActor(void* self, void* a);
-extern "C" void* pPlayer;
-
-struct Cls_140c5b8b0 {
-    uint8_t unk00[0x58];
-    void* unk58;
-};
-
-extern "C" void DisguiseEffect_Start(Cls_140c5b8b0* self)
-{
-    void* rcx = self->unk58;
-    if (rcx == nullptr) {
-        return;
-    }
-    void* rbx = MagicTarget_GetTargetAsActor(rcx);
-    if (rbx == nullptr) {
-        return;
-    }
-    PlayerCharacter_SetAssumedIdentity(pPlayer, rbx);
-    if (!Actor_IsInCombatWithActor(rbx, pPlayer)) {
-        return;
-    }
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    reinterpret_cast<void(*)(void*)>(vtbl[0x100])(rbx);
-}
-}   // namespace f4m_140c5b8b0
-
-// @f4 0x140c5b910
-// DisguiseEffect::Finish   disguiseeffect.cpp:200
-namespace f4m_140c5b920 {
-uint64_t MagicTarget_GetTargetAsActor(uint64_t);
-uint64_t PlayerCharacter_ClearAssumedIdentity(uint64_t, uint64_t);
-
-extern uint64_t pPlayer;
-
-void DisguiseEffect_Finish(uint64_t arg1)
-{
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    if (!(value41 == 0)) {
-        const uint64_t value181 = pPlayer;
-        const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
-        PlayerCharacter_ClearAssumedIdentity(value181, callResult251);
-    }
-}
-}   // namespace f4m_140c5b920
-
 // @f4 0x140c5ba70
 // <lambda_9ef6b57886aebf1955a521f7832ae31e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c5ba80 {
@@ -696,55 +561,6 @@ bool lambda_2b534564_op_call(const void*, Asset* const& entry)
 }
 }   // namespace f4m_140c5bc30
 
-// @f4 0x140c5bdb0
-// DisguiseEffect::DisguiseEffect   disguiseeffect.cpp:48
-namespace f4m_140c5bdc0 {
-// The constructor of DisguiseEffect: builds the base part, sets its own vtable and clears the 32-bit value at +0x98.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x140c4e360, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_140c5bdc0 {
-public:
-    Base_140c5bdc0() { ActiveEffect_ctor(); }
-    virtual ~Base_140c5bdc0();
-
-    void ActiveEffect_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-};
-
-// src: RTTI
-class DisguiseEffect : public Base_140c5bdc0 {
-public:
-    DisguiseEffect();
-    virtual ~DisguiseEffect();
-
-    uint32_t value;  // 98
-};
-
-DisguiseEffect::DisguiseEffect() : value(0)
-{
-}
-}   // namespace f4m_140c5bdc0
-
 // @f4 0x140c5be50
 // DisguiseEffect::DetectionChecker::`scalar deleting destructor'
 namespace f4m_140c5be60 {
@@ -768,56 +584,6 @@ void* DisguiseEffect_DetectionChecker_scalar_deleting_destructor(void* apArg1, i
     return apArg1;
 }
 }   // namespace f4m_140c5be60
-
-// @f4 0x140c5beb0
-// DisguiseEffect::`scalar deleting destructor'
-namespace f4m_140c5bec0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class DisguiseEffect;
-
-void ActiveEffect_dtor(DisguiseEffect* object);  // DisguiseEffect's destructor
-
-// src: RTTI (slot 0 of DisguiseEffect's vtable, .?AVDisguiseEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
-{
-    ActiveEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c5bec0
-
-// @f4 0x140c5bf30
-// DisguiseEffect::DetectionChecker::InvalidateStoredEffect   disguiseeffect.cpp:68
-namespace f4m_140c5bf40 {
-// DisguiseEffect_DetectionChecker_InvalidateStoredEffect: clears the pointer at +0x30.
-// src: reasoned (name unknown)
-struct Object_140c5bf40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    void*    value;  // 30
-
-    void DisguiseEffect_DetectionChecker_InvalidateStoredEffect();
-};
-
-void Object_140c5bf40::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
-{
-    value = 0;
-}
-}   // namespace f4m_140c5bf40
 
 // @f4 0x142a958e0
 // `anonymous namespace'::`dynamic initializer for 'disguiseRegistrar''   disguiseeffect.cpp:99

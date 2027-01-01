@@ -2,7 +2,6 @@
 "3": {
 "?DAT_142e03db8@f4m_141a97750@@3EA": "??_7hkxIndexBuffer@@6B@",
 "?DAT_142e03db8@f4m_141a97780@@3PAEA": "??_7hkxIndexBuffer@@6B@",
-"?DAT_142e03db8@f4m_141a977a0@@3PAEA": "??_7hkxIndexBuffer@@6B@",
 "?DAT_143840070@f4m_142ae9b70@@3_KA": "hkxIndexBufferClass_Members+0x10",
 "?DAT_145b0c238@f4m_142ae9b80@@3PEBDEB": "?hkxIndexBufferTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_145b0c240@f4m_142ae9b80@@3PEAXEA": "?hkxIndexBufferTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -22,11 +21,9 @@
 "?hkxIndexBufferEnums@f4m_142ae9b00@@3PAEA": "hkxIndexBufferEnums",
 "?hkxIndexBufferIndexTypeEnum@f4m_142ae9b70@@3_KA": "?hkxIndexBufferIndexTypeEnum@@3PEBVhkClassEnum@@EB",
 "?hkxIndexBufferTypeInfo_f@f4m_142ae9b80@@3PEBDEB": "?hkxIndexBufferTypeInfo@@3VhkTypeInfo@@B",
-"?hkxIndexBuffer_ctor@f4m_141a977a0@@YAPEAUObject@1@PEAU21@@Z": "??0hkxIndexBuffer@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkxIndexBufferClass@f4m_142ae9b00@@YAXXZ": "`dynamic initializer for 'hkxIndexBufferClass''",
 "?init_hkxIndexBufferClass_Members@f4m_142ae9b70@@YAXXZ": "`dynamic initializer for 'hkxIndexBufferClass_Members''",
 "?init_hkxIndexBufferTypeInfo@f4m_142ae9b80@@YAXXZ": "`dynamic initializer for 'hkxIndexBufferTypeInfo''",
-"?target_141a978b0@f4m_141a978b0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkxIndexBuffer@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkxIndexBuffer_dtor": "??1hkxIndexBuffer@@UEAA@XZ"
 }

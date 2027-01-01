@@ -42,6 +42,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned long const Scaleform::Alg::Max<unsigned long>(unsigned long, unsigned long);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::ArrayBase();
@@ -96,9 +104,11 @@ template bool Scaleform::Render::Size<unsigned long>::operator!=(Scaleform::Rend
 template Scaleform::Render::TextureFormat *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::TextureFormat *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template unsigned __int64 & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Render::Palette>::operator Scaleform::Render::Palette *() const;
-template Scaleform::Ptr<Scaleform::Render::TextureCache>::operator Scaleform::Render::TextureCache *() const;
-template Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>::operator Scaleform::Render::TextureManagerLocks *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Palette>, Scaleform::Render::Palette *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::RawImage>, Scaleform::Render::RawImage *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Texture>, Scaleform::Render::Texture *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::TextureCache>, Scaleform::Render::TextureCache *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>, Scaleform::Render::TextureManagerLocks *>;
 template Scaleform::Render::Texture * Scaleform::AtomicPtr<Scaleform::Render::Texture>::operator->() const;
 template Scaleform::Render::Palette * Scaleform::Ptr<Scaleform::Render::Palette>::operator->() const;
 template Scaleform::Render::RawImage * Scaleform::Ptr<Scaleform::Render::RawImage>::operator->() const;
@@ -162,7 +172,7 @@ template void Scaleform::AtomicOps<int>::Store_Release(int volatile *, int);
 template void Scaleform::AtomicValueBase<int>::Store_Release(int);
 template void Scaleform::AtomicValueBase<Scaleform::Render::Texture *>::Store_Release(Scaleform::Render::Texture *);
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 template unsigned char const Scaleform::Alg::Min<unsigned char>(unsigned char, unsigned char);
 template Scaleform::Render::Matrix2x4<float>::Matrix2x4(float, float, float, float, float, float, float, float);
 template Scaleform::Render::Rect<unsigned long>::Rect();

@@ -14,6 +14,7 @@
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -99,6 +100,19 @@ void IFormFactory::UnregisterFormFactory(unsigned char aucType) {
         pFormFactoriesA[aucType] = 0;
 }
 
+void IFormFactory::VisitFormFactories(IFormFactory::IFactoryVisitor &arVisitor) {
+    if (bFormFactoriesInitialized) {
+        unsigned int uiValue = 1;
+        for (unsigned int i = 0; i < 159; ++i) {
+            if (uiValue != 1)
+                return;
+            IFormFactory *pIFormFactory = pFormFactoriesA[i];
+            if (pIFormFactory)
+                uiValue = arVisitor.VisitFactory(*pIFormFactory);
+        }
+    }
+}
+
 const char *IFormFactory::GetObjectName() const {
     return 0;
 }
@@ -149,9 +163,11 @@ void TESForm::InitializeDataComponent() {}
 
 void TESForm::ClearData() {}
 
+#ifndef BETAVERSION
 void TESForm::ClearDataComponent() {
     SetFormEditorID("");
 }
+#endif
 
 ENUM_FORM_ID TESForm::GetFormTypeByNumericID(unsigned int aiSearchID) {
     TESForm *pFormByNumericID = GetFormByNumericID(aiSearchID);
@@ -498,6 +514,10 @@ void TESForm::LoadSoundTagComponent(TESFile *apFile) {
         pSoundTagComponent->Load(apFile);
 }
 
+TESFile *TESForm::GetFile(int aiIndex) const {
+    return SourceFiles.GetFile(aiIndex);
+}
+
 TESFile *TESForm::GetOwnerMaster() const {
     return SourceFiles.GetMaster(false);
 }
@@ -642,4 +662,23 @@ unsigned int CountPairs(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAll
     return 0;
 }
 
+const BSTTuple<TESForm *, SharedVal> *GetPairAtIndex(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs,
+                                                     unsigned int auiIndex) {
+    if (apPairs && auiIndex < apPairs->QSize())
+        return &(*apPairs)[auiIndex];
+    return 0;
+}
+
 }  // namespace BGSTypedFormValuePair
+
+Actor *GetAsActor(TESForm *apForm) {
+    if (apForm && apForm->GetFormTypeAsChar() == 65)
+        return static_cast<Actor *>(apForm);
+    return 0;
+}
+
+const Actor *GetAsActor(const TESForm *apForm) {
+    if (apForm && apForm->GetFormTypeAsChar() == 65)
+        return static_cast<const Actor *>(apForm);
+    return 0;
+}

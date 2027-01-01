@@ -5,6 +5,7 @@ namespace BSCoreMessage { extern void (*pfnWarningPrefixFunc)(WARNING_TYPES, cha
 namespace BSCoreMessage { extern bool bWarningDisabledA[34]; }
 namespace BSCoreMessage { extern bool bConvertMessageNewlines; }
 namespace BSCoreMessage { extern const char *WarningContextStrings[34]; }
+namespace BSCoreMessage { extern __declspec(thread) WARNING_TYPES sCurrentWarningContext; }
 
 namespace BSCoreMessage {
 
@@ -37,6 +38,14 @@ void DoWarning(WARNING_TYPES aeContext, const char *apMessage, char *const &arLi
 void DoAssert(const char *apFileName, unsigned int aiLineNumber, const char *apMessage, char *const &arList) {}
 
 void Command(const char *apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2) {}
+
+void SetWarningContext(WARNING_TYPES aeWarningContext) {
+    sCurrentWarningContext = aeWarningContext;
+}
+
+WARNING_TYPES QWarningContext() {
+    return sCurrentWarningContext;
+}
 
 const char *GetWarningContextName(WARNING_TYPES aeType) {
     return WarningContextStrings[aeType];

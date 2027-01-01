@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMeshSectionLockSet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -10,9 +9,7 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hkMeshSection>(hkMeshSection *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkMeshShape const *>(hkMeshShape const **, int, hkMeshShape const *const &, hkTrait::TraitBool<1>);
 template void hkMemUtil::memCpyOneAligned<64, 8>(void *, void const *);
@@ -29,4 +26,3 @@ template hkMeshSection & hkArray<hkMeshSection, hkContainerHeapAllocator>::expan
 template void hkArray<hkMeshShape const *, hkContainerHeapAllocator>::pushBack(hkMeshShape const *const &);
 template void hkArrayBase<hkMeshShape const *>::removeAt(int);
 template void hkArrayBase<hkMeshSection>::removeAt(int);
-#endif

@@ -20,6 +20,19 @@ void NiLookAtController::LoadBinary(NiStream &kStream) {
     kStream.ReadLinkID();
 }
 
+void NiLookAtController::LinkObject(NiStream &kStream) {
+    NiTimeController::LinkObject(kStream);
+    m_pkLookAt = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());
+}
+
+bool NiLookAtController::RegisterStreamables(NiStream &kStream) {
+    if (!NiTimeController::RegisterStreamables(kStream))
+        return false;
+    if (m_pkLookAt)
+        m_pkLookAt->RegisterStreamables(kStream);
+    return true;
+}
+
 void NiLookAtController::SaveBinary(NiStream &kStream) {
     NiTimeController::SaveBinary(kStream);
     NiBinaryStream *rbx = &kStream.Ostr();

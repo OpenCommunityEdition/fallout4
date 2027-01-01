@@ -1,10 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclTransitionSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hclTransitionConstraintSet;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -14,9 +11,7 @@ class __declspec(dllexport) hclTransitionConstraintSet;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 template void hkArrayUtil::construct<hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>>(hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclTransitionConstraintSet::PerParticle>(hclTransitionConstraintSet::PerParticle *, int, hclTransitionConstraintSet::PerParticle const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclTransitionConstraintSet::PerParticle>(hclTransitionConstraintSet::PerParticle *, int, hclTransitionConstraintSet::PerParticle const &, hkTrait::TraitBool<0>);
@@ -44,4 +39,3 @@ template hkArrayBase<hclTransitionConstraintSet::PerParticle> & hkArrayBase<hclT
 template int hkArrayBase<hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>::pushBack(hclTransitionConstraintSet::PerParticle const &);
 template void hkArray<hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
-#endif

@@ -100,6 +100,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -170,6 +171,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::Add<TESBoundObject *>(TESBoundObject *);
 template unsigned int BGSStoryEventManager::AddEvent<BGSRelationshipChangeRankEvent>(BGSRelationshipChangeRankEvent const &);
@@ -189,8 +198,8 @@ template bool BShkbAnimationGraph::SetVariable<NiPoint3>(BSFixedString const &, 
 template bool BShkbAnimationGraph::SetVariable<bool>(BSFixedString const &, bool const &);
 template void BSAnimationGraphManager::VisitActiveGraph<RequestIdleFunctor>(RequestIdleFunctor const &) const;
 template BSFixedString & std::forward<BSFixedString &>(BSFixedString &);
-template void hkVector4f::load<4, 2>(hkHalf const *);
-template void hkSimdFloat32::setReciprocal<1, 1>(hkSimdFloat32 const &);
+template void hkVector4f::load<4, (hkMathIoMode)2>(hkHalf const *);
+template void hkSimdFloat32::setReciprocal<(hkMathAccuracyMode)1, (hkMathDivByZeroMode)1>(hkSimdFloat32 const &);
 template BSScrapArray<BGSHeadPart *>::BSScrapArray();
 template BSScrapArray<TESNPC *>::BSScrapArray();
 template BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::BSTArray();
@@ -241,8 +250,9 @@ template TeleportLink & BSTArray<TeleportLink, BSTArrayHeapAllocator>::operator[
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int);
 template hkStringPtr & hkArrayBase<hkStringPtr>::operator[](int);
 template hkbVariableInfo & hkArrayBase<hkbVariableInfo>::operator[](int);
-template hkRefPtr<hkbBehaviorGraphData>::operator hkbBehaviorGraphData *() const;
-template hkRefPtr<hkbBehaviorGraphStringData>::operator hkbBehaviorGraphStringData *() const;
+template struct EmitConversion<hkEnum<hkbVariableInfo::VariableType, signed char>, hkbVariableInfo::VariableType>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraphData>, hkbBehaviorGraphData *>;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraphStringData>, hkbBehaviorGraphStringData *>;
 template ImageSpaceModifierInstance * NiPointer<ImageSpaceModifierInstance>::operator->() const;
 template BGSQuestObjective *const & BSTArrayConstIterator<BGSQuestObjective *>::operator*() const;
 template TESQuestStage *const & BSTArrayConstIterator<TESQuestStage *>::operator*() const;

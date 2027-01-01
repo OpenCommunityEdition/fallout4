@@ -46,59 +46,6 @@ void ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::SetUniform(const D3
 }}
 }   // namespace f4m_142152070
 
-// @f4 0x142152140
-// Scaleform::Render::HAL::SetUserMatrix   render_hal.h:328
-namespace f4m_142152150 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    Object2* m28; // +0x28
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-
-void Render_HAL_SetUserMatrix(Object* apArg1)
-{
-    apArg1->m28->vf2();
-}
-}   // namespace f4m_142152150
-
-// @f4 0x142152150
-// Scaleform::Render::HAL::SetUserMatrix   render_hal.h:327
-namespace f4m_142152160 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    Object2* m28; // +0x28
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-
-
-void Render_HAL_SetUserMatrix_2(Object* apArg1)
-{
-    apArg1->m28->vf3();
-}
-}   // namespace f4m_142152160
-
 // @f4 0x142152310
 // Scaleform::Render::D3D1x::FenceWrapperList::Shutdown   d3d1x_sync.h:112
 namespace f4m_142152320 {
@@ -592,46 +539,3 @@ void D3D1x_FenceWrapperList_allocateWrapper(Source_142152850* source)
         D3D1x_FenceWrapper_ctor(block, source->unk20, source->unk28);
 }
 }   // namespace f4m_142152850
-
-// @f4 0x142152880
-// Scaleform::Render::HAL::applyBlendModeEnableImpl   render_hal.h:483
-namespace f4m_142152890 {
-// Empty stub: returns immediately without touching any state.
-void Render_HAL_applyBlendModeEnableImpl() {
-}
-}   // namespace f4m_142152890
-
-// @f4 0x142152a10
-// Scaleform::Render::D3D1x::HAL::applyRasterModeImpl   d3d1x_hal.cpp:450
-namespace f4m_142152a20 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-
-void D3D1x_HAL_applyRasterModeImpl(int64_t argument1,int argument2)
-{
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x38690) + 0x158)))((uint64_t)(*(int64_t **)(argument1 + 0x38690)), (uint64_t)(*(uint64_t *)(argument1 + 0x38b50 + (int64_t)argument2 * 8)));
-  return;
-}
-}   // namespace f4m_142152a20
-
-// @f4 0x142152b40
-// Scaleform::Render::HAL::checkState   render_hal.h:753
-namespace f4m_142152b50 {
-struct FlagsHolder_142152b50
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t flags;   
-};
-
-void Render_HAL_checkState_EmitWarnings(void* object);
-
-bool Render_HAL_checkState(FlagsHolder_142152b50* object, uint32_t mask)
-{
-    if ((object->flags & mask) != mask)
-    {
-        Render_HAL_checkState_EmitWarnings(object);
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_142152b50

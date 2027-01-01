@@ -1,15 +1,8 @@
 {
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGSLoadGameBuffer_LoadDataEndian@f4m_140723e50@@YA_K_KPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?DAT_1438cc980@f4m_140723e50@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140723e50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140723dd0@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?MemoryManager_UpdateInitState@f4m_140723e50@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PackageLocation_LoadGame@f4m_140723e50@@YA_K_K0@Z": "?LoadGame@PackageLocation@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?PackageLocation_ctor@f4m_140723e50@@YA_K_K@Z": "??0PackageLocation@@QEAA@XZ",
 "?SaveGame@PackageLocation@f4m_140723dd0@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@PackageLocation@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?SaveGame@TESUseItemPackageData@f4m_140723dd0@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESUseItemPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESUseItemPackageData_LoadGame@f4m_140723e50@@YAXPEAUObject@1@_K@Z": "?LoadGame@TESUseItemPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+"?SaveGame@TESUseItemPackageData@f4m_140723dd0@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESUseItemPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z"
 }
 }

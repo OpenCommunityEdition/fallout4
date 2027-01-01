@@ -8,6 +8,7 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern MEM_CONTEXT etMemContextS;
 
@@ -24,6 +25,11 @@ void BSLightingShaderPropertyUShortController::CopyMembers(BSLightingShaderPrope
     pkDest->uiType = uiType;
 }
 
+void BSLightingShaderPropertyUShortController::LoadBinary(NiStream &kStream) {
+    NiFloatInterpController::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, uiType);
+}
+
 void BSLightingShaderPropertyUShortController::LinkObject(NiStream &kStream) {
     AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
     NiFloatInterpController::LinkObject(kStream);
@@ -31,6 +37,11 @@ void BSLightingShaderPropertyUShortController::LinkObject(NiStream &kStream) {
 
 bool BSLightingShaderPropertyUShortController::RegisterStreamables(NiStream &kStream) {
     return NiFloatInterpController::RegisterStreamables(kStream);
+}
+
+void BSLightingShaderPropertyUShortController::SaveBinary(NiStream &kStream) {
+    NiFloatInterpController::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiType);
 }
 
 bool BSLightingShaderPropertyUShortController::IsEqual(NiObject *pkObject) {

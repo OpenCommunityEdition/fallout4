@@ -498,26 +498,6 @@ void computeInverseVirtualMass3D<hknpVelocityAccumulator>(
 }
 }   // namespace f4m_1417a3370
 
-// @f4 0x1417a4210
-// hknpConstraintSolver::iterateSolveJacobians<hknpCsAtomJacRange,void (__cdecl*)(hknpSimulationThreadContext const &,hknpSolverStepInfo const &,hknpSolverStep const &,hknpCsAtomJacRange const *,hknpSolv   hknpconstraintsolver.inl:65
-namespace f4m_1417a4220 {
-typedef uint64_t vfunc_t(...);
-
-uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *a1,uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6, uint8_t *a7,uint8_t *a8,uint8_t *a9)
-{
-    uint8_t v1;
-
-    v1 = a5[0x20];
-    do {
-        if (a1 != (vfunc_t *)0x0) {
-            (*(vfunc_t *)(a1))(a2,a3,a4,(uint8_t *)a5,a6,a7,a8, a9);
-        }
-        a5 = *(uint8_t **)(a5 + 0x10);
-    } while ((a5 != (uint8_t *)0x0) && (a5[0x20] == v1));
-    return a5;
-}
-}   // namespace f4m_1417a4220
-
 // @f4 0x1417a4640
 // hknpAtomSolverFunctions::solve1dAngular<`anonymous namespace'::hknpVelocityAccumulator,hkpSolverInfo,hknpAtomSolverStep>   hkpsolverfunction.hxx:1100
 namespace f4m_1417a4650 {
@@ -1460,23 +1440,3 @@ hkCommand* hknpSimulationThreadContext::beginCommand(int size) const {
     return cmd;
 }
 }   // namespace f4m_1417a8460
-
-// @f4 0x1417a8bd0
-// hkMatrix3f::setMul   hkmatrix3f.inl:186
-namespace f4m_1417a8be0 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkMatrix3f::*force_emit)(hkQuaternionfParameter, const hkMatrix3f&) = &hkMatrix3f::setMul;
-}   // namespace f4m_1417a8be0
-
-// @f4 0x1417a9100
-// hkSimdFloat32::zeroIfTrue   hkssesimdreal.inl:351
-namespace f4m_1417a9110 {
-void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* src)
-{
-    *dst = _mm_andnot_ps(*src, *dst);
-}
-}   // namespace f4m_1417a9110

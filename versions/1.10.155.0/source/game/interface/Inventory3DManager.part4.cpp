@@ -87,28 +87,6 @@ void Inventory3DManager::HandleEvent(const MouseMoveEvent* event)
 }
 }   // namespace f4m_14128ba20
 
-// @f4 0x14128bf10
-// Inventory3DManager::RotateStoredAmount   inventory3dmanager.cpp:1242
-namespace f4m_14128bf20 {
-extern "C" void Inventory3DManager_RotateModel(void* self, void* value);
-
-struct FUN_14128bf20_Struct {
-    uint8_t unk00[0x120];
-    float unk120;
-};
-
-extern "C" void Inventory3DManager_RotateStoredAmount(FUN_14128bf20_Struct* self)
-{
-    float value = self->unk120;
-    if (value != 0.0f) {
-        struct { float f; uint32_t pad; } local;
-        local.f = value;
-        local.pad = 0;
-        Inventory3DManager_RotateModel(self, &local);
-    }
-}
-}   // namespace f4m_14128bf20
-
 // @f4 0x14128cef0
 // Inventory3DManager::UpdateModelTransform   inventory3dmanager.cpp:894
 namespace f4m_14128cf00 {

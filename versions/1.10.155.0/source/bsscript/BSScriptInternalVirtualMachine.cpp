@@ -1,5 +1,8 @@
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -13,6 +16,7 @@
 #include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptinternalvirtualmachine.h"
 #include "bsscript/bsscriptinternalvirtualmachine.local.h"
+#include "bsscript/bsscriptlinkerprocessor.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscriptstruct.h"
@@ -22,6 +26,7 @@
 #include "shared/tesforms/gameplay/genericstack.h"
 
 extern MEM_CONTEXT etMemContextS;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript { namespace Internal { namespace {
 
@@ -219,9 +224,20 @@ bool WriteEventRelayFunctor::QSuccess() const {
 CollectObjectTypesFunctor::CollectObjectTypesFunctor(BSScrapArray<BSFixedString> &arkTargetArray) : rkTargetArray(arkTargetArray),
                                                      uiCurIndex(0) {}
 
+BSContainer::ForEachResult CollectObjectTypesFunctor::operator()(const BSFixedString &arFixedString, unsigned int auiValue) {
+    rkTargetArray[uiCurIndex] = arFixedString;
+    ++uiCurIndex;
+    return BSContainer::Continue;
+}
+
+DeadlockedStacksCollectionFunctor::DeadlockedStacksCollectionFunctor(const BSTScrapSet<unsigned int> &akPotentiallyDeadlockedStacks) :
+                                                                     kPotentiallyDeadlockedStacks(akPotentiallyDeadlockedStacks) {}
+
 const BSScrapArray<SuspendedStack> &DeadlockedStacksCollectionFunctor::QDeadlockedStacks() const {
     return kDeadlockedStacks;
 }
+
+ScriptNode::ScriptNode(const BSFixedString &asName) : sScriptName(asName) {}
 
 BuildChildReferenceFunctor::BuildChildReferenceFunctor(BSTHashMap<BSFixedString,
                                                        BSTSmartPointer<ScriptNode, BSTSmartPointerIntrusiveRefCount>,
@@ -255,8 +271,27 @@ bool VirtualMachine::Initialize() {
     return true;
 }
 
+void VirtualMachine::SetLinkedCallback(ITypeLinkedCallback *apTypeLinkedCallback) {
+    BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
+    kLinker.SetLinkedCallback(apTypeLinkedCallback);
+}
+
 void VirtualMachine::SetOverstressed(bool abOverstressed) {
     bOverstressed = abOverstressed;
+}
+
+bool VirtualMachine::GetScriptObjectType(const BSFixedString &auiTypeID,
+                                         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arObjType) {
+    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
+    return GetObjectTypeImpl(auiTypeID, arObjType);
+}
+
+bool VirtualMachine::GetScriptStructType(const BSFixedString &asStructTypeName,
+                                         BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &arStructType) {
+    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
+    return GetStructTypeImpl(asStructTypeName, arStructType);
 }
 
 unsigned short VirtualMachine::GetSaveGameVersion() const {

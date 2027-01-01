@@ -120,37 +120,6 @@ void DebrisInstanceNode::CopyTo(DebrisInstanceNode* dest) const
 }
 }   // namespace f4m_142834450
 
-// @f4 0x1428345c0
-// NVFlex::DebrisInstanceNode::~DebrisInstanceNode   debrisinstancenode.cpp:67
-namespace f4m_1428345d0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-struct Object
-{
-	void** pVtable;
-	char pad08[0x140];
-	NiRefObject* p148;
-};
-extern void* DAT_1430970e8[];
-void BSNiNode_dtor(Object* apThis);
-
-void NVFlex_DebrisInstanceNode_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_1430970e8;
-	if (NiRefObject* p148 = apThis->p148)
-	{
-		if (_InterlockedDecrement(&p148->m_uiRefCount) == 0)
-			p148->DeleteThis();
-	}
-	BSNiNode_dtor(apThis);
-}
-}   // namespace f4m_1428345d0
-
 // @f4 0x142834870
 // NVFlex::DebrisInstanceNode::UpdateDownwardPass   debrisinstancenode.cpp:159
 namespace f4m_142834880 {
@@ -563,57 +532,6 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
     }
 }
 }   // namespace f4m_142834b30
-
-// @f4 0x142834e40
-// NVFlex::DebrisInstanceNode::`scalar deleting destructor'
-namespace f4m_142834e50 {
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    virtual void DeleteThis();
-
-    volatile long references;
-};
-
-struct SceneNode
-{
-    const void* dispatch;
-    uint8_t sceneNodeState[0x140];
-};
-
-namespace NVFlex
-{
-    struct DebrisInstanceNode : SceneNode
-    {
-        RefCountedObject* instanceData;
-    };
-}
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern const void* DAT_1430970e8[];
-
-void BSNiNode_dtor(SceneNode* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_destructor(NVFlex::DebrisInstanceNode* node, uint32_t flags)
-{
-    node->dispatch = DAT_1430970e8;
-    RefCountedObject* instance = node->instanceData;
-    if (instance && !_InterlockedDecrement(&instance->references))
-        instance->DeleteThis();
-
-    BSNiNode_dtor(node);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, node, true);
-    }
-    return node;
-}
-}   // namespace f4m_142834e50
 
 // @f4 0x142834ec0
 // NVFlex::DebrisInstanceNode::CachePreviousWorldTransform   debrisinstancenode.inl:13

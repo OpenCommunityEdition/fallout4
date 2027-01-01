@@ -1,6 +1,8 @@
 #include <float.h>
 #include <windows.h>
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/memorycontexttracker.h"
@@ -13,20 +15,28 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourcearchive2.h"
+#include "bsshader/bsshaderproperty.h"
+#include "game/ai/actor.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tes.local.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/havok/loadedareabound.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/misc/bgsgrassmanager.h"
+#include "shared/misc/enums.h"
 #include "shared/misc/gridarray.h"
 #include "shared/misc/gridcell.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
 #include "shared/sky/sky.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
@@ -46,6 +56,12 @@ namespace BSSystemFileStreamer { void SetThreadAffinityEnabled(bool aEnabled); }
 namespace BSTextureStreamer { void SetThreadAffinityEnabled(bool aEnabled); }
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 extern ExteriorCellLoader *pExteriorCellLoader;
+extern SettingT<INISettingCollection> iExteriorBufferSize;
+extern SettingT<INISettingCollection> iInteriorBufferSize;
+namespace { extern BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> TransitionCellA; }
+namespace { extern BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> PreloadedExtCellA; }
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+int BSsprintf(char *, unsigned __int64, const char *, ...);
 
 SettingT<INISettingCollection> iNumHWThreads("iNumHWThreads:General", 4);
 SettingT<INISettingCollection> fFadeToBlackFadeSeconds("fFadeToBlackFadeSeconds:Interface", 1.0f);
@@ -177,6 +193,12 @@ SetCullMarkersFunctor::SetCullMarkersFunctor(bool abCull) : bCull(abCull) {}
 SetCullMarkersMultiBoundFunctor::SetCullMarkersMultiBoundFunctor(bool abCull, const TESObjectSTAT *apBoundMarker) :
                                                                  pBoundMarker(apBoundMarker), bCull(abCull) {}
 
+BSContainer::ForEachResult SetCullMarkersMultiBoundFunctor::operator()(NiPointer<TESObjectREFR> &aspRef) const {
+    if (aspRef && aspRef->Get3D() && aspRef->GetObjectReference() == pBoundMarker)
+        aspRef->Get3D()->SetAppCulled(bCull);
+    return BSContainer::Continue;
+}
+
 }  // namespace
 
 void TES::GetLoadedAreaRect(tagRECT &aOutRect, float afOffsetInside) {
@@ -260,6 +282,26 @@ void TES::LoadGridCell(TESObjectCELL *apCell) {
     }
 }
 
+void TES::CleanTemp3D(TESObjectREFR *apRef) {
+    if (apRef->GetVisibleDistant() && apRef->Get3D() && apRef->HasTemp3D()) {
+        NiAVObject *pGet3D = apRef->Get3D();
+        if (pGet3D->GetParent())
+            pGet3D->GetParent()->DetachChild(apRef->Get3D());
+        apRef->Set3DSimple(0, true);
+        apRef->SetHasTemp3D(false);
+    }
+}
+
+void TES::PreCloneMove(TESObjectREFR *apRef) {
+    if (apRef) {
+        TESObjectREFR *pREFR = apRef->GetFormTypeAsChar() == 65 ? apRef : 0;
+        if (pREFR && static_cast<Actor *>(pREFR)->GetDesiredProcessLevel() <= PROCESS_TYPE_MIDDLE_HIGH) {
+            bool bResult;
+            static_cast<Actor *>(pREFR)->ChangeProcessLevel(bResult, false, false);
+        }
+    }
+}
+
 void TES::CleanUpUnusedTextures(bool abWaitForCompletion) {
     if (bAllowUnusedPurge || abWaitForCompletion)
         BSTextureDB::PurgeUnusedTextures(false);
@@ -301,6 +343,14 @@ void TES::DetachGridCells() {
     pGridCellArray->EnableQueuedCellAttachDetach(true);
 }
 
+unsigned int TES::GetExteriorBufferSize() const {
+    return iExteriorBufferSize.Int();
+}
+
+unsigned int TES::GetInteriorBufferSize() const {
+    return iInteriorBufferSize.Int();
+}
+
 void TES::DetachAllCells() {
     if (&TESDataHandler::QInstance()) {
         GridCellArray *object = pGridCellA;
@@ -329,6 +379,14 @@ bool TES::IsBuffered(TESObjectCELL *apCell) {
         return IsExteriorBuffered(apCell);
     }
     return false;
+}
+
+const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &TES::QTransitionCellA() {
+    return TransitionCellA;
+}
+
+const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &TES::QPreloadedExtCellA() {
+    return PreloadedExtCellA;
 }
 
 void TES::HideSky() {
@@ -366,6 +424,13 @@ TESObjectCELL *TES::GetCurrentCell() {
         return c;
     if (iCurrentGridX != 0x7FFFFFFF && iCurrentGridY != 0x7FFFFFFF)
         return GetGridCellCell(iCurrentGridX, iCurrentGridY);
+    return 0;
+}
+
+unsigned int TES::GetLandMaterialType(const NiPoint3 &aCoord) {
+    TESLandTexture *pLandTexture = GetLandTexture(aCoord);
+    if (pLandTexture)
+        return pLandTexture->GetHavokMaterialType();
     return 0;
 }
 
@@ -439,8 +504,48 @@ RunCellTestFunctor::RunCellTestFunctor(unsigned __int64 auiCellTestStartTime, un
 
 }  // namespace
 
+void TES::UnloadAddonNodes() {
+    spPreloadedAddonNodes = 0;
+}
+
+void TES::UnPreloadForms() {
+    spPreloadedForms = 0;
+}
+
+void TES::UnloadDefaultModels() {
+    spPreloadedDefaultModels = 0;
+    BloodDecalPreload1 = 0;
+}
+
 void TES::SetAllowUnusedPurge(bool abAllow) {
     bAllowUnusedPurge = abAllow;
+}
+
+NavMeshInfoMap *TES::GetNavMeshInfoMap() {
+    if (!pNavMeshInfoMap) {
+        AutoMemContext memContext(MC_NM_METADATA, true, __FILE__, __LINE__);
+        pNavMeshInfoMap = new NavMeshInfoMap;
+    }
+    return pNavMeshInfoMap;
+}
+
+void TES::SetNavMeshInfoMap(NavMeshInfoMap *apNavMeshInfoMap) {
+    if (pNavMeshInfoMap) {
+        AutoMemContext memContext(MC_NM_METADATA, true, __FILE__, __LINE__);
+        delete pNavMeshInfoMap;
+    }
+    pNavMeshInfoMap = apNavMeshInfoMap;
+}
+
+void TES::SetHideLandBlendPassForGridCell(int aiGridX, int aiGridY, bool abFlag) {
+    GridCell *pGet = pGridCellA->Get(aiGridX, aiGridY);
+    if (pGet && pGet->pCell) {
+        for (int i = 0; i < 4; ++i) {
+            BSGeometry *pGeometry = pGet->pCell->GetLand()->GetGeometry(i);
+            if (pGeometry)
+                pGeometry->QShaderProperty()->SetFlag(46, !abFlag);
+        }
+    }
 }
 
 void TES::InitDistantTextureBlending() {
@@ -497,9 +602,22 @@ void AddCellGrassTask::Run() {
     BGSGrassManager::QInstance().AddCellGrass(rCell, &bCancel);
 }
 
+bool AddCellGrassTask::GetDescription(char *apDescription, unsigned int aiSize) const {
+    if (bCancel)
+        BSsprintf(apDescription, aiSize, "AddCellGrass (CANCELED) [%i, %i]", x, y);
+    else
+        BSsprintf(apDescription, aiSize, "AddCellGrass (%i, %i) [%i, %i]", rCell.GetDataX(), rCell.GetDataY(), x, y);
+    return false;
+}
+
 namespace {
 
 CollectReferences::CollectReferences(BSScrapArray<NiPointer<TESObjectREFR> > &arOutArray) : rOutArray(arOutArray) {}
+
+BSContainer::ForEachResult CollectReferences::operator()(const NiPointer<TESObjectREFR> &aspRef) const {
+    rOutArray.Add(aspRef);
+    return BSContainer::Continue;
+}
 
 FindClosestReference::FindClosestReference(const NiPoint3 &arCenter, NiPointer<TESObjectREFR> &aspOutRef) : Center(arCenter),
                                            fClosestDistSqr(FLT_MAX), rspClosestRef(aspOutRef) {}

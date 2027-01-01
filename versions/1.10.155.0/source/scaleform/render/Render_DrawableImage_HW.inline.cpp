@@ -8,7 +8,15 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2D;
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/render/renderer2d.h"
 
-template Scaleform::Render::Size<long>::operator Scaleform::Render::Size<float>() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<Scaleform::Render::Size<long>, Scaleform::Render::Size<float>>;
 template Scaleform::Ptr<Scaleform::Render::FilterPrimitive>::Ptr(Scaleform::Render::FilterPrimitive &);
 template Scaleform::Render::Size<float>::Size();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 67>::operator new(unsigned __int64);

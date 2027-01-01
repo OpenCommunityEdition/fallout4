@@ -87,63 +87,6 @@ void Frame_140283690::PlayerControlsMovementData_Clear() {
 }
 }   // namespace f4m_140283690
 
-// @f4 0x1402837d0
-// MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls   movementhandleragentplayercontrols.cpp:126
-namespace f4m_1402837e0 {
-uint64_t IPipelineStageInterface_dtor(uint64_t);
-uint64_t IMovementQueryDesiredDeltas_dtor(uint64_t);
-uint64_t IMovementInterface_dtor(uint64_t);
-uint64_t MovementHandlerAgent_dtor(uint64_t);
-class DispatchInterface1402837e0_61 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface1402837e0_72 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char DAT_142c69328[];
-extern unsigned char DAT_142c693a0[];
-extern unsigned char DAT_142c693c8[];
-extern unsigned char DAT_142c693e0[];
-extern unsigned char DAT_142c69408[];
-extern unsigned char IMovementSetPlayerControls_TypeString[];
-extern unsigned char IMovementQueryDesiredDeltas_TypeString[];
-
-uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c69328);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(DAT_142c693a0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_142c693c8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(DAT_142c693e0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(DAT_142c69408);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    if (value6 == 0) {
-        const uint64_t callResult1 = IPipelineStageInterface_dtor(arg1 + 0x30);
-        const uint64_t callResult2 = IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
-        const uint64_t callResult3 = IMovementInterface_dtor(arg1 + 0x20);
-        return MovementHandlerAgent_dtor(arg1);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1402837e0_61*>(value6)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface1402837e0_72*>(value9)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    const uint64_t callResult3 = IPipelineStageInterface_dtor(arg1 + 0x30);
-    IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
-    IMovementInterface_dtor(arg1 + 0x20);
-    return MovementHandlerAgent_dtor(arg1);
-}
-}   // namespace f4m_1402837e0
-
 // @f4 0x140283890
 // MovementHandlerAgentPlayerControls::RegisterWithController   movementhandleragentplayercontrols.cpp:135
 namespace f4m_1402838a0 {
@@ -445,55 +388,6 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t arg1, uint64_t arg
 }
 }   // namespace f4m_140284600
 
-// @f4 0x140284690
-// MovementHandlerAgentPlayerControls::SetDampenAccelerationMultiplier   movementhandleragentplayercontrols.cpp:590
-namespace f4m_1402846a0 {
-// Stores a float in the object's field at offset 0x54.
-void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
-{
-    *(float*)((uint8_t*)self + 0x54) = value;
-}
-}   // namespace f4m_1402846a0
-
-// @f4 0x1402846a0
-// MovementHandlerAgentPlayerControls::SetInputType   movementhandleragentplayercontrols.cpp:598
-namespace f4m_1402846b0 {
-void BSReadWriteLock_LockForWrite(void* object);
-void BSReadWriteLock_UnlockWrite(void* object);
-
-// Takes the lock on construction and releases it on destruction.
-struct ScopedLock
-{
-    ScopedLock(void* lock) : held(lock)
-    {
-        BSReadWriteLock_LockForWrite(lock);
-    }
-
-    ~ScopedLock()
-    {
-        if (held != 0)
-            BSReadWriteLock_UnlockWrite(held);
-    }
-
-    void* held;
-};
-
-struct Owner
-{
-    char pad00[0x60];
-    void* unk60;        // 0x60 lock taken around the write
-    int unk68;          // 0x68 value written under the lock
-};
-
-// Stores a value under the object's lock.
-void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
-{
-    ScopedLock lock((void*)&self->unk60);
-
-    self->unk68 = value;
-}
-}   // namespace f4m_1402846b0
-
 // @f4 0x1402846f0
 // MovementHandlerAgentPlayerControls::GetDesiredMovementSpeed   movementhandleragentplayercontrols.cpp:650
 namespace f4m_140284700 {
@@ -656,23 +550,6 @@ void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandl
     return nullptr;
 }
 }   // namespace f4m_140284d60
-
-// @f4 0x140284d90
-// MovementHandlerAgentPlayerControls::GetTweenerAgentType   movementhandleragentplayercontrols.cpp:223
-namespace f4m_140284da0 {
-// An object with at least two virtual functions.
-struct VirtualOwner {
-    virtual void unk00();
-    virtual void unk08();
-};
-
-// MovementHandlerAgentPlayerControls_GetTweenerAgentType: forwards to the object that contains this sub-object, 0x30 bytes before it.  src: reasoned name (placeholder kept)
-void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
-{
-    VirtualOwner* owner = (VirtualOwner*)(self - 0x30);
-    owner->unk08();
-}
-}   // namespace f4m_140284da0
 
 // @f4 0x140285240
 // IdleSelectionMovementData::IdleSelectionMovementData   idleselectionmovementdata.h:71

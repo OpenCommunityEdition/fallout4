@@ -42,6 +42,14 @@ class __declspec(dllexport) hkbSpatialQueryInterface;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -73,7 +81,7 @@ template hkbFootIkDriver::InternalLegData & hkArrayBase<hkbFootIkDriver::Interna
 template hkbFootIkDriver::InternalLegData const & hkArrayBase<hkbFootIkDriver::InternalLegData>::operator[](int) const;
 template hkQuaternionf & hkArrayBase<hkQuaternionf>::operator[](int);
 template bool & hkFixedArray<bool>::operator[](int);
-template hkPadSpu<bool *>::operator bool *() const;
+template struct EmitConversion<hkPadSpu<bool *>, bool *>;
 template hkbFootIkDriverInfo * hkRefPtr<hkbFootIkDriverInfo>::operator->() const;
 template void hkArrayBase<hkbFootIkDriver::InternalLegData>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkQuaternionf>::_clearAndDeallocate(hkMemoryAllocator &);

@@ -4,6 +4,7 @@ class __declspec(dllexport) BSPassByTargetTriggerModifier;
 class __declspec(dllexport) BSIPassByTargetTriggerModifierSingleton;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/source/behavior/custom/modifier/bspassbytargettrigger/bsipassbytargettriggermodifiersingleton.h"
 #include "havok/source/behavior/custom/modifier/bspassbytargettrigger/bspassbytargettriggermodifier.h"
 

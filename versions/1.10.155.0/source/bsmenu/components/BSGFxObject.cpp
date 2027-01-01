@@ -7,6 +7,8 @@ BSGFxObject::BSGFxObjectInit::BSGFxObjectInit(const char *apActionScriptClass, S
                                               unsigned int aConstructorParamsCount) : ActionScriptClass(apActionScriptClass),
                                               pConstructorParamsA(apConstructorParamsA), ConstructorParamsCount(aConstructorParamsCount) {}
 
+BSGFxObject::BSGFxObject() {}
+
 Scaleform::GFx::Value BSGFxObject::GetMemberObjectByPath(const char *apMemberName) const {
     return AcquireFlashObjectByMemberName(*this, apMemberName);
 }

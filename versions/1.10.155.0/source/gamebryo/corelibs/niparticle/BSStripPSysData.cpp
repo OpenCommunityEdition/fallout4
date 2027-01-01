@@ -5,6 +5,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/bsstrippsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void BSStripPSysData::CreatePointData(unsigned short ausMaxNumParticles) {
@@ -64,6 +65,14 @@ bool BSStripPSysData::RegisterStreamables(NiStream &kStream) {
     return NiPSysData::RegisterStreamables(kStream);
 }
 
+void BSStripPSysData::SaveBinary(NiStream &kStream) {
+    NiPSysData::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, usMaxPointCount);
+    NiStreamSaveBinary(kStream, fStartCapSize);
+    NiStreamSaveBinary(kStream, fEndCapSize);
+    NiStreamSaveBinary(kStream, bDoZPrePass);
+}
+
 bool BSStripPSysData::IsEqual(NiObject *pkObject) {
     if (!NiPSysData::IsEqual(pkObject))
         return false;
@@ -73,6 +82,16 @@ bool BSStripPSysData::IsEqual(NiObject *pkObject) {
         || static_cast<BSStripPSysData *>(pkObject)->bDoZPrePass != bDoZPrePass)
         return false;
     return true;
+}
+
+void BSStripPSysData::InitializePoint(unsigned short ausParticle) {
+    pStripList[ausParticle].usPointCount = 0;
+    pStripList[ausParticle].usHighestPointCount = 0;
+    pStripList[ausParticle].usMaxPointCount = usMaxPointCount;
+    pStripList[ausParticle].fLastTime = -FLT_MAX;
+    pStripList[ausParticle].iFirstIndex = -1;
+    pStripList[ausParticle].iLastIndex = 0;
+    pStripList[ausParticle].fTimeOfLastNewSegment = 0.0f;
 }
 
 unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const {
@@ -93,6 +112,10 @@ const NiPoint3 *BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsig
 
 const NiPoint3 *BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint) const {
     return &pStripList[ausParticle].pPointList[ausPoint].kVelocity;
+}
+
+float BSStripPSysData::GetPointSize(unsigned short ausParticle, unsigned short ausPoint) const {
+    return pStripList[ausParticle].pPointList[ausPoint].fSize;
 }
 
 float BSStripPSysData::GetPointRadii(unsigned short ausParticle, unsigned short ausPoint) const {

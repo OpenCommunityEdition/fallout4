@@ -413,30 +413,6 @@ uint64_t TESImageSpaceModifier_GetDialogueIMod()
 }
 }   // namespace f4m_14039b630
 
-// @f4 0x14039be40
-// NiPointer<NiColorInterpolator>::operator NiColorInterpolator *   nismartpointer.h:125
-namespace f4m_14039be50 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14039be50 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_convert(Owner_14039be50* p) { return p->value; }
-}   // namespace f4m_14039be50
-
-// @f4 0x14039be50
-// NiPointer<NiFloatInterpolator>::operator NiFloatInterpolator *   nismartpointer.h:125
-namespace f4m_14039be60 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14039be60 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t NiPointer_op_convert_2(Owner_14039be60* p) { return p->value; }
-}   // namespace f4m_14039be60
-
 // @f4 0x14039be80
 // NiLinColorKey::`vector deleting destructor'
 namespace f4m_14039be90 {

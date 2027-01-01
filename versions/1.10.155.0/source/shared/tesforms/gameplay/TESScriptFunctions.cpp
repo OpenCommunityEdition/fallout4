@@ -1,33 +1,103 @@
+#include <math.h>
+#include "bsaudio/bsaudiomanager.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkcharactercontroller.h"
+#include "bsmain/iomanagerdef.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderproperty.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/gameenums.h"
+#include "game/interface/menus/consolelog.h"
+#include "game/magic/magictarget.h"
 #include "game/misc/taskqueueinterface.h"
+#include "game/savegame/bgssaveloadmanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/serialize/data/util/hkdataobjectutil.local.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/ai/tescondition.h"
+#include "shared/fileio/modelloader.h"
+#include "shared/fileio/tes.h"
 #include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bipedanimdef.h"
+#include "shared/misc/screensplatter.h"
+#include "shared/sharedenums.h"
+#include "shared/sky/sky.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptfunctions.local.h"
 #include "shared/tesforms/gameplay/tesscriptshared.h"
+#include "shared/tesforms/objects/bgstalkingactivator.h"
+#include "shared/tesforms/objects/tescombatstyle.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/imagespacemodifierinstance.h"
+#include "shared/tesforms/world/tesimagespacemodifier.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesweather.h"
 
 extern NiPointer<PlayerCharacter> pPlayer;
+extern TESGlobal *pPlayCredits;
+extern TES *tes;
+extern SettingT<INISettingCollection> bAllowScriptedAutosave;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern SettingT<INISettingCollection> bAllowScriptedForceSave;
+
+bool Script::UnimplementedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    return false;
+}
+
+void Script::HandleMessageMenu(char acButtonPressed) {
+    m_cButtonValue = acButtonPressed;
+}
+
+bool Script::GetDistanceFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDistanceConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetWithinActivateDistanceFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetWithinActivateDistanceConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetInZoneFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetInZoneConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
 
 namespace {
 
@@ -44,6 +114,182 @@ AddToRemoveAFunctor::AddToRemoveAFunctor(BSTArray<TESForm *, BSTArrayHeapAllocat
 
 }  // namespace
 
+bool Script::DuplicateAllItemsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    void *pValue = 0;
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &iValue))
+        return false;
+    if (apRefObject)
+        apRefObject->CopyInventoryList(static_cast<TESObjectREFR *>(pValue), true, true);
+    return true;
+}
+
+bool Script::GetOwnershipFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (!pValue)
+        pValue = pPlayer->GetObjectReference();
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetOwnershipConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    return true;
+}
+
+bool Script::PurgeCellBuffers(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    tes->PurgeBufferedCells();
+    return true;
+}
+
+bool Script::ForceWeather(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &iValue))
+        return false;
+    TaskQueueInterface::GetInstance()->QueueForceWeather(static_cast<TESWeather *>(pValue), iValue != 0);
+    return true;
+}
+
+bool Script::ReleaseWeatherOverride(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    Sky::GetInstance()->ReleaseWeatherOverride();
+    return true;
+}
+
+bool Script::ApplyImageSpaceModifier(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    void *pValue = 0;
+    float fValue = 1.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &fValue))
+        return false;
+    ImageSpaceModifierInstanceForm::Trigger(static_cast<TESImageSpaceModifier *>(pValue), fValue,
+        apRefObject ? apRefObject->Get3D(false) : 0);
+    return true;
+}
+
+bool Script::RemoveImageSpaceModifier(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    void *pValue = 0;
+    float fValue = 1.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &fValue))
+        return false;
+    ImageSpaceModifierInstanceForm::Stop(static_cast<TESImageSpaceModifier *>(pValue));
+    return true;
+}
+
+bool Script::ApplyImageSpaceModifierCrossFade(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    float fValue = 1.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &fValue))
+        return false;
+    ImageSpaceModifierInstanceForm::TriggerCrossFade(static_cast<TESImageSpaceModifier *>(pValue), fValue);
+    return true;
+}
+
+bool Script::RemoveImageSpaceModifierCrossFade(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    float fValue = 1.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fValue))
+        return false;
+    ImageSpaceModifierInstanceForm::StopCrossFade(fValue);
+    return true;
+}
+
+bool Script::ShowViewerStringsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::TriggerHUDShudderFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::SetAllVisible(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    Actor::bAllPointsVisible = iValue != 0;
+    return true;
+}
+
+bool Script::HasLoaded3DFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasLoaded3DConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetActorValueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorValueConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetActorValuePercentFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorValuePercentConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsUniqueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsUniqueConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetPermanentActorValueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetPermanentActorValueConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::SetSizeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    float fValue = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fValue))
+        return false;
+    Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+    if (pActor) {
+        bhkCharacterController *pCharController = pActor->GetCharController();
+        if (pCharController)
+            pCharController->SetSize(fValue);
+    }
+    return true;
+}
+
 bool Script::GetStaminaPercentageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                           unsigned int &auiOffset) {
@@ -58,6 +304,189 @@ bool Script::GetHealthPercentageFunction(const SCRIPT_PARAMETER *apParameters, c
     return GetHealthPercentageConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
 }
 
+bool Script::GetBaseActorValueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetBaseActorValueConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetCauseofDeathFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetCauseofDeathConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsLimbGoneFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsLimbGoneConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetKillingBlowLimbFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKillingBlowLimbConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetCurrentTimeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams;
+    return GetCurrentTimeConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetSecondsPassedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams;
+    return GetSecondsPassedConditionFunction(kConditionCheckParams, apScript, 0, afReturnValue);
+}
+
+bool Script::SkipAnimFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::StopCombatAlarmOnActorFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor) {
+            ProcessLists::QInstance().StopCombatandAlarmonActor(pActor, false);
+            pActor->StopCombat();
+            pActor->SetAngryAtPlayer(false);
+        }
+    }
+    return true;
+}
+
+bool Script::GetScaleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetScaleConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+void Script::SetScaleBase(TESObjectREFR *apRefObject, float afValue) {
+    if (apRefObject) {
+        apRefObject->SetScale(afValue);
+        apRefObject->SetAltered(true);
+    }
+}
+
+bool Script::GetLOSFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetLOSConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::DispelAllSpellsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor)
+            pActor->DispelAllSpells(false);
+    }
+    return true;
+}
+
+bool Script::CalcPathToPointFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ScriptEffectStartFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apScriptLocals && apScriptLocals->m_pScriptEffectData && apScriptLocals->m_pScriptEffectData->m_bScriptEffectStart)
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::ScriptEffectFinishFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apScriptLocals && apScriptLocals->m_pScriptEffectData && apScriptLocals->m_pScriptEffectData->m_bScriptEffectFinish)
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::ScriptEffectUpdateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apScript && &apScript->m_header && apScript->m_header.bIsMagicEffectScript)
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::ScriptEffectElapsedTimeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apScriptLocals && apScriptLocals->m_pScriptEffectData)
+        afReturnValue = apScriptLocals->m_pScriptEffectData->m_fSecondsElapsed;
+    return true;
+}
+
+bool Script::GetDisabledFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDisabledConditionFunction(kConditionCheckParams, apScriptLocals, 0, afReturnValue);
+}
+
+bool Script::GetLockedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetLockedConditionFunction(kConditionCheckParams, apScriptLocals, 0, afReturnValue);
+}
+
+bool Script::GetLockLevelFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetLockLevelConditionFunction(kConditionCheckParams, apScriptLocals, 0, afReturnValue);
+}
+
+bool Script::GetIsLockBrokenFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetIsLockBrokenConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetIsVoiceTypeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetIsVoiceTypeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
 bool Script::CreateFullCopyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                     unsigned int &auiOffset) {
@@ -68,6 +497,209 @@ bool Script::DeleteFullCopyFunction(const SCRIPT_PARAMETER *apParameters, const 
                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                     unsigned int &auiOffset) {
     return true;
+}
+
+bool Script::Autosave(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                      unsigned int &auiOffset) {
+    if (bAllowScriptedAutosave.Bool())
+        pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_AUTO_SAVE);
+    return true;
+}
+
+bool Script::ForceSave(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                       unsigned int &auiOffset) {
+    if (bAllowScriptedForceSave.Bool() && pSaveLoadManager->CanSave(-1))
+        pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_FORCE_SAVE);
+    return true;
+}
+
+bool Script::GetDisease(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                        unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDiseaseConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetClothingValue(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetClothingValueConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::SameFaction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return SameFactionConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::SameRace(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                      unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return SameRaceConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::SameSex(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                     unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return SameSexConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetDetected(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDetectedConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetDead(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDeadConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetDying(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                      unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDyingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetItemCount(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetItemCountConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetComponentCount(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetComponentCountConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetKeywordItemCount(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKeywordItemCountConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::ResetHealthFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    if (apRefObject) {
+        TESObjectREFR *pREFR = apRefObject->GetFormTypeAsChar() == 65 ? apRefObject : 0;
+        if (pREFR)
+            static_cast<Actor *>(pREFR)->RestoreFullHealthAndConditions();
+    }
+    return true;
+}
+
+bool Script::GetEquippedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetEquippedConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetGold(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetGoldConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetSleeping(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetSleepingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetSitting(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                        unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetSittingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsCurrentFurnitureRef(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsCurrentFurnitureRefConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsCurrentFurnitureObj(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsCurrentFurnitureObjConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::CurrentFurnitureHasKeyword(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return CurrentFurnitureHasKeywordConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetTalkedToPC(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetTalkedToPCConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetTalkedToPCParam(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams;
+    return GetTalkedToPCConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
 }
 
 bool Script::GetQuestRunning(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
@@ -432,11 +1064,54 @@ bool Script::GetDeadCount(const SCRIPT_PARAMETER *apParameters, const char *apCo
     return GetDeadCountConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
 }
 
+bool Script::SetAlertFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor)
+            pActor->SetAlert(iValue > 0);
+    }
+    return true;
+}
+
 bool Script::GetAlertFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                               unsigned int &auiOffset) {
     ConditionCheckParams kConditionCheckParams(apRefObject);
     return GetAlertConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetPlantedExplosiveFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetPlantedExplosiveConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::CompleteAllObjectivesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                           float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (pValue)
+        static_cast<TESQuest *>(pValue)->SetAllObjectivesComplete();
+    return true;
+}
+
+bool Script::FailAllObjectivesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (pValue)
+        static_cast<TESQuest *>(pValue)->SetAllObjectivesFailed();
+    return true;
 }
 
 void Script::CheckFlagFunction(unsigned int aiFlag, TESObjectREFR *apRefObject, TESForm *apActionForm, ScriptLocals *apScriptLocals,
@@ -526,6 +1201,71 @@ bool Script::OnDropFunction(const SCRIPT_PARAMETER *apParameters, const char *ap
         return false;
     afReturnValue = 0.0f;
     if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(static_cast<TESForm *>(pValue), 4))
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::OnActivateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject) {
+        if (apRefObject->GetAction(OBJECT_ACTION_ACTIVATE))
+            afReturnValue = 1.0f;
+        apRefObject->ClearAction(OBJECT_ACTION_USE_DEFAULT);
+        apRefObject->ClearAction(OBJECT_ACTION_ACTIVATE);
+    }
+    return true;
+}
+
+bool Script::OnOpenFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(0, 0x10000))
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::OnCloseFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(0, 0x20000))
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::OnGrabFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(0, 0x80000))
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::OnReleaseFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(0, 0x100000))
+        afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::OnDestructionStageChangeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    int iValue = -2147483648;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    afReturnValue = 0.0f;
+    if (apRefObject && apScriptLocals && apScriptLocals->CheckActionFlag(0, 0x200000))
         afReturnValue = 1.0f;
     return true;
 }
@@ -928,6 +1668,46 @@ bool Script::CanHaveFlamesFunction(const SCRIPT_PARAMETER *apParameters, const c
     return true;
 }
 
+bool Script::HasFlamesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    if (apRefObject) {
+        ConditionCheckParams kConditionCheckParams(apRefObject);
+        return HasFlamesConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    }
+    return true;
+}
+
+bool Script::GetOpenStateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    if (apRefObject) {
+        ConditionCheckParams kConditionCheckParams(apRefObject);
+        return GetOpenStateConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    }
+    return true;
+}
+
+bool Script::GetIsCurrentPackageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject && pValue) {
+        ConditionCheckParams kConditionCheckParams(apRefObject);
+        return GetIsCurrentPackageConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    }
+    return true;
+}
+
+bool Script::AddFaceAnimNoteFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConsoleLog::QInstance().PrintLine("Add Face Anim Note no longer supported");
+    return true;
+}
+
 bool Script::GetDayOfWeekFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                   unsigned int &auiOffset) {
@@ -935,11 +1715,292 @@ bool Script::GetDayOfWeekFunction(const SCRIPT_PARAMETER *apParameters, const ch
     return GetDayOfWeekConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
 }
 
+bool Script::IsPCSleepingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams;
+    return IsPCSleepingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsPCAMurdererFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams;
+    return IsPCAMurdererConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::SetCombatStyleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor) {
+            pActor->SetCombatStyle(static_cast<TESCombatStyle *>(pValue));
+            if (pActor->IsPlayerTeammate())
+                pActor->ReDressIfNeeded(false);
+        }
+    }
+    return true;
+}
+
 bool Script::EffectWasDualCastFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &arReturnValue,
                                        unsigned int &arOffset) {
     ConditionCheckParams kConditionCheckParams(apRefObject);
     return EffectWasDualCastConditionFunction(kConditionCheckParams, 0, 0, arReturnValue);
+}
+
+bool Script::IsSwimming(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                        unsigned int &auiOffset) {
+    if (!apRefObject)
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsSwimmingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::SetPlayerSleepHours(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    pPlayer->Sleep(iValue);
+    return true;
+}
+
+bool Script::GetAmountStolenSoldFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetAmountStolenSoldConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetPCExpelledFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetPCExpelledConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetPCFactionMurderFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetPCFactionMurderConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetPlayerEnemyofFactionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetPlayerEnemyofFactionConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    return true;
+}
+
+bool Script::SetPlayerEnemyofFactionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &iValue))
+        return false;
+    if (pValue) {
+        if (iValue != 0)
+            static_cast<TESFaction *>(pValue)->SetPCAnEnemy(true, true);
+        else
+            static_cast<TESFaction *>(pValue)->SetPCAnEnemy(false, true);
+    }
+    return true;
+}
+
+bool Script::GetPCFactionAttackFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetPCFactionAttackConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetDestroyedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetDestroyedConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::HasLinkedRefFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasLinkedRefConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::AdvanceLevelFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    if (pPlayer)
+        pPlayer->SetLevel(pPlayer->GetLevel() + 1);
+    return true;
+}
+
+bool Script::HasMagicEffectFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasMagicEffectConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsSpellTargetFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsSpellTargetConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetSpellUsageNumberFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetSpellUsageNumberConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSModeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSModeConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetVATSQueuedTargetCountUniqueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                    ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSQueuedTargetCountUniqueConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetVATSTargetHeightFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSTargetHeightConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::ShowClassMenu(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ShowNameMenu(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ShowSpellmakingMenu(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::AutoDisplayObjectives(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::GetPersuasionNumberFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetPersuasionNumberConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetTotalPersuasionNumberFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetTotalPersuasionNumberConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetVampireFeedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVampireFeedConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetCannibalFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetCannibalConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::HasBeenEatenFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasBeenEatenConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::HasBeenReadFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasBeenReadConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetIsClassDefaultFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::GetIsMyClassDefaultFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::GetGhostFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetGhostConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
 }
 
 GatherDataFunctor::GatherDataFunctor(TESBoundObject *apObj) : pObj(apObj), bHasObject(false), bObjectIsEquipped(false), usCount(0) {}
@@ -966,6 +2027,207 @@ unsigned short GatherDataFunctor::QItemCount() const {
     return usCount;
 }
 
+bool Script::UnequipAllFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor)
+            pActor->UnequipAll();
+    }
+    return true;
+}
+
+bool Script::UnEquipItemSlotFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    int iValue;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (apRefObject)
+        apRefObject->UnequipArmorFromSlot(static_cast<BIPED_OBJECT>(iValue), false);
+    return true;
+}
+
+bool Script::GetUnconsciousFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetUnconsciousConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::SetRestrainedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor) {
+            if (iValue != 0) {
+                pActor->SetRestrained(true);
+                pActor->ClearPath();
+            } else {
+                pActor->SetRestrained(false);
+            }
+        }
+    }
+    return true;
+}
+
+bool Script::GetRestrainedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetRestrainedConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetOffersServiceNowFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetOffersServiceConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsXBoxFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsXboxConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsPS3Function(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsPS3ConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsPCFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsPCConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsActorUsingATorchFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsActorUsingATorchConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsTimePassingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsTimePassingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::TrapUpdateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::IncrementSkillFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    pPlayer->IncrementSkill(static_cast<const ActorValueInfo *>(pValue), 1);
+    return true;
+}
+
+bool Script::IsHorseStolenFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsHorseStolenConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::IsSneakingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsSneakingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::IsRunningFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsRunningConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::IsSprintingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsSprintingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetWantBlockingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetWantBlockingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::IsBlockingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsBlockingConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::GetFriendHitFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetFriendHitConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
+bool Script::ResetCellFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (pValue)
+        static_cast<TESObjectCELL *>(pValue)->SetDetachTime(0xFFFFFFFF, false);
+    return true;
+}
+
+bool Script::EnableLinkedPathPointsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::DisableLinkedPathPointsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::IsInInteriorFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    IsInInteriorConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+    return true;
+}
+
 bool Script::GetPairedAnimationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                         unsigned int &auiOffset) {
@@ -974,7 +2236,555 @@ bool Script::GetPairedAnimationFunction(const SCRIPT_PARAMETER *apParameters, co
     return true;
 }
 
+bool Script::IsActorVictimFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsActorVictimConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetIdleDoneOnceFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetIdleDoneOnceConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::AddAchievement(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::BeginTrace(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                        unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::SetIgnoreFriendlyHitsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                           float &afReturnValue, unsigned int &auiOffset) {
+    int iValue = -1;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (iValue != -1) {
+        apRefObject->SetIgnoreFriendlyHits(iValue != 0);
+        apRefObject->AddChange(1);
+    }
+    return true;
+}
+
+bool Script::SendCrimeAlarmFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+    if (pValue && pActor)
+        static_cast<Actor *>(pValue)->TrespassAlarm(pActor, pActor->GetObjectReference(), -1);
+    return true;
+}
+
+bool Script::StartMasterFileSeekData(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::DumpMasterFileSeekData(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    return true;
+}
+
+void Script::DamageObjectBase(TESObjectREFR *apRef, float afValue) {
+    apRef->DamageObject(afValue, true);
+}
+
+bool Script::GetLastPlayerActionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetLastPlayerActionConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::SetTalkingActivatorActorFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue);
+    if (apRefObject && apRefObject->GetObjectReference()->GetFormTypeAsChar() == 28)
+        static_cast<BGSTalkingActivator *>(apRefObject->GetObjectReference())->SetTempRef(static_cast<TESObjectREFR *>(pValue));
+    return true;
+}
+
+bool Script::GetTalkingActivatorActorFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetTalkingActivatorActorConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::HasPerkFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasPerkConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::SendSherlockDebugPage(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ShowRepairMenuFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::AddNoteFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (pValue)
+        pPlayer->AddNote(static_cast<TESForm *>(pValue));
+    return true;
+}
+
 DisplayInventoryFunctor::DisplayInventoryFunctor(Actor *apActor, int aiFlags) : pActor(apActor), iFlags(aiFlags) {}
+
+bool Script::ShowCharGenMenu(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ShowLockpickMenu(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    int iValue = 3;
+    ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue);
+    return true;
+}
+
+bool Script::ShowLockpickMenuDebug(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    int iValue = 3;
+    ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue);
+    return true;
+}
+
+bool Script::GetKillerFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKillerConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetKillerObjectFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKillerObjectConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetFactionCombatReactionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetFactionCombatReactionConditionFunction(kConditionCheckParams, pValue, pValue2, afReturnValue);
+}
+
+bool Script::EvaluateSpellConditionsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    MagicTarget *pMagicTarget = apRefObject->GetMagicTarget();
+    if (pMagicTarget)
+        pMagicTarget->EvaluateSpellConditions();
+    return true;
+}
+
+bool Script::ExistsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return ExistsConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::DoesNotExistFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return DoesNotExistConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetGroupMemberCountFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetGroupMemberCountConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetGroupTargetCountFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetGroupTargetCountConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetBroadcastState(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::ForceRadioStationUpdateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::SetAudioMultiThreading(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    int iValue;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (iValue != 0)
+        BSAudioManager::QInstance().ResumeAudioThread();
+    else
+        BSAudioManager::QInstance().SuspendAudioThread();
+    return true;
+}
+
+bool Script::ClearLocationMarkersFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    if (pPlayer->GetParentCell())
+        pPlayer->GetParentCell()->ClearLocationMarkers();
+    return true;
+}
+
+bool Script::IsWaterObjectFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsWaterObjectConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::TriggerScreenBlood(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    ScreenSplatter::Activate(iValue, 0.0f, SCREENSPLATTER_BLOOD);
+    return true;
+}
+
+bool Script::ExitGame(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                      unsigned int &auiOffset) {
+    pPlayCredits->SetValue(1.0f);
+    return true;
+}
+
+bool Script::ShowWarningFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::GetFactionRelationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject && pValue) {
+        ConditionCheckParams kConditionCheckParams(apRefObject);
+        return GetFactionRelationConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    }
+    return true;
+}
+
+bool Script::IsLastPlayedIdleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject && pValue) {
+        ConditionCheckParams kConditionCheckParams(apRefObject);
+        return IsLastPlayedIdleConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    }
+    return true;
+}
+
+bool Script::SetPlayerTeammateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue))
+        return false;
+    if (apRefObject) {
+        TESObjectREFR *pREFR = apRefObject->GetFormTypeAsChar() == 65 ? apRefObject : 0;
+        if (pREFR)
+            static_cast<Actor *>(pREFR)->SetPlayerTeammate(iValue != 0, true, false);
+    }
+    return true;
+}
+
+bool Script::GetPlayerTeammateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetPlayerTeammateConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetPlayerTeammateCountFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetPlayerTeammateCountConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::ClearFactionPlayerEnemyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (pValue)
+        static_cast<TESFaction *>(pValue)->SetPCAnEnemy(false, true);
+    return true;
+}
+
+bool Script::ClearActorsFactionsPlayerEnemyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                    ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    if (apRefObject) {
+        TESObjectREFR *pREFR = apRefObject->GetFormTypeAsChar() == 65 ? apRefObject : 0;
+        if (pREFR)
+            static_cast<Actor *>(pREFR)->RemoveEnemyFlagFromAllFactions();
+    }
+    return true;
+}
+
+bool Script::GetActorCrimePlayerEnemyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorCrimePlayerEnemyConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IsPlayerGrabbedRefFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsPlayerGrabbedRefConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetDestructionStageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetDestructionStageConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetIsUsedItemEquipTypeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetIsUsedItemEquipTypeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetThreatRatioFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetThreatRatioConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::ClearDestructionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    BGSDestructibleObjectForm::ClearDestruction(apRefObject);
+    return true;
+}
+
+bool Script::GetAggroRadiusViolatedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetAggroRadiusViolatedConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetPlayerName(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::GetConcussedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetConcussedConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsCarryableFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsCarryableConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetMapMarkerVisibleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetMapMarkerVisibleConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::ResetInventoryFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    if (apRefObject) {
+        apRefObject->ResetInventory(false);
+        if ((apRefObject->GetFormTypeAsChar() == 65 ? apRefObject : 0) && tes->IsCellLoaded(apRefObject->GetParentCell(), false))
+            ModelLoader::QInstance().QueueReference(apRefObject, IO_TASK_PRIORITY_HIGH, false);
+    }
+    return true;
+}
+
+bool Script::IsGreetingPlayerFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsGreetingPlayerConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetIgnoreCrimeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetIgnoreCrimeConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::IgnoreCrimeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::IsCombatTargetFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsCombatTargetConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSRightAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSRightAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSLeftAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSLeftAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSBackAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSBackAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSBackRightAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSBackRightAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSBackLeftAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSBackLeftAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetVATSFrontAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetVATSFrontAreaFreeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
 
 bool Script::GetVATSRightMinusLeftAreaFreeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
                                                    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
@@ -1073,6 +2883,64 @@ bool Script::SetCritStageFunction(const SCRIPT_PARAMETER *apParameters, const ch
     return true;
 }
 
+bool Script::AbsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                         unsigned int &auiOffset) {
+    float fValue = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fValue))
+        return false;
+    afReturnValue = fabsf(fValue);
+    return true;
+}
+
+bool Script::RadioShutOffFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::IsGoreDisabledFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsGoreDisabledConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetActorsInHighFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorsInHighConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetFullyEnabledActorsInHighFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                 TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                 ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetFullyEnabledActorsInHighConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetActorStaggerDirectionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorStaggerDirectionConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetActorStaggerMagnitudeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetActorStaggerMagnitudeConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetInventoryValueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetInventoryValueConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
 bool Script::EvalActorTextures(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                unsigned int &auiOffset) {
@@ -1082,6 +2950,12 @@ bool Script::EvalActorTextures(const SCRIPT_PARAMETER *apParameters, const char 
 bool Script::DisableAllMinesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                      unsigned int &auiOffset) {
+    return true;
+}
+
+bool Script::KillQuestUpdates(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
     return true;
 }
 
@@ -1096,6 +2970,267 @@ SetAnimationGraphVarFunctor::SetAnimationGraphVarFunctor(const char *apVarName, 
                                                          pVarValOpt1(apVarValOpt1), pVarValOpt2(apVarValOpt2), bSuccessful(false) {}
 
 }  // namespace
+
+bool Script::HasKeywordFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasKeywordConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::AddKeywordFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    if (apRefObject) {
+        apRefObject->AddKeyword(static_cast<const BGSKeyword *>(pValue));
+        afReturnValue = 1.0f;
+    }
+    return true;
+}
+
+bool Script::HasMagicEffectKeywordFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                           float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasMagicEffectKeywordConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::WornHasKeywordFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return WornHasKeywordConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::WornApparelHasKeywordCountFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return WornApparelHasKeywordCountConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetItemHealthPercentFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetItemHealthPercentConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::HasRefTypeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasRefTypeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::LocationHasKeywordFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return LocationHasKeywordConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::LocationHasRefTypeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                        TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                        unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return LocationHasRefTypeConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsInSameSpaceFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsInSameSpaceConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::LocationAllowsResetFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                         unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return LocationAllowsResetConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetInLocationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetInLocationConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetInCurrentLocationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetInCurrentLocationConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetInCurrentLocFormListFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetInCurrentLocFormListConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsInSameLocAsRefFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsInSameLocAsRefConditionFunction(kConditionCheckParams, pValue, pValue2, afReturnValue);
+}
+
+bool Script::IsInSameCurrLocAsRefFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsInSameCurrLocAsRefConditionFunction(kConditionCheckParams, pValue, pValue2, afReturnValue);
+}
+
+bool Script::GetHighestRelationshipRankFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetHighestRelationshipRankConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::GetLowestRelationshipRankFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetLowestRelationshipRankConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::HasFamilyRelationshipAnyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                              TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                              ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasFamilyRelationshipAnyConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
+
+bool Script::HasAssociationTypeAnyFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                           float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return HasAssociationTypeAnyConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::IsLinkedToFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return IsLinkedToConditionFunction(kConditionCheckParams, pValue, pValue2, afReturnValue);
+}
+
+bool Script::GetKeywordDataForCurrentLocationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                                      TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                                      ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKeywordDataForCurrentLocationConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+}
+
+bool Script::GetKeywordDataForLocationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetKeywordDataForLocationConditionFunction(kConditionCheckParams, pValue, pValue2, afReturnValue);
+}
+
+bool Script::SetKeywordDataForLocationFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    void *pValue = 0;
+    void *pValue2 = 0;
+    float fValue = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &pValue2,
+        &fValue))
+        return false;
+    if (pValue && pValue2)
+        static_cast<BGSLocation *>(pValue)->SetKeywordData(static_cast<BGSKeyword *>(pValue2), fValue);
+    return true;
+}
+
+bool Script::SetKeywordDataForLocAliasFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    int iValue = 0;
+    void *pValue = 0;
+    float fValue = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iValue, &pValue,
+        &fValue))
+        return false;
+    if (pScopeQuest) {
+        BGSLocation *pAliasedLoc = pScopeQuest->GetAliasedLoc(iValue);
+        if (pAliasedLoc && pValue)
+            pAliasedLoc->SetKeywordData(static_cast<BGSKeyword *>(pValue), fValue);
+    }
+    return true;
+}
+
+bool Script::GetEventDataFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetEventDataConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
+}
 
 bool Script::IsBleedingOutFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
@@ -1130,6 +3265,13 @@ bool Script::GetIsInSceneFunction(const SCRIPT_PARAMETER *apParameters, const ch
         return GetIsInSceneConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
     }
     return false;
+}
+
+bool Script::GetMovementDirectionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                          unsigned int &auiOffset) {
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    return GetMovementDirectionConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
 }
 
 bool Script::GetRefTypeDeadCountFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,

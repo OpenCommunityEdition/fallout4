@@ -3,7 +3,6 @@
 struct __declspec(dllexport) FffTriHeaderS;
 struct __declspec(dllexport) FffTriMorphS;
 
-#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "facegen/trifileio.hpp"

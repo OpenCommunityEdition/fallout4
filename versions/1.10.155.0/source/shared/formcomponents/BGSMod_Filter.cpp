@@ -24,6 +24,8 @@ void Reader::Init(const Data *apData) {
     uiDataPos = 0;
 }
 
+Tester::Tester(const TestInput &arInput) : rInput(arInput) {}
+
 void Source::InitializeDataComponent() {
     cBuffer.Set("", 0);
 }

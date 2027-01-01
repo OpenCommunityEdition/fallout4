@@ -13,26 +13,6 @@
 #include "BSScrapArray.h"
 #include <new>
 
-// @f4 0x142503c20
-// CheckParameterReachedFunctor::CheckParameterReachedFunctor   movementagentpathfollowerstandard.cpp:3244
-namespace f4m_142503c30 {
-struct Object
-{
-	void** pVtable;
-	unsigned int uiValue;
-};
-extern void* DAT_143030780[];
-void ICheckEndReachedFunctor_ctor(Object* apThis);
-
-Object* CheckParameterReachedFunctor_ctor(Object* apThis)
-{
-	ICheckEndReachedFunctor_ctor(apThis);
-	apThis->pVtable = DAT_143030780;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_142503c30
-
 // @f4 0x142503c80
 // CheckParameterReachedFunctor::IsEndReached   movementagentpathfollowerstandard.cpp:3263
 namespace f4m_142503c90 {
@@ -173,26 +153,6 @@ void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object,
 }
 }   // namespace f4m_142503dc0
 
-// @f4 0x142503dd0
-// CheckGoalReachedFunctor::CheckGoalReachedFunctor   movementagentpathfollowerstandard.cpp:3325
-namespace f4m_142503de0 {
-struct Object
-{
-	void** pVtable;
-	unsigned int uiValue;
-};
-extern void* DAT_1430307a8[];
-void ICheckEndReachedFunctor_ctor(Object* apThis);
-
-Object* CheckGoalReachedFunctor_ctor(Object* apThis)
-{
-	ICheckEndReachedFunctor_ctor(apThis);
-	apThis->pVtable = DAT_1430307a8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_142503de0
-
 // @f4 0x142503fe0
 // CheckGoalReachedFunctor::SaveGame   movementagentpathfollowerstandard.cpp:3360
 namespace f4m_142503ff0 {
@@ -236,29 +196,6 @@ void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, Visitor_1
     visitor->Visit(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace f4m_142504010
-
-// @f4 0x142504020
-// CheckStoppedMovingFunctor::CheckStoppedMovingFunctor   movementagentpathfollowerstandard.cpp:3380
-namespace f4m_142504030 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void ICheckEndReachedFunctor_ctor(ConstructedObject* object);
-
-extern const char DAT_1430307d0;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CheckStoppedMovingFunctor_ctor(ConstructedObject* object)
-{
-    ICheckEndReachedFunctor_ctor(object);
-    object->vtable = &DAT_1430307d0;
-    return object;
-}
-}   // namespace f4m_142504030
 
 // @f4 0x142504070
 // CheckStoppedMovingFunctor::IsEndReached   movementagentpathfollowerstandard.cpp:3392
@@ -995,140 +932,6 @@ void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathF
 }
 }   // namespace f4m_1425048a0
 
-// @f4 0x1425048e0
-// MovementAgentPathFollowerStandard::UnregisterWithController   movementagentpathfollowerstandard.cpp:429
-namespace f4m_1425048f0 {
-class MovementAgentPathFollowerStandard;
-
-extern const void* IMovementQueryPathFollowing_TypeString;  // an interface id
-extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
-
-struct Registry_1425048f0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 10 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Withdraws its two interfaces from the
-// registry kept at +0x198 and forgets the registry.
-void MovementAgentPathFollowerStandard_UnregisterWithController(MovementAgentPathFollowerStandard* object)
-{
-    Registry_1425048f0*& registry = *reinterpret_cast<Registry_1425048f0**>(reinterpret_cast<char*>(object) + 0x198);
-    if (registry) {
-        registry->Remove(&IMovementQueryPathFollowing_TypeString);
-        registry->Remove(&IMovementSetPathFollowing_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_1425048f0
-
-// @f4 0x142504930
-// MovementAgentPathFollowerStandard::GetAgentType   movementagentpathfollowerstandard.cpp:461
-namespace f4m_142504940 {
-extern int DAT_1465948f8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementAgentPathFollowerStandard_GetAgentType()
-{
-    if ((DAT_1465948f8 & 1) == 0)
-    {
-        DAT_1465948f8 = DAT_1465948f8 | 1;
-        BSFixedString_ctor(typeString_f, "Path Follower");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142504940
-
-// @f4 0x142504990
-// MovementAgentPathFollowerStandard::QClassAgentType   movementagentpathfollowerstandard.cpp:471
-namespace f4m_1425049a0 {
-extern int DAT_1465948f8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementAgentPathFollowerStandard_QClassAgentType()
-{
-    if ((DAT_1465948f8 & 1) == 0)
-    {
-        DAT_1465948f8 = DAT_1465948f8 | 1;
-        BSFixedString_ctor(typeString_f, "Path Follower");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1425049a0
-
-// @f4 0x1425049f0
-// MovementAgentPathFollowerStandard::GetAgentSaveType   movementagentpathfollowerstandard.cpp:480
-namespace f4m_142504a00 {
-unsigned char MovementAgentPathFollowerStandard_GetAgentSaveType()
-{
-    return 13;
-}
-}   // namespace f4m_142504a00
-
-// @f4 0x142504a00
-// MovementAgentPathFollowerStandard::QClassAgentSaveType   movementagentpathfollowerstandard.cpp:488
-namespace f4m_142504a10 {
-// Returns a small constant tag.
-unsigned char MovementAgentPathFollowerStandard_QClassAgentSaveType()
-{
-    return 0x0D;
-}
-}   // namespace f4m_142504a10
-
-// @f4 0x142504a10
-// MovementAgentPathFollowerStandard::GetPlannerAgentType   movementagentpathfollowerstandard.cpp:3000
-namespace f4m_142504a20 {
-struct Virtual2
-{
-	virtual void F0();
-	virtual void F1();
-};
-
-void MovementAgentPathFollowerStandard_GetPlannerAgentType(char* apThis)
-{
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
-}
-}   // namespace f4m_142504a20
-
-// @f4 0x142504a30
-// MovementAgentPathFollowerStandard::GetPathManagerAgentType   movementagentpathfollowerstandard.cpp:3007
-namespace f4m_142504a40 {
-struct BSTArray_142504a40
-{
-    void* vftable; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-};
-
-void MovementAgentPathFollowerStandard_GetPathManagerAgentType(BSTArray_142504a40* self)
-{
-    BSTArray_142504a40* other = (BSTArray_142504a40*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray_142504a40*))other->vftable)[1](other);
-}
-}   // namespace f4m_142504a40
-
-// @f4 0x1425051b0
-// MovementAgentPathFollowerStandard::UpdateLargeDelta   movementagentpathfollowerstandard.cpp:1135
-namespace f4m_1425051c0 {
-class MovementAgentPathFollowerStandard;
-
-void MovementAgentPathFollowerStandard_UpdateLargeDelta(MovementAgentPathFollowerStandard*)
-{
-}
-}   // namespace f4m_1425051c0
-
 // @f4 0x1425056c0
 // MovementAgentPathFollowerStandard::PathManagerUpdate   movementagentpathfollowerstandard.cpp:1253
 namespace f4m_1425056d0 {
@@ -1294,44 +1097,6 @@ void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, char
 }
 }   // namespace f4m_142505820
 
-// @f4 0x1425059b0
-// MovementAgentPathFollowerStandard::GetTweenerAgentType   movementagentpathfollowerstandard.cpp:1387
-namespace f4m_1425059c0 {
-// MovementAgentPathFollowerStandard_GetTweenerAgentType -- virtual slot 1 thunk of MovementAgentPathFollowerStandard.
-// The incoming object pointer sits 0x48 past the subobject that owns the vtable;
-// adjust it back and tail-call that vtable's slot 1.
-// src: RTTI (class key and virtual slot from the owner metadata).
-struct MovementAgentPathFollowerStandard_Base {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-};
-
-void MovementAgentPathFollowerStandard_GetTweenerAgentType(void* self) {
-    MovementAgentPathFollowerStandard_Base* base =
-        (MovementAgentPathFollowerStandard_Base*)((unsigned char*)self - 0x48);
-    base->slot1();
-}
-}   // namespace f4m_1425059c0
-
-// @f4 0x1425059d0
-// MovementAgentPathFollowerStandard::Update   movementagentpathfollowerstandard.cpp:1394
-namespace f4m_1425059e0 {
-class MovementAgentPathFollowerStandard;
-
-// src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Copies the six
-// 32-bit values at +0x108 (two points) into the output.
-void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard* object, void* unused, uint32_t* out)
-{
-    const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(object) + 0x108);
-    out[0] = values[0];
-    out[1] = values[1];
-    out[2] = values[2];
-    out[3] = values[3];
-    out[4] = values[4];
-    out[5] = values[5];
-}
-}   // namespace f4m_1425059e0
-
 // @f4 0x142505a20
 // MovementAgentPathFollowerStandard::QLastGoalReached   movementagentpathfollowerstandard.cpp:1401
 namespace f4m_142505a30 {
@@ -1488,15 +1253,6 @@ bool MovementAgentPathFollowerStandard_QLastPathInterrupted(MovementAgentPathFol
     return *reinterpret_cast<uint32_t*>(bytes + 0x180) == 9;
 }
 }   // namespace f4m_142505ab0
-
-// @f4 0x142505af0
-// MovementAgentPathFollowerStandard::QCurrentPathParameter   movementagentpathfollowerstandard.cpp:1430
-namespace f4m_142505b00 {
-float MovementAgentPathFollowerStandard_QCurrentPathParameter(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x168);
-}
-}   // namespace f4m_142505b00
 
 // @f4 0x142505b00
 // MovementAgentPathFollowerStandard::IsPathing   movementagentpathfollowerstandard.cpp:1436
@@ -2655,28 +2411,6 @@ void MovementAgentPathFollowerStandard_FinishLoadGame(Follower_142507940* owner)
 }
 }   // namespace f4m_142507940
 
-// @f4 0x142507a10
-// MovementAgentPathFollowerStandard::GetHandlerAgentType   movementagentpathfollowerstandard.cpp:2993
-namespace f4m_142507a20 {
-// The record that holds this part at 0x40 (virtual 0x08).
-class FUN_142507a20_Outer
-{
-public:
-    virtual void Unk00();
-    virtual void Run();
-};
-
-struct FUN_142507a20_Inner
-{
-    void MovementAgentPathFollowerStandard_GetHandlerAgentType();
-};
-
-void FUN_142507a20_Inner::MovementAgentPathFollowerStandard_GetHandlerAgentType()
-{
-    reinterpret_cast<FUN_142507a20_Outer*>(reinterpret_cast<char*>(this) - 0x40)->Run();
-}
-}   // namespace f4m_142507a20
-
 // @f4 0x142507a30
 // MovementAgentPathFollowerStandard::UpdateSmallDelta   movementagentpathfollowerstandard.cpp:3015
 namespace f4m_142507a40 {
@@ -2845,105 +2579,6 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(MovementHandlerAgentUpd
 }
 }   // namespace f4m_142507a40
 
-// @f4 0x142507b10
-// MovementAgentPathFollowerStandard::UpdateLargeDelta   movementagentpathfollowerstandard.cpp:3033
-namespace f4m_142507b20 {
-class MovementAgentPathFollowerStandard;
-
-void MovementAgentPathFollowerStandard_UpdateLargeDelta_2(MovementAgentPathFollowerStandard*)
-{
-}
-}   // namespace f4m_142507b20
-
-// @f4 0x142507b20
-// MovementAgentPathFollowerStandard::RecalculateNextActionNode   movementagentpathfollowerstandard.cpp:3219
-namespace f4m_142507b30 {
-class MovementAgentPathFollowerStandard;
-
-// src: reasoned layout from this function: the followed path (its node count at +0xA0)
-struct StandardFollowedPath {
-    uint8_t unk00[0xa0];
-    uint32_t nodeCount;  // A0
-};
-
-// src: reasoned layout: the path's speed source (slot 1 gives the current speed)
-class StandardPathSpeed {
-public:
-    virtual void Slot00();
-    virtual float GetSpeed();  // slot 1
-};
-
-// src: reasoned layout: the follower's path data (its speed source at +0x100)
-struct StandardPathData {
-    uint8_t unk000[0x100];
-    StandardPathSpeed* speed;  // 100
-};
-
-float MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(MovementAgentPathFollowerStandard* follower);  // the speed at the end of the path
-void MovementAgentPathFollowerStandard_SetNextActionParameter(MovementAgentPathFollowerStandard* follower);   // moves the follower to its current node
-
-// src: RTTI (MovementAgentPathFollowerStandard, its base at +0x28); fields from this function
-struct PathFollowerStandardPartView {
-    uint8_t unk000[0x188];
-    StandardPathData* pathData;    // 188
-    StandardFollowedPath* path;    // 190
-    uint8_t unk198[0x1c0 - 0x198];
-    float speed;                   // 1C0
-    uint32_t currentNode;          // 1C4
-    uint8_t unk1C8[8];
-    bool speedValid;               // 1D0
-};
-
-// src: RTTI (slot 28 of MovementAgentPathFollowerStandard's vtable for its base at +0x28); the function's name is not
-// known. Jumps to the node for the given position, then takes the speed from the path (or the end speed on the last
-// node).
-void MovementAgentPathFollowerStandard_RecalculateNextActionNode(PathFollowerStandardPartView* part, float position)
-{
-    if (part->path->nodeCount == 0) {
-        return;
-    }
-    MovementAgentPathFollowerStandard* follower = reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28);
-    part->currentNode = static_cast<uint32_t>(position);
-    MovementAgentPathFollowerStandard_SetNextActionParameter(follower);
-    float speed;
-    if (part->path && part->currentNode < part->path->nodeCount - 1) {
-        speed = part->pathData->speed->GetSpeed();
-    } else {
-        speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(follower);
-    }
-    part->speed = speed;
-    part->speedValid = true;
-}
-}   // namespace f4m_142507b30
-
-// @f4 0x142507bb0
-// MovementAgentPathFollowerStandard::StartRotatingTowardsGoal   movementagentpathfollowerstandard.cpp:853
-namespace f4m_142507bc0 {
-struct Vec3 { float x, y, z; };
-extern Vec3 NiPoint3_INFINITY_POINT3;
-struct Params { unsigned int state; Vec3 dir; float offset; float minA; float minB; };
-struct Sub { void PathFollowerStateTurnToAngle_Init(Params*); };
-struct Obj {
-    char pad[0x68]; Sub sub; char pad2[0x1a8 - 0x69]; unsigned int mode; char pad3[0x2c]; Sub* active;
-    void MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(Params*);
-    void MovementAgentPathFollowerStandard_StartRotatingTowardsGoal();
-};
-void Obj::MovementAgentPathFollowerStandard_StartRotatingTowardsGoal() {
-    Params p;
-    p.state = 0;
-    p.dir.x = NiPoint3_INFINITY_POINT3.x;
-    p.dir.y = NiPoint3_INFINITY_POINT3.y;
-    p.dir.z = NiPoint3_INFINITY_POINT3.z;
-    p.offset = 0.0f;
-    p.minA = 3.402823466e+38f;
-    p.minB = 3.402823466e+38f;
-    MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(&p);
-    sub.PathFollowerStateTurnToAngle_Init(&p);
-    active = &sub;
-    mode = 7;
-}
-}   // namespace f4m_142507bc0
-
 // @f4 0x142507d90
 // MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint   movementagentpathfollowerstandard.cpp:1036
 namespace f4m_142507da0 {
@@ -2978,100 +2613,6 @@ void MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint(Object_142507
     self->unk1a8 = 0xd;
 }
 }   // namespace f4m_142507da0
-
-// @f4 0x142508030
-// MovementAgentPathFollowerStandard::StartLoadedPathCompleteState   movementagentpathfollowerstandard.cpp:826
-namespace f4m_142508040 {
-struct Object;
-struct Type1_1b0;
-
-struct Memberd0_Object
-{
-	char data[0x78];
-};
-
-struct Member148_Object
-{
-	char data[0x28];
-};
-
-struct Member170_Object
-{
-	char data[0x38];
-};
-
-struct Object
-{
-	char pad00[0xd0];
-	Memberd0_Object kd0;
-	Member148_Object k148;
-	Member170_Object k170;
-	unsigned int u1a8;
-	char pad1ac[0x4];
-	Type1_1b0* p1b0;
-	char pad1b8[0x20];
-	void* p1d8;
-};
-
-struct Type1_1b0
-{
-	char pad00[0x90];
-	float f90;
-};
-
-unsigned __int64 PathFollowerStateKeepLastDirection_Init(void*, void*, float, void*);
-
-void MovementAgentPathFollowerStandard_StartLoadedPathCompleteState(Object* apThis)
-{
-	Type1_1b0* v0 = apThis->p1b0;
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init(&apThis->kd0, &apThis->k170, apThis->p1b0->f90, &apThis->k148);
-	unsigned __int64 v1 = r0;
-	apThis->p1d8 = &apThis->kd0;
-	apThis->u1a8 = 0xa;
-}
-}   // namespace f4m_142508040
-
-// @f4 0x142508090
-// MovementAgentPathFollowerStandard::StartWaitingForFullStopState   movementagentpathfollowerstandard.cpp:839
-namespace f4m_1425080a0 {
-struct Object;
-
-struct Memberd0_Object
-{
-	char data[0x78];
-};
-
-struct Member148_Object
-{
-	char data[0x28];
-};
-
-struct Member170_Object
-{
-	char data[0x38];
-};
-
-struct Object
-{
-	char pad00[0xd0];
-	Memberd0_Object kd0;
-	Member148_Object k148;
-	Member170_Object k170;
-	unsigned int u1a8;
-	char pad1ac[0x2c];
-	void* p1d8;
-};
-
-unsigned __int64 PathFollowerStateKeepLastDirection_Init(void*, void*, float, void*);
-
-void MovementAgentPathFollowerStandard_StartWaitingForFullStopState(Object* apThis)
-{
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
-	unsigned __int64 v0 = r0;
-	apThis->p1d8 = &apThis->kd0;
-	apThis->u1a8 = 8;
-}
-}   // namespace f4m_1425080a0
 
 // @f4 0x1425080e0
 // MovementAgentPathFollowerStandard::StartPlayStartIdleState   movementagentpathfollowerstandard.cpp:865
@@ -3137,104 +2678,6 @@ void Controller::MovementAgentPathFollowerStandard_StartPlayStartIdleState(Sourc
     self.Reset();
 }
 }   // namespace f4m_1425080f0
-
-// @f4 0x142508a80
-// MovementAgentPathFollowerStandard::StartPathInterruptedState   movementagentpathfollowerstandard.cpp:1107
-namespace f4m_142508a90 {
-struct Component;
-struct VectorParameters;
-struct ComponentContext;
-
-void PathFollowerStateKeepLastDirection_Init(Component* component, const VectorParameters* vector, float initialValue,
-                   ComponentContext* context);
-
-struct ComponentOwner
-{
-    void MovementAgentPathFollowerStandard_StartPathInterruptedState();
-
-    template<class T>
-    T& FieldAt(size_t offset)
-    {
-        return *reinterpret_cast<T*>(reinterpret_cast<char*>(this) + offset);
-    }
-};
-
-void ComponentOwner::MovementAgentPathFollowerStandard_StartPathInterruptedState()
-{
-    const size_t componentOffset = 0xd0;
-    const size_t contextOffset = 0x148;
-    const size_t vectorOffset = 0x170;
-    const size_t modeOffset = 0x1a8;
-    const size_t activeComponentOffset = 0x1d8;
-
-    Component& component = FieldAt<Component>(componentOffset);
-    PathFollowerStateKeepLastDirection_Init(&component, &FieldAt<VectorParameters>(vectorOffset), 0.0f,
-                  &FieldAt<ComponentContext>(contextOffset));
-    FieldAt<Component*>(activeComponentOffset) = &component;
-    FieldAt<uint32_t>(modeOffset) = 9;
-}
-}   // namespace f4m_142508a90
-
-// @f4 0x142508ad0
-// MovementAgentPathFollowerStandard::StartWaitForPathUpdateState   movementagentpathfollowerstandard.cpp:1116
-namespace f4m_142508ae0 {
-struct Object;
-
-struct Memberd0_Object
-{
-	char data[0x78];
-};
-
-struct Member148_Object
-{
-	char data[0x28];
-};
-
-struct Member170_Object
-{
-	char data[0x38];
-};
-
-struct Object
-{
-	char pad00[0xd0];
-	Memberd0_Object kd0;
-	Member148_Object k148;
-	Member170_Object k170;
-	unsigned int u1a8;
-	char pad1ac[0x2c];
-	void* p1d8;
-};
-
-unsigned __int64 PathFollowerStateKeepLastDirection_Init(void*, void*, float, void*);
-
-void MovementAgentPathFollowerStandard_StartWaitForPathUpdateState(Object* apThis)
-{
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
-	unsigned __int64 v0 = r0;
-	apThis->p1d8 = &apThis->kd0;
-	apThis->u1a8 = 0xb;
-}
-}   // namespace f4m_142508ae0
-
-// @f4 0x142508b60
-// MovementAgentPathFollowerStandard::StartMovingOnPathAfterRotation   movementagentpathfollowerstandard.cpp:1087
-namespace f4m_142508b70 {
-extern "C" void PathFollowerStateFollowPathToParameter_Init_2(void* self);
-
-extern "C" void MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint32_t value = 0xD;
-    if (*reinterpret_cast<uint32_t*>(p + 0x1A8) == 0x10) {
-        value = 4;
-    }
-    void* ptr = p + 0x90;
-    *reinterpret_cast<uint32_t*>(p + 0x1A8) = value;
-    PathFollowerStateFollowPathToParameter_Init_2(ptr);
-    *reinterpret_cast<void**>(p + 0x1D8) = ptr;
-}
-}   // namespace f4m_142508b70
 
 // @f4 0x14250a0f0
 // MovementAgentPathFollowerStandard::ShouldRotateAtGoal   movementagentpathfollowerstandard.cpp:2291
@@ -3673,25 +3116,6 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
         ((void(__fastcall*)(MovementMessage*, int))pMessage->__vftable[0])(pMessage, 1);
 }
 }   // namespace f4m_14250a940
-
-// @f4 0x14250aac0
-// MovementAgentPathFollowerStandard::OnPlayIdleResult   movementagentpathfollowerstandard.cpp:2985
-namespace f4m_14250aad0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PathFollowerStatePlayIdle_OnPlayIdleResult(void*);
-
-void MovementAgentPathFollowerStandard_OnPlayIdleResult(Object* apArg1)
-{
-    PathFollowerStatePlayIdle_OnPlayIdleResult(&apArg1->m18);
-}
-}   // namespace f4m_14250aad0
 
 // @f4 0x14250aad0
 // MovementAgentPathFollowerStandard::SelectIdleResultIncRef   movementagentpathfollowerstandard.cpp:2595
@@ -4223,78 +3647,6 @@ Mapper::Mapper(const void* apFirst, const void* apSecond, const void* apThird) {
 }
 }   // namespace f4m_14250b3d0
 
-// @f4 0x14250b610
-// BSScrapArray<ICheckEndReachedFunctor const *>::~BSScrapArray<ICheckEndReachedFunctor const *>
-namespace f4m_14250b620 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_14250b620
-
-// @f4 0x14250b6f0
-// `anonymous namespace'::CheckEndReachedFunctorMapper::~CheckEndReachedFunctorMapper   movementagentpathfollowerstandard.cpp:2416
-namespace f4m_14250b700 {
-extern char DAT_143030cb0[];
-
-void BSScrapArrayAllocator_Deallocate(void*);
-void BSTArrayBase_dtor(void*);
-void ICheckEndReachedFunctorMapper_dtor(void*);
-
-struct CheckEndReachedFunctorMapperItems : public BSScrapArrayAllocator
-{
-    uint32_t size;
-
-    ~CheckEndReachedFunctorMapperItems()
-    {
-        if (this->data != 0) {
-            BSScrapArrayAllocator_Deallocate(this);
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(&this->size);
-    }
-};
-
-class CheckEndReachedFunctorMapper
-{
-public:
-    void* vftable;
-    CheckEndReachedFunctorMapperItems items;
-
-    void CheckEndReachedFunctorMapper_dtor();
-};
-
-void CheckEndReachedFunctorMapper::CheckEndReachedFunctorMapper_dtor()
-{
-    ((void**)this)[0] = (void*)&DAT_143030cb0;
-    this->items.~CheckEndReachedFunctorMapperItems();
-    ICheckEndReachedFunctorMapper_dtor(this);
-}
-}   // namespace f4m_14250b700
-
 // @f4 0x14250b760
 // PathFollowerStateUpdateData::~PathFollowerStateUpdateData
 namespace f4m_14250b770 {
@@ -4341,54 +3693,6 @@ extern "C" void PathFollowerStateUpdateData_dtor(Cls_14250b770* self)
 }
 }   // namespace f4m_14250b770
 
-// @f4 0x14250ba80
-// `anonymous namespace'::CheckEndReachedFunctorMapper::`scalar deleting destructor'
-namespace f4m_14250ba90 {
-extern "C" {
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-    void MemoryManager_Deallocate(char*, void*, bool);
-    void BSTArrayBase_dtor(void*);
-    void BSScrapArrayAllocator_Deallocate(void*);
-    void ICheckEndReachedFunctorMapper_dtor(void*);
-    extern char DAT_143030cb0[];
-}
-
-typedef struct {
-    void* scrapHeap;
-    void* data;
-    unsigned int capacity;
-    char pad[4];
-} Alloc;
-
-typedef struct {
-    void* vptr;
-    Alloc alloc;
-    unsigned int size;
-} Obj;
-
-// src: PC_PDB_2019 0x14250ba90
-void* CheckEndReachedFunctorMapper_scalar_deleting_destructor(Obj* obj, unsigned int flags)
-{
-    void** pv = &obj->vptr;
-    unsigned int* pSize = &obj->size;
-    *pv = DAT_143030cb0;
-    if (obj->alloc.data != 0) {
-        BSScrapArrayAllocator_Deallocate(&obj->alloc);
-        *pSize = 0;
-    }
-    BSTArrayBase_dtor(pSize);
-    ICheckEndReachedFunctorMapper_dtor(obj);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, obj, false);
-    }
-    return obj;
-}
-}   // namespace f4m_14250ba90
-
 // @f4 0x14250be50
 // MovementAgentPathFollowerStandard::`scalar deleting destructor'
 namespace f4m_14250be60 {
@@ -4425,28 +3729,6 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::MovementAg
     return this;
 }
 }   // namespace f4m_14250be60
-
-// @f4 0x14250c0d0
-// `anonymous namespace'::CheckEndReachedFunctorMapper::GetCheckEndReachedFunctorFromIndex   movementagentpathfollowerstandard.cpp:2427
-namespace f4m_14250c0e0 {
-// CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex: entry a_index of the pointer array at +0x10, or null when a_index is not below the count at +0x20.
-// src: reasoned (name unknown)
-struct Object_14250c0e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void**   data;  // 10
-    uint32_t capacity;  // 18
-    uint32_t unk1C;  // 1C
-    uint32_t count;  // 20
-
-    void* CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex(uint32_t a_index);
-};
-
-void* Object_14250c0e0::CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex(uint32_t a_index)
-{
-    return a_index < count ? data[a_index] : 0;
-}
-}   // namespace f4m_14250c0e0
 
 // @f4 0x14250c0f0
 // `anonymous namespace'::CheckEndReachedFunctorMapper::GetCheckEndReachedFunctorIndex   movementagentpathfollowerstandard.cpp:2421
@@ -4582,14 +3864,3 @@ void destroy_autoRegisterMovementAgentPathFollowerStandard()
     DAT_1465948e8 = &DAT_142c69048;
 }
 }   // namespace f4m_142c02840
-
-// @f4 0x142c02a40
-// `MovementAgentPathFollowerStandard::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c02a50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c02a50

@@ -1142,29 +1142,6 @@ void hkbProjectAssetManager::setPhysicsInterface(hkbPhysicsInterface* physicsInt
 }
 }   // namespace f4m_141992970
 
-// @f4 0x1419929f0
-// hkbProjectAssetManager::CharacterInfo::CharacterInfo   hkbprojectassetmanager.cpp:46
-namespace f4m_141992a00 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
-};
-
-void hkStringPtr_ctor_2(void*, int);
-
-void* hkbProjectAssetManager_CharacterInfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    hkStringPtr_ctor_2(&apArg1->m10, 0);
-    return apArg1;
-}
-}   // namespace f4m_141992a00
-
 // @f4 0x141992a20
 // hkbProjectAssetManager::init   hkbprojectassetmanager.cpp:61
 namespace f4m_141992a30 {

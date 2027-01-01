@@ -1,10 +1,22 @@
+#include "bscore/bstarray.h"
 #include "bscore/compactingstore.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/bstexturearray.h"
 #include "bssystem/bsfixedstring.h"
 #include "facegen/trifileio.hpp"
+#include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
 #include "shared/facegen/bsfacegenmorphdata.local.h"
+
+namespace BSGraphics { namespace Utility { void ConvertHALFToNiPoint3Stream(const unsigned short *apSrc, NiPoint3 *apDest, unsigned int auiCount, unsigned int auiStride); } }
 
 BSFaceGenMorphData::~BSFaceGenMorphData() {}
 
@@ -38,6 +50,29 @@ ExtractWrinkleDataFunctor::ExtractWrinkleDataFunctor(float *apfWeights, unsigned
                                                      unsigned int auiMaxWeights) : pfWeights(apfWeights), uiRLE(auiRLE),
                                                      uiLastNonZero(auiLastNonZero), uiMaxWeights(auiMaxWeights), uiCurrWeights(0) {}
 
+BSFaceGenMorphDataHair::BSFaceGenMorphDataHair(const FffTriFileDataS &arFaceGenTri) : BSFaceGenMorphData(arFaceGenTri),
+                                               uiHairMorphIndex(arFaceGenTri.diffMorphList.QSize() > 0 ? 0 : 255) {}
+
+BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair() {}
+
+BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh) : NiExtraData(sTag) {
+    AutoMemContext tempMemContext(MC_FG_ANIM, false, __FILE__, __LINE__);
+    BSDynamicTriShape *pdtri = apMesh->IsDynamicTriShape();
+    if (pdtri) {
+        iVertsCount = iVertsModelCount = pdtri->QVertexCount();
+        AllocateBaseVerts();
+        CompactingStore::Accessor maccess;
+        NiPoint3 *pdest = pBaseVerts;
+        const unsigned short *ppositions = static_cast<const unsigned short *>(pdtri->LockDynamicDataForRead());
+        BSGraphics::Utility::ConvertHALFToNiPoint3Stream(ppositions, pdest, iVertsCount, pdtri->GetVertexSize1());
+        pdtri->UnlockDynamicData();
+    } else {
+        pBaseVerts = 0;
+        iVertsCount = 0;
+        iVertsModelCount = 0;
+    }
+}
+
 void BSFaceGenBaseMorphExtraData::AllocateBaseVerts() {
     if (iVertsCount)
         pBaseVerts = new NiPoint3[iVertsCount];
@@ -53,6 +88,10 @@ void BSFaceGenBaseMorphExtraData::FreeBaseVerts() {
 
 NiPoint3 *BSFaceGenBaseMorphExtraData::AccessBaseVerts(CompactingStore::Accessor &arAccessor) const {
     return pBaseVerts;
+}
+
+void BSFaceGenBaseMorphExtraData::InitSDM() {
+    sTag = BSFixedString("FOD");
 }
 
 void BSFaceGenBaseMorphExtraData::KillSDM() {

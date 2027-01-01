@@ -98,25 +98,6 @@ bool RenderSync::EndFrame()
 } } }
 }   // namespace f4m_14214c440
 
-// @f4 0x14214c4a0
-// Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager,Scaleform::Render::D3D1x::ShaderInterface>::EndScene   render_shaderhal.h:127
-namespace f4m_14214c4b0 {
-extern uint64_t Render_HAL_EndScene(void);
-extern void D3D1x_ShaderManager_EndScene(uint64_t);
-
-uint8_t Render_ShaderHAL_EndScene(int64_t argument1)
-{
-  char value1;
-
-  value1 = (char)Render_HAL_EndScene();
-  if (value1 == '\0') {
-    return 0;
-  }
-  D3D1x_ShaderManager_EndScene((uint64_t)(argument1 + 0x358));
-  return 1;
-}
-}   // namespace f4m_14214c4b0
-
 // @f4 0x14214c4d0
 // Scaleform::Render::D3D1x::HAL::EndScene   d3d1x_hal.cpp:280
 namespace f4m_14214c4e0 {
@@ -366,30 +347,6 @@ Cxform ProfileViews::Render_ProfileViews_GetCxform(const Cxform& cx) const
 }
 }
 }   // namespace f4m_14214c7d0
-
-// @f4 0x14214c880
-// Scaleform::Render::HAL::GetDisplayPass   render_hal.h:401
-namespace f4m_14214c890 {
-namespace Scaleform { namespace Render {
-
-enum DisplayPass {
-    DisplayPass_None = 0
-};
-
-class HAL {
-public:
-    virtual DisplayPass GetDisplayPass() const;
-private:
-    unsigned char unk00[8];
-    unsigned int HALState;
-    DisplayPass CurrentPass;
-};
-
-// src: PC_PDB_2019 0x14214c890
-DisplayPass HAL::GetDisplayPass() const { return CurrentPass; }
-
-} }
-}   // namespace f4m_14214c890
 
 // @f4 0x14214c8d0
 // Scaleform::Render::D3D1x::HAL::GetEvent   d3d1x_hal.cpp:1039
@@ -674,135 +631,6 @@ unsigned int StaticShaderManager<D3D1x::ShaderDesc, D3D1x::VertexShaderDesc, D3D
 }
 }   // namespace f4m_14214c960
 
-// @f4 0x14214cd50
-// Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager,Scaleform::Render::D3D1x::ShaderInterface>::GetMaximumBatchCount   render_shaderhal.h:137
-namespace f4m_14214cd60 {
-extern bool DAT_14657d429;
-
-namespace Scaleform
-{
-namespace Render
-{
-class HAL
-{
-public:
-	virtual ~HAL();
-	char pad08[0x328];
-};
-
-class PrimitiveFill
-{
-public:
-	char pad00[0x10];
-	unsigned int Type;
-};
-
-class VertexFormat
-{
-public:
-	char pad00[0x0f];
-	unsigned char Flags;
-};
-
-class Mesh
-{
-public:
-	VertexFormat* pFormat;
-};
-
-class Primitive
-{
-public:
-	struct MeshEntry
-	{
-		Mesh* pMesh;
-	};
-
-	char pad00[0x20];
-	PrimitiveFill* pFill;
-	char pad28[0x18];
-	MeshEntry* MeshesData;
-};
-
-namespace D3D1x
-{
-class ShaderPair
-{
-public:
-	char pad00[0x28];
-};
-
-class ShaderManager
-{
-public:
-	virtual ~ShaderManager();
-	virtual void Dummy1();
-	virtual unsigned int GetMaxUniforms();
-	char pad08[0x371c0];
-};
-
-class ShaderInterface
-{
-public:
-	char pad00[0x1198];
-};
-}
-
-template <typename ShaderManager, typename ShaderInterface>
-class ShaderHAL : public HAL
-{
-public:
-	const D3D1x::ShaderPair Shader;
-	ShaderManager SManager;
-	ShaderInterface ShaderData;
-
-	virtual unsigned int GetMaximumBatchCount(Primitive* prim);
-};
-}
-}
-
-// src: PC_PDB_2019 0x14214cd60
-template <>
-unsigned int Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager,
-                                          Scaleform::Render::D3D1x::ShaderInterface>::GetMaximumBatchCount(
-    Scaleform::Render::Primitive* prim)
-{
-	if (!prim)
-	{
-		if (!DAT_14657d429)
-		{
-			DAT_14657d429 = true;
-		}
-		return 1;
-	}
-
-	PrimitiveFill* fill = prim->pFill;
-	unsigned int perBatch = 4;
-	if (prim->MeshesData[0].pMesh->pFormat->Flags & 0x10)
-	{
-		perBatch = 6;
-	}
-
-	if (fill)
-	{
-		unsigned int fillType = fill->Type;
-		unsigned char extra;
-		if (fillType >= 5 && fillType <= 10)
-		{
-			extra = (fillType >= 9 && fillType <= 10) ? 2 : 1;
-		}
-		else
-		{
-			extra = 0;
-		}
-		perBatch += extra * 2;
-	}
-
-	unsigned int count = SManager.GetMaxUniforms() / perBatch;
-	return count > 24 ? 24 : count;
-}
-}   // namespace f4m_14214cd60
-
 // @f4 0x14214cdf0
 // Scaleform::Render::D3D1x::HAL::GetMeshCache   d3d1x_hal.h:189
 namespace f4m_14214ce00 {
@@ -820,40 +648,6 @@ void* D3D1x_HAL_GetMeshCache(Object* apArg1)
     return &apArg1->m386a8;
 }
 }   // namespace f4m_14214ce00
-
-// @f4 0x14214ce50
-// Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:371
-namespace f4m_14214ce60 {
-namespace Scaleform { namespace Render {
-namespace D3D1x { class ShaderDesc; class VertexShaderDesc; class Uniform; class ShaderInterface; class Texture; }
-template<class Desc,class Vertex,class Uniform,class Interface,class Texture> class StaticShaderManager { public: virtual unsigned int GetNumberOfUniforms() const; };
-// src: PC_PDB_2019 0x14214ce60
-template<> unsigned int StaticShaderManager<D3D1x::ShaderDesc,D3D1x::VertexShaderDesc,D3D1x::Uniform,D3D1x::ShaderInterface,D3D1x::Texture>::GetNumberOfUniforms() const { return 256; }
-} }
-}   // namespace f4m_14214ce60
-
-// @f4 0x14214ce60
-// Scaleform::Render::HAL::GetOrientationMatrix   render_hal.h:335
-namespace f4m_14214ce70 {
-struct Matrix4_14214ce70
-{
-    float m[4][4];
-};
-
-struct Source_14214ce70
-{
-    uint8_t unk00[0x28];
-    uint8_t* base;                 
-};
-
-Matrix4_14214ce70* Render_HAL_GetOrientationMatrix(Source_14214ce70* source, Matrix4_14214ce70* out)
-{
-    Matrix4_14214ce70* matrix = (Matrix4_14214ce70*)(source->base + 0x160);
-    for (int i = 0; i < 8; ++i)
-        ((uint32_t*)out)[i] = ((uint32_t*)matrix)[i];
-    return out;
-}
-}   // namespace f4m_14214ce70
 
 // @f4 0x14214ceb0
 // Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::GetParameterStage   render_shader.h:136

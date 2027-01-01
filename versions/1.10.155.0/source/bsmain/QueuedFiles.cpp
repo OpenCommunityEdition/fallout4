@@ -8,6 +8,10 @@
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+QueuedChildren::QueuedChildren() : iNumChildrenFinished(0) {}
+
+QueuedChildren::~QueuedChildren() {}
+
 unsigned int QueuedChildren::QSize() const {
     return pChildrenA.QSize();
 }
@@ -40,6 +44,18 @@ void QueuedFile::Run() {}
 
 void QueuedFile::Finish() {
     CheckFinished();
+}
+
+unsigned int QueuedFile::GetChildCount() const {
+    if (pChildren)
+        return pChildren->QSize();
+    return 0;
+}
+
+unsigned int QueuedFile::GetChildCountFinished() const {
+    if (pChildren)
+        return pChildren->GetChildCountFinished();
+    return 0;
 }
 
 bool QueuedFile::QQueueing() const {

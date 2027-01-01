@@ -120,32 +120,6 @@ BSTimerModifier::BSTimerModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace f4m_141f75ec0
 
-// @f4 0x141f75ef0
-// BSTimerModifier::cloneNode   bstimermodifier.cpp:58
-namespace f4m_141f75f00 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSTimerModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f75f00(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x78);
-    return mem ? BSTimerModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f75f00
-
 // @f4 0x141f75f50
 // BSTimerModifier::update   bstimermodifier.cpp:74
 namespace f4m_141f75f60 {

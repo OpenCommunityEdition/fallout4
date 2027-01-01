@@ -36,18 +36,26 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>>::operator unsigned int() const;
-template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>::operator unsigned int() const;
-template CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>::operator unsigned int() const;
-template CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>::operator unsigned int() const;
-template CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>::operator unsigned int() const;
-template CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>::operator unsigned int() const;
-template CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>::operator float() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>, unsigned int>;
+template struct EmitConversion<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, unsigned int>;
+template struct EmitConversion<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController, bool (CombatController::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorAttacker>, OpNot>, unsigned int>;
+template struct EmitConversion<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>, unsigned int>;
+template struct EmitConversion<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float>;
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>, OpAnd>> CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>::operator&&<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>>(CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>> const &);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>, OpAnd>>>(char const *, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (*)(TESObjectREFR const *, TESObjectREFR const *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, float, OpLessThan>>, OpAnd>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup, bool (CombatGroup::*)() const>> const &, CombatBehaviorTreeNode *);

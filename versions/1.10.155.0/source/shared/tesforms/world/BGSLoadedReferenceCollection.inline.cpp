@@ -8,6 +8,8 @@ class __declspec(dllexport) NiPoint3;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
@@ -122,6 +124,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointe
 template void BSTScatterTableDefaultKVStorage<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::SetValue(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<FindObjectIterator::ObjectData, 32>::Swap(FindObjectIterator::ObjectData *, FindObjectIterator::ObjectData *);
 template BSTArrayIterator<LoadedReferenceMap *> BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<LoadedReferenceMap *> BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::end();
 

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathManager;
+class __declspec(dllexport) BSPathingRequest;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
@@ -17,18 +18,18 @@ class __declspec(dllexport) BSPathManager;
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearchraycast.h"
-#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/bspathmanager.local.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmanager.h"
-#include "bspathfinding/movementmessage.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
 #include "bscore/bstarrayalg.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/movementmessage.h"
 #endif
 
 template unsigned int BSCRC32::CRC<BSPathingRequest *>(BSPathingRequest *const &, unsigned int);
@@ -164,7 +165,6 @@ template BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount> co
 template MovementManager *& BSTSingletonExplicit<MovementManager>::QinstancePtr();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<PathingTaskData>::Release(PathingTaskData *);
-template void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::Remove(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>>>>::Remove(BSPathingRequest *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSPathingRequest *const &);
 template void BSTObjectArena<BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
@@ -197,5 +197,6 @@ template unsigned int BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeap
 template void BSTArray<BSPathingNode, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::Remove(unsigned int, unsigned int);
 template bool BSTArray<BSPathingNode, BSScrapArrayAllocator>::SetSize(unsigned int);
 #endif

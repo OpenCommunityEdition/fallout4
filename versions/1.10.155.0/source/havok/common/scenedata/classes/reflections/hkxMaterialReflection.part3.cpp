@@ -124,62 +124,6 @@ void* getVtablehkxMaterial_f()
 }
 }   // namespace f4m_141a97cc0
 
-// @f4 0x141a98330
-// hkxMaterial::`scalar deleting destructor'
-namespace f4m_141a98340 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t pad0c;
-};
-class hkxMaterial : public hkReferencedObject {
-public:
-    virtual ~hkxMaterial();
-    uint8_t m_state[0xd0];
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags == 0xffff ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);
-    }
-    void* hkxMaterial_scalar_deleting_destructor(unsigned int flags);   // scalar deleting destructor (unnamed)
-};
-
-// unnamed vector deleting destructor of hkxMaterial (sizeof == 0xe0)
-void* hkxMaterial::hkxMaterial_scalar_deleting_destructor(unsigned int flags) {
-    this->hkxMaterial::~hkxMaterial();
-    if (flags & 1)
-        hkxMaterial::operator delete(this, sizeof(hkxMaterial));
-    return this;
-}
-}   // namespace f4m_141a98340
-
 // @f4 0x142ae9d10
 // `dynamic initializer for 'hkxMaterial::Members''   hkxmaterialreflection.cpp:265
 namespace f4m_142ae9d20 {

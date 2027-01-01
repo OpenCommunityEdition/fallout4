@@ -1,13 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hkMemoryMeshBody;
 class __declspec(dllexport) hkMemoryMeshShape;
 class __declspec(dllexport) hkMemoryMeshTexture;
 class __declspec(dllexport) hkMeshSystem;
-#endif
 
-#ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -22,15 +19,22 @@ class __declspec(dllexport) hkMeshSystem;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#endif
 
-#ifdef BETAVERSION
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkMeshBody * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast<hkMeshBody *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<hkMeshBody *>(hkMeshBody *);
 template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::~hkPointerMap();
+template struct EmitConversion<hkRefPtr<hkMeshMaterialRegistry>, hkMeshMaterialRegistry *>;
 template hkMeshMaterialRegistry * hkRefPtr<hkMeshMaterialRegistry>::operator->() const;
 template hkMeshBody * hkPointerMapCast<hkMeshBody *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkMeshBody *, unsigned __int64>::StoreCast(hkMeshBody *);
@@ -45,4 +49,3 @@ template hkBool hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::isVal
 template hkResult hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::remove(hkMeshBody *);
 template void hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
 template hkMeshMaterialRegistry * hkRefPtr<hkMeshMaterialRegistry>::val() const;
-#endif

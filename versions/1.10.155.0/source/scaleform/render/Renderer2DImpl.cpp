@@ -1,9 +1,11 @@
+#include "scaleform/render/render_context.h"
 #include "scaleform/render/render_glyphcache.h"
 #include "scaleform/render/render_glyphcacheconfig.h"
 #include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_matrixpool.h"
 #include "scaleform/render/render_meshcache.h"
 #include "scaleform/render/render_meshkey.h"
+#include "scaleform/render/render_treecachenode.h"
 #include "scaleform/render/renderer2dimpl.h"
 
 namespace Scaleform { namespace Render {
@@ -44,8 +46,34 @@ void Renderer2DImpl::SetGlyphCacheParam(const GlyphCacheParams &arGlyphCachePara
         pGlyphCache->Initialize(pHal, &FillManager);
 }
 
+void Renderer2DImpl::EntryDestroy(ContextImpl::Entry *apEntry) {
+    if (apEntry->GetRenderData()) {
+        delete apEntry->GetRenderData();
+        apEntry->SetRenderData(0);
+    }
+}
+
 void Renderer2DImpl::EntryFlush(ContextImpl::Entry *apEntry) {
     EntryDestroy(apEntry);
+}
+
+void Renderer2DImpl::OnHALEvent(HALNotifyType aeHALNotifyType) {
+    switch (aeHALNotifyType) {
+    case HAL_Initialize:
+        pGlyphCache->Initialize(pHal, &FillManager);
+        break;
+    case HAL_RestoreAfterReset:
+        pGlyphCache->Initialize(pHal, &FillManager);
+        break;
+    case HAL_PrepareForReset:
+        pGlyphCache->Destroy();
+        break;
+    case HAL_Shutdown:
+        ReleaseAllContextData();
+        pMeshKeyManager->DestroyAllKeys();
+        pGlyphCache->Destroy();
+        break;
+    }
 }
 
 }}  // namespace Scaleform::Render

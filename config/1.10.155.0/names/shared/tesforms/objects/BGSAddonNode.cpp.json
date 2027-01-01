@@ -78,7 +78,6 @@
 "?ArrayQuickSortRecursive_f@f4m_1402e2d50@@YAXPEAUSortList@1@PEAXII@Z": "??$ArrayQuickSortRecursive@UScoredEntry@?1??UpdateLoopingSounds@BGSAddonNodeSoundHandleExtra@@SAXXZ@$$A6AHAEBU1?1??23@SAXXZ@0@ZVBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@UScoredEntry@?1??UpdateLoopingSounds@BGSAddonNodeSoundHandleExtra@@SAXXZ@VBSScrapArrayAllocator@@@@A6AHAEBUScoredEntry@?1??UpdateLoopingSounds@BGSAddonNodeSoundHandleExtra@@SAXXZ@1@ZII@Z",
 "?BGSAddonNodeSoundHandleExtra_InitSDM@f4m_1402e1a30@@YAXXZ": "?InitSDM@BGSAddonNodeSoundHandleExtra@@SAXXZ",
 "?BGSAddonNodeSoundHandleExtra_RevertLoopingSounds@BGSAddonNodeSoundHandleExtra_1402e1e70@f4m_1402e1e70@@SAXXZ": "?RevertLoopingSounds@BGSAddonNodeSoundHandleExtra@@SAXXZ",
-"?BGSAddonNodeSoundHandleExtra_ctor@f4m_1402e1990@@YAPEAUObject@1@PEAU21@PEAX1@Z": "??0BGSAddonNodeSoundHandleExtra@@QEAA@AEAVNiAVObject@@AEBVBGSSoundDescriptorForm@@@Z",
 "?BGSAddonNodeSoundHandleExtra_pTag@f4m_1402e1a30@@3PEAXEA": "?pTag@BGSAddonNodeSoundHandleExtra@@2PEAVBSFixedString@@EA",
 "?BGSAddonNode_AddAttachedMasterParticleSystemsToManager@f4m_1402e1760@@YAX_K@Z": "?AddAttachedMasterParticleSystemsToManager@BGSAddonNode@@SAXAEAVNiNode@@@Z",
 "?BGSAddonNode_AddMasterParticleSystemToManager@f4m_1402e1f30@@YAXPEAUObjectGroup@1@PEAUSceneObject@1@@Z": "?AddMasterParticleSystemToManager@BGSAddonNode@@QEAAXPEAVBSValueNode@@@Z",

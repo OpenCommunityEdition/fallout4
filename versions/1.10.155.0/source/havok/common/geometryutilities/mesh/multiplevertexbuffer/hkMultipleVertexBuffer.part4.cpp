@@ -900,14 +900,3 @@ int hkMultipleVertexBuffer_less(const Entry_141f617d0* left, const Entry_141f617
     return left->key != right->key ? left->key < right->key : left->index < right->index;
 }
 }   // namespace f4m_141f617d0
-
-// @f4 0x141f62020
-// hkMultipleVertexBuffer::getClassType   hkmultiplevertexbuffer.h:121
-namespace f4m_141f62030 {
-extern unsigned char hkMultipleVertexBufferClass[];
-
-void* hkMultipleVertexBuffer_getClassType()
-{
-    return hkMultipleVertexBufferClass;
-}
-}   // namespace f4m_141f62030

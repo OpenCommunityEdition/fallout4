@@ -9,6 +9,7 @@ class __declspec(dllexport) hkaAngularReferenceFrame;
 #include "havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.h"
 #include "havok/animation/animation/motion/parameterized/hkaangularreferenceframe.h"
 #include "havok/animation/animation/motion/parameterized/hkaparameterizedreferenceframe.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

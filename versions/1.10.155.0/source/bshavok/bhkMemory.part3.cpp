@@ -609,44 +609,6 @@ void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* c
 }
 }   // namespace f4m_141dd6bd0
 
-// @f4 0x141dd6c20
-// hkThreadMemory::~hkThreadMemory   hkthreadmemory.h:83
-namespace f4m_141dd6c30 {
-extern void* DAT_142e454d8[];
-void hkThreadMemory_releaseCachedMemory(void* apThis);
-void hkMemoryAllocator_dtor(void* apThis);
-
-void hkThreadMemory_dtor(void** apThis)
-{
-	*apThis = DAT_142e454d8;
-	hkThreadMemory_releaseCachedMemory(apThis);
-	hkMemoryAllocator_dtor(apThis);
-}
-}   // namespace f4m_141dd6c30
-
-// @f4 0x141dd6cb0
-// hkThreadMemory::`scalar deleting destructor'
-namespace f4m_141dd6cc0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e454d8[];
-void hkMemoryAllocator_dtor(void*);
-void hkThreadMemory_releaseCachedMemory(Object*);
-
-void* hkThreadMemory_scalar_deleting_destructor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e454d8;
-    hkThreadMemory_releaseCachedMemory(apArg1);
-    hkMemoryAllocator_dtor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141dd6cc0
-
 // @f4 0x142af9320
 // `dynamic initializer for 'bhkThreadMemoryRouter::LockS''   bhkmemory.cpp:16
 namespace f4m_142af9330 {

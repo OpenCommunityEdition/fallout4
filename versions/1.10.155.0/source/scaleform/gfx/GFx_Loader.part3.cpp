@@ -7,27 +7,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
-// @f4 0x142040a50
-// Scaleform::GFx::Loader::Loader   gfx_loader.cpp:268
-namespace f4m_142040a60 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eae710[];
-void GFx_Loader_InitLoader(Object*);
-
-void* GFx_Loader_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eae710;
-    GFx_Loader_InitLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_142040a60
-
 // @f4 0x142040a80
 // Scaleform::GFx::Loader::Loader   gfx_loader.cpp:282
 namespace f4m_142040a90 {
@@ -219,38 +198,6 @@ Scaleform::GFx::System::System(Scaleform::SysAllocBase* psysAlloc)
 }
 }   // namespace f4m_142040c90
 
-// @f4 0x142040d30
-// Scaleform::GFx::Loader::~Loader   gfx_loader.cpp:297
-namespace f4m_142040d40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-extern unsigned char DAT_142eae6e8[];
-extern unsigned char DAT_142eae710[];
-void Scaleform_RefCountImpl_Release(void*);
-
-void* GFx_Loader_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eae710;
-    if (apArg1->m8 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m8);
-    }
-    if (apArg1->m10 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m10);
-    }
-    apArg1->m0 = DAT_142eae6e8;
-    return DAT_142eae6e8;
-}
-}   // namespace f4m_142040d40
-
 // @f4 0x142040d70
 // Scaleform::GFx::Loader::LoaderConfig::~LoaderConfig
 namespace f4m_142040d80 {
@@ -275,74 +222,6 @@ void Loader_LoaderConfig_dtor(LoaderConfig* object)
         Scaleform_RefCountImpl_Release(second);
 }
 }   // namespace f4m_142040d80
-
-// @f4 0x142040f00
-// Scaleform::GFx::Loader::`scalar deleting destructor'
-namespace f4m_142040f10 {
-void Scaleform_RefCountImpl_Release(void* object);
-void op_delete(void* object);
-
-extern void* DAT_142eae710;
-extern void* DAT_142eae6e8;
-
-struct UnkObject_142040f10
-{
-    void* vftable;      
-    void* unk08;        
-    void* unk10;        
-};
-
-UnkObject_142040f10* GFx_Loader_scalar_deleting_destructor(UnkObject_142040f10* object, int flags)
-{
-    object->vftable = &DAT_142eae710;
-
-    if (object->unk08 != 0)
-        Scaleform_RefCountImpl_Release(object->unk08);
-
-    if (object->unk10 != 0)
-        Scaleform_RefCountImpl_Release(object->unk10);
-
-    object->vftable = &DAT_142eae6e8;
-
-    if (flags & 1)
-        op_delete(object);
-
-    return object;
-}
-}   // namespace f4m_142040f10
-
-// @f4 0x142041030
-// Scaleform::GFx::URLBuilder::BuildURL   gfx_loader.cpp:49
-namespace f4m_142041040 {
-void GFx_URLBuilder_DefaultBuildURL(void*, void*, void*);
-
-void GFx_URLBuilder_BuildURL(void* apArg1, void* apArg2, void* apArg3)
-{
-    GFx_URLBuilder_DefaultBuildURL(apArg2, apArg3, apArg3);
-}
-}   // namespace f4m_142041040
-
-// @f4 0x142041040
-// Scaleform::GFx::Loader::CancelLoading   gfx_loader.cpp:417
-namespace f4m_142041050 {
-class PinnedArrayAllocator;
-void GFx_LoaderImpl_CancelLoading(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void GFx_Loader_CancelLoading();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::GFx_Loader_CancelLoading()
-{
-    GFx_LoaderImpl_CancelLoading(allocator);
-}
-}   // namespace f4m_142041050
 
 // @f4 0x142041050
 // Scaleform::GFx::Loader::CheckTagLoader   gfx_loader.cpp:340
@@ -411,47 +290,6 @@ bool LoaderImpl::CheckTagLoader(unsigned tag) const
 }
 }}
 }   // namespace f4m_1420410c0
-
-// @f4 0x142041110
-// Scaleform::GFx::Loader::CreateMovie   gfx_loader.cpp:387
-namespace f4m_142041120 {
-namespace Scaleform {
-namespace GFx {
-
-class LoaderImpl;
-class MovieDef;
-
-// A movie loader: its implementation at 0x8, default load flags at 0x18.  src: modding community (CommonLibF4 Scaleform::GFx::Loader)
-class Loader {
-public:
-    MovieDef* CreateMovie(const char* filename, uint32_t loadConstants, uint64_t memoryArena);
-
-    void* vtable;
-    LoaderImpl* impl;
-    uint64_t unk10;
-    uint32_t defLoadFlags;
-};
-
-}
-}
-
-Scaleform::GFx::MovieDef* GFx_LoaderImpl_CreateMovie(Scaleform::GFx::LoaderImpl* impl, const char* filename, uint32_t loadConstants, uint64_t memoryArena);
-
-namespace Scaleform {
-namespace GFx {
-
-// Loads a movie from a file name with the loader's default flags added; none for an empty name.  src: modding community (CommonLibF4 + Address Library)
-MovieDef* Loader::CreateMovie(const char* filename, uint32_t loadConstants, uint64_t memoryArena)
-{
-    if (!filename || !*filename || !impl) {
-        return 0;
-    }
-    return GFx_LoaderImpl_CreateMovie(impl, filename, loadConstants | defLoadFlags, memoryArena);
-}
-
-}
-}
-}   // namespace f4m_142041120
 
 // @f4 0x142041140
 // Scaleform::GFx::URLBuilder::DefaultBuildURL   gfx_loader.cpp:54
@@ -588,50 +426,6 @@ uint8_t GFx_Loader_GetMovieInfo(Owner_142041300* self, const char* name, void* a
     return 0;
 }
 }   // namespace f4m_142041300
-
-// @f4 0x142041340
-// Scaleform::GFx::Loader::GetResourceLib   gfx_loader.cpp:359
-namespace f4m_142041350 {
-struct C {
-    long long unk00;
-    long long unk08;
-    void* unk10;
-};
-
-void* GFx_Loader_GetResourceLib(C* self)
-{
-    return self->unk10;
-}
-}   // namespace f4m_142041350
-
-// @f4 0x1420413c0
-// Scaleform::GFx::Loader::GetStateBagImpl   gfx_loader.cpp:335
-namespace f4m_1420413d0 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// The part's member at +0x10.  src: reasoned name
-struct Part {
-    char unknown000[0x10];
-    Member member;
-};
-
-// An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
-    char unknown000[0x8];
-    Part* part;
-
-    Member* GFx_Loader_GetStateBagImpl() const;
-};
-
-// The part's member, or the default when there is no part.
-Member* Owner::GFx_Loader_GetStateBagImpl() const
-{
-    return part ? &part->member : 0;
-}
-}   // namespace f4m_1420413d0
 
 // @f4 0x1420414a0
 // Scaleform::GFx::System::Init   gfx_loader.cpp:449

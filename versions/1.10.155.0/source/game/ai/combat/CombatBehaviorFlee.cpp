@@ -27,6 +27,8 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -143,6 +145,12 @@ void CombatBehaviorFleeToCover::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestFlee;
 
+void CombatBehaviorFlee::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
+    apSaveGameBuffer->SaveData(&fAvoidNodeCost, 4, 0);
+}
+
 void CombatBehaviorFlee::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatBehaviorFleeBase::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&fAvoidNodeCost, 4, 4);
@@ -151,6 +159,13 @@ void CombatBehaviorFlee::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 void CombatBehaviorContextHide::Enter() {
     fUnreachableTargetDistance =
         CombatBehaviorController::QCurrentThread()->QController()->QCombatController()->GetCombatState()->GetUnreachableTargetDistance(0);
+}
+
+void CombatBehaviorContextHide::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    const_cast<CombatBehaviorContextHide *>(this)->CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlee,
+        CombatBehaviorContextBase> >::SaveGame(apSaveGameBuffer);
+    UnreachableTargetWorldLoc.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fUnreachableTargetDistance, 4, 0);
 }
 
 void CombatBehaviorContextHide::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

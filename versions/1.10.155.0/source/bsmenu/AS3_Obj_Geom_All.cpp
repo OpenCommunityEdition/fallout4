@@ -143,6 +143,29 @@ Point::Point(VM &arVM, const ClassInfo &arClassInfo) : fl::Object(arVM, arClassI
 
 }}}}}  // namespace Scaleform::GFx::AS3::InstanceTraits::fl_geom
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom {
+
+void Matrix::rotate(const Value &arValue, double adValue) {
+    Render::Matrix2x4<double> kMatrix2x4;
+    kMatrix2x4.M[0][0] = a;
+    kMatrix2x4.M[0][1] = c;
+    kMatrix2x4.M[0][2] = 0.0;
+    kMatrix2x4.M[0][3] = tx;
+    kMatrix2x4.M[1][0] = b;
+    kMatrix2x4.M[1][1] = d;
+    kMatrix2x4.M[1][2] = 0.0;
+    kMatrix2x4.M[1][3] = ty;
+    kMatrix2x4.AppendRotation(adValue);
+    a = kMatrix2x4.M[0][0];
+    b = kMatrix2x4.M[1][0];
+    c = kMatrix2x4.M[0][1];
+    d = kMatrix2x4.M[1][1];
+    tx = kMatrix2x4.M[0][3];
+    ty = kMatrix2x4.M[1][3];
+}
+
+}}}}}  // namespace Scaleform::GFx::AS3::Instances::fl_geom
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl_geom {
 
 Point::Point(ClassTraits::Traits &arTraits) : Class(arTraits) {}

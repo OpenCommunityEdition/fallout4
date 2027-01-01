@@ -25,6 +25,9 @@
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
 #include "bsscript/bsscriptvariable.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
@@ -141,6 +144,8 @@ template BSTSingletonSDMOpStaticBuffer<GameScript::BasicEventHandler>::~BSTSingl
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::~BSTThreadScrapSTLAllocator();
 template std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_impl();
 template bool GameScript::SingleSimpleArgument<bool>::operator()(BSScrapArray<BSScript::Variable> &) const;
+template BSScript::Variable BSScript::TypeTraits<BGSMod::Attachment::Mod *>::CreateVarFromValue(BGSMod::Attachment::Mod *, BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::TypeTraits<BGSMod::Attachment::Mod const *>::QTypeInfo(BSScript::IVirtualMachine &);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);
 template void std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Delete_this(bool);
 template bool std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Do_call(BSScrapArray<BSScript::Variable> &);

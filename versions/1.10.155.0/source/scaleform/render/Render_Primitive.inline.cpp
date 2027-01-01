@@ -36,6 +36,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) CacheablePr
 #include "scaleform/render/render_meshcache.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_queue.h"
+#include "scaleform/render/render_states.h"
 #include "scaleform/render/render_vertex.h"
 
 template <class Function, Function pFunction>
@@ -44,6 +45,14 @@ struct Emit {
 };
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template void Scaleform::HashSet<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::Add<Scaleform::Render::GradientImage *>(Scaleform::Render::GradientImage *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::Add<Scaleform::Render::GradientImage *>(void *, Scaleform::Render::GradientImage *const &);
@@ -137,8 +146,9 @@ template bool Scaleform::Ptr<Scaleform::Render::Mesh>::operator!=(Scaleform::Ren
 template Scaleform::Render::ComplexMesh::FillRecord & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::MatrixPoolImpl::HMatrix & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Render::Mesh>::operator Scaleform::Render::Mesh *() const;
-template Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator Scaleform::Render::MeshProvider *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::UserDataState::Data>, Scaleform::Render::UserDataState::Data *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Mesh>, Scaleform::Render::Mesh *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MeshProvider>, Scaleform::Render::MeshProvider *>;
 template Scaleform::Render::MeshProvider * Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator->() const;
 template struct Emit<unsigned __int64 (Scaleform::Render::GradientImage::PtrHashFunctor::*)(const Scaleform::Render::GradientKey &) const, &Scaleform::Render::GradientImage::PtrHashFunctor::operator()>;
 template struct Emit<unsigned __int64 (Scaleform::Render::GradientImage::PtrHashFunctor::*)(const Scaleform::Render::GradientImage *) const, &Scaleform::Render::GradientImage::PtrHashFunctor::operator()>;

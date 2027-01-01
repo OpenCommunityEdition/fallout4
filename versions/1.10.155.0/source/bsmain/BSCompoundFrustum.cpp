@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
@@ -16,6 +17,29 @@ void BSCompoundFrustum::SetCamera(const NiCamera *apCamera) {
     bSkipViewFrustum = false;
     bPrethreaded = false;
     iFirstOp = 0;
+}
+
+void BSCompoundFrustum::StartGroupIntersection() {
+    if (iFreeOp + 1 >= static_cast<int>(kFunctionOperators.QSize()))
+        kFunctionOperators.SetSize(kFunctionOperators.QSize() + 10);
+    kFunctionOperators[iFreeOp].op = 4;
+    ++iFreeOp;
+}
+
+void BSCompoundFrustum::StartGroupUnion() {
+    if (iFreeOp + 1 >= static_cast<int>(kFunctionOperators.QSize()))
+        kFunctionOperators.SetSize(kFunctionOperators.QSize() + 10);
+    bPrethreaded = false;
+    kFunctionOperators[iFreeOp].op = 5;
+    ++iFreeOp;
+}
+
+void BSCompoundFrustum::EndGroup() {
+    if (iFreeOp + 1 >= static_cast<int>(kFunctionOperators.QSize()))
+        kFunctionOperators.SetSize(kFunctionOperators.QSize() + 10);
+    bPrethreaded = false;
+    kFunctionOperators[iFreeOp].op = 6;
+    ++iFreeOp;
 }
 
 bool BSCompoundFrustum::Process(NiAVObject *apObject) {

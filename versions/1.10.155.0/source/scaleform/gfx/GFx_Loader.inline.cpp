@@ -23,6 +23,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::Ptr(Scaleform::GFx::FileOpenerBase &);
 template Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::Ptr(Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> const &);
 template Scaleform::Ptr<Scaleform::GFx::ParseControl>::Ptr(Scaleform::GFx::ParseControl &);
@@ -34,6 +42,9 @@ template Scaleform::Ptr<Scaleform::GFx::ParseControl>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::GFx::State, 2>::~RefCountBase();
 template Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib> const & Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::operator=(Scaleform::GFx::ResourceWeakLib *);
-template Scaleform::Ptr<Scaleform::Log>::operator Scaleform::Log *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>, Scaleform::GFx::FileOpenerBase *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Log>, Scaleform::Log *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ParseControl>, Scaleform::GFx::ParseControl *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>, Scaleform::GFx::ZlibSupportBase *>;
 template Scaleform::GFx::FileOpenerBase * Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::operator->() const;
 template struct Emit<unsigned __int64 (Scaleform::String::DataDesc::*)() const, &Scaleform::String::DataDesc::GetSize>;

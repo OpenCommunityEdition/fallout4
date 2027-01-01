@@ -56,31 +56,6 @@ BGSSoundOutput::BGSSoundOutput()
 }
 }   // namespace f4m_1404bfb90
 
-// @f4 0x1404bfbd0
-// BGSSoundOutput::~BGSSoundOutput   bgssoundoutput.cpp:80
-namespace f4m_1404bfbe0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-};
-extern void* DAT_142c92618[];
-extern void* DAT_142c92878[];
-void BGSSoundOutput_ClearData(Object* apThis);
-void BSISoundOutputModel_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSSoundOutput_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c92618;
-	apThis->pVtable20 = DAT_142c92878;
-	BGSSoundOutput_ClearData(apThis);
-	BSISoundOutputModel_dtor(&apThis->pVtable20);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1404bfbe0
-
 // @f4 0x1404bfc20
 // BGSSoundOutput::Load   bgssoundoutput.cpp:196
 namespace f4m_1404bfc30 {
@@ -828,52 +803,6 @@ uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t arg1)
     return arg1;
 }
 }   // namespace f4m_1404c0e20
-
-// @f4 0x1404c1150
-// BGSSoundOutput::`scalar deleting destructor'
-namespace f4m_1404c1160 {
-struct MemoryManager;
-struct SoundModel;
-struct BGSSoundOutput;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern const void* const DAT_142c92618[];
-extern const void* const DAT_142c92878[];
-
-void BGSSoundOutput_ClearData(BGSSoundOutput*);
-void BSISoundOutputModel_dtor(SoundModel*);
-void TESForm_dtor(BGSSoundOutput*);
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager*, void* memory, bool aligned);
-
-struct SoundModel {
-    const void* const* dispatch;
-};
-
-struct BGSSoundOutput {
-    const void* const* formDispatch;
-    uint64_t formState[3];
-    SoundModel model;
-
-    BGSSoundOutput* BGSSoundOutput_scalar_deleting_destructor(uint32_t flags);
-};
-
-BGSSoundOutput* BGSSoundOutput::BGSSoundOutput_scalar_deleting_destructor(uint32_t flags)
-{
-    formDispatch = DAT_142c92618;
-    model.dispatch = DAT_142c92878;
-    BGSSoundOutput_ClearData(this);
-    BSISoundOutputModel_dtor(&model);
-    TESForm_dtor(this);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1404c1160
 
 // @f4 0x1404c11e0
 // BSISoundOutputModel::BSIAttenuationCharacteristics::`scalar deleting destructor'

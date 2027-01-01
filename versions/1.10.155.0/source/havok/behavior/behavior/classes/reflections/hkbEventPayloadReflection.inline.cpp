@@ -15,16 +15,13 @@ class __declspec(dllexport) hkbStringEventPayload;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/event/hkbeventpayload.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
-#endif
 
 template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbEventPayload *>::hkArrayBase(hkFinishLoadedObjectFlag);
 
-#ifdef BETAVERSION
 template void hkArrayUtil::destruct<hkbEventPayload *>(hkbEventPayload **, int, hkTrait::TraitBool<1>);
 template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkbEventPayload *>::~hkArrayBase();
@@ -32,4 +29,3 @@ template void hkArrayBase<hkbEventPayload *>::_clearAndDeallocate(hkMemoryAlloca
 template void hkArrayBase<hkbEventPayload *>::clear();
 template void hkArray<hkbEventPayload *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbEventPayload *>::getCapacity() const;
-#endif

@@ -752,38 +752,6 @@ void DeferredDeleter_RegisterForPositionPlayer(void* apArg1)
 }
 }   // namespace f4m_140d24950
 
-// @f4 0x140d24960
-// `anonymous namespace'::ReferenceIsPersistent   deferreddeleter.cpp:291
-namespace f4m_140d24970 {
-struct Type_1458cf080;
-
-struct Type_1458cf080
-{
-	char pad00[0x100d];
-	unsigned char u100d;
-};
-
-extern Type_1458cf080* DAT_1458cf080;
-unsigned char TESObjectREFR_GetRefPersists();
-
-unsigned char ReferenceIsPersistent_f()
-{
-	unsigned char r0 = TESObjectREFR_GetRefPersists();
-	if ((unsigned char)r0)
-	{
-	Type_1458cf080* v0 = DAT_1458cf080;
-	if (v0)
-	{
-	if (!v0->u100d)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140d24970
-
 // @f4 0x140d249c0
 // `anonymous namespace'::DDQueueCollection::Add   deferreddeleter.cpp:558
 namespace f4m_140d249d0 {
@@ -7012,41 +6980,6 @@ void BSTSingletonSDMBase_InitSDM_11()
         DAT_145a73d18 = DDQueueCollection_ctor(&DAT_145a73d70);
 }
 }   // namespace f4m_140d2fd70
-
-// @f4 0x140d2fd90
-// `anonymous namespace'::DDQueueCollection::IsDeletingDefferred   deferreddeleter.cpp:539
-namespace f4m_140d2fda0 {
-struct Object;
-struct Type_145a73360;
-
-struct Object
-{
-	char pad00[0x80];
-	unsigned char u80;
-};
-
-struct Type_145a73360
-{
-	char pad00[0x360];
-	unsigned int u360;
-};
-
-extern Type_145a73360* pSaveLoadGame;
-
-unsigned char DDQueueCollection_IsDeletingDefferred(Object* apThis)
-{
-	if (apThis->u80)
-	{
-	Type_145a73360* v0 = pSaveLoadGame;
-	unsigned int v1 = v0->u360 >> 1;
-	if (!v0 || !((unsigned char)(v1) & 1))
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140d2fda0
 
 // @f4 0x140d2fdc0
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595

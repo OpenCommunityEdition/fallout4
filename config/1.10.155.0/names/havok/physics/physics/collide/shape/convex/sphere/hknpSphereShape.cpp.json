@@ -13,8 +13,6 @@
 "??_7hknpSphereShape@f4m_141578260@@6B@": "??_7hknpSphereShape@@6B@",
 "??_7hknpSphereShape@f4m_141578360@@6B@": "??_7hknpSphereShape@@6B@",
 "?createSphereShape@hknpSphereShape@f4m_141578260@@SAPEAV12@AEBVhkVector4f@@M@Z": "?createSphereShape@hknpSphereShape@@SAPEAV1@AEBVhkVector4f@@M@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141578690@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpConvexShape_allocateConvexShape@f4m_141578690@@YAPEAXHHAEAH@Z": "?allocateConvexShape@hknpConvexShape@@KAPEAXHHAEAH@Z",
 "?hknpShapeUtil_buildSphereMassProperties@f4m_1415783b0@@YAXPEAX00M0@Z": "?buildSphereMassProperties@hknpShapeUtil@@SA?AUhkResult@@AEBUMassConfig@hknpShape@@AEBVhkVector4f@@MAEAUhkDiagonalizedMassProperties@@@Z",
 "?hknpShape_buildMassProperties@f4m_1415783b0@@YAXPEAUObject_1415783b0@1@PEAX1@Z": "?buildMassProperties@hknpShape@@UEBAXAEBUMassConfig@1@AEAUhkDiagonalizedMassProperties@@@Z",
 "?hknpSphereShape_buildMassProperties@f4m_1415783b0@@YAXPEAUObject_1415783b0@1@PEAX1@Z": "?buildMassProperties@hknpSphereShape@@UEBAXAEBUMassConfig@hknpShape@@AEAUhkDiagonalizedMassProperties@@@Z",

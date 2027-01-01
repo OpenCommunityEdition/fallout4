@@ -38,6 +38,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSTArray<NVFlex::CreatureTemplate *, BSTArrayHeapAllocator>::ConstructItems<NVFlex::CreatureTemplate *const &>(unsigned int, unsigned int, NVFlex::CreatureTemplate *const &);
 template void BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator>::ConstructItems<NVFlex::DebrisTemplate *const &>(unsigned int, unsigned int, NVFlex::DebrisTemplate *const &);
 template void BSTArray<NVFlex::ExplosionTemplate *, BSTArrayHeapAllocator>::ConstructItems<NVFlex::ExplosionTemplate *const &>(unsigned int, unsigned int, NVFlex::ExplosionTemplate *const &);
@@ -83,7 +91,7 @@ template NVFlex::ExplosionTemplate *& BSTArray<NVFlex::ExplosionTemplate *, BSTA
 template BSTriShape *& BSTArray<BSTriShape *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator> & BSTArray<BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPoint3 & BSTArray<NiPoint3, BSTArrayHeapAllocator>::operator[](unsigned int);
-template std::fpos<int>::operator __int64() const;
+template struct EmitConversion<std::fpos<int>, __int64>;
 template NVFlex::DebrisTemplate *const & BSTArrayConstIterator<NVFlex::DebrisTemplate *>::operator*() const;
 template char const & std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator*() const;
 template char & std::_String_iterator<std::_String_val<std::_Simple_types<char>>>::operator*() const;

@@ -1,5 +1,6 @@
 #include "scaleform/render/render_meshcache.h"
 #include "scaleform/render/render_meshcache.local.h"
+#include "scaleform/render/render_primitive.h"
 
 namespace Scaleform { namespace Render {
 
@@ -24,6 +25,10 @@ MeshStagingBuffer *MeshVertexOutput::getStagingBuffer() {
     return &pCache->StagingBuffer;
 }
 
+unsigned char *MeshVertexOutput::getStagingBufferDest() {
+    return pCache->StagingBuffer.GetBuffer();
+}
+
 void MeshVertexOutput::setResult(MeshCache::MeshResult::ResultType aeResultType) {
     Result.Value = aeResultType;
 }
@@ -38,6 +43,26 @@ ComplexMeshVertexOutput::ComplexMeshVertexOutput(ComplexMesh *apComplexMesh, Mes
 
 MeshCache::AllocResult ComplexMeshVertexOutput::GetResult() const {
     return AllocState;
+}
+
+void ComplexMeshVertexOutput::EndOutput() {
+    pCache->PostUpdateMesh(pMesh->GetCacheItem());
+}
+
+MeshCache::~MeshCache() {}
+
+MeshUseStatus MeshCache::GetItemUseStatus(const MeshCacheItem *apMeshCacheItem) {
+    switch (apMeshCacheItem->GetListType()) {
+    case MCL_LRUTail:
+        return MUS_LRUTail;
+    case MCL_PrevFrame:
+        return MUS_PrevFrame;
+    case MCL_ThisFrame:
+        return MUS_ThisFrame;
+    case MCL_InFlight:
+        return MUS_InUse;
+    }
+    return MUS_Uncached;
 }
 
 }}  // namespace Scaleform::Render

@@ -3,26 +3,6 @@
 #include <type_traits>
 #include <string.h>
 
-// @f4 0x14232f760
-// Scaleform::Render::RenderQueue::Iterator::Iterator   render_queue.h:96
-namespace f4m_14232f770 {
-struct Object_14232f770
-{
-    Object_14232f770* RenderQueue_Iterator_ctor(void* pointer, uint32_t value);
-
-    void* pointer; // 0x00
-    uint32_t value; // 0x08
-};
-
-// Constructor.
-Object_14232f770* Object_14232f770::RenderQueue_Iterator_ctor(void* pointer, uint32_t value)
-{
-    this->pointer = pointer;
-    this->value = value;
-    return this;
-}
-}   // namespace f4m_14232f770
-
 // @f4 0x14232f7a0
 // Scaleform::Render::RenderQueueProcessor::RenderQueueProcessor   render_queue.cpp:108
 namespace f4m_14232f7b0 {

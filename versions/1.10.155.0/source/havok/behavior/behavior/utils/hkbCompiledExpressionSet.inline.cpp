@@ -16,6 +16,14 @@ class __declspec(dllexport) hkbCompiledExpressionSet;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 float (*phkMath_sqrtInverse)(const float) = &hkMath::sqrtInverse;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
@@ -48,6 +56,8 @@ template hkBool hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>:
 template hkbCompiledExpressionSet::Token & hkArrayBase<hkbCompiledExpressionSet::Token>::operator[](int);
 template hkbCompiledExpressionSet::Token const & hkArrayBase<hkbCompiledExpressionSet::Token>::operator[](int) const;
 template hkbVariableInfo const & hkArrayBase<hkbVariableInfo>::operator[](int) const;
+template struct EmitConversion<hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>, hkbCompiledExpressionSet::Token::Operator>;
+template struct EmitConversion<hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>, hkbCompiledExpressionSet::Token::TokenType>;
 template void hkArrayBase<hkbCompiledExpressionSet::Token>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbCompiledExpressionSet::Token>::_pushBack(hkMemoryAllocator &, hkbCompiledExpressionSet::Token const &);
 template void hkArrayBase<bool>::_pushBack(hkMemoryAllocator &, bool const &);

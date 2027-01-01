@@ -25,6 +25,10 @@ bool GlyphCache::SetParams(const GlyphCacheParams &arGlyphCacheParams) {
     return true;
 }
 
+void GlyphCache::PrintMemStats() {
+    Queue.PrintMemStats();
+}
+
 unsigned int GlyphCache::GetNumTextures() const {
     unsigned int uiValue = 0;
     for (unsigned int i = 0; i < MaxNumTextures; ++i) {

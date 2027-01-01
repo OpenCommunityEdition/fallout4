@@ -14,9 +14,7 @@ class __declspec(dllexport) hkbRagdollSceneModifier;
 class __declspec(dllexport) hkbSharedEventQueue;
 class __declspec(dllexport) hkbSceneModifier;
 class __declspec(dllexport) hkbWorld;
-#ifdef BETAVERSION
 class __declspec(dllexport) hkbBehaviorGraph;
-#endif
 
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/attachment/hkbattachmentmanager.h"
@@ -33,6 +31,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/thread/jobqueue/hkjobqueue.h"
@@ -51,10 +50,16 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
-#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template unsigned __int64 hkPointerMap<hkbCharacter const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
@@ -135,8 +140,10 @@ template hkbWorldListener *& hkArrayBase<hkbWorldListener *>::operator[](int);
 template hkRefPtr<hkbSceneModifier> & hkArrayBase<hkRefPtr<hkbSceneModifier>>::operator[](int);
 template hkbSceneModifier *& hkFixedArray<hkbSceneModifier *>::operator[](int);
 template hkbSceneCharacters::SceneCharacterInfo & hkFixedArray<hkbSceneCharacters::SceneCharacterInfo>::operator[](int);
-template hkPadSpu<hkbSceneModifier **>::operator hkbSceneModifier **() const;
-template hkPadSpu<hkbSceneCharacters::SceneCharacterInfo *>::operator hkbSceneCharacters::SceneCharacterInfo *() const;
+template struct EmitConversion<hkEnum<hkbWorld::MultithreadingStage, signed char>, hkbWorld::MultithreadingStage>;
+template struct EmitConversion<hkPadSpu<hkbSceneModifier **>, hkbSceneModifier **>;
+template struct EmitConversion<hkPadSpu<hkbSceneCharacters::SceneCharacterInfo *>, hkbSceneCharacters::SceneCharacterInfo *>;
+template struct EmitConversion<hkRefPtr<hkbSceneModifier>, hkbSceneModifier *>;
 template hkbPhysicsInterface * hkRefPtr<hkbPhysicsInterface>::operator->() const;
 template unsigned __int64 hkPointerMapCast<hkbEventQueue *, unsigned __int64>::StoreCast(hkbEventQueue *);
 template unsigned __int64 hkPointerMapCast<hkbCharacter const *, unsigned __int64>::StoreCast(hkbCharacter const *);
@@ -177,7 +184,5 @@ template hkbSceneCharacters::SceneCharacterInfo * hkPadSpu<hkbSceneCharacters::S
 template hkbSceneModifier * hkRefPtr<hkbSceneModifier>::val() const;
 template hkBool hkLocalArray<hkbCharacter *>::wasReallocated() const;
 
-#ifdef BETAVERSION
 template hkbCharacter *const & hkArrayBase<hkbCharacter *>::operator[](int) const;
 template int hkStringMap<int, hkContainerHeapAllocator>::getWithDefault(char const *, int) const;
-#endif

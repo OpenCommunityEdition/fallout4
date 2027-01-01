@@ -1,10 +1,19 @@
+#include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bshavok/bsclothutils.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nistringextradata.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "havok/source/cloth/cloth/buffer/hclbuffer.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 
 namespace BSClothUtils { extern SettingT<INISettingCollection> bAnimClothLOD; }
+extern BSFixedString CachedNameExtraDataNameSC;
 
 namespace BSClothUtils {
 
@@ -33,8 +42,20 @@ void BSTransformSet::ResetPrediction() {
     bFirstStep = true;
 }
 
+const NiTransform &BSTransformSet::GetRootTransform() const {
+    if (uiRootIdx != 0xFFFFFFFF)
+        return BoneMap[uiRootIdx]->GetWorldTransform();
+    return NiTransform::IDENTITY;
+}
+
 bool BSTransformSet::QClothSupportsLOD() const {
     return SimulateStateIndex != -1 && AnimateStateIndex != -1 && bAnimClothLOD.Bool();
+}
+
+void CacheCurrentAVObjectName(NiAVObject &arObj) {
+    NiStringExtraData *pStringExtraData = new NiStringExtraData(arObj.GetName());
+    pStringExtraData->SetName(CachedNameExtraDataNameSC);
+    arObj.AddExtraData(pStringExtraData);
 }
 
 hclBuffer *BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition *apBufferDefinition) {

@@ -148,7 +148,6 @@
 "?hkaSignedQuaternion_unpackSignedQuaternion40@f4m_141ec6ec0@@YAXPEAEPEAUSourceElement_141ec6ec0@1@@Z": "?unpackSignedQuaternion40@hkaSignedQuaternion@@SAXPEIBEPEIAVhkQuaternionf@@@Z",
 "?hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk@f4m_141ec40a0@@YAPEA_NPEAUValidationArray@1@PEA_N@Z": "?isOk@PerTrackCompressionParams@hkaSplineCompressedAnimation@@QEBA?AVhkBool@@XZ",
 "?hkaSplineCompressedAnimation_TrackCompressionParams_isOk@f4m_141ec40a0@@YAPEA_NPEAUValidationRecord@1@PEA_N@Z": "?isOk@TrackCompressionParams@hkaSplineCompressedAnimation@@QEBA?AVhkBool@@XZ",
-"?hkaSplineCompressedAnimation_getSizeInBytes@f4m_141ec5450@@YA_J_J@Z": "?getSizeInBytes@hkaSplineCompressedAnimation@@UEBAHXZ",
 "?hkaSplineCompressedAnimation_readNURBSCurve@f4m_141ec7620@@YAXPEAE0EMME00@Z": "??$readNURBSCurve@$00@hkaSplineCompressedAnimation@@AEBAXAEAPEIBEEMMEAEBVhkVector4f@@AEAV1@@Z",
 "?hkaSplineCompressedAnimation_readNURBSQuaternion@hkaSplineCompressedAnimation@f4m_141ec6620@@QEBAXAEAPEIBEEMMEAEAVhkQuaternionf@@@Z": "??$readNURBSQuaternion@$00@hkaSplineCompressedAnimation@@AEBAXAEAPEIBEEMMEAEAVhkQuaternionf@@@Z",
 "?hkaSplineCompressedAnimation_readNURBSQuaternion_2@hkaSplineCompressedAnimation@f4m_141ec6900@@QEBAXAEAPEIBEEMMEAEAVhkQuaternionf@@@Z": "??$readNURBSQuaternion@$02@hkaSplineCompressedAnimation@@AEBAXAEAPEIBEEMMEAEAVhkQuaternionf@@@Z",

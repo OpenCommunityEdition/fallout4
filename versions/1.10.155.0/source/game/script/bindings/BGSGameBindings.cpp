@@ -3,19 +3,23 @@
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/movement/playercontrols.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/uimessagedata.h"
 #include "game/misc/main.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/bgssaveloadmanager.h"
 #include "game/script/bgsgamescriptdelayfunctor.h"
 #include "game/script/bindings/bgsgamebindings.local.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 namespace SendUIMessage { void ShowFaderMenu(bool, bool, float, bool, float, IFadeDoneCallback *, bool, unsigned int); }
 namespace GamePlayFormulas { float GetRequiredExperiencePoints(unsigned int); }
 extern BGSSaveLoadManager *pSaveLoadManager;
 extern Main *appMain;
 namespace InterfaceStrings { const BSFixedString &QPlayBinkMenu(); }
+extern NiPointer<PlayerCharacter> pPlayer;
 
 namespace GameScript { namespace {
 
@@ -34,6 +38,10 @@ DelayFunctor::FunctorType PlayBinkFunctor::GetType() const {
 void st_Game_FadeOutGame(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer, bool abValue, bool abValue2,
                          float afValue, float afValue2, bool abValue3) {
     SendUIMessage::ShowFaderMenu(abValue, abValue2, afValue2, abValue3, afValue, 0, true, 0);
+}
+
+Actor *st_Game_GetPlayer(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer) {
+    return pPlayer;
 }
 
 unsigned int st_Game_GetXPForLevel(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer,
@@ -107,6 +115,11 @@ void st_Game_RequestAutosave(BSScript::IVirtualMachine *apIVirtualMachine, unsig
 
 void st_Game_RequestSave(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer) {
     pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_FORCE_SAVE);
+}
+
+void st_Game_RewardPlayerXP(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer, unsigned int auiValue2,
+                            bool abValue) {
+    pPlayer->RewardExperience(static_cast<float>(auiValue2), abValue, 0, 0);
 }
 
 }}  // namespace GameScript

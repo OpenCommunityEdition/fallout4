@@ -6,75 +6,6 @@
 #include <Windows.h>
 #include <emmintrin.h>
 
-// @f4 0x1416df470
-// hknpScaledConvexShapeBase::hknpScaledConvexShapeBase   hknpscaledconvexshape.cpp:124
-namespace f4m_1416df480 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpDecoratorShape_ctor(ConstructedObject* object);
-
-extern const char DAT_142dc1108;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hknpScaledConvexShapeBase_ctor(ConstructedObject* object)
-{
-    hknpDecoratorShape_ctor(object);
-    object->vtable = &DAT_142dc1108;
-    return object;
-}
-}   // namespace f4m_1416df480
-
-// @f4 0x1416df4a0
-// hknpScaledConvexShapeBase::calcSize   hknpscaledconvexshape.cpp:130
-namespace f4m_1416df4b0 {
-struct Obj_1416df4b0
-{
-    int hknpScaledConvexShapeBase_calcSize();
-};
-
-int Obj_1416df4b0::hknpScaledConvexShapeBase_calcSize()
-{
-    return 0x60;
-}
-}   // namespace f4m_1416df4b0
-
-// @f4 0x1416df620
-// hknpScaledConvexShapeBase::getNumberOfSupportVertices   hknpscaledconvexshape.cpp:248
-namespace f4m_1416df630 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-
-void hknpScaledConvexShapeBase_getNumberOfSupportVertices(Object* apArg1)
-{
-    apArg1->m30->vf8();
-}
-}   // namespace f4m_1416df630
-
 // @f4 0x1416df640
 // hknpScaledConvexShapeBase::getSupportVertices   hknpscaledconvexshape.cpp:254
 namespace f4m_1416df650 {
@@ -155,42 +86,6 @@ hkcdVertex const* hknpScaledConvexShapeBase::getSupportVertices(hkcdVertex* vert
     return vertexBuffer;
 }
 }   // namespace f4m_1416df650
-
-// @f4 0x1416dfac0
-// hknpScaledConvexShapeBase::getNumberOfFaces   hknpscaledconvexshape.cpp:585
-namespace f4m_1416dfad0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-};
-
-
-void hknpScaledConvexShapeBase_getNumberOfFaces(Object* apArg1)
-{
-    apArg1->m30->vf12();
-}
-}   // namespace f4m_1416dfad0
 
 // @f4 0x1416dfae0
 // hknpScaledConvexShapeBase::getFaceVertices   hknpscaledconvexshape.cpp:190
@@ -349,95 +244,6 @@ hkReal hknpScaledConvexShapeBase::calcMinAngleBetweenFaces() const
 }   // namespace f4m_1416e0050
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x1416e00f0
-// hknpScaledConvexShapeBase::getLeafShapes   hknpscaledconvexshape.cpp:162
-namespace f4m_1416e0100 {
-// src: PC_PDB_2019 0x1416e0100
-
-// Collects the leaf shapes a shape hands out. Only the flag word and the
-// object the collector was started on are written here.
-struct hknpShapeCollector
-{
-    unsigned char m_reserved00[0x50];
-    unsigned int  m_flags;     // 0x50
-    const void*   m_shape;     // 0x58
-};
-
-class hknpScaledConvexShapeBase
-{
-public:
-    virtual int getLeafShapes(const int* shapes, int numShapes, hknpShapeCollector* collector) const;
-};
-
-int hknpScaledConvexShapeBase::getLeafShapes(const int* shapes, int numShapes,
-                                             hknpShapeCollector* collector) const
-{
-    collector->m_flags &= ~8u;
-    collector->m_shape = this;
-    return 1;
-}
-}   // namespace f4m_1416e0100
-
-// @f4 0x1416e24b0
-// hknpScaledConvexShapeBase::queryPointImpl   hknpscaledconvexshape.cpp:533
-namespace f4m_1416e24c0 {
-// src: PC_PDB_2019 0x1416e24c0
-
-// The shape query types are not part of the shared headers, so only what this forwarder needs is
-// declared here.
-
-struct hknpCollisionQueryContext
-{
-};
-
-struct hknpPointQuery
-{
-};
-
-struct hknpQueryFilterData
-{
-};
-
-struct hknpShapeQueryInfo
-{
-};
-
-class hknpCollisionQueryCollector
-{
-};
-
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-};
-
-class hknpShapeUtil
-{
-public:
-    static void queryPointUsingSphereShape(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                           const hknpShape* shape, const hknpQueryFilterData& filterData,
-                                           const hknpShapeQueryInfo& queryInfo,
-                                           hknpCollisionQueryCollector* collector);
-};
-
-class hknpScaledConvexShapeBase : public hknpShape
-{
-public:
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& queryInfo,
-                                hknpCollisionQueryCollector* collector) const;
-};
-
-void hknpScaledConvexShapeBase::queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                               const hknpQueryFilterData& filterData,
-                                               const hknpShapeQueryInfo& queryInfo,
-                                               hknpCollisionQueryCollector* collector) const
-{
-    hknpShapeUtil::queryPointUsingSphereShape(context, query, this, filterData, queryInfo, collector);
-}
-}   // namespace f4m_1416e24c0
 
 // @f4 0x1416e24d0
 // hknpScaledConvexShapeBase::queryAabbImpl   hknpscaledconvexshape.cpp:292
@@ -855,33 +661,6 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& config,
 }   // namespace f4m_1416e28a0
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416e2a30
-// hknpScaledConvexShapeBase::buildSurfaceGeometry   hknpscaledconvexshape.cpp:625
-namespace f4m_1416e2a40 {
-struct BuildConfig {
-    unsigned int flags;
-};
-
-struct Geometry {
-    unsigned int version;
-};
-
-struct SurfaceShape {
-    unsigned int unused;
-};
-
-extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const SurfaceShape* shape,
-                         unsigned int version, unsigned int extra, int sentinel);
-
-// src: PC_PDB_2019 0x1416e2a40
-BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(SurfaceShape* self, const BuildConfig* config,
-                           const Geometry* geometryOut, unsigned int extra)
-{
-    hknpShapeUtil_createConvexHullGeometry(config, self, geometryOut->version, extra, 0xffff);
-    return (BuildConfig*)config;
-}
-}   // namespace f4m_1416e2a40
-
 // @f4 0x1416e2a60
 // hknpScaledConvexShape::hknpScaledConvexShape   hknpscaledconvexshape.cpp:633
 namespace f4m_1416e2a70 {
@@ -999,22 +778,6 @@ void* hknpScaledConvexShape_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1416e2ad0
-
-// @f4 0x1416e2b00
-// hknpScaledConvexShape::getMutationSignals   hknpscaledconvexshape.cpp:643
-namespace f4m_1416e2b10 {
-// src: PC_PDB_2019 0x1416e2b10
-class hknpShapeSignals;
-class hknpScaledConvexShape {
-public:
-    virtual class hknpShapeSignals * getMutationSignals();
-};
-
-class hknpShapeSignals * hknpScaledConvexShape::getMutationSignals()
-{
-    return reinterpret_cast<class hknpShapeSignals *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x60);
-}
-}   // namespace f4m_1416e2b10
 
 // @f4 0x1416e2b90
 // hkcdPointSegmentDistanceSquared   hkcddistancepointline.inl:37

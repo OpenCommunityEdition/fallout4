@@ -1057,39 +1057,6 @@ void hknpBodyManager::clearProperty(hknpBodyId bodyId, hkUint16 key)
 }
 }   // namespace f4m_1416e48e0
 
-// @f4 0x1416e4930
-// hknpBodyManager::clearPropertyFromAllBodies   hknpbodymanager.cpp:714
-namespace f4m_1416e4940 {
-struct Key_1416e4940 {
-    uint32_t unk00;
-};
-
-struct Table_1416e4940 {
-    uint8_t unk00[0x48];
-    uint8_t lookup[1];
-};
-
-struct Entry_1416e4940 {
-    uint64_t unk00;
-};
-
-Key_1416e4940* hkMapBase_get(void* table, uint32_t* keyOut, uint16_t key, Entry_1416e4940** entryOut);
-void hkMapBase_remove(void* table, uint32_t* keyOut, uint16_t key);
-void hknpBodyManager_PropertyBuffer_destruct(Entry_1416e4940* entry);
-
-void hknpBodyManager_clearPropertyFromAllBodies(Table_1416e4940* table, uint16_t key)
-{
-    uint32_t keyValue;
-    Entry_1416e4940* entry;
-
-    Key_1416e4940* found = hkMapBase_get(&table->lookup, &keyValue, key, &entry);
-    if (found->unk00 == 0) {
-        hkMapBase_remove(&table->lookup, &keyValue, key);
-        hknpBodyManager_PropertyBuffer_destruct(entry);
-    }
-}
-}   // namespace f4m_1416e4940
-
 // @f4 0x1416e4990
 // hknpBodyManager::clearAllPropertiesFromBody   hknpbodymanager.cpp:701
 namespace f4m_1416e49a0 {
@@ -1438,35 +1405,6 @@ void World_1416e4d20::hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies()
 	}
 }
 }   // namespace f4m_1416e4d20
-
-// @f4 0x1416e4da0
-// hknpBodyManager::checkConsistency   hknpbodymanager.cpp:795
-namespace f4m_1416e4db0 {
-// Does nothing (an empty override or callback).
-void hknpBodyManager_checkConsistency()
-{
-}
-}   // namespace f4m_1416e4db0
-
-// @f4 0x1416e4db0
-// hknpBodyManager::ScheduledBodyChange::clear   hknpbodymanager.cpp:961
-namespace f4m_1416e4dc0 {
-struct Object
-{
-	volatile unsigned int u0;
-	volatile unsigned short u4;
-	char pad06[0x2];
-	volatile unsigned int u8;
-};
-
-
-void hknpBodyManager_ScheduledBodyChange_clear(Object* apThis)
-{
-	apThis->u0 = 0x7fffffff;
-	apThis->u8 = 0x7fffffff;
-	apThis->u4 = 0;
-}
-}   // namespace f4m_1416e4dc0
 
 // @f4 0x1416e4dd0
 // hknpBodyManager::addActiveBodyGroup   hknpbodymanager.cpp:565

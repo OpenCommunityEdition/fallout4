@@ -557,76 +557,6 @@ void MovementControllerAI::DestroyAllAgents() {
 }
 }   // namespace f4m_1424ee750
 
-// @f4 0x1424ef100
-// IMovementControllerDataTracker::~IMovementControllerDataTracker   movementcontrollerai.cpp:70
-namespace f4m_1424ef110 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302f020[];
-}
-
-void IMovementControllerDataTracker_dtor(void* self)
-{
-    *(void**)self = DAT_14302f020;
-}
-}   // namespace f4m_1424ef110
-
-// @f4 0x1424ef120
-// MovementControllerNullDataTracker::~MovementControllerNullDataTracker   movementcontrollerai.cpp:75
-namespace f4m_1424ef130 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302f020[];
-}
-
-void MovementControllerNullDataTracker_dtor(void* self)
-{
-    *(void**)self = DAT_14302f020;
-}
-}   // namespace f4m_1424ef130
-
-// @f4 0x1424ef140
-// MovementControllerNullDataTracker::TrackData   movementcontrollerai.cpp:81
-namespace f4m_1424ef150 {
-class MovementControllerNullDataTracker;
-
-void MovementControllerNullDataTracker_TrackData(MovementControllerNullDataTracker*)
-{
-}
-}   // namespace f4m_1424ef150
-
-// @f4 0x1424ef150
-// IMovementQueryAnimDeltas::~IMovementQueryAnimDeltas   movementcontrollerai.cpp:96
-namespace f4m_1424ef160 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c692d0[];
-}
-
-void IMovementQueryAnimDeltas_dtor(void* self)
-{
-    *(void**)self = DAT_142c692d0;
-}
-}   // namespace f4m_1424ef160
-
-// @f4 0x1424ef170
-// IMovementQueryDesiredDeltas::~IMovementQueryDesiredDeltas   movementcontrollerai.cpp:101
-namespace f4m_1424ef180 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c692d0[];
-}
-
-void IMovementQueryDesiredDeltas_dtor(void* self)
-{
-    *(void**)self = DAT_142c692d0;
-}
-}   // namespace f4m_1424ef180
-
 // @f4 0x1424ef280
 // MovementControllerAI::Activate<MovementControllerAI::ActiveAgentSmartPtr>   movementcontrollerai.cpp:813
 namespace f4m_1424ef290 {
@@ -1424,20 +1354,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_1424f0dd0
 
-// @f4 0x1424f13b0
-// MovementHandlerUpdateDataSmallDelta::~MovementHandlerUpdateDataSmallDelta
-namespace f4m_1424f13c0 {
-extern "C" {
-    void BSTObjectArena_dtor(void* param);
-    void BSTObjectArena_dtor_2(void* param);
-}
-
-void MovementHandlerUpdateDataSmallDelta_dtor(void* self) {
-    BSTObjectArena_dtor((uint8_t*)self + 0x40);
-    BSTObjectArena_dtor_2(self);
-}
-}   // namespace f4m_1424f13c0
-
 // @f4 0x1424f13d0
 // MovementUpdateDataLargeDelta::~MovementUpdateDataLargeDelta
 namespace f4m_1424f13e0 {
@@ -1491,21 +1407,6 @@ MovementUpdateDataLargeDelta::~MovementUpdateDataLargeDelta() throw()
 {
 }
 }   // namespace f4m_1424f13e0
-
-// @f4 0x1424f1440
-// MovementUpdateDataSmallDelta::~MovementUpdateDataSmallDelta
-namespace f4m_1424f1450 {
-void BSTObjectArena_dtor(void* member);
-void BSTObjectArena_dtor_2(void* member);
-
-// Tears down the part at +0x10: first its member at +0x40 (BSTObjectArena_dtor), then the part itself (BSTObjectArena_dtor_2).
-void MovementUpdateDataSmallDelta_dtor(char* object)
-{
-    char* part = object + 0x10;
-    BSTObjectArena_dtor(part + 0x40);
-    BSTObjectArena_dtor_2(part);
-}
-}   // namespace f4m_1424f1450
 
 // @f4 0x1424f16c0
 // `anonymous namespace'::RegisterWithController<MovementAgent>::operator()   movementcontrollerai.cpp:638
@@ -1667,99 +1568,6 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
     return BSContainer::ForEachResult_Continue;
 }
 }   // namespace f4m_1424f1730
-
-// @f4 0x1424f1c00
-// BSPathingStreamSimpleBufferRead::`scalar deleting destructor'
-namespace f4m_1424f1c10 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
-class BSPathingStreamRead
-{
-public:
-	virtual ~BSPathingStreamRead() {}
-
-	void* BSPathingStreamSimpleBufferRead_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSPathingStreamRead::BSPathingStreamSimpleBufferRead_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSPathingStreamRead::~BSPathingStreamRead();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f1c10
-
-// @f4 0x1424f1c50
-// IMovementControllerDataTracker::`scalar deleting destructor'
-namespace f4m_1424f1c60 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMovementControllerDataTracker, vtable slot 0 is its scalar deleting destructor)
-class IMovementControllerDataTracker
-{
-public:
-	virtual ~IMovementControllerDataTracker() {}
-
-	void* IMovementControllerDataTracker_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementControllerDataTracker::IMovementControllerDataTracker_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementControllerDataTracker::~IMovementControllerDataTracker();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f1c60
-
-// @f4 0x1424f1d80
-// MovementControllerNullDataTracker::`scalar deleting destructor'
-namespace f4m_1424f1d90 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMovementControllerDataTracker, vtable slot 0 is its scalar deleting destructor)
-class IMovementControllerDataTracker
-{
-public:
-	virtual ~IMovementControllerDataTracker() {}
-
-	void* MovementControllerNullDataTracker_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementControllerDataTracker::MovementControllerNullDataTracker_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementControllerDataTracker::~IMovementControllerDataTracker();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f1d90
 
 // @f4 0x1424f1f00
 // BSTArray<MovementControllerAI::ActiveAgentSmartPtr,BSTSmallArrayHeapAllocator<8> >::Add   bstarray.inl:584
@@ -1961,63 +1769,6 @@ uint32_t MovementControllerAI_KillArbiter(uint64_t arg1)
     return 1;
 }
 }   // namespace f4m_1424f29d0
-
-// @f4 0x1424f2bc0
-// BSTSingletonImplicit<MovementControllerNullDataTracker>::QInstance   bstsingleton.h:412
-namespace f4m_1424f2bd0 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
-
-extern int DAT_1465946c4;
-extern uint32_t DAT_1465946d0;
-extern StaticObject DAT_1465946c8;
-extern char DAT_14302f038;
-extern void QInstance_10_destroy_instance();
-
-void atexit_f(void (*function)());
-
-static inline int BeginInit(int* flag)
-{
-    int state = *flag;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(flag), 1, 0);
-        if (state == 1) {
-            unsigned int tries = 0;
-            do {
-                unsigned long delay;
-                if (tries < 10000) {
-                    ++tries;
-                    delay = 0;
-                } else {
-                    delay = 1;
-                }
-                Sleep(delay);
-                state = *flag;
-            } while (state == 1);
-        }
-    }
-    return state;
-}
-
-// Returns a lazily constructed static object, guarded by a spin-wait initialisation flag.
-StaticObject* BSTSingletonImplicit_QInstance_2()
-{
-    int state = BeginInit(&DAT_1465946c4);
-    if ((DAT_1465946d0 & 1) == 0) {
-        DAT_1465946d0 |= 1;
-        DAT_1465946c8.vtable = &DAT_14302f038;
-        atexit_f(QInstance_10_destroy_instance);
-    }
-    if (state == 0) {
-        _mm_mfence();
-        DAT_1465946c4 = 2;
-    }
-    return &DAT_1465946c8;
-}
-}   // namespace f4m_1424f2bd0
 
 // @f4 0x142b39830
 // `dynamic initializer for 'IMovementMessageInterface::TypeString''   movementcontrollerai.cpp:89
@@ -2228,17 +1979,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeString_6() { BSFixedString_dtor(&IMovementSetTweener_TypeString); }
 }   // namespace f4m_142c02340
-
-// @f4 0x142c02340
-// `BSTSingletonImplicit<MovementControllerNullDataTracker>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142c02350 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_14302f020;
-extern void* DAT_1465946c8;
-
-void QInstance_10_destroy_instance_2()
-{
-    DAT_1465946c8 = &DAT_14302f020;
-}
-}   // namespace f4m_142c02350

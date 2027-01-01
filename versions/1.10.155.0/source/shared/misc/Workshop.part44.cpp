@@ -41,38 +41,6 @@ extern "C" bool Workshop_RequestScrapPlacementItem(void* arg)
 }
 }   // namespace f4m_1401f5330
 
-// @f4 0x1401f54e0
-// Workshop::AdjustScrapComponentCount   workshop.cpp:7918
-namespace f4m_1401f54f0 {
-// The fallback getter.  src: traced callee
-extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* p);
-
-// The forwarding target.  src: traced callee
-extern "C" void Workshop_AdjustScrapComponentCount(void* x, void* a2, uint32_t a3);
-
-// The effect.  src: reasoned name
-struct Effect {
-    uint8_t m_pad000[0x1a];
-    uint8_t m_ucKind1a;     // +0x1a
-    uint8_t m_pad01b[0xc5];
-    void* m_pField0e0;      // +0xe0
-};
-
-// Resolves the effect and forwards the arguments.  src: reasoned name
-void Workshop_AdjustScrapComponentCount_2(Effect* self, void* a2, uint32_t a3)
-{
-    Effect* p = (self->m_ucKind1a == 0x41) ? self : 0;
-    void* x;
-
-    if (p)
-        x = TESObjectREFR_GetOriginalObjectReference(self);
-    else
-        x = self->m_pField0e0;
-
-    Workshop_AdjustScrapComponentCount(x, a2, a3);
-}
-}   // namespace f4m_1401f54f0
-
 // @f4 0x1401f5530
 // Workshop::AdjustScrapComponentCount   workshop.cpp:7870
 namespace f4m_1401f5540 {
@@ -165,54 +133,6 @@ unsigned int Workshop_AdjustScrapComponentCount(__int64 a0, __int64 a1, int a2)
     return GamePlayFormulas_GetAdjustedScrapCount(*(TESForm const*)(v1007), v1006, v1053, v1050);
 }
 }   // namespace f4m_1401f5540
-
-// @f4 0x1401f58d0
-// Workshop::QSharedWorkshopContainer   workshop.cpp:5734
-namespace f4m_1401f58e0 {
-extern uint32_t Workshop_hSharedWorkshopContainer; // the default value
-
-struct Object_1401f58e0
-{
-    Object_1401f58e0* Workshop_QSharedWorkshopContainer();
-
-    uint32_t value; // 0x00
-};
-
-// Constructor: starts with the default value.
-Object_1401f58e0* Object_1401f58e0::Workshop_QSharedWorkshopContainer()
-{
-    value = Workshop_hSharedWorkshopContainer;
-    return this;
-}
-}   // namespace f4m_1401f58e0
-
-// @f4 0x1401f5b90
-// Workshop::GetRecipe   workshop.cpp:14910
-namespace f4m_1401f5ba0 {
-struct Obj
-{
-    uint8_t  m_auGap00[0x14];
-    uint32_t m_uField14;
-};
-
-struct Self
-{
-    uint8_t  m_auGap00[0x1a];
-    uint8_t  m_byte1a;
-    uint8_t  m_auGap1b[0xc5];
-    Obj*     m_pFieldE0;
-};
-
-extern "C" Obj* TESObjectREFR_GetOriginalObjectReference(Self* self);
-extern "C" void* Workshop_GetRecipe(uint32_t x);
-
-void* Workshop_GetRecipe_2(Self* self)
-{
-    Self* q = (self->m_byte1a == 0x41) ? self : NULL;
-    Obj* p = q ? TESObjectREFR_GetOriginalObjectReference(self) : self->m_pFieldE0;
-    return Workshop_GetRecipe(p->m_uField14);
-}
-}   // namespace f4m_1401f5ba0
 
 // @f4 0x1401f5bd0
 // Workshop::GetRecipe   workshop.cpp:14920

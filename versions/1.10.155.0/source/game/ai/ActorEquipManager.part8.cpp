@@ -10,68 +10,6 @@
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
 
-// @f4 0x140e1ba40
-// ObjectEquipParams::SaveGame   actorequipmanager.cpp:62
-namespace f4m_140e1ba50 {
-struct Object_140e1ba50
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void*    unk08;
-    void*    unk10;
-    uint8_t  unk18;
-    uint8_t  unk19;
-    uint8_t  unk1a;
-    uint8_t  unk1b;
-    uint8_t  unk1c;
-    uint8_t  unk1d;
-};
-
-void BGSSaveGameBuffer_SaveFormID(void* writer, const void* value, bool flag);
-void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
-
-struct Writer_140e1ba50
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;      
-    uint32_t capacity;  
-    uint32_t used;      
-};
-
-inline void WriterU32_140e1ba50(Writer_140e1ba50* writer, uint32_t value)
-{
-    uint32_t end = writer->used + 4;
-    if (end > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, end);
-
-    *(uint32_t*)&writer->data[writer->used] = value;
-    writer->used = end;
-}
-
-inline void WriterByte_140e1ba50(Writer_140e1ba50* writer, uint8_t value)
-{
-    uint32_t end = writer->used + 1;
-    if (end > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, end);
-
-    writer->data[writer->used] = value;
-    writer->used = end;
-}
-
-void ObjectEquipParams_SaveGame(Object_140e1ba50* location, Writer_140e1ba50* writer)
-{
-    WriterU32_140e1ba50(writer, location->unk04);
-    BGSSaveGameBuffer_SaveFormID(writer, location->unk08, false);
-    BGSSaveGameBuffer_SaveFormID(writer, location->unk10, false);
-    WriterByte_140e1ba50(writer, location->unk18);
-    WriterByte_140e1ba50(writer, location->unk19);
-    WriterByte_140e1ba50(writer, location->unk1a);
-    WriterByte_140e1ba50(writer, location->unk1b);
-    WriterByte_140e1ba50(writer, location->unk1d);
-}
-}   // namespace f4m_140e1ba50
-
 // @f4 0x140e1bf70
 // ActorEquipManager::EquipSpell   actorequipmanager.cpp:264
 namespace f4m_140e1bf80 {

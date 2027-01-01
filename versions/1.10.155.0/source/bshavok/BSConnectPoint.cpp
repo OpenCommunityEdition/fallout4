@@ -60,6 +60,8 @@ void Parent::LinkObject(NiStream &arStream) {
         arStream.GetObjectFromLinkID();
 }
 
+Parents::Parents() : NiExtraData(TagS) {}
+
 NiObject *Parents::CreateClone(NiCloningProcess &arCloningProcess) {
     return this;
 }

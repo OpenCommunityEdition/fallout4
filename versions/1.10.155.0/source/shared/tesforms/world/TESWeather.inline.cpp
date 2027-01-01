@@ -25,6 +25,8 @@ class __declspec(dllexport) TESWeather;
 #include "shared/tesforms/world/tesweather.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
+#include "sdk/jsoncpp/include/json/json.h"
+#include "shared/misc/bgsjsonutil.h"
 #include "shared/tesforms/world/tesweather.local.h"
 #endif
 
@@ -87,5 +89,10 @@ template BSTArrayIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArrayHea
 template BSTArrayIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template void BGSJSONUtil::ArrayFromValue<unsigned char>(Json::Value const &, unsigned char *, unsigned int);
+template void BGSJSONUtil::ArrayFromValue<unsigned int>(Json::Value const &, unsigned int *, unsigned int);
+template void BGSJSONUtil::ArrayFromValue<float>(Json::Value const &, float *, unsigned int);
 template BSContainer::ForEachResult BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::ForEach<SkyStaticFunctors::InitSkyStaticFunctor>(SkyStaticFunctors::InitSkyStaticFunctor &);
+template void BGSJSONUtil::ValueFromArray<unsigned char>(Json::Value &, unsigned char const *, unsigned int);
+template void BGSJSONUtil::ValueFromArray<float>(Json::Value &, float const *, unsigned int);
 #endif

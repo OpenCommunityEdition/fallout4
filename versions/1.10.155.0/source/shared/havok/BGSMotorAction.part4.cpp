@@ -478,81 +478,6 @@ FanMotor* BGSMotorAction_FanMotor_ctor(FanMotor* self)
 }
 }   // namespace f4m_14005a2b0
 
-// @f4 0x14005a400
-// BGSMotorAction::FanMotor::~FanMotor
-namespace f4m_14005a400 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-namespace BGSMotorAction
-{
-struct FanMotor;
-struct Object2_14005a400;
-
-struct FanMotor
-{
-    ~FanMotor();
-    void* m0; // +0x0
-    Object2_14005a400* m8; // +0x8
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-};
-
-struct Object2_14005a400
-{
-    virtual void vf0(int);
-};
-
-
-extern unsigned char DAT_142c4c6a8[];
-void* BSFixedString_dtor(void*);
-
-struct HkReferencedObject_14005a400
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference_14005a400(void* p)
-{
-    HkReferencedObject_14005a400* o = (HkReferencedObject_14005a400*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-// src: PC_PDB_2019 0x14005a400
-FanMotor::~FanMotor()
-{
-    BSFixedString_dtor(&this->m18);
-    if (this->m10 != 0)
-    {
-        HkRemoveReference_14005a400(this->m10);
-    }
-    this->m10 = 0;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    (&this->m0)[0] = DAT_142c4c6a8;
-    if (this->m8 != 0)
-    {
-        this->m8->vf0(1);
-        return;
-    }
-}
-}
-}   // namespace f4m_14005a400
-
 // @f4 0x14005a4c0
 // BGSMotorAction::Action::operator new   bgsmotoraction.cpp:48
 namespace f4m_14005a4c0 {
@@ -632,28 +557,6 @@ Self* BGSMotorAction_Action_scalar_deleting_destructor(Self* self, uint32_t flag
     return self;
 }
 }   // namespace f4m_14005a7f0
-
-// @f4 0x14005a850
-// BGSMotorAction::FanMotor::`scalar deleting destructor'
-namespace f4m_14005a850 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BGSMotorAction_FanMotor_dtor(void* object);
-
-void* BGSMotorAction_FanMotor_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    BGSMotorAction_FanMotor_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14005a850
 
 // @f4 0x14005a9d0
 // BGSMotorAction::Action::Attach   bgsmotoraction.cpp:123

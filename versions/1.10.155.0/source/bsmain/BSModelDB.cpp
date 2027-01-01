@@ -82,6 +82,8 @@ BSContainer::ForEachResult OnShutdownFunctor::operator()(const BSResource::ID &a
     return BSContainer::Continue;
 }
 
+QueuedHandles::~QueuedHandles() {}
+
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,
                                 BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
                                 BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,

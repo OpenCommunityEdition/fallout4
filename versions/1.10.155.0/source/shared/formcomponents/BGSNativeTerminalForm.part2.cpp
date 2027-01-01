@@ -56,23 +56,3 @@ void BGSNativeTerminalForm_InitComponent(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_140054510
-
-// @f4 0x140054590
-// BGSNativeTerminalForm::CopyComponent   bgsnativeterminalform.cpp:61
-namespace f4m_140054590 {
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_1436ce380[];
-extern unsigned char DAT_1436cdee8[];
-
-void BGSNativeTerminalForm_CopyComponent(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(DAT_1436cdee8), reinterpret_cast<uintptr_t>(DAT_1436ce380), 0);
-    if (callResult1 == 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
-    return;
-}
-}   // namespace f4m_140054590

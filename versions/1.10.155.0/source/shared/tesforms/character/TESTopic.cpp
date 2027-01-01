@@ -1,14 +1,18 @@
 #include <windows.h>
+#include "bscore/bssimplelist.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/dialogue/dialogueitem.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesfullname.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicdef.h"
 #include "shared/tesforms/character/testopicinfo.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern DIALOGUE_SUBTYPE_DATA pTopicSubtypeData[125];
 
@@ -37,6 +41,10 @@ void TESTopic::InfoTree::Node::SetRight(unsigned short ausRight) {
 }
 
 TESTopic::InfoTree::~InfoTree() {}
+
+unsigned short TESTopic::InfoTree::QFirstRoot() const {
+    return Roots.QRight();
+}
 
 SettingT<GameSettingCollection> sTestTopicSetting("sTestTopicSetting", "");
 
@@ -92,6 +100,19 @@ int QuickSortTopicCompare(TESForm *apForm1, TESForm *apForm2) {
 
 }  // namespace
 
+TESTopicInfo *TESTopic::GetMatchingInfo(bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget) const {
+    return GetMatchingInfo(abDispositionFailure, apSpeaker, apTarget, false, 0, 0, 0);
+}
+
+TESTopicInfo *TESTopic::GetMatchingInfo(const TESTopic *abDispositionFailure, bool &apSpeaker, TESObjectREFR *apTarget,
+                                        TESObjectREFR *abIsConversation, bool apPreviousTopic, TESTopic *apConversationList,
+                                        BSSimpleList<DialogueItem *> *apAllowedInfoGroup) {
+    if (abDispositionFailure)
+        return abDispositionFailure->GetMatchingInfo(apSpeaker, apTarget, abIsConversation, apPreviousTopic, apConversationList,
+            apAllowedInfoGroup, 0);
+    return 0;
+}
+
 void TESTopic::ResetChallengeInfos() {
     for (unsigned int i = 0; i < uiNumTopicInfos; ++i) {
         TESTopicInfo *pTopicInfo = pTopicInfosA[i];
@@ -133,4 +154,10 @@ void TESTopic::KillSDM() {
         BSFixedString *pDefaultTopicTextSettingString = pTopicSubtypeData[i].pDefaultTopicTextSettingString;
         delete pDefaultTopicTextSettingString;
     }
+}
+
+const char *TESTopic::GetFullName() const {
+    if (GetFullNameString().QString() && *GetFullNameString().QString() != 0)
+        return GetFullNameString().QString();
+    return pTopicSubtypeData[m_Data.iSubtype].pDefaultTopicTextSetting->String();
 }

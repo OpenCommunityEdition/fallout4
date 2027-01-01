@@ -4,12 +4,19 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
 #include "bscore/win32/bsstring_win32.h"
+#include "bsmain/bstexturearray.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/gamebryoenums.h"
+#include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/facegen/bsfacegenutils.h"
@@ -21,6 +28,7 @@
 
 namespace BSFaceGenUtils { void PrepareHeadGeometry(const TESNPC *apNPC, NiAVObject *apHeadGeometry, const BGSHeadPart *apHeadPart); }
 namespace BSFaceGenUtils { void AddHeadPartOnActor(Actor *apActor, BGSHeadPart *apHeadPartToAdd); }
+extern BSFixedString bted;
 
 namespace BSFaceGenUtils {
 
@@ -73,6 +81,12 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 
 CopyToBackBufferFunctor::CopyToBackBufferFunctor(bool abCopyBaseVerts) : bCopyBaseVerts(abCopyBaseVerts) {}
 
+BSVisit::BSVisitControl CopyToBackBufferFunctor::operator()(BSGeometry *apGeometry) {
+    if (bCopyBaseVerts)
+        BSFaceGenManager::QInstance().RefreshMeshFromBaseMorphExtraData(apGeometry->IsTriShape());
+    return BSVisit::Continue;
+}
+
 DoUpdateBodyTint::DoUpdateBodyTint(const NiColorA &arTintColor) : rTintColor(arTintColor) {}
 
 UpdateFaceCustomizationTexturesFunctor::UpdateFaceCustomizationTexturesFunctor(TESNPC *apNPC, bool abForceNewTextures,
@@ -84,6 +98,17 @@ UpdateHairColorFunctor::UpdateHairColorFunctor(const NiColor &arTintColor) : rTi
 
 RemoveHeadPartFromNodeFunctor::RemoveHeadPartFromNodeFunctor(TESNPC *apNPC, NiNode *apNode, BGSHeadPart *apHeadPart) : pNPC(apNPC),
                                                              pNode(apNode), pHeadPartToRemove(apHeadPart) {}
+
+BSVisit::BSVisitControl RemoveHeadPartFromNodeFunctor::operator()(NiAVObject *apAVObject) {
+    BSGeometry *pGeometry = apAVObject->IsGeometry();
+    if (pGeometry && pGeometry->GetParent() && pGeometry->GetParent()->GetRTTI() == &BSFaceGenNiNode::ms_RTTI &&
+        pGeometry->GetParent() == pNode && pGeometry->GetName() == pHeadPartToRemove->QFormEditorIDFixedString()) {
+        pNode->DetachChild(pGeometry);
+        pNPC->RemoveHeadPart(pHeadPartToRemove, false);
+        return BSVisit::Stop;
+    }
+    return BSVisit::Continue;
+}
 
 AddHeadPartOnActorFunctor::AddHeadPartOnActorFunctor(Actor *apActor) : pActor(apActor) {}
 
@@ -145,6 +170,16 @@ bool DoBoneNamesMatch(const BSFixedString &arName1, const BSFixedString &arName2
     return bresult;
 }
 
+void RemoveHairHighlight(BSTriShape *apHair) {
+    if (apHair) {
+        BSShaderProperty *pShaderProperty = apHair->QShaderProperty();
+        if (pShaderProperty && (pShaderProperty->QFlags() & 2) > 0) {
+            apHair->RemoveExtraData(bted);
+            pShaderProperty->iLastRenderPassState = 0x7FFFFFFF;
+        }
+    }
+}
+
 SettingT<INISettingCollection> fGeneticBlendFactorSkinTone("fGeneticBlendFactorSkinTone:Facegen", 0.5f);
 SettingT<INISettingCollection> fGeneticBlendFactorWeight("fGeneticBlendFactorWeight:Facegen", 0.5f);
 SettingT<INISettingCollection> fGeneticBlendFactorBodyMorphRegions("fGeneticBlendFactorBodyMorphRegions:Facegen", 0.5f);
@@ -159,6 +194,14 @@ void FaceGenData::IncrementStamp() {
 
 void FaceGenData::StampLayer(unsigned int aLayer) {
     LRU[aLayer] = Stamp;
+}
+
+void FaceGenData::Reset() {
+    LayerCount = 0;
+    Stamp = 0;
+    memset(LRU, 0, 512);
+    for (unsigned int i = 0; i < 4; ++i)
+        spTexturesA[i] = 0;
 }
 
 }  // namespace BSFaceGenUtils

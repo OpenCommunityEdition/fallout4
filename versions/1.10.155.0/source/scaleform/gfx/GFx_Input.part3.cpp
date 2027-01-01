@@ -3,30 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x14220ac10
-// Scaleform::GFx::InputEventsQueue::InputEventsQueue   gfx_input.cpp:125
-namespace f4m_14220ac20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1f40];
-    void* m1f40; // +0x1f40
-    void* m1f48; // +0x1f48
-    uint8_t pad1f50[0x8];
-    int m1f58; // +0x1f58
-};
-
-
-Object* GFx_InputEventsQueue_ctor(Object* apArg1)
-{
-    apArg1->m1f40 = 0;
-    apArg1->m1f48 = 0;
-    apArg1->m1f58 = 0;
-    return apArg1;
-}
-}   // namespace f4m_14220ac20
-
 // @f4 0x14220ac30
 // Scaleform::GFx::MouseState::MouseState   gfx_input.cpp:28
 namespace f4m_14220ac40 {
@@ -598,20 +574,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14220b260
-
-// @f4 0x14220b510
-// Scaleform::GFx::MouseState::ResetState   gfx_input.cpp:33
-namespace f4m_14220b520 {
-void GFx_MouseState_ResetState(int64_t argument1)
-{
-  *(uint8_t *)(argument1 + 0x4c) = *(uint8_t *)(argument1 + 0x4c) & 0xe0;
-  *(uint32_t *)(argument1 + 0x40) = 0xffffffff;
-  *(uint64_t *)(argument1 + 0x44) = 0;
-  *(uint64_t *)(argument1 + 0x30) = 0;
-  *(uint64_t *)(argument1 + 0x38) = 0;
-  return;
-}
-}   // namespace f4m_14220b520
 
 // @f4 0x14220b6b0
 // Scaleform::GFx::MouseState::SetMouseButtonDownEntity   gfx_input.cpp:107

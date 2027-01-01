@@ -69,5 +69,46 @@
 "BGSHazard_TestHavokLayer": "?TestHavokLayer@BGSHazard@@QEAAXXZ",
 "BSFixedString_QLength": "?QLength@BSFixedString@@QEBAIXZ",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ"
+},
+"3": {
+"??1BGSHazard@f4m_1402ee9f0@@UEAA@XZ": "??1BGSHazard@@UEAA@XZ",
+"??1BSFixedStringCS@f4m_1402ee9f0@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
+"??1TESBoundObject@f4m_1402ee9f0@@UEAA@XZ": "??1TESBoundObject@@UEAA@XZ",
+"??1TESModel@f4m_1402ee9f0@@UEAA@XZ": "??1TESModel@@UEAA@XZ",
+"??_7BGSHazard@f4m_1402ee9f0@@6BTESBoundObject@1@@": "??_7BGSHazard@@6BTESBoundObject@@@",
+"??_7BGSHazard@f4m_1402ee9f0@@6BTESFullName@1@@": "??_7BGSHazard@@6BTESFullName@@@",
+"??_7BGSHazard@f4m_1402ee9f0@@6BTESModel@1@@": "??_7BGSHazard@@6BTESModel@@@",
+"??_7BaseFormComponent@f4m_1402ee9f0@@6B@": "??_7BaseFormComponent@@6B@",
+"?BGSHazard_GetData@f4m_1402eea60@@YAPEAUObj@1@PEAU21@@Z": "?GetData@BGSHazard@@QEAAPEAUBGSHazardData@@XZ",
+"?BGSHazard_GetDecalTextureSet@f4m_1402eeed0@@YA_K_K@Z": "?GetDecalTextureSet@BGSHazard@@QEAAPEAVBGSTextureSet@@I@Z",
+"?BGSHazard_InitializeData@BGSHazard@f4m_1402eea70@@QEAAXXZ": "?InitializeData@BGSHazard@@UEAAXXZ",
+"?BGSHazard_dtor@BGSHazard@f4m_1402ef630@@QEAAXXZ": "??1BGSHazard@@UEAA@XZ",
+"?BGSHazard_scalar_deleting_destructor@BGSHazard@f4m_1402ef630@@UEAAPEAV12@I@Z": "??_EBGSHazard@@UEAAPEAXI@Z",
+"?BGSImpactDataSet_GetImpactData@f4m_1402eeed0@@YA_K_K@Z": "?GetImpactData@BGSImpactDataSet@@QEAAPEAVBGSImpactData@@I@Z",
+"?DAT_1436e1ad0@f4m_1402eea70@@3MA": "?fHazardDefaultTargetInterval@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"?DAT_1438cc980@f4m_1402ef630@@3UInstancePool@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1402ef630@@3UPoolState@1@A": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_1402ef630@@YAXPEAUInstancePool@1@PEAXH@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1402ef630@@YAXPEAUInstancePool@1@PEAUPoolState@1@@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?lambda_8070c6ed_op_call@f4m_1402ee500@@YAHPEAUCheckAll@1@PEAUUnused@1@PEAUItem@1@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
+"?lambda_b4f61d57_op_call@f4m_1402ee4a0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
+"BGSDebris_TestHavokLayer": "?TestHavokLayer@BGSDebris@@SAXPEBD@Z",
+"BGSHazard_TestHavokLayer": "?TestHavokLayer@BGSHazard@@QEAAXXZ",
+"BSFixedString_QLength": "?QLength@BSFixedString@@QEBAIXZ",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ"
+},
+"5": {
+"??__EfHazardMinimumSpawnInterval@f4m_1429c1710@@YAXXZ": "`dynamic initializer for 'fHazardMinimumSpawnInterval''",
+"??__FfHazardDefaultTargetInterval@f4m_142b62c60@@YAXXZ": "`dynamic atexit destructor for 'fHazardDefaultTargetInterval''",
+"??__FfHazardMinimumSpawnInterval@f4m_142b62ca0@@YAXXZ": "`dynamic atexit destructor for 'fHazardMinimumSpawnInterval''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fHazardDefaultTargetInterval@f4m_142b62c60@@3V?$SettingT@VGameSettingCollection@@@@A": "?fHazardDefaultTargetInterval@@3V?$SettingT@VGameSettingCollection@@@@A",
+"?fHazardMinimumSpawnInterval@f4m_1429c1710@@3V?$SettingT@VGameSettingCollection@@@@A": "?fHazardMinimumSpawnInterval@@3V?$SettingT@VGameSettingCollection@@@@A",
+"?fHazardMinimumSpawnInterval@f4m_142b62ca0@@3V?$SettingT@VGameSettingCollection@@@@A": "?fHazardMinimumSpawnInterval@@3V?$SettingT@VGameSettingCollection@@@@A"
+},
+"6": {
+"??__EfHazardDefaultTargetInterval@f4m_1429c16a0@@YAXXZ": "`dynamic initializer for 'fHazardDefaultTargetInterval''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fHazardDefaultTargetInterval@f4m_1429c16a0@@3V?$SettingT@VGameSettingCollection@@@@A": "?fHazardDefaultTargetInterval@@3V?$SettingT@VGameSettingCollection@@@@A"
 }
 }

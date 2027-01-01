@@ -182,28 +182,6 @@ void hkbEventDrivenModifier_handleEvent(int64_t argument1,int64_t *argument2,int
 }
 }   // namespace f4m_141ed3870
 
-// @f4 0x141ed38e0
-// hkbEventDrivenModifier::cloneNode   hkbeventdrivenmodifier.cpp:132
-namespace f4m_141ed38f0 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbEventDrivenModifier_ctor_2(uint64_t, uint64_t);
-
-void hkbEventDrivenModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x70));
-  if (value1 == 0) {
-    return;
-  }
-  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ed38f0
-
 // @f4 0x141ed3930
 // hkbEventDrivenModifier::getActiveEvents   hkbeventdrivenmodifier.cpp:137
 namespace f4m_141ed3940 {

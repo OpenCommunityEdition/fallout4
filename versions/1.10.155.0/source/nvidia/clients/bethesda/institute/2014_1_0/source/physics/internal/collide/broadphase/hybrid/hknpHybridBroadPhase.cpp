@@ -2,12 +2,19 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridaabbtree.h"
+#include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphase.h"
+#include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphasetasks.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphaseutils.local.h"
+#include "havok/physics/physics/dynamics/simulation/hknpsimulationcontext.h"
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/hkblockstream.h"
+#include "havok/source/common/base/thread/task/hktaskgraph.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
+#include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 
 namespace {
 
@@ -25,6 +32,13 @@ hkAabb16 &UpdateHelper::getAabb(unsigned int leafIdx) {
     return m_leafSpace[m_idxMap[static_cast<int>(leafIdx)]];
 }
 
+hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> hknpHybridBroadPhase::buildTaskGraph(hknpWorld *world,
+    hknpSimulationContext *simulationContext, hkBlockStream<hknpBodyIdPair> *newPairsStream, hkTaskGraph *taskGraphOut) {
+    if (!m_taskContext)
+        m_taskContext = new hknpHybridBroadPhaseTaskContext;
+    return m_taskContext->buildTaskGraph(world, simulationContext, newPairsStream, taskGraphOut);
+}
+
 void hknpHybridBroadPhaseUtils::checkConsistency(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *tree, hknpBody *bodies,
                                                  hknpBodyId *idx, int numObjects) {}
 
@@ -33,6 +47,14 @@ unsigned int Less::operator()(const hkRadixSort::SortData32 &a, const hkRadixSor
 }
 
 namespace {
+
+hkSimdFloat32 PointQueryVisitor::maxDistSquared() {
+    return m_maxDistSquared;
+}
+
+hkSimdFloat32 ClosestPointVisitor::maxDistSquared() {
+    return m_maxDistSquared;
+}
 
 hkSimdFloat32 ShapeCastVisitor::getEarlyOutHitFraction() {
     return m_hitFraction;

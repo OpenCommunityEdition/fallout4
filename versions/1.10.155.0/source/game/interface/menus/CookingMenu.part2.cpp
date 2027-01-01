@@ -9,60 +9,6 @@
 #include <memory>
 #include <new>
 
-// @f4 0x140b10cd0
-// CookingMenu::~CookingMenu   cookingmenu.cpp:43
-namespace f4m_140b10ce0 {
-extern "C" {
-    void BSTArrayBase_dtor(BSTArrayBase* self);
-    void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self);
-}
-
-class BGSConstructibleObject;
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        if (this->data) {
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint64_t pad08;
-};
-
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-};
-
-class ExamineMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    virtual ~ExamineMenu();
-    uint8_t pad18[0x810 - 0x18];
-};
-
-class CookingMenu : public ExamineMenu {
-public:
-    virtual ~CookingMenu();
-
-    BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator> AvailableRecipes;
-    bool bFilledModSlots;
-    bool bSelectedValidRecipe;
-};
-
-// src: PC_PDB_2019 0x140b10ce0
-CookingMenu::~CookingMenu() {
-}
-}   // namespace f4m_140b10ce0
-
 // @f4 0x140b10db0
 // CookingMenu::BuildConfirmed   cookingmenu.cpp:83
 namespace f4m_140b10dc0 {

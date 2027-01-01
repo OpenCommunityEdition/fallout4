@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclOptimizeConstraintsUtility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintset.h"
@@ -9,14 +8,13 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/queue/hkqueue.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
 float (*phkMath_floor)(const float) = &hkMath::floor;
 template hkArray<unsigned int, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<unsigned int, hkContainerHeapAllocator>>(int &);
@@ -37,4 +35,3 @@ template hkArrayBase<hclBendLinkConstraintSet::Link> & hkArrayBase<hclBendLinkCo
 template hkArrayBase<hclStandardLinkConstraintSet::Link> & hkArrayBase<hclStandardLinkConstraintSet::Link>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hclStandardLinkConstraintSet::Link> const &, hkTrait::TraitBool<0>);
 template void hkArray<hclBendLinkConstraintSet::Link, hkContainerHeapAllocator>::pushBack(hclBendLinkConstraintSet::Link const &);
 template void hkArray<hclStandardLinkConstraintSet::Link, hkContainerHeapAllocator>::pushBack(hclStandardLinkConstraintSet::Link const &);
-#endif

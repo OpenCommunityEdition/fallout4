@@ -15,6 +15,14 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/nvflex/debrisinstancemanager.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::Add<BSGeometry *>(BSGeometry *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned __int64 const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::ConstructItems<BSGeometry *>(unsigned int, unsigned int, BSGeometry *);
@@ -65,6 +73,8 @@ template NiPointer<NVFlex::DebrisInstanceGroup> & NiPointer<NVFlex::DebrisInstan
 template NiPointer<NVFlex::DebrisInstanceGroup> & NiPointer<NVFlex::DebrisInstanceGroup>::operator=(NVFlex::DebrisInstanceGroup *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NVFlex::DebrisInstanceGroup>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<NVFlex::DebrisInstanceGroup> const &);
 template bool BSTArrayConstIterator<NiPointer<BSGeometry>>::operator!=(BSTArrayConstIterator<NiPointer<BSGeometry>> const &) const;
+template struct EmitConversion<NiPointer<NVFlex::DebrisInstanceGroup>, NVFlex::DebrisInstanceGroup *>;
+template struct EmitConversion<NiPointer<NVFlex::DebrisInstanceNode>, NVFlex::DebrisInstanceNode *>;
 template NVFlex::DebrisInstanceGroup * NiPointer<NVFlex::DebrisInstanceGroup>::operator->() const;
 template NVFlex::DebrisInstanceNode * NiPointer<NVFlex::DebrisInstanceNode>::operator->() const;
 template NiPointer<BSGeometry> & BSTArrayIterator<NiPointer<BSGeometry>>::operator*() const;

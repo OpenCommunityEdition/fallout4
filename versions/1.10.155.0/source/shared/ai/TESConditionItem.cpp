@@ -8,6 +8,15 @@
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+void CONDITION_ITEM_DATA::Copy(const CONDITION_ITEM_DATA &arCopyFrom) {
+    pGlobal = arCopyFrom.pGlobal;
+    hRunOnRef = arCopyFrom.hRunOnRef;
+    uiDataID = arCopyFrom.uiDataID;
+    TESParameters::Copy(arCopyFrom.FunctionData, FunctionData);
+    iFlags = arCopyFrom.iFlags;
+    eObject = arCopyFrom.eObject;
+}
+
 bool CONDITION_ITEM_DATA::Compare(const CONDITION_ITEM_DATA &arCompare) const {
     bool different = false;
     if (iFlags != arCompare.iFlags || pGlobal != arCompare.pGlobal || eObject != arCompare.eObject || hRunOnRef != arCompare.hRunOnRef
@@ -25,6 +34,8 @@ BGSKeyword *CONDITION_ITEM_DATA::GetLinkedKeyword() const {
     }
     return pkey;
 }
+
+TESConditionItem::~TESConditionItem() {}
 
 void TESConditionItem::SetObject(CONDITIONITEMOBJECT aeCheck) {
     Data.SetObject(aeCheck);

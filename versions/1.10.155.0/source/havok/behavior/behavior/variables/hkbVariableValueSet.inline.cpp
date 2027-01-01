@@ -25,10 +25,8 @@ template hkArrayBase<hkbVariableValue> & hkArrayBase<hkbVariableValue>::copyFrom
 template void hkArray<hkRefVariant, hkContainerHeapAllocator>::pushBack(hkRefVariant const &);
 template void hkArray<hkRefVariant, hkContainerHeapAllocator>::setSize(int, hkRefVariant const &);
 
-#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkbVariableValue>(hkbVariableValue *, int, hkbVariableValue const &, hkTrait::TraitBool<1>);
 template hkRefVariant & hkArrayBase<hkRefVariant>::operator[](int);
 template void hkArrayBase<hkbVariableValue>::_pushBack(hkMemoryAllocator &, hkbVariableValue const &);
 template int hkArrayBase<hkRefVariant>::getSize() const;
 template void hkArray<hkbVariableValue, hkContainerHeapAllocator>::pushBack(hkbVariableValue const &);
-#endif

@@ -87,32 +87,6 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
 }
 }   // namespace f4m_141f726d0
 
-// @f4 0x141f72710
-// BSRandomAlarmModifier::cloneNode   bsrandomalarmmodifier.cpp:63
-namespace f4m_141f72720 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSRandomAlarmModifier_ctor_3(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f72720(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x78);
-    return mem ? BSRandomAlarmModifier_ctor_3(mem, arg) : 0;
-}
-}   // namespace f4m_141f72720
-
 // @f4 0x141f72900
 // BSRandomAlarmModifier::BSRandomAlarmModifier   bsrandomalarmmodifier.cpp:55
 namespace f4m_141f72910 {

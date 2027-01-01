@@ -13,15 +13,9 @@
 "QEmpty_2_destroy_instance": "??__Finstance@?1??QEmpty@VDescTable@Internal@BSScript@@CAAEBU?$BSTTuple@VBSFixedString@@VTypeInfo@BSScript@@@@XZ@YAXXZ"
 },
 "3": {
-"??0BSFixedString@f4m_1427ac7e0@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "??0BSFixedString@f4m_1427ac870@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "??0BSFixedString@f4m_1427acba0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??0CachedString_FUN_141b41ca0@f4m_1427ac7e0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
 "??0PackedInstructionStream@ByteCode@BSScript@f4m_1427ac870@@QEAA@XZ": "??0PackedInstructionStream@ByteCode@BSScript@@QEAA@XZ",
-"??0Part_FUN_141b10d00@f4m_1427ac7e0@@QEAA@XZ": "??0BSTArrayBase@@QEAA@XZ",
-"??0Part_FUN_14278a040@f4m_1427ac7e0@@QEAA@XZ": "??0PackedInstructionStream@ByteCode@BSScript@@QEAA@XZ",
-"??0Part_FUN_142793f90@f4m_1427ac7e0@@QEAA@XZ": "??0VDescTable@Internal@BSScript@@QEAA@XZ",
-"??0Record_FUN_1427ac7e0@f4m_1427ac7e0@@QEAA@XZ": "??0CreationParameters@ScriptFunction@Internal@BSScript@@QEAA@XZ",
 "??0ScriptFunction@Internal@BSScript@f4m_1427ac870@@QEAA@AEAUCreationParameters@0123@@Z": "??0ScriptFunction@Internal@BSScript@@QEAA@AEAUCreationParameters@012@@Z",
 "??0VDescTable@Internal@BSScript@f4m_1427ac870@@QEAA@XZ": "??0VDescTable@Internal@BSScript@@QEAA@XZ",
 "??1BSFixedString@f4m_1427ac9f0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
@@ -62,7 +56,6 @@
 "?destroy_sUnknownC@f4m_142b498e0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sUnknownC''",
 "?destroy_sUnknownC@f4m_142c07e30@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sUnknownC''",
 "?init_sUnknownC@f4m_142b498e0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sUnknownC''",
-"?sUnknownC_f@f4m_1427ac7e0@@3VBSFixedString@1@A": "sUnknownC",
 "?sUnknownC_f@f4m_142b498e0@@3VBSFixedString@1@A": "sUnknownC",
 "?sUnknownC_f@f4m_142c07e30@@3DA": "sUnknownC",
 "Internal_VirtualMachine_StartScriptExecution": "?StartScriptExecution@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z"

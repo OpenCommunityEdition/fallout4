@@ -88,8 +88,6 @@
 "?hkMonitorStream_m_instance@f4m_14177c260@@3IA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkTimeFunctionHelper_ctor@f4m_14177c260@@YAPEA_KPEA_K@Z": "??0hkTimeFunctionHelper@@QEAA@XZ",
 "?hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate@f4m_14177a1f0@@YAPEAXPEAX@Z": "?clearAndDeallocate@ConstraintStates@hknpConstraintAtomSolverSetup@@QEAAXXZ",
-"?hknpMultithreadedSimulation_checkConsistency@f4m_1417790b0@@YAXPEAX0H@Z": "?checkConsistency@hknpMultithreadedSimulation@@UEAAXPEAVhknpWorld@@H@Z",
-"?hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches@f4m_1417790b0@@YAXPEAXHH@Z": "?checkConsistencyOfCollisionCaches@hknpMultithreadedSimulation@@KAXPEAVhknpWorld@@H_N@Z",
 "?hknpMultithreadedSimulation_collideStage3@f4m_14177a1f0@@YAPEAXPEAUObject4@1@PEAUObject3@1@PEAX@Z": "?collideStage3@hknpMultithreadedSimulation@@IEAAPEAVhknpSolverData@@AEBVhknpSimulationThreadContext@@AEAVhknpSimulationContext@@@Z",
 "?hknpMultithreadedSimulation_dtor@f4m_14177d720@@YAXPEAX@Z": "??1hknpMultithreadedSimulation@@UEAA@XZ",
 "?hknpMultithreadedSimulation_op_delete@f4m_14177d3c0@@YAX_J@Z": "??3hknpMultithreadedSimulation@@SAXPEAX_K@Z",

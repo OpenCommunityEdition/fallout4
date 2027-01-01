@@ -153,33 +153,6 @@ bool BGSChargenUtils::ConvertWeightToTriangleCoord(NiPoint2& arkOutCoords, const
 }
 }   // namespace f4m_140cad1b0
 
-// @f4 0x140cad2f0
-// BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord   chargenutils.cpp:305
-namespace f4m_140cad300 {
-typedef uint64_t code_t(...);
-
-
-
-
-float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *a1)
-{
-  float f1;
-  float f2;
-  
-  f2 = *a1;
-  if (!(0.5 < f2)) {
-    f2 = (float)(f2 - a1[1] * 0.25);
-  } else {
-    f2 = (float)((f2 * 1.5 - a1[1] * 0.25) - 0.25);
-  }
-  f1 = 1.0;
-  if ((f2 <= 1.0) && (f1 = 0.0, 0.0 <= f2)) {
-    f1 = f2;
-  }
-  return f1;
-}
-}   // namespace f4m_140cad300
-
 // @f4 0x140cae6a0
 // BGSChargenUtils::SetFacialBoneRegionSliderValue   chargenutils.cpp:818
 namespace f4m_140cae6b0 {

@@ -16,233 +16,6 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 
-// @f4 0x140c4e540
-// ActiveEffect::~ActiveEffect   activeeffect.cpp:177
-namespace f4m_140c4e550 {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) throw() { return count == 0; }
-
-    volatile long refCount;
-};
-
-// A counted reference to a scene object.  src: modding community
-template <class Type>
-class NiPointer {
-public:
-    ~NiPointer() throw()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    Type* object;
-};
-
-// A handle to a playing sound.
-struct SoundHandle {
-    bool BSSoundHandle_IsValid() const throw();
-    void BSSoundHandle_Stop() throw();
-    void BSSoundHandle_Release(bool flag) throw();
-
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct EffectList;
-void ActiveEffectReferenceEffectController_dtor(EffectList* list) throw();
-
-// The member at 0x10, destroyed by ActiveEffectReferenceEffectController_dtor.
-struct EffectList {
-    ~EffectList() throw() { ActiveEffectReferenceEffectController_dtor(this); }
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct EffectSource {
-    bool TESForm_IsCreated() throw();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct PlayerState {
-    // Whether bit 1 of the flags at 0x360 is set.
-    bool HasFlag1() const { return (flags >> 1) & 1; }
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint32_t flags;
-};
-
-extern PlayerState* pSaveLoadGame;
-
-struct SourceTracker {
-    void BGSCreatedObjectManager_DecrementRef(EffectSource* source) throw();
-};
-
-extern SourceTracker* DAT_1458d0788;
-
-// A magic effect that is active on a target.  src: RTTI
-class ActiveEffect {
-public:
-    virtual ~ActiveEffect() throw();
-
-    void ActiveEffect_StopHitEffects() throw();
-
-    uint64_t unk08;
-    EffectList unk10;
-    SoundHandle sound;
-    NiPointer<NiRefObject> unk40;
-    EffectSource* source;
-    uint64_t unk50;
-    void* unk58;
-};
-
-// src: RTTI (the vtable this destructor installs)
-ActiveEffect::~ActiveEffect() throw()
-{
-    if (unk58) {
-        ActiveEffect_StopHitEffects();
-    }
-    if (sound.BSSoundHandle_IsValid()) {
-        sound.BSSoundHandle_Stop();
-        sound.BSSoundHandle_Release(true);
-    }
-    if (source && source->formType == 0x30 && source->TESForm_IsCreated()) {
-        if (!(pSaveLoadGame && pSaveLoadGame->HasFlag1())) {
-            DAT_1458d0788->BGSCreatedObjectManager_DecrementRef(source);
-        }
-    }
-}
-}   // namespace f4m_140c4e550
-
 // @f4 0x140c4e600
 // ActiveEffect::StopHitEffects   activeeffect.cpp:1032
 namespace f4m_140c4e610 {
@@ -342,34 +115,6 @@ void Unknown140c4e610::ActiveEffect_StopHitEffects()
     }
 }
 }   // namespace f4m_140c4e610
-
-// @f4 0x140c4e740
-// ActiveEffect::CheckTargetActorsOnly   activeeffect.cpp:201
-namespace f4m_140c4e750 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
-
-unsigned char ActiveEffect_CheckTargetActorsOnly(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = r0;
-	if (v1)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140c4e750
 
 // @f4 0x140c4e850
 // ActiveEffect::AdjustForPerks   activeeffect.cpp:896
@@ -471,64 +216,6 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 }
 }   // namespace f4m_140c4e860
 
-// @f4 0x140c4eb50
-// ActiveEffect::GetVisualsTarget   activeeffect.cpp:1252
-namespace f4m_140c4eb60 {
-// Hands out a value.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void* Get() = 0;  // vtable +0x10
-};
-
-// An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
-    char unknown000[0x58];
-    Part* part;
-
-    void* ActiveEffect_GetVisualsTarget();
-};
-
-// The part's value, or null when there is no part.
-void* Owner::ActiveEffect_GetVisualsTarget()
-{
-    return part ? part->Get() : 0;
-}
-}   // namespace f4m_140c4eb60
-
-// @f4 0x140c4eb70
-// ActiveEffect::QEffectSetting   activeeffect.cpp:255
-namespace f4m_140c4eb80 {
-// ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
-// src: reasoned (name unknown)
-struct Inner_140c4eb80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
-};
-
-struct Object_140c4eb80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    Inner_140c4eb80* inner;  // 50
-
-    void* ActiveEffect_QEffectSetting();
-};
-
-void* Object_140c4eb80::ActiveEffect_QEffectSetting()
-{
-    return inner->value;
-}
-}   // namespace f4m_140c4eb80
-
 // @f4 0x140c4eb80
 // ActiveEffect::GetMagnitude   activeeffect.cpp:818
 namespace f4m_140c4eb90 {
@@ -571,21 +258,6 @@ float ActiveEffect::GetMagnitude() const {
         pEffect->pEffectSetting->GetTaperDuration());
 }
 }   // namespace f4m_140c4eb90
-
-// @f4 0x140c4ed20
-// ActiveEffect::SetEnchantmentSource   activeeffect.cpp:232
-namespace f4m_140c4ed30 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetEnchantmentSource(char* arg0, char* arg1, uint8_t arg2)
-{
-    *reinterpret_cast<char**>((arg0 + 0x60)) = arg1;
-    if (arg2 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x84)) |= 0x100;
-        return;
-    }
-    *reinterpret_cast<uint32_t*>((arg0 + 0x84)) &= 0xFFFFFEFF;
-}
-}   // namespace f4m_140c4ed30
 
 // @f4 0x140c4ed50
 // ActiveEffect::CheckDisplacementSpellOnTarget   activeeffect.cpp:287
@@ -957,28 +629,6 @@ extern "C" void ActiveEffect_SetLoadCasting(Cls_140c4f380* self, bool enable)
 }
 }   // namespace f4m_140c4f380
 
-// @f4 0x140c4f3a0
-// ActiveEffect::IsCausingHealthDamage   activeeffect.cpp:1243
-namespace f4m_140c4f3b0 {
-class ActiveEffect;
-
-bool ActiveEffect_IsCausingHealthDamage(const ActiveEffect*)
-{
-    return false;
-}
-}   // namespace f4m_140c4f3b0
-
-// @f4 0x140c4f3b0
-// ActiveEffect::IsCausingRadDamage   activeeffect.cpp:1247
-namespace f4m_140c4f3c0 {
-class ActiveEffect;
-
-bool ActiveEffect_IsCausingRadDamage(const ActiveEffect*)
-{
-    return false;
-}
-}   // namespace f4m_140c4f3c0
-
 // @f4 0x140c4f3c0
 // ActiveEffect::SaveGame   activeeffect.cpp:640
 namespace f4m_140c4f3d0 {
@@ -1220,15 +870,6 @@ void ActiveEffect_FinishLoadGame(Root_140c4fa00* root, void* arg)
     }
 }
 }   // namespace f4m_140c4fa00
-
-// @f4 0x140c4fa70
-// ActiveEffect::Revert   activeeffect.cpp:752
-namespace f4m_140c4fa80 {
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt90To4(uint32_t* fields) {
-    fields[36] = 0x4;
-}
-}   // namespace f4m_140c4fa80
 
 // @f4 0x140c4fa90
 // ActiveEffect::SaveActiveEffect   activeeffect.cpp:760
@@ -1834,17 +1475,6 @@ bool AbsorbEffect::ActiveEffect_ShouldDispelOnDeath() const
 }
 }   // namespace f4m_140c4ffd0
 
-// @f4 0x140c4ffe0
-// ActiveEffect::GetAllowMultipleCastingSourceStacking   activeeffect.cpp:1168
-namespace f4m_140c4fff0 {
-class ActiveEffect;
-
-bool ActiveEffect_GetAllowMultipleCastingSourceStacking(const ActiveEffect*)
-{
-    return false;
-}
-}   // namespace f4m_140c4fff0
-
 // @f4 0x140c4fff0
 // ActiveEffect::SetExplosionLocation   activeeffect.cpp:1237
 namespace f4m_140c50000 {
@@ -1855,40 +1485,6 @@ void ActiveEffect_SetExplosionLocation(char* arg0)
     (*reinterpret_cast<void (***)(char*)>((arg0 + 0x10)))[30]((arg0 + 0x10));
 }
 }   // namespace f4m_140c50000
-
-// @f4 0x140c50010
-// ActiveEffect::ClearTarget   activeeffect.cpp:156
-namespace f4m_140c50020 {
-void ActiveEffect_StopHitEffects();
-extern char* DAT_1458cf080;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_ClearTarget(char* arg0)
-{
-    char* value1 = DAT_1458cf080;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x100D));
-    if (value2 == 0) {
-        ActiveEffect_StopHitEffects();
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x58));
-        if (value4 != 0) {
-            char* value5 = *reinterpret_cast<char**>(arg0);
-            (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-            *reinterpret_cast<char**>((arg0 + 0x58)) = 0;
-        }
-    }
-}
-}   // namespace f4m_140c50020
-
-// @f4 0x140c50060
-// ActiveEffect::ClearTargetImpl   activeeffect.cpp:173
-namespace f4m_140c50070 {
-class ActiveEffect;
-
-// src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ActiveEffect_ClearTargetImpl(ActiveEffect* object)
-{
-}
-}   // namespace f4m_140c50070
 
 // @f4 0x140c50140
 // ActiveEffect::CanFinish   activeeffect.cpp:967
@@ -2053,42 +1649,6 @@ void ActiveEffect_StartHitEffects(Owner* owner) {
     }
 }
 }   // namespace f4m_140c50990
-
-// @f4 0x140c50c10
-// ActiveEffect::CheckCustomSkillUseConditions   activeeffect.cpp:1226
-namespace f4m_140c50c20 {
-class ActiveEffect;
-
-bool ActiveEffect_CheckCustomSkillUseConditions(const ActiveEffect*)
-{
-    return true;
-}
-}   // namespace f4m_140c50c20
-
-// @f4 0x140c50c20
-// ActiveEffect::GetCustomSkillUseMagnitudeMultiplier   activeeffect.cpp:1231
-namespace f4m_140c50c30 {
-float ActiveEffect_GetCustomSkillUseMagnitudeMultiplier()
-{
-    return 1.0f;
-}
-}   // namespace f4m_140c50c30
-
-// @f4 0x140c50d60
-// `anonymous namespace'::ShouldDeferAudioVisual   activeeffect.cpp:394
-namespace f4m_140c50d70 {
-void* TESObjectREFR_Get3D(void*);
-
-bool ShouldDeferAudioVisual_f(void* object)
-{
-    if (object != 0) {
-        if (TESObjectREFR_Get3D(object) == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140c50d70
 
 // @f4 0x140c50d90
 // ActiveEffect::ResetMagnitude<MagicTarget::IPostCreationModification>   activeeffect.cpp:1351
@@ -2884,45 +2444,6 @@ int FindAppropriateDisplaceEffect_op_call(Matcher_140c51d70* apMatcher, Effect_1
     return apMatcher->bMatched ? 0 : 1;
 }
 }   // namespace f4m_140c51d70
-
-// @f4 0x140c51de0
-// `anonymous namespace'::StopHitEffectsVisitor::operator()   activeeffect.cpp:1022
-namespace f4m_140c51df0 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t StopHitEffectsVisitor_op_call(void* arg0, char* arg1)
-{
-    *reinterpret_cast<uint8_t*>((arg1 + 0x40)) = 0x1;
-    *reinterpret_cast<char**>((arg1 + 0x30)) = 0;
-    return 1;
-}
-}   // namespace f4m_140c51df0
-
-// @f4 0x140c51e00
-// ActiveEffect::`scalar deleting destructor'
-namespace f4m_140c51e10 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ActiveEffect;
-
-void ActiveEffect_dtor(ActiveEffect* object);  // ActiveEffect's destructor
-
-// src: RTTI (slot 0 of ActiveEffect's vtable, .?AVActiveEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ActiveEffect* object, unsigned int flags)
-{
-    ActiveEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c51e10
 
 // @f4 0x140c51ec0
 // ActiveEffect::ForEachHitEffectVisitor::`scalar deleting destructor'

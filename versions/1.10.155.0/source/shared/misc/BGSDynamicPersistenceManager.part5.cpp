@@ -445,69 +445,6 @@ void FUN_14018c890_Object::BGSDynamicPersistenceManager_Resume()
 }
 }   // namespace f4m_14018c890
 
-// @f4 0x14018c8a0
-// BGSDynamicPersistenceManager::QueuePausedTasks   bgsdynamicpersistencemanager.cpp:572
-namespace f4m_14018c8b0 {
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-class IOTask
-{
-public:
-    virtual void DeleteThis(uint32_t aFlags);
-};
-
-class QueuedPromoteReferencesTask : public IOTask
-{
-public:
-    virtual void DeleteThis(uint32_t aFlags);
-    char pad08[0x28];
-    volatile long refCount;         // 0x30
-    uint32_t state;                 // 0x34
-};
-
-class IOManager
-{
-public:
-    bool AddTask(IOTask* apTask);
-};
-
-extern IOManager* pIOManager;
-
-struct TaskArray_14018c8b0
-{
-    QueuedPromoteReferencesTask** data;     // 0x00
-    uint32_t pad08[2];
-    uint32_t size;                          // 0x10
-};
-
-class BGSDynamicPersistenceManager
-{
-public:
-    void QueuePausedTasks();
-
-    TaskArray_14018c8b0 TaskArray;          // 0x00
-    BSSpinLock TaskArrayLock;               // 0x18
-    volatile int iPauseCount;               // 0x20
-};
-
-// src: PC_PDB_2019 0x14018c8b0
-void BGSDynamicPersistenceManager::QueuePausedTasks()
-{
-    TaskArrayLock.Lock(0);
-    for (uint32_t i = 0; i < TaskArray.size; ++i)
-    {
-        QueuedPromoteReferencesTask* task = TaskArray.data[i];
-        if (task)
-            _InterlockedIncrement(&task->refCount);
-        if (task->state == 0)
-            pIOManager->AddTask(task);
-        if (AtomicDecrement(&task->refCount) == 0)
-            task->DeleteThis(1);
-    }
-    TaskArrayLock.Unlock();
-}
-}   // namespace f4m_14018c8b0
-
 // @f4 0x14018c960
 // BGSDynamicPersistenceManager::RunQueuedTasks   bgsdynamicpersistencemanager.cpp:586
 namespace f4m_14018c970 {
@@ -615,27 +552,6 @@ GlobalLock_14018ca80::GlobalLock_14018ca80()
     }
 }
 }   // namespace f4m_14018ca80
-
-// @f4 0x14018cb10
-// BGSDynamicPersistenceManager::RefPromoteAutoLock::~RefPromoteAutoLock   bgsdynamicpersistencemanager.cpp:616
-namespace f4m_14018cb20 {
-extern int DAT_1458d46d0;
-extern int DAT_1458d46d4;
-
-void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor()
-{
-    int current = DAT_1458d46d4;
-    int decremented = current - 1;
-
-    if (decremented == 0) {
-        DAT_1458d46d0 = decremented;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&DAT_1458d46d4, decremented, current);
-    } else {
-        _InterlockedDecrement((long*)&DAT_1458d46d4);
-    }
-}
-}   // namespace f4m_14018cb20
 
 // @f4 0x14018d380
 // BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::Add<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,TESForm *>   bstarray.inl:641

@@ -13,12 +13,22 @@
 #include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bsscript/bsscripttypetraitsobject.inl"
+#include "bsscript/bsscriptvariable.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/script/eventhandlers/bgsgamescriptsleepeventhandler.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template BSTSingletonSDM<GameScript::SleepEventHandler, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::SleepEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDM<GameScript::SleepEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::SleepEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>::~BSTSingletonSDMOpStaticBuffer();
+template BSScript::Variable BSScript::TypeTraits<TESObjectREFR &>::CreateVarFromValue(TESObjectREFR &, BSScript::IVirtualMachine &);
 template GameScript::SleepEventHandler *& BSTSingletonSDMBase<BSTSDMTraits<GameScript::SleepEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>>>::QInstancePtr();

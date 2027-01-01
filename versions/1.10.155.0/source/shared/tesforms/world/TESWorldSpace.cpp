@@ -4,6 +4,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/xinisetting.h"
@@ -24,6 +25,7 @@
 
 extern MEM_CONTEXT etMemContextS;
 extern FORM_ENUM_STRING formEnumString[159];
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
 
@@ -64,11 +66,13 @@ BSContainer::ForEachResult LargeRefDataUpdateFunc::operator()(TESObjectREFR *apR
     return BSContainer::Continue;
 }
 
+#ifndef BETAVERSION
 bool TESWorldSpace::SetFormEditorID(const char *apString) {
     AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
     cEditorID.Set(apString, 0);
     return true;
 }
+#endif
 
 bool TESWorldSpace::FindInFileFast(TESFile *apFile) {
     TESWorldSpace::OFFSET_DATA *pOffsetData = GetOffsetData(apFile);
@@ -224,6 +228,26 @@ FindClosestPerchFunctor::FindClosestPerchFunctor(const NiPoint3 &arStartLocation
 
 TESObjectREFR *FindClosestPerchFunctor::QClosestPerch() const {
     return pClosestPerch;
+}
+
+void TESWorldSpace::RemovePersistentRef(TESObjectREFR *apRef) {
+    if (apRef && pPersistentCell)
+        pPersistentCell->RemoveReference(apRef);
+}
+
+TESObjectCELL *TESWorldSpace::GetPersistentCell() const {
+    return pPersistentCell;
+}
+
+TESObjectCELL *TESWorldSpace::CreatePersistentCell() {
+    AutoMemContext memContext(MC_GAME_CELL, true, __FILE__, __LINE__);
+    if (!pPersistentCell) {
+        TESObjectCELL *pCELL = new TESObjectCELL;
+        pCELL->SetPersistentCell(true);
+        pCELL->CreateCellData();
+        AddCell(pCELL);
+    }
+    return pPersistentCell;
 }
 
 void TESWorldSpace::AssignPersistentRefsToCells() {

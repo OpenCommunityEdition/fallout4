@@ -1,7 +1,5 @@
 {
 "2": {
-"??0BGSAIWorldLocationPointRadius@f4m_140007d40@@QEAA@XZ": "??0BGSAIWorldLocationPointRadius@@QEAA@XZ",
-"??_7BGSAIWorldLocationPointRadius@f4m_140007d40@@6B@": "??_7BGSAIWorldLocationPointRadius@@6B@",
 "??_R0?AVTESObjectCELL@f4m_1400082d0@@@8": "??_R0?AVTESObjectCELL@@@8",
 "??_R0?AVTESWorldSpace@f4m_1400082d0@@@8": "??_R0?AVTESWorldSpace@@@8",
 "?Allocate@BGSAIWorldLocationPointRadius@f4m_1400080c0@@SAPEAV12@AEBVNiPoint3@2@PEAVTESObjectCELL@2@PEAVTESWorldSpace@2@M@Z": "?Allocate@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@M@Z",
@@ -10,8 +8,6 @@
 "?BGSAIWorldLocationPointRadius_LocFactory@f4m_140007ff0@@3PEAVEventPool@1@EA": "?LocFactory@BGSAIWorldLocationPointRadius@@1PEBU?$IBSTCreator@VIAIWorldLocation@@@@EB",
 "?BGSAIWorldLocationPointRadius_LocFactory@f4m_1400080c0@@3PEAVIAIWorldLocationCreator@1@EA": "?LocFactory@BGSAIWorldLocationPointRadius@@1PEBU?$IBSTCreator@VIAIWorldLocation@@@@EB",
 "?BGSAIWorldLocationPointRadius_SaveGame@f4m_140008180@@YAXPEAVBGSAIWorldLocationPointRadius@1@PEAUWriter@1@@Z": "?SaveGame@BGSAIWorldLocationPointRadius@@UEBAXPEAVBGSSaveFormBuffer@@@Z",
-"?BGSAIWorldLocationPointRadius_scalar_deleting_destructor@f4m_1400087e0@@YAPEAXPEAXI@Z": "??_EBGSAIWorldLocationPointRadius@@UEAAPEAXI@Z",
-"?BGSAIWorldLocation_dtor@f4m_1400087e0@@YAXPEAX@Z": "??1BGSAIWorldLocation@@UEAA@XZ",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1400082d0@@YAXPEAUReader@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSLoadGameBuffer_LoadFormID@f4m_1400082d0@@YAXPEAUReader@1@PEAI@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_140008180@@YAXPEAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
@@ -19,11 +15,6 @@
 "?CopyPointRadiusLocation@f4m_140007f90@@YA_NPEBUPointRadiusLocation@1@PEAUWorldLocationOutput@1@@Z": "?GetWorldLocation@BGSAIWorldLocationPointRadius@@UEBA_NAEAVBGSWorldLocation@@@Z",
 "?DAT_14371b438@f4m_140007ff0@@3MB": "?fAIDistanceRadiusMinLocation@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14371b450@f4m_140007ff0@@3MB": "?fAIDistanceRadiusForceToMinLocation@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_1438cc980@f4m_1400087e0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1400087e0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_1400087e0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1400087e0@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPoint3_INFINITY_POINT3@f4m_140007d40@@3VNiPoint3@1@A": "?INFINITY_POINT3@NiPoint3@@2V1@B",
 "?TESForm_GetFormByNumericID@f4m_1400082d0@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?atexit_f@f4m_14299fe90@@YAHP6AXXZ@Z": "atexit",
 "?destroy_MaxKeyValue_4@f4m_14299fe90@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",

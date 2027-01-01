@@ -207,49 +207,6 @@ void NiGeometryData::NiGeometryData_LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141bae260
 
-// @f4 0x141bae5e0
-// NiGeometryData::LinkObject   nigeometrydata.cpp:694
-namespace f4m_141bae5f0 {
-uint64_t NiObject_LinkObject();
-uint64_t NiStream_GetObjectFromLinkID(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141bae5f0_41 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t NiGeometryData_LinkObject(uint64_t arg1, uint64_t arg2)
-{
-    NiObject_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
-    if (value291 == callResult241) {
-        return callResult241;
-    } else {
-        if (!(callResult241 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x60) = callResult241;
-        if (value291 == 0) {
-            return callResult241;
-        } else {
-            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-            if (atomicValue561 != 0) {
-                return callResult241;
-            } else {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface141bae5f0_41*>(value291)->Invoke();
-                return callResult651;
-            }
-        }
-    }
-}
-}   // namespace f4m_141bae5f0
-
 // @f4 0x141bae6a0
 // NiGeometryData::SaveBinary   nigeometrydata.cpp:713
 namespace f4m_141bae6b0 {
@@ -1273,33 +1230,6 @@ void NiGeometryData_DeallocateTextures(Obj* self)
     self->p0 = 0;
 }
 }   // namespace f4m_141bafbc0
-
-// @f4 0x141bb0430
-// NiGeometryData::TConstPtrAccessor<NiColorA>::operator NiColorA const *   nigeometrydata.h:183
-namespace f4m_141bb0440 {
-__int64 NiGeometryData_TConstPtrAccessor_op_convert(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141bb0440
-
-// @f4 0x141bb0440
-// NiGeometryData::TConstPtrAccessor<NiPoint2>::operator NiPoint2 const *   nigeometrydata.h:183
-namespace f4m_141bb0450 {
-__int64 NiGeometryData_TConstPtrAccessor_op_convert_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141bb0450
-
-// @f4 0x141bb0450
-// NiGeometryData::TConstPtrAccessor<NiPoint3>::operator NiPoint3 const *   nigeometrydata.h:183
-namespace f4m_141bb0460 {
-__int64 NiGeometryData_TConstPtrAccessor_op_convert_3(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141bb0460
 
 // @f4 0x141bb04a0
 // NiGeometryData::`scalar deleting destructor'

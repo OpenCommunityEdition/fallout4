@@ -20,6 +20,14 @@ class __declspec(dllexport) BSProceduralLightningController;
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::BSTArrayConstIterator(BSTEventSink<BSProceduralGeomEvent> *const *);
@@ -44,6 +52,8 @@ template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(
 template NiPointer<NiShadeProperty> & NiPointer<NiShadeProperty>::operator=(NiPointer<NiShadeProperty> const &);
 template bool NiPointer<NiInterpolator>::operator==(NiPointer<NiInterpolator> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *> const &) const;
+template struct EmitConversion<NiPointer<BSDynamicTriShape>, BSDynamicTriShape *>;
+template struct EmitConversion<NiPointer<NiShadeProperty>, NiShadeProperty *>;
 template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::operator->() const;
 template NiShadeProperty * NiPointer<NiShadeProperty>::operator->() const;
 template BSTEventSink<BSProceduralGeomEvent> *& BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator*() const;

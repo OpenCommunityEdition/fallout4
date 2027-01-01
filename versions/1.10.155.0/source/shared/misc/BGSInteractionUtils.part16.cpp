@@ -34,30 +34,6 @@ uint64_t InteractionUtils_InteractionData_ctor(uint64_t arg1, uint64_t arg2, uin
 }
 }   // namespace f4m_140198e10
 
-// @f4 0x140199d60
-// InteractionUtils::InteractionCombatData::InteractionCombatData   bgsinteractionutils.cpp:600
-namespace f4m_140199d70 {
-extern "C" void BSFixedString_ctor(void* self, const void* other);
-
-struct FUN_140199d70_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-extern "C" FUN_140199d70_Struct* InteractionUtils_InteractionCombatData_ctor(FUN_140199d70_Struct* self, const uint64_t* src, const uint64_t* src2, const void* str, uint8_t flag)
-{
-    self->unk00 = src[0];
-    self->unk08 = src[1];
-    self->unk10 = src2[0];
-    BSFixedString_ctor(&self->unk18, str);
-    self->unk20 = flag;
-    return self;
-}
-}   // namespace f4m_140199d70
-
 // @f4 0x140199db0
 // InteractionUtils::CollectCombatData   bgsinteractionutils.cpp:611
 namespace f4m_140199dc0 {
@@ -1409,42 +1385,6 @@ extern "C" void CollectQualifyingSubgraphsFunctor_dtor(Obj_1401a0950* self)
 }
 }   // namespace f4m_1401a0950
 
-// @f4 0x1401a11d0
-// hknpConvexShape::`scalar deleting destructor'
-namespace f4m_1401a11e0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1401a11e0(hkObj* self, uint32_t flags) {
-    hknpShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1401a11e0
-
 // @f4 0x1401a1290
 // hknpSphereShape::`scalar deleting destructor'
 namespace f4m_1401a12a0 {
@@ -1721,33 +1661,6 @@ void hknpConvexShape_convertVertexIdsToVertices(Source* src, uint8_t* indices, i
     _mm_store_ps((float*)&out[2], table[DAT_1436d8db8[index] & indices[2]]);
 }
 }   // namespace f4m_1401a2b70
-
-// @f4 0x1401a30f0
-// hknpConvexShape::init   hknpconvexshape.inl:74
-namespace f4m_1401a3100 {
-uint32_t hknpConvexShape_init(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
-{
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) | 1);
-    *reinterpret_cast<float*>(arg1 + 0x14) = arg3;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x30) = static_cast<uint16_t>(arg2);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x32) = (((static_cast<uint16_t>(arg4) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
-    return 0xfff0;
-}
-}   // namespace f4m_1401a3100
-
-// @f4 0x1401a3120
-// hknpShape::init   hknpshape.inl:60
-namespace f4m_1401a3130 {
-// src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, uint8_t value) {
-    fields[19] = value;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    fields[18] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 20) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 16) = 0;
-}
-}   // namespace f4m_1401a3130
 
 // @f4 0x1401a3140
 // hknpSphereShape::init   hknpsphereshape.inl:20

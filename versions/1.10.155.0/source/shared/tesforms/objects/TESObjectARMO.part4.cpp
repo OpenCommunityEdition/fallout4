@@ -534,35 +534,6 @@ void* TESObjectARMO_InstanceData_op_assign(Object2_140330dc0* apArg1, Object_140
 }
 }   // namespace f4m_140330dc0
 
-// @f4 0x140331100
-// TESObjectARMO::InstanceData::Clear   tesobjectarmo.cpp:555
-namespace f4m_140331110 {
-extern "C" void BGSTypedFormValuePair_Clear(void* p);
-
-struct VT140331110 {
-    void* s0; void* s1; void (*s2)(void* self); void* s3;
-    void* s4; void (*s5)(void* self); void* s6; void* s7;
-    void (*s8)(void* self); void* s9; void* s10;
-    void (*s11)(void* self);
-};
-
-struct Self140331110 {
-    VT140331110* vt;
-    void* f08; void* f10; void* f18; void* f20; void* f28;
-    void* f30; void* f38;
-};
-
-void TESObjectARMO_InstanceData_Clear(Self140331110* self)
-{
-    self->vt->s5(self);
-    self->vt->s8(self);
-    self->vt->s11(self);
-    self->vt->s2(self);
-    BGSTypedFormValuePair_Clear(&self->f30);
-    BGSTypedFormValuePair_Clear(&self->f38);
-}
-}   // namespace f4m_140331110
-
 // @f4 0x140331150
 // TESObjectARMO::InstanceData::Load   tesobjectarmo.cpp:672
 namespace f4m_140331160 {
@@ -621,23 +592,6 @@ void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
 }
 }   // namespace f4m_140331160
 
-// @f4 0x140331220
-// TESObjectARMO::InstanceData::GetKeywordData   tesobjectarmo.cpp:693
-namespace f4m_140331230 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* TESObjectARMO_InstanceData_GetKeywordData(UnkObject* self) {
-    return self->unk28;
-}
-}   // namespace f4m_140331230
-
 // @f4 0x140331230
 // TESObjectARMO::InstanceData::CreateKeywordData   tesobjectarmo.cpp:699
 namespace f4m_140331240 {
@@ -676,45 +630,6 @@ extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(FUN_140331240_Struc
 }
 }   // namespace f4m_140331240
 
-// @f4 0x1403312a0
-// TESObjectARMO::InstanceData::DeleteKeywordData   tesobjectarmo.cpp:706
-namespace f4m_1403312b0 {
-struct RefObject_1403312b0 {
-    virtual void unk00(int flags) = 0;
-};
-
-struct Container_1403312b0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    RefObject_1403312b0* ref;
-};
-
-void TESObjectARMO_InstanceData_DeleteKeywordData(Container_1403312b0* container) {
-    if (container->ref)
-        container->ref->unk00(1);
-    container->ref = 0;
-}
-}   // namespace f4m_1403312b0
-
-// @f4 0x1403312d0
-// TESObjectARMO::InstanceData::GetBlockBashData   tesobjectarmo.cpp:714
-namespace f4m_1403312e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* TESObjectARMO_InstanceData_GetBlockBashData(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_1403312e0
-
 // @f4 0x1403312e0
 // TESObjectARMO::InstanceData::CreateBlockBashData   tesobjectarmo.cpp:720
 namespace f4m_1403312f0 {
@@ -746,37 +661,6 @@ extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(Cls_1403312f0* se
     }
 }
 }   // namespace f4m_1403312f0
-
-// @f4 0x140331350
-// TESObjectARMO::InstanceData::DeleteBlockBashData   tesobjectarmo.cpp:727
-namespace f4m_140331360 {
-class ArmorInstanceExtra {
-public:
-  virtual ~ArmorInstanceExtra();
-};
-// src: RTTI for TESObjectARMO::InstanceData, reasoned owned extra-data cleanup.
-void ClearArmorInstanceExtra(void *instance) {
-  ArmorInstanceExtra **extra = reinterpret_cast<ArmorInstanceExtra **>(
-      static_cast<uint8_t *>(instance) + 0x20);
-  if (*extra)
-    delete *extra;
-  *extra = 0;
-}
-}   // namespace f4m_140331360
-
-// @f4 0x140331380
-// TESObjectARMO::InstanceData::GetEnchantmentArray   tesobjectarmo.cpp:735
-namespace f4m_140331390 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* TESObjectARMO_InstanceData_GetEnchantmentArray(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_140331390
 
 // @f4 0x140331390
 // TESObjectARMO::InstanceData::CreateEnchantmentArray   tesobjectarmo.cpp:741
@@ -861,21 +745,6 @@ extern "C" void TESObjectARMO_InstanceData_DeleteEnchantmentArray(FUN_140331430_
 }
 }   // namespace f4m_140331430
 
-// @f4 0x1403314c0
-// TESObjectARMO::InstanceData::GetMaterialSwapArray   tesobjectarmo.cpp:756
-namespace f4m_1403314d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* TESObjectARMO_InstanceData_GetMaterialSwapArray(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1403314d0
-
 // @f4 0x1403314d0
 // TESObjectARMO::InstanceData::CreateMaterialSwapArray   tesobjectarmo.cpp:762
 namespace f4m_1403314e0 {
@@ -955,85 +824,6 @@ void TESObjectARMO_InstanceData_DeleteMaterialSwapArray(Holder* obj)
     }
 }
 }   // namespace f4m_140331570
-
-// @f4 0x140331600
-// TESObjectARMO::InstanceData::GetWeight   tesobjectarmo.cpp:777
-namespace f4m_140331610 {
-// Owner of a float at 0x40; the class is not identified yet.
-class Unknown140331610 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    float unk40;
-
-    float TESObjectARMO_InstanceData_GetWeight() const;
-};
-
-// Returns the float stored at 0x40.
-float Unknown140331610::TESObjectARMO_InstanceData_GetWeight() const
-{
-    return unk40;
-}
-}   // namespace f4m_140331610
-
-// @f4 0x140331610
-// TESObjectARMO::InstanceData::GetValue   tesobjectarmo.cpp:784
-namespace f4m_140331620 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140331620 {
-    uint8_t unknown0[72];
-    int value;
-};
-
-// Reads the value through argument 1.
-int TESObjectARMO_InstanceData_GetValue(Owner_140331620* p) { return p->value; }
-}   // namespace f4m_140331620
-
-// @f4 0x140331620
-// TESObjectARMO::InstanceData::GetHealth   tesobjectarmo.cpp:791
-namespace f4m_140331630 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140331630 {
-    uint8_t unknown0[76];
-    int value;
-};
-
-// Reads the value through argument 1.
-int TESObjectARMO_InstanceData_GetHealth(Owner_140331630* p) { return p->value; }
-}   // namespace f4m_140331630
-
-// @f4 0x140331630
-// TESObjectARMO::InstanceData::GetColorRemappingIndex   tesobjectarmo.cpp:798
-namespace f4m_140331640 {
-// Owner of a float at 0x44; the class is not identified yet.
-class Unknown140331640 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    int unk40;
-    float unk44;
-
-    float TESObjectARMO_InstanceData_GetColorRemappingIndex() const;
-};
-
-// Returns the float stored at 0x44.
-float Unknown140331640::TESObjectARMO_InstanceData_GetColorRemappingIndex() const
-{
-    return unk44;
-}
-}   // namespace f4m_140331640
 
 // @f4 0x140331640
 // TESObjectARMO::CreateInstanceData   tesobjectarmo.cpp:806
@@ -1365,26 +1155,6 @@ extern "C" void TESObjectARMO_ClearData(Cls_140331c10* self)
     }
 }
 }   // namespace f4m_140331c10
-
-// @f4 0x140332600
-// TESObjectARMO::Copy   tesobjectarmo.cpp:296
-namespace f4m_140332610 {
-uint64_t TESForm_CopyAllComponents();
-uint64_t TESObjectARMO_CopyHelper(uint64_t, uint64_t);
-
-void TESObjectARMO_Copy(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
-        if (!(value151 != 0x1d)) {
-            TESForm_CopyAllComponents();
-            TESObjectARMO_CopyHelper(arg1, arg2);
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg2 + 0x2c0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x2c0) = value431;
-        }
-    }
-}
-}   // namespace f4m_140332610
 
 // @f4 0x140332730
 // TESObjectARMO::CopyFromTemplate   tesobjectarmo.cpp:362
@@ -2207,27 +1977,6 @@ bool TestIndexedArmorInstance(const void *armor, void *context,
 }
 }   // namespace f4m_140332e20
 
-// @f4 0x140332e50
-// TESObjectARMO::GetShield   tesobjectarmo.cpp:486
-namespace f4m_140332e60 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x1e0];
-    Base m_base;
-};
-
-void TESObjectARMO_GetShield(Obj* self) { self->m_base.target(); }
-}   // namespace f4m_140332e60
-
 // @f4 0x140332e70
 // TESObjectARMO::GetDefaultKeyword   tesobjectarmo.cpp:493
 namespace f4m_140332e80 {
@@ -2556,23 +2305,6 @@ bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) con
 }
 }   // namespace f4m_140332ea0
 
-// @f4 0x140332f60
-// TESObjectARMO::GetDesirability   tesobjectarmo.cpp:502
-namespace f4m_140332f70 {
-// src: RTTI for TESObjectARMO and public TESForm virtual slot 73,
-// GetDesirability.
-float GetArmorDesirability(const void *armor, void *instance,
-                           const void *user) {
-  if (user && *(static_cast<const uint8_t *>(user) + 0x1A) == 65) {
-    typedef float (*GetDesirability)(const void *, void *, const void *);
-    GetDesirability *methods = *static_cast<GetDesirability *const *>(user);
-    return methods[73](user, instance, armor);
-  }
-  return static_cast<float>(*reinterpret_cast<const uint16_t *>(
-      static_cast<const uint8_t *>(armor) + 0x2A4));
-}
-}   // namespace f4m_140332f70
-
 // @f4 0x140332fb0
 // `anonymous namespace'::ModDamageTypes   tesobjectarmobridge.cxx:54
 namespace f4m_140332fc0 {
@@ -2750,34 +2482,6 @@ extern "C" void ModfWeight_f(Cls_140333100* self, void* a, void* b, uint8_t c)
     self->unk40 = result;
 }
 }   // namespace f4m_140333100
-
-// @f4 0x140333170
-// GetfWeight   tesobjectarmobridge.cxx:136
-namespace f4m_140333180 {
-struct FUN_140333180_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    float    value; // 0x08
-};
-
-// Reasoned: reports the float at 0x40 as a kind-0 result.
-struct FUN_140333180_Object
-{
-    bool GetfWeight_f(FUN_140333180_Result* result) const;
-
-    uint8_t unk00[0x40];
-    float   value; // 0x40
-};
-
-bool FUN_140333180_Object::GetfWeight_f(FUN_140333180_Result* result) const
-{
-    float v = value;
-    result->kind = 0;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_140333180
 
 // @f4 0x140333190
 // ModuiValue   tesobjectarmobridge.cxx:137
@@ -3198,34 +2902,6 @@ void AlphaTarget::ModfColorRemappingIndex_f(void* target, RenderSource* source, 
 }
 }   // namespace f4m_140333420
 
-// @f4 0x140333490
-// GetfColorRemappingIndex   tesobjectarmobridge.cxx:141
-namespace f4m_1403334a0 {
-struct FUN_1403334a0_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    float    value; // 0x08
-};
-
-// Reasoned: reports the float at 0x44 as a kind-0 result.
-struct FUN_1403334a0_Object
-{
-    bool GetfColorRemappingIndex_f(FUN_1403334a0_Result* result) const;
-
-    uint8_t unk00[0x44];
-    float   value; // 0x44
-};
-
-bool FUN_1403334a0_Object::GetfColorRemappingIndex_f(FUN_1403334a0_Result* result) const
-{
-    float v = value;
-    result->kind = 0;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_1403334a0
-
 // @f4 0x1403335c0
 // <lambda_c7627856a033fe9f338ca21047a055ca>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403335d0 {
@@ -3499,71 +3175,6 @@ int EntryVisitor_140333c40::lambda_aed367fd_op_call(const Entry_140333c40* entry
     return result;
 }
 }   // namespace f4m_140333c40
-
-// @f4 0x140334870
-// BGSMod::Container::ForEachPropertyMod<<lambda_f58185c54a5fd6d63b1c3ed375cbd035> >   bgsmod_container.h:312
-namespace f4m_140334880 {
-struct RecordTable_140334880 {
-    uint8_t* payload;   
-    uint32_t length;    
-    uint32_t unk0c;     
-};
-
-struct TableEntry_140334880 {
-    uint64_t unk00;     
-    uint64_t unk08;     
-};
-
-int lambda_f58185c5_op_call(void* context, TableEntry_140334880* entry);
-
-int BGSMod_Container_ForEachPropertyMod(RecordTable_140334880* table, void* context)
-{
-    uint32_t count = 0;
-    TableEntry_140334880* entries = 0;
-    uint32_t index = 0;
-    int result;
-
-    uint8_t* payload = table->payload;
-    if (payload != 0)
-    {
-        uint8_t* trailer = payload + table->length;
-        if (trailer != 0)
-        {
-            uint32_t offset = 0;
-            for (uint32_t scan = 0; scan < 2; ++scan)
-            {
-                uint8_t tag = trailer[3];
-                if (tag == 1)
-                {
-                    count = *(uint32_t*)trailer >> 4;
-                    entries = (TableEntry_140334880*)(payload + offset);
-                    count &= 0xfffff;
-                    goto scanLoop;
-                }
-                if (tag == 0xff)
-                    break;
-                offset += *(uint32_t*)trailer & 0xffffff;
-                trailer += 4;
-            }
-        }
-    }
-
-    entries = 0;
-    count = 0;
-
-scanLoop:
-    result = 1;
-    do
-    {
-        if (index >= count)
-            break;
-        result = lambda_f58185c5_op_call(context, &entries[index]);
-        ++index;
-    } while (result == 1);
-
-    return result;
-}
-}   // namespace f4m_140334880
 
 // @f4 0x140334ee0
 // BSTArray<BGSMaterialSwap *,BSTArrayHeapAllocator>::`scalar deleting destructor'

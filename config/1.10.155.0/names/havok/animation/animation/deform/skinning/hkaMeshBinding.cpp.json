@@ -1,21 +1,9 @@
 {
 "2": {
-"??0hkStringPtr@f4m_141a69aa0@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
-"??0hkStringPtr@f4m_141a69cc0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkaMeshBinding@f4m_141a69aa0@@QEAA@XZ": "??0hkaMeshBinding@@QEAA@XZ",
-"??0hkaMeshBinding@f4m_141a69cc0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkaMeshBinding@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1hkStringPtr@f4m_141a69b10@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "??1hkaMeshBinding@f4m_141a69b10@@UEAA@XZ": "??1hkaMeshBinding@@UEAA@XZ",
 "??_7hkBaseObject@f4m_141a69b10@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkaMeshBinding@f4m_141a69aa0@@6B@": "??_7hkaMeshBinding@@6B@",
 "??_7hkaMeshBinding@f4m_141a69b10@@6B@": "??_7hkaMeshBinding@@6B@",
-"??_7hkaMeshBinding@f4m_141a69cc0@@6B@": "??_7hkaMeshBinding@@6B@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"3": {
-"?target_141a6a0c0@f4m_141a6a0c0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaMeshBinding@@UEAAPEAXI@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkaMeshBinding_dtor": "??1hkaMeshBinding@@UEAA@XZ"
 }
 }

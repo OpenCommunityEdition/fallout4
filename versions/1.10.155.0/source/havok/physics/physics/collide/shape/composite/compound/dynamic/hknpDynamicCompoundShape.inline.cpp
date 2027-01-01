@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpDynamicCompoundShape;
 
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/shape/composite/compound/dynamic/hknpdynamiccompoundshape.h"

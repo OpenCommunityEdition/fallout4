@@ -63,32 +63,6 @@ NavMeshSearchFitSphere::NavMeshSearchFitSphere()
 }
 }   // namespace f4m_140785810
 
-// @f4 0x1407858a0
-// NavMeshSearchFitSphere::~NavMeshSearchFitSphere   navmeshsearchfitsphere.cpp:37
-namespace f4m_1407858b0 {
-struct Member180
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x178];
-	Member180 k180;
-};
-extern void* DAT_142d00208[];
-void BSTArray_dtor(void* apThis);
-void AStarSearch_dtor(Object* apThis);
-
-void NavMeshSearchFitSphere_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d00208;
-	BSTArray_dtor(&apThis->k180);
-	AStarSearch_dtor(apThis);
-}
-}   // namespace f4m_1407858b0
-
 // @f4 0x140786a20
 // BSTBTreePolicy<unsigned __int64,AStarNode<BSFastNavmeshTriLocation,void *> *,AStarSearch<BSFastNavmeshTriLocation,void *,3>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>::InsertEntry<BSTBTreePolicy<unsign   bstbtree.h:531
 namespace f4m_140786a30 {
@@ -195,37 +169,6 @@ bool BSTBTreePolicy_InsertEntry(Tree *tree, TreePage *page, unsigned &split,
   return true;
 }
 }   // namespace f4m_140786a30
-
-// @f4 0x140787ae0
-// NavMeshSearchFitSphere::`scalar deleting destructor'
-namespace f4m_140787af0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142d00208[];
-void BSTArray_dtor(void* ptr);
-void AStarSearch_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NavMeshSearchFitSphere_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142d00208;
-    BSTArray_dtor(reinterpret_cast<uint8_t*>(self) + 384);
-    AStarSearch_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140787af0
 
 // @f4 0x140787d40
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::AddNode   astarsearch.h:338

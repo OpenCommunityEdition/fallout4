@@ -216,17 +216,6 @@ ModelReferenceEffect_140c74950::ModelReferenceEffect_140c74950(ReferenceEffectCo
 }
 }   // namespace f4m_140c74950
 
-// @f4 0x140c74ad0
-// ModelReferenceEffect::Get3D   modelreferenceeffect.cpp:740
-namespace f4m_140c74ae0 {
-struct Obj {
-    char m_pad_0x0[0xc8];
-    void* m_value;
-};
-
-void* ModelReferenceEffect_Get3D(Obj* self) { return self->m_value; }
-}   // namespace f4m_140c74ae0
-
 // @f4 0x140c74bf0
 // ModelReferenceEffect::Update   modelreferenceeffect.cpp:259
 #pragma push_macro("RESERVED_VIRTUAL")
@@ -622,81 +611,6 @@ bool ModelReferenceEffect::Update(float afTimeDelta) throw()
 }   // namespace f4m_140c74c00
 #pragma pop_macro("RESERVED_VIRTUAL")
 
-// @f4 0x140c757b0
-// ModelReferenceEffect::UpdateParentCell   modelreferenceeffect.cpp:248
-namespace f4m_140c757c0 {
-// Updates the parent cell as any reference effect does, unless bit 0 of the byte at +0xD0 is set.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (NiAVObject)
-class NiAVObject;
-
-// src: RTTI (NiObject)
-// src: RTTI (ReferenceEffect; base BSTempEffect)
-class ReferenceEffect : public NiObject
-{
-public:
-    void ReferenceEffect_UpdateParentCell(NiAVObject* root);   // the reference effect's own update
-};
-
-// src: RTTI (ModelReferenceEffect)
-class ModelReferenceEffect : public ReferenceEffect
-{
-public:
-    void ModelReferenceEffect_UpdateParentCell(NiAVObject* root);
-
-    unsigned char unknown010[0xC0];
-    uint8_t unknown0D0;   // 0D0
-};
-
-void ModelReferenceEffect::ModelReferenceEffect_UpdateParentCell(NiAVObject* root)
-{
-    if (!(unknown0D0 & 1))
-        ReferenceEffect::ReferenceEffect_UpdateParentCell(root);
-}
-}   // namespace f4m_140c757c0
-
-// @f4 0x140c757d0
-// ModelReferenceEffect::GetAttachRoot   modelreferenceeffect.cpp:377
-namespace f4m_140c757e0 {
-// The root to attach to: the object at +0x78 when there is one, otherwise the reference effect's own.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (NiAVObject)
-class NiAVObject;
-
-// src: RTTI (NiObject)
-// src: RTTI (ReferenceEffect; base BSTempEffect)
-class ReferenceEffect : public NiObject
-{
-public:
-    NiAVObject* ReferenceEffect_GetAttachRoot();   // the reference effect's own root
-};
-
-// src: RTTI (ModelReferenceEffect)
-class ModelReferenceEffect : public ReferenceEffect
-{
-public:
-    NiAVObject* ModelReferenceEffect_GetAttachRoot();
-
-    unsigned char unknown010[0x68];
-    NiAVObject* unknown078;   // 078
-};
-
-NiAVObject* ModelReferenceEffect::ModelReferenceEffect_GetAttachRoot()
-{
-    if (unknown078)
-        return unknown078;
-    return ReferenceEffect::ReferenceEffect_GetAttachRoot();
-}
-}   // namespace f4m_140c757e0
-
 // @f4 0x140c757f0
 // ModelReferenceEffect::SaveGame   modelreferenceeffect.cpp:574
 namespace f4m_140c75800 {
@@ -988,45 +902,6 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     apSaveGameBuffer->Write(uisaveFlags);
 }
 }   // namespace f4m_140c75800
-
-// @f4 0x140c75a70
-// ModelReferenceEffect::ProcessEvent   modelreferenceeffect.cpp:673
-namespace f4m_140c75a80 {
-extern "C" void* FixedStrings_strEndAnim;
-
-struct FUN_140c75a80_Sub {
-    void** vtable;
-};
-
-struct FUN_140c75a80_Obj {
-    uint8_t unk00[0x70];
-    uint32_t flags;
-};
-
-extern "C" int32_t ModelReferenceEffect_ProcessEvent(FUN_140c75a80_Obj* self, uint8_t* param)
-{
-    FUN_140c75a80_Sub* sub = *reinterpret_cast<FUN_140c75a80_Sub**>(reinterpret_cast<uint8_t*>(self) - 0x30);
-    if (sub != nullptr) {
-        void** vtable = sub->vtable;
-        typedef void (*Fn)(FUN_140c75a80_Sub*, uint8_t*);
-        Fn fn = reinterpret_cast<Fn>(vtable[1]);
-        fn(sub, param + 8);
-    }
-    if (*reinterpret_cast<void**>(param + 8) == FixedStrings_strEndAnim) {
-        self->flags |= 8;
-    }
-    return 0;
-}
-}   // namespace f4m_140c75a80
-
-// @f4 0x140c75ac0
-// ModelReferenceEffect::GetAttached   modelreferenceeffect.cpp:688
-namespace f4m_140c75ad0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAtD0By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[52]) & 0x1;
-}
-}   // namespace f4m_140c75ad0
 
 // @f4 0x140c75ad0
 // ModelReferenceEffect::DetachImpl   modelreferenceeffect.cpp:134
@@ -1956,33 +1831,6 @@ void ModelReferenceEffect_RestoreLoadedAnimationData(Owner140c764f0* owner)
 }
 }   // namespace f4m_140c764f0
 
-// @f4 0x140c765f0
-// ModelReferenceEffect::FinishArtReady   modelreferenceeffect.cpp:720
-namespace f4m_140c76600 {
-uint8_t ModelReferenceEffect_AttachHitEffectArt();
-void ModelReferenceEffect_RestoreLoadedAnimationData(char*);
-void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ModelReferenceEffect_FinishArtReady(char* arg0)
-{
-    uint8_t result1 = ModelReferenceEffect_AttachHitEffectArt();
-    if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x1;
-    } else {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) &= 0xFFFFFFFE;
-    }
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xD0));
-    if ((value2 & 1) == 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[64](arg0);
-    }
-    ModelReferenceEffect_RestoreLoadedAnimationData(arg0);
-    SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((arg0 + 0x48));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x10;
-}
-}   // namespace f4m_140c76600
-
 // @f4 0x140c76a00
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::SetAlwaysDrawFunctor>   bsnodevisitation.h:394
 namespace f4m_140c76a10 {
@@ -2061,33 +1909,6 @@ void InstantiateVtable_140c76b74() {
 
 template void InstantiateVtable_140c76b74<ModelReferenceEffect>();
 }   // namespace f4m_140c76b74
-
-// @f4 0x140c76be0
-// ModelReferenceEffect::`scalar deleting destructor'
-namespace f4m_140c76bf0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ModelReferenceEffect;
-
-void ModelReferenceEffect_dtor(ModelReferenceEffect* object);  // ModelReferenceEffect's destructor
-
-// src: RTTI (slot 0 of ModelReferenceEffect's vtable, .?AVModelReferenceEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
-{
-    ModelReferenceEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c76bf0
 
 // @f4 0x140c76d10
 // FixedStrings::QEndAnim   globalfunc.h:620

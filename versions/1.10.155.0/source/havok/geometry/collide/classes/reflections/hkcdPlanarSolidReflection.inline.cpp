@@ -17,6 +17,7 @@ class __declspec(dllexport) hkcdPlanarSolid;
 template void hkArrayUtil::destruct<hkcdPlanarSolid::Node>(hkcdPlanarSolid::Node *, int, hkTrait::TraitBool<0>);
 template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkcdPlanarSolid::Node>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>::hkHandle();
 template hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>::hkHandle(hkFinishLoadedObjectFlag);
 template hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>::hkHandle();
 template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray();

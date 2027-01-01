@@ -47,6 +47,17 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::AABB> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::Capsule> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::HalfSpace> const &);
+template CombatMathUtilities::GenericShape::GenericShape(CombatMathUtilities::ShapeT<CombatMathUtilities::Point> const &);
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::GenericShape>(CombatMathUtilities::GenericShape const &);
 template void BSSwap<NiPoint3>(NiPoint3 &, NiPoint3 &);
 template float CombatMathUtilities::CalculateDistance<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>(CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &);

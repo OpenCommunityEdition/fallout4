@@ -1258,34 +1258,6 @@ void bhkCharProxyController_BeforeWholePhysicsUpdate_Finish(const DeferredCmdArr
 }
 }   // namespace f4m_141dc4890
 
-// @f4 0x141dc4d40
-// bhkCharProxyController::ClearOverlappingTriggers   bhkcharproxycontroller.cpp:1478
-namespace f4m_141dc4d50 {
-// src: RTTI
-class hknpBSCharacterProxy {
-public:
-    // hknpBSCharacterProxy::clearOverlappingTriggers(void)  // src: modding community (Buffout 4 PDB)
-    void hknpBSCharacterProxy_clearOverlappingTriggers();
-};
-
-// src: RTTI
-class bhkCharProxyController {
-public:
-    void ClearOverlappingTriggers();
-
-    uint8_t pad000[0x480];
-    hknpBSCharacterProxy* hknpBSCharacterProxy;
-};
-
-// Forwards to the hknpBSCharacterProxy when there is one.  src: modding community (Buffout 4 PDB)
-void bhkCharProxyController::ClearOverlappingTriggers()
-{
-    if (hknpBSCharacterProxy) {
-        hknpBSCharacterProxy->hknpBSCharacterProxy_clearOverlappingTriggers();
-    }
-}
-}   // namespace f4m_141dc4d50
-
 // @f4 0x141dc4d60
 // bhkCharProxyController::GetProxies   bhkcharproxycontroller.cpp:1123
 namespace f4m_141dc4d70 {
@@ -1700,18 +1672,6 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource_141dc5460* self, ui
 }
 }   // namespace f4m_141dc5460
 
-// @f4 0x141dc54a0
-// bhkCharProxyController::GetBodyImpl   bhkcharproxycontroller.cpp:1029
-namespace f4m_141dc54b0 {
-void bhkNPCollisionObject_GetBody();
-
-void bhkCharProxyController_GetBodyImpl(void)
-{
-    bhkNPCollisionObject_GetBody();
-    return;
-}
-}   // namespace f4m_141dc54b0
-
 // @f4 0x141dc54b0
 // bhkCharProxyController::SetShapeImpl   bhkcharproxycontroller.cpp:1037
 namespace f4m_141dc54c0 {
@@ -1830,17 +1790,6 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t arg1)
     }
 }
 }   // namespace f4m_141dc5590
-
-// @f4 0x141dc5600
-// bhkCharProxyController::GetKeepDistanceImpl   bhkcharproxycontroller.cpp:1133
-namespace f4m_141dc5610 {
-struct Obj {
-    char m_pad_0x0[0x470];
-    char* m_value;
-};
-
-float bhkCharProxyController_GetKeepDistanceImpl(Obj* self) { return *(float*)(self->m_value + 0xe0); }
-}   // namespace f4m_141dc5610
 
 // @f4 0x141dc5620
 // bhkCharProxyController::SetPositionImpl   bhkcharproxycontroller.cpp:185
@@ -2246,131 +2195,6 @@ void bhkCharProxyController_SetLinearVelocityImpl(bhkCharProxyController* object
 }
 }   // namespace f4m_141dc5c80
 
-// @f4 0x141dc5e60
-// bhkCharProxyController::FinishMoveImpl   bhkcharproxycontroller.cpp:959
-namespace f4m_141dc5e70 {
-struct Context_141dc5e70 {
-    char unk00[0x29];
-    uint8_t flag;
-};
-
-struct Holder_141dc5e70 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void *unk200();
-};
-
-void bhkWorld_RegisterCharacterForNextUpdate(void *target, void *arg);
-
-void bhkCharProxyController_FinishMoveImpl(Holder_141dc5e70 *holder, Context_141dc5e70 *context)
-{
-    if (context->flag == 0)
-        return;
-
-    void *inner = holder->unk200();
-    if (inner == 0)
-        return;
-
-    bhkWorld_RegisterCharacterForNextUpdate(inner, (char *)holder - 0x10 != 0 ? (void *)holder : 0);
-}
-}   // namespace f4m_141dc5e70
-
-// @f4 0x141dc5eb0
-// bhkCharProxyController::CheckSupportImpl   bhkcharproxycontroller.cpp:1058
-namespace f4m_141dc5ec0 {
-struct Object;
-
-struct Member270_Object
-{
-	char data[0x90];
-};
-
-struct Member460_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x270];
-	Member270_Object k270;
-	unsigned int u300;
-	char pad304[0x15c];
-	Member460_Object k460;
-};
-
-extern char bhkCharacterController_DownVecSC[];
-void bhkCharacterProxy_CheckSupport(void*, void*, void*);
-
-void bhkCharProxyController_CheckSupportImpl(Object* apThis)
-{
-	apThis->u300 = apThis->u300 & 0xfffffbff;
-	bhkCharacterProxy_CheckSupport(&apThis->k460, bhkCharacterController_DownVecSC, &apThis->k270);
-}
-}   // namespace f4m_141dc5ec0
-
 // @f4 0x141dc61f0
 // bhkCharProxyController::SendEventOnNonSupportContactsImpl   bhkcharproxycontroller.cpp:1141
 namespace f4m_141dc6200 {
@@ -2407,17 +2231,6 @@ void bhkCharProxyController_ClearPreviousStepCachedDataImpl(bhkCharProxyControll
     *reinterpret_cast<__m128*>(bytes + 0x450) = DAT_143828660;
 }
 }   // namespace f4m_141dc6220
-
-// @f4 0x141dc6250
-// bhkCharProxyController::ApplyMoveImmediately   bhkcharproxycontroller.cpp:1359
-namespace f4m_141dc6260 {
-void bhkCharProxyController_BeforeWholePhysicsUpdate(unsigned __int64, unsigned int);
-
-void bhkCharProxyController_ApplyMoveImmediately(unsigned __int64 auiArg0)
-{
-	bhkCharProxyController_BeforeWholePhysicsUpdate(auiArg0 + 0xfffffffffffffff0, 0);
-}
-}   // namespace f4m_141dc6260
 
 // @f4 0x141dc6270
 // bhkCharProxyController::HasPhysicsStepSubscriptionsImpl   bhkcharproxycontroller.cpp:1401
@@ -2525,25 +2338,6 @@ bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
     return ok;
 }
 }   // namespace f4m_141dc62e0
-
-// @f4 0x141dc6310
-// bhkCharProxyController::ClearCollectorDataImpl   bhkcharproxycontroller.cpp:1489
-namespace f4m_141dc6320 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x460];
-    unsigned char m460; // +0x460
-};
-
-void bhkCharacterProxy_ClearCollectorCollisionData(void*);
-
-void bhkCharProxyController_ClearCollectorDataImpl(Object* apArg1)
-{
-    bhkCharacterProxy_ClearCollectorCollisionData(&apArg1->m460);
-}
-}   // namespace f4m_141dc6320
 
 // @f4 0x141dc6cd0
 // hknpCharacterProxyCinfo::hknpCharacterProxyCinfo   hknpcharacterproxycinfo.h:30

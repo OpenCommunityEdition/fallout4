@@ -43,6 +43,14 @@ class __declspec(dllexport) hkaAnimation;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 float (*phkMath_fabs)(const float) = &hkMath::fabs;
 __m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
@@ -84,8 +92,9 @@ template hkBool hkEnum<hkaAnimationBinding::BlendHint, signed char>::operator==(
 template hkbAnimationBindingWithTriggers *const & hkArrayBase<hkbAnimationBindingWithTriggers *>::operator[](int) const;
 template hkbAnimationBindingWithTriggers::Trigger & hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::operator[](int);
 template hkbEventInfo & hkArrayBase<hkbEventInfo>::operator[](int);
-template hkRefPtr<hkaAnimatedReferenceFrame const>::operator hkaAnimatedReferenceFrame const *() const;
-template hkRefPtr<hkbUnloadedAnimationListener>::operator hkbUnloadedAnimationListener *() const;
+template struct EmitConversion<hkEnum<hkaAnimationBinding::BlendHint, signed char>, hkaAnimationBinding::BlendHint>;
+template struct EmitConversion<hkRefPtr<hkaAnimatedReferenceFrame const>, hkaAnimatedReferenceFrame const *>;
+template struct EmitConversion<hkRefPtr<hkbUnloadedAnimationListener>, hkbUnloadedAnimationListener *>;
 template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
 template void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkbClipTrigger>::_reserve(hkMemoryAllocator &, int);

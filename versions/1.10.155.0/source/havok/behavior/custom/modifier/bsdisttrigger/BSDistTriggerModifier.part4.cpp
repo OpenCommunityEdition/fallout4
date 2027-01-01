@@ -125,32 +125,6 @@ DistTriggerModifier_141f664f0* DistTriggerModifier_141f664f0::BSDistTriggerModif
 }
 }   // namespace f4m_141f664f0
 
-// @f4 0x141f66530
-// BSDistTriggerModifier::cloneNode   bsdisttriggermodifier.cpp:62
-namespace f4m_141f66540 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDistTriggerModifier_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f66540(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x90);
-    return mem ? BSDistTriggerModifier_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f66540
-
 // @f4 0x141f667d0
 // BSDistTriggerModifier::~BSDistTriggerModifier
 namespace f4m_141f667e0 {

@@ -134,29 +134,3 @@ void ImageSpaceEffectRainSplash::Setup(ImageSpaceManager* apManager, ImageSpaceE
         static_cast<SplashArray*>(SplashSizes.data)[i].SetSize(count);
 }
 }   // namespace f4m_14287c900
-
-// @f4 0x14287cf00
-// ImageSpaceEffectRainSplash::`scalar deleting destructor'
-namespace f4m_14287cf10 {
-struct FUN_14287cf10_Object;
-
-void ImageSpaceEffectRainSplash_dtor(FUN_14287cf10_Object* object);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-// Scalar deleting destructor: runs the destructor body and releases the object on request.
-FUN_14287cf10_Object* ImageSpaceEffectRainSplash_scalar_deleting_destructor(FUN_14287cf10_Object* object, uint32_t flags)
-{
-    ImageSpaceEffectRainSplash_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14287cf10

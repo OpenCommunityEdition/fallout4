@@ -84,6 +84,7 @@ class __declspec(dllexport) TESRace;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #ifdef BETAVERSION
 #include "shared/animation/animationsystemutils.h"
+#include "shared/misc/bgsjsonutil.h"
 #include "shared/tesforms/objects/tesobjectweap.local.h"
 #endif
 

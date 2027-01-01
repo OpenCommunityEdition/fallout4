@@ -297,36 +297,6 @@ VectorStateStorage::VectorStateStorage() : state(0) {
 }
 }   // namespace f4m_14066f0e0
 
-// @f4 0x1406708f0
-// FanFgFileDataS::~FanFgFileDataS
-namespace f4m_140670900 {
-class MemoryManager;extern MemoryManager DAT_1438cc980;extern unsigned int DAT_1438cce00;
-class MemoryManager{protected:
- static void UpdateInitState(char*,unsigned int*);
-public:void Deallocate(void*,bool);static MemoryManager& GetSingleton(){if(DAT_1438cce00!=2)UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980),&DAT_1438cce00);return DAT_1438cc980;}
-};
-struct FanFgResidualS;
-namespace std{
-struct _Container_base0{__declspec(dllimport)void _Orphan_all();};
-template<class T>class allocator{public:void deallocate(T* p,size_t){MemoryManager::GetSingleton().Deallocate(p,false);}};
-template<class T,class A=allocator<T> >class vector:public _Container_base0{
-public:T* _Myfirst;T* _Mylast;T* _Myend;
-protected:void _Tidy(){if(_Myfirst){_Orphan_all();A alloc;alloc.deallocate(_Myfirst,_Myend-_Myfirst);_Myfirst=0;_Mylast=0;_Myend=0;}}
-public:~vector(){_Tidy();}
-};
-template<>class vector<FanFgResidualS,allocator<FanFgResidualS> >:public _Container_base0{
-public:FanFgResidualS* _Myfirst;FanFgResidualS* _Mylast;FanFgResidualS* _Myend;
-protected:void _Tidy();
-public:~vector(){_Tidy();}
-};
-}
-template<class T>class FR2MatrixVTC{public:std::vector<T> data;unsigned int nrows,ncols;};
-struct FanFgFileDataS{unsigned int egmKey,egtKey;FR2MatrixVTC<float> coord[2][2];std::vector<FanFgResidualS> residualCtrls;std::vector<unsigned char> detailTexJpeg;~FanFgFileDataS();};
-// src: PC_PDB_2019 0x140670900
-FanFgFileDataS::~FanFgFileDataS(){}
-
-}   // namespace f4m_140670900
-
 // @f4 0x140670ac0
 // FffTriFileDataS::~FffTriFileDataS   trifileio.hpp:316
 namespace f4m_140670ad0 {

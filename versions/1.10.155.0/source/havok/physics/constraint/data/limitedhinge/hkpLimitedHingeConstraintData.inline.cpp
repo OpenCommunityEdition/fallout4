@@ -12,6 +12,7 @@ class __declspec(dllexport) hkpConstraintData;
 class __declspec(dllexport) hkpLimitedHingeConstraintData;
 
 #include <xmmintrin.h>
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/hkpconstraintdata.h"

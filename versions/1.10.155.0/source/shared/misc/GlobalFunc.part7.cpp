@@ -567,39 +567,6 @@ int GetObjectCountInSceneGraph(NiAVObject* object, bool skipDecals, bool skipSki
 }
 }   // namespace f4m_1401cef00
 
-// @f4 0x1401cf000
-// GetObjectIndexInSceneGraph   globalfunc.cpp:791
-namespace f4m_1401cf010 {
-extern bool RecurseAndGetObjectIndexInSceneGraph_f(void *owner, const void *key, uint32_t *index,
-                          bool firstOption, bool secondOption);
-
-// src: reasoned optional index lookup with an invalid-index sentinel.
-int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
-                            bool secondOption) {
-  uint32_t index = 0;
-  if (RecurseAndGetObjectIndexInSceneGraph_f(owner, key, &index, firstOption, secondOption))
-    return static_cast<int32_t>(index);
-  return -1;
-}
-}   // namespace f4m_1401cf010
-
-// @f4 0x1401cf040
-// GetObjectByIndexInSceneGraph   globalfunc.cpp:848
-namespace f4m_1401cf050 {
-uint64_t RecurseAndGetObjectByIndexInSceneGraph_f(uint64_t, uint64_t);
-
-uint64_t GetObjectByIndexInSceneGraph_f(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    if (!(static_cast<uint32_t>(arg2) != 0xffffffffu)) {
-        return static_cast<uint64_t>(0);
-    }
-    outputValue1 = static_cast<uint32_t>(arg2);
-    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph_f(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
-}
-}   // namespace f4m_1401cf050
-
 // @f4 0x1401cf070
 // GetGeometryCountInSceneGraph   globalfunc.cpp:869
 namespace f4m_1401cf080 {
@@ -703,47 +670,6 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 }
 }   // namespace f4m_1401cf080
 
-// @f4 0x1401cf1d0
-// GetGeometryIndexInSceneGraph   globalfunc.cpp:953
-namespace f4m_1401cf1e0 {
-bool RecurseAndGetGeometryIndexInSceneGraph_f(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
-
-uint32_t GetGeometryIndexInSceneGraph_f(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
-{
-    uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_f(object, context, &count, flags, value, input) ? count : -1;
-}
-}   // namespace f4m_1401cf1e0
-
-// @f4 0x1401cf210
-// GetGeometryIndexInSceneGraph   globalfunc.cpp:1021
-namespace f4m_1401cf220 {
-bool RecurseAndGetGeometryIndexInSceneGraph_2(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
-
-uint32_t GetGeometryIndexInSceneGraph_2(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
-{
-    uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_2(object, context, &count, flags, value, input) ? count : -1;
-}
-}   // namespace f4m_1401cf220
-
-// @f4 0x1401cf250
-// GetGeometryByIndexInSceneGraph   globalfunc.cpp:1086
-namespace f4m_1401cf260 {
-uint64_t RecurseAndGetGeometryByIndexInSceneGraph_f(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
-
-uint64_t GetGeometryByIndexInSceneGraph_f(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
-{
-    uint32_t outputValue1;
-    if (!(static_cast<uint32_t>(arg2) != 0xffffffffu)) {
-        return static_cast<uint64_t>(0);
-    }
-    outputValue1 = static_cast<uint32_t>(arg2);
-    const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph_f(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg3, arg4, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg5))));
-    return callResult1;
-}
-}   // namespace f4m_1401cf260
-
 // @f4 0x1401cf290
 // FindFirstNiTimeControllerRecurse   globalfunc.cpp:1100
 namespace f4m_1401cf2a0 {
@@ -845,29 +771,6 @@ NiCamera* FindFirstNiCameraRecurse(NiAVObject* apObject) {
  return camera;
 }
 }   // namespace f4m_1401cf330
-
-// @f4 0x1401cf510
-// NodeInFrustum   globalfunc.cpp:393
-namespace f4m_1401cf520 {
-struct FUN_1401cf520_Part
-{
-    uint8_t data[8];
-};
-
-bool BoundInFrustum_f(FUN_1401cf520_Part* part);
-
-struct FUN_1401cf520_Object
-{
-    uint8_t            unk00[0xb0];
-    FUN_1401cf520_Part part; // 0xb0
-};
-
-// Reasoned: BoundInFrustum_f of the object's part at 0xb0 (false without an object).
-bool NodeInFrustum_f(FUN_1401cf520_Object* object)
-{
-    return object ? BoundInFrustum_f(&object->part) : false;
-}
-}   // namespace f4m_1401cf520
 
 // @f4 0x1401cf530
 // BoundInFrustum   globalfunc.cpp:406
@@ -1019,59 +922,6 @@ void SetPhase_f(const SceneObject* object, float phase)
     }
 }
 }   // namespace f4m_1401cf7c0
-
-// @f4 0x1401cfa60
-// GetLocationCellOrWorld   globalfunc.cpp:1287
-namespace f4m_1401cfa70 {
-bool GetLocationCellOrWorld_f(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg3) = static_cast<uint64_t>(0);
-    if (!(arg1 == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x4a)) {
-            *reinterpret_cast<uint64_t*>(arg3) = arg1;
-            return static_cast<bool>(1);
-        }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x3f)) {
-            *reinterpret_cast<uint64_t*>(arg2) = arg1;
-            return static_cast<bool>(1);
-        }
-        return static_cast<bool>(0);
-    }
-    return static_cast<bool>(0);
-}
-}   // namespace f4m_1401cfa70
-
-// @f4 0x1401cfa90
-// GetLocationCell   globalfunc.cpp:1313
-namespace f4m_1401cfaa0 {
-struct FUN_1401cfaa0_Struct
-{
-    uint8_t unk00[0x1a];
-    uint8_t unk1a;
-    uint8_t unk1b[0x05];
-};
-
-extern "C" {
-    void* TESWorldSpace_GetCellFromWorldCoord(void* self);
-}
-
-extern "C" void* GetLocationCell_f(FUN_1401cfaa0_Struct* self)
-{
-    if (!self)
-    {
-        return nullptr;
-    }
-
-    if (self->unk1a == 0x3f)
-    {
-        return self;
-    }
-
-    return TESWorldSpace_GetCellFromWorldCoord(self);
-}
-}   // namespace f4m_1401cfaa0
 
 // @f4 0x1401cfb80
 // CullChildMarkersOn3D   globalfunc.cpp:1405

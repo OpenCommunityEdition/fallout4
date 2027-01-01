@@ -24,6 +24,16 @@
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
+#ifdef BETAVERSION
+#include "bspathfinding/bspathingcell.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
 
 template BSContainer::ForEachResult ForEachReferenceFunc<FindRoadMarkersFunctor>::operator()<TESObjectCELL>(TESObjectCELL &) const;
 template BSContainer::ForEachResult ForEachReferenceFunc<FindRoadMarkersFunctor>::operator()<TESObjectCELL>(TESObjectCELL *) const;
@@ -72,6 +82,7 @@ template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::It
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
+template BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> &);
 template BSContainer::ForEachResult TES::ForEachReference<FindRoadMarkersFunctor>(FindRoadMarkersFunctor const &, TESObjectCELL *, TESWorldSpace *);
 template void BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif

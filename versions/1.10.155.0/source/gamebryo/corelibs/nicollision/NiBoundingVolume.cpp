@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 bool NiBoundingVolume::TestIntersect(float fTime, const NiBoundingVolume &kBV0, const NiPoint3 &kVel0, const NiBoundingVolume &kBV1,
     const NiPoint3 &kVel1) {
@@ -47,4 +48,9 @@ NiBoundingVolume *NiBoundingVolume::ConvertToBoxBV(unsigned short usQuantity, co
 }
 
 void NiBoundingVolume::LoadBinary(NiStream &) {
+}
+
+void NiBoundingVolume::SaveBinary(NiStream &kStream) {
+    int iType = Type();
+    NiStreamSaveBinary(kStream, iType);
 }

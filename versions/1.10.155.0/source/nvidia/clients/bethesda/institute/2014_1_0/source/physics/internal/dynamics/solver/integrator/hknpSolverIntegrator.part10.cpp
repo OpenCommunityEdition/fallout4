@@ -495,25 +495,3 @@ template void hknpInternalMotionUtil::_integrateMotionTransform<4>(
 }   // namespace f4m_14199cfc0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x1419a0150
-// hkMxVectorf<4>::scatter<128>   hkmxvectorf.inl:1115
-namespace f4m_1419a0160 {
-// src: PC_PDB_2019 0x1419a0160
-void hkMxVectorf_scatter(hkMxVectorf<4>* self, hkVector4f* dst, const int* idx)
-{
-	self->scatter<128>(dst, idx);
-}
-}   // namespace f4m_1419a0160
-
-// @f4 0x1419a08e0
-// hkMxQuaternionf_Implementation::setMulQH<4>   hkmxquaternionf.inl:60
-namespace f4m_1419a08f0 {
-// src: f4decomp_symbols.json 0x1419a08f0
-
-extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_f[16 * 4];
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_f
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-template void hkMxQuaternionf_Implementation::setMulQH<4>(hkQuaternionf* v, const hkQuaternionf* p, const hkQuaternionf* q);
-}   // namespace f4m_1419a08f0

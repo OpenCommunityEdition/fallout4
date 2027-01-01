@@ -1,9 +1,17 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscriptunlinkedtypes.h"
 #include "bsscript/bsscriptunlinkedtypes.local.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstorage.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript { namespace UnlinkedTypes { namespace {
 
@@ -14,6 +22,8 @@ unsigned int CountInstructionInfo::QNumJumps() const {
 CountInstructionInfo::CountInstructionInfo(unsigned int auiLocalVarBitCount, unsigned int auiMemberVarBitCount) : uiNumInstructionBits(0),
                                            uiNumJumps(0), uiNumOutputArgs(0), uiLocalVarBitCount(auiLocalVarBitCount),
                                            uiMemberVarBitCount(auiMemberVarBitCount) {}
+
+CountInstructionInfo::~CountInstructionInfo() {}
 
 BSContainer::ForEachResult CountInstructionInfo::operator()(ByteCode::Opcode aeOpcode, unsigned int auiNumArguments) {
     uiNumInstructionBits += 6;
@@ -46,6 +56,8 @@ bool WriteInstructionsFunctor::QSuccess() const {
     return bValid;
 }
 
+WriteInstructionsFunctor::~WriteInstructionsFunctor() {}
+
 BSContainer::ForEachResult BuildInstructionOffsetMapFunctor::operator()(const ByteCode::Argument &auiBitOffset) {
     return BSContainer::Stop;
 }
@@ -68,8 +80,42 @@ unsigned int UnpackInstructionsFunctor::QCurrentInstruction() const {
 
 CollectStringsFunctor::CollectStringsFunctor(Internal::WritableStringTable &arStringTable) : rStringTable(arStringTable) {}
 
+CollectStringsFunctor::~CollectStringsFunctor() {}
+
 BSContainer::ForEachResult CollectStringsFunctor::operator()(ByteCode::Opcode aeOpcode, unsigned int auiValue) {
     return BSContainer::Continue;
 }
 
 }}}  // namespace BSScript::UnlinkedTypes
+
+namespace BSScript { namespace UnlinkedTypes {
+
+InstructionStream::InstructionFunctor::~InstructionFunctor() {}
+
+void Function::GetArgument(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const {
+    arsName = ArgumentNamesA[auiIndex];
+    arsType = ArgumentTypesA[auiIndex];
+}
+
+void Function::SetArgument(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType) {
+    AutoMemContext memContext(MC_VM_TYPES, true, __FILE__, __LINE__);
+    ArgumentNamesA[auiIndex] = arsName;
+    ArgumentTypesA[auiIndex] = arsType;
+}
+
+void Function::GetLocal(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const {
+    arsName = LocalNamesA[auiIndex];
+    arsType = LocalTypesA[auiIndex];
+}
+
+void Function::SetLocal(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType) {
+    AutoMemContext memContext(MC_VM_TYPES, true, __FILE__, __LINE__);
+    LocalNamesA[auiIndex] = arsName;
+    LocalTypesA[auiIndex] = arsType;
+}
+
+Object::~Object() {
+    ClearClassInfo();
+}
+
+}}  // namespace BSScript::UnlinkedTypes

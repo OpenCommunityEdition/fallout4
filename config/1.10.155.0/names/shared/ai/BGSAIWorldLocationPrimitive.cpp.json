@@ -69,7 +69,6 @@
 },
 "7": {
 "??_7BGSAIWorldLocationPrimitive@f4m_1400089f0@@6B@": "??_7BGSAIWorldLocationPrimitive@@6B@",
-"?BGSAIWorldLocationPrimitive_GetAsRef@Object_140009230@f4m_140009230@@QEAA?AUHandle_140009230@2@XZ": "?GetAsRef@BGSAIWorldLocationPrimitive@@UEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?BGSAIWorldLocationPrimitive_GetOrientation@f4m_140008e70@@YAMPEAX@Z": "?GetOrientation@BGSAIWorldLocationPrimitive@@UEBAMXZ",
 "?BGSAIWorldLocationPrimitive_GetWorldLocation@Target@f4m_140009260@@QEAA_NAEAUResult@2@@Z": "?GetWorldLocation@BGSAIWorldLocationPrimitive@@UEBA_NAEAVBGSWorldLocation@@@Z",
 "?BGSAIWorldLocationPrimitive_ctor@f4m_1400089f0@@YAPEAVBGSAIWorldLocationPrimitive@1@PEAV21@@Z": "??0BGSAIWorldLocationPrimitive@@QEAA@XZ",

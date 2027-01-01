@@ -1,15 +1,22 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bsproceduralgeometry.h"
 #include "bsmain/bsprocedurallightningcontroller.h"
 #include "bsmain/bsprocedurallightningcontroller.local.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void BSProceduralLightningTasklet::GetShape(NiPointer<BSDynamicTriShape> &aspShape) const {
     aspShape = spShape;
@@ -57,6 +64,24 @@ bool BSProceduralLightningController::TargetIsRequiredType() const {
 
 void BSProceduralLightningController::SetShaderProperty(const NiPointer<NiShadeProperty> &aspProperty) {
     spShaderProperty = aspProperty;
+}
+
+void BSProceduralLightningController::SendGeomEvent() {
+    BSProceduralGeomEvent kProceduralGeomEvent;
+    kProceduralGeomEvent.pChangedGeom = spShape;
+    Notify(kProceduralGeomEvent);
+}
+
+NiObject *BSProceduralLightningController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    BSProceduralLightningController *pProceduralLightningController = new BSProceduralLightningController;
+    CopyMembers(pProceduralLightningController, kCloning);
+    return pProceduralLightningController;
+}
+
+NiObject *BSProceduralLightningController::CreateObject() {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    return new BSProceduralLightningController;
 }
 
 namespace CreateNS_BSProceduralLightningController {

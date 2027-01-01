@@ -16,6 +16,14 @@ class __declspec(dllexport) hkMultipleVertexBuffer;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void hkArrayUtil::construct<hkMultipleVertexBuffer::ElementInfo>(hkMultipleVertexBuffer::ElementInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMultipleVertexBuffer::LockedElement>(hkMultipleVertexBuffer::LockedElement *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMultipleVertexBuffer::VertexBufferInfo>(hkMultipleVertexBuffer::VertexBufferInfo *, int, hkTrait::TraitBool<0>);
@@ -55,6 +63,7 @@ template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkRefPtr<hkMeshVertexBuffe
 template hkMultipleVertexBuffer::ElementInfo & hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::operator[](int);
 template hkMultipleVertexBuffer::LockedElement & hkArrayBase<hkMultipleVertexBuffer::LockedElement>::operator[](int);
 template hkMultipleVertexBuffer::VertexBufferInfo & hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::operator[](int);
+template struct EmitConversion<hkRefPtr<hkMemoryMeshVertexBuffer>, hkMemoryMeshVertexBuffer *>;
 template hkMemoryMeshVertexBuffer * hkRefPtr<hkMemoryMeshVertexBuffer>::operator->() const;
 template hkMeshVertexBuffer * hkRefPtr<hkMeshVertexBuffer>::operator->() const;
 template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDeallocate(hkMemoryAllocator &);

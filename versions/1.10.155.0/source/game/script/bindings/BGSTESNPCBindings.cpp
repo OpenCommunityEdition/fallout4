@@ -4,6 +4,7 @@
 #include "bsscript/bsscriptnativefunctionbinding.h"
 #include "game/ai/actor.h"
 #include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesclass.h"
@@ -23,6 +24,13 @@ namespace GameScript { namespace {
 
 int mem_ActorBase_GetDeadCount(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESNPC *apSelf) {
     return tes->GetDeadCount(apSelf);
+}
+
+Actor *mem_ActorBase_GetUniqueActor(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESNPC *apSelf) {
+    if (apSelf->QUnique())
+        return TESNPC::GetUniqueActor(apSelf);
+    LogFormError(apSelf, "Cannot GetUniqueActor for an NPC not flagged as Unique", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+    return 0;
 }
 
 void mem_ActorBase_SetOutfit(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESNPC *apSelf, BGSOutfit *arg1, bool arg2) {

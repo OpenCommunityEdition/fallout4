@@ -195,28 +195,6 @@ void hkaPredictiveCompressedAnimation::computeMaxCompressedBytesPerFrame()
 }
 }   // namespace f4m_141fa5dd0
 
-// @f4 0x141fa5eb0
-// hkMath::clamp<int,int,int>   hkssemathfuncs.inl:889
-namespace f4m_141fa5ec0 {
-int hkMath_clamp(int apArg1, int apArg2, int apArg3)
-{
-    if (apArg1 < apArg2)
-    {
-        return apArg2;
-    }
-    return (apArg1 > apArg3 ? apArg3 : apArg1);
-}
-}   // namespace f4m_141fa5ec0
-
-// @f4 0x141fa5ed0
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141fa5ee0 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141fa5ee0
-
 // @f4 0x141fa5f20
 // hkMemoryAllocator::_bufAlloc<hkaPredictiveCompressedAnimationUtil::Range>   hkmemoryallocator.h:187
 namespace f4m_141fa5f30 {
@@ -744,33 +722,6 @@ float hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTo
     return params->entries[params->count > index ? params->indices[index] : 0].tolerance;
 }
 }   // namespace f4m_141fa7720
-
-// @f4 0x141fa7750
-// hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackPaletteIndex   hkapredictivecompressedanimation.inl:22
-namespace f4m_141fa7760 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkaPredictiveCompressedAnimation
-{
-public:
-    class CompressionParams
-    {
-    public:
-        unsigned int hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex(int index) const;
-
-        uint8_t unknown000[0x20];
-        uint32_t* floatTrackPalette;
-        int floatTrackPaletteSize;
-    };
-};
-
-unsigned int hkaPredictiveCompressedAnimation::CompressionParams::hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex(int index) const
-{
-    if (floatTrackPaletteSize > index)
-        return floatTrackPalette[index];
-    return 0;
-}
-}   // namespace f4m_141fa7760
 
 // @f4 0x141fa7770
 // hkaPredictiveCompressedAnimationUtil::Remapper::getOutputBonePos   hkapredictivecompressedanimationctor.cpp:250

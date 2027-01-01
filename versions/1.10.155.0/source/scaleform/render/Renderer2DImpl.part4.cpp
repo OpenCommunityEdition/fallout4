@@ -334,133 +334,6 @@ Object* Render_StrokeGenerator_ctor(Object* apArg1, void* __restrict apArg2)
 }
 }   // namespace f4m_1423239d0
 
-// @f4 0x142323b30
-// Scaleform::Render::TreeCacheRoot::TreeCacheRoot   render_treecachenode.h:496
-namespace f4m_142323b40 {
-struct Allocator_142326900;
-
-struct Sub_142323b40
-{
-    void* unk00;
-    void* unk08;
-};
-
-struct Object2_142323b40
-{
-    void* first;
-    void* second;
-};
-
-struct Object_142323b40
-{
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t self;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    Sub_142323b40 sub;
-    void* unk80;
-    void* unk88;
-    uint32_t unk90;
-    uint32_t unk94;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
-    uint64_t unkB0;
-    void* unkB8;
-    uint8_t unkC0;
-    uint8_t unkC1;
-    uint8_t unkC2;
-    uint8_t unkC3;
-    uint8_t unkC4;
-    uint8_t unkC5;
-    uint8_t unkC6;
-    uint8_t unkC7;
-    void* unkC8;
-    uint32_t unkD0;
-    uint32_t unkD4;
-    void* unkD8;
-    void* unkE0;
-    Object2_142323b40 pairs[16];
-};
-
-struct Manager_142323b40
-{
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void* unk78(Object_142323b40* object) = 0;
-};
-
-extern void* DAT_142ec9570;
-extern void* DAT_142eead70;
-extern Allocator_142326900* Scaleform_Memory_pGlobalHeap;
-
-void Render_TreeCacheNode_ctor(Object_142323b40* object, void* arg5, void* arg2, void* arg4);
-
-Object_142323b40* Render_TreeCacheRoot_ctor(Object_142323b40* object, void* arg2, void* arg3, void* arg4, void* arg5)
-{
-    Render_TreeCacheNode_ctor(object, arg5, arg2, arg4);
-
-    object->vtable = &DAT_142ec9570;
-    Sub_142323b40* sub = &object->sub;
-    void* anchor = sub ? static_cast<void*>(reinterpret_cast<char*>(sub) - 8) : 0;
-    sub->unk00 = anchor;
-    sub->unk08 = anchor;
-    object->unk80 = 0;
-    object->unk88 = 0;
-    object->unk90 = 0x80000000u;
-    object->unk98 = arg3;
-
-    (&object->vtable)[0] = &DAT_142eead70;
-    object->unkA0 = 0;
-    object->unkA8 = 0;
-    object->unkB8 = 0;
-    object->unkC0 = 0;
-
-    void* result = (*reinterpret_cast<Manager_142323b40**>(&Scaleform_Memory_pGlobalHeap))->unk78(object);
-
-    object->unkD0 = 0;
-    object->unkC8 = object->pairs;
-    object->unkD4 = 0x20;
-    object->unkE0 = 0;
-    object->unkD8 = result;
-
-    for (uint32_t index = 0; index < 16; ++index) {
-        object->pairs[index].first = object->unkE0;
-        object->pairs[index].second = object->unkE0;
-    }
-
-    (&object->self)[0] = reinterpret_cast<uint64_t>(object);
-    object->unk88 = 0;
-    object->unk80 = 0;
-    object->unk90 = 0;
-
-    return object;
-}
-}   // namespace f4m_142323b40
-
 // @f4 0x142323f50
 // Scaleform::Render::MeshGenerator::~MeshGenerator
 namespace f4m_142323f60 {
@@ -576,39 +449,6 @@ void* Render_Renderer2DImpl_scalar_deleting_destructor(void* apThis, unsigned in
 }
 }   // namespace f4m_142324520
 
-// @f4 0x1423245c0
-// Scaleform::Render::TreeCacheRoot::`scalar deleting destructor'
-namespace f4m_1423245d0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Render_TreeCacheRoot_dtor(void* apThis);
-
-void* Render_TreeCacheRoot_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Render_TreeCacheRoot_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423245d0
-
 // @f4 0x142324600
 // Scaleform::Render::VertexPath::`scalar deleting destructor'
 namespace f4m_142324610 {
@@ -640,21 +480,6 @@ void Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t arg1, uint64_t ar
     }
 }
 }   // namespace f4m_142324640
-
-// @f4 0x142324660
-// Scaleform::Render::HAL::AddNotify   render_hal.h:642
-namespace f4m_142324670 {
-uint64_t Render_HAL_AddNotify(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value1;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = arg1 + 0x10;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(value4 + 0x10) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
-    return value4;
-}
-}   // namespace f4m_142324670
 
 // @f4 0x1423246a0
 // Scaleform::Render::Renderer2DImpl::BeginDisplay   renderer2dimpl.cpp:104
@@ -688,27 +513,6 @@ void Render_Renderer2DImpl_BeginDisplay(Owner_1423246b0* owner, const Handle_142
     owner->settings = *settings;
 }
 }   // namespace f4m_1423246b0
-
-// @f4 0x142324e80
-// Scaleform::Render::Renderer2DImpl::EntryDestroy   renderer2dimpl.cpp:219
-namespace f4m_142324e90 {
-class DispatchInterface142324e90_1a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-void Render_Renderer2DImpl_EntryDestroy(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
-    if (value1 == 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface142324e90_1a*>(value1)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x18) = 0;
-    return;
-}
-}   // namespace f4m_142324e90
 
 // @f4 0x142324ee0
 // Scaleform::Render::Renderer2DImpl::ForceUpdateImages   renderer2dimpl.cpp:366
@@ -895,75 +699,6 @@ float FUN_142325060_Deque::Render_VertexPath_GetLastY() const
     return map[i >> 4][i & 0xf].value;
 }
 }   // namespace f4m_142325060
-
-// @f4 0x142325110
-// Scaleform::Render::HAL::GetThreadCommandQueue   render_hal.h:700
-namespace f4m_142325120 {
-// Stand-in for the class that owns Render_HAL_GetThreadCommandQueue; its layout is not yet in the
-// shared headers. Only the slot this getter reads is meaningful here.
-class Unk142325120 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-
-    void* Render_HAL_GetThreadCommandQueue();
-};
-
-// Returns the pointer stored at offset 0x78.
-void* Unk142325120::Render_HAL_GetThreadCommandQueue()
-{
-    return unk78;
-}
-}   // namespace f4m_142325120
-
-// @f4 0x142325270
-// Scaleform::Render::Renderer2DImpl::OnHALEvent   renderer2dimpl.cpp:401
-namespace f4m_142325280 {
-struct Widget_142325280 {
-    char pad0[0x18];
-    void* field18;
-    char pad1[0xce8 - 0x20];
-    char block[0xb0];
-    void* ref_d98;
-    void* ref_da0;
-};
-
-extern void Render_GlyphCache_Initialize(void*, void*, void*);
-extern void Render_GlyphCache_Destroy(void*);
-extern void ContextImpl_RenderNotify_ReleaseAllContextData(void*);
-extern void Render_MeshKeyManager_DestroyAllKeys(void*);
-
-void Render_Renderer2DImpl_OnHALEvent(Widget_142325280* self, int mode) {
-    switch (mode) {
-    case 0:
-    case 3:
-        Render_GlyphCache_Initialize(self->ref_da0, self->field18, self->block);
-        break;
-    case 1:
-        ContextImpl_RenderNotify_ReleaseAllContextData((char*)self - 0x38);
-        Render_MeshKeyManager_DestroyAllKeys(self->ref_d98);
-        Render_GlyphCache_Destroy(self->ref_da0);
-        break;
-    case 2:
-        Render_GlyphCache_Destroy(self->ref_da0);
-        break;
-    }
-}
-}   // namespace f4m_142325280
 
 // @f4 0x142325510
 // Scaleform::Render::VertexPath::StretchTo   render_tessdefs.h:129

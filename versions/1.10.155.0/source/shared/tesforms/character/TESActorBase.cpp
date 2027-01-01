@@ -43,3 +43,7 @@ void Reset3DMobIterator::Operate(Actor *apMob) {
     if (apMob->GetObjectReference() == pActorBase && apMob->GetCurrentAIProcess())
         apMob->GetCurrentAIProcess()->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(cFlags));
 }
+
+bool TESActorBase::GetIsPlayerOwner() const {
+    return GetFormID() == 7;
+}

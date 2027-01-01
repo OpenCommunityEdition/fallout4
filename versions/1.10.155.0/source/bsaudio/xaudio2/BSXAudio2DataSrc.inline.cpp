@@ -4,9 +4,9 @@ class __declspec(dllexport) BSAudioDataSrcBase;
 struct __declspec(dllexport) BSXAudio2StreamEvent;
 namespace RiffFile { struct __declspec(dllexport) RiffMetaData; }
 namespace BSResource { class __declspec(dllexport) Stream; }
+namespace BSResource { class __declspec(dllexport) AsyncStream; }
 class __declspec(dllexport) BSXAudio2DataSrc;
 class __declspec(dllexport) BSAudioManager;
-namespace BSResource { class __declspec(dllexport) AsyncStream; }
 class __declspec(dllexport) BSXAudio2StreamState;
 
 #include "bsaudio/bsaudiodatasrc.h"
@@ -18,6 +18,7 @@ class __declspec(dllexport) BSXAudio2StreamState;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"

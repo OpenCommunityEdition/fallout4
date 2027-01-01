@@ -1,5 +1,6 @@
 #include "bsaudio/bsaudiomanager.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmovie/movieplayer.h"
@@ -13,6 +14,7 @@ namespace TESAudio { void PauseUnpauseAllAudio(bool, unsigned int); }
 namespace BSGraphics { extern Renderer gRenderer; }
 namespace DeferredDeleter { void Add(const MovieResource &); }
 extern Main *appMain;
+namespace BSGraphics { extern State gState; }
 
 SettingT<INISettingCollection> BGSMoviePlayer::sIntroSequence("sIntroSequence:General", "GameIntro_V3_B.bk2");
 SettingT<INISettingCollection> BGSMoviePlayer::sIntroMovie("sIntroMovie:General", "");
@@ -57,6 +59,18 @@ void BGSMoviePlayer::LockRenderer() {
 
 void BGSMoviePlayer::UnlockRenderer() {
     BSGraphics::gRenderer.Unlock();
+}
+
+unsigned int BGSMoviePlayer::GetScreenWidth() {
+    return BSGraphics::gState.uiBackBufferWidth;
+}
+
+unsigned int BGSMoviePlayer::GetScreenHeight() {
+    return BSGraphics::gState.uiBackBufferHeight;
+}
+
+bool BGSMoviePlayer::IsRendererInsideFrame() {
+    return BSGraphics::gState.bInsideFrame;
 }
 
 void BGSMoviePlayer::QueueResourceDeletion(BINKTEXTURESET *apTextureSet) {

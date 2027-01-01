@@ -268,103 +268,6 @@ PooledResourceScope* MeshCache_StagingBufferPrep_ctor(PooledResourceScope* scope
 }
 }   // namespace f4m_14243c0f0
 
-// @f4 0x14243c2b0
-// Scaleform::Render::MeshCache::~MeshCache   render_meshcache.cpp:910
-namespace f4m_14243c2c0 {
-// src: PC_PDB_2019 0x14243c2c0
-// Scaleform::Render::MeshCache::~MeshCache
-//
-// The cache owns a heap-allocated table of entries.  Destruction marks every live
-// entry as removed (the same sentinel the table itself uses), releases the table
-// through the global heap, then resets the staging buffer and restores the two
-// base vtable pointers.
-
-namespace Scaleform
-{
-namespace Render
-{
-    struct MeshStagingBuffer
-    {
-        uint8_t data[0x30];
-        void Reset();
-    };
-
-    struct CacheEntry
-    {
-        int64_t state;
-        void*   data;
-        void*   owner;
-    };
-
-    struct CacheTable
-    {
-        void*      reserved;
-        uint64_t   count;
-        CacheEntry entries[1];
-    };
-}
-}
-
-namespace Scaleform
-{
-    struct MemoryHeap
-    {
-        virtual void*  Alloc(size_t size) = 0;
-        virtual void*  Alloc(size_t size, size_t align) = 0;
-        virtual void*  Alloc(size_t size, size_t align, unsigned flags) = 0;
-        virtual void*  Realloc(void* ptr, size_t size) = 0;
-        virtual void*  Realloc(void* ptr, size_t size, size_t align) = 0;
-        virtual void   Free(void* ptr) = 0;
-        virtual void   Free(void* ptr, size_t size) = 0;
-        virtual size_t GetSize(void* ptr) = 0;
-        virtual void   SetLimit(size_t limit) = 0;
-        virtual size_t GetLimit() = 0;
-        virtual size_t GetUsedSpace() = 0;
-        virtual void   DumpStats() = 0;
-        virtual void   Release(void* ptr) = 0;
-    };
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-extern void* DAT_142f1b330;
-extern void* DAT_142f1b3a8;
-extern void* DAT_142f1b310;
-extern void* DAT_142f1ae90;
-
-struct MeshCache
-{
-    void* vtable;
-    void* secondaryVtable;
-    uint8_t reserved10[0x58];
-    Scaleform::Render::MeshStagingBuffer stagingBuffer;
-    Scaleform::Render::CacheTable* cacheTable;
-};
-
-void Render_MeshCache_dtor(MeshCache* self)
-{
-    self->vtable = &DAT_142f1b330;
-    self->secondaryVtable = &DAT_142f1b3a8;
-
-    if (self->cacheTable != 0)
-    {
-        uint64_t count = self->cacheTable->count;
-        for (uint64_t i = 0; i <= count; ++i)
-        {
-            if (self->cacheTable->entries[i].state != -2)
-                self->cacheTable->entries[i].state = -2;
-        }
-        Scaleform_Memory_pGlobalHeap->Release(self->cacheTable);
-        self->cacheTable = 0;
-    }
-
-    self->stagingBuffer.Reset();
-
-    self->secondaryVtable = &DAT_142f1b310;
-    self->vtable = &DAT_142f1ae90;
-}
-}   // namespace f4m_14243c2c0
-
 // @f4 0x14243c390
 // Scaleform::Render::MeshCache::StagingBufferPrep::~StagingBufferPrep   render_meshcache.cpp:792
 namespace f4m_14243c3a0 {
@@ -434,23 +337,6 @@ MeshCache::StagingBufferPrep::~StagingBufferPrep()
 
 } }
 }   // namespace f4m_14243c3a0
-
-// @f4 0x14243c470
-// Scaleform::Render::MeshCache::`scalar deleting destructor'
-namespace f4m_14243c480 {
-void Render_MeshCache_dtor(void* apArg1, int apArg2);
-void FreeDefaultAlignedAllocation(void* apArg1);
-
-void* Render_MeshCache_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Render_MeshCache_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        FreeDefaultAlignedAllocation(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14243c480
 
 // @f4 0x14243c4d0
 // Scaleform::Render::MeshVertexOutput::`scalar deleting destructor'
@@ -2049,49 +1935,6 @@ void MeshCacheListSet::EndFrame() {
 }
 }   // namespace f4m_14243d010
 
-// @f4 0x14243d0e0
-// Scaleform::Render::ComplexMeshVertexOutput::EndOutput   render_meshcache.cpp:852
-namespace f4m_14243d0f0 {
-class FUN_14243d0f0_Target
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();    virtual void Handle(void* value); // 0x68
-};
-
-struct FUN_14243d0f0_Source
-{
-    uint8_t unk00[0xb8];
-    void*   value; // 0xb8
-};
-
-// Reasoned: hands the source's value (0x08 -> 0xb8) to the target at 0x10.
-struct FUN_14243d0f0_Owner
-{
-    void Render_ComplexMeshVertexOutput_EndOutput();
-
-    uint64_t               unk00;
-    FUN_14243d0f0_Source* source; // 0x08
-    FUN_14243d0f0_Target* target; // 0x10
-};
-
-void FUN_14243d0f0_Owner::Render_ComplexMeshVertexOutput_EndOutput()
-{
-    target->Handle(source->value);
-}
-}   // namespace f4m_14243d0f0
-
 // @f4 0x14243d120
 // Scaleform::Render::MeshCacheListSet::EvictAll   render_meshcache.cpp:287
 namespace f4m_14243d130 {
@@ -2696,32 +2539,6 @@ void StagingBufferPrep::GenerateMeshes(MeshCacheItem* skipBatch)
 
 }}
 }   // namespace f4m_14243d500
-
-// @f4 0x14243d770
-// Scaleform::Render::MeshCache::GetItemUseStatus   render_meshcache.cpp:933
-namespace f4m_14243d780 {
-struct Data
-{
-    uint8_t unknown000[0x18];
-    uint32_t unknown018;
-};
-
-uint32_t Render_MeshCache_GetItemUseStatus(void* object, const Data* data)
-{
-    switch (data->unknown018)
-    {
-    case 1:
-        return 4;
-    case 2:
-        return 3;
-    case 3:
-        return 2;
-    case 4:
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_14243d780
 
 // @f4 0x14243d830
 // Scaleform::Render::MeshStagingBuffer::Initialize   render_meshcache.cpp:566

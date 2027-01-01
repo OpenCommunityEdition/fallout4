@@ -78,6 +78,13 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &);
 template bool operator==<BGSMod::Attachment::Mod const *, unsigned char>(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSTArrayHeapAllocator>::Add<std::nullptr_t>(std::nullptr_t);
 template unsigned int BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Add<BSFadeNode *>(BSFadeNode *);

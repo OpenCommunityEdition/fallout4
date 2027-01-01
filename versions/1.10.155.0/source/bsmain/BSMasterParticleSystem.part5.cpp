@@ -11,50 +11,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cf9db0
-// BSMasterParticleSystem::LoadBinary   bsmasterparticlesystem.cpp:454
-namespace f4m_141cf9dc0 {
-// Node: vptr at 0, accumulator at +0x08; Slot5 at vtable+0x28.
-class Node118 {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual uint64_t Slot5(void*, int);
-
-    uint64_t f08;           // +0x08
-};
-
-// Second param: node pointer at +0x398.
-struct P2_118 {
-    char pad1[0x398];       // Q4 debt (0x00-0x397)
-    Node118* f398;          // +0x398
-};
-
-extern void NiNode_LoadBinary(void*, void*);
-extern void NiStream_ReadMultipleLinkIDs(void*);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls141cf9dc0 {
-public:
-    char pad1[0x17A];       // Q4 debt (0x00-0x179)
-    char f17a;              // +0x17a (address only)
-
-    void BSMasterParticleSystem_LoadBinary(P2_118* p2);
-};
-
-void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* p2)
-{
-    NiNode_LoadBinary(this, p2);
-    Node118* n = p2->f398;
-    uint64_t v = n->Slot5(&f17a, 2);
-    n->f08 += v;
-    NiStream_ReadMultipleLinkIDs(p2);
-}
-}   // namespace f4m_141cf9dc0
-
 // @f4 0x141cf9e10
 // BSMasterParticleSystem::LinkObject   bsmasterparticlesystem.cpp:464
 namespace f4m_141cf9e20 {
@@ -99,68 +55,6 @@ void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& stream)
     }
 }
 }   // namespace f4m_141cf9e20
-
-// @f4 0x141cf9f10
-// BSMasterParticleSystem::SaveBinary   bsmasterparticlesystem.cpp:507
-namespace f4m_141cf9f20 {
-struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct Stream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void SaveLink(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(Stream*);void BSMasterParticleSystem_SaveBinary(Stream*);};void Object::BSMasterParticleSystem_SaveBinary(Stream* stream){NiNode_SaveBinary(stream);Writer* writer=stream->writer;writer->written+=writer->Write(&value,2);unsigned n=count;writer=stream->writer;writer->written+=writer->Write(&n,4);for(unsigned i=0;i<n;++i)stream->SaveLink(objects[i]);}
-}   // namespace f4m_141cf9f20
-
-// @f4 0x141cfa0f0
-// BSMasterParticleSystem::~BSMasterParticleSystem   bsmasterparticlesystem.cpp:47
-namespace f4m_141cfa100 {
-class BSTArrayHeapAllocator_FUN_141b11250 : public BSTArrayHeapAllocator
-{
-public:
-    ~BSTArrayHeapAllocator_FUN_141b11250() throw();
-};
-
-struct BSTArrayBase_FUN_141b10fc0 : public BSTArrayBase
-{
-    ~BSTArrayBase_FUN_141b10fc0() throw();
-};
-
-class ParticleArray_141cfa100 : public BSTArrayHeapAllocator_FUN_141b11250, public BSTArrayBase_FUN_141b10fc0
-{
-public:
-    ~ParticleArray_141cfa100() throw()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-class Member_FUN_140173900
-{
-public:
-    ~Member_FUN_140173900() throw();
-    char storage[0x18];
-};
-
-class Base_FUN_141b989c0
-{
-public:
-    virtual ~Base_FUN_141b989c0() throw();
-    char state[0x138];
-};
-
-// src: RTTI (class name and vtable)
-class BSMasterParticleSystem : public Base_FUN_141b989c0
-{
-public:
-    virtual ~BSMasterParticleSystem() throw();
-
-    Member_FUN_140173900 member;      // 0x140
-    ParticleArray_141cfa100 particles; // 0x158
-};
-
-BSMasterParticleSystem::~BSMasterParticleSystem() throw()
-{
-}
-}   // namespace f4m_141cfa100
 
 // @f4 0x141cfa260
 // BSMasterParticleSystem::UpdateSelectedDownwardPass   bsmasterparticlesystem.cpp:385
@@ -1202,30 +1096,6 @@ BSVisit::BSVisitControl FindNiParticlesFunctor::operator()(NiAVObject* apObject)
 }
 }
 }   // namespace f4m_141cfb0a0
-
-// @f4 0x141cfb1f0
-// BSMasterParticleSystem::`scalar deleting destructor'
-namespace f4m_141cfb200 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSMasterParticleSystem_dtor(void*, int);
-
-void* BSMasterParticleSystem_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSMasterParticleSystem_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cfb200
 
 // @f4 0x142af5830
 // `dynamic initializer for 'BSMasterParticleSystem::ms_RTTI''   bsmasterparticlesystem.cpp:21

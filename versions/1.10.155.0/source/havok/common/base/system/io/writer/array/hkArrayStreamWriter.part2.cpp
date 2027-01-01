@@ -339,62 +339,6 @@ Object* hkMemoryTrackStreamReader_ctor(Object* apArg1, void* apArg2, int apArg3,
 }
 }   // namespace f4m_1418e2fe0
 
-// @f4 0x1418e3000
-// hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader   hkarraystreamwriter.cpp:190
-namespace f4m_1418e3010 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    uint8_t pad18[0x4];
-    int m1c; // +0x1c
-};
-
-struct Object2
-{
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
-};
-
-extern int hkMemoryRouter_s_memoryRouter;
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dd35d8[];
-void hkMemoryTrack_dtor(void*);
-extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-void* hkMemoryTrackStreamReader_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd35d8;
-    if (apArg1->m1c == 1)
-    {
-        if (apArg1->m10 != 0)
-        {
-            void* value = apArg1->m10;
-            hkMemoryTrack_dtor(apArg1->m10);
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x20);
-            apArg1->m0 = DAT_142c4a7c0;
-            return DAT_142c4a7c0;
-        }
-        apArg1->m0 = DAT_142c4a7c0;
-        return DAT_142c4a7c0;
-    }
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_1418e3010
-
 // @f4 0x1418e3090
 // hkMemoryTrackStreamReader::read   hkarraystreamwriter.cpp:198
 namespace f4m_1418e30a0 {

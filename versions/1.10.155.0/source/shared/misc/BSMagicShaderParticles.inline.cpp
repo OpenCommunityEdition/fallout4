@@ -33,6 +33,14 @@ class __declspec(dllexport) NiParticleSystem;
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template unsigned int BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::Add<NiExtraData *>(NiExtraData *);
 template NiExtraDataContainer * BSAtomicCompareExchange<NiExtraDataContainer *>(NiExtraDataContainer *volatile *, NiExtraDataContainer *, NiExtraDataContainer *);
 template NiExtraDataContainer * BSAtomicCompareExchange<NiExtraDataContainer *>(NiExtraDataContainer *volatile *, NiExtraDataContainer *, NiExtraDataContainer *, BSIntToType<8>);
@@ -51,7 +59,7 @@ template BSTArrayConstIterator<NiPSysMeshEmitter *>::~BSTArrayConstIterator();
 template BSTArrayIterator<NiPSysMeshEmitter *>::~BSTArrayIterator();
 template NiPointer<NiExtraData>::~NiPointer();
 template bool BSTArrayConstIterator<NiPSysMeshEmitter *>::operator!=(BSTArrayConstIterator<NiPSysMeshEmitter *> const &) const;
-template NiPointer<NiExtraData>::operator NiExtraData *() const;
+template struct EmitConversion<NiPointer<NiExtraData>, NiExtraData *>;
 template NiPSysMeshEmitter *& BSTArrayIterator<NiPSysMeshEmitter *>::operator*() const;
 template BSTArrayIterator<NiPSysMeshEmitter *> & BSTArrayIterator<NiPSysMeshEmitter *>::operator++();
 template NiExtraData * NiPointer<NiExtraData>::Acquire(NiExtraData *);

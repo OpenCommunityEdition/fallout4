@@ -37,11 +37,9 @@
 "??0NiPSysCylinderEmitter@f4m_141c624b0@@QEAA@PEBDPEAVNiAVObject@1@MMMMMMMMUNiColorA@1@MMMM@Z": "??0NiPSysCylinderEmitter@@QEAA@PEBDPEAVNiAVObject@@MMMMMMMMVNiColorA@@MMMM@Z",
 "?DAT_142e26f38@f4m_141c624b0@@3PAEA": "??_7NiPSysCylinderEmitter@@6B@",
 "?NiPSysCylinderEmitter_ms_RTTI@f4m_142af2720@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysCylinderEmitter@@2VNiRTTI@@B",
-"?NiPSysVolumeEmitter_SaveBinary@f4m_141c62340@@YAXPEAUNiPSysCylinderEmitterView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysVolumeEmitter_ctor@f4m_141c624b0@@YAXPEAXPEBDPEAVNiAVObject@1@MMMMMMUNiColorA@1@MMMM@Z": "??0NiPSysVolumeEmitter@@IEAA@PEBDPEAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z",
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_142af2720@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af2720@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?SaveBinary@f4m_141c62340@@YAXPEAUNiPSysCylinderEmitterView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysCylinderEmitter@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af2720@@YAXXZ": "`dynamic initializer for 'NiPSysCylinderEmitter::ms_RTTI''",
 "DAT_142e26f38": "??_7NiPSysCylinderEmitter@@6B@",
 "NiPSysVolumeEmitter_ctor_2": "??0NiPSysVolumeEmitter@@IEAA@XZ"

@@ -63,6 +63,10 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bscore/bstobjectarena.h"
+#include "bsmenu/uidebug.h"
+#endif
 
 template void BSSwap<char *>(char *&, char *&);
 template void BSTArray<BSTEventSink<HUDCommmandModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDCommmandModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDCommmandModeEvent> *const &);
@@ -1138,3 +1142,22 @@ template BSTArrayIterator<BSTEventSink<HUDRolloverStateEvent> *> BSTArray<BSTEve
 template BSTArrayIterator<BSTEventSink<PipboyLightEvent> *> BSTArray<BSTEventSink<PipboyLightEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<PlayerActivatePickRefEvent> *> BSTArray<BSTEventSink<PlayerActivatePickRefEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<PlayerCrosshairModeEvent> *> BSTArray<BSTEventSink<PlayerCrosshairModeEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>(nsUIDebug::OverlayEventT<HUDPickRefOverlay> const &);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> **);
+template nsUIDebug::OverlayEventT<HUDPickRefOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::UIDebugLoggerT();
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::~UIDebugLoggerT();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> const &) const;
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator++();
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::ClearLogStrings();
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDPickRefOverlay> const &);
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::SendDebugLogEvent();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *, BSTArrayHeapAllocator>::end();
+#endif

@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace CreateNS_BSEffectShaderPropertyColorController {
 
@@ -20,12 +21,22 @@ void BSEffectShaderPropertyColorController::CopyMembers(BSEffectShaderPropertyCo
     pkDest->uiType = uiType;
 }
 
+void BSEffectShaderPropertyColorController::LoadBinary(NiStream &kStream) {
+    NiPoint3InterpController::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, uiType);
+}
+
 void BSEffectShaderPropertyColorController::LinkObject(NiStream &kStream) {
     NiPoint3InterpController::LinkObject(kStream);
 }
 
 bool BSEffectShaderPropertyColorController::RegisterStreamables(NiStream &kStream) {
     return NiPoint3InterpController::RegisterStreamables(kStream);
+}
+
+void BSEffectShaderPropertyColorController::SaveBinary(NiStream &kStream) {
+    NiPoint3InterpController::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiType);
 }
 
 bool BSEffectShaderPropertyColorController::IsEqual(NiObject *pkObject) {

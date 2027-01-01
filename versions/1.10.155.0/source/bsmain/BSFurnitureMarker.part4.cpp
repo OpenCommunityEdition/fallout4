@@ -25,44 +25,6 @@ uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const 
 }
 }   // namespace f4m_141cc6690
 
-// @f4 0x141cc6740
-// BSFurnitureMarker::LoadBinary   bsfurnituremarker.cpp:292
-namespace f4m_141cc6750 {
-uint64_t NiPoint3_LoadBinary();
-class DispatchInterface141cc6750_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141cc6750_58 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t BSFurnitureMarker_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    NiPoint3_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc6750_31*>(value2)->Invoke(arg1 + 0x18, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    outputValue1 = 0;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return callResult3;
-}
-}   // namespace f4m_141cc6750
-
 // @f4 0x141cc67c0
 // BSFurnitureMarker::SaveBinary   bsfurnituremarker.cpp:302
 namespace f4m_141cc67d0 {
@@ -349,75 +311,6 @@ ListOwner* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
     return result;
 }
 }   // namespace f4m_141cc6d00
-
-// @f4 0x141cc7030
-// BSFurnitureMarkerNode::`scalar deleting destructor'
-namespace f4m_141cc7040 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-// Stand-ins for destructors that have no shared declaration yet.
-class BSTArrayHeapAllocator_FUN_141b11250 : public BSTArrayHeapAllocator
-{
-public:
-    ~BSTArrayHeapAllocator_FUN_141b11250() throw();
-};
-
-struct BSTArrayBase_FUN_141b10fc0 : public BSTArrayBase
-{
-    ~BSTArrayBase_FUN_141b10fc0() throw();
-};
-
-template <class T>
-class BSTArray_141cc7040 : public BSTArrayHeapAllocator_FUN_141b11250, public BSTArrayBase_FUN_141b10fc0
-{
-public:
-    ~BSTArray_141cc7040() throw()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-// Stand-in for the base class of BSFurnitureMarkerNode; its destructor is NiExtraData_dtor.
-class NodeBase_FUN_141b96670
-{
-public:
-    virtual ~NodeBase_FUN_141b96670() throw();
-
-    char pad08[0x18 - 0x8];
-};
-
-// src: RTTI (class name)
-class BSFurnitureMarkerNode : public NodeBase_FUN_141b96670
-{
-public:
-    virtual ~BSFurnitureMarkerNode() throw() {}
-    void* BSFurnitureMarkerNode_scalar_deleting_destructor(uint32_t flags);
-
-    static void operator delete(void* memory) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-    }
-
-    BSTArray_141cc7040<void*> markers;   // 0x18
-};
-
-void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_scalar_deleting_destructor(uint32_t flags)
-{
-    this->BSFurnitureMarkerNode::~BSFurnitureMarkerNode();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_141cc7040
 
 // @f4 0x142af4a00
 // `dynamic initializer for 'BSFurnitureMarkerNode::TagS''   bsfurnituremarker.cpp:72

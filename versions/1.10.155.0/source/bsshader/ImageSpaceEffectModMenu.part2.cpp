@@ -5,29 +5,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x142890080
-// ImageSpaceEffectModMenu::ImageSpaceEffectModMenu   imagespaceeffectmodmenu.cpp:43
-namespace f4m_142890090 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-};
-extern void* DAT_143099f68[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectModMenu_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_143099f68;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	return apThis;
-}
-}   // namespace f4m_142890090
-
 // @f4 0x1428900c0
 // ImageSpaceEffectModMenu::~ImageSpaceEffectModMenu   imagespaceeffectmodmenu.cpp:49
 namespace f4m_1428900d0 {
@@ -355,27 +332,3 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
   return true;
 }
 }   // namespace f4m_1428906b0
-
-// @f4 0x142890b70
-// ImageSpaceEffectModMenu::`scalar deleting destructor'
-namespace f4m_142890b80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectModMenu_dtor(void*, int);
-
-void* ImageSpaceEffectModMenu_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectModMenu_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142890b80

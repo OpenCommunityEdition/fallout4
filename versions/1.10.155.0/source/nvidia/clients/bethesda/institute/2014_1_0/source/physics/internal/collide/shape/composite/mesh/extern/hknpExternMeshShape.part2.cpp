@@ -2619,37 +2619,3 @@ hknpExternMeshShapeData::hknpExternMeshShapeData() : m_buildContext(nullptr)
 {
 }
 }   // namespace f4m_14168d660
-
-// @f4 0x14168dc60
-// hknpExternMeshShapeBuildContext::~hknpExternMeshShapeBuildContext
-namespace f4m_14168dc70 {
-class hkSignal {
-public:
-    void destroy();
-    void* slots;
-};
-struct OwnedShapeSignal : public hkSignal { ~OwnedShapeSignal() { destroy(); } };
-class hknpShapeSignals {
-public:
-    OwnedShapeSignal m_shapeMutated,m_shapeDestroyed;
-};
-struct hkcdSimdTree : public hkBaseObject {
-    struct Node { unsigned char storage[112]; };
-    struct BuildContext {
-        virtual ~BuildContext();
-        void* m_parallel;
-        int m_numLevelToUnfold,m_log2ClusterSize,m_singlePassThreshold;
-        bool m_refitOnly;
-        hkArray<hkVector4f> m_points;
-    };
-    virtual ~hkcdSimdTree() {}
-    hkArray<Node> m_nodes;
-};
-struct __declspec(novtable) hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext {
-    virtual ~hknpExternMeshShapeBuildContext();
-    hkcdSimdTree m_backBuffer;
-    hknpShapeSignals m_signals;
-};
-// src: PC_PDB_2019 0x14168dc70
-hknpExternMeshShapeBuildContext::~hknpExternMeshShapeBuildContext() {}
-}   // namespace f4m_14168dc70

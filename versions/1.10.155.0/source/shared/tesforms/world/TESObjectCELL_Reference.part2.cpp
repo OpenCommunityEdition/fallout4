@@ -1233,45 +1233,6 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 }
 }   // namespace f4m_1403e2240
 
-// @f4 0x1403e2340
-// TESObjectCELL::RemoveWaterRef   tesobjectcell_reference.cpp:2357
-namespace f4m_1403e2350 {
-typedef uint64_t vfunc_t(...);
-
-class BSReadWriteLock;
-void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
-extern __declspec(thread) uint32_t etMemContextS;
-void BSSimpleList_Remove(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);
-
-class MemoryContextScope {
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
-    ~MemoryContextScope() { etMemContextS = uiPrevious; }
-    uint32_t uiPrevious;
-};
-void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2)
-{
-    struct { uint8_t *v; } w_this_00;
-
-    MemoryContextScope ctx0(0x67);
-    if (*(int64_t *)(self + 0xd0) != 0) {
-        w_this_00.v = (uint8_t *)(*(int64_t *)(self + 0xd0) + 0x180);
-        ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-        BSSimpleList_Remove((uint8_t *)(*(int64_t *)(self + 0xd0) + 0x1a8),a2, (vfunc_t *)0x0,(uint8_t *)0x0);
-        if (w_this_00.v != (uint8_t *)0x0) {
-            ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
-        }
-    }
-    return;
-}
-}   // namespace f4m_1403e2350
-
 // @f4 0x1403e2f40
 // TESObjectCELL::AttachMultiBoundNodes   tesobjectcell_reference.cpp:2588
 namespace f4m_1403e2f50 {

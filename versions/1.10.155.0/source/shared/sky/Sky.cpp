@@ -1,5 +1,6 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bssimplelist.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsfogproperty.h"
@@ -77,6 +78,14 @@ NiFogProperty *Sky::GetFog() const {
 
 SettingT<GameSettingCollection> fWeatherDurationMin("fWeatherDurationMin", 1.0f);
 SettingT<GameSettingCollection> fWeatherDurationMax("fWeatherDurationMax", 23.0f);
+
+void Sky::StopPlayingAllWeatherSounds() {
+    for (BSSimpleList<SkySound *> *pSkySoundList2 = pSkySoundList; pSkySoundList2; pSkySoundList2 = pSkySoundList2->GetNext()) {
+        if (!pSkySoundList2->GetItem())
+            return;
+        pSkySoundList2->GetItem()->SndHandle.Stop();
+    }
+}
 
 void Sky::UnloadAllTextures() {
     if (pClouds) {

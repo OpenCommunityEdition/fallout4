@@ -2,7 +2,9 @@
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.local.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergeneratorchild.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 void hkbBlenderGenerator::setLocalTime(const hkbContext &arHkbContext, float afValue) {
@@ -13,6 +15,10 @@ int hkbBlenderGenerator::getMaxNumChildren(int aiValue) {
     if ((static_cast<unsigned char>(aiValue) & 1) != 0)
         return m_numActiveChildren;
     return m_children.getSize();
+}
+
+hkbNode *hkbBlenderGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbBlenderGenerator(*this);
 }
 
 bool hkbBlenderGenerator::canRecycleOutput() const {

@@ -208,13 +208,6 @@
 "?ScrapHeap_Allocate@@YAPEAXPEAVScrapHeap@@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "?std_Func_class_Reset_alloc@@YAXPEADPEBULambda@@@Z": "??$_Reset_alloc@AEAV<lambda_42508bb0ea655875a10b84da51e7510d>@@V?$BSTThreadScrapSTLAllocator@X@@@?$_Func_class@VBSFixedString@@U_Nil@std@@U23@U23@U23@U23@U23@U23@@std@@IEAAXAEAV<lambda_42508bb0ea655875a10b84da51e7510d>@@V?$BSTThreadScrapSTLAllocator@X@@@Z"
 },
-"16": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSScript_LinkerProcessor_ctor@@YA_KPEAE000@Z": "??0LinkerProcessor@BSScript@@QEAA@AEAVErrorLogger@1@AEAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@AEAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VStructTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@@Z",
-"?DAT_1438cc980@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "17": {
 "??Rlambda_adca726c99bbb16ae76c37c241f2092b@@QEBA?AW4ForEachResult@BSContainer@@AEBVBSFixedString@@@Z": "<lambda_adca726c99bbb16ae76c37c241f2092b>::operator()",
 "?DAT_143083268@@3QBQEBXB": "??_7?$CachedErrorMessageImpl@V<lambda_5fc1c9001ae0709cbafcd7e84095aa10>@@@Internal@BSScript@@6B@",

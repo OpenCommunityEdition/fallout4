@@ -16,7 +16,9 @@ class __declspec(dllexport) ConsoleLog;
 #include "bscore/bsstring.h"
 #include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
@@ -60,7 +62,11 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template unsigned int FindFirstGreaterEqualSorted<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &, bool &);
+template unsigned int SortedFind<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int SortedFind<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template unsigned int SortedInsert<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int SortedInsert<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSStringUtilities::SplitString<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>(char const *, char const *, BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator> &, bool);
 template BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::BSTArray();
@@ -88,6 +94,7 @@ template ConsoleMacro & BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::operator[
 template ConsoleMacro const & BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ConsoleCommand & BSTArrayIterator<ConsoleCommand>::operator*() const;
 template BSTArrayIterator<ConsoleCommand> & BSTArrayIterator<ConsoleCommand>::operator++();
+template int ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::AddUninitialized();
@@ -113,6 +120,8 @@ template void BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>::Remove(unsigned in
 template void BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<ConsoleHotkey, 48>::Swap(ConsoleHotkey *, ConsoleHotkey *);
+template void BSTArrayInternal::SwapItems<ConsoleMacro, 48>::Swap(ConsoleMacro *, ConsoleMacro *);
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::end();

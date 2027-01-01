@@ -288,28 +288,6 @@ unsigned BSComputeShader_LoadTechniquesFromStream(ShaderCache *cache, CacheInput
 }
 }   // namespace f4m_1428dce00
 
-// @f4 0x1428dd040
-// BSComputeShader::ReloadShaders   bscomputeshader.cpp:132
-namespace f4m_1428dd050 {
-class BSIStream;
-
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(BSIStream* apStream) = 0;
-};
-
-class BSComputeShader : public NiRefObject, public BSReloadShaderI {
-public:
-    unsigned int LoadTechniquesFromStream(BSIStream* apStream);
-    virtual void ReloadShaders(BSIStream* apStream);
-};
-
-// src: PC_PDB_2019 0x1428dd050
-void BSComputeShader::ReloadShaders(BSIStream* apStream) {
-    LoadTechniquesFromStream(apStream);
-}
-}   // namespace f4m_1428dd050
-
 // @f4 0x1428dd050
 // BSComputeShader::FreeComputeShaders   bscomputeshader.cpp:137
 namespace f4m_1428dd060 {

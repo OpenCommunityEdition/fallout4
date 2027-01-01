@@ -1,8 +1,10 @@
 #include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
 #include "havok/behavior/behavior/modifier/attachment/hkbattachmentmodifier.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 void hkbAttachmentModifier::update(const hkbContext &arHkbContext, float afValue) {
@@ -20,4 +22,8 @@ bool hkbAttachmentModifier::isValid(const hkbCharacter *apHkbCharacter, hkString
         return false;
     }
     return true;
+}
+
+hkbNode *hkbAttachmentModifier::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new hkbAttachmentModifier(*this);
 }

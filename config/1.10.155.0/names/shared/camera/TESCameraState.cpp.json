@@ -17,7 +17,6 @@
 "?DAT_145b5b6d8@f4m_14082ef50@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
 "?FromRotation@NiQuaternion@f4m_14082ef50@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
 "?TESCamera_GetCameraRoot@f4m_14082ef50@@YA_NPEAE0@Z": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
-"?TransitionState_SetTarget@TransformFollower@f4m_14082eba0@@QEAAXAEBUTransformSourcePtr@2@M@Z": "?SetTarget@TransitionState@@QEAAXAEAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z",
 "BSTSmartPointer_op_assign": "??4?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z"
 }
 }

@@ -29,6 +29,7 @@ class __declspec(dllexport) BGSAttackData;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
@@ -42,6 +43,7 @@ class __declspec(dllexport) BGSAttackData;
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatblackboard.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
@@ -62,7 +64,15 @@ class __declspec(dllexport) BGSAttackData;
 #include "game/ai/combat/combatdebugmanager.h"
 #endif
 
-template CombatPtr::operator CombatBehaviorAttack *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<CombatPtr, CombatBehaviorAttack *>;
 template unsigned int BSTArray<CombatStaticBlackboardMemberBase const *, BSTArrayHeapAllocator>::Add<CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *);
 template unsigned int BSTArray<BSTTuple<CombatAttackData *, float>, BSScrapArrayAllocator>::Add<CombatAttackData *, float>(CombatAttackData *, float);
 template void CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>::AddMember<AITimer>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *, unsigned int);
@@ -155,6 +165,8 @@ template CombatMeleeDebugData::AttackData & BSTArray<CombatMeleeDebugData::Attac
 template CombatMeleeDebugData::AttackData const & BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatAttackData & BSTArray<CombatAttackData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatAttackData const & BSTArray<CombatAttackData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<CombatHandlePtrProxy<Actor>, Actor &>;
+template struct EmitConversion<NiPointer<CombatMeleeAimController>, CombatMeleeAimController *>;
 template CombatMeleeAimController * NiPointer<CombatMeleeAimController>::operator->() const;
 template CombatAttackData & BSTArrayIterator<CombatAttackData>::operator*() const;
 template BSTArrayIterator<CombatAttackData> & BSTArrayIterator<CombatAttackData>::operator++();

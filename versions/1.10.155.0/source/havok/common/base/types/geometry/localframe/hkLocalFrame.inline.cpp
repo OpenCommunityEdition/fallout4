@@ -5,6 +5,7 @@ class __declspec(dllexport) hkSimpleLocalFrame;
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/common/base/types/hktrait.h"

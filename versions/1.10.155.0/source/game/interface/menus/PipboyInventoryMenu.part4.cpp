@@ -104,47 +104,6 @@ void PipboyInventoryMenu_140b8e390::PipboyInventoryMenu_UpdateItem3D(uint32_t aS
 }
 }   // namespace f4m_140b8e390
 
-// @f4 0x140b8e940
-// PipboyInventoryMenu::DisableItem3D   pipboyinventorymenu.cpp:603
-namespace f4m_140b8e950 {
-struct EventSink;
-
-// Singleton whose event source sits at 0x40.
-struct EventHub
-{
-    uint8_t header[0x40];
-    uint8_t source[0x8];  // 0x40
-};
-
-extern EventHub* DAT_1459d9dd0;
-
-EventSink* InterfaceStrings_QInventoryMenu();
-void Inventory3DManager_DisableRendering(void* source, EventSink* sink);
-
-// Registers the sink with the hub's event source.
-void PipboyInventoryMenu_DisableItem3D()
-{
-    EventHub* hub = DAT_1459d9dd0;
-    Inventory3DManager_DisableRendering(hub->source, InterfaceStrings_QInventoryMenu());
-}
-}   // namespace f4m_140b8e950
-
-// @f4 0x140b8e970
-// PipboyInventoryMenu::EnableItem3D   pipboyinventorymenu.cpp:714
-namespace f4m_140b8e980 {
-char* InterfaceStrings_QInventoryMenu();
-void Inventory3DManager_EnableRendering(char*, char*);
-extern char* DAT_1459d9dd0;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyInventoryMenu_EnableItem3D()
-{
-    char* value1 = DAT_1459d9dd0;
-    char* result2 = InterfaceStrings_QInventoryMenu();
-    Inventory3DManager_EnableRendering((value1 + 0x40), result2);
-}
-}   // namespace f4m_140b8e980
-
 // @f4 0x140b8e9a0
 // PipboyInventoryMenu::GetTabByFilter   pipboyinventorymenu.cpp:611
 namespace f4m_140b8e9b0 {
@@ -163,35 +122,6 @@ int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
     return found;
 }
 }   // namespace f4m_140b8e9b0
-
-// @f4 0x140b8eec0
-// PipboyInventoryMenu::HandleInventoryUpdate   pipboyinventorymenu.cpp:625
-namespace f4m_140b8eed0 {
-// The engine's global object; the member at +0x300 is the one this code drives.
-// src: reasoned name
-struct EngineObject
-{
-    uint8_t m_unknown000[0x300];
-    void* m_pSubsystem;     // +0x300
-};
-
-extern "C" EngineObject* pPlayer;
-
-extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(void* subsystem);
-extern "C" void AIProcess_Set3DUpdateFlag(void* subsystem, uint32_t mode);
-extern "C" void AIProcess_Update3dModel(void* subsystem, EngineObject* owner, bool flag);
-
-// Flushes the subsystem when it still has pending work.  src: reasoned name
-void PipboyInventoryMenu_HandleInventoryUpdate()
-{
-    void* subsystem = pPlayer->m_pSubsystem;
-    if (AIProcess_GetAll3DUpdateFlags(subsystem) == 0)
-        return;
-
-    AIProcess_Set3DUpdateFlag(pPlayer->m_pSubsystem, 0x10);
-    AIProcess_Update3dModel(pPlayer->m_pSubsystem, pPlayer, true);
-}
-}   // namespace f4m_140b8eed0
 
 // @f4 0x140b8ef20
 // PipboyInventoryMenu::SetQuickkey   pipboyinventorymenu.cpp:635
@@ -355,30 +285,6 @@ void PipboyInventoryMenu::SetQuickkey(int aSelectedIndex, int aQuickkeyIndex)
     }
 }
 }   // namespace f4m_140b8ef30
-
-// @f4 0x140b8f130
-// PipboyInventoryMenu::ToggleComponentFavorite   pipboyinventorymenu.cpp:662
-namespace f4m_140b8f140 {
-char* TESForm_GetFormByNumericID();
-void FavoritesManager_ToggleComponentFavorite(char*, char*);
-void UIUtils_PlayPipboySound(const char*);
-extern char* DAT_145a5fc90;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyInventoryMenu_ToggleComponentFavorite()
-{
-    char* result1 = TESForm_GetFormByNumericID();
-    if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
-        if (value2 == 8) {
-            char* value3 = DAT_145a5fc90;
-            FavoritesManager_ToggleComponentFavorite(value3, result1);
-            UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");
-        }
-        return;
-    }
-}
-}   // namespace f4m_140b8f140
 
 // @f4 0x140b8f170
 // PipboyInventoryMenu::UpdateConditionalDataEntry   pipboyinventorymenu.cpp:397
@@ -905,54 +811,6 @@ int PipboyInventoryMenu::DoSelectItem(int aiSelectedIndex)
     return UseSelectedStack(itemId, stack->value);
 }
 }   // namespace f4m_140b907d0
-
-// @f4 0x140b90b50
-// PipboyInventoryMenu::PlayHolotape   pipboyinventorymenu.cpp:758
-namespace f4m_140b90b60 {
-struct GlobalState_140b959f0;
-
-extern void* pPlayer;
-extern GlobalState_140b959f0* DAT_1459d9dd0;
-
-bool PlayerCharacter_IsHolotapePlaying(void* manager, int arg);
-void PlayerCharacter_PauseHolotape(void* manager, int arg);
-void PlayerCharacter_StopHolotape(void* manager, int arg);
-void PlayerCharacter_PlayHoloTapeSound(void* manager, int arg);
-void PipboyManager_PlayPipboyLoadHolotapeAnim(void* manager, void* object, bool flag);
-
-struct Manager_140b90b60 {
-    uint8_t unk000[0xa40];
-    void* current;    
-};
-
-void PipboyInventoryMenu_PlayHolotape(void* object)
-{
-    Manager_140b90b60* manager = (Manager_140b90b60*)pPlayer;
-    void* current = manager->current;
-
-    if (current == object) {
-        if (PlayerCharacter_IsHolotapePlaying(manager, 0)) {
-            manager = (Manager_140b90b60*)pPlayer;
-            if (object == manager->current) {
-                PlayerCharacter_PauseHolotape(manager, 0);
-                return;
-            }
-            PlayerCharacter_StopHolotape(manager, 0);
-            ((Manager_140b90b60*)pPlayer)->current = 0;
-            return;
-        }
-        PipboyManager_PlayPipboyLoadHolotapeAnim(DAT_1459d9dd0, object, true);
-        return;
-    }
-
-    if (current) {
-        PlayerCharacter_PlayHoloTapeSound(manager, 0);
-        PlayerCharacter_StopHolotape(pPlayer, 0);
-    }
-    PipboyManager_PlayPipboyLoadHolotapeAnim(DAT_1459d9dd0, object, false);
-    ((Manager_140b90b60*)pPlayer)->current = object;
-}
-}   // namespace f4m_140b90b60
 
 // @f4 0x140b90c10
 // PipboyInventoryMenu::ShouldLoadItem3D   pipboyinventorymenu.cpp:676
@@ -1806,18 +1664,6 @@ void ItemArray::PipboyInventoryData_ForEachItem(ItemVisitor* visitor)
     }
 }
 }   // namespace f4m_140b92660
-
-// @f4 0x142a87800
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a87810 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a87810
 
 // @f4 0x142a87810
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534

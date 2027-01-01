@@ -18,6 +18,9 @@ class __declspec(dllexport) BSNavmeshCoverEdge;
 #include "bspathfinding/bsnavmeshobstaclecutter.local.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.inl"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -113,6 +116,8 @@ template void BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTSca
 template struct Emit<float (BSNavmeshObstacleCutter::Segment::*)() const, &BSNavmeshObstacleCutter::Segment::SqrLength>;
 
 #ifdef BETAVERSION
+template unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator, ObstacleCoverEdgeSegment>(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator> const &, ObstacleCoverEdgeSegment const &, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment> const &);
+template unsigned int SortedInsert<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator>(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator> &, ObstacleCoverEdgeSegment const &, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment> const &);
 template unsigned int SortedInsert<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator> &, ObstacleCoverEdgeSegment const &);
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif

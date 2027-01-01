@@ -4,6 +4,7 @@
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/bsportalgraph.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 
 BSContainer::ForEachResult DoClearVisibilityMap::operator()(const void *apBuffer, BSCompoundFrustum *apCompoundFrustum) {
     BSCompoundFrustum::Free(apCompoundFrustum);
@@ -17,6 +18,10 @@ void BSPortalGraphEntry::SetPortalGraph(BSPortalGraph *apPortalGraph) {
 
 void BSPortalGraphEntry::SetRoomRoot(BSMultiBoundRoom *apRoom) {
     spMultiBoundRoomRoot = apRoom;
+}
+
+NiAVObject *BSPortalGraph::GetAlwaysRenderAt(unsigned int i) const {
+    return m_kAlwaysRenderChildren[i];
 }
 
 unsigned int BSPortalGraph::GetAlwaysRenderArrayCount() const {

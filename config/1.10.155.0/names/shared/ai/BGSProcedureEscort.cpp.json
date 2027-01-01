@@ -180,7 +180,6 @@
 "?BSFixedString_dtor@f4m_142bb9ba0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142bb9bb0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142bb9bc0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSPathingActorAttributes_SetTraversalFlag@f4m_1406d19e0@@YAXPEAEE@Z": "?SetTraversalFlag@BSPathingActorAttributes@@QEAAXW4TRAVERSAL_TYPE@1@@Z",
 "?BSPathingActorAttributes_SetTraversalFlags@f4m_1406d19f0@@YAXPEAEE@Z": "?SetTraversalFlags@BSPathingActorAttributes@@QEAAXE@Z",
 "?BSPathingRequest_SetIgnoreSmoothingIfFails@Flags@f4m_1406d1960@@QEAAX_N@Z": "?SetIgnoreSmoothingIfFails@BSPathingRequest@@QEAAX_N@Z",
 "?BSPathingRequest_SetPathAsLargeCreature@f4m_1406d1980@@YAXPEAX_N@Z": "?SetPathAsLargeCreature@BSPathingRequest@@QEAAX_N@Z",

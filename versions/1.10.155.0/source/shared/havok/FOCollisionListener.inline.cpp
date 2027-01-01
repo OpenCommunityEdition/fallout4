@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for FOCollisionListener.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSCollisionSoundEvent;
+struct __declspec(dllexport) hknpEvent;
+struct __declspec(dllexport) hknpEventHandlerInput;
+struct __declspec(dllexport) hknpContactSolverEvent;
 
 #include <xmmintrin.h>
 #include "bsanimation/bshkbhkxdb.h"
@@ -23,6 +26,10 @@ struct __declspec(dllexport) BGSCollisionSoundEvent;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#include "havok/source/physics/physics/dynamics/solver/event/hknpsolverevents.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/hknptypes.h"
 #include "shared/ai/actorcause.h"
 #include "shared/havok/focollisionlistener.h"
@@ -56,3 +63,4 @@ template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> & BSTArra
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActorCause::*)(), &ActorCause::QActor>;
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::end();
+template struct Emit<const hknpMxContactJacobianBase<1> * (hknpContactSolverEvent::*)() const, &hknpContactSolverEvent::getJacobianMx>;

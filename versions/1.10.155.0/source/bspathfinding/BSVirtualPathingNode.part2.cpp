@@ -18,29 +18,6 @@ char* BSVirtualPathingNode_ctor(char* object)
 }
 }   // namespace f4m_1424fb4c0
 
-// @f4 0x1424fb520
-// BSVirtualPathingNode::BSVirtualPathingNode   bsvirtualpathingnode.cpp:40
-namespace f4m_1424fb530 {
-struct Counted_1424fb530 {
-    void* vtable;
-    volatile long refCount;
-};
-
-void BSPathingLocation_ctor_2(void* object, const void* source);
-
-// Copies the common part (BSPathingLocation_ctor_2) and the reference-counted pointer at +0x30, adding a reference; returns the
-// object.
-char* BSVirtualPathingNode_ctor_2(char* object, const char* source)
-{
-    BSPathingLocation_ctor_2(object, source);
-    *reinterpret_cast<Counted_1424fb530**>(object + 0x30) = *reinterpret_cast<Counted_1424fb530* const*>(source + 0x30);
-    if (*reinterpret_cast<Counted_1424fb530* const*>(source + 0x30)) {
-        _InterlockedIncrement(&(*reinterpret_cast<Counted_1424fb530* const*>(source + 0x30))->refCount);
-    }
-    return object;
-}
-}   // namespace f4m_1424fb530
-
 // @f4 0x1424fb560
 // BSVirtualPathingNode::BSVirtualPathingNode   bsvirtualpathingnode.cpp:48
 namespace f4m_1424fb570 {

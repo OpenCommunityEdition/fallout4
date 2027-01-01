@@ -2674,44 +2674,6 @@ namespace f4m_14029f9f0 {
 void* std_allocator_ctor_4(void* self) { return self; }
 }   // namespace f4m_14029f9f0
 
-// @f4 0x14029fa30
-// BSDismember::ConnectedTRI::ConnectedTRI   bsdismemberutils.cpp:674
-namespace f4m_14029fa40 {
-class ScrapHeap;
-
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-namespace BSDismember {
-// A TRI file joined to a dismembered part.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct ConnectedTRI {
-    ConnectedTRI(uint64_t id);
-
-    // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-    static void BSTArrayBase_ctor(void* array);
-
-    uint64_t id;
-    BSScrapArrayAllocator allocator;
-    uint8_t items[8];
-    bool loaded;
-};
-
-// src: modding community (Buffout 4 PDB)
-ConnectedTRI::ConnectedTRI(uint64_t id) : id(id)
-{
-    BSTArrayBase_ctor(items);
-    loaded = false;
-}
-}
-}   // namespace f4m_14029fa40
-
 // @f4 0x14029fa60
 // BSDismember::DismembermentData::DismembermentData   bsdismember.h:328
 namespace f4m_14029fa70 {
@@ -3149,33 +3111,6 @@ void BSTObjectArena_dtor_2(void* apArg1)
     BSTObjectArenaScrapAllocBase_dtor(apArg1);
 }
 }   // namespace f4m_1402a02c0
-
-// @f4 0x1402a03b0
-// BSDismember::ConnectedTRI::~ConnectedTRI   bsdismemberutils.cpp:675
-namespace f4m_1402a03c0 {
-extern "C" {
-    void BSScrapArrayAllocator_Deallocate(void* param);
-    void BSTArrayBase_dtor(void* param);
-}
-
-struct TargetObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
-};
-
-void BSDismember_ConnectedTRI_dtor(TargetObject* self) {
-    TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
-
-    if (self->field_10 != 0) {
-        BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
-    }
-
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
-}
-}   // namespace f4m_1402a03c0
 
 // @f4 0x1402a03e0
 // BSDismember::DismembermentData::~DismembermentData   bsdismember.h:368

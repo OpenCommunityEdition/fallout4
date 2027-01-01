@@ -60,25 +60,6 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
 }
 }   // namespace f4m_14072bb60
 
-// @f4 0x14072bd50
-// TESConditionItem::~TESConditionItem   tesconditionitem.cpp:212
-namespace f4m_14072bd60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void FUNCTION_DATA_dtor(void*);
-
-void TESConditionItem_dtor(Object* apArg1)
-{
-    FUNCTION_DATA_dtor(&apArg1->m18);
-}
-}   // namespace f4m_14072bd60
-
 // @f4 0x14072c430
 // TESConditionItem::GetComparisonValue   tesconditionitem.cpp:378
 namespace f4m_14072c440 {

@@ -4,56 +4,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x14072bc10
-// CONDITION_ITEM_DATA::Copy   tesconditionitem.cpp:160
-namespace f4m_14072bc20 {
-struct Arg1;
-struct Object;
-
-struct Member10_Arg1
-{
-	char data[0x18];
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Arg1 k10;
-	unsigned char u28;
-	unsigned char u29;
-};
-
-struct Member10_Object
-{
-	char data[0x18];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	unsigned char u28;
-	unsigned char u29;
-};
-
-void TESParameters_Copy(void*, void*);
-
-void CONDITION_ITEM_DATA_Copy(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	TESParameters_Copy(&apArg1->k10, &apThis->k10);
-	apThis->u28 = (unsigned char)apArg1->u28;
-	unsigned char v0 = apArg1->u29;
-	apThis->u29 = (unsigned char)v0;
-}
-}   // namespace f4m_14072bc20
-
 // @f4 0x14072bd00
 // TESConditionItem::TESConditionItem   tesconditionitem.cpp:206
 namespace f4m_14072bd10 {

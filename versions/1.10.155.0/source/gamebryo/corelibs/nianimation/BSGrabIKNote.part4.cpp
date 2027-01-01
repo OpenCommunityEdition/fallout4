@@ -4,68 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c483e0
-// BSGrabIKNote::LoadBinary   bsgrabiknote.cpp:88
-namespace f4m_141c483f0 {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t bytesDone;  // 08
-};
-
-// src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
-    uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
-};
-
-// src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
-template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
-{
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
-}
-
-template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
-{
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
-}
-
-// src: RTTI (.?AVBSGrabIKNote@@); the fields this function streams
-struct BSGrabIKNoteStreamView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    uint32_t value18;  // 18
-    uint32_t value1C;  // 1C
-    uint32_t value20;  // 20
-};
-
-void BSAnimNote_LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream);  // the base class's LoadBinary
-
-// src: modding community (NiObject::LoadBinary, slot 27, overridden by BSGrabIKNote) and RTTI. Streams the base part, then
-// 3 fields in the order the format keeps them.
-void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
-{
-    BSAnimNote_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value18);
-    PairLoadBinary(stream, object->value1C);
-    PairLoadBinary(stream, object->value20);
-}
-}   // namespace f4m_141c483f0
-
 // @f4 0x141c48650
 // BSGrabIKNote::CreateClone   bsgrabiknote.cpp:59
 namespace f4m_141c48660 {

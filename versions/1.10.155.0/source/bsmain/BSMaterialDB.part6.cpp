@@ -43,16 +43,6 @@ void BSMaterialDB_DBTraits_Destroy(void** self) {
 }
 }   // namespace f4m_141c9cb60
 
-// @f4 0x141c9cbd0
-// BSMaterialDB::DBTraits::IsReleasable   bsmaterialdb.cpp:106
-namespace f4m_141c9cbe0 {
-// Always true (a trivial override).
-bool BSMaterialDB_DBTraits_IsReleasable()
-{
-    return true;
-}
-}   // namespace f4m_141c9cbe0
-
 // @f4 0x141c9cc90
 // BSMaterialDB::KillSDM   bsmaterialdb.cpp:127
 namespace f4m_141c9cca0 {
@@ -327,71 +317,6 @@ BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_Que
     return handles;
 }
 }   // namespace f4m_141c9d210
-
-// @f4 0x141c9d270
-// BSMaterialDB::QueuedHandles::~QueuedHandles   bsmaterialdb.cpp:229
-namespace f4m_141c9d280 {
-// The queue's vtables (primary, then the lock base's).  src: RTTI BSMaterialDB::QueuedHandles
-extern void* DAT_142e2e238[];
-extern void* DAT_142e2e2f0[];
-
-struct QueueBase;
-struct LockBase;
-struct HandleArray;
-struct ArrayBase;
-void QueuedFile_dtor(QueueBase* base) throw();
-void IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear(HandleArray* array, bool freeMemory) throw();
-void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// src: RTTI QueuedFile
-struct QueueBase {
-    ~QueueBase() { QueuedFile_dtor(this); }
-    void** vtable;
-    char unknown008[0x58];
-};
-
-// src: reasoned name
-struct LockBase {
-    ~LockBase() { IEntryDB_PostFlushNotify_dtor(this); }
-    void** vtable;
-    char unknown008[0x20];
-};
-
-// The count half of an array.  src: BSTArray.h note
-struct ArrayBase {
-    ~ArrayBase() { BSTArrayBase_dtor(this); }
-    uint32_t size;
-    char unknown004[4];
-};
-
-// The inline-storage half.  src: reasoned name
-struct SmallAllocator {
-    char unknown000[0x38];
-};
-
-// A small array of handles.  src: reasoned name
-struct HandleArray {
-    ~HandleArray() { BSTArray_Clear(this, true); }
-    SmallAllocator allocator;
-    ArrayBase base;
-};
-
-// src: RTTI BSMaterialDB::QueuedHandles
-struct QueuedHandles : QueueBase, LockBase {
-    __forceinline ~QueuedHandles()
-    {
-        QueueBase::vtable = DAT_142e2e238;
-        LockBase::vtable = DAT_142e2e2f0;
-    }
-    HandleArray handles;
-};
-
-void BSMaterialDB_QueuedHandles_dtor(QueuedHandles* self)
-{
-    self->~QueuedHandles();
-}
-}   // namespace f4m_141c9d280
 
 // @f4 0x141c9d2e0
 // BSMaterialDB::QueuedHandles::AddRequest   bsmaterialdb.cpp:238
@@ -1427,84 +1352,6 @@ void* BSShaderData_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141c9f3f0
-
-// @f4 0x141c9f4f0
-// BSMaterialDB::QueuedHandles::`scalar deleting destructor'
-namespace f4m_141c9f500 {
-// The queue's vtables (primary, then the lock base's).  src: RTTI BSMaterialDB::QueuedHandles
-extern void* DAT_142e2e238[];
-extern void* DAT_142e2e2f0[];
-
-struct QueueBase;
-struct LockBase;
-struct HandleArray;
-struct ArrayBase;
-void QueuedFile_dtor(QueueBase* base) throw();
-void IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear(HandleArray* array, bool freeMemory) throw();
-void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// The engine's heap.  src: reasoned name
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
-
-// src: RTTI QueuedFile
-struct QueueBase {
-    ~QueueBase() { QueuedFile_dtor(this); }
-    void** vtable;
-    char unknown008[0x58];
-};
-
-// src: reasoned name
-struct LockBase {
-    ~LockBase() { IEntryDB_PostFlushNotify_dtor(this); }
-    void** vtable;
-    char unknown008[0x20];
-};
-
-// The count half of an array.  src: BSTArray.h note
-struct ArrayBase {
-    ~ArrayBase() { BSTArrayBase_dtor(this); }
-    uint32_t size;
-    char unknown004[4];
-};
-
-// The inline-storage half.  src: reasoned name
-struct SmallAllocator {
-    char unknown000[0x38];
-};
-
-// A small array of handles.  src: reasoned name
-struct HandleArray {
-    ~HandleArray() { BSTArray_Clear(this, true); }
-    SmallAllocator allocator;
-    ArrayBase base;
-};
-
-// src: RTTI BSMaterialDB::QueuedHandles
-struct QueuedHandles : QueueBase, LockBase {
-    __forceinline ~QueuedHandles()
-    {
-        QueueBase::vtable = DAT_142e2e238;
-        LockBase::vtable = DAT_142e2e2f0;
-    }
-    HandleArray handles;
-};
-
-// Destroys the queue and, when asked, frees its memory.
-QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_destructor(QueuedHandles* self, uint32_t flags)
-{
-    self->~QueuedHandles();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141c9f500
 
 // @f4 0x141c9f660
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire   bsresourceentrycache.h:254

@@ -58,7 +58,6 @@
 "?NiBlendInterpolator_Collapse@ChildGroup@f4m_141c2a450@@QEAAXXZ": "?Collapse@NiBlendInterpolator@@UEAAXXZ",
 "?NiBlendInterpolator_InterpArrayItem_LoadBinary@f4m_141c2aef0@@YA_K_K0@Z": "?LoadBinary@InterpArrayItem@NiBlendInterpolator@@QEAAXAEAVNiStream@@@Z",
 "?NiBlendInterpolator_InterpArrayItem_SaveBinary@f4m_141c29da0@@YAX_K0@Z": "?SaveBinary@InterpArrayItem@NiBlendInterpolator@@QEAAXAEAVNiStream@@@Z",
-"?NiBlendInterpolator_InterpArrayItem_SaveBinary@f4m_141c2afc0@@YA_K_K0@Z": "?SaveBinary@InterpArrayItem@NiBlendInterpolator@@QEAAXAEAVNiStream@@@Z",
 "?NiBlendInterpolator_InterpArrayItem_op_assign@f4m_141c2b340@@YA_K_K0@Z": "??4InterpArrayItem@NiBlendInterpolator@@QEAAAEAU01@AEBU01@@Z",
 "?NiBlendInterpolator_InterpArrayItem_vector_deleting_destructor@f4m_141c2b3c0@@YAPEAXPEAUInterpArrayItem@1@I@Z": "??_EInterpArrayItem@NiBlendInterpolator@@QEAAPEAXI@Z",
 "?NiBlendInterpolator_SaveBinary@f4m_141c29da0@@YAX_JPEA_J@Z": "?SaveBinary@NiBlendInterpolator@@UEAAXAEAVNiStream@@@Z",

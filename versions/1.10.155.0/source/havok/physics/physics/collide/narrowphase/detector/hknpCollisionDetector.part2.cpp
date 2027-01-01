@@ -519,22 +519,6 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 }
 }   // namespace f4m_14176c000
 
-// @f4 0x14176c000
-// hknpCollisionCacheUtils::getLeafShapeKeys   hknpcollisioncacheutils.h:48
-namespace f4m_14176c010 {
-void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *argument1,uint32_t *argument2,uint32_t *argument3)
-{
-  if (*(char *)(argument1 + 2) == '\x01') {
-    *argument3 = *argument1;
-    return;
-  }
-  if (*(char *)(argument1 + 2) == '\x02') {
-    *argument2 = *argument1;
-  }
-  return;
-}
-}   // namespace f4m_14176c010
-
 // @f4 0x14176c020
 // hkBlockStream<hknpCollisionCache>::Consumer::Consumer
 namespace f4m_14176c030 {

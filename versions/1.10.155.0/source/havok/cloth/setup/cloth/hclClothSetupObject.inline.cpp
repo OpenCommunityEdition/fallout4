@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclClothSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
@@ -11,9 +10,7 @@
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
-#endif
 
-#ifdef BETAVERSION
 template hclOperator const * hkPointerMultiMap<unsigned int, hclOperator const *>::LoadCast<hclOperator const *>(unsigned __int64);
 template hclOperator const * hkPointerMultiMap<hkReferencedObject const *, hclOperator const *>::LoadCast<hclOperator const *>(unsigned __int64);
 template hkReferencedObject const * hkPointerMultiMap<hclOperator const *, hkReferencedObject const *>::LoadCast<hkReferencedObject const *>(unsigned __int64);
@@ -64,4 +61,3 @@ template hkBool hkPointerMultiMap<hclOperator const *, hkReferencedObject const 
 template hkBool hkPointerMultiMap<hkReferencedObject const *, hclOperator const *>::isValid(Dummy *) const;
 template void hkArray<hclOperator const *, hkContainerHeapAllocator>::pushBack(hclOperator const *const &);
 template void hkArray<hkReferencedObject const *, hkContainerHeapAllocator>::pushBack(hkReferencedObject const *const &);
-#endif

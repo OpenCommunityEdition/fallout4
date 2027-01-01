@@ -6,75 +6,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x140796090
-// PathingRequestFlyTakeOff::PathingRequestFlyTakeOff   pathingrequestflytakeoff.cpp:23
-namespace f4m_1407960a0 {
-extern char DAT_142d00db8;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void PathingRequestFly_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* PathingRequestFlyTakeOff_ctor(VtableObject* object)
-{
-    PathingRequestFly_ctor(object);
-    object->vtable = &DAT_142d00db8;
-    return object;
-}
-}   // namespace f4m_1407960a0
-
-// @f4 0x1407960c0
-// PathingRequestFlyTakeOff::PathingRequestFlyTakeOff   pathingrequestflytakeoff.cpp:29
-namespace f4m_1407960d0 {
-extern char DAT_142d00db8;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void PathingRequestFly_ctor_2(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* PathingRequestFlyTakeOff_ctor_2(VtableObject* object)
-{
-    PathingRequestFly_ctor_2(object);
-    object->vtable = &DAT_142d00db8;
-    return object;
-}
-}   // namespace f4m_1407960d0
-
-// @f4 0x1407960f0
-// PathingRequestFlyTakeOff::operator=   pathingrequestflytakeoff.cpp:34
-namespace f4m_140796100 {
-struct Virtual3
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apOut);
-};
-
-void* PathingRequestFlyTakeOff_op_assign(void* apOut, Virtual3* apObject)
-{
-	apObject->F2(apOut);
-	return apOut;
-}
-}   // namespace f4m_140796100
-
-// @f4 0x140796120
-// PathingRequestFlyTakeOff::CopyTo   pathingrequestflytakeoff.cpp:42
-namespace f4m_140796130 {
-void PathingRequestFly_CopyTo();
-
-void PathingRequestFlyTakeOff_CopyTo(void)
-{
-    PathingRequestFly_CopyTo();
-    return;
-}
-}   // namespace f4m_140796130
-
 // @f4 0x140796130
 // PathingRequestFlyTakeOff::GetType   pathingrequestflytakeoff.cpp:49
 namespace f4m_140796140 {
@@ -106,54 +37,6 @@ int PathingRequestFlyTakeOff_GetClassType()
     return icrc;
 }
 }   // namespace f4m_140796180
-
-// @f4 0x1407961b0
-// PathingRequestFlyTakeOff::Write   pathingrequestflytakeoff.cpp:65
-namespace f4m_1407961c0 {
-void PathingRequestFly_Write();
-
-void PathingRequestFlyTakeOff_Write(void)
-{
-    PathingRequestFly_Write();
-    return;
-}
-}   // namespace f4m_1407961c0
-
-// @f4 0x1407961c0
-// PathingRequestFlyTakeOff::Read   pathingrequestflytakeoff.cpp:72
-namespace f4m_1407961d0 {
-void PathingRequestFly_Read();
-
-void PathingRequestFlyTakeOff_Read(void)
-{
-    PathingRequestFly_Read();
-    return;
-}
-}   // namespace f4m_1407961d0
-
-// @f4 0x1407964d0
-// PathingRequestFlyTakeOff::`scalar deleting destructor'
-namespace f4m_1407964e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PathingRequestFlyTakeOff_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PathingRequest_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1407964e0
 
 // @f4 0x140796530
 // BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::Create   bstcreatefactory.h:110

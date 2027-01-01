@@ -404,17 +404,6 @@ unsigned char* hkXmlStreamParser_hasAttribute(void* parser, unsigned char* out, 
 }
 }   // namespace f4m_141942200
 
-// @f4 0x141942220
-// hkXmlStreamParser::getLexeme   hkxmlstreamparser.cpp:263
-namespace f4m_141942230 {
-int64_t * hkXmlStreamParser_getLexeme(int64_t argument1,int64_t *argument2)
-{
-  *argument2 = (int64_t)*(int *)(argument1 + 0x6c) + *(int64_t *)(argument1 + 0x78);
-  argument2[1] = *(int64_t *)(argument1 + 0x70);
-  return argument2;
-}
-}   // namespace f4m_141942230
-
 // @f4 0x141942240
 // hkXmlStreamParser::dumpParse   hkxmlstreamparser.cpp:286
 namespace f4m_141942250 {

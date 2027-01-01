@@ -7,6 +7,7 @@ class __declspec(dllexport) hkStorageSkinnedMeshShape;
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
@@ -18,6 +19,14 @@ class __declspec(dllexport) hkStorageSkinnedMeshShape;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 short (*phkMath_min2_short_short)(short, short) = &hkMath::min2<short, short>;
 short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
@@ -66,6 +75,7 @@ template hkMeshShape const *& hkArrayBase<hkMeshShape const *>::operator[](int);
 template hkSkinnedMeshShape::BoneSection const & hkArrayBase<hkSkinnedMeshShape::BoneSection>::operator[](int) const;
 template hkSkinnedMeshShape::BoneSet const & hkArrayBase<hkSkinnedMeshShape::BoneSet>::operator[](int) const;
 template hkSkinnedMeshShape::Part const & hkArrayBase<hkSkinnedMeshShape::Part>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<hkMeshShape>, hkMeshShape *>;
 template bool hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::operator<(hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>) const;
 template bool hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::operator>=(hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>) const;
 template void hkArrayBase<hkMeshShape const *>::_clearAndDeallocate(hkMemoryAllocator &);

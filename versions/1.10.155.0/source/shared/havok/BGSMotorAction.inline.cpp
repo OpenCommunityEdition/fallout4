@@ -51,6 +51,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template struct Emit<void (hkVector4f::*)(const hkVector4f &), &hkVector4f::setNeg<3>>;
 template AutoRegisterCreator<BGSMotorAction::FanMotor, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>::AutoRegisterCreator(unsigned int const &);
@@ -64,6 +72,7 @@ template hkRefPtr<BGSMotorAction::Action>::~hkRefPtr();
 template void hkRefPtr<BGSMotorAction::Action>::operator=(BGSMotorAction::Action *);
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::operator==(hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>) const;
 template hknpBody const & hkArrayBase<hknpBody>::operator[](int) const;
+template struct EmitConversion<hkRefPtr<BGSMotorAction::Action>, BGSMotorAction::Action *>;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::operator->() const;
 template void BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Destroy(InitActionI const *) const;
 template unsigned int hkFlags<void, int>::anyIsSet(int) const;

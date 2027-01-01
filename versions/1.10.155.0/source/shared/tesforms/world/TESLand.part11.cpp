@@ -155,38 +155,6 @@ void TESObjectLAND_dtor(Object* apArg1)
 }
 }   // namespace f4m_14039c4c0
 
-// @f4 0x14039c560
-// TESObjectLAND::CreateDuplicateForm   tesland.cpp:880
-namespace f4m_14039c570 {
-// Duplicates the land as any form does (never with an editor ID) and returns the copy as land.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-template <class Key, class Value> class BSTHashMap;
-
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESForm* TESForm_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // TESForm's CreateDuplicateForm (src: CommonLibF4 TESForms.h, slot 0C)
-};
-
-// src: RTTI (TESObjectLAND)
-class TESObjectLAND : public TESForm
-{
-public:
-    TESForm* TESObjectLAND_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // CreateDuplicateForm
-};
-
-TESForm* TESObjectLAND::TESObjectLAND_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap)
-{
-    return dynamic_cast<TESObjectLAND*>(TESForm::TESForm_CreateDuplicateForm(false, copyMap));
-}
-}   // namespace f4m_14039c570
-
 // @f4 0x14039cef0
 // TESObjectLAND::SetFormID   tesland.cpp:2810
 namespace f4m_14039cf00 {

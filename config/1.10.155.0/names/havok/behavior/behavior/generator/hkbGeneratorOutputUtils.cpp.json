@@ -43,7 +43,6 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_14188a960@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkaAdditiveAnimationUtility_applyAdditiveTransform@f4m_14188bfe0@@YAXAEBVhkQsTransformf@@0HAEAV2@@Z": "?applyAdditiveTransform@hkaAdditiveAnimationUtility@@SAXAEBVhkQsTransformf@@0W4BlendHint@hkaAnimationBinding@@AEAV2@@Z",
 "?hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer@f4m_14188b530@@YAHH@Z": "?getSizeOfBoneWeightsBuffer@hkbGeneratorOutputUtils@@SAHH@Z",
-"?hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer@f4m_14188d020@@YA_KI@Z": "?getSizeOfBoneWeightsBuffer@hkbGeneratorOutputUtils@@SAHH@Z",
 "?hkbGeneratorOutputUtils_hasBoneIndex@hkbGeneratorPartitionInfo@f4m_14188d170@@QEBA_NHF@Z": "?hasBoneIndex@hkbGeneratorOutputUtils@@SA_NAEBVhkbGeneratorPartitionInfo@@HF@Z",
 "?hkbGeneratorOutputUtils_initTrackInfos@f4m_14188b380@@YAXHHHHHHPEAUTrackInfo@1@AEBUhkBitField_x@1@@Z": "?initTrackInfos@hkbGeneratorOutputUtils@@SAXHHHHHHPEAUTrackInfo@1@AEBVhkBitField@@@Z",
 "?hkbGeneratorOutputUtils_m_defaultTrackInfos@f4m_14188b380@@3PADA": "?m_defaultTrackInfos@hkbGeneratorOutputUtils@@0PAUTrackInfo@1@A",

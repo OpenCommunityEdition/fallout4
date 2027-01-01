@@ -38,6 +38,14 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::Ptr<Scaleform::GFx::Resource> const & Scaleform::Ptr<Scaleform::GFx::Resource>::operator=<Scaleform::GFx::ImageResource>(Scaleform::Ptr<Scaleform::GFx::ImageResource> const &);
 template Scaleform::Array<Scaleform::GFx::ExecuteTag *, 2, Scaleform::ArrayConstPolicy<32, 16, 0>>::Array();
 template Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, 2, Scaleform::ArrayDefaultPolicy>::Array();
@@ -115,7 +123,8 @@ template Scaleform::Ptr<Scaleform::GFx::URLBuilder> const & Scaleform::Ptr<Scale
 template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> const & Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::operator=(Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> const &);
 template Scaleform::GFx::ExecuteTag *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ExecuteTag *, Scaleform::AllocatorGH<Scaleform::GFx::ExecuteTag *, 2>, Scaleform::ArrayConstPolicy<32, 16, 0>>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::MovieDefImpl> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDefImpl>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::GFx::URLBuilder>::operator Scaleform::GFx::URLBuilder *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::URLBuilder>, Scaleform::GFx::URLBuilder *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::WrapperImageSource>, Scaleform::Render::WrapperImageSource *>;
 template Scaleform::GFx::FileOpener * Scaleform::Ptr<Scaleform::GFx::FileOpener>::operator->() const;
 template Scaleform::GFx::FontCompactorParams * Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>::operator->() const;
 template Scaleform::GFx::FontPackParams * Scaleform::Ptr<Scaleform::GFx::FontPackParams>::operator->() const;

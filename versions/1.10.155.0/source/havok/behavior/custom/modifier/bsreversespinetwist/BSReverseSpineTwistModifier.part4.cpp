@@ -58,69 +58,6 @@ float BSSpringState::Update(float timestep, float maxSmoothedValue, float maxAbs
 }
 }   // namespace f4m_141f73a50
 
-// @f4 0x141f73c40
-// BSReverseSpineTwistModifier::BSReverseSpineTwistModifier   bsreversespinetwistmodifier.cpp:58
-namespace f4m_141f73c50 {
-struct Object;
-struct Arg1;
-
-struct Member58_Object
-{
-	char data[0x78];
-};
-
-struct Memberd0_Object
-{
-	char data[0x18];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	unsigned char u50;
-	char pad51[0x7];
-	Member58_Object k58;
-	Memberd0_Object kd0;
-	unsigned __int64 ue8;
-	unsigned int uf0;
-	unsigned int uf4;
-};
-
-struct Member58_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char u50;
-	char pad51[0x7];
-	Member58_Arg1 k58;
-};
-
-extern void* DAT_142def588[];
-extern void* DAT_142ea6778[];
-void hkbNode_ctor();
-void BSSpringState_ctor_2(void*);
-void hkString_memCpy(void*, void*, unsigned int);
-
-Object* BSReverseSpineTwistModifier_ctor(Object* apThis, Arg1* apArg1)
-{
-	hkbNode_ctor();
-	apThis->pVtable = DAT_142def588;
-	apThis->u50 = (unsigned char)apArg1->u50;
-	apThis->pVtable = DAT_142ea6778;
-	BSSpringState_ctor_2(&apThis->kd0);
-	apThis->ue8 = 0;
-	apThis->uf0 = 0;
-	apThis->uf4 = 0x80000000;
-	hkString_memCpy(&apThis->k58, &apArg1->k58, 0x8c);
-	return apThis;
-}
-}   // namespace f4m_141f73c50
-
 // @f4 0x141f73f00
 // BSReverseSpineTwistModifier::deactivate   bsreversespinetwistmodifier.cpp:102
 namespace f4m_141f73f10 {
@@ -182,32 +119,6 @@ bool BSReverseSpineTwistModifier::isValid(const hkbCharacter* character, hkStrin
     return valid;
 }
 }   // namespace f4m_141f73f30
-
-// @f4 0x141f74080
-// BSReverseSpineTwistModifier::cloneNode   bsreversespinetwistmodifier.cpp:140
-namespace f4m_141f74090 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSReverseSpineTwistModifier_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f74090(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x100);
-    return mem ? BSReverseSpineTwistModifier_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_141f74090
 
 // @f4 0x141f742e0
 // BSReverseSpineTwistModifier::BSReverseSpineTwistModifier   bsreversespinetwistmodifier.cpp:66

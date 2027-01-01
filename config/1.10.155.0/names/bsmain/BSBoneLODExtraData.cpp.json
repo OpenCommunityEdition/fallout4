@@ -32,9 +32,6 @@
 "?QEmptyString_2_destroy_empty@f4m_141cf8f90@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
 },
 "3": {
-"??0BSBoneLODExtraData@f4m_141cf9070@@QEAA@XZ": "??0BSBoneLODExtraData@@QEAA@XZ",
-"??0NiExtraData@f4m_141cf9070@@QEAA@XZ": "??0NiExtraData@@QEAA@XZ",
-"??_7BSBoneLODExtraData@f4m_141cf9070@@6B@": "??_7BSBoneLODExtraData@@6B@",
 "?BSBoneLODExtraData_AddBoneLODData@f4m_141cf8cd0@@YAXPEAUEntryList141cf8cd0@1@IPEAUBSFixedString@1@@Z": "?AddBoneLODData@BSBoneLODExtraData@@QEAAXIAEBVBSFixedString@@@Z",
 "?BSBoneLODExtraData_TagS@f4m_142af5500@@3VBSFixedString@1@A": "?TagS@BSBoneLODExtraData@@1VBSFixedString@@B",
 "?BSBoneLODExtraData_TagS@f4m_142bfebe0@@3DA": "?TagS@BSBoneLODExtraData@@1VBSFixedString@@B",

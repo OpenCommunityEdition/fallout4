@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPathManagerAgentAvoidBox.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) MovementAvoidBoxQuery;
 class __declspec(dllexport) MovementAvoidBoxResultSignal;
 
 #include "bscore/bsthashmap.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) MovementAvoidBoxResultSignal;
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementavoidboxmanager.h"
+#include "bspathfinding/movementavoidboxquery.h"
 #include "bspathfinding/movementavoidboxresultsignal.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageactivatedoor.h"

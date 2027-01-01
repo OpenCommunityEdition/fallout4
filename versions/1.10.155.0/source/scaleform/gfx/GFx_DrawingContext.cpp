@@ -13,10 +13,40 @@ void DrawingContext::SetNoFill() {
     FillStyle1 = 0;
 }
 
+bool DrawingContext::NoLine() const {
+    return Shapes->GetStrokeStyleCount() == 0 || StrokeStyle == 0;
+}
+
 void DrawingContext::SetNonZeroFill(bool abValue) {}
+
+void DrawingContext::BeginFill() {
+    if ((States & 0x10) != 0)
+        EndFill();
+    States |= 0x14;
+}
 
 bool DrawingContext::IsSolidFill(unsigned int auiValue) const {
     return !mFillStyle.pFill && mFillStyle.Color == auiValue;
+}
+
+void DrawingContext::LineTo(float afValue, float afValue2) {
+    if ((States & 8) == 0)
+        NewPath(Ex, Ey);
+    Shapes->LineTo(&PosInfo, afValue, afValue2);
+    States &= ~0x2;
+    Ex = afValue;
+    Ey = afValue2;
+    States |= 0x80;
+}
+
+void DrawingContext::CurveTo(float afValue, float afValue2, float afValue3, float afValue4) {
+    if ((States & 8) == 0)
+        NewPath(Ex, Ey);
+    Shapes->QuadTo(&PosInfo, afValue, afValue2, afValue3, afValue4);
+    States &= ~0x2;
+    Ex = afValue3;
+    Ey = afValue4;
+    States |= 0x80;
 }
 
 }}  // namespace Scaleform::GFx

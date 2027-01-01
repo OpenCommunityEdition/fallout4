@@ -57,6 +57,11 @@ void NiStepColorKey::LoadBinary(NiStream &kStream) {
     NiColorKey::LoadBinary(kStream);
 }
 
+void NiStepColorKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+        NiColorKey::SaveBinary(stream, &pkKeys[i * 5]);
+}
+
 void NiStepColorKey::SaveBinary(NiStream &kStream, NiAnimationKey *pkKey) {
     NiColorKey::SaveBinary(kStream, pkKey);
 }

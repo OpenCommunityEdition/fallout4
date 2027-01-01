@@ -36,7 +36,6 @@ class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) BGSBendableSpline;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) DialogueItem;
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) TESObjectCONT;
 class __declspec(dllexport) BGSLoadFormData;
 class __declspec(dllexport) TESTopic;
@@ -81,7 +80,6 @@ class __declspec(dllexport) ExtraAnimationSequencer;
 class __declspec(dllexport) BGSDialogueBranch;
 class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) ExtraDataList;
-class __declspec(dllexport) bhkPhysicsSystem;
 class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) BSSoundHandle;
 class __declspec(dllexport) BSValueNode;
@@ -130,7 +128,6 @@ struct __declspec(dllexport) REFR_LOCK;
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
-#include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkragdollpenetrationutil.h"
 #include "bshavok/bhkttnode.h"
 #include "bshavok/bhkworld.h"
@@ -208,10 +205,14 @@ struct __declspec(dllexport) REFR_LOCK;
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkptrandint.h"
+#include "havok/source/common/base/types/hksignalslots.h"
+#include "havok/source/common/base/types/hksignalslots.hxx"
 #include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
-#include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/actorvalueowner.h"
 #include "shared/ai/package.h"
@@ -228,7 +229,6 @@ struct __declspec(dllexport) REFR_LOCK;
 #include "shared/fileio/modelloader.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgskeywordform.h"
-#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
@@ -250,7 +250,6 @@ struct __declspec(dllexport) REFR_LOCK;
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/character/bgsscene.h"
-#include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/character/testopic.h"
@@ -288,6 +287,7 @@ struct __declspec(dllexport) REFR_LOCK;
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/extradata/teleportdata.h"
+#include "shared/misc/bgsjsonutil.h"
 #include "shared/misc/bgsprimitive.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #endif
@@ -299,14 +299,23 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> const &);
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, void *, char const *);
 template bool BGSObjectInstance::operator!=<TESObjectARMO>(TESObjectARMO *) const;
-template BGSObjectInstance::operator TESForm const *() const;
-template BGSObjectInstance::operator TESObject *() const;
-template BGSObjectInstance::operator TESObjectARMO *() const;
+template struct EmitConversion<BGSObjectInstance, TESForm const *>;
+template struct EmitConversion<BGSObjectInstance, TESObject *>;
+template struct EmitConversion<BGSObjectInstance, TESObjectARMO *>;
 template unsigned int BSTArray<BSTEventSource<BSAnimationGraphEvent> *, BSScrapArrayAllocator>::Add<BShkbAnimationGraph *>(BShkbAnimationGraph *);
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>, BSTArrayHeapAllocator>::Add<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>(TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData);
 template unsigned int AddUnique<TBO_InstanceData *, BSTSmallArrayHeapAllocator<512>>(BSTArray<TBO_InstanceData *, BSTSmallArrayHeapAllocator<512>> &, TBO_InstanceData *const &);
@@ -401,10 +410,12 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjec
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<CurrentPlaneCollector>(NiAVObject *, CurrentPlaneCollector &);
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphNodes<CullAddonsFunctor>(NiAVObject *, CullAddonsFunctor &);
 template void BGSInventoryList::UnequipAll<CompletelyRemoveWornFunctor>(CompletelyRemoveWornFunctor &);
+template bool hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::hasSubscription<void, void (*)(hknpEventHandlerInput const &, hknpEvent const &)>(void *, void (*)(hknpEventHandlerInput const &, hknpEvent const &));
 template bhkNPCollisionObject *&& std::move<bhkNPCollisionObject *&>(bhkNPCollisionObject *&);
 template BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *> && std::move<BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *> &>(BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *> &);
 template BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> && std::move<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> &>(BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> &);
 template NiPointer<bhkNPCollisionObjectBase> && std::move<NiPointer<bhkNPCollisionObjectBase> &>(NiPointer<bhkNPCollisionObjectBase> &);
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot * hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::subscribe<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>(void (*)(hknpEventHandlerInput const &, hknpEvent const &), char const *);
 template HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>>::AsKeyStorage(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BGSObjectInstanceT<TESObjectWEAP>::BGSObjectInstanceT(BGSObjectInstanceT<TESObjectWEAP> const &);
 template BSScrapArray<BSTEventSource<BSAnimationGraphEvent> *>::BSScrapArray(unsigned int);
@@ -487,6 +498,7 @@ template BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>::BSTTuple(B
 template BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>::BSTTuple(NiPointer<bhkNPCollisionObjectBase> const &, unsigned int const &);
 template FixedLengthMemoryManagementPol<char, 256>::FixedLengthMemoryManagementPol();
 template AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent>::GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<BSAnimationGraphEvent> *> &);
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::GlobalSlot(hkPtrAndInt<hkSlot, unsigned int, 3> &, void (*)(hknpEventHandlerInput const &, hknpEvent const &), char const *);
 template NiPointer<bhkNPCollisionObjectBase>::NiPointer(NiPointer<bhkNPCollisionObjectBase> const &);
 template NiPointer<bhkNPCollisionObjectBase>::NiPointer(bhkNPCollisionObjectBase *);
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::NiTMap(unsigned int);
@@ -563,10 +575,13 @@ template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount
 template BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template FixedLengthMemoryManagementPol<char, 256>::~FixedLengthMemoryManagementPol();
+template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::~GlobalSlot();
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::~NiTMap();
 template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::~NiTMapBase();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
+template void * hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::operator new(unsigned __int64);
+template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::operator delete(void *, unsigned __int64);
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const & BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::operator=(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const &);
 template BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<NiLight> & NiPointer<NiLight>::operator=(NiLight *);
@@ -601,6 +616,9 @@ template TBO_InstanceData *const & BSTArray<TBO_InstanceData *, BSTSmallArrayHea
 template BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *> & BSTArray<BSTTuple<bhkNPCollisionObject *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template struct EmitConversion<BSStringT<char, 256, ::FixedLengthMemoryManagementPol>, char const *>;
+template struct EmitConversion<NiPointer<BSLight>, BSLight *>;
+template struct EmitConversion<NiPointer<bhkNPCollisionObjectBase>, bhkNPCollisionObjectBase *>;
 template RefrAudioUtils::RefrLoopingSoundEntry * BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template bhkRagdollPenetrationUtil * BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSMultiBound * NiPointer<BSMultiBound>::operator->() const;
@@ -877,6 +895,7 @@ template BSTArrayIterator<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned
 template BSTArrayConstIterator<CALCED_OBJECT> BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::begin() const;
 template BSTArrayIterator<ColObjSaveLoad> BSTArray<ColObjSaveLoad, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin();
+template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::call(hknpEventHandlerInput const &, hknpEvent const &);
 template BSTArrayIterator<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *> BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSAnimationGraphEvent> *> BSTArray<BSTEventSink<BSAnimationGraphEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<InventoryInterface::CountChangedEvent> *> BSTArray<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTArrayHeapAllocator>::end();
@@ -891,6 +910,7 @@ template BSTArrayIterator<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned
 template BSTArrayConstIterator<CALCED_OBJECT> BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::end() const;
 template BSTArrayIterator<ColObjSaveLoad> BSTArray<ColObjSaveLoad, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end();
+template unsigned int hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::matchMethod(void const *, int) const;
 template void hkFlags<void, int>::orWith(int);
 
 #ifdef BETAVERSION

@@ -58,11 +58,19 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BGSObjectInstance::operator Actor *() const;
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+template struct EmitConversion<BGSObjectInstance, Actor *>;
 template STAGGER_MAGNITUDE BSLimit<STAGGER_MAGNITUDE>(STAGGER_MAGNITUDE, STAGGER_MAGNITUDE, STAGGER_MAGNITUDE);
 template NiPointer<BGSAttackData>::NiPointer(NiPointer<BGSAttackData> const &);
 template NiPointer<BGSAttackData>::NiPointer(BGSAttackData *);
-template NiPointer<EquippedItemData>::operator EquippedItemData *() const;
+template struct EmitConversion<NiPointer<EquippedItemData>, EquippedItemData *>;
 template BGSAttackData * NiPointer<BGSAttackData>::Acquire(BGSAttackData *);
 template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::GetObjectInstanceData(BGSObjectInstanceT<TESObjectWEAP> const &);
 template struct Emit<float (HitData::*)() const, &HitData::QPercentBlocked>;

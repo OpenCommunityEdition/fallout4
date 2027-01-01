@@ -10,24 +10,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14270a210
-// BSScript::ErrorLogger::~ErrorLogger   bsscripterrorlogger.cpp:69
-namespace f4m_14270a220 {
-uint64_t BSTScatterTableBase_dtor(uint64_t);
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSTEventSource_dtor(uint64_t);
-
-extern unsigned char DAT_14307b708[];
-
-uint64_t BSScript_ErrorLogger_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x78) - 0x78) = reinterpret_cast<uintptr_t>(DAT_14307b708);
-    BSTScatterTableBase_dtor((arg1 + 0x78));
-    BSFixedString_dtor(arg1 + 0x60);
-    return BSTEventSource_dtor(arg1 + 0x8);
-}
-}   // namespace f4m_14270a220
-
 // @f4 0x14270a250
 // BSScript::ErrorLogger::GetThreadFatalCount   bsscripterrorlogger.cpp:75
 namespace f4m_14270a260 {
@@ -1464,48 +1446,6 @@ CachedErrorMessageImpl_c7936a9e* CachedErrorMessageImpl_c7936a9e::ScalarDeleting
     return this;
 }
 }   // namespace f4m_14270c510
-
-// @f4 0x14270c570
-// BSScript::ErrorLogger::`scalar deleting destructor'
-namespace f4m_14270c580 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x57];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x17];
-    unsigned char m78; // +0x78
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14307b708[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*);
-void* BSTEventSource_dtor(void*);
-void* BSTScatterTableBase_dtor(void*, int);
-
-void* BSScript_ErrorLogger_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14307b708;
-    BSTScatterTableBase_dtor(&apArg1->m78, apArg2);
-    BSFixedString_dtor(&apArg1->m60);
-    BSTEventSource_dtor(&apArg1->m8);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14270c580
 
 // @f4 0x14270c9a0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_96ccd3487d363b9ff44245908443dff5> >::GetErrorMsg   bsscripterrorlogger.h:164

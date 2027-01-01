@@ -12,9 +12,12 @@
 #include "game/ai/combat/combatinventoryitem.h"
 #include "game/ai/combat/combatmagiccaster.h"
 #include "game/ai/combat/combatmagiccaster.local.h"
+#include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/magic/magictarget.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
@@ -263,6 +266,11 @@ bool CombatMagicCaster::CheckTargetEngaged(const CombatController *apCombatContr
 
 bool CombatMagicCaster::CheckTargetDetected(const CombatController *apCombatController) {
     return apCombatController->GetCombatState()->QTargetDetected();
+}
+
+void CombatMagicCaster::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::SaveGame(apSaveGameBuffer);
+    CombatFormObject::Save(apSaveGameBuffer, spMagicItem);
 }
 
 bool CombatMagicCasterOffensive::CheckStartCast(const CombatController *apCombatController) {

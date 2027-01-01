@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshinfo.h"
@@ -8,6 +9,10 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 BSPathingLocation::~BSPathingLocation() {}
+
+BSPathingLocation::BSPathingLocation(const BSPathingLocation &arLoc) : Location(arLoc.Location), pNavMesh(arLoc.pNavMesh),
+                                     pNavMeshes(arLoc.pNavMeshes), spCell(arLoc.spCell), usTriangle(arLoc.usTriangle),
+                                     uiFlags(arLoc.uiFlags), uiClientData(arLoc.uiClientData) {}
 
 BSPathingLocation &BSPathingLocation::operator=(const BSPathingLocation &arLoc) {
     Location = arLoc.Location;
@@ -29,12 +34,41 @@ BSPathingLocation::BSPathingLocation(const NiPoint3 &arLocation, const BSPathing
     SetupData(apNavMeshInfo, ausTriangleIndex);
 }
 
+void BSPathingLocation::SetupData(const NiPoint3 &arLocation, const BSTSmartPointer<BSPathingCell,
+                                  BSTSmartPointerIntrusiveRefCount> &aspCell) {
+    Location = arLocation;
+    uiFlags = 0;
+    spCell = aspCell;
+    if (pNavMesh) {
+        uiFlags |= 1;
+        pNavMeshes = 0;
+    } else if (pNavMeshes && pNavMeshes->QSize() == 1) {
+        uiFlags |= 1;
+        const BSNavmeshInfo *pNavmeshInfo = (*pNavMeshes)[0];
+        pNavMeshes = 0;
+        pNavMesh = pNavmeshInfo;
+    } else {
+        uiFlags &= ~0x1;
+        pNavMesh = 0;
+    }
+    usTriangle = 0xFFFF;
+}
+
 void BSPathingLocation::SetTriangleIndex(unsigned short aiTriIndex) {
     usTriangle = aiTriIndex;
 }
 
 bool BSPathingLocation::QValid() const {
     return static_cast<unsigned char>(uiFlags & 2) > 0 || (spCell && spCell->QValid());
+}
+
+const BSNavmeshInfo *BSPathingLocation::GetBestNavMeshInfo() const {
+    if (!pNavMesh) {
+        if (pNavMeshes && (uiFlags & 1) != 0)
+            return (*pNavMeshes)[0];
+        return 0;
+    }
+    return pNavMesh;
 }
 
 bool BSPathingLocation::GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &arRetNavMesh) const {
@@ -69,6 +103,16 @@ bool BSPathingLocation::GetNavMeshTriLocation(BSNavmeshTriLocation &arRetLocatio
         return true;
     }
     return false;
+}
+
+BSNavmesh *BSPathingLocation::GetNavMesh() const {
+    if (pNavMesh)
+        return pNavMesh->QNavMesh();
+    return 0;
+}
+
+bool BSPathingLocation::HasNavMeshData() const {
+    return pNavMesh && pNavMesh->QNavMesh() && usTriangle != 0xFFFF;
 }
 
 bool BSPathingLocation::ForceResolveNavMeshInfo(FindTriangleForLocationFilter &arFilter) {

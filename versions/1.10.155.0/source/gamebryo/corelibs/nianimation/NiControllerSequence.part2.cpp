@@ -11,61 +11,6 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x141c11cf0
-// NiControllerSequence::CreateClone   nicontrollersequence.cpp:2044
-namespace f4m_141c11d00 {
-// MemoryManager::UpdateInitState (protected static).
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-// The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext {
-    uint32_t value;
-};
-
-class NiCloningProcess;
-
-class NiObject {
-public:
-    virtual ~NiObject();
-};
-
-class NiControllerSequence : public NiObject {
-protected:
-    NiControllerSequence();
-
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    void CopyMembers(NiControllerSequence* pkDest, NiCloningProcess& kCloning);
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-    static void operator delete(void* memory);
-
-    uint8_t unk08[0xb8 - 8];
-};
-
-// src: PC_PDB_2019 0x141c11d00
-NiObject* NiControllerSequence::CreateClone(NiCloningProcess& kCloning)
-{
-    SavedContext saved = { etMemContextS };
-    etMemContextS = 0x74;
-    NiControllerSequence* pkClone = new NiControllerSequence;
-    CopyMembers(pkClone, kCloning);
-    etMemContextS = saved.value;
-    return pkClone;
-}
-}   // namespace f4m_141c11d00
-
 // @f4 0x141c11db0
 // NiControllerSequence::CopyMembers   nicontrollersequence.cpp:2048
 namespace f4m_141c11dc0 {

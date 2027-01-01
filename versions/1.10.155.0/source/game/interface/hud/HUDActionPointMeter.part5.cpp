@@ -196,77 +196,6 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
 }
 }   // namespace f4m_140a03900
 
-// @f4 0x140a03980
-// HUDActionPointMeter::GetValueInfo   hudactionpointmeter.cpp:155
-namespace f4m_140a03990 {
-extern void* pPlayer_f;
-void Actor_GetActionCostActorValue(void*);
-
-void HUDActionPointMeter_GetValueInfo()
-{
-    Actor_GetActionCostActorValue(pPlayer_f);
-}
-}   // namespace f4m_140a03990
-
-// @f4 0x140a039a0
-// HUDActionPointMeter::CanPlaySoundEffects   hudactionpointmeter.cpp:54
-namespace f4m_140a039b0 {
-struct ActionPointMeter {
-    char base[0x4d8];
-    bool disabled;
-};
-
-struct HudMode;
-extern HudMode* DAT_145a601b0;
-extern bool HUDComponentBase_CanBeVisible(ActionPointMeter*);
-extern bool PowerArmorGeometry_GetPowerArmorShouldBeVisible(HudMode*);
-
-bool HUDActionPointMeter_CanPlaySoundEffects(ActionPointMeter* meter)
-{
-    if (!meter->disabled && (HUDComponentBase_CanBeVisible(meter) || PowerArmorGeometry_GetPowerArmorShouldBeVisible(DAT_145a601b0)))
-        return true;
-    return false;
-}
-}   // namespace f4m_140a039b0
-
-// @f4 0x140a039e0
-// HUDActionPointMeter::OnBeginFlashingMeter   hudactionpointmeter.cpp:67
-namespace f4m_140a039f0 {
-struct HUDActionPointMeter {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual bool ShouldRefresh();
-
-    char unknown[0x4d0];
-    bool needsRefresh;
-
-    void HUDActionPointMeter_OnBeginFlashingMeter();
-};
-
-void HUDActorValueMeterBase_OnBeginFlashingMeter(HUDActionPointMeter* meter);
-
-void HUDActionPointMeter::HUDActionPointMeter_OnBeginFlashingMeter()
-{
-    HUDActorValueMeterBase_OnBeginFlashingMeter(this);
-    if (ShouldRefresh()) {
-        needsRefresh = true;
-    }
-}
-}   // namespace f4m_140a039f0
-
 // @f4 0x140a03a10
 // HUDActionPointMeter::SetPercent   hudactionpointmeter.cpp:79
 namespace f4m_140a03a20 {
@@ -287,23 +216,6 @@ void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
     HUDMeter_SetPercent(meter, visible);
 }
 }   // namespace f4m_140a03a20
-
-// @f4 0x140a03a60
-// HUDActionPointMeter::ProcessEvent   hudactionpointmeter.cpp:87
-namespace f4m_140a03a70 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a03a70 {
-    char unk0[0xd0];
-    bool flag;  // d0
-};
-
-// src: reasoned name. Clears the flag at +0xd0 and returns 0.
-uint32_t HUDActionPointMeter_ProcessEvent(Record_140a03a70* record)
-{
-    record->flag = false;
-    return 0;
-}
-}   // namespace f4m_140a03a70
 
 // @f4 0x140a04f40
 // HUDActorValueMeterBase::~HUDActorValueMeterBase
@@ -357,33 +269,3 @@ void* HUDActionPointMeter_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140a054c0
-
-// @f4 0x142bc7da0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc7db0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc7db0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc7db0

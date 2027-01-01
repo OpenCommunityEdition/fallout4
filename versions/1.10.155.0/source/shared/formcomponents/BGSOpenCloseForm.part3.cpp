@@ -1447,30 +1447,6 @@ bool AttemptOpenCloseAnimation_f(QueryOwner140144150* owner, bool flag)
 }
 }   // namespace f4m_140144150
 
-// @f4 0x1401449e0
-// `anonymous namespace'::BSAutoCloseController::BSAutoCloseController   bgsopencloseform.cpp:225
-namespace f4m_1401449f0 {
-extern "C" void NiTimeController_ctor(void* self);
-extern "C" void* DAT_142c58528;
-extern "C" float DAT_1436d5fc0;
-
-struct BSAutoCloseController_1401449f0 {
-    void* vtable;
-    uint8_t unk08[0x40];
-    int32_t unk48;
-    float unk4c;
-};
-
-extern "C" BSAutoCloseController_1401449f0* BSAutoCloseController_ctor(BSAutoCloseController_1401449f0* self, int32_t* src)
-{
-    NiTimeController_ctor(self);
-    self->vtable = &DAT_142c58528;
-    self->unk48 = *src;
-    self->unk4c = DAT_1436d5fc0;
-    return self;
-}
-}   // namespace f4m_1401449f0
-
 // @f4 0x140144b60
 // `anonymous namespace'::BSAutoCloseController::~BSAutoCloseController   bgsopencloseform.cpp:230
 namespace f4m_140144b70 {
@@ -1537,31 +1513,6 @@ BSAutoCloseController::~BSAutoCloseController()
     NiTimeController_dtor(this);
 }
 }   // namespace f4m_140144b70
-
-// @f4 0x140144cb0
-// `anonymous namespace'::BSAutoCloseController::`scalar deleting destructor'
-namespace f4m_140144cc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSAutoCloseController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSAutoCloseController_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSAutoCloseController_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140144cc0
 
 // @f4 0x140144df0
 // `anonymous namespace'::DequeueStateChange   bgsopencloseform.cpp:340

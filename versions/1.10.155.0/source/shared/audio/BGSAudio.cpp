@@ -46,6 +46,8 @@ namespace { extern BGSDefaultObject PlayerVoiceHelmetReverb; }
 
 namespace {
 
+KeywordStringSearchNode::KeywordStringSearchNode(const BGSKeyword *apKey) : pKey(apKey), pValue(0) {}
+
 SettingT<INISettingCollection> fSidechainAttackSecs("fSidechainAttackSecs:Audio", 0.01f);
 SettingT<INISettingCollection> fSidechainReleaseSecs("fSidechainReleaseSecs:Audio", 3.0f);
 SettingT<INISettingCollection> fSidechainThresholdMinDB("fSidechainThresholdMinDB:Audio", -20.0f);

@@ -28,6 +28,14 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquesttarget.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template void BSTHashMapBase<BSTHashMapTraits<TESQuest *, QuestTargetArray *, BSTDefaultScatterTable<TESQuest *, QuestTargetArray *>>>::ForEach<FindNearestObjectiveFunctor>(FindNearestObjectiveFunctor &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<FindNearestObjectiveFunctor>(FindNearestObjectiveFunctor &) const;
 template void PlayerCharacter::ForEachQuestTarget<FindNearestObjectiveFunctor>(FindNearestObjectiveFunctor &);
@@ -49,7 +57,7 @@ template NiPointer<Hazard> & NiPointer<Hazard>::operator=(Hazard *);
 template bool NiPointer<Hazard>::operator!=(Hazard *) const;
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template NiPointer<Hazard>::operator Hazard *() const;
+template struct EmitConversion<NiPointer<Hazard>, Hazard *>;
 template Hazard * NiPointer<Hazard>::operator->() const;
 template Hazard * NiPointer<Hazard>::Acquire(Hazard *);
 template unsigned int BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> &&);

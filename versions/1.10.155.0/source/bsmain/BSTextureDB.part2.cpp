@@ -996,58 +996,6 @@ BSResource::ErrorCode StreamerRequest(TextureHandle& arHandle, const BSResource:
 }
 }   // namespace f4m_141c984c0
 
-// @f4 0x141c99d00
-// BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::~NativeDesc<BSGraphics::TextureHeader>   bstexturestreamertypes.h:137
-namespace f4m_141c99d10 {
-// Binary header of a streamed texture.
-namespace BSGraphics {
-struct TextureHeader {
-    uint64_t width;
-    uint64_t height;
-    uint64_t format;
-};
-}
-
-// Fixed-capacity engine string.
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
-
-namespace BSTextureStreamer {
-
-// One chunk of a streamed texture.
-class ChunkDesc {
-public:
-    ~ChunkDesc();
-    uint64_t offset;
-    uint64_t size;
-    uint64_t data;
-};
-
-// Header shared by every texture descriptor.
-class TextureDescHeader {
-public:
-    ~TextureDescHeader();
-    uint64_t width;
-    uint64_t height;
-    uint64_t flags;
-};
-
-template <class T>
-class NativeDesc : public TextureDescHeader {
-public:
-    ~NativeDesc() {}
-    ChunkDesc chunks[4];
-    BSFixedString name;
-};
-
-} // namespace BSTextureStreamer
-
-template class BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>;
-}   // namespace f4m_141c99d10
-
 // @f4 0x141c9c0b0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::Ent   bsresourcestreamer.h:460
 namespace f4m_141c9c0c0 {

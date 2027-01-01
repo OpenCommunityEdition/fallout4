@@ -8,11 +8,18 @@
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
+namespace LocalMapRendered { void UnregisterSink(BSTEventSink<Event> *); }
+namespace LocalMapPostRendered { void UnregisterSink(BSTEventSink<Event> *); }
 
 void PipboyCompanionService::Update() {
     PipboyDataManager::QInstance().Update();
     if (&QInstance())
         QInstance().ReceiveCompanionCommands();
+}
+
+PipboyCompanionService::~PipboyCompanionService() {
+    LocalMapRendered::UnregisterSink(this);
+    LocalMapPostRendered::UnregisterSink(this);
 }
 
 void PipboyCompanionService::OnClientStarted() {

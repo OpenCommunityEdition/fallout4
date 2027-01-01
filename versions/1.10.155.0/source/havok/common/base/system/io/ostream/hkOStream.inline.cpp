@@ -24,13 +24,21 @@ class __declspec(dllexport) hkTransformd;
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template hkRefPtr<hkStreamWriter>::hkRefPtr(hkStreamWriter *);
 template hkRefPtr<hkStreamWriter>::hkRefPtr();
 template hkRefPtr<hkStreamWriter>::~hkRefPtr();
 template void hkArrayBase<char>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkStreamWriter>::operator=(hkStreamWriter *);
 template void hkRefPtr<hkStreamWriter>::operator=(hkRefNew<hkStreamWriter>);
-template hkRefPtr<hkStreamWriter>::operator hkStreamWriter *() const;
+template struct EmitConversion<hkRefPtr<hkStreamWriter>, hkStreamWriter *>;
 template hkStreamWriter * hkRefPtr<hkStreamWriter>::operator->() const;
 template hkFileSystem & hkSingleton<hkFileSystem>::getInstance();
 template int hkArrayBase<unsigned char *>::getSize() const;

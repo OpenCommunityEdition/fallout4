@@ -1148,71 +1148,6 @@ extern "C" int PipboyInventoryData_ProcessEvent_2(Cls_140c0d000* self, Arg_140c0
 }
 }   // namespace f4m_140c0d000
 
-// @f4 0x140c0d0d0
-// PipboyInventoryData::ProcessEvent   pipboyinventorydata.cpp:2462
-namespace f4m_140c0d0e0 {
-void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
-extern uint32_t hPlayer;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_3(char* arg0, char* arg1)
-{
-    uint32_t value1 = hPlayer;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
-    if (value2 == value1) {
-        char* value3 = *reinterpret_cast<char**>((arg1 + 0x8));
-        if (value3 != 0) {
-            char* value4 = *reinterpret_cast<char**>(value3);
-            uint32_t result5 = (*reinterpret_cast<uint32_t (***)(char*)>(value3))[4](value3);
-            if (result5 != 1) {
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x2B);
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x1D);
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x30);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140c0d0e0
-
-// @f4 0x140c0d140
-// PipboyInventoryData::ProcessEvent   pipboyinventorydata.cpp:2495
-namespace f4m_140c0d150 {
-void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
-extern uint32_t hPlayer;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_4(char* arg0, char* arg1)
-{
-    uint32_t value1 = hPlayer;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x4));
-    if (value2 == value1) {
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x2B);
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x1D);
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x30);
-    }
-    return 0;
-}
-}   // namespace f4m_140c0d150
-
-// @f4 0x140c0d1a0
-// PipboyInventoryData::ProcessEvent   pipboyinventorydata.cpp:2544
-namespace f4m_140c0d1b0 {
-void PipboyDataGroup_LockDataGroup(char*);
-void PipboyDataGroup_UnlockDataGroup(char*);
-void PipboyInventoryData_RepopulateItem(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_5(char* arg0, char* arg1)
-{
-    PipboyDataGroup_LockDataGroup((arg0 - 0xC0));
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    PipboyInventoryData_RepopulateItem((arg0 - 0xC0), value2);
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0xC0));
-    return 0;
-}
-}   // namespace f4m_140c0d1b0
-
 // @f4 0x140c0d1f0
 // PipboyInventoryData::ProcessEvent   pipboyinventorydata.cpp:2613
 namespace f4m_140c0d200 {
@@ -1490,22 +1425,6 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const BGSInventoryItemEve
     return kContinue;
 }
 }   // namespace f4m_140c0d2f0
-
-// @f4 0x140c0d750
-// PipboyInventoryData::ProcessEvent   pipboyinventorydata.cpp:2479
-namespace f4m_140c0d760 {
-void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_7(char* arg0)
-{
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x2B);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x1D);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x30);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x2C);
-    return 0;
-}
-}   // namespace f4m_140c0d760
 
 // @f4 0x140c0d7a0
 // PipboyInventoryData::AddItemToData   pipboyinventorydata.cpp:611

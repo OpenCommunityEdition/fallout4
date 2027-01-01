@@ -26,6 +26,14 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #endif
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> *, unsigned int, char const *const &, BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::GetAt<NiObjectNET *>(BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> const *, unsigned int, char const *const &, NiObjectNET *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::NoOpPreviousValueFunctor>(char const *const &, NiObjectNET *const &, BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::NoOpPreviousValueFunctor &);
@@ -41,6 +49,8 @@ template BSTSmartPointer<NiBinaryStream, ::BSTSmartPointerAutoPtr> const & BSTSm
 template NiPointer<BSNodeReferences> & NiPointer<BSNodeReferences>::operator=(BSNodeReferences *);
 template NiPointer<BSReference> & NiPointer<BSReference>::operator=(BSReference *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::NoOpPreviousValueFunctor::operator=(NiObjectNET *const &);
+template struct EmitConversion<NiPointer<BSNodeReferences>, BSNodeReferences *>;
+template struct EmitConversion<NiPointer<BSReference>, BSReference *>;
 template BSNodeReferences * NiPointer<BSNodeReferences>::operator->() const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(char const *const &, NiObjectNET *const &) const;
 template NiBinaryStream * BSTSmartPointerAutoPtr<NiBinaryStream>::Acquire(NiBinaryStream *&);

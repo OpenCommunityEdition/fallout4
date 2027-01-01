@@ -2,6 +2,7 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshtexture.h"
 
 extern hkClass hkMemoryMeshTextureClass;
@@ -29,6 +30,10 @@ void hkMemoryMeshTexture::setTextureCoordChannel(int aiValue) {
 hkMemoryMeshTexture::Sampler::Sampler(const hkStringPtr &arStringPtr) : m_imgFilename(arStringPtr) {}
 
 void hkMemoryMeshTexture::Sampler::sample(const hkVector4f &arVector4f, hkVector4f &arVector4f2) const {}
+
+hkMeshTexture::Sampler *hkMemoryMeshTexture::createSampler() const {
+    return new hkMemoryMeshTexture::Sampler(m_filename);
+}
 
 const hkClass *hkMemoryMeshTexture::getClassType() const {
     return &hkMemoryMeshTextureClass;

@@ -153,29 +153,6 @@ WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool use
 }
 }   // namespace f4m_1407d1400
 
-// @f4 0x1407d16e0
-// BGSAutoWater::CloneWaterRipples   bgsautowater.cpp:464
-namespace f4m_1407d16f0 {
-struct Part;
-int NiObject_Clone(Part* part);
-
-// An object with an optional part at +0x28.  src: reasoned name
-struct Owner {
-    char unknown000[0x28];
-    Part* part;
-
-    int BGSAutoWater_CloneWaterRipples();
-};
-
-// Hands the part on when there is one.
-int Owner::BGSAutoWater_CloneWaterRipples()
-{
-    if (part)
-        return NiObject_Clone(part);
-    return 0;
-}
-}   // namespace f4m_1407d16f0
-
 // @f4 0x1407d2250
 // `anonymous namespace'::BoundBuilder::BoundBuilder   bgsautowater.cpp:140
 namespace f4m_1407d2260 {

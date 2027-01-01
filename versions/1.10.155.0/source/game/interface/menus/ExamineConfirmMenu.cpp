@@ -11,6 +11,8 @@ ExamineConfirmMenu::InitData::InitData(const char *apConfirmQuestion, const char
                                        ConfirmQuestion(apConfirmQuestion), ButtonLabel(apButtonLabel),
                                        ConfirmType(ExamineConfirmMenu::CONFIRM_SIMPLE), HasCancelButton(aHasCancelButton) {}
 
+ExamineConfirmMenu::~ExamineConfirmMenu() {}
+
 void ExamineConfirmMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("onAcceptPress", 0);
     MapCodeMethodToASFunction("onCancelPress", 1);

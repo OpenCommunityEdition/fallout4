@@ -8,6 +8,7 @@ class __declspec(dllexport) CombatAnimation;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
@@ -29,3 +30,4 @@ template BSScrapArray<TESIdleForm const *>::BSScrapArray();
 template BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::BSTArray();
 template unsigned int BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::Add(AnimationSystemUtils::UtilsClipData const &);
 template void BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<TESIdleForm const *, 8>::Swap(TESIdleForm const **, TESIdleForm const **);

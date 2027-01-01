@@ -991,57 +991,6 @@ bool check_v48(BaseV48* self) {
 }
 }   // namespace f4m_1410c4d80
 
-// @f4 0x1410c4f00
-// CombatBehaviorRepeat::SaveGame   combatbehaviorflowcontrol.cpp:745
-namespace f4m_1410c4f10 {
-struct SaveBuffer
-{
-    void* unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t position;
-
-    void BGSSaveGameBuffer_ExpandBuffer(uint32_t required);
-
-    template <class T>
-    void WriteValue(T value)
-    {
-        uint32_t end = position + sizeof(T);
-        if (end > capacity)
-            BGSSaveGameBuffer_ExpandBuffer(end);
-        *reinterpret_cast<T*>(data + position) = value;
-        position = end;
-    }
-};
-
-struct SavedState
-{
-    void AITimer_SaveGame(SaveBuffer* buffer);
-};
-
-struct SavedBase
-{
-    uint32_t unk00;
-
-    void CombatFlagsT_SaveGame(SaveBuffer* buffer);
-};
-
-struct SavedValue : SavedBase
-{
-    float unk04;
-    SavedState unk08;
-
-    void CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer);
-};
-
-void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer)
-{
-    CombatFlagsT_SaveGame(buffer);
-    buffer->WriteValue(unk04);
-    unk08.AITimer_SaveGame(buffer);
-}
-}   // namespace f4m_1410c4f10
-
 // @f4 0x1410c4fc0
 // CombatBehaviorWaitForCondition::Update   combatbehaviorflowcontrol.cpp:777
 namespace f4m_1410c4fd0 {

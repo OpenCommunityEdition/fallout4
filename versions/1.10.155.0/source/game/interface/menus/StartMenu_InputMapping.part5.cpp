@@ -7,37 +7,6 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x140bbf710
-// StartMenuBase::SendInputMappings   startmenu_inputmapping.cpp:181
-namespace f4m_140bbf720 {
-// StartMenuBase_SendInputMappings: passes the call on to the object held at +0x40.
-// src: reasoned (name unknown)
-struct Inner_140bbf720 {
-    uint64_t unk00;  // 00
-
-    void nsStartMenu_InputMapping_DoSendInputMappings();
-};
-
-struct Object_140bbf720 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    Inner_140bbf720* inner;  // 40
-
-    void StartMenuBase_SendInputMappings();
-};
-
-void Object_140bbf720::StartMenuBase_SendInputMappings()
-{
-    inner->nsStartMenu_InputMapping_DoSendInputMappings();
-}
-}   // namespace f4m_140bbf720
-
 // @f4 0x140bbf720
 // StartMenuBase::StartRemapMode   startmenu_inputmapping.cpp:188
 namespace f4m_140bbf730 {
@@ -230,38 +199,6 @@ void Table_140bbfe80::ControlMap_ForEachRemappableEntry(Request_140bbfe80* reque
     }
 }
 }   // namespace f4m_140bbfe80
-
-// @f4 0x140bc02c0
-// nsStartMenu_InputMapping::RemapHandler::RemapHandler   startmenu_inputmapping.cpp:109
-namespace f4m_140bc02d0 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	char pad0c[0x4];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
-	volatile unsigned __int64 u20;
-	volatile unsigned int u28;
-	char pad2c[0x14];
-	volatile unsigned __int64 u40;
-	volatile unsigned int u48;
-};
-extern void* DAT_142d26008[];
-
-Object* nsStartMenu_InputMapping_RemapHandler_ctor(Object* apThis)
-{
-	apThis->u8 = 0xffffffff;
-	apThis->pVtable = DAT_142d26008;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	return apThis;
-}
-}   // namespace f4m_140bc02d0
 
 // @f4 0x140bc0ea0
 // nsStartMenu_InputMapping::RemapHandler::StartRemapMode   startmenu_inputmapping.cpp:115

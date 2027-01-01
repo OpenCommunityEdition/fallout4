@@ -7,27 +7,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc2bf0
-// NiDirectionalLight::CopyMembers   nidirectionallight.cpp:43
-namespace f4m_141bc2c00 {
-extern "C" void NiLight_CopyMembers(void* self, void* other);
-
-struct Object_141ba84d0 {
-    uint8_t unk00[0x170];
-    uint32_t unk170;
-    uint32_t unk174;
-    uint32_t unk178;
-};
-
-extern "C" void NiDirectionalLight_CopyMembers(Object_141ba84d0* self, Object_141ba84d0* other)
-{
-    NiLight_CopyMembers(self, other);
-    other->unk170 = self->unk170;
-    other->unk174 = self->unk174;
-    other->unk178 = self->unk178;
-}
-}   // namespace f4m_141bc2c00
-
 // @f4 0x141bc2d60
 // NiDirectionalLight::NiDirectionalLight   nidirectionallight.cpp:23
 namespace f4m_141bc2d70 {

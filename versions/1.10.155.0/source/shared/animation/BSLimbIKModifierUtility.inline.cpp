@@ -25,6 +25,14 @@ class __declspec(dllexport) hkbCharacter;
 #include "shared/animation/bslimbikmodifierutility.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -33,5 +41,5 @@ template BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::BSTSingletonSDM
 template BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::~BSTSingletonSDMOpStaticBuffer();
-template hkRefPtr<hkbBehaviorGraph>::operator hkbBehaviorGraph *() const;
+template struct EmitConversion<hkRefPtr<hkbBehaviorGraph>, hkbBehaviorGraph *>;
 template hkbBehaviorGraph * hkRefPtr<hkbBehaviorGraph>::val() const;

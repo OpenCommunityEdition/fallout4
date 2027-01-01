@@ -4,10 +4,8 @@
 "?finishLoadedObjecthkxAttributeGroup_f@f4m_141a9b620@@YAXPEAX@Z": "finishLoadedObjecthkxAttributeGroup",
 "?hkClass_ctor@f4m_142aea170@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@f4m_141a9b620@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_ctor@f4m_141a9b670@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkxAttributeGroupClass_Members@f4m_142aea170@@3PAEA": "hkxAttributeGroupClass_Members",
 "?hkxAttributeGroupClass_f@f4m_142aea170@@3PAEA": "?hkxAttributeGroupClass@@3VhkClass@@B",
-"?hkxAttributeGroup_ctor@f4m_141a9b670@@YAPEAXPEAX@Z": "??0hkxAttributeGroup@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkxAttributeGroup_dtor@f4m_141a9b640@@YAXXZ": "??1hkxAttributeGroup@@QEAA@XZ",
 "?init_hkxAttributeGroupClass@f4m_142aea170@@YAXXZ": "`dynamic initializer for 'hkxAttributeGroupClass''"
 }

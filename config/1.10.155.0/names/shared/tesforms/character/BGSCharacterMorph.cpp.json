@@ -24,7 +24,6 @@
 "?CalcWeightedTransform@TransformMinMax@BGSCharacterMorph@f4m_1402a3300@@QEBAXAEAUTransform@23@AEBU423@M@Z": "?CalcWeightedTransform@TransformMinMax@BGSCharacterMorph@@QEBAXAEAUTransform@2@AEBU32@M@Z",
 "?DAT_145c08da4@f4m_1402a3ca0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_1402a3ca0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?GetBodyMorphName@f4m_1402a3690@@YAPEBDH@Z": "?GetWeightComponentName@BGSCharacterMorph@@YAPEBDW4WeightComponent@1@@Z",
 "?GetEffectiveAxes@FacialBoneRegion@BGSCharacterMorph@f4m_1402a35e0@@QEBAIXZ": "?GetEffectiveAxes@FacialBoneRegion@BGSCharacterMorph@@QEBAIXZ",
 "?NiPoint3_ZERO@f4m_1402a3ca0@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?lambda_6527b89e_ctor@f4m_1402a36d0@@YAPEAXPEAPEAXPEAX@Z": "<lambda_6527b89e81db528ae9f4028ab089c054>::<lambda_6527b89e81db528ae9f4028ab089c054>",
@@ -33,7 +32,6 @@
 "?lambda_8bf1454f_op_call@f4m_1402a35e0@@YA?AW4ForEachResult@BSContainer@1@PEBUAxesCollector@?A0x@BGSCharacterMorph@1@AEBVBSFixedString@@PEAUTransformMinMax@61@@Z": "<lambda_8bf1454f4e2b9db751881e4c08c0fa4c>::operator()",
 "?lambda_8bf1454f_op_call@f4m_1402a38a0@@YA?AW4ForEachResult@BSContainer@1@PEBUAxesCollector@?A0x@BGSCharacterMorph@1@AEBVBSFixedString@@PEAUTransformMinMax@61@@Z": "<lambda_8bf1454f4e2b9db751881e4c08c0fa4c>::operator()",
 "?ppBodyMorphRegionNamesA@f4m_1402a36b0@@3PAPEAXA": "ppBodyMorphRegionNamesA",
-"?ppWeightComponentNamesA@f4m_1402a3690@@3QBQEBDB": "ppWeightComponentNamesA",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "DEG_TO_RAD_f": "DEG_TO_RAD"
 }

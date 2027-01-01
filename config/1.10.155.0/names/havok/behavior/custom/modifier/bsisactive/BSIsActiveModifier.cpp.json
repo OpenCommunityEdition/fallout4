@@ -1,18 +1,13 @@
 {
 "2": {
 "??0BSIsActiveModifier@f4m_141f68ab0@@QEAA@XZ": "??0BSIsActiveModifier@@QEAA@XZ",
-"?AllocAndConstruct_141f68c00@f4m_141f68c00@@YAPEAXPEAX@Z": "?cloneNode@BSIsActiveModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSIsActiveModifier_ctor@IsActiveModifier_141f68b00@f4m_141f68b00@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSIsActiveModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?BSIsActiveModifier_ctor_2@f4m_141f68c60@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BSIsActiveModifier@@IEAA@AEBV0@@Z",
-"?DAT_142def588@f4m_141f68c60@@3PAPEAXA": "??_7hkbModifier@@6B@",
 "?DAT_142ea5198@f4m_141f68ab0@@3PAEA": "??_7BSIsActiveModifier@@6B@",
 "?DAT_142ea5198@f4m_141f68b00@@3QEBXEB": "??_7BSIsActiveModifier@@6B@",
-"?DAT_142ea5198@f4m_141f68c60@@3PAPEAXA": "??_7BSIsActiveModifier@@6B@",
 "?DeleteBSIsActiveModifier@f4m_141f68d80@@YAPEAXPEAXI@Z": "??_EBSIsActiveModifier@@UEAAPEAXI@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f68d80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbNode_ctor@f4m_141f68ab0@@YAXPEAXH@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
 "?hkbNode_ctor_2@f4m_141f68b00@@YAXPEAUHavokModifierBase@1@UHavokFinishLoadingFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbNode_ctor_3@f4m_141f68c60@@YAXXZ": "??0hkbNode@@IEAA@AEBV0@@Z",
 "?hkbNode_dtor@f4m_141f68d80@@YAXPEAX@Z": "??1hkbNode@@UEAA@XZ",
 "BSIsActiveModifier_ctor_2": "??0BSIsActiveModifier@@IEAA@AEBV0@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

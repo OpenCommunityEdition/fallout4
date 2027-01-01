@@ -792,28 +792,6 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 }
 }   // namespace f4m_140c63390
 
-// @f4 0x140c63440
-// MagicCaster::CastWornEnchantment   magiccaster.cpp:294
-namespace f4m_140c63450 {
-void MagicCaster_FindTargets(char*, float, uint32_t*, char*, uint8_t, uint8_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_CastWornEnchantment(char* arg0, char* arg1, char* arg2, uint8_t arg3)
-{
-    uint32_t out1;
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<char**>((arg0 + 0x28)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 0;
-        (*reinterpret_cast<void (***)(char*, char*)>(arg0))[17](arg0, arg1);
-        out1 = 0x0;
-        MagicCaster_FindTargets(arg0, 0.0f, &out1, arg2, arg3, 0x0);
-    }
-}
-}   // namespace f4m_140c63450
-
 // @f4 0x140c636f0
 // MagicCaster::ReleaseCast   magiccaster.cpp:370
 namespace f4m_140c63700 {
@@ -966,33 +944,6 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
     return success;
 }
 }   // namespace f4m_140c63700
-
-// @f4 0x140c63900
-// MagicCaster::InterruptCast   magiccaster.cpp:442
-namespace f4m_140c63910 {
-void BSSoundHandle_Stop(char*);
-void MagicCaster_FinishCast(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_InterruptCast(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[9](arg0);
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-        BSSoundHandle_Stop((value4 + 0x8));
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-        BSSoundHandle_Stop((value6 + 0x10));
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
-        BSSoundHandle_Stop((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 9;
-        (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(arg0))[10](arg0, 0, 0, 0);
-        MagicCaster_FinishCast(arg0);
-    }
-}
-}   // namespace f4m_140c63910
 
 // @f4 0x140c63970
 // MagicCaster::ProcessQuickRelease   magiccaster.cpp:2053

@@ -9,7 +9,9 @@ class __declspec(dllexport) TESClass;
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -31,7 +33,9 @@ class __declspec(dllexport) TESClass;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesclass.h"
 
+template void ArrayQuickSortRecursive<FollowerDist, ArrayQuickSortFunctor<FollowerDist>, BSScrapArrayAllocator>(BSTArray<FollowerDist, BSScrapArrayAllocator> &, ArrayQuickSortFunctor<FollowerDist> const &, unsigned int, unsigned int);
 template Actor const * BSBetaDyncast<Actor const *, ActorValueOwner const *>(ActorValueOwner const *);
+template void QuickSort<FollowerDist, ArrayQuickSortFunctor<FollowerDist>, BSScrapArrayAllocator>(BSTArray<FollowerDist, BSScrapArrayAllocator> &, ArrayQuickSortFunctor<FollowerDist> const &);
 template void QuickSort<FollowerDist, BSScrapArrayAllocator>(BSTArray<FollowerDist, BSScrapArrayAllocator> &);
 template BSScrapArray<FollowerDist>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<FollowerDist, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
@@ -45,3 +49,4 @@ template bool BSTArray<FollowerDist, BSScrapArrayAllocator>::InitialReserve(unsi
 template bool BSTArray<FollowerDist, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<FollowerDist, BSScrapArrayAllocator>::SetSize(unsigned int);
 template void BSTArray<FollowerDist, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<FollowerDist, 24>::Swap(FollowerDist *, FollowerDist *);

@@ -465,53 +465,6 @@ bool BGSTextureSet::Load(TESFile* file)
 }
 }   // namespace f4m_1404c30a0
 
-// @f4 0x1404c3450
-// BGSTextureSet::InitItemImpl   bgstextureset.cpp:225
-namespace f4m_1404c3460 {
-void BGSTextureSet_GetTexturesFromMaterial();
-
-void BGSTextureSet_InitItemImpl(void)
-{
-    BGSTextureSet_GetTexturesFromMaterial();
-    return;
-}
-}   // namespace f4m_1404c3460
-
-// @f4 0x1404c3550
-// BGSTextureSet::UnClone3D   bgstextureset.cpp:284
-namespace f4m_1404c3560 {
-struct Form;
-struct Reference;
-
-extern __declspec(thread) int32_t etMemContextS;
-
-void TESObject_ClearRequesterHandle(Form* form, Reference* reference);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-void BGSTextureSet_UnClone3D(Form* form, Reference* reference)
-{
-    AllocationContextScope context;
-    context.Enter(0x5c);
-    TESObject_ClearRequesterHandle(form, reference);
-    context.Leave();
-}
-}   // namespace f4m_1404c3560
-
 // @f4 0x1404c35a0
 // BGSTextureSet::GetTESTexture   bgstextureset.cpp:294
 namespace f4m_1404c35b0 {
@@ -552,24 +505,6 @@ SlotEntry_1404c35d0* BGSTextureSet_GetBGSTextureFilename(SlotOwner_1404c35d0* ow
     return result;
 }
 }   // namespace f4m_1404c35d0
-
-// @f4 0x1404c3680
-// BGSTextureSet::GetAsShaderTextureSet   bgstextureset.cpp:332
-namespace f4m_1404c3690 {
-struct Record_1404c3690
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60;
-    unsigned char member;
-};
-
-// src: reasoned - returns the embedded member address, preserving null inputs.
-void* GetOptionalEmbeddedMember(Record_1404c3690* record)
-{
-    if (record)
-        return &record->member;
-    return 0;
-}
-}   // namespace f4m_1404c3690
 
 // @f4 0x1404c37f0
 // BGSTextureSet::GetTextureFilenameFS   bgstextureset.cpp:404
@@ -933,28 +868,6 @@ void BGSTextureSet::GetTexturesFromMaterial()
         BSMaterialDB::Demand(tertiaryName.QString(), *(BSShaderData*)&secondaryName, false);
 }
 }   // namespace f4m_1404c3c10
-
-// @f4 0x1404c40f0
-// BGSTextureSet::ClearNullTextureSet   bgstextureset.cpp:547
-namespace f4m_1404c4100 {
-extern void* BGSTextureSet_pNullTextureSet;
-
-void BGSTextureSet_ClearNullTextureSet()
-{
-    BGSTextureSet_pNullTextureSet = 0;
-}
-}   // namespace f4m_1404c4100
-
-// @f4 0x1404c4110
-// BGSTextureSet::GetNullTextureSet   bgstextureset.cpp:553
-namespace f4m_1404c4120 {
-extern void* BGSTextureSet_pNullTextureSet;
-
-void* BGSTextureSet_GetNullTextureSet()
-{
-    return BGSTextureSet_pNullTextureSet;
-}
-}   // namespace f4m_1404c4120
 
 // @f4 0x1404c4620
 // BGSTextureSet::`scalar deleting destructor'

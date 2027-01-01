@@ -20,6 +20,7 @@ struct __declspec(dllexport) hkContainerHeapAllocator;
 class __declspec(dllexport) hkBuiltinTypeRegistry;
 class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hknpShape;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
@@ -62,6 +63,14 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add<bhkNPCollisionObject *>(bhkNPCollisionObject *);
@@ -146,7 +155,9 @@ template hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> & hkHa
 template bool BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator!=(BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>> const &) const;
 template hkRefPtr<hknpShape const> & BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hknpBodyCinfo & hkArrayBase<hknpBodyCinfo>::operator[](int);
-template hkRefPtr<hknpShape>::operator hknpShape *() const;
+template struct EmitConversion<NiPointer<bhkNPCollisionObject>, bhkNPCollisionObject *>;
+template struct EmitConversion<hkRefPtr<hkObjectResource>, hkObjectResource *>;
+template struct EmitConversion<hkRefPtr<hknpShape>, hknpShape *>;
 template NiCollisionObject * NiPointer<NiCollisionObject>::operator->() const;
 template hkObjectResource * hkRefPtr<hkObjectResource>::operator->() const;
 template NiPointer<bhkNPCollisionObject> const & BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator*() const;

@@ -270,62 +270,6 @@ void hclTransitionConstraintInstanceData::forceAnimate()
 }
 }   // namespace f4m_141f8f530
 
-// @f4 0x141f8f6b0
-// hclTransitionConstraintSet::createInstanceData   hcltransitionconstraintsetcpu.cpp:114
-namespace f4m_141f8f6c0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-// Havok's allocator interface.  src: Havok SDK naming (reasoned from the slot this code calls)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
-
-// The slot of the calling thread's memory router.
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// The per-thread set of allocators.
-struct hkMemoryRouter {
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* heap;
-};
-
-struct ConstraintSetState;
-class hclTransitionConstraintSet;
-
-// The constructor of the 0x30-byte state object, called on raw memory.
-ConstraintSetState* hclTransitionConstraintInstanceData_ctor(ConstraintSetState* memory, void* context, hclTransitionConstraintSet* owner);
-
-// A cloth constraint set that blends between two states.  src: RTTI (the class owning this virtual function)
-class hclTransitionConstraintSet {
-public:
-    ConstraintSetState* hclTransitionConstraintSet_createInstanceData(void* context);
-};
-
-// Creates the set's state object for the given context on the calling thread's heap; null when out of memory.
-ConstraintSetState* hclTransitionConstraintSet::hclTransitionConstraintSet_createInstanceData(void* context)
-{
-    void* memory = hkMemoryRouter::getInstance().heap->blockAlloc(0x30);
-    if (memory) {
-        return hclTransitionConstraintInstanceData_ctor(static_cast<ConstraintSetState*>(memory), context, this);
-    }
-    return 0;
-}
-}   // namespace f4m_141f8f6c0
-
 // @f4 0x141f8f7a0
 // hclTransitionConstraintSet::apply   hcltransitionconstraintsetcpu.cpp:121
 namespace f4m_141f8f7b0 {

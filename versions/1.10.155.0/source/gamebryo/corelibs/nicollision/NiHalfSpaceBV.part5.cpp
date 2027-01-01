@@ -5,47 +5,6 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141bee4b0
-// NiHalfSpaceBV::CreateFromStream   nihalfspacebv.cpp:890
-namespace f4m_141bee4c0 {
-class Result2;
-
-class Result2
-{
-
-public:
-	virtual void V0(unsigned __int64);
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern char NiPoint3_ZERO[];
-extern char NiPoint3_UNIT_Y[];
-void MemoryManager_UpdateInitState(void*, void*);
-Result2* NiHalfSpaceBV_ctor(unsigned __int64, void*, void*);
-
-Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x28, 0, false);
-	Result2* v0;
-	if (r1)
-	{
-	Result2* r2 = NiHalfSpaceBV_ctor(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-	v0 = r2;
-	}
-	else
-	{
-	v0 = 0;
-	}
-	v0->V0(auiArg0);
-	return v0;
-}
-}   // namespace f4m_141bee4c0
-
 // @f4 0x141bee650
 // NiHalfSpaceBV::UpdateWorldData   nihalfspacebv.cpp:60
 namespace f4m_141bee660 {

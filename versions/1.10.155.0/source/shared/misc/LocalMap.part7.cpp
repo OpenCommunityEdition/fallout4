@@ -11,42 +11,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x1401dcb00
-// LocalMapCamera::Reset   localmap.cpp:273
-namespace f4m_1401dcb10 {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
-// src: reasoned (name unknown)
-class Inner_1401dcb10 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();  // 48
-};
-
-struct Object_1401dcb10 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    Inner_1401dcb10* inner;  // 28
-
-    void LocalMapCamera_Reset();
-};
-
-void Object_1401dcb10::LocalMapCamera_Reset()
-{
-    inner->Unk09();
-}
-}   // namespace f4m_1401dcb10
-
 // @f4 0x1401dcb20
 // LocalMapCamera::SetInitialPosition   localmap.cpp:237
 namespace f4m_1401dcb30 {
@@ -320,32 +284,6 @@ void LocalMapCamera::SetZRotation(float afRot)
 }
 }   // namespace f4m_1401dcba0
 
-// @f4 0x1401dcd50
-// LocalMapCamera::SetExtents   localmap.cpp:279
-namespace f4m_1401dcd60 {
-extern float DAT_1436da5c8;
-
-uint32_t LocalMapCamera_SetExtents(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x44) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value11;
-    const float value13 = DAT_1436da5c8;
-    const float value14 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    *reinterpret_cast<float*>(arg1 + 0x40) = (value13 + value14);
-    return value11;
-}
-}   // namespace f4m_1401dcd60
-
 // @f4 0x1401dcd90
 // LocalMapCamera::SetMinFrustum   localmap.cpp:287
 namespace f4m_1401dcda0 {
@@ -441,43 +379,6 @@ int NearestCellSort_f(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
     return (d2 > d1) ? 1 : -1;
 }
 }   // namespace f4m_1401ddeb0
-
-// @f4 0x1401de6b0
-// LocalMapCamera::DefaultState::Begin   localmap.cpp:127
-namespace f4m_1401de6c0 {
-extern "C" {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-}
-
-// LocalMapCamera's default local-map view state.  src: RTTI (virtual function slot 9)
-class LocalMapCamera {
-public:
-    void DefaultState();
-
-private:
-    uint64_t unk00; // 0x00
-    uint64_t unk08; // 0x08
-    uint64_t unk10; // 0x10
-    uint64_t unk18; // 0x18
-    uint64_t unk20; // 0x20
-    uint64_t unk28; // 0x28
-    uint32_t unk30; // 0x30
-    float zoom;     // 0x34
-    float yaw;      // 0x38
-    float pitch;    // 0x3c
-    float blend;    // 0x40
-};
-
-void LocalMapCamera::DefaultState() {
-    zoom = NiPoint3_ZERO;
-    yaw = DAT_145c08da4;
-    pitch = DAT_145c08da8;
-    float& blendRef = blend;
-    blendRef = 0.5f;
-}
-}   // namespace f4m_1401de6c0
 
 // @f4 0x1401de6f0
 // RenderLocalMapScene   localmap.cpp:375
@@ -843,32 +744,6 @@ BSContainer::ForEachResult Unknown1401def90Arena::BSTObjectArena_ForEach_2(const
 }
 }   // namespace f4m_1401def90
 
-// @f4 0x1401df440
-// `anonymous namespace'::AccumulateSceneFunctor::AccumulateSceneFunctor   localmap.cpp:328
-namespace f4m_1401df450 {
-extern uint64_t tes_f;
-uint64_t TES_GetWorldSpace(uint64_t);
-
-uint64_t * AccumulateSceneFunctor_ctor(uint64_t *argument1,uint64_t argument2)
-
-{
-  int64_t value1;
-  
-  *argument1 = argument2;
-  *(uint8_t *)(argument1 + 1) = 1;
-  value1 = TES_GetWorldSpace((uint64_t)(tes_f));
-  if (value1 != 0) {
-    value1 = TES_GetWorldSpace((uint64_t)(tes_f));
-    if ((*(uint8_t *)(value1 + 0x88) & 0x40) != 0) {
-      *(uint8_t *)(argument1 + 1) = 0;
-      return argument1;
-    }
-  }
-  *(uint8_t *)(argument1 + 1) = 1;
-  return argument1;
-}
-}   // namespace f4m_1401df450
-
 // @f4 0x1401df560
 // `anonymous namespace'::ScopedCull::ScopedCull   localmap.cpp:60
 namespace f4m_1401df570 {
@@ -943,60 +818,6 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
     return object;
 }
 }   // namespace f4m_1401df570
-
-// @f4 0x1401df770
-// `anonymous namespace'::ScopedCull::~ScopedCull   localmap.cpp:65
-namespace f4m_1401df780 {
-typedef uint64_t (*MemberCallback1401df780_17)(uint64_t, uint32_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface1401df780_4c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface1401df780_37 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void ScopedCull_dtor(uint64_t arg1)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arg1);
-    (*reinterpret_cast<const MemberCallback1401df780_17*>(value171 + 0x168))(value131, static_cast<uint32_t>(value201));
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value291 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-        if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
-            reinterpret_cast<DispatchInterface1401df780_37*>(value291)->Invoke();
-        }
-    }
-    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value581 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
-        if (!(atomicValue671 != 0)) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
-            reinterpret_cast<DispatchInterface1401df780_4c*>(value581)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_1401df780
-
-// @f4 0x1401df8f0
-// NiPointer<BSShaderAccumulator>::operator BSShaderAccumulator *   nismartpointer.h:125
-namespace f4m_1401df900 {
-void *NiPointer_op_convert(void **self)
-{
-    return *self;
-}
-}   // namespace f4m_1401df900
 
 // @f4 0x1401df930
 // `anonymous namespace'::AccumulateSceneFunctor::operator()   localmap.cpp:337
@@ -1111,76 +932,6 @@ BSContainer::ForEachResult AccumulateSceneFunctor::operator()(TESObjectCELL& arC
 }
 }   // namespace f4m_1401df940
 
-// @f4 0x1401e0140
-// LocalMapCamera::`scalar deleting destructor'
-namespace f4m_1401e0150 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    Object3* m50; // +0x50
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
-};
-
-struct Object3
-{
-    virtual void* vf0(int);
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5fc88[];
-extern unsigned char DAT_1438cc980[];
-void* TESCamera_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* LocalMapCamera_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142c5fc88;
-    if (apArg1->m58 != 0)
-    {
-        Object2* value = apArg1->m58;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m58->m8);
-        if (count0 == 0)
-        {
-            value->vf1(apArg2);
-        }
-    }
-    if (apArg1->m50 != 0)
-    {
-        Object3* value3 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m10) == 0)
-        {
-            value3->vf0(1);
-        }
-    }
-    TESCamera_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1401e0150
-
 // @f4 0x1401e04c0
 // BSTObjectArena<TESObjectCELL *,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_1401e04d0 {
@@ -1241,94 +992,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_1401e04d0
-
-// @f4 0x1401e0640
-// ShadowSceneNode::GetDisableLightUpdate   shadowscenenode.h:389
-namespace f4m_1401e0650 {
-// Stand-in for the object this getter reads. Only the byte at 0x225 is known;
-// the preceding region is modelled with named fields at their offsets.
-struct Unk1401e0650 {
-    uintptr_t unk000;
-    uintptr_t unk008;
-    uintptr_t unk010;
-    uintptr_t unk018;
-    uintptr_t unk020;
-    uintptr_t unk028;
-    uintptr_t unk030;
-    uintptr_t unk038;
-    uintptr_t unk040;
-    uintptr_t unk048;
-    uintptr_t unk050;
-    uintptr_t unk058;
-    uintptr_t unk060;
-    uintptr_t unk068;
-    uintptr_t unk070;
-    uintptr_t unk078;
-    uintptr_t unk080;
-    uintptr_t unk088;
-    uintptr_t unk090;
-    uintptr_t unk098;
-    uintptr_t unk0a0;
-    uintptr_t unk0a8;
-    uintptr_t unk0b0;
-    uintptr_t unk0b8;
-    uintptr_t unk0c0;
-    uintptr_t unk0c8;
-    uintptr_t unk0d0;
-    uintptr_t unk0d8;
-    uintptr_t unk0e0;
-    uintptr_t unk0e8;
-    uintptr_t unk0f0;
-    uintptr_t unk0f8;
-    uintptr_t unk100;
-    uintptr_t unk108;
-    uintptr_t unk110;
-    uintptr_t unk118;
-    uintptr_t unk120;
-    uintptr_t unk128;
-    uintptr_t unk130;
-    uintptr_t unk138;
-    uintptr_t unk140;
-    uintptr_t unk148;
-    uintptr_t unk150;
-    uintptr_t unk158;
-    uintptr_t unk160;
-    uintptr_t unk168;
-    uintptr_t unk170;
-    uintptr_t unk178;
-    uintptr_t unk180;
-    uintptr_t unk188;
-    uintptr_t unk190;
-    uintptr_t unk198;
-    uintptr_t unk1a0;
-    uintptr_t unk1a8;
-    uintptr_t unk1b0;
-    uintptr_t unk1b8;
-    uintptr_t unk1c0;
-    uintptr_t unk1c8;
-    uintptr_t unk1d0;
-    uintptr_t unk1d8;
-    uintptr_t unk1e0;
-    uintptr_t unk1e8;
-    uintptr_t unk1f0;
-    uintptr_t unk1f8;
-    uintptr_t unk200;
-    uintptr_t unk208;
-    uintptr_t unk210;
-    uintptr_t unk218;
-    uint32_t unk220;
-    uint8_t unk224;
-    uint8_t unk225;
-};
-
-static_assert(offsetof(Unk1401e0650, unk225) == 0x225, "byte field offset");
-
-// Returns the byte flag stored at offset 0x225 of the object.
-uint8_t ShadowSceneNode_GetDisableLightUpdate(const Unk1401e0650* obj)
-{
-    return obj->unk225;
-}
-}   // namespace f4m_1401e0650
 
 // @f4 0x1401e0650
 // ImageSpaceManager::GetEffect   imagespacemanager.h:417
@@ -1525,104 +1188,6 @@ struct Obj {
 
 void ShadowSceneNode_SetDisableLightUpdate(Obj* self, unsigned char v) { self->m_value = v; }
 }   // namespace f4m_1401e0e90
-
-// @f4 0x1401e0f10
-// LocalMapCamera::DefaultState::SetInitialPosition   localmap.cpp:102
-namespace f4m_1401e0f20 {
-// LocalMapCamera_DefaultState_SetInitialPosition: copies the given three floats (a point) into +0x28.
-// src: reasoned (name unknown)
-struct Point3_1401e0f20 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct Object_1401e0f20 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    Point3_1401e0f20 point;  // 28
-
-    void LocalMapCamera_DefaultState_SetInitialPosition(const Point3_1401e0f20& a_point);
-};
-
-void Object_1401e0f20::LocalMapCamera_DefaultState_SetInitialPosition(const Point3_1401e0f20& a_point)
-{
-    point = a_point;
-}
-}   // namespace f4m_1401e0f20
-
-// @f4 0x1401e0f30
-// LocalMapCamera::DefaultState::SetMinFrustum   localmap.cpp:104
-namespace f4m_1401e0f40 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x44];
-	float f44;
-	float f48;
-};
-
-
-
-void LocalMapCamera_DefaultState_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
-{
-	apThis->f44 = afArg1 * 0.5f;
-	apThis->f48 = afArg2 * 0.5f;
-}
-}   // namespace f4m_1401e0f40
-
-// @f4 0x1401e0fe0
-// LocalMapCamera::DefaultState::SetTranslation   localmap.cpp:106
-namespace f4m_1401e0ff0 {
-// LocalMapCamera_DefaultState_SetTranslation: copies the given three floats (a point) into +0x34.
-// src: reasoned (name unknown)
-struct Point3_1401e0ff0 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct Object_1401e0ff0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint32_t unk30;  // 30
-    Point3_1401e0ff0 point;  // 34
-
-    void LocalMapCamera_DefaultState_SetTranslation(const Point3_1401e0ff0& a_point);
-};
-
-void Object_1401e0ff0::LocalMapCamera_DefaultState_SetTranslation(const Point3_1401e0ff0& a_point)
-{
-    point = a_point;
-}
-}   // namespace f4m_1401e0ff0
-
-// @f4 0x1401e1010
-// LocalMapCamera::DefaultState::SetZoom   localmap.cpp:105
-namespace f4m_1401e1020 {
-// LocalMapCamera_DefaultState_SetZoom: float setter at offset 0x40.
-// src: reasoned â€” movss setter shape.
-struct Self1401e1020 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    float value;
-};
-void LocalMapCamera_DefaultState_SetZoom(Self1401e1020* self, float v) { self->value = v; }
-}   // namespace f4m_1401e1020
 
 // @f4 0x1429b2b30
 // `anonymous namespace'::`dynamic initializer for 'BackgroundColor''   localmap.cpp:54

@@ -152,52 +152,6 @@ Object* VelocityObstacle_Polygon_ctor(Object* apThis)
 }
 }   // namespace f4m_142563330
 
-// @f4 0x142563380
-// VelocityObstacle::Polygon::~Polygon   velocityobstacle.cpp:76
-namespace f4m_142563390 {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-    void* GetData()
-    {
-        if (capacityAndFlag & 0x80000000) {
-            return local;
-        }
-        return heap;
-    }
-};
-
-struct Array_142563390 : public BSTSmallArrayHeapAllocator<0x78>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the small array's block
-void BSTArrayBase_dtor(void* array);  // the array base's destructor
-
-// Destroys the small-buffer array at +0x18: frees its block and empties it when it has data, then runs the base's
-// destructor.
-void VelocityObstacle_Polygon_dtor(char* object)
-{
-    Array_142563390* array = reinterpret_cast<Array_142563390*>(object + 0x18);
-    if (array->GetData()) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->size = 0;
-    }
-    BSTArrayBase_dtor(&array->size);
-}
-}   // namespace f4m_142563390
-
 // @f4 0x1425633d0
 // VelocityObstacle::Polygon::Polygon   velocityobstacle.cpp:84
 namespace f4m_1425633e0 {
@@ -436,52 +390,6 @@ Object* VelocityObstacle_ObstaclePolygon_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_142563e20
-
-// @f4 0x142563e70
-// VelocityObstacle::ObstaclePolygon::~ObstaclePolygon   velocityobstacle.cpp:399
-namespace f4m_142563e80 {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-    void* GetData()
-    {
-        if (capacityAndFlag & 0x80000000) {
-            return local;
-        }
-        return heap;
-    }
-};
-
-struct Array_142563e80 : public BSTSmallArrayHeapAllocator<0x78>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the small array's block
-void BSTArrayBase_dtor(void* array);  // the array base's destructor
-
-// Tears down the small-buffer array at +0x18: releases its block and clears its size when it holds data, then runs the
-// base's destructor.
-void VelocityObstacle_ObstaclePolygon_dtor(char* object)
-{
-    Array_142563e80* array = reinterpret_cast<Array_142563e80*>(object + 0x18);
-    if (array->GetData()) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->size = 0;
-    }
-    BSTArrayBase_dtor(&array->size);
-}
-}   // namespace f4m_142563e80
 
 // @f4 0x142563ec0
 // VelocityObstacle::ObstaclePolygon::CheckVelocity   velocityobstacle.cpp:425
@@ -971,58 +879,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_142566410
-
-// @f4 0x1425664f0
-// BSTSmallArray<NiPoint3,10>::~BSTSmallArray<NiPoint3,10>
-namespace f4m_142566500 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_142566500 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_142566500 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_142566500 allocator;  // 00
-    BSTArrayBase              base;       // 80
-};
-
-void SmallArray_142566500::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_142566500
 
 // @f4 0x142566b00
 // BSScrapArray<BSFastNavmeshVertHandle>::`scalar deleting destructor'

@@ -13,3 +13,8 @@ template BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageA
 template void * BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageAllocator, BSNonReentrantSpinLock>::Allocate();
 template void BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageAllocator, BSNonReentrantSpinLock>::Deallocate(void *);
 template void * BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAllocator>::ExternalAlloc(BSSmallBlockAllocatorUtil::Pool &);
+
+#ifdef BETAVERSION
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageAllocator, BSNonReentrantSpinLock>::Unlock();
+#endif

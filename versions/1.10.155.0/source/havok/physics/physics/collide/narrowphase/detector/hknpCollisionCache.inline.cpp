@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpCollisionShapeKeyArrayCache;
 
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 

@@ -205,30 +205,6 @@ void BSTreadTransfInterpolator::BSTreadTransfInterpolator_SaveBinary(Stream_141c
 }
 }   // namespace f4m_141c49cb0
 
-// @f4 0x141c4a1a0
-// BSTreadTransfInterpolator::BSTreadTransfInterpolator   bstreadtransfinterpolator.cpp:36
-namespace f4m_141c4a1b0 {
-extern uint8_t DAT_142e24aa8[];
-void NiKeyBasedInterpolator_ctor();
-
-uint64_t *
-BSTreadTransfInterpolator_ctor_2(uint64_t *argument1,uint32_t argument2,uint64_t argument3,int64_t argument4)
-
-{
-  NiKeyBasedInterpolator_ctor();
-  *argument1 = (uint64_t)DAT_142e24aa8;
-  argument1[3] = argument3;
-  *(uint64_t *)((int64_t)argument1 + 0x24) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0;
-  *(uint32_t *)(argument1 + 4) = argument2;
-  argument1[6] = argument4;
-  if (argument4 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument4 + 8)));
-  }
-  return argument1;
-}
-}   // namespace f4m_141c4a1b0
-
 // @f4 0x141c4a210
 // BSTreadTransfInterpolator::~BSTreadTransfInterpolator   bstreadtransfinterpolator.cpp:43
 namespace f4m_141c4a220 {

@@ -291,17 +291,6 @@ hkObj* target_141f5a7c0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141f5a7c0
 
-// @f4 0x141f5b010
-// hkMemoryMeshMaterial::getClassType   hkmemorymeshmaterial.h:40
-namespace f4m_141f5b020 {
-extern unsigned char hkMemoryMeshMaterialClass[];
-
-void* hkMemoryMeshMaterial_getClassType()
-{
-    return hkMemoryMeshMaterialClass;
-}
-}   // namespace f4m_141f5b020
-
 // @f4 0x141f5b090
 // hkArray<hkRefPtr<hkMeshTexture>,hkContainerHeapAllocator>::insertAt   hkarray.h:354
 namespace f4m_141f5b0a0 {

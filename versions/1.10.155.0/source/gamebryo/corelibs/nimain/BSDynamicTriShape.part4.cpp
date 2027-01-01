@@ -384,100 +384,6 @@ BSDynamicTriShape::BSDynamicTriShape() throw()
 }
 }   // namespace f4m_141bc3320
 
-// @f4 0x141bc3390
-// BSDynamicTriShape::~BSDynamicTriShape   bsdynamictrishape.cpp:56
-namespace f4m_141bc33a0 {
-struct RenderGeometry;
-struct RenderDevice;
-struct RenderContext;
-struct DynamicBuffer;
-struct RenderRegistration;
-
-struct RenderDevice {
-    typedef void (*GeometryOperation)(RenderDevice*, RenderGeometry*);
-    const GeometryOperation* dispatch;
-
-    void ReleaseGeometry(RenderGeometry* geometry)
-    {
-        dispatch[11](this, geometry);
-    }
-};
-
-struct DynamicBuffer {
-    virtual ~DynamicBuffer();
-    virtual void DeleteThis();
-
-    volatile long references;
-
-    void Release()
-    {
-        if (_InterlockedDecrement(&references) == 0)
-            DeleteThis();
-    }
-};
-
-struct DynamicTriShape {
-    const void* dispatch;
-    uint8_t shapeData[0x140];
-    RenderGeometry* renderGeometry;
-    uint8_t geometryData[0x30];
-    void* dynamicVertices;
-    DynamicBuffer* buffer;
-    uint64_t renderRegistration;
-};
-
-extern const void* const DAT_142e17ba8[];
-extern RenderDevice* IRendererResourceManager_pInstance;
-extern RenderContext BSGraphics_gRenderer;
-
-void NiFree(void*);
-void BSGeometry_SetRendererData(DynamicTriShape*, RenderGeometry*);
-void BSGraphics_Renderer_CleanupDynamicTriShapeData(RenderContext*, uint64_t*);
-void BSTriShape_dtor(DynamicTriShape*);
-
-void BSDynamicTriShape_dtor(DynamicTriShape* shape)
-{
-    shape->dispatch = DAT_142e17ba8;
-    if (shape->dynamicVertices)
-        NiFree(shape->dynamicVertices);
-    if (shape->renderGeometry) {
-        IRendererResourceManager_pInstance->ReleaseGeometry(shape->renderGeometry);
-        BSGeometry_SetRendererData(shape, 0);
-    }
-    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &shape->renderRegistration);
-    if (shape->buffer)
-        shape->buffer->Release();
-    return BSTriShape_dtor(shape);
-}
-}   // namespace f4m_141bc33a0
-
-// @f4 0x141bc3480
-// BSDynamicTriShape::UnlockDynamicData   bsdynamictrishape.cpp:93
-namespace f4m_141bc3490 {
-struct RefCounted
-{
-    uint8_t unknown000[0x178];
-    long flag;
-    long refCount;
-};
-
-void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
-{
-    long count = object->refCount;
-    long remaining = count - 1;
-    if (remaining == 0)
-    {
-        object->flag = remaining;
-        _mm_mfence();
-        _InterlockedCompareExchange(&object->refCount, remaining, count);
-    }
-    else
-    {
-        _InterlockedDecrement(&object->refCount);
-    }
-}
-}   // namespace f4m_141bc3490
-
 // @f4 0x141bc3530
 // BSDynamicTriShape::UpdateDynamicPositions   bsdynamictrishape.cpp:118
 namespace f4m_141bc3540 {
@@ -732,30 +638,6 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(VertexChannels *mesh, con
   UnlockVertices(mesh->lock);
 }
 }   // namespace f4m_141bc3ca0
-
-// @f4 0x141bc3fa0
-// BSDynamicTriShape::`scalar deleting destructor'
-namespace f4m_141bc3fb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSDynamicTriShape_dtor(void*, int);
-
-void* BSDynamicTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSDynamicTriShape_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bc3fb0
 
 // @f4 0x141bc40b0
 // DirectX::PackedVector::XMConvertFloatToHalfStream   directxpackedvector.inl:148

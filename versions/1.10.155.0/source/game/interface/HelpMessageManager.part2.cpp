@@ -361,63 +361,6 @@ void HelpMessageManager::PerformInputProcessing(InputEvent const* apQueueHead)
 }
 }   // namespace f4m_141277190
 
-// @f4 0x141277250
-// HelpMessageManager::ShowHelpMessage   helpmessagemanager.cpp:277
-namespace f4m_141277260 {
-struct Object_141277260
-{
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-    uint32_t nextFree; 
-    uint32_t refCount; 
-    uint32_t unk30; 
-    uint32_t generation; 
-    uint32_t unk38; 
-    uint32_t unk3c; 
-};
-
-struct Manager_141277260
-{
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    Object_141277260* entries; 
-    uint64_t unk28; 
-    uint32_t count; 
-    uint32_t unk34; 
-    uint32_t freeIndex; 
-    uint32_t generation; 
-    BSSpinLock lock; 
-};
-
-bool HelpMessageManager_Data_IsInContext(Object_141277260* entry);
-
-void HelpMessageManager_ShowHelpMessage(Manager_141277260* manager, uint32_t index)
-{
-    BSAutoLock<BSSpinLock> guard(manager->lock);
-
-    uint32_t count = manager->count;
-    if (manager->freeIndex >= count && index < count)
-    {
-        Object_141277260* entry = &manager->entries[index];
-        if (HelpMessageManager_Data_IsInContext(entry))
-        {
-            uint32_t generation = manager->generation;
-            if (generation == 0 || generation == entry->generation)
-            {
-                --entry->refCount;
-                entry->nextFree = 0;
-                manager->freeIndex = index;
-            }
-        }
-    }
-}
-}   // namespace f4m_141277260
-
 // @f4 0x141277390
 // HelpMessageManager::DeactivateMessageIndex   helpmessagemanager.cpp:154
 namespace f4m_1412773a0 {

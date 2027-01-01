@@ -307,26 +307,6 @@ const char* TESModel_GetModel(TESForm* form)
 }
 }   // namespace f4m_1401605e0
 
-// @f4 0x140160670
-// TESModel::GetDistantModelName   tesmodel.cpp:146
-namespace f4m_140160680 {
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-uint64_t TESModel_GetDistantModelName(uint64_t, uint64_t);
-
-extern unsigned char DAT_1436ce358[];
-extern unsigned char DAT_1436cb140[];
-
-void TESModel_GetDistantModelName_2(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t callResult431 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(DAT_1436cb140), reinterpret_cast<uintptr_t>(DAT_1436ce358), 0);
-        if (!(callResult431 == 0)) {
-            TESModel_GetDistantModelName(callResult431, arg1);
-        }
-    }
-}
-}   // namespace f4m_140160680
-
 // @f4 0x1401606c0
 // TESModel::GetFacebonesModelAvailability   tesmodel.cpp:157
 namespace f4m_1401606d0 {

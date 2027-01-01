@@ -90,18 +90,6 @@ void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
 }
 }   // namespace f4m_141a7dfe0
 
-// @f4 0x141a7e090
-// hkMatrix4d::setInverse   hkmatrix4d.cpp:34
-namespace f4m_141a7e0a0 {
-void hkMatrix4UtilAlgo_setInverse(void*, void*, void*);
-
-void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkMatrix4UtilAlgo_setInverse(apArg2, apArg3, apArg1);
-    return apArg2;
-}
-}   // namespace f4m_141a7e0a0
-
 // @f4 0x141a7e150
 // hkMatrix4d::add   hkmatrix4d.cpp:44
 namespace f4m_141a7e160 {

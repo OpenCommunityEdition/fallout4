@@ -4,66 +4,6 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c72750
-// NiPSysGravityFieldModifier::CreateClone   nipsysgravityfieldmodifier.cpp:162
-namespace f4m_141c72760 {
-// NiPSysGravityFieldModifier::CreateClone (vtable slot 26): makes a new modifier
-// on the game heap (memory context 0x3E), copies the base field-modifier
-// members, then sets the clone's gravity axis from the original's.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct Point3_FUN_141c72760
-{
-	float x;
-	float y;
-	float z;
-};
-
-struct NiCloningProcess;
-
-struct NiPSysGravityFieldModifier
-{
-	void* vtbl;
-	char pad08[0x48];
-	Point3_FUN_141c72760 gravityAxis;  // +0x50
-	char pad5C[0xC];
-};
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-NiPSysGravityFieldModifier* NiPSysGravityFieldModifier_ctor(void* memory);
-void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
-void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const Point3_FUN_141c72760* gravityAxis);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-struct ContextSave_FUN_141c72760
-{
-	explicit ContextSave_FUN_141c72760(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c72760 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysGravityFieldModifier), 0, false);
-	NiPSysGravityFieldModifier* clone;
-	if (memory)
-		clone = NiPSysGravityFieldModifier_ctor(memory);
-	else
-		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
-	NiPSysGravityFieldModifier_SetDirection(clone, &self->gravityAxis);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c72760
-
 // @f4 0x141c72e50
 // NiPSysGravityFieldModifier::ProcessClone   nipsysgravityfieldmodifier.cpp:173
 namespace f4m_141c72e60 {

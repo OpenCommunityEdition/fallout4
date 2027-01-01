@@ -5641,21 +5641,6 @@ void Anonymous_namespace_ModDamageDataArrayScrap::BSScrapArray_dtor_5()
 }
 }   // namespace f4m_140042670
 
-// @f4 0x140042be0
-// NiPointer<BSGeometry>::operator BSGeometry *   nismartpointer.h:125
-namespace f4m_140042be0 {
-// Holds one pointer as its first member.
-struct FirstPointer
-{
-    void* unk00;   // 00
-};
-
-void* NiPointer_op_convert(FirstPointer* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140042be0
-
 // @f4 0x140042d80
 // BSTDataBuffer<1,BSDataBufferHeapAllocator>::`scalar deleting destructor'
 namespace f4m_140042d80 {

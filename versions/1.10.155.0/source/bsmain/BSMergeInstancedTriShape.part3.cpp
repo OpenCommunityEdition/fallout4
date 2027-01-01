@@ -7,121 +7,6 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x141cd7c50
-// BSMergeInstancedTriShape::CopyMembers   bsmergeinstancedtrishape.cpp:65
-namespace f4m_141cd7c60 {
-uint64_t BSTriShape_CopyMembers();
-uint64_t BSGraphics_Renderer_IncRef(uint64_t, uint64_t);
-uint64_t BSGraphics_Renderer_IncRef_2(uint64_t, uint64_t);
-
-extern unsigned char BSGraphics_gRenderer[];
-
-uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = BSTriShape_CopyMembers();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-        if (value3 == 0) {
-            return callResult1;
-        }
-        const uint64_t callResult2 = BSGraphics_Renderer_IncRef(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-        *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value5;
-        return value5;
-    }
-    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_2(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x170) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-    if (value6 == 0) {
-        return value4;
-    }
-    BSGraphics_Renderer_IncRef(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value8;
-    return value8;
-}
-}   // namespace f4m_141cd7c60
-
-// @f4 0x141cd7cd0
-// BSMergeInstancedTriShape::LoadBinary   bsmergeinstancedtrishape.cpp:86
-namespace f4m_141cd7ce0 {
-class BSMergeInstancedTriShape;
-
-void BSMergeInstancedTriShape_LoadBinary(BSMergeInstancedTriShape*)
-{
-}
-}   // namespace f4m_141cd7ce0
-
-// @f4 0x141cd7ce0
-// BSMergeInstancedTriShape::LinkObject   bsmergeinstancedtrishape.cpp:92
-namespace f4m_141cd7cf0 {
-void BSTriShape_LinkObject();
-
-void BSMergeInstancedTriShape_LinkObject(void)
-{
-    BSTriShape_LinkObject();
-    return;
-}
-}   // namespace f4m_141cd7cf0
-
-// @f4 0x141cd7cf0
-// BSMergeInstancedTriShape::RegisterStreamables   bsmergeinstancedtrishape.cpp:97
-namespace f4m_141cd7d00 {
-void BSTriShape_RegisterStreamables();
-
-void BSMergeInstancedTriShape_RegisterStreamables(void)
-{
-    BSTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cd7d00
-
-// @f4 0x141cd7d00
-// BSMergeInstancedTriShape::SaveBinary   bsmergeinstancedtrishape.cpp:102
-namespace f4m_141cd7d10 {
-class BSMergeInstancedTriShape;
-
-void BSMergeInstancedTriShape_SaveBinary(BSMergeInstancedTriShape*)
-{
-}
-}   // namespace f4m_141cd7d10
-
-// @f4 0x141cd7d10
-// BSMergeInstancedTriShape::IsEqual   bsmergeinstancedtrishape.cpp:108
-namespace f4m_141cd7d20 {
-class BSMergeInstancedTriShape;
-
-bool BSMergeInstancedTriShape_IsEqual(const BSMergeInstancedTriShape*)
-{
-    return false;
-}
-}   // namespace f4m_141cd7d20
-
-// @f4 0x141cd7df0
-// BSMergeInstancedTriShape::BSMergeInstancedTriShape   bsmergeinstancedtrishape.cpp:33
-namespace f4m_141cd7e00 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x168];
-	unsigned __int64 u170;
-	unsigned __int64 u178;
-};
-extern void* DAT_142e31c58[];
-void BSTriShape_ctor(Object* apThis);
-
-Object* BSMergeInstancedTriShape_ctor(Object* apThis)
-{
-	BSTriShape_ctor(apThis);
-	apThis->pVtable = DAT_142e31c58;
-	apThis->u170 = 0;
-	apThis->u178 = 0;
-	return apThis;
-}
-}   // namespace f4m_141cd7e00
-
 // @f4 0x141cd7e30
 // BSMergeInstancedTriShape::BSMergeInstancedTriShape   bsmergeinstancedtrishape.cpp:40
 namespace f4m_141cd7e40 {
@@ -212,49 +97,6 @@ ShapeObject_141cd7e40* BSMergeInstancedTriShape_ctor_2(ShapeObject_141cd7e40* sh
     return shape;
 }
 }   // namespace f4m_141cd7e40
-
-// @f4 0x141cd7f30
-// BSMergeInstancedTriShape::~BSMergeInstancedTriShape   bsmergeinstancedtrishape.cpp:46
-namespace f4m_141cd7f40 {
-// The object owning the two heap blocks.  src: reasoned name
-struct Object {
-    void*    vtable;     // +0x000
-    uint8_t  pad008[0x168];
-    void*    field170;   // +0x170
-    void*    field178;   // +0x178
-};
-
-// The vtable restored by the destructor.  src: reasoned name
-extern "C" char DAT_142e31c58[];
-
-// The two block allocators.  src: reasoned name
-extern "C" char BSGraphics_gRenderer[];
-extern "C" char BSGraphics_gRenderer[];
-
-extern "C" void BSGraphics_Renderer_DecRef(void* allocator, void* block);
-extern "C" void BSGraphics_Renderer_DecRef_2(void* allocator, void* block);
-extern "C" void BSTriShape_dtor(Object* self);
-
-// Releases the two blocks and runs the base destructor.  src: reasoned name
-void BSMergeInstancedTriShape_dtor(Object* self)
-{
-    self->vtable = DAT_142e31c58;
-
-    if (self->field170 != NULL)
-    {
-        BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, self->field170);
-        self->field170 = NULL;
-    }
-
-    if (self->field178 != NULL)
-    {
-        BSGraphics_Renderer_DecRef_2(BSGraphics_gRenderer, self->field178);
-        self->field178 = NULL;
-    }
-
-    BSTriShape_dtor(self);
-}
-}   // namespace f4m_141cd7f40
 
 // @f4 0x141cd7fa0
 // BSMergeInstancedTriShape::GetStartIndex   bsmergeinstancedtrishape.cpp:203
@@ -357,43 +199,6 @@ void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* sel
 }
 }   // namespace f4m_141cd80d0
 
-// @f4 0x141cd8190
-// BSMergeInstancedTriShape::SetupShapeDataBuffer   bsmergeinstancedtrishape.cpp:163
-namespace f4m_141cd81a0 {
-uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t, uint32_t, uint64_t, uint32_t, uint8_t, uint64_t, uint8_t, uint8_t);
-
-extern unsigned char BSGraphics_gRenderer[];
-
-uint64_t BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t callResult1 = BSGraphics_Renderer_CreateStructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x50), arg3, 0, 0, arg2, 0, 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x170) = callResult1;
-    return callResult1;
-}
-}   // namespace f4m_141cd81a0
-
-// @f4 0x141cd81e0
-// BSMergeInstancedTriShape::SetupShapeIdLookupTable   bsmergeinstancedtrishape.cpp:172
-namespace f4m_141cd81f0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x178];
-	unsigned __int64 u178;
-};
-
-extern char BSGraphics_gRenderer[];
-unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsigned __int64);
-
-void BSMergeInstancedTriShape_SetupShapeIdLookupTable(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	unsigned __int64 r0 = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)auiArg2, auiArg1);
-	unsigned __int64 v0 = r0;
-	apThis->u178 = v0;
-}
-}   // namespace f4m_141cd81f0
-
 // @f4 0x141cd8210
 // BSMergeInstancedTriShape::OnVisible   bsmergeinstancedtrishape.cpp:184
 namespace f4m_141cd8220 {
@@ -462,30 +267,6 @@ bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned i
     return lodRenderable || fadeRenderable;
 }
 }   // namespace f4m_141cd82f0
-
-// @f4 0x141cd8360
-// BSMergeInstancedTriShape::`scalar deleting destructor'
-namespace f4m_141cd8370 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSMergeInstancedTriShape_dtor(void*, int);
-
-void* BSMergeInstancedTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSMergeInstancedTriShape_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cd8370
 
 // @f4 0x141cd8400
 // BSFadeNode::QCurrentMeshLODFadingLevel   bsfadenode.h:301

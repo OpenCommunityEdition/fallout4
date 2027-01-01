@@ -51,6 +51,10 @@ void Mod::InitializeData() {
     cPriority = 0;
 }
 
+unsigned int Mod::Data::GetSaveSize() const {
+    return static_cast<unsigned __int64>(Container::Data::GetSaveSize()) + 8;
+}
+
 bool Mod::GetHighResOrFirstPersonModelName(bool abFirstPerson, char *apOutModelNameBuffer, unsigned int auiOutModelNameBufferSize) const {
     if (apOutModelNameBuffer) {
         if (abFirstPerson && GetFirstPersonModel(apOutModelNameBuffer, auiOutModelNameBufferSize)) {

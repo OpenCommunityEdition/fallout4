@@ -130,7 +130,6 @@
 },
 "6": {
 "??1BSFixedString@f4m_141c0d9a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?AllocWithTag_141c0c860@f4m_141c0c860@@YAPEAXXZ": "?CreateObject@NiControllerManager@@SAPEAVNiObject@@XZ",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSAnimNoteListener_ctor@f4m_141c0f8a0@@YAPEAUBSAnimNoteListener@1@PEAU21@@Z": "??0BSAnimNoteListener@@QEAA@XZ",
 "?BSAnimNoteListener_dtor@f4m_141c10870@@YAXPEAXH@Z": "??1BSAnimNoteListener@@QEAA@XZ",
@@ -208,7 +207,6 @@
 "?NiControllerManager_AddSequence@f4m_141c0f9e0@@YAX_J00H@Z": "?AddSequence@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@AEBVBSFixedString@@_N@Z",
 "?NiControllerManager_BlendFromSequence@f4m_141c10c50@@YAXPEAX00M0HMM0@Z": "?BlendFromSequence@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@0MAEBVBSFixedString@@HMM0@Z",
 "?NiControllerManager_CopyMembers@f4m_141c0c150@@YAXPEAUObject@1@PEAUObject2@1@PEAX@Z": "?CopyMembers@NiControllerManager@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiControllerManager_CreateClone@f4m_141c0c090@@YAPEAXPEAX0@Z": "?CreateClone@NiControllerManager@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiControllerManager_CreateTempBlendSequence@f4m_141c0f9e0@@YA_J_J00@Z": "?CreateTempBlendSequence@NiControllerManager@@IEAAPEAVNiControllerSequence@@PEAV2@0@Z",
 "?NiControllerManager_LinkObject@f4m_141c0c310@@YAXPEAUObject@1@PEAX@Z": "?LinkObject@NiControllerManager@@UEAAXAEAVNiStream@@@Z",
 "?NiControllerManager_LoadBinary@f4m_141c0c270@@YA_K_K0@Z": "?LoadBinary@NiControllerManager@@UEAAXAEAVNiStream@@@Z",

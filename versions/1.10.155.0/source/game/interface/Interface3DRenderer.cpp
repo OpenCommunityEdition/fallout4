@@ -1,7 +1,12 @@
+#include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsgraphics/bsgraphicsstate.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshaderproperty.h"
 #include "game/gameenums.h"
 #include "game/interface/interface3drenderer.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -14,6 +19,9 @@ namespace Interface3D { namespace { extern bool bPostAAEnabled; } }
 namespace Interface3D { namespace { extern NiPointer<BSTriShape> spOffscreenMenuDebugModeGeom; } }
 namespace Interface3D { namespace { extern unsigned int uiDebugModeTarget; } }
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
+namespace BSGraphics { extern State gState; }
+extern SettingT<INIPrefSettingCollection> uPipboyTargetWidth;
+extern SettingT<INIPrefSettingCollection> uPipboyTargetHeight;
 
 SettingT<INISettingCollection> fUICameraNearDistance("fUICameraNearDistance:Interface", 15.0f);
 SettingT<INISettingCollection> fUICameraFarDistance("fUICameraFarDistance:Interface", 15000.0f);
@@ -50,6 +58,14 @@ void Renderer::Highlight_SetEffect(HighlightEffect aeEffect) {
 
 void Renderer::Offscreen_SetRenderTargetSize(OffscreenMenuSize aeSize) {
     omsize = aeSize;
+}
+
+unsigned int Renderer::Offscreen_GetRenderTargetWidth() const {
+    return omsize == OM_PIPBOY ? uPipboyTargetWidth.UInt() : BSGraphics::gState.uiScreenWidth;
+}
+
+unsigned int Renderer::Offscreen_GetRenderTargetHeight() const {
+    return omsize == OM_PIPBOY ? uPipboyTargetHeight.UInt() : BSGraphics::gState.uiScreenHeight;
 }
 
 void Renderer::Offscreen_SetDisplayMode(ScreenMode aeMode, const char *apScreenGeomName, const char *apScreenMaterialName) {
@@ -100,6 +116,10 @@ void Renderer::Offscreen_Clear3D() {
 
 void Renderer::Offscreen_SetBackgroundColor(const NiColorA &aColor) {
     ClearColor = aColor;
+}
+
+void Renderer::SetupMask(BSGeometry *apMaskGeom, bool abEnable) {
+    apMaskGeom->QShaderProperty()->SetFlag(11, abEnable);
 }
 
 void Renderer::RenderDebugMode(unsigned int auiDestTarget) {}

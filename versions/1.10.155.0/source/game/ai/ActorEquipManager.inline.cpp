@@ -45,10 +45,18 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template bool BGSObjectInstance::operator==<SpellItem>(SpellItem *) const;
 template bool BGSObjectInstance::operator!=<TESBoundObject>(TESBoundObject *) const;
-template BGSObjectInstance::operator ScrollItem *() const;
-template BGSObjectInstance::operator SpellItem *() const;
+template struct EmitConversion<BGSObjectInstance, ScrollItem *>;
+template struct EmitConversion<BGSObjectInstance, SpellItem *>;
 template void TESObjectREFR::ForEachEquippedItem<UnequipFormTypeFunctor>(UnequipFormTypeFunctor &) const;
 template TBO_InstanceData const * ObjectEquipParams::GetInstanceData<BGSObjectInstanceT<TESBoundObject>>(BGSObjectInstanceT<TESBoundObject>);
 template bool BGSLoadGameBuffer::LoadFormID<BGSEquipSlot const>(BGSEquipSlot const *&);

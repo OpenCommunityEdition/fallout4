@@ -36,6 +36,4 @@ template int hkArrayBase<hkRefPtr<hknpPhysicsSystemData>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpPhysicsSystemData>>::getSize() const;
 template void hkArrayBase<hkRefPtr<hkReferencedObject const>>::removeAt(int);
 
-#ifdef BETAVERSION
 template hknpPhysicsSystemData * hkRefPtr<hknpPhysicsSystemData>::operator->() const;
-#endif

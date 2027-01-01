@@ -7,6 +7,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvide
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_KeySupport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TransformerBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_RCImpl; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeDataInterface; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshProvider; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
@@ -41,12 +42,21 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; 
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_scale9grid.h"
 #include "scaleform/render/render_shapedatadefs.h"
+#include "scaleform/render/render_shapedatafloat.h"
 #include "scaleform/render/render_shapemeshprovider.h"
 #include "scaleform/render/render_stroker.h"
 #include "scaleform/render/render_strokeraa.h"
 #include "scaleform/render/render_tessdefs.h"
 #include "scaleform/render/render_tessellator.h"
 #include "scaleform/render/renderer2dimpl.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::Ptr(Scaleform::Ptr<Scaleform::Render::ShapeDataInterface> &);
 template float Scaleform::Alg::Lerp<float>(float, float, float);
@@ -78,6 +88,7 @@ template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::Ptr(Scaleform::P
 template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::Ptr(Scaleform::Render::ShapeDataInterface *);
 template Scaleform::RefCountBase<Scaleform::Render::MorphShapeData, 71>::RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::MeshProvider_RCImpl, 2>::RefCountBase();
+template Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ShapeDataFloatTempl(Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> *, unsigned int);
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
@@ -98,6 +109,7 @@ template Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Render::MorphShapeData, 71>::~RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::MeshProvider_RCImpl, 2>::~RefCountBase();
+template Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::~ShapeDataFloatTempl();
 template Scaleform::Ptr<Scaleform::Render::MorphShapeData> const & Scaleform::Ptr<Scaleform::Render::MorphShapeData>::operator=(Scaleform::Render::MorphShapeData &);
 template Scaleform::Ptr<Scaleform::Render::Scale9GridInfo> const & Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::operator=(Scaleform::Render::Scale9GridInfo &);
 template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface> const & Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator=(Scaleform::Render::ShapeDataInterface *);
@@ -112,9 +124,11 @@ template unsigned int & Scaleform::ArrayStaticBuffPOD<unsigned int, 16, 2>::oper
 template Scaleform::Render::VertexOutput::Fill & Scaleform::ArrayStaticBuffPOD<Scaleform::Render::VertexOutput::Fill, 16, 2>::operator[](unsigned __int64);
 template Scaleform::Render::ShapeMeshProvider::TmpPathInfoType & Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::operator[](unsigned __int64);
 template Scaleform::Render::ShapeMeshProvider::TmpPathInfoType const & Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::operator[](unsigned __int64) const;
-template Scaleform::Ptr<Scaleform::Render::MorphShapeData>::operator Scaleform::Render::MorphShapeData *() const;
-template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::operator Scaleform::Render::Scale9GridData *() const;
-template Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator Scaleform::Render::ShapeDataInterface *() const;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::MorphShapeData>, Scaleform::Render::MorphShapeData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Scale9GridData>, Scaleform::Render::Scale9GridData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>, Scaleform::Render::Scale9GridInfo *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::GradientData>, Scaleform::Render::GradientData *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>, Scaleform::Render::ShapeDataInterface *>;
 template Scaleform::Render::MorphShapeData * Scaleform::Ptr<Scaleform::Render::MorphShapeData>::operator->() const;
 template Scaleform::Render::GradientData * Scaleform::Ptr<Scaleform::Render::GradientData>::operator->() const;
 template Scaleform::Render::ShapeDataInterface * Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::operator->() const;
@@ -129,6 +143,7 @@ template void Scaleform::ArrayStaticBuffPOD<unsigned short, 72, 2>::Clear();
 template void Scaleform::ArrayStaticBuffPOD<unsigned int, 16, 2>::Clear();
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::VertexOutput::Fill, 16, 2>::Clear();
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::Clear();
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::FillStyleType>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::Construct(void *, Scaleform::Render::StrokeStyleType const &);
@@ -137,6 +152,7 @@ template void Scaleform::ConstructorMov<Scaleform::Render::FillStyleType>::Const
 template void Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorPOD<unsigned int>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorPOD<Scaleform::Render::ShapeMeshProvider::DrawLayerType>::ConstructArray(void *, unsigned __int64);
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::CubicTo(float, float, float, float, float, float);
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::CutAt(unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::Destruct(Scaleform::Render::StrokeStyleType *);
 template void Scaleform::ConstructorPOD<Scaleform::Render::ShapeMeshProvider::DrawLayerType>::Destruct(Scaleform::Render::ShapeMeshProvider::DrawLayerType *);
@@ -145,6 +161,8 @@ template unsigned __int64 Scaleform::ArrayDataBase<unsigned char, Scaleform::All
 template unsigned __int64 Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorLH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const;
+template unsigned int Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetFillStyleCount() const;
 template Scaleform::Render::Matrix2x4<float> Scaleform::Render::Matrix2x4<float>::GetInverse() const;
 template Scaleform::Render::ComplexFill * Scaleform::Ptr<Scaleform::Render::ComplexFill>::GetPtr() const;
 template Scaleform::Render::DashArray * Scaleform::Ptr<Scaleform::Render::DashArray>::GetPtr() const;
@@ -161,16 +179,24 @@ template unsigned __int64 Scaleform::Render::ArrayPaged<Scaleform::Render::Verte
 template unsigned __int64 Scaleform::ArrayStaticBuffPOD<unsigned short, 72, 2>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayStaticBuffPOD<Scaleform::Render::VertexOutput::Fill, 16, 2>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::GetSize() const;
+template unsigned int Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStartingPos() const;
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const;
+template unsigned int Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyleCount() const;
 template bool Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::IsMovable();
 template bool Scaleform::ConstructorPOD<Scaleform::Render::ShapeMeshProvider::DrawLayerType>::IsMovable();
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::LineTo(float, float);
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::MoveTo(float, float);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(unsigned char const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(unsigned int const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Render::ShapeMeshProvider::DrawLayerType const &);
 template void Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned char const &);
 template void Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned int const &);
 template void Scaleform::ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Render::ShapeMeshProvider::DrawLayerType const &);
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::QuadTo(float, float, float, float);
 template char Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadChar(unsigned int) const;
+template Scaleform::Render::PathEdgeType Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadEdge(Scaleform::Render::ShapePosInfo *, float *) const;
 template float Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadFloat(unsigned int) const;
+template Scaleform::Render::ShapePathType Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const;
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadUInt30(unsigned int, unsigned int *) const;
 template void Scaleform::ArrayDataBase<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
@@ -189,6 +215,7 @@ template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scale
 template void Scaleform::Render::Matrix2x4<float>::SetLerp(Scaleform::Render::Matrix2x4<float> const &, Scaleform::Render::Matrix2x4<float> const &, float);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetParlToParl(float const *, float const *);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetRectToParl(float, float, float, float, float const *);
+template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::StartPath(unsigned int, unsigned int, unsigned int);
 template void Scaleform::Render::Matrix2x4<float>::Transform(float *, float *) const;
 template unsigned char Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::ValueAt(unsigned __int64) const;
 template void Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteChar(char);

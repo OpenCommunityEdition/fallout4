@@ -909,53 +909,6 @@ done:
 }
 }   // namespace f4m_1407f5fa0
 
-// @f4 0x1407f63e0
-// BGSStoryManagerQuestNode::Revert   bgsstorymanagerquestnode.cpp:474
-namespace f4m_1407f63f0 {
-// Reverts the quest node: the last-run time of each child quest goes back to zero.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// A BSTArray's layout over the shared headers: its heap block, then its element count.
-template <class T>
-class BSTArray
-{
-public:
-    uint32_t size() const { return base.size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(allocator.data)[index]; }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class TESQuest;
-
-// src: RTTI (BGSLoadFormBuffer)
-class BGSLoadFormBuffer;
-
-// src: RTTI (BGSStoryManagerQuestNode; bases BGSStoryManagerNodeBase, BGSStoryManagerTreeForm, TESForm); members
-// after CommonLibF4 BGSStoryManagerTreeForm.h
-class BGSStoryManagerQuestNode
-{
-public:
-    virtual ~BGSStoryManagerQuestNode();
-    void BGSStoryManagerQuestNode_Revert(BGSLoadFormBuffer* buffer);   // the node's Revert
-
-    unsigned char unknown008[0x40];
-    BSTArray<TESQuest*> children;       // 048
-    unsigned char unknown060[0x68];     // perQuestFlags, perQuestHoursUntilReset, numQuestsToStart
-    BSTArray<float> childrenLastRun;    // 0C8
-};
-
-void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_Revert(BGSLoadFormBuffer* buffer)
-{
-    for (uint32_t i = 0; i < children.size(); ++i)
-        childrenLastRun[i] = 0.0f;
-}
-}   // namespace f4m_1407f63f0
-
 // @f4 0x1407f6410
 // BGSStoryManagerQuestNode::SaveGame   bgsstorymanagerquestnode.cpp:482
 namespace f4m_1407f6420 {

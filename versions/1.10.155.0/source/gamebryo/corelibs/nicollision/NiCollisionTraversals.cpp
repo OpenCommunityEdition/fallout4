@@ -28,6 +28,8 @@ BSContainer::ForEachResult InstalledIntersectionTests::FindApplicableTest::opera
     return BSContainer::Continue;
 }
 
+InstalledIntersectionTests::InstalledIntersectionTests() {}
+
 InstalledIntersectionTests::~InstalledIntersectionTests() {}
 
 }}  // namespace NiCollisionTraversals

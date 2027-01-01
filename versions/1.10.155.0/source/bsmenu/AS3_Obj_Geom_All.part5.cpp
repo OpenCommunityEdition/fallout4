@@ -7668,48 +7668,6 @@ void Owner_1423d3a60::fl_geom_Matrix3D_recompose()
 }
 }   // namespace f4m_1423d3a60
 
-// @f4 0x1423d3ac0
-// Scaleform::GFx::AS3::Instances::fl_geom::Matrix::rotate   as3_obj_geom_matrix.cpp:208
-namespace f4m_1423d3ad0 {
-// src: reasoned name unknown; kept as the placeholder.
-// Applies a transform to the object's 3x2 double matrix through a 2x4 working copy.
-
-struct Matrix2x4_1423d3ad0
-{
-    double m[2][4];
-};
-
-void Render_Matrix2x4_AppendRotation(Matrix2x4_1423d3ad0* matrix, double amount);
-
-struct Object1423d3ad0
-{
-    uint8_t unk00[0x40];
-    double m[3][2];
-
-    void fl_geom_Matrix_rotate(void* unused, double amount);
-};
-
-void Object1423d3ad0::fl_geom_Matrix_rotate(void* unused, double amount)
-{
-    Matrix2x4_1423d3ad0 work;
-    work.m[0][0] = m[0][0];
-    work.m[0][1] = m[1][0];
-    work.m[0][2] = 0.0;
-    work.m[0][3] = m[2][0];
-    work.m[1][0] = m[0][1];
-    work.m[1][1] = m[1][1];
-    work.m[1][2] = 0.0;
-    work.m[1][3] = m[2][1];
-    Render_Matrix2x4_AppendRotation(&work, amount);
-    m[0][0] = work.m[0][0];
-    m[0][1] = work.m[1][0];
-    m[1][0] = work.m[0][1];
-    m[1][1] = work.m[1][1];
-    m[2][0] = work.m[0][3];
-    m[2][1] = work.m[1][3];
-}
-}   // namespace f4m_1423d3ad0
-
 // @f4 0x1423d3b70
 // Scaleform::GFx::AS3::Instances::fl_geom::Matrix::scale   as3_obj_geom_matrix.cpp:217
 namespace f4m_1423d3b80 {
