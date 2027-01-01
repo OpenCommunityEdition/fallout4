@@ -253,7 +253,11 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 public:
     struct RemoveItemData {
         typedef BSTSmallArray<unsigned int, 4> StackData;
-        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID, TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate) {}
+        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID, TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate)
+            : pObject(apObject), iNumber(aiNumber), eReason(aeReason), pOtherContainer(apOtherCont), pDropLoc(apDropLoc), pRotate(apRotate) {
+            if (auiStackID != 0xFFFFFFFF)
+                StackDataA.Add(auiStackID);
+        }
         BSTSmallArray<unsigned int, 4> StackDataA;
         TESBoundObject *pObject;
         int iNumber;
@@ -302,7 +306,7 @@ public:
         HandleOutfitItemsFunctor(const TESObjectREFR::HandleOutfitItemsFunctor &);
     public:
         HandleOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner)
-            : uiStackIndex(auiOutfitID), rInventoryOwner(arInventoryOwner) {}
+            : uiStackIndex(0), uiOutfitID(auiOutfitID), pCurrentObject(0), rInventoryOwner(arInventoryOwner), SetSecondDataFn(SetSecondDataAsStackIndex) {}
         BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
         void HandleCollectedItems();
         static void SetSecondDataAsExtraData(ExtraDataList &, unsigned int, TESObjectREFR::HandleOutfitItemsFunctor::SecondData &);
@@ -549,7 +553,7 @@ public:
     static ENUM_FORM_ID GetRefSavedFormTypeForBaseObject(TESBoundObject *apObject);
     static bool IsReferenceFormType(ENUM_FORM_ID aeFormType);
     bool GetObjectNeverFades() const {
-        return data.pObjectReference && data.pObjectReference->GetFormType() == ACTI_ID && ((data.pObjectReference->GetFormFlags() >> 6) & 1);
+        return data.pObjectReference && data.pObjectReference->GetFormType() == ACTI_ID && ((data.pObjectReference->GetFormFlags() & 0x40) ? true : false);
     }
     bool GetDroppedRef() const;
     void SetDroppedRef(bool abVal);
@@ -590,7 +594,7 @@ public:
     void SetIgnoredBySandbox(bool abVal);
     void SetLODRespectsEnableState(bool abValue);
     bool QLODRespectsEnableState() const {
-        return data.pObjectReference && data.pObjectReference->GetFormType() == STAT_ID && ((GetFormFlags() >> 8) & 1);
+        return data.pObjectReference && data.pObjectReference->GetFormType() == STAT_ID && ((GetFormFlags() & 0x100) ? true : false);
     }
     bool GetCanHaveOwner() const;
     bool GetTargeted();
@@ -639,7 +643,7 @@ public:
     static bool IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData);
     bool IsMultiBoundRef();
     static bool IsMultiBoundRef(TESObjectREFR *apRef, __int64 aiFilterData);
-    static bool IsLight(TESObjectREFR *apRef, __int64) { return apRef->data.pObjectReference && apRef->data.pObjectReference->GetFormType() == LIGH_ID; }
+    static bool IsLight(TESObjectREFR *apRef, __int64) { return apRef->data.pObjectReference ? apRef->data.pObjectReference->GetFormType() == LIGH_ID : false; }
     void CheckAnimsNeedTransformUpdates(BSFadeNode &arRoot) const;
     static bool HasTimeControllers(NiAVObject *ap3D, bool abExcludeManagerControlled);
     static bool IsHavokStillActive(NiAVObject *ap3D);
@@ -682,7 +686,7 @@ public:
     void PostKeywordsModified();
     void SetAttractionActive(BGSKeyword *apKeyword, bool abActive);
     const BGSKeyword *CheckKeywordAttraction(const TESObjectREFR &arCheckRef) const;
-    bool IsSkyMarker() const { return IsMarker() && ((GetFormFlags() >> 13) & 1); }
+    bool IsSkyMarker() const { return IsMarker() && ((GetFormFlags() & 0x2000) ? true : false); }
     bool IsFlightAvoidanceArea() const;
     bool IsDragonLandMarker() const;
     bool IsDragonCrashMarker() const;
@@ -1096,7 +1100,7 @@ public:
                 pLoadedData->iFlags &= ~aiFlag;
         }
     }
-    bool GetLoadedDataFlag(unsigned int aiFlag) const { return pLoadedData && aiFlag & pLoadedData->iFlags; }
+    bool GetLoadedDataFlag(unsigned int aiFlag) const { return pLoadedData ? pLoadedData->GetFlag(aiFlag) : false; }
     static void SetBackgroundLoadingRef(TESObjectREFR *apRef, NiAVObject *ap3D) {
         pBackgroundLoadingRef = apRef;
         pBackgroundLoading3D = ap3D;
@@ -1107,7 +1111,7 @@ public:
     }
     static TESObjectREFR *GetBackgroundLoadingRef() { return pBackgroundLoadingRef; }
     static NiAVObject *GetBackgroundLoading3D() { return pBackgroundLoading3D; }
-    bool GetRefSearchForLights() const { return pLoadedData && (pLoadedData->iFlags >> 14) & 1; }
+    bool GetRefSearchForLights() const { return pLoadedData ? ((pLoadedData->iFlags & 0x4000) ? true : false) : false; }
     void SetRefSearchForLights(bool abVal) {
         if (pLoadedData) {
             if (abVal)
@@ -1217,7 +1221,7 @@ public:
         data.Location.y = arPoint.y;
         data.Location.z = arPoint.z;
     }
-    void SetLocationOnReferenceSimple(const NiPoint3A &arPoint);
+    void SetLocationOnReferenceSimple(const NiPoint3A &arPoint) { data.Location = arPoint; }
     bool BuildPathToTarget(TESObjectREFR *apTargetRef, TeleportPath *apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing);
     bool IsActivationBlocked() const;
     int GetCount() const { return spExtraList->GetCount(); }
@@ -1268,7 +1272,7 @@ public:
     float GetRelevantWaterHeight() const;
     void ResetRelevantWaterData() {
         if (pLoadedData) {
-            pLoadedData->fRelevantWaterHeight = 0.0f;
+            pLoadedData->fRelevantWaterHeight = -FLT_MAX;
             pLoadedData->pCurrentWaterType = 0;
         }
     }

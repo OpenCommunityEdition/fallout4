@@ -13,7 +13,7 @@ class hkcdPlanarGeometry;
 struct hkContainerHeapAllocator;
 struct hkcdBspBooleanImpl;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; template <class COLLECTION> class CollectionManager; }
 
 struct hkcdBspBooleanImpl : public hkcdPlanarGeometryBooleanUtil::BooleanState {

@@ -1,4 +1,6 @@
 #pragma once
+#include <math.h>
+#include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_tessdefs.h"
 
@@ -11,7 +13,13 @@ namespace Render {
 struct StrokeVertex {
     StrokeVertex(float afValue, float afValue2) : x(afValue), y(afValue2), dist(0.0f) {}
     StrokeVertex() {}
-    bool Distance(const Scaleform::Render::StrokeVertex &);
+    // Sets the distance to the next vertex. Returns false when they are at the same place.
+    bool Distance(const StrokeVertex &val) {
+        float dx = val.x - x;
+        float dy = val.y - y;
+        dist = sqrtf(dx * dx + dy * dy);
+        return dist > 0;
+    }
     float x;  // 0x0
     float y;  // 0x4
     float dist;  // 0x8
@@ -24,19 +32,29 @@ public:
 private:
     StrokePath(const Scaleform::Render::StrokePath &);
 public:
-    StrokePath(Scaleform::Render::LinearHeap *);
+    StrokePath(LinearHeap *pheap) : Path(pheap) { }
     void Clear();
     void ClearAndRelease();
-    float GetLastX() const;
-    float GetLastY() const;
+    float GetLastX() const { return Path[Path.GetSize() - 1].x; }
+    float GetLastY() const { return Path[Path.GetSize() - 1].y; }
     void AddVertex(const Scaleform::Render::StrokeVertex &);
     bool ClosePath();
     unsigned __int64 GetVertexCount() const { return Path.GetSize(); }
-    const Scaleform::Render::StrokeVertex & GetVertexPrev(unsigned __int64) const;
-    Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64);
-    const Scaleform::Render::StrokeVertex & GetVertex(unsigned __int64) const;
-    const Scaleform::Render::StrokeVertex & GetVertexNext(unsigned __int64) const;
-    const Scaleform::Render::StrokeVertex & GetVertexForw(unsigned __int64) const;
+    // Neighbours of a vertex in the closed path.
+    const StrokeVertex &GetVertexPrev(UPInt idx) const { return Path[(idx ? idx : Path.GetSize()) - 1]; }
+    StrokeVertex &GetVertex(UPInt idx) { return Path[idx]; }
+    const StrokeVertex &GetVertex(UPInt idx) const { return Path[idx]; }
+    const StrokeVertex &GetVertexNext(UPInt idx) const {
+        if (++idx >= Path.GetSize())
+            idx -= Path.GetSize();
+        return Path[idx];
+    }
+    const StrokeVertex &GetVertexForw(UPInt idx) const {
+        idx += 2;
+        if (idx >= Path.GetSize())
+            idx -= Path.GetSize();
+        return Path[idx];
+    }
 private:
     void operator=(Scaleform::Render::StrokePath &);
     Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeVertex, 4, 16> Path;  // 0x0
@@ -71,13 +89,16 @@ public:
     void SetToleranceParam(const Scaleform::Render::ToleranceParams &);
     void SetWidth(float afValue) { Width = afValue * 0.5f; }
     void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType aeLineJoinType) { LineJoin = aeLineJoinType; }
-    void SetLineCap(Scaleform::Render::StrokerTypes::LineCapType);
+    void SetLineCap(LineCapType cap) {
+        StartLineCap = cap;
+        EndLineCap = cap;
+    }
     void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { StartLineCap = aeLineCapType; }
     void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { EndLineCap = aeLineCapType; }
     void SetMiterLimit(float afValue) { MiterLimit = afValue; }
     virtual void Clear();
-    virtual float GetLastX() const;
-    virtual float GetLastY() const;
+    virtual float GetLastX() const { return Path.GetLastX(); }
+    virtual float GetLastY() const { return Path.GetLastY(); }
     virtual void AddVertex(float afValue, float afValue2) {
         Scaleform::Render::StrokeVertex kStrokeVertex;
         kStrokeVertex.x = afValue;
@@ -89,7 +110,7 @@ public:
     void GenerateStroke(Scaleform::Render::TessBase *);
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
-    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
+    virtual Matrix2x4<float> StretchTo(float, float, float, float) { return Matrix2x4<float>(); }
     virtual unsigned int GetVertexCount() const { return 0; }
     virtual unsigned int GetMeshCount() const { return 0; }
     virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
@@ -137,7 +158,7 @@ public:
     virtual void ClosePath() {}
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
-    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
+    virtual Matrix2x4<float> StretchTo(float, float, float, float) { return Matrix2x4<float>(); }
     virtual unsigned int GetVertexCount() const { return 0; }
     virtual unsigned int GetMeshCount() const { return 0; }
     virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
@@ -156,6 +177,12 @@ private:
 
 class StrokeSorter : public Scaleform::Render::TessBase {
 public:
+    enum {
+        NumVerMask = 0x0FFFFFFF,
+        VisitedFlag = 0x40000000,
+        ClosedFlag = 0x20000000,
+    };
+
     struct PathType {
         unsigned int start;  // 0x0
         unsigned int numVer;  // 0x4
@@ -178,15 +205,15 @@ public:
     typedef Scaleform::Render::ArrayPaged<Scaleform::Render::StrokeSorter::PathType, 4, 16> PathArrayType;
     StrokeSorter(Scaleform::Render::LinearHeap *);
     virtual void Clear();
-    virtual float GetLastX() const;
-    virtual float GetLastY() const;
+    virtual float GetLastX() const { return SrcVertices[SrcVertices.GetSize() - 1].x; }
+    virtual float GetLastY() const { return SrcVertices[SrcVertices.GetSize() - 1].y; }
     virtual void AddVertex(float, float);
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
     virtual void ClosePath() {}
-    void Transform(const Scaleform::Render::TransformerBase *);
+    void Transform(const TransformerBase *) { }
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
-    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
-    unsigned int GetVertexCount(unsigned int) const;
+    virtual Matrix2x4<float> StretchTo(float, float, float, float) { return Matrix2x4<float>(); }
+    unsigned GetVertexCount(unsigned path) const { return OutPaths[path].numVer & NumVerMask; }
     virtual unsigned int GetVertexCount() const { return 0; }
     virtual unsigned int GetMeshCount() const { return 0; }
     virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
@@ -201,11 +228,21 @@ public:
     void AddOffset(float, float);
     void Snap(float, float);
     void GenerateDashes(const Scaleform::Render::DashArray *, const Scaleform::Render::ToleranceParams &, float);
-    unsigned int GetPathCount() const;
-    bool IsClosed(unsigned int) const;
-    const Scaleform::Render::StrokeSorter::VertexType & GetVertex(unsigned int, unsigned int) const;
+    unsigned GetPathCount() const { return (unsigned)OutPaths.GetSize(); }
+    bool IsClosed(unsigned path) const { return (OutPaths[path].numVer & ClosedFlag) != 0; }
+    const VertexType &GetVertex(unsigned path, unsigned idx) const {
+        const PathType &p = OutPaths[path];
+        unsigned numVer = p.numVer & NumVerMask;
+        if (idx >= numVer)
+            idx -= numVer;
+        return OutVertices[p.start + idx];
+    }
 private:
-    static bool cmpPaths(const Scaleform::Render::StrokeSorter::SortedPathType &, const Scaleform::Render::StrokeSorter::SortedPathType &);
+    static bool cmpPaths(const SortedPathType &a, const SortedPathType &b) {
+        if (a.x != b.x)
+            return a.x < b.x;
+        return a.y < b.y;
+    }
     void appendPath(Scaleform::Render::StrokeSorter::PathType *, Scaleform::Render::StrokeSorter::PathType *);
     unsigned int findNext(const Scaleform::Render::StrokeSorter::PathType &) const;
     Scaleform::Render::StrokeSorter::VertexType * getVertex(unsigned int, unsigned int);

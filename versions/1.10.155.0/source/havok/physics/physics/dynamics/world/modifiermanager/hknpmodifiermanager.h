@@ -54,7 +54,7 @@ public:
     void setSolver(hknpConstraintSolverType::Enum, hknpConstraintSolver *);
     void setCollisionDetector(hknpCollisionCacheType::Enum, hknpCollisionDetector *);
     void setCollisionFilter(hknpCollisionFilter *);
-    hknpCollisionFilter *getCollisionFilter() const;
+    hknpCollisionFilter *getCollisionFilter() const { return m_collisionFilter; }
     void incrementGlobalBodyFlags(hknpCollisionFlags);
     void decrementGlobalBodyFlags(hknpCollisionFlags);
     hknpCollisionFlags getGlobalBodyFlags() const;

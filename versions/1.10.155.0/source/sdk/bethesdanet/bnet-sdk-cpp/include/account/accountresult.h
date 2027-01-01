@@ -9,7 +9,7 @@ namespace bnet {
 
 class AccountResult {
 public:
-    User *GetUser();
+    User *GetUser() { return m_user.get(); }
     const User *GetUser() const { return m_user.get(); }
     const _impl::FixedVector<LegalDocument, 5> *GetUnacceptedDocs() const;
     UniquePtr<User> &&MoveUser() { return std::move(m_user); }

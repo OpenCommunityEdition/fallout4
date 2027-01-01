@@ -12,7 +12,7 @@ public:
             DEFAULT_SPACE = 0,
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMovementUtilInput);
-        hknpMovementUtilInput();
+        hknpMovementUtilInput() : m_desiredVelocitySpace(DEFAULT_SPACE) {}
         hkVector4f m_forward;
         hkVector4f m_up;
         hkVector4f m_surfaceNormal;

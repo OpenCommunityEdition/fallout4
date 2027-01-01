@@ -43,7 +43,7 @@ public:
             uiFlags &= ~0x1;
     }
     bool QPermanent() { return (uiFlags & 0x1) ? true : false; }
-    bool QStopped() { return (uiFlags >> 4) & 1; }
+    bool QStopped() { return (uiFlags & 0x10) ? true : false; }
     unsigned int QFlags() const { return uiFlags; }
     bool QFlagSet(ImageSpaceModifierInstance::FLAGS aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlags(unsigned int auiFlags) { uiFlags = auiFlags; }

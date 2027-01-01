@@ -16,7 +16,7 @@ struct hknpBodyId;
 struct hknpContactJacobian;
 struct hknpImmediateConstraintIdDiscriminant;
 struct hknpManifold;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <int SIZE> struct hknpMxContactJacobianBase;
 
 class hknpSolverData : public hkBaseObject {

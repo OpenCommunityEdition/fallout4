@@ -145,6 +145,16 @@ private:
     Scaleform::GFx::AS3::ValueRegisterFile::Page * pReserved;  // 0x20
 };
 
+inline void Value::PickUnsafe(VSBase &stack) {
+    ::new (this) Value(stack.Top0(), NotRefCounted);
+    stack.Release0();
+}
+
+inline void Value::Pick(VSBase &stack) {
+    Release();
+    PickUnsafe(stack);
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

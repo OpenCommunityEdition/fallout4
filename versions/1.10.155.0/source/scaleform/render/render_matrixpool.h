@@ -1,6 +1,9 @@
 #pragma once
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_cxform.h"
+#include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_matrix3x4.h"
 
 namespace Scaleform { class MemoryHeap; }
 namespace Scaleform { namespace Render { class Cxform; template <class T> class Matrix2x4; template <class T> class Matrix3x4; }}
@@ -39,7 +42,10 @@ public:
     struct ElementsInfo {
         unsigned char Offsets[5];  // 0x0
     };
-    static unsigned int GetFormatDataSize(unsigned int);
+    // The data is in units of 16 bytes: the other elements first, and the matrix of 2 or 3 units at the end.
+    static unsigned GetFormatDataSize(unsigned formatBits) {
+        return (MatrixElementSizeTable[formatBits & 0xF].Offsets[Element_Matrix] + ((formatBits & Has_3D) ? 3 : 2)) * 16;
+    }
     static Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo MatrixElementSizeTable[16];
 };
 
@@ -50,14 +56,14 @@ struct EntryHandle {
     void ReallocAddElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
     void AddRef();
     void Release();
-    void * GetData(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
-    void * GetUserDataPtr();
+    void *GetData(HMatrixConstants::ElementIndex index);
+    void *GetUserDataPtr();
     Scaleform::Render::Matrix2x4<float> * GetMatrixPtr();
     Scaleform::Render::Matrix3x4<float> * GetMatrix3DPtr();
     Scaleform::Render::Cxform * GetCxformPtr();
     Scaleform::Render::Matrix2x4<float> * GetTextureMatrixPtr(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
-    bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex) const;
-    unsigned int GetFormatBits() const;
+    bool FormatHasElement(HMatrixConstants::ElementIndex index) const;
+    unsigned GetFormatBits() const;
     union {
         Scaleform::Render::MatrixPoolImpl::DataHeader * pHeader;  // 0x0
         Scaleform::Render::MatrixPoolImpl::EntryHandle * pNext;  // 0x0
@@ -83,13 +89,13 @@ class DataHeader : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
 public:
     void AddRef() { ++RefCount; }
     void Release();
-    unsigned char * GetDataStart();
-    void * GetData(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
-    void * GetUserDataPtr();
-    Scaleform::Render::Matrix2x4<float> * GetMatrixPtr();
-    Scaleform::Render::Matrix3x4<float> * GetMatrix3DPtr();
-    Scaleform::Render::Cxform * GetCxformPtr();
-    Scaleform::Render::Matrix2x4<float> * GetTextureMatrixPtr(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    UByte *GetDataStart() { return (UByte *)(this + 1); }
+    void *GetData(ElementIndex index) { return GetDataStart() + GetElementInfo().Offsets[index] * 16; }
+    void *GetUserDataPtr() { return GetData(Element_UserData); }
+    Matrix2x4<float> *GetMatrixPtr() { return (Matrix2x4<float> *)GetData(Element_Matrix); }
+    Matrix3x4<float> *GetMatrix3DPtr() { return (Matrix3x4<float> *)GetData(Element_Matrix); }
+    Cxform *GetCxformPtr() { return (Cxform *)GetData(Element_Cxform); }
+    Matrix2x4<float> *GetTextureMatrixPtr(ElementIndex index) { return (Matrix2x4<float> *)GetData(index); }
     const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo & GetElementInfo() const {
         return Scaleform::Render::MatrixPoolImpl::HMatrixConstants::MatrixElementSizeTable[Format & 0xF];
     }
@@ -108,6 +114,14 @@ public:
 
 inline void EntryHandle::AddRef() { pHeader->AddRef(); }
 inline void EntryHandle::Release() { pHeader->Release(); }
+inline void *EntryHandle::GetData(HMatrixConstants::ElementIndex index) { return pHeader->GetData(index); }
+inline void *EntryHandle::GetUserDataPtr() { return pHeader->GetUserDataPtr(); }
+inline Matrix2x4<float> *EntryHandle::GetMatrixPtr() { return pHeader->GetMatrixPtr(); }
+inline Matrix3x4<float> *EntryHandle::GetMatrix3DPtr() { return pHeader->GetMatrix3DPtr(); }
+inline Cxform *EntryHandle::GetCxformPtr() { return pHeader->GetCxformPtr(); }
+inline Matrix2x4<float> *EntryHandle::GetTextureMatrixPtr(HMatrixConstants::ElementIndex index) { return pHeader->GetTextureMatrixPtr(index); }
+inline bool EntryHandle::FormatHasElement(HMatrixConstants::ElementIndex index) const { return pHeader->FormatHasElement(index); }
+inline unsigned EntryHandle::GetFormatBits() const { return pHeader->GetFormatBits(); }
 
 class HMatrix : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
     static Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex toTextureElementIndex(unsigned int auiValue) {
@@ -132,24 +146,28 @@ public:
     bool IsNull() const { return pHandle == &NullHandle; }
     void operator=(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
     bool operator==(const Scaleform::Render::MatrixPoolImpl::HMatrix &arHMatrix) const { return pHandle == arHMatrix.pHandle; }
-    bool operator!=(const Scaleform::Render::MatrixPoolImpl::HMatrix &) const;
+    bool operator!=(const HMatrix &other) const { return pHandle != other.pHandle; }
     void SetMatrix2D(const Scaleform::Render::Matrix2x4<float> &);
     void SetCxform(const Scaleform::Render::Cxform &);
     void SetTextureMatrix(const Scaleform::Render::Matrix2x4<float> &, unsigned int);
     void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     void SetUserData(const void *, unsigned __int64);
     void SetUserDataFloat(const float *apValue, unsigned __int64 aiValue) { SetUserData(apValue, aiValue * 4); }
-    const Scaleform::Render::Matrix3x4<float> & GetMatrix3D() const;
-    const Scaleform::Render::Matrix2x4<float> & GetMatrix2D() const;
-    const Scaleform::Render::Cxform & GetCxform() const;
-    const Scaleform::Render::Matrix2x4<float> & GetTextureMatrix(unsigned int) const;
-    const void * GetUserData() const;
-    const float * GetUserDataFloat() const;
+    // Elements that the matrix does not have are the identity.
+    const Matrix3x4<float> &GetMatrix3D() const { return !Has3D() ? Matrix3x4<float>::Identity : *pHandle->GetMatrix3DPtr(); }
+    const Matrix2x4<float> &GetMatrix2D() const { return *pHandle->GetMatrixPtr(); }
+    const Cxform &GetCxform() const { return !HasCxform() ? Cxform::Identity : *pHandle->GetCxformPtr(); }
+    const Matrix2x4<float> &GetTextureMatrix(unsigned index) const {
+        ElementIndex element = toTextureElementIndex(index);
+        return !pHandle->FormatHasElement(element) ? Matrix2x4<float>::Identity : *pHandle->GetTextureMatrixPtr(element);
+    }
+    const void *GetUserData() const { return !HasUserData() ? 0 : pHandle->GetUserDataPtr(); }
+    const float *GetUserDataFloat() const { return (const float *)GetUserData(); }
     unsigned int GetFormatBits() const { return pHandle->pHeader->Format; }
-    bool HasCxform() const;
+    bool HasCxform() const { return (pHandle->GetFormatBits() & Has_Cxform) != 0; }
     bool HasTextureMatrix(unsigned int auiValue) const { return (pHandle->pHeader->Format & (1 << auiValue + 1)) != 0; }
-    bool HasUserData() const;
-    bool Has3D() const { return (pHandle->pHeader->Format >> 4) & 1; }
+    bool HasUserData() const { return (pHandle->GetFormatBits() & Has_UserData) != 0; }
+    bool Has3D() const { return (pHandle->GetFormatBits() & Has_3D) != 0; }
 private:
     static Scaleform::Render::MatrixPoolImpl::EntryHandle NullHandle;
     Scaleform::Render::MatrixPoolImpl::EntryHandle * pHandle;  // 0x0

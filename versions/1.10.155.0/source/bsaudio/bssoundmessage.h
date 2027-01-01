@@ -17,7 +17,7 @@ public:
             NiObjectGarbage::Add(NiPointer<NiRefObject>(static_cast<NiAVObject *>(spData)));
         spData = 0;
     }
-    SOUND_MSG QMessage() const;
+    SOUND_MSG QMessage() const { return static_cast<SOUND_MSG>(uiMessage); }
     void SetMessage(SOUND_MSG aeNewMsg) { uiMessage = aeNewMsg; }
     bool QForwarded() const { return bitForwarded != 0; }
     void SetForwarded(bool abIn) { bitForwarded = abIn ? 1 : 0; }

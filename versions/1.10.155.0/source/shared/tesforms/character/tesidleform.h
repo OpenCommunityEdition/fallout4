@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/niformarray.h"
 #include "bscore/bsstring.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/tescondition.h"
@@ -51,7 +52,7 @@ public:
     TESIdleForm *GetPrevIdle() { return pPrevIdle; }
     void SetPrevIdle(TESIdleForm *apIdle) { pPrevIdle = apIdle; }
     NiFormArray *GetChildArray() { return pChildIdles; }
-    NiFormArray *CreateChildArray();
+    NiFormArray *CreateChildArray() { return pChildIdles ? pChildIdles : pChildIdles = new NiFormArray; }
     bool GetFlag(unsigned int aiFlag) { return (data.cFlags & aiFlag) != 0; }
     void SetFlag(unsigned int aiFlag, bool abVal) {
         if (abVal)

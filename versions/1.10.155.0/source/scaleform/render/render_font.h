@@ -27,10 +27,10 @@ public:
 class GlyphShape : public Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> > {
 public:
     typedef Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> ContainerType;
-    GlyphShape();
-    void Clear();
+    GlyphShape() : ShapeDataPacked<ContainerType>(&Data, 0, 1.0f), HintedSize(0) { }
+    void Clear() { Data.Clear(); }
     virtual bool IsEmpty() const { return Data.GetSize() == 0; }
-    void SetHintedSize(unsigned int);
+    void SetHintedSize(unsigned size) { HintedSize = size; }
     unsigned int GetHintedSize() const { return HintedSize; }
 private:
     Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> Data;  // 0x60
@@ -42,7 +42,7 @@ class FontCacheHandleRef {
     void releaseFont();
     void releaseFont_NoNotify();
 public:
-    FontCacheHandleRef();
+    FontCacheHandleRef() : pFontHandle(0) { }
     ~FontCacheHandleRef() { releaseFont(); }
 private:
     Scaleform::AtomicPtr<Scaleform::Render::FontCacheHandleManager> pManager;  // 0x0
@@ -105,11 +105,18 @@ public:
     virtual Scaleform::String GetCharRanges() const { return Scaleform::String(""); }
     virtual float GetNominalGlyphWidth() const { return 512.0f; }
     virtual float GetNominalGlyphHeight() const { return 1024.0f; }
-    Font(const Scaleform::Render::Font &);
-    Font(unsigned int);
+    Font(const Font &src) :
+        Ascent(src.Ascent),
+        Descent(src.Descent),
+        Leading(src.Leading),
+        Flags(src.Flags),
+        LowerCaseTop(src.LowerCaseTop),
+        UpperCaseTop(src.UpperCaseTop) {
+    }
+    Font(unsigned flags) : Ascent(0), Descent(0), Leading(0), Flags(flags), LowerCaseTop(0), UpperCaseTop(0) { }
     virtual ~Font() {}
-    static bool IsMissingGlyph(unsigned int);
-    bool MatchSubstituteFont(Scaleform::Render::Font *) const;
+    static bool IsMissingGlyph(unsigned glyphIndex) { return (UInt16)glyphIndex == 0xFFFF; }
+    bool MatchSubstituteFont(Font *pfont) const { return MatchFont(pfont->GetName(), pfont->GetCreateFontFlags()); }
     bool HasTextureGlyphs() const { return GetTextureGlyphData() != 0; }
     float GetLeading() const { return Leading; }
     float GetDescent() const { return Descent; }
@@ -143,8 +150,16 @@ public:
         return ((((auiValue & 0x300) != 0 ? 768 : 0) | (auiValue & 0x10) | 3) & Flags) == (auiValue & 0x313) &&
             Scaleform::String::CompareNoCase(GetName(), apString) == 0;
     }
-    unsigned short GetLowerCaseTop(Scaleform::Render::GlyphCache *);
-    unsigned short GetUpperCaseTop(Scaleform::Render::GlyphCache *);
+    UInt16 GetLowerCaseTop(GlyphCache *pcache) {
+        if (!LowerCaseTop)
+            calcLowerUpperTop(pcache);
+        return LowerCaseTop > 0 ? LowerCaseTop : 0;
+    }
+    UInt16 GetUpperCaseTop(GlyphCache *pcache) {
+        if (!UpperCaseTop)
+            calcLowerUpperTop(pcache);
+        return UpperCaseTop > 0 ? UpperCaseTop : 0;
+    }
 protected:
     unsigned short calcTopBound(unsigned short);
     void calcLowerUpperTop(Scaleform::Render::GlyphCache *);

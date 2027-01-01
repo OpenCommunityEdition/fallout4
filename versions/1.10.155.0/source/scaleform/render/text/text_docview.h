@@ -339,17 +339,17 @@ public:
     void SetBackgroundColor(unsigned long color) { BackgroundColor = color; }
     unsigned long GetBackgroundColor() const { return BackgroundColor; }
 
-    void SetAutoSizeX() { Flags |= Flags_AutoSizeX; }
+    void SetAutoSizeX();
     void ClearAutoSizeX() { Flags &= ~Flags_AutoSizeX; }
     bool IsAutoSizeX() const { return (Flags & Flags_AutoSizeX) != 0; }
-    void SetAutoSizeY() { Flags |= Flags_AutoSizeY; }
+    void SetAutoSizeY();
     void ClearAutoSizeY() { Flags &= ~Flags_AutoSizeY; }
     bool IsAutoSizeY() const { return (Flags & Flags_AutoSizeY) != 0; }
     void SetMultiline() { Flags |= Flags_Multiline; }
     void ClearMultiline() { Flags &= ~Flags_Multiline; }
     bool IsMultiline() const { return (Flags & Flags_Multiline) != 0; }
-    void SetWordWrap() { Flags |= Flags_WordWrap; }
-    void ClearWordWrap() { Flags &= ~Flags_WordWrap; }
+    void SetWordWrap();
+    void ClearWordWrap();
     bool IsWordWrap() const { return (Flags & Flags_WordWrap) != 0; }
     void SetPasswordMode() { Flags |= Flags_PasswordMode; }
     void ClearPasswordMode() { Flags &= ~Flags_PasswordMode; }

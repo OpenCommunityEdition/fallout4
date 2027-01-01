@@ -10,7 +10,7 @@
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
 
 struct hkContainerHeapAllocator;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkLocalArray;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 namespace hkndPlanarSimplificationImpl { struct EdgePolyPair; struct PolyMtlPair; }

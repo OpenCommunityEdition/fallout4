@@ -1,4 +1,7 @@
 #pragma once
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesactorbasedata.h"
+#include "shared/tesforms/character/tesfaction.h"
 
 struct ACTOR_BASE_DATA;
 

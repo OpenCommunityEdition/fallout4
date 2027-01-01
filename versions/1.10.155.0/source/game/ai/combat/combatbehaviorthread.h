@@ -6,7 +6,7 @@
 #include "game/ai/combat/combatdefs.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatbehaviorthread.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatBehaviorThread.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;

@@ -6,7 +6,7 @@
 
 class hkcdPlanarGeometry;
 template <class CELL, class CELL_ID, class CELL_COLLECTION> class hkcdConvexCellsTree;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 template <class CELL, class CELL_ID, class CELL_COLLECTION>
 class hkcdConvexCellsTree : public hkcdPlanarEntity {

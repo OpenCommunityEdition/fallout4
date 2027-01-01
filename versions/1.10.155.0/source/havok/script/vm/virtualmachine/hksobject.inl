@@ -41,25 +41,25 @@ inline int hks_obj_type(const HksObject * object) {
 }
 
 inline int hks_obj_isboolean(const HksObject * object) {
-    if (static_cast<unsigned char>(object->t & 0xf) == TBOOLEAN)
+    if (objectType(object) == TBOOLEAN)
         return 1;
     return 0;
 }
 
 inline int hks_obj_isnil(const HksObject * object) {
-    if ((object->t & 0xf) == TNIL)
+    if (objectType(object) == TNIL)
         return 1;
     return 0;
 }
 
 inline int hks_obj_iscfunction(const HksObject * object) {
-    if (static_cast<unsigned char>(object->t & 0xf) == TCFUNCTION)
+    if (objectType(object) == TCFUNCTION)
         return 1;
     return 0;
 }
 
 inline int hks_obj_isifunction(const HksObject * object) {
-    if (static_cast<unsigned char>(object->t & 0xf) == TIFUNCTION)
+    if (objectType(object) == TIFUNCTION)
         return 1;
     return 0;
 }
@@ -68,13 +68,13 @@ inline int hks_obj_isfunction(const HksObject * object) { return objectType(obje
 inline int hks_obj_isstring(const HksObject * object) { return objectType(object) == TNUMBER || objectType(object) == TSTRING; }
 inline int hks_obj_istable(const HksObject * object) { return objectType(object) == TTABLE || objectType(object) == TSTRUCT; }
 inline int hks_obj_isstruct(const HksObject * object) {
-    if (static_cast<unsigned char>(object->t & 0xf) == TSTRUCT)
+    if (objectType(object) == TSTRUCT)
         return 1;
     return 0;
 }
 
 inline int hks_obj_isthread(const HksObject * object) {
-    if (static_cast<unsigned char>(object->t & 0xf) == TTHREAD)
+    if (objectType(object) == TTHREAD)
         return 1;
     return 0;
 }

@@ -117,7 +117,7 @@ public:
     }
     BGSCharacterMorph::Transform &QDefaultTransform() { return DefaultTransform; }
     void AddBone(const BSFixedString &arcBone);
-    void RemoveAllBones();
+    void RemoveAllBones() { BoneMinMaxMap.Clear(false); }
     void RemoveBone(const BSFixedString &);
     const BSTArray<unsigned int, BSTArrayHeapAllocator> &QAssociatedMorphSliders() const { return AssociatedMorphSlidersA; }
     void AddAssociatedMorphSlider(unsigned int auiID) { AssociatedMorphSlidersA.Add(auiID); }

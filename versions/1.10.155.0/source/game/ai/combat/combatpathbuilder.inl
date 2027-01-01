@@ -7,7 +7,7 @@
 #include "shared/misc/xgamesetting.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathbuilder.inl"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatPathBuilder.inl"
 
 class CombatPathingGoalPolicyStandard;
 template <class T, class U> class CombatNavmeshSearchTunnel;

@@ -14,7 +14,7 @@
 #include "shared/magic/magicitemtraversalfunctor.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatmagiccaster.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatMagicCaster.h"
 
 class Actor;
 class ActorValueInfo;

@@ -11,7 +11,7 @@ struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hknpMaterialDescriptor;
 struct hknpMaterialId;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpMaterialPalette : public hkReferencedObject {
 public:

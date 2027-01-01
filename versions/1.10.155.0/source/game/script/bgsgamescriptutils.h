@@ -167,7 +167,7 @@ bool LoadSet(BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToLoad, const Load
 template <class K, class V, class T>
 void AddToMapAndCall(BSTHashMap<K, BSTSmartPointer<V>, BSTDefaultScatterTable> &arMap, const K &arKeyToAdd, const T &aFunctor) {
     BSTSmartPointer<V> pValue;
-    if (!arMap.GetAt(arKeyToAdd, pValue)) {
+    if (!arMap.GetAt(arKeyToAdd, pValue) || pValue == 0) {
         pValue = new V;
         arMap.SetAt(arKeyToAdd, pValue);
     }

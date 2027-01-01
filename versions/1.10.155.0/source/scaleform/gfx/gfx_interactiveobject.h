@@ -337,7 +337,7 @@ public:
 };
 
 inline bool InteractiveObject::ActsAsButton() const {
-    return HasAvmObject() && GetAvmIntObj()->ActsAsButton();
+    return HasAvmObject() ? GetAvmIntObj()->ActsAsButton() : false;
 }
 
 inline const Scaleform::GFx::AvmInteractiveObjBase * InteractiveObject::GetAvmIntObj() const {

@@ -33,7 +33,8 @@ namespace TESObjectACTIDefs { struct RadioReceiverData; }
 namespace TESObjectACTIDefs {
 
 struct RadioReceiverData {
-    RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput *apOutputOverride, bool abActive, bool aNoStatic);
+    RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput *apOutputOverride, bool abActive, bool aNoStatic)
+        : pOutputOverride(apOutputOverride), fFrequency(afFreq), fVolume(afVolume > 1.0f ? 1.0f : afVolume < 0.0f ? 0.0f : afVolume), bActive(abActive), NoStatic(aNoStatic) {}
     RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
     bool operator==(const TESObjectACTIDefs::RadioReceiverData &arOther) const {
         return pOutputOverride == arOther.pOutputOverride && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bActive == arOther.bActive &&

@@ -1,7 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
-class TESObjectREFR;
 template <class T> class BSScrapArray;
 
 namespace BSScript {

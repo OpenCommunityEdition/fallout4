@@ -2,6 +2,7 @@
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_context.h"
+#include "scaleform/render/text/text_docview.h"
 #include "scaleform/render/text/text_styledtext.h"
 #include "scaleform/src/gfx/gfx_drawtext.h"
 

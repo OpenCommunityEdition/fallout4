@@ -71,7 +71,7 @@ public:
     bool CollectIdles(TESObjectREFR &, const BGSAction &, BSScrapArray<const TESIdleForm *> &);
     bool CollectIdles(BGSActionData &arActionData, BSScrapArray<const TESIdleForm *> &arIdleArray);
     static bool CollectActionIdlesForRoot(unsigned int auiAction, const IDLE_ANIM_ROOT &arRoot, const TESObjectREFR *apActionRef, const TESObjectREFR *apActivatedRef, BSScrapArray<const TESIdleForm *> &arOutArray, const EVENT_COLLECT_FILTER *apFilterData, const bool abIgnoreConditionsC);
-    static const BGSActionData *QCurrentActionData();
+    static const BGSActionData *QCurrentActionData() { return pCurrentActionData; }
 private:
     static void GetBehaviorGraphNameForForm(TESForm *apForm, BSFixedString &aOutName, const NiAVObject *ap3d);
     static void GetBehaviorGraphNameFromModelAnd3D(const char *apInDir, const NiAVObject *ap3d, BSFixedString &arOutName);

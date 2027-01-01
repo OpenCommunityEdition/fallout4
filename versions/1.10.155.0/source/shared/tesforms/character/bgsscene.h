@@ -4,6 +4,8 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/tescondition.h"
@@ -58,6 +60,10 @@ struct SCENE_QUESTSTAGEDATA {
     unsigned short usBeginStageID;
     unsigned short usEndStageID;
 };
+
+extern SettingT<GameSettingCollection> fAIInDialogueModeWithPlayerDistance;
+
+extern SettingT<GameSettingCollection> fAIInDialogueModeWithPlayerDistance;
 
 class BGSScene : public TESForm, public IKeywordFormBase {
 public:
@@ -348,14 +354,30 @@ public:
         PlayerDialogueDistanceOverrideMap.GetAt(this, fdistance);
         return fdistance;
     }
-    float GetMaxDialogueDistance();
+    float GetMaxDialogueDistance() {
+        BGSScene *pscene = pTemplateScene ? pTemplateScene : this;
+        float fdistance = pscene->GetMaxDialogueDistanceRaw();
+        if (fdistance == 0.0f)
+            fdistance = fAIInDialogueModeWithPlayerDistance.Float();
+        return fdistance;
+    }
     void SetMaxDialogueDistance(float afDistance) {
         if (afDistance <= 0.0f)
             PlayerDialogueDistanceOverrideMap.Remove(this);
         else
             PlayerDialogueDistanceOverrideMap.SetAt(this, afDistance);
     }
-    float GetMaxDialogueFOV(float &afChangeRate);
+    float GetMaxDialogueFOV(float &afChangeRate) {
+        float ffov = 0.0f;
+        if (QPlayerDialogueScene()) {
+            PlayerDialogueFOVOverrideMap.GetAt(this, ffov);
+            if (ffov < 20.0f)
+                ffov = 0.0f;
+        } else {
+            ffov = GetDialogueActionPlayerFOV(afChangeRate);
+        }
+        return ffov;
+    }
     void SetMaxDialogueFOV(float afFOV) {
         if (afFOV <= 0.0f)
             PlayerDialogueFOVOverrideMap.Remove(this);
@@ -408,7 +430,10 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastSpeaker();
     void SetLastSpeakerID(unsigned int aiValue);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastTarget();
-    void SetLastTarget(TESObjectREFR *apRef);
+    void SetLastTarget(TESObjectREFR *apRef) {
+        if (QAllowDialogueCamera() || QPlayerDialogueScene())
+            hTargetRef = apRef->GetHandle();
+    }
     bool IsScenePackageActionActive(TESPackage *apPackage, Actor *apActor);
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);

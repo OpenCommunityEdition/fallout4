@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/bipedanimdef.h"
 
 enum WEAPON_TYPE {
     WEAPON_NONE = -1,
@@ -29,3 +30,16 @@ enum COMBAT_WEAPON_TYPE {
     COMBAT_WEAPON_NONE = 7,
     COMBAT_WEAPON_TYPE_FULL_COUNT,
 };
+
+extern BIPED_OBJECT weaponToBipedObject[];
+
+namespace WeaponUtils {
+
+inline BIPED_OBJECT ToBipedObject(WEAPON_TYPE aeType) {
+    BIPED_OBJECT eobject = BO_NONE;
+    if (aeType != WEAPON_NONE && aeType < WEAPON_TYPE_COUNT)
+        eobject = weaponToBipedObject[aeType];
+    return eobject;
+}
+
+}  // namespace WeaponUtils

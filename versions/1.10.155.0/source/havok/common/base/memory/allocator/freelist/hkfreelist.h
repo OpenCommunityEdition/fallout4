@@ -23,7 +23,7 @@ public:
     HK_DECLARE_PLACEMENT_ALLOCATOR();
     hkFreeList();
     hkFreeList(unsigned __int64, unsigned __int64, unsigned __int64, hkMemoryAllocator *, hkMemoryAllocator *);
-    ~hkFreeList();
+    ~hkFreeList() { freeAllMemory(); }
     void init(unsigned __int64, unsigned __int64, unsigned __int64, hkMemoryAllocator *, hkMemoryAllocator *);
     hkBool canAlloc();
     void *alloc();
@@ -41,8 +41,8 @@ public:
     void garbageCollect();
     int freeAllFreeBlocks();
     hkBool hasFreeBlocks() const;
-    unsigned __int64 getNumFreeElements() const;
-    unsigned __int64 getTotalNumElements() const;
+    unsigned __int64 getNumFreeElements() const { return m_numFreeElements; }
+    unsigned __int64 getTotalNumElements() const { return m_totalNumElements; }
     unsigned __int64 getNumUsedElements() const;
     unsigned __int64 getBlockSize() const;
     int addToSnapshot(hkMemorySnapshot &, hkEnum<hkMemorySnapshot::StatusBits, signed char>, int);
@@ -63,7 +63,12 @@ protected:
     void _init(unsigned __int64, unsigned __int64, unsigned __int64, hkMemoryAllocator *, hkMemoryAllocator *);
     static hkBool _compareBlocks(const Block *, const Block *);
     static hkBool _compareElements(const Element *, const Element *);
-    void _addBlockElements(Block *);
+    
+    void _addBlockElements(Block *block) {
+        m_top = block->m_elements;
+        m_blockEnd = block->m_elements + block->m_numElements * m_elementSize;
+    }
+
     void _walkMemoryBlockList(Block *, void (*)(void *, unsigned __int64, bool, int, void *), int, void *);
     hkBool _checkFreeBlocks();
     unsigned int _calcBlockFree(Block *);
@@ -84,3 +89,5 @@ protected:
 public:
     unsigned __int64 m_numFreeElements;
 };
+
+#include "havok/common/base/memory/allocator/freelist/hkfreelist.inl"

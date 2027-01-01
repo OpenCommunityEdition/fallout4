@@ -7,7 +7,7 @@ class hkcdPlanarCsgOperand;
 class hkcdPlanarGeometry;
 struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkRefPtr;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; template <class COLLECTION> class CollectionManager; }
 

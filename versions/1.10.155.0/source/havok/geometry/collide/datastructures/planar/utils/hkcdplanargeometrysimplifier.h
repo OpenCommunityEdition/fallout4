@@ -6,7 +6,7 @@ class hkcdPlanarGeometry;
 class hkcdPlanarSolid;
 struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hkcdPlanarGeometrySimplifier {
 public:

@@ -23,5 +23,6 @@ enum class Language {
 };
 
 const char *LanguageEnumToString(Language language);
+Language LanguageStringToEnum(const char *language);
 
 }  // namespace bnet

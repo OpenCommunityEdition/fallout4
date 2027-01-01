@@ -1,9 +1,9 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSTArrayHeapAllocator;
-class NiColor;
 class NiProperty;
 template <class T> class NiPointer;
 

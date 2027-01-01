@@ -58,8 +58,8 @@ public:
         ALIGNMENT_COUNT,
     };
     virtual void CopyFromTemplateForms(TESActorBase **appForceTemplateA) {}
-    virtual bool GetIsGhost() const { return (actorData.iActorBaseFlags >> 29) & 1; }
-    virtual bool GetInvulnerable() const { return (actorData.iActorBaseFlags & 0x80000000) != 0; }
+    virtual bool GetIsGhost() const { return (actorData.iActorBaseFlags & 0x20000000) ? true : false; }
+    virtual bool GetInvulnerable() const { return (actorData.iActorBaseFlags & 0x80000000) ? true : false; }
     TESActorBaseData();
     virtual ~TESActorBaseData();
     static unsigned int GetComponentType();
@@ -67,7 +67,7 @@ public:
     virtual void ClearDataComponent();
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
     virtual void InitComponent(TESForm *apOwner);
-    bool QCalcForAllTemplates() const { return (actorData.iActorBaseFlags >> 9) & 1; }
+    bool QCalcForAllTemplates() const { return (actorData.iActorBaseFlags & 0x200) ? true : false; }
     bool QCopiedTemplate();
     void SetCopiedTemplate(bool abVal);
     void SetTemplateUseFlag(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag, bool abVal);
@@ -91,40 +91,37 @@ public:
     void SetFlags(int aiNewFlags);
     bool GetFlagBit(int aiFlag) const { return (actorData.iActorBaseFlags & aiFlag) != 0; }
     void SetFlagBit(int aiFlag, bool abVal, bool abAddChange);
-    bool GetEssential() { return (actorData.iActorBaseFlags >> 1) & 1; }
+    bool GetEssential() { return (actorData.iActorBaseFlags & 0x2) ? true : false; }
     void SetEssential(bool abVal) {
-        if (abVal) {
-            SetFlagBit(2048, false, true);
-            SetFlagBit(2, abVal, true);
-        } else {
-            SetFlagBit(2, false, true);
-        }
+        if (abVal)
+            SetFlagBit(0x800, false, true);
+        SetFlagBit(0x2, abVal, true);
     }
-    bool GetNotEffectStealthMeter() { return (actorData.iActorBaseFlags >> 6) & 1; }
+    bool GetNotEffectStealthMeter() { return (actorData.iActorBaseFlags & 0x40) ? true : false; }
     void SetNotEffectStealthMeter(bool);
     bool GetNoActivation() const { return (actorData.iActorBaseFlags & 0x800000) ? true : false; }
     void SetNoActivation(bool);
-    bool GetProtected() { return (actorData.iActorBaseFlags >> 11) & 1; }
+    bool GetProtected() { return (actorData.iActorBaseFlags & 0x800) ? true : false; }
     void SetProtected(bool abVal) {
         if (abVal)
             SetFlagBit(0x2, false, true);
         SetFlagBit(0x800, abVal, true);
     }
-    bool GetSimple() const { return (actorData.iActorBaseFlags >> 20) & 1; }
+    bool GetSimple() const { return (actorData.iActorBaseFlags & 0x100000) ? true : false; }
     void SetSimple(bool);
-    bool QUnique() const { return (actorData.iActorBaseFlags >> 5) & 1; }
+    bool QUnique() const { return (actorData.iActorBaseFlags & 0x20) ? true : false; }
     void SetUnique(bool);
-    bool GetRespawn() const { return (actorData.iActorBaseFlags >> 3) & 1; }
+    bool GetRespawn() const { return (actorData.iActorBaseFlags & 0x8) ? true : false; }
     void SetRespawn(bool);
-    bool GetMatchesPCLevel() const { return (actorData.iActorBaseFlags >> 7) & 1; }
+    bool GetMatchesPCLevel() const { return (actorData.iActorBaseFlags & 0x80) ? true : false; }
     void SetMatchesPCLevel(bool abVal) { SetFlagBit(128, abVal, true); }
     bool GetSummonable() const;
     void SetSummonable(bool);
-    bool GetNoRumors() const { return (actorData.iActorBaseFlags >> 13) & 1; }
+    bool GetNoRumors() const { return (actorData.iActorBaseFlags & 0x2000) ? true : false; }
     void SetNoRumors(bool);
     void SetIsGhost(bool);
     void SetInvulnerable(bool abVal) { SetFlagBit(-2147483648, abVal, true); }
-    bool GetIsBleedoutOverridden() const { return (actorData.iActorBaseFlags >> 18) & 1; }
+    bool GetIsBleedoutOverridden() const { return (actorData.iActorBaseFlags & 0x40000) ? true : false; }
     void SetBleedoutOverridden(bool abVal) { SetFlagBit(0x40000, abVal, true); }
     short QBleedoutOverride() const { return actorData.sBleedoutOverride; }
     void SetBleedoutOverride(short asBleedoutOverride) { actorData.sBleedoutOverride = asBleedoutOverride; }

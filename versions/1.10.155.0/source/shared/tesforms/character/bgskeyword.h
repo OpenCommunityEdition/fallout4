@@ -59,7 +59,10 @@ public:
     }
     static void ClearTypedKeywordArrays();
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *apEditorID);
+    virtual bool SetFormEditorID(const char *apEditorID) {
+        cFormEditorID = BSFixedString(apEditorID);
+        return true;
+    }
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
 #endif
 

@@ -371,6 +371,11 @@ inline const Scaleform::GFx::AS3::SlotInfo * Object::FindFixedSlot(const Scalefo
     return AS3::FindFixedSlot(GetTraits(), name, ns, index, this);
 }
 
+inline void Value::AddRefClosure() const {
+    if (value.VS._2.VObj)
+        value.VS._2.VObj->AddRef();
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

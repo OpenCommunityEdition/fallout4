@@ -193,3 +193,5 @@ struct hkcdDynamicSimdTree : public hkcdSimdTree {
     hkCriticalSection m_allocationLock;
     int m_numAllocations;
 };
+
+#include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.inl"

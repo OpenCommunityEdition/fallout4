@@ -36,7 +36,7 @@ inline unsigned int hknpBody::isActive() const {
 }
 
 inline unsigned int hknpBody::isInactive() const {
-    return m_flags.noneIsSet(IS_ACTIVE | IS_STATIC);
+    return !m_flags.anyIsSet(IS_ACTIVE | IS_STATIC);
 }
 
 // The fourth components of the transform hold the center of mass in the space of the body, and the look ahead distance.
@@ -46,10 +46,12 @@ inline void hknpBody::getMotionToBodyTransformEstimate(hkQTransform *transform) 
 }
 
 inline void hknpBody::setTransform(const hkTransformf &transform) {
-    m_transform.getColumn(0).setXYZ(transform.getColumn(0));
-    m_transform.getColumn(1).setXYZ(transform.getColumn(1));
-    m_transform.getColumn(2).setXYZ(transform.getColumn(2));
-    m_transform.getColumn(3).setXYZ(transform.getColumn(3));
+    hkTransformf t;
+    t.getColumn(0).setXYZ_W(transform.getColumn(0), m_transform.getColumn(0));
+    t.getColumn(1).setXYZ_W(transform.getColumn(1), m_transform.getColumn(1));
+    t.getColumn(2).setXYZ_W(transform.getColumn(2), m_transform.getColumn(2));
+    t.getColumn(3).setXYZ_W(transform.getColumn(3), m_transform.getColumn(3));
+    m_transform = t;
 }
 
 inline void hknpBody::setTransformComAndLookAhead(const hkTransformf &transform) {
@@ -57,8 +59,10 @@ inline void hknpBody::setTransformComAndLookAhead(const hkTransformf &transform)
 }
 
 inline void hknpBody::getCenterOfMassLocal(hkVector4f &centerOfMass) const {
-    centerOfMass.set(m_transform.getColumn(0).getComponent<3>(), m_transform.getColumn(1).getComponent<3>(),
-                     m_transform.getColumn(2).getComponent<3>(), m_transform.getColumn(2).getComponent<3>());
+    const hkSimdFloat32 x = m_transform.getColumn(0).getComponent<3>();
+    const hkSimdFloat32 y = m_transform.getColumn(1).getComponent<3>();
+    const hkSimdFloat32 z = m_transform.getColumn(2).getComponent<3>();
+    centerOfMass.set(x, y, z, z);
 }
 
 inline const float &hknpBody::getCollisionLookAheadDistance() const {

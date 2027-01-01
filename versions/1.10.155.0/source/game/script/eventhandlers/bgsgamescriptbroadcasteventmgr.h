@@ -45,7 +45,7 @@ private:
     BroadcastEventManager &operator=(const BroadcastEventManager &);
     void RegisterImpl(const BSTSmartPointer<BSScript::Object> &apObject);
     void UnregisterImpl(const BSTSmartPointer<BSScript::Object> &apObject);
-    BSSpinLock EventLock;
+    mutable BSSpinLock EventLock;
     BSTArray<BSTSmartPointer<BSScript::Object>> WantsEvents;
 };
 

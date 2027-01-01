@@ -1,8 +1,13 @@
 #pragma once
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/asyncoperationproxy.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/vector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/optional.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
 
-namespace bnet { namespace Entitlements { class SearchParameters; }}
+namespace bnet { class HttpResponseInfo; class User; }
+namespace bnet { namespace Entitlements { class Item; class SearchParameters; }}
 
 namespace bnet {
 
@@ -54,6 +59,10 @@ private:
     Optional<int, 1> m_page;
     Optional<int, 1> m_pageSize;
 };
+
+typedef Callback<UniquePtr<_impl::Vector<Item> >, HttpResponseInfo> ItemListCallback;
+
+AsyncOperationProxy List(const User &user, int productId, const ItemListCallback &callback);
 
 }  // namespace Entitlements
 

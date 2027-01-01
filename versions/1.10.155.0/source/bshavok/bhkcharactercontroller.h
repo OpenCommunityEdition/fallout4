@@ -1,4 +1,9 @@
 #pragma once
+#include "havok/physics/physics/collide/shape/hknpshape.h"
+#include "bsmain/xinisetting.h"
+#include "havok/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
+#include "bsmain/setting.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkallocator.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -104,8 +109,15 @@ public:
     bhkCharacterControllerCinfo(bool abDefaultStates, bool abShrinkConvex);
     void Init();
     void SetPosition(const NiPoint3 &arPos);
-    void SetPosition(const NiPoint3A &arPos);
-    void SetOrientation(const NiQuaternion &arOrientation);
+    void SetPosition(const NiPoint3A &arPos) {
+        hkVector4f Pos;
+        Pos.m_quad = NI2HK(arPos);
+        SetPositionImpl(Pos);
+    }
+    void SetOrientation(const NiQuaternion &arOrientation) {
+        hkQuaternionf Orientation;
+        SetOrientationImpl(NI2HK(Orientation, arOrientation));
+    }
     void SetObject(NiAVObject *apObject) { pObject = apObject; }
     void SetCollisionBox(bool);
     bool QCollisionBox() const;
@@ -120,24 +132,24 @@ public:
     NiAVObject *QNiShape() const;
     void SetShapeType(SHAPE_TYPES aeType) { eShapeType = aeType; }
     SHAPE_TYPES QShapeType() const { return eShapeType; }
-    hknpCharacterStateManager *QManager() const;
+    hknpCharacterStateManager *QManager() const { return spManager; }
     void SetManager(hknpCharacterStateManager *apManager);
     void SetStepHeight(float afHeight) { fStepHeight = afHeight; }
     float QStepHeight() const { return fStepHeight; }
-    float QScaledStepHeight() const;
+    float QScaledStepHeight() const { return fScale * fStepHeight; }
     void SetScale(float afScale) { fScale = afScale; }
     float QScale() const { return fScale; }
     unsigned int QPriority() const { return iPriority; }
     void SetPriority(unsigned int aiVal) { iPriority = aiVal; }
     static void ReleaseDefaultManager();
-    CFilter QColFilter() const;
+    CFilter QColFilter() const { return iColFilter; }
     bhkWorld *QWorld() const { return pWorld; }
     bool QHasBumper() const { return bHasBumper; }
     void SetWorld(bhkWorld *apWorld) { pWorld = apWorld; }
     void SetAllowCustomShapes(bool abAllow) { bAllowCustomControllerShapes = abAllow; }
-    void SetPitch(bool abValue);
+    void SetPitch(bool abValue) { SetFlag(0x2000000, abValue); }
     bool QPitch() const { return (uiFlags >> 25) & 1; }
-    void SetRoll(bool abValue);
+    void SetRoll(bool abValue) { SetFlag(0x4000000, abValue); }
     bool QRoll() const { return (uiFlags >> 26) & 1; }
     bool QUseDefaultShape() const { return bUseDefaultShape; }
     void SetUseDefaultShape(bool);
@@ -145,22 +157,27 @@ public:
     bool QKeepScaledCharacterStep() const { return bKeepScaledCharacterStep; }
     void SetScaleCustomCharacterShape(bool aScaleCustomShape) { ScaleCustomShape = aScaleCustomShape; }
     bool QShrinkConvex() const { return bShrinkConvex; }
-    const NiAVObject *QAVObject() const;
-    float GetKeepDistance() const;
-    float GetContactAngleSensitivity() const;
-    void SetContactAngleSensitivity(float afAngleSensitivity);
+    const NiAVObject *QAVObject() const { return pObject; }
+    float GetKeepDistance() const { return GetKeepDistanceImpl(); }
+    float GetContactAngleSensitivity() const { return GetContactAngleSensitivityImpl(); }
+    void SetContactAngleSensitivity(float afAngleSensitivity) { SetContactAngleSensitivityImpl(afAngleSensitivity); }
     bool IsFlagSet(unsigned int auiFlags) const { return (uiFlags & auiFlags) != 0; }
-    unsigned int GetFlag(unsigned int auiFlags) const;
+    unsigned int GetFlag(unsigned int auiFlags) const { return uiFlags & auiFlags; }
     void MarkFlag(unsigned int auiFlags) { uiFlags |= auiFlags; }
-    void ClearFlag(unsigned int auiFlags);
-    void SetFlag(unsigned int auiFlags, bool abMark);
+    void ClearFlag(unsigned int auiFlags) { uiFlags &= ~auiFlags; }
+    void SetFlag(unsigned int auiFlags, bool abMark) {
+        if (abMark)
+            uiFlags |= auiFlags;
+        else
+            uiFlags &= ~auiFlags;
+    }
     float QCenter() const { return fCenter; }
     float QHeight() const { return fHeight; }
     float QRadius() const { return fRadius; }
     float QDestRadius() const;
     float QActorHeight() const { return fActorHeight; }
     const hkVector4f &QRotCenter() const { return RotCenter; }
-    hknpShape *QShapes(SHAPE_TYPES aeType) const;
+    hknpShape *QShapes(SHAPE_TYPES aeType) const { return spShapes[aeType]; }
     void SetCalculateRotationCenter(bool abTF) { bCalculateRotationCenter = abTF; }
     bool QCalculateRotationCenter() const { return bCalculateRotationCenter; }
     bool QImmobile() const { return bImmobile; }
@@ -209,7 +226,15 @@ enum MOVE_RESULTS {
 
 struct MoveData {
     MoveData();
-    MoveData(float afTime, const NiPoint3 &arAngle, const NiPoint3 &arDisplacement, float afCurrMoveSpeed, bool abVisible, bool abDeferMove);
+    MoveData(float afTime, const NiPoint3 &arAngle, const NiPoint3 &arDisplacement, float afCurrMoveSpeed, bool abVisible, bool abDeferMove) :
+        Angle(arAngle),
+        Displacement(arDisplacement),
+        fTime(afTime),
+        fCurrMoveSpeed(afCurrMoveSpeed),
+        bVisible(abVisible),
+        bDeferMove(abDeferMove),
+        ForceAllowZTranslation(false) {
+    }
     NiPoint3A Angle;
     NiPoint3A Displacement;
     float fTime;
@@ -222,7 +247,7 @@ struct MoveData {
 class bhkCharacterMoveFinishEvent {
     bhkCharacterMoveFinishEvent(const bhkCharacterMoveFinishEvent &arPosNiC);
 public:
-    bhkCharacterMoveFinishEvent(const NiPoint3 &arPosNiC);
+    bhkCharacterMoveFinishEvent(const NiPoint3 &arPosNiC) : PosNiC(arPosNiC) {}
     const NiPoint3 &QPos() const { return PosNiC; }
 private:
     bhkCharacterMoveFinishEvent &operator=(const bhkCharacterMoveFinishEvent &);
@@ -355,7 +380,7 @@ public:
     }
     bool CheckGoodPos(const NiPoint3 &arPosition, const CheckGoodType &arCheckType, bool abCastToPoint);
     void Rotate(const hkTransformf &arTransf, bool abForceWarp) { RotateImpl(arTransf, abForceWarp); }
-    hknpBodyId GetBodyId() const;
+    hknpBodyId GetBodyId() const { return GetBodyIdImpl(); }
     const hknpBody *GetBody() const { return GetBodyImpl(); }
     void SetWorld(bhkWorld *apWorld);
     bhkWorld *GetWorld() const { return GetWorldImpl(); }
@@ -372,18 +397,21 @@ public:
     void SetSupportNormal(const hkVector4f &arNormal) { hkSupportNorm = arNormal; }
     const hkVector4f &GetSurfaceVelocity() const { return SurfaceInfo.m_surfaceVelocity; }
     void GetSurfaceVelocity(NiPoint3 &) const;
-    void GetOutVelocity(NiPoint3 &arVel) const;
+    void GetOutVelocity(NiPoint3 &arVel) const { HK2NI(arVel, OutVelocity); }
     const hkVector4f &QOutVelocity() const { return OutVelocity; }
     const hkVector4f &QInitialVelocity() const { return InitialVelocity; }
-    void SetOutVelocity(const NiPoint3 &arVel);
+    void SetOutVelocity(const NiPoint3 &arVel) { NI2HK(OutVelocity, arVel); }
     void SetTrueState(hknpCharacterState::hknpCharacterStateType aeType);
     void SetSize(float afNewSize);
     hknpCharacterState::hknpCharacterStateType GetState() const { return Context.getState(); }
     float QMaxSlope() const { return fMaxSlope; }
-    bool QIsFlying() const;
+    bool QIsFlying() const { return GetState() == hknpCharacterState::HK_CHARACTER_FLYING; }
     bool QIsSwimming() const { return GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0; }
     bool QInAirPreMove() const { return bInAirPreMove; }
-    bool QUseZ() const;
+    bool QUseZ() const {
+        hknpCharacterState::hknpCharacterStateType eState = GetState();
+        return eState >= hknpCharacterState::HK_CHARACTER_FLYING && eState <= hknpCharacterState::HK_CHARACTER_USER_STATE_1;
+    }
     bool IsFlagSet(unsigned int auiFlags) const { return (iFlags & auiFlags) != 0; }
     unsigned int GetFlag(unsigned int auiFlags) const { return iFlags & auiFlags; }
     void MarkFlag(unsigned int auiFlags) { iFlags |= auiFlags; }
@@ -398,7 +426,9 @@ public:
     float GetRadius() const;
     void SetRadius(float);
     void SetShapeType(SHAPE_TYPES aeType);
-    hknpShape *GetShape() const;
+    hknpShape *GetShape() const {
+        return eShapeType < ST_NUMTYPES ? spShapes[eShapeType] : hkRefPtr<hknpShape>(0);
+    }
     void SetBumperEnabled(bool abEnable);
     bool QBumperEnabled() const { return bUseBumper; }
     float GetFallDistance() const;
@@ -422,7 +452,7 @@ public:
     void UpdateCollisionBox();
     void ChangeSize(float);
     const hkVector4f &QRotCenter() const { return RotCenter; }
-    void SetWaterHeight(float afHeight);
+    void SetWaterHeight(float afHeight) { fWaterHeight = NI2HK(afHeight); }
     void SetStepHeight(float);
     void EnableStepHeightMod();
     float QStepHeight() { return fStepHeight; }
@@ -445,7 +475,7 @@ public:
             iNumCollisions = 0;
         uiStickyCollisionGroup = auiGroup;
     }
-    bool GetCurrentCollisions(BSScrapArray<const hknpBody *> &arColA);
+    bool GetCurrentCollisions(BSScrapArray<const hknpBody *> &arColA) { return GetCurrentCollisionsImpl(arColA); }
     bool HasPhysicsStepSubscriptions() const {
         bool bHasPhysicsStepSubscriptionsImpl = HasPhysicsStepSubscriptionsImpl();
         return bHasPhysicsStepSubscriptionsImpl;
@@ -454,7 +484,10 @@ public:
     bool RemovePhysicsStepSubscriptions() { return RemovePhysicsStepSubscriptionsImpl(); }
     void UpdateState();
     void UpdateFalling();
-    bhkCharacterState *GetCurrentState();
+    bhkCharacterState *GetCurrentState() {
+        const hknpCharacterStateManager *pManager = Context.getCharacterStateManager();
+        return reinterpret_cast<bhkCharacterState *>(pManager->getState(Context.getState()));
+    }
     float GetJumpMoveGain() const { return fJumpMoveMult * fAcrobatics + fJumpMoveBase; }
     float QAcrobatics() const { return fAcrobatics; }
     float QGravity() const { return fGravity; }
@@ -494,8 +527,16 @@ public:
     void ApplyVelocityMod();
     void SetRotationModifier(float afRotationMod, float afTime);
     float ApplyRotationModifier(float afOldRotation, float afDeltaTime);
-    void ClearPush();
-    void AddPushDelta(const hkVector4f &arDelta);
+    void ClearPush() {
+        if (iPushCount) {
+            PushDelta.setZero();
+            iPushCount = 0;
+        }
+    }
+    void AddPushDelta(const hkVector4f &arDelta) {
+        PushDelta.add(arDelta);
+        ++iPushCount;
+    }
     void SetSupportBody(bhkNPCollisionObject *apSupportBody);
     bhkNPCollisionObject *GetSupportBody() const;
     void SetBumpedBody(bhkNPCollisionObject *apBumpedBody);
@@ -510,7 +551,7 @@ public:
     void SetFakeSupport(bool abSupported) { bFakeSupport = abSupported; }
     bool QFakeSupport() const { return bFakeSupport; }
     void SetFakeSupportStart(const hkVector4f &arStartPos) { FakeSupportStart = arStartPos; }
-    void GetFakeSupportStart(hkVector4f &arFakeSupportStart) const;
+    void GetFakeSupportStart(hkVector4f &arFakeSupportStart) const { arFakeSupportStart = FakeSupportStart; }
     bool CheckInsideOfObject();
     const BSBound &QCollisionBound() const;
     const BSBound &QBumperCollisionBound() const;
@@ -550,7 +591,7 @@ public:
     }
     static float QCharControllerWarpDistSqr();
     static bool CheckLayerForGoodPos(COL_LAYER aeLayer, const CheckGoodType &arCheckType);
-    static bool GetUseCharRB();
+    static bool GetUseCharRB() { return bUseCharacterRBS.Bool(); }
     static void RemoveCharConWorldObjFrom3D(NiAVObject &ar3d);
     void ProcessHurtfulBody(const hknpBodyId &arBodyId, const hkContactPoint &arContactPointC);
     void HandleBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContact);
@@ -572,7 +613,7 @@ protected:
     static bool CheckLayerPenetration(COL_LAYER aeLayer);
     bool IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> *apDeferredReleaseColObjs);
 private:
-    void FinishMove(const MoveData &arMoveData);
+    void FinishMove(const MoveData &arMoveData) { FinishMoveImpl(arMoveData); }
     void CheckSupport();
     bhkCharacterController &operator=(const bhkCharacterController &);
 public:

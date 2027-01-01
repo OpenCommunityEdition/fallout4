@@ -17,7 +17,7 @@ struct hkInternalClassMember;
 struct hknpBodyId;
 struct hknpConstraintIdDiscriminant;
 template <class T, class U> class hkFlags;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkArrayBase;
 
 class hknpRagdollData : public hknpPhysicsSystemData {

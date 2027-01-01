@@ -61,7 +61,7 @@ public:
         return (static_cast<unsigned __int64>(apNPC1) << 32) | apNPC2;
     }
     static unsigned __int64 GetRelationshipKey(const TESNPC *apNPC1, const TESNPC *apNPC2);
-    static void ClearRelationshipMap();
+    static void ClearRelationshipMap() { RelationshipMap.Clear(false); }
     static const char *pRelationshipText[9];
     static int iNumericValueForRelationShip[9];
 protected:

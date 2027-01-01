@@ -2,7 +2,7 @@
 #include "bscore/bsassert.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathingrequestgeneric.inl"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatPathingRequestGeneric.inl"
 
 template <class T, class U>
 void CombatPathingRequestGeneric<T, U>::CopyTo(BSPathingRequest *apRequest) const {

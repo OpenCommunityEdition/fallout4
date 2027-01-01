@@ -47,10 +47,7 @@ public:
         typedef Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > HandlerArrayType;
         HandlerArray() { RefCount = 1; }
         void AddRef() { RefCount++; }
-        void Release() {
-            if (--RefCount == 0)
-                delete this;
-        }
+        void Release();
         void CallWaitHandlers();
         Scaleform::AtomicInt<long> RefCount;  // 0x0
         Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > Handlers;  // 0x8

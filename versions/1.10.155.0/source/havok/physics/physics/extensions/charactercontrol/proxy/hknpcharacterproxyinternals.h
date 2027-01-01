@@ -29,8 +29,8 @@ class hknpCharacterProxyInternals : public hknpCharacterProxy {
 public:
     struct TriggerHit {
         HK_DECLARE_PLACEMENT_ALLOCATOR();
-        TriggerHit(hknpBodyId, unsigned int, float);
-        TriggerHit();
+        TriggerHit(hknpBodyId bodyId, unsigned int shapeKey, float fraction) : m_trigger(bodyId, shapeKey), m_fraction(fraction) {}
+        TriggerHit() {}
         hknpCharacterProxy::TriggerShape m_trigger;
         float m_fraction;
     };

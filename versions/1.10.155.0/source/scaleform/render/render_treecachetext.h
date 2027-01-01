@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/render/text/text_docview.h"
 #include "scaleform/render/render_constants.h"
 #include "scaleform/render/render_textmeshprovider.h"
 #include "scaleform/render/render_treecachenode.h"

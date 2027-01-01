@@ -468,7 +468,7 @@ struct unrollf_storeH<4, A, HK_ROUND_DEFAULT> {
 template <hkMathIoMode A>
 struct unrollf_storeH<4, A, HK_ROUND_NEAREST> {
     static __forceinline void apply(const __m128 &self, hkHalf *__restrict p) {
-        const __m128 rounded = _mm_mul_ps(self, g_vectorfConstants[HK_QUADREAL_PACK_HALF]);
+        const __m128 rounded = _mm_mul_ps(g_vectorfConstants[HK_QUADREAL_PACK_HALF], self);
         const __m128i s = _mm_srai_epi32(_mm_castps_si128(rounded), 16);
         _mm_store_sd(reinterpret_cast<double *>(p), _mm_castsi128_pd(_mm_packs_epi32(s, s)));
     }

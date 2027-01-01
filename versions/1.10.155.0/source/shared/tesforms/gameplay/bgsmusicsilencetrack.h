@@ -13,7 +13,7 @@ private:
     virtual void DoPlay();
     virtual void DoPause();
     virtual void DoFinish(bool, float);
-    virtual unsigned int GetType() const;
+    virtual unsigned int GetType() const { return GetTrackTypeS(); }
     virtual float GetDurationImpl() const { return fDuration; }
     float fDuration;
     unsigned __int64 uiPlayTime;

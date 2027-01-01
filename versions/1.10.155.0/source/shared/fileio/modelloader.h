@@ -47,7 +47,7 @@ protected:
 private:
     virtual void DoAttach() = 0;
 public:
-    virtual ~QueuedModel();
+    virtual ~QueuedModel() {}
     virtual void PostProcess();
     virtual void GenerateKey();
 protected:
@@ -183,7 +183,7 @@ public:
     bool UpdateAttachDistant3DQueue();
     bool UpdateReferencesToQueue();
     unsigned int SetTextureLoadLevel(unsigned int auiLoadLevel);
-    unsigned int GetTextureLoadLevel() const;
+    unsigned int GetTextureLoadLevel() const { return uiTextureLoadLevel; }
     void UpgradeTextures(NiAVObject *);
     void DisplayBackgroundLoadDebugText(int aiFontHeight, int *aiLeftHeight, int *aiRightHeight, bool abShowList);
     void DisplayDebugLoadingText();

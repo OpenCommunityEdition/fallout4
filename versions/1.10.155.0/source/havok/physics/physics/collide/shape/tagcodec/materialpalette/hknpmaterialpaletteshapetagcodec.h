@@ -17,7 +17,7 @@ class hknpShape;
 struct hkContainerHeapAllocator;
 struct hknpMaterialId;
 struct hknpQueryFilterData;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> struct hkMapOperations;
 
 class hknpMaterialPaletteShapeTagCodec : public hknpShapeTagCodec {

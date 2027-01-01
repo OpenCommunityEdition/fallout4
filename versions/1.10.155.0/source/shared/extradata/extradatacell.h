@@ -43,7 +43,10 @@ class ExtraCombinedRefs : public BSExtraData {
 public:
     ExtraCombinedRefs(unsigned int auiInitialRefCount, unsigned int auiInitialKeyCount)
         : BSExtraData(EXTRA_CELL_COMBINEDREFS), CombinedRefIDMap(auiInitialRefCount), KeyA(auiInitialKeyCount) {}
-    void Clear();
+    void Clear() {
+        KeyA.Clear(true);
+        CombinedRefIDMap.Clear(false);
+    }
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> CombinedRefIDMap;
     BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;
     BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> CombinedRefSet;
@@ -52,7 +55,9 @@ public:
 class ExtraPreVisRefs : public BSExtraData {
 public:
     ExtraPreVisRefs(unsigned int auiInitialRefCount) : BSExtraData(EXTRA_CELL_PREVISREFS), PreVisRefIDSet(auiInitialRefCount) {}
-    void Clear();
+    void Clear() {
+        PreVisRefIDSet.Clear(false);
+    }
     BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> PreVisRefIDSet;
 };
 

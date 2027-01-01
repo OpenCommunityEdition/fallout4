@@ -51,8 +51,8 @@ public:
     virtual BGSBaseAlias *GetLinkedAlias() const = 0;
     BGSBaseAlias(TESQuest *apQuest, unsigned int aiID, const BSFixedString &aName)
         : AliasName(aName), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
-    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID) : pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
-    BGSBaseAlias() : pOwningQuest(0), uiAliasID(uiInvalidAliasIDC), uiFlags(0), eFillType(0) {}
+    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID) : AliasName(static_cast<const char *>(0)), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
+    BGSBaseAlias() : AliasName(static_cast<const char *>(0)), pOwningQuest(0), uiAliasID(uiInvalidAliasIDC), uiFlags(0), eFillType(0) {}
     unsigned int QFillType() const { return eFillType; }
     unsigned int QID() const { return uiAliasID; }
     void SetID(TESQuest *, unsigned int);
@@ -115,8 +115,9 @@ public:
     }
     void LinkToAlias(BGSBaseAlias *apAlias) {
         if (apAlias) {
-            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks;
-            if (!AllLinkedExternalMap.GetAt(apAlias, plinks) || !plinks) {
+            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+            AllLinkedExternalMap.GetAt(apAlias, plinks);
+            if (!plinks) {
                 plinks = new BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>;
                 AllLinkedExternalMap.SetAt(apAlias, plinks);
             }

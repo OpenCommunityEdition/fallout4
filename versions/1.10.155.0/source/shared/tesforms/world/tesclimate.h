@@ -42,11 +42,16 @@ public:
     TESWeather *GetRandomWeather() { return weatherList.GetRandomWeather(); }
     TESWeather *GetWeatherOfType(unsigned int auiFlagNum) const { return weatherList.GetWeatherOfType(auiFlagNum); }
     unsigned int GetMoonPhaseDays() const { return ucData[5] & 0x3F; }
-    bool UsesMasser() const { return (ucData[5] & 0x80u) >> 7; }
+    bool UsesMasser() const { return (ucData[5] & 0x80) != 0; }
     bool UsesSecunda() const { return (ucData[5] >> 6) & 1; }
     bool UsesWeather(TESWeather *apWeather) const { return weatherList.UsesWeather(apWeather); }
 private:
-    void SetMoonPhaseDays(unsigned int auiDays);
+    void SetMoonPhaseDays(unsigned int auiDays) {
+        ucData[5] &= 0xC0;
+        const unsigned char ucmax = 0x3F;
+        const unsigned char ucdays = auiDays;
+        ucData[5] |= ucdays < ucmax ? ucdays : ucmax;
+    }
     void SetUsesMasser(bool abUses) {
         if (abUses)
             ucData[5] |= 0x80;

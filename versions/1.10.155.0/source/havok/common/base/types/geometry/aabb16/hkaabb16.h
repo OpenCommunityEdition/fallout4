@@ -21,11 +21,11 @@ struct hkAabb16 {
     bool isValid() const;
     unsigned int getMinXSortKey() const;
     unsigned int getMaxXSortKey() const;
-    void getExtent(unsigned int *extent) const;
+    void getExtent(unsigned int extent[3]) const;
     unsigned int getMajorExtent() const;
     unsigned int disjoint(const hkAabb16 &testAabb) const;
     unsigned int overlaps(const hkAabb16 &testAabb) const;
-    void includePoint(unsigned int *c);
+    void includePoint(unsigned int c[3]);
     void includeAabb(const hkAabb16 &in);
     void setExtents(const hkAabb16 *, int);
     void setExtentsOfCenters(const hkAabb16 *, int);
@@ -33,9 +33,9 @@ struct hkAabb16 {
     void setUnion(const hkAabb16 &aabb0, const hkAabb16 &aabb1);
     unsigned int contains(const hkAabb16 &testAabb) const;
     unsigned int containsDontTouch(const hkAabb16 &testAabb) const;
-    void getCenter(unsigned int *c) const;
+    void getCenter(unsigned int c[3]) const;
     void getCenter2(hkVector4f &c) const;
-    void getCenter2(unsigned int *c) const;
+    void getCenter2(unsigned int c[3]) const;
     void getExtents(hkVector4f &) const;
     static unsigned int yzDisjoint(const hkAabb16 &a, const hkAabb16 &b);
     static const hkInternalClassMember Members[];

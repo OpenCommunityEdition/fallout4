@@ -83,49 +83,25 @@ public:
     unsigned GetRefCount() const { return RefCount; }
     MemoryHeap *GetHeap() const { return FontList.GetHeap(); }
     Allocator *GetAllocator() const { return pAllocator; }
-    void SetBold(bool bold = true) {
-        if (bold)
-            FormatFlags |= Format_Bold;
-        else
-            FormatFlags &= ~Format_Bold;
-        PresentMask |= PresentMask_Bold;
-    }
+    void SetBold(bool bold = true);
     void ClearBold() {
         FormatFlags &= ~Format_Bold;
         PresentMask &= ~PresentMask_Bold;
     }
     bool IsBold() const { return (FormatFlags & Format_Bold) != 0; }
-    void SetItalic(bool italic = true) {
-        if (italic)
-            FormatFlags |= Format_Italic;
-        else
-            FormatFlags &= ~Format_Italic;
-        PresentMask |= PresentMask_Italic;
-    }
+    void SetItalic(bool italic = true);
     void ClearItalic() {
         FormatFlags &= ~Format_Italic;
         PresentMask &= ~PresentMask_Italic;
     }
     bool IsItalic() const { return (FormatFlags & Format_Italic) != 0; }
-    void SetUnderline(bool underline = true) {
-        if (underline)
-            FormatFlags |= Format_Underline;
-        else
-            FormatFlags &= ~Format_Underline;
-        PresentMask |= PresentMask_Underline;
-    }
+    void SetUnderline(bool underline = true);
     void ClearUnderline() {
         FormatFlags &= ~Format_Underline;
         PresentMask &= ~PresentMask_Underline;
     }
     bool IsUnderline() const { return (FormatFlags & Format_Underline) != 0; }
-    void SetKerning(bool kerning = true) {
-        if (kerning)
-            FormatFlags |= Format_Kerning;
-        else
-            FormatFlags &= ~Format_Kerning;
-        PresentMask |= PresentMask_Kerning;
-    }
+    void SetKerning(bool kerning = true);
     void ClearKerning() {
         FormatFlags &= ~Format_Kerning;
         PresentMask &= ~PresentMask_Kerning;
@@ -195,12 +171,9 @@ public:
     void SetFontList(const wchar_t *, unsigned __int64);
     void SetFontList(const char *, unsigned __int64);
     void SetFontList(const Scaleform::String &);
-    const String &GetFontList() const { return FontList; }
+    const String &GetFontList() const;
     void ClearFontList() { PresentMask &= ~(PresentMask_FontList | PresentMask_SingleFontName); }
-    void SetFontHandle(FontHandle *phandle) {
-        pFontHandle = phandle;
-        PresentMask |= PresentMask_FontHandle;
-    }
+    void SetFontHandle(FontHandle *phandle);
     FontHandle *GetFontHandle() const { return IsFontHandleSet() ? pFontHandle : 0; }
     void ClearFontHandle() {
         pFontHandle = 0;
@@ -429,10 +402,7 @@ public:
     void InitByDefaultValues();
 protected:
     void AllocTabStops(unsigned int);
-    void FreeTabStops() {
-        Memory::Free(pTabStops);
-        pTabStops = 0;
-    }
+    void FreeTabStops();
     bool TabStopsEqual(const unsigned int *) const;
     void CopyTabStops(const unsigned int *);
 private:

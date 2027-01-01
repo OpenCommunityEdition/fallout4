@@ -24,7 +24,7 @@ struct hknpShapeKeyMask;
 struct hknpShapeQueryInfo;
 struct hknpStaticCompoundShapeData;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpStaticCompoundShape : public hknpCompoundShape {
 public:

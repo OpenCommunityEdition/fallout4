@@ -132,7 +132,7 @@ public:
     void StopCurrentMovie();
     void SetStreamingInstallComplete(bool aDataAvailable) { StreamingInstallComplete = aDataAvailable; }
     bool GetStreamingInstallComplete() const;
-    void WaitBinkOpen() { OpenBinkSema.Acquire(); }
+    void WaitBinkOpen() { OpenBinkSema.Wait(); }
     void SignalBinkOpen();
 protected:
     void * hMovieLoadingThreadHandle;  // 0x8

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsshader/bsfadenode.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/bsmodeldb.h"
@@ -103,9 +104,9 @@ private:
 class Data {
 public:
     ~Data();
-    bool GetClone(BSGeometry *apGeom, NiPointer<BSFadeNode> &arspOutClone) const;
-    void GetPhysicsNode(NiPointer<NiNode> &arOutNode) const;
-    bool GetRootNode(unsigned int aKey, NiPointer<NiNode> &arOutNode) const;
+    bool GetClone(BSGeometry *apGeom, NiPointer<BSFadeNode> &arspOutClone) const { return CloneMap.GetAt(apGeom, arspOutClone); }
+    void GetPhysicsNode(NiPointer<NiNode> &arOutNode) const { arOutNode = PhysicsNode; }
+    bool GetRootNode(unsigned int aKey, NiPointer<NiNode> &arOutNode) const { return KeyToRootNodeMap.GetAt(aKey, arOutNode); }
 private:
     Data(unsigned int aKeyCount);
     BSTHashMap<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable> CloneMap;

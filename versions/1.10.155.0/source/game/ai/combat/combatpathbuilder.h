@@ -16,7 +16,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpathbuilder.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatPathBuilder.h"
 
 class BSPathingLocation;
 class BSPathingNode;

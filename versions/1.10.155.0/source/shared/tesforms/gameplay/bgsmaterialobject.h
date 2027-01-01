@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmaterialobject.h"
@@ -17,7 +18,11 @@ public:
         unsigned int uiBufferSize;
     };
     struct PropertyFreeFunc {
-        BSContainer::ForEachResult operator()(TESForm *apForm);
+        BSContainer::ForEachResult operator()(TESForm *apForm) {
+            if (apForm && apForm->GetFormType() == MATO_ID)
+                static_cast<BGSMaterialObject *>(apForm)->PropertyA.Clear(true);
+            return BSContainer::Continue;
+        }
     };
     BGSMaterialObject();
     virtual ~BGSMaterialObject();

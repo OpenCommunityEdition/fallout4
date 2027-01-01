@@ -29,8 +29,8 @@ public:
 
     public:
         Data()
-            : pMessageForm(nullptr), fDuration(FLT_MAX), fInterval(FLT_MAX), uiShowingsLeft(UINT_MAX), iGroup(NO_GROUP), bActive(true),
-              bGenerateCompletionEvent(true) {}
+            : pMessageForm(nullptr), fDuration(FLT_MAX), fInterval(FLT_MAX), fTimeElapsed(0.0f), uiShowingsLeft(UINT_MAX), iGroup(NO_GROUP),
+              bActive(true), bGenerateCompletionEvent(true) {}
 
         Data(const BGSMessage *apMsg, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes,
              const BSFixedString &arContext, int aiGroup);

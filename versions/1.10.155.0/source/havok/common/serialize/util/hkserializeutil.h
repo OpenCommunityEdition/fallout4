@@ -10,7 +10,7 @@
 class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 struct hkContainerHeapAllocator;
-template <class TYPE, int INVALID_VALUE, class DISCRIMINANT> struct hkHandle;
+template <class TYPE, TYPE INVALID_VALUE, class DISCRIMINANT> struct hkHandle;
 namespace hkSerializeUtil { struct FormatDetails; struct LoadOptions; struct SaveOptions; }
 
 namespace hkSerializeUtil {

@@ -13,7 +13,7 @@ struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 struct hknpIslandIdDiscriminant;
 struct hknpSolverIdDiscriminant;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkTrait { template <bool B> struct TraitBool; }
 namespace hknpConstraintAtomSolverSetup { struct ConstraintGroup; struct ConstraintState; struct ConstraintStates; }
 

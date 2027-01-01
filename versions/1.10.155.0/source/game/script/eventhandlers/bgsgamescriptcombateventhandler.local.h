@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
+#include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/eventhandlers/bgsgamescriptcombateventhandler.h"
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "bshavok/bhkautoworldmark.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bshavok/bhkcharrigidbodymanager.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -35,12 +36,18 @@ struct bhkCharacterRigidBodyCinfo : public hknpCharacterRigidBodyCinfo {
 class hknpBSCharacterRigidBody : public hknpCharacterRigidBody {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSCharacterRigidBody);
-    hknpBSCharacterRigidBody(const hknpCharacterRigidBodyCinfo &arInfo);
+    hknpBSCharacterRigidBody(const hknpCharacterRigidBodyCinfo &arInfo) :
+        hknpCharacterRigidBody(arInfo),
+        m_userData(0),
+        m_subscribedToWorld(false),
+        pDeferredCommands(0) {
+        m_up.set(0.0f, 0.0f, 1.0f, 0.0f);
+    }
     virtual ~hknpBSCharacterRigidBody();
     void *getUserData() const;
     void setUserData(void *apData) { m_userData = apData; }
     void setWorld(hknpBSWorld *apWorld);
-    void setBodyId(hknpBodyId aBodyId);
+    void setBodyId(hknpBodyId aBodyId) { m_bodyId = aBodyId; }
     virtual hknpCharacterSurfaceInfo::SupportedState findSupportingContacts(const hkStepInfo &stepInfo, hkArray<int, hkContainerHeapAllocator> &contactIndicesOut) const;
     virtual void getGround(const hkArray<int, hkContainerHeapAllocator> &contactIndices, hknpCharacterSurfaceInfo &ground) const;
     void addWorldSubscriptions();
@@ -72,22 +79,46 @@ public:
         ++uiCountS;
     }
     virtual ~bhkCharacterRigidBody();
-    hknpBSCharacterRigidBody *Gethk() const;
+    hknpBSCharacterRigidBody *Gethk() const { return static_cast<hknpBSCharacterRigidBody *>(spCharRigidObject.val()); }
     void Init(const bhkCharacterRigidBodyCinfo &arInfo);
-    const hknpBSWorld *GetWorld() const;
-    hknpBSWorld *AccessWorld() const;
-    hknpBSCharacterRigidBody *QCharRigidObject() const;
+    const hknpBSWorld *GetWorld() const {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        return pBody ? static_cast<const hknpBSWorld *>(pBody->m_world) : 0;
+    }
+    hknpBSWorld *AccessWorld() const {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        return pBody ? static_cast<hknpBSWorld *>(pBody->m_world) : 0;
+    }
+    hknpBSCharacterRigidBody *QCharRigidObject() const { return static_cast<hknpBSCharacterRigidBody *>(spCharRigidObject.val()); }
     const hkVector4f &GethkPosition() const;
     void GetPosition(NiPoint3 &arPos) const;
     void SetPosition(const NiPoint3 &arPos);
-    void SetPosition(const hkVector4f &arPos);
-    const hkVector4f &GethkLinearVelocity() const;
+    void SetPosition(const hkVector4f &arPos) {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        if (pBody) {
+            bhkAutoWorldMark Mark(static_cast<const hknpBSWorld *>(pBody->m_world), bhkAutoWorldMark::Write);
+            pBody->setPosition(arPos);
+            pBody->m_manifold.clear();
+            if (pBody->m_world)
+                pBody->m_world->rebuildBodyCollisionCaches(pBody->m_bodyId);
+        }
+    }
+    const hkVector4f &GethkLinearVelocity() const {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        return pBody ? pBody->getLinearVelocity() : hkVector4f::getZero();
+    }
     void GetLinearVelocity(NiPoint3 &arVel) const;
     void SetLinearVelocity(const NiPoint3 &arVel, float afTimeStep);
     void SetLinearVelocity(const hkVector4f &arVel, float afTimeStep);
-    hknpBodyId GetBodyId() const;
-    const hknpBody *GetSimulatedBody() const;
-    void CheckSupport(const hkStepInfo &arStepInfo, hknpCharacterSurfaceInfo &arGround);
+    hknpBodyId GetBodyId() const {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        return pBody ? pBody->m_bodyId : hknpBodyId(hknpBodyId::INVALID);
+    }
+    const hknpBody *GetSimulatedBody() const {
+        hknpBSCharacterRigidBody *pBody = Gethk();
+        return pBody ? &pBody->getSimulatedBody() : 0;
+    }
+    void CheckSupport(const hkStepInfo &arStepInfo, hknpCharacterSurfaceInfo &arGround) { Gethk()->checkSupport(arStepInfo, arGround); }
     void SetListener(hknpCharacterRigidBodyListener *apListener) {
         hkReferencedObject *pCharRigidObject = spCharRigidObject;
         if (pCharRigidObject)

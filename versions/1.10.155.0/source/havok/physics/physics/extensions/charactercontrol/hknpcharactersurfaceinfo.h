@@ -22,3 +22,5 @@ struct hknpCharacterSurfaceInfo {
     hkVector4f m_surfaceNormal;
     hkVector4f m_surfaceVelocity;
 };
+
+#include "havok/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.inl"

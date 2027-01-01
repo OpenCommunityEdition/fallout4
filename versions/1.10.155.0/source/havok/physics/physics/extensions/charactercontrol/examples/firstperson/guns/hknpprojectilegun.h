@@ -27,18 +27,18 @@ public:
         DESTROYED = 1,
     };
     virtual void onDestroy(hknpWorld *);
-    virtual void onHit(hknpWorld *, const hknpContactImpulseEvent *);
+    virtual void onHit(hknpWorld *, const hknpContactImpulseEvent *) { m_flags.orWith(HIT); }
     virtual void onUpdate(hknpWorld *, float) {}
     HK_DECLARE_CLASS_ALLOCATOR(hknpGunProjectile);
     hknpGunProjectile(hknpProjectileGun *, hknpBodyId);
     virtual ~hknpGunProjectile();
     bool isDestroyed() const { return (m_flags.get() & 1) != 0; }
     void destroy(hknpWorld *);
-    bool wasHit() const;
-    void clearHit();
+    bool wasHit() const { return (m_flags.get() & HIT) != 0; }
+    void clearHit() { m_flags.clear(HIT); }
     hknpBodyId getRigidBodyId() const { return m_bodyId; }
     float getExistenceTime() const { return m_existenceTime; }
-    bool isHitListening();
+    bool isHitListening() { return m_flags.anyIsSet(HIT_LISTENING) != 0; }
     void setHitListening(hknpWorld *, bool);
     void addToWorld(hknpWorld *);
     void removeFromWorld(hknpWorld *);

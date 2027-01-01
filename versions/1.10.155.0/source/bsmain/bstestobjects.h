@@ -1,7 +1,7 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nicolor.h"
 
 class NiAVObject;
-class NiColorA;
 class NiPoint3;
 
 class BSTestObjects {

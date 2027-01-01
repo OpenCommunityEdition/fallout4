@@ -292,9 +292,9 @@ public:
 protected:
     virtual void OnTextInserting(UPInt, UPInt, const wchar_t *) { }
     virtual void OnTextInserting(unsigned __int64, unsigned __int64, const char *) {}
-    virtual void OnTextRemoving(UPInt, UPInt) { }
+    virtual void OnTextRemoving(UPInt, UPInt);
     virtual void OnTextInserted(unsigned __int64, unsigned __int64, const wchar_t *) {}
-    virtual void OnParagraphRemoving(const Paragraph &) { }
+    virtual void OnParagraphRemoving(const Paragraph &);
     virtual void OnDocumentChanged() {}
 private:
     void EnsureTermNull();

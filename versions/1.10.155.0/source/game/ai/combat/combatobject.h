@@ -7,7 +7,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatobject.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatObject.h"
 
 class BGSLoadFormBuffer;
 class BGSLoadGameBuffer;

@@ -17,6 +17,7 @@
 #include "scaleform/kernel/sf_threads.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_font.h"
+#include "scaleform/render/render_shapemeshprovider.h"
 #include "scaleform/render/render_twips.h"
 #include "scaleform/src/gfx/gfx_moviedef.h"
 

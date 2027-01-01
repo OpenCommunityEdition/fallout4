@@ -1,11 +1,12 @@
 #pragma once
-#include <stdio.h>
 #include "havok/script/vm/lua.h"
 
 namespace hkbInternal {
 
+struct _iobuf;
+
 struct HksFile {
-    FILE * m_file;  // 0x0
+    _iobuf * m_file;  // 0x0
     void * (*m_allocator)(void *, void *, unsigned __int64, unsigned __int64);  // 0x8
     void * m_allocatorUD;  // 0x10
 };
@@ -26,7 +27,7 @@ unsigned __int64 hksf_fwrite(const void *, unsigned __int64, unsigned __int64, H
 unsigned __int64 hksf_fread(void *, unsigned __int64, unsigned __int64, HksFile *);
 int hksf_fflush(HksFile *);
 HksFile * hksf_popen(const char *, const char *, lua_Alloc, void *);
-HksFile * hksf_wrapFileHandle(FILE *, lua_Alloc, void *);
+HksFile * hksf_wrapFileHandle(_iobuf *, lua_Alloc, void *);
 int hksf_feof(HksFile *);
 void hksf_clearerr(HksFile *);
 int hksf_pclose(HksFile *);

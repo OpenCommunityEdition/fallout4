@@ -15,7 +15,7 @@ struct hknpIdxRange;
 struct hknpSolverSchedulerTask;
 struct hknpSolverSchedulerTaskData;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class TYPE> class hknpGrid;
 
 struct hknpSolverSchedulerTaskData {

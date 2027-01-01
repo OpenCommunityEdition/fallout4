@@ -5,7 +5,7 @@
 class hknpBSWorld;
 class hknpWorld;
 struct hknpConstraintIdDiscriminant;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpSafeEaseConstraintsAction : public hknpEaseConstraintsAction {
 public:

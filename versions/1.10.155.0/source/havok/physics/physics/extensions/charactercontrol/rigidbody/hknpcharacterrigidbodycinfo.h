@@ -15,7 +15,7 @@ struct hkInternalClassMember;
 struct hknpCharacterRigidBodyCinfo : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpCharacterRigidBodyCinfo);
     static const hkClass &staticClass();
-    hknpCharacterRigidBodyCinfo(hkFinishLoadedObjectFlag);
+    hknpCharacterRigidBodyCinfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpCharacterRigidBodyCinfo();
     static const hkInternalClassMember Members[];
     unsigned int m_collisionFilterInfo;

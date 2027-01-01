@@ -205,7 +205,7 @@ public:
     static const Argument NoneArgument;
 private:
     Type kType;
-    char cValBuffer[8];
+    __declspec(align(4)) char cValBuffer[8];
 };
 
 class PackedInstructionStream {

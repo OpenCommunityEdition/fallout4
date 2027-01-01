@@ -72,4 +72,6 @@ private:
     static bool ShouldLogBNetResult(BSPlatform::BNetResult aeResult);
 };
 
+void LogLocalOnlyMessage(const char *apFormat, ...);
+
 }  // namespace BSPlatform

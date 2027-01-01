@@ -464,7 +464,7 @@ public:
     }
     BSExtraData *UnlinkExtra(unsigned char acType) {
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
-        return ExtraData.UnlinkExtra(acType);
+        return ExtraData.HasExtra(acType) ? ExtraData.UnlinkExtra(acType) : 0;
     }
     void MoveExtraToList(BSExtraData *, BaseExtraList *);
     BSExtraData *GetExtraData(unsigned char acType) const {

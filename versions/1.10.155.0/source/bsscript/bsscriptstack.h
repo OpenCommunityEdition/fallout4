@@ -129,6 +129,7 @@ private:
 };
 
 class Stack : public BSIntrusiveRefCounted {
+    friend class Internal::CodeTasklet;
 public:
     enum PushResult {
         PUSH_SUCCESS,

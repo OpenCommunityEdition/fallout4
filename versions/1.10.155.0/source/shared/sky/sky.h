@@ -101,10 +101,7 @@ public:
     };
     class SkyStaticRefData {
     public:
-        SkyStaticRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
-            Data.First = ahRef;
-            Data.Second = 0;
-        }
+        SkyStaticRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) : Data(ahRef, 0) {}
         bool operator==(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const { return Data.First == ahRef; }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefrHandle() const { return Data.First; }
         bool IsValidForCurrentWeather() const { return Data.Second & 1; }

@@ -3,7 +3,7 @@
 #include "havok/common/base/types/hktrait.h"
 
 // An index with a type of its own. DISCRIMINANT only tells the handles of different things apart.
-template <class TYPE, int INVALID_VALUE, class DISCRIMINANT>
+template <class TYPE, TYPE INVALID_VALUE, class DISCRIMINANT>
 struct hkHandle {
     typedef TYPE Type;
     bool operator==(hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> other) const { return m_value == other.m_value; }

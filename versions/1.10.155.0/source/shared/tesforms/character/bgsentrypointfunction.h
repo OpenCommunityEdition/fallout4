@@ -208,7 +208,10 @@ private:
 class BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataActivateChoice();
 public:
-    BGSEntryPointFunctionDataActivateChoice(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataActivateChoice(BGSPerk *apParent, unsigned short ausID)
+        : BGSEntryPointFunctionData(apParent, ausID), pSpell(0), usFlags(0) {
+        ActivateChoiceLabel.SetString(0);
+    }
     virtual ~BGSEntryPointFunctionDataActivateChoice() {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::ACTIVATE_CHOICE; }
     virtual void InitItem(TESForm *apOwner);

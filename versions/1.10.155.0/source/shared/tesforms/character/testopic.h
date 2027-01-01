@@ -40,6 +40,8 @@ struct BSTScatterTableDefaultHashPolicy<const TESTopic *> {
     unsigned int Hash(const TESTopic *apInfo) const { return static_cast<unsigned int>(reinterpret_cast<size_t>(apInfo) >> 3); }
 };
 
+extern DIALOGUE_SUBTYPE_DATA pTopicSubtypeData[];
+
 class TESTopic : public TESForm, public TESFullName {
 public:
     class InfoTree {
@@ -84,7 +86,7 @@ public:
     virtual bool BelongsInGroup(FORM *apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
     virtual void CreateGroupData(FORM *apOutGroupFORM, FORM_GROUP *apParentGroup);
     DIALOGUE_DATA *GetData();
-    DIALOGUE_TYPE QDialogueType() const;
+    DIALOGUE_TYPE QDialogueType() const { return pTopicSubtypeData[m_Data.iSubtype].eType; }
     DIALOGUE_SUBTYPE QDialogueSubtype() const { return static_cast<DIALOGUE_SUBTYPE>(m_Data.iSubtype); }
     void SetDialogueSubtype(DIALOGUE_SUBTYPE);
     static DIALOGUE_SUBTYPE GetDialogueSubtypeFrom4CC(unsigned int ui4CC);
@@ -127,8 +129,17 @@ public:
     virtual bool IsParentForm();
     virtual bool IsFormTypeChild(unsigned char aeType);
     static bool IsFormTypeDialogueChild(unsigned char aeType);
-    BGSScene *GetSceneforTopic() const;
-    void SetSceneforTopic(BGSScene *apScene);
+    BGSScene *GetSceneforTopic() const {
+        BGSScene *pscene = 0;
+        AllTopicInSceneMap.GetAt(this, pscene);
+        return pscene;
+    }
+    void SetSceneforTopic(BGSScene *apScene) {
+        if (!apScene)
+            AllTopicInSceneMap.Remove(this);
+        else
+            AllTopicInSceneMap.SetAt(this, apScene);
+    }
     DialogueItem *CreateDialogueItem(TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList);
     bool InitDialogueItem(DialogueItem &arOutItem, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList);
 protected:

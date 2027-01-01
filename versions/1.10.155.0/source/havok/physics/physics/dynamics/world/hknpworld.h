@@ -82,7 +82,7 @@ struct hknpRayCastQuery;
 struct hknpShapeCastQuery;
 struct hknpStepInput;
 template <class T, class U> class hkFlags;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpWorld : public hkReferencedObject {
 public:

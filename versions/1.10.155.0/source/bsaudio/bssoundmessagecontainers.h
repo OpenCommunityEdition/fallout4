@@ -16,6 +16,16 @@ public:
     void SwapContents(SoundMessageList & apSwapList);
     bool IsEmpty() const { return !pHead && !pTail; }
     void Clear();
+
+    template <class Functor>
+    void ForEach(Functor &aFunctor) {
+        BSSoundMessage *pcurr = pHead;
+        while (pcurr) {
+            aFunctor(pcurr);
+            pcurr = pcurr->GetNext();
+        }
+    }
+
 protected:
     BSSoundMessage * pHead;  // 0x0
     BSSoundMessage * pTail;  // 0x8

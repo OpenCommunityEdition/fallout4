@@ -147,7 +147,35 @@ struct EXTERIOR_DATA_PERSIST {
 };
 
 struct INTERIOR_DATA {
-    INTERIOR_DATA();
+    INTERIOR_DATA() {
+        iAmbient = 0;
+        iDirectional = 0;
+        iFogColorNear = 0;
+        fFogNear = 0.0f;
+        fFogFar = 0.0f;
+        iDirectionalXY = 0;
+        iDirectionalZ = 0;
+        fDirectionalFade = 1.0f;
+        fClipDist = 0.0f;
+        fFogPower = 1.0f;
+        iFogColorFar = 0;
+        fFogClamp = 1.0f;
+        fLightFadeStart = 0.0f;
+        fLightFadeEnd = 0.0f;
+        uiLightingTemplateInheritanceFlags = 0x79F;
+        fFogHeightMid = 0.0f;
+        fFogHeightRange = 10000.0f;
+        fFogHighFarColorScale = 1.0f;
+        fFogFarHeightMid = 0.0f;
+        fFogFarHeightRange = 0.0f;
+        iInteriorOffset = 0;
+        iFogColorHighNear = 0;
+        iFogColorHighFar = 0;
+        fFogHighDensityScale = 1.0f;
+        fFogNearColorScale = 1.0f;
+        fFogFarColorScale = 1.0f;
+        fFogHighNearColorScale = 1.0f;
+    }
     unsigned int iAmbient;
     unsigned int iDirectional;
     unsigned int iFogColorNear;
@@ -456,7 +484,7 @@ public:
     bool GetTempPublic() { return (sCellFlags & 0x40) ? true : false; }
     void SetTempPublic(bool abVal);
     bool GetPublicState();
-    bool GetWarnToLeave() const { return (sCellFlags >> 9) & 1; }
+    bool GetWarnToLeave() const { return (sCellFlags & 0x200) ? true : false; }
     void SetWarnToLeave(bool abVal);
     bool GetFullySeen() { return (sCellFlags & 0x1) ? true : false; }
     void SetFullySeen(bool abVal);
@@ -648,22 +676,16 @@ public:
     static void SaveBetaCommentData(TESObjectREFR *apRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation, BSStringT<char, -1, DynamicMemoryManagementPol> &aComment);
     NiNode *GetChildNode(TESObjectCELL::CELLNODE aeIndex) const {
         NiNode *pn = Get3D();
-        return pn ? static_cast<NiNode *>(pn->GetAt(aeIndex)) : 0;
+        return pn && aeIndex < pn->GetArrayCount() ? static_cast<NiNode *>(pn->GetAt(aeIndex)) : 0;
     }
-    NiNode *ActorNode() const;
-    NiNode *MarkerNode() const {
-        NiNode *pn = Get3D();
-        return pn ? static_cast<NiNode *>(pn->GetAt(1)) : 0;
+    NiNode *ActorNode() const { return GetChildNode(CN_ACTOR); }
+    NiNode *MarkerNode() const { return GetChildNode(CN_MARKER); }
+    NiNode *StaticNode() const { return GetChildNode(CN_STATIC); }
+    NiNode *DynamicNode() const { return GetChildNode(CN_DYNAMIC); }
+    NiNode *GetLandNode(unsigned int aiQuad) const {
+        NiNode *pland = GetChildNode(CN_LAND);
+        return pland ? static_cast<NiNode *>(pland->GetAt(aiQuad)) : 0;
     }
-    NiNode *StaticNode() const {
-        NiNode *pn = Get3D();
-        return pn ? static_cast<NiNode *>(pn->GetAt(3)) : 0;
-    }
-    NiNode *DynamicNode() const {
-        NiNode *pn = Get3D();
-        return pn ? static_cast<NiNode *>(pn->GetAt(4)) : 0;
-    }
-    NiNode *GetLandNode(unsigned int aiQuad) const;
     NiNode *OcclusionPlaneNode() const;
     NiNode *LightMarkerNode() const;
     NiNode *SoundMarkerNode() const;

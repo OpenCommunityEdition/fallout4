@@ -19,7 +19,7 @@ struct hknpMotionId;
 struct hknpMotionPropertiesId;
 struct hknpStepInput;
 struct hknpWorldCinfo;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpWorldEx : public hknpWorld {
 public:

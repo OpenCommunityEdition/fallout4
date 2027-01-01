@@ -27,7 +27,6 @@ public:
         NodeData(ContextImpl::NonlocalCloneArg<NodeData> src) :
             EntryData(ContextImpl::NonlocalCloneArg<EntryData>(*src.pC)),
             M34(src->M34),
-            States(src->States),
             Cx(src->Cx),
             AproxLocalBounds(src->AproxLocalBounds),
             AproxParentBounds(src->AproxParentBounds) {

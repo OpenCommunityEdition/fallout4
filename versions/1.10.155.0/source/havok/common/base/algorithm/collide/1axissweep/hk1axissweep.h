@@ -22,15 +22,27 @@ class hk1AxisSweep {
 public:
     struct AabbInt : public hkAabbUint32 {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AabbInt);
-        const unsigned int &getKey() const;
-        unsigned int &getKey();
+        const unsigned int &getKey() const { return reinterpret_cast<const unsigned int &>(m_expansionMin); }
+        unsigned int &getKey() { return reinterpret_cast<unsigned int &>(m_expansionMin); }
         const unsigned int &getUserData() const;
         unsigned int &getUserData();
         bool operator<(const AabbInt &) const;
-        void operator=(const AabbInt &);
+        
+        void operator=(const AabbInt &other) {
+            const __m128 max = _mm_load_ps(reinterpret_cast<const float *>(&other.m_max));
+            const __m128 min = _mm_load_ps(reinterpret_cast<const float *>(&other.m_min));
+            _mm_store_ps(reinterpret_cast<float *>(&m_min), min);
+            _mm_store_ps(reinterpret_cast<float *>(&m_max), max);
+        }
+
         void setEndMarker() { m_min[0] = 0xFFFFFFFF; }
         void set(const hkAabb &, int);
-        static unsigned int yzDisjoint(const AabbInt &, const AabbInt &);
+        
+        static unsigned int yzDisjoint(const AabbInt &a, const AabbInt &b) {
+            const unsigned int ab = (b.m_max[1] - a.m_min[1]) | (b.m_max[2] - a.m_min[2]);
+            const unsigned int ba = (a.m_max[1] - b.m_min[1]) | (a.m_max[2] - b.m_min[2]);
+            return (ab | ba) & 0x80000000;
+        }
     };
     struct IteratorAA {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IteratorAA);

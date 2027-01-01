@@ -3,7 +3,7 @@
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"
 
 inline void hknpMotionManager::MotionIterator::next() {
-    for (++m_index; m_index <= m_motionManager.m_peakMotionIndex; ++m_index) {
+    while (++m_index <= m_motionManager.m_peakMotionIndex) {
         if (m_motionManager.m_motions[m_index].isValid()) {
             return;
         }
@@ -52,7 +52,7 @@ inline const hknpMotion *hknpMotionManager::getMotionBuffer() const {
 }
 
 inline void hknpMotionManager::updateCellIdx(hknpMotion &motion, hknpMotionId motionId, unsigned char newCellIndex) {
-    if (motion.m_cellIndex != newCellIndex) {
+    if (newCellIndex != motion.m_cellIndex) {
         if (motion.isActive()) {
             removeActiveMotion(motion, motionId);
             motion.m_cellIndex = newCellIndex;

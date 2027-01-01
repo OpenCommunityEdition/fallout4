@@ -341,7 +341,7 @@ public:
     template <int N, hkMathAccuracyMode A, hkMathNegSqrtMode S> const hkSimdFloat32 normalizeWithLength();
     template <int N> const hkSimdFloat32 normalizeWithLength();
     template <hkMathAccuracyMode A, hkMathNegSqrtMode S> const hkSimdFloat32 distanceTo(const hkVector4f &p) const;
-    template <int N> bool isNormalized(float epsilon) const;
+    template <int N> bool isNormalized(float epsilon = 1.0e-4f) const;
     template <int N, hkMathAccuracyMode A, hkMathNegSqrtMode S> unsigned int normalizeIfNotZero();
     template <int N> unsigned int normalizeIfNotZero();
     __m128 m_quad;

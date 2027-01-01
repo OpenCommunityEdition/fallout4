@@ -6,6 +6,9 @@
 #define LUA_GLOBALSINDEX (-10002)
 #define lua_upvalueindex(i) (LUA_GLOBALSINDEX - (i))
 
+// What lua_resume returns for a coroutine that has yielded.
+#define LUA_YIELD (-2)
+
 namespace hkbInternal {
 
 struct lua_State;

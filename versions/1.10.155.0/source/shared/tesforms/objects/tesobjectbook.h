@@ -140,3 +140,8 @@ private:
     TESObjectSTAT *pInventoryModel;
     TESDescription ItemCardDescription;
 };
+
+inline OBJ_BOOK::Flag &operator++(OBJ_BOOK::Flag &areFlag) {
+    areFlag = static_cast<OBJ_BOOK::Flag>(areFlag + 1);
+    return areFlag;
+}

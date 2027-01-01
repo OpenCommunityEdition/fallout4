@@ -33,7 +33,7 @@ public:
     };
     struct ContactPointInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ContactPointInfo);
-        ContactPointInfo();
+        ContactPointInfo() : m_characterShapeKey(0xFFFFFFFF), m_otherBodyShapeKey(0xFFFFFFFF) {}
         hkContactPoint m_contactPoint;
         hknpBodyId m_otherBodyId;
         float m_stickyFactor;
@@ -87,3 +87,5 @@ public:
     float m_maxForce;
     hkArray<ContactPointInfo, hkContainerHeapAllocator> m_manifold;
 };
+
+#include "havok/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.inl"

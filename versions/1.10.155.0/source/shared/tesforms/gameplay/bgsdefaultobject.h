@@ -30,7 +30,10 @@ public:
     TESForm *QForm() const { return pForm; }
     void SetForm(TESForm *apForm) { pForm = apForm; }
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *apEditorID);
+    virtual bool SetFormEditorID(const char *apEditorID) {
+        cFormEditorID = BSFixedString(apEditorID);
+        return true;
+    }
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
 #endif
 

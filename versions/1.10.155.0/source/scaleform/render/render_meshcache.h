@@ -6,6 +6,7 @@
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_meshcacheconfig.h"
 #include "scaleform/render/render_primitive.h"
+#include "scaleform/render/render_sync.h"
 
 namespace Scaleform { class AllocAddr; class MemoryHeap; template <class T, class U> class HashsetCachedEntry; }
 namespace Scaleform { namespace Render { class ComplexMesh; class Fence; class Mesh; class MeshBase; class MeshBuffer; class MeshCache; class MeshCacheItem; class MeshCacheListSet; class PrimitiveBatch; class RQCacheInterface; struct MeshCacheItemUseNode; struct MeshStagingNode; struct VertexFormat; }}
@@ -32,18 +33,18 @@ public:
         Mesh_Destroyed,
     };
     struct MeshBaseContent {
-        MeshBaseContent(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
-        MeshBaseContent(Scaleform::Render::MeshBase **, unsigned int);
-        unsigned int GetMeshCount() const;
-        Scaleform::Render::MeshBase * operator[](unsigned int) const;
+        MeshBaseContent(const StrideArray<MeshBase *> &meshes) : Meshes(meshes), HashKey((unsigned)CalcHashKey(meshes)) { }
+        MeshBaseContent(MeshBase **pmeshes, unsigned meshCount) : Meshes(pmeshes, meshCount), HashKey((unsigned)CalcHashKey(pmeshes, meshCount)) { }
+        unsigned GetMeshCount() const { return (unsigned)Meshes.GetSize(); }
+        MeshBase *operator[](unsigned i) const { return Meshes[i]; }
         Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> Meshes;  // 0x0
         unsigned int HashKey;  // 0x18
     };
     struct MeshContent : public Scaleform::Render::MeshCacheItem::MeshBaseContent {
-        MeshContent(Scaleform::Render::PrimitiveBatch *);
-        MeshContent(Scaleform::Render::Mesh **, unsigned int);
-        Scaleform::Render::Mesh * operator[](unsigned int) const;
-        bool IsLargeMesh() const;
+        MeshContent(PrimitiveBatch *pbatch) : MeshBaseContent(pbatch->GetMeshes_InstanceAdjusted()) { }
+        MeshContent(Mesh **pmeshes, unsigned meshCount) : MeshBaseContent((MeshBase **)pmeshes, meshCount) { }
+        Mesh *operator[](unsigned i) const { return (Mesh *)Meshes[i]; }
+        bool IsLargeMesh() const { return GetMeshCount() > 0 && operator[](0)->LargeMesh; }
     };
     class HashFunctor {
     public:
@@ -51,19 +52,39 @@ public:
         unsigned __int64 operator()(MeshCacheItem *data) const { return data->HashKey; }
     };
     typedef Scaleform::Render::MeshCacheItem::MeshBaseContent AltLookupKey;
+friend class MeshCacheListSet;
+
 private:
-    Scaleform::Render::MeshCache * GetCache() const;
+    MeshCache *GetCache() const;
 public:
     static Scaleform::Render::MeshCacheItem * Create(Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheListSet *, unsigned __int64, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int);
     void Destroy(Scaleform::Render::MeshBase *, bool);
     static Scaleform::Render::MeshCacheItem * FindMeshSourceBatch(Scaleform::Render::Mesh *, unsigned int *, unsigned int *, Scaleform::Render::MeshCacheItem *);
     void NotifyMeshRelease(Scaleform::Render::MeshBase *);
-    void MoveToCacheListFront(Scaleform::Render::MeshCacheListType);
+    void MoveToCacheListFront(MeshCacheListType list);
     Scaleform::Render::MeshUseStatus GetUseStatus() const;
-    Scaleform::Render::MeshCacheListType GetListType() const;
-    static unsigned __int64 CalcHashKey(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
-    static unsigned __int64 CalcHashKey(Scaleform::Render::MeshBase **, unsigned int);
-    bool Equals(const Scaleform::Render::StrideArray<Scaleform::Render::MeshBase *> &);
+    MeshCacheListType GetListType() const { return ListType; }
+    static UPInt CalcHashKey(const StrideArray<MeshBase *> &meshes) {
+        UPInt key = 0;
+        for (UPInt i = 0; i < meshes.GetSize(); i++)
+            key ^= (UPInt)meshes[i] >> 5;
+        return key;
+    }
+    static UPInt CalcHashKey(MeshBase **pmeshes, unsigned meshCount) {
+        UPInt key = 0;
+        for (UPInt i = 0; i < meshCount; i++)
+            key ^= (UPInt)pmeshes[i] >> 5;
+        return key;
+    }
+    bool Equals(const StrideArray<MeshBase *> &meshes) {
+        if (MeshCount != (unsigned)meshes.GetSize())
+            return false;
+        for (unsigned i = 0; i < MeshCount; i++) {
+            if (pMeshes[i] != meshes[i])
+                return false;
+        }
+        return true;
+    }
 private:
     Scaleform::Render::MeshCacheListSet * pCacheList;  // 0x10
     Scaleform::Render::MeshCacheListType ListType;  // 0x18
@@ -92,23 +113,39 @@ inline bool operator==(MeshCacheItem *pitem, const MeshCacheItem::MeshBaseConten
 class MeshCacheListSet {
 public:
     struct ListSlot : public Scaleform::List<Scaleform::Render::MeshCacheItem, Scaleform::Render::MeshCacheItem> {
-        ListSlot();
+        ListSlot() : Size(0) { }
         unsigned __int64 Size;  // 0x10
     };
-    MeshCacheListSet(Scaleform::Render::MeshCache *);
+    MeshCacheListSet(MeshCache *pcache) : pCache(pcache) { }
     ~MeshCacheListSet() {}
-    void PushFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
-    void RemoveNode(Scaleform::Render::MeshCacheItem *);
-    void PushListToFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheListType);
+    void PushFront(MeshCacheListType type, MeshCacheItem *p) {
+        p->ListType = type;
+        Slots[type].PushFront(p);
+        Slots[type].Size += p->AllocSize;
+    }
+    void RemoveNode(MeshCacheItem *p) {
+        p->RemoveNode();
+        Slots[p->ListType].Size -= p->AllocSize;
+    }
+    void PushListToFront(MeshCacheListType listDest, MeshCacheListType listSrc) {
+        ListSlot &src = Slots[listSrc];
+        for (MeshCacheItem *p = src.GetFirst(); !src.IsNull(p); p = src.GetNext(p))
+            p->ListType = listDest;
+        Slots[listDest].PushListToFront(src);
+        Slots[listDest].Size += src.Size;
+        src.Size = 0;
+    }
     Scaleform::Render::MeshCache * GetCache() const { return pCache; }
     Scaleform::Render::MeshCacheListSet::ListSlot &GetSlot(Scaleform::Render::MeshCacheListType aeMeshCacheListType) {
         return Slots[aeMeshCacheListType];
     }
-    Scaleform::Render::MeshCacheListSet::ListSlot * GetSlots();
+    ListSlot *GetSlots() { return Slots; }
     unsigned __int64 GetSlotSize(Scaleform::Render::MeshCacheListType aeMeshCacheListType) const { return Slots[aeMeshCacheListType].Size; }
-    bool EvictLRU(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64);
+    bool EvictLRU(MeshCacheListType type, AllocAddr &allocator, UPInt size) { return EvictLRU(Slots[type], allocator, size); }
     bool EvictLRU(Scaleform::Render::MeshCacheListSet::ListSlot &, Scaleform::AllocAddr &, unsigned __int64);
-    bool EvictLRUTillLimit(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64, unsigned __int64);
+    bool EvictLRUTillLimit(MeshCacheListType type, AllocAddr &allocator, UPInt size, UPInt limit) {
+        return EvictLRUTillLimit(Slots[type], allocator, size, limit);
+    }
     bool EvictLRUTillLimit(Scaleform::Render::MeshCacheListSet::ListSlot &, Scaleform::AllocAddr &, unsigned __int64, unsigned __int64);
     bool EvictPendingFree(Scaleform::AllocAddr &);
     void EvictAll();
@@ -118,6 +155,13 @@ private:
     Scaleform::Render::MeshCacheListSet::ListSlot Slots[6];  // 0x8
 };
 
+
+inline MeshCache *MeshCacheItem::GetCache() const { return pCacheList->GetCache(); }
+
+inline void MeshCacheItem::MoveToCacheListFront(MeshCacheListType list) {
+    pCacheList->RemoveNode(this);
+    pCacheList->PushFront(list, this);
+}
 class MeshStagingBuffer {
     bool AllocateBufferSpace(unsigned __int64 *, unsigned __int64);
 public:
@@ -126,10 +170,20 @@ public:
     bool Initialize(Scaleform::MemoryHeap *, unsigned __int64);
     void Reset();
     unsigned char * GetBuffer() const { return pBuffer; }
-    unsigned __int64 GetBufferSize() const;
+    UPInt GetBufferSize() const { return BufferSize; }
     bool IsCached(Scaleform::Render::MeshBase *apMeshBase) { return apMeshBase->StagingBufferSize != 0; }
-    void PinMesh(Scaleform::Render::MeshBase *);
-    void UnpinMesh(Scaleform::Render::MeshBase *);
+    void PinMesh(MeshBase *pmesh) {
+        if (!pmesh->PinCount)
+            TotalPinnedSize += pmesh->StagingBufferSize;
+        pmesh->PinCount++;
+    }
+    void UnpinMesh(MeshBase *pmesh) {
+        if (pmesh->PinCount) {
+            pmesh->PinCount--;
+            if (!pmesh->PinCount)
+                TotalPinnedSize -= pmesh->StagingBufferSize;
+        }
+    }
     bool AllocateMesh(Scaleform::Render::Mesh *, unsigned __int64, unsigned __int64, unsigned __int64);
 private:
     unsigned char * pBuffer;  // 0x0
@@ -156,7 +210,7 @@ public:
     }
     Scaleform::Render::MeshBuffer::AllocType GetType() const { return Type; }
     unsigned __int64 GetSize() const { return Size; }
-    unsigned int GetArena() const;
+    unsigned GetArena() const { return Arena; }
     unsigned int Arena;  // 0x18
     Scaleform::Render::MeshBuffer::AllocType Type;  // 0x1c
     unsigned __int64 Size;  // 0x20
@@ -206,9 +260,9 @@ public:
         MeshResult(const Scaleform::Render::MeshCache::MeshResult &arMeshResult) { Value = arMeshResult.Value; }
         MeshResult(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) : Value(aeResultType) {}
         bool operator==(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value == aeResultType; }
-        bool operator==(const Scaleform::Render::MeshCache::MeshResult &);
+        bool operator==(const MeshResult &other) { return Value == other.Value; }
         bool operator!=(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value != aeResultType; }
-        bool operator!=(const Scaleform::Render::MeshCache::MeshResult &);
+        bool operator!=(const MeshResult &other) { return Value != other.Value; }
         bool IsLargeMesh() const { return (Value & 1) != 0; }
         bool Succeded() const { return Value <= Success_LargeMesh; }
         Scaleform::Render::MeshCache::MeshResult::ResultType Value;  // 0x0
@@ -244,9 +298,9 @@ public:
     };
     typedef Scaleform::HashSetLH<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor> > CacheItemHashType;
     virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const { return QM_WaitForFences; }
-    virtual void BeginFrame();
+    virtual void BeginFrame() { }
     virtual void EndFrame() = 0;
-    virtual bool LockBuffers();
+    virtual bool LockBuffers() { return false; }
     virtual bool AreBuffersLocked() const { return false; }
     virtual Scaleform::Render::MeshUseStatus GetItemUseStatus(const Scaleform::Render::MeshCacheItem *);
     virtual unsigned __int64 Evict(Scaleform::Render::MeshCacheItem *, Scaleform::AllocAddr *, Scaleform::Render::MeshBase *) = 0;
@@ -254,15 +308,25 @@ public:
     virtual bool SetLargeMeshVertices(Scaleform::Render::MeshCacheItem *, const Scaleform::Render::VertexFormat *, unsigned __int64, unsigned char *, unsigned int, const Scaleform::Render::VertexFormat *, unsigned char *);
     virtual bool SetLargeMeshIndices(Scaleform::Render::MeshCacheItem *, const Scaleform::Render::VertexFormat *, unsigned __int64, const unsigned short *, unsigned int, const Scaleform::Render::VertexFormat *, unsigned char *);
     virtual Scaleform::Render::MeshCache::AllocResult AllocCacheItem(Scaleform::Render::MeshCacheItem **, unsigned char **, unsigned short **, Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int, bool, const Scaleform::Render::VertexFormat *) = 0;
-    virtual void PostUpdateMesh(Scaleform::Render::MeshCacheItem *);
+    virtual void PostUpdateMesh(MeshCacheItem *) { }
     virtual void GetStats(Scaleform::Render::MeshCache::Stats *apStats) {}
     MeshCache(Scaleform::MemoryHeap *, const Scaleform::Render::MeshCacheParams &);
     virtual ~MeshCache();
     void SetRQCacheInterface(Scaleform::Render::RQCacheInterface *);
     virtual const Scaleform::Render::MeshCacheParams & GetParams() const { return Params; }
     virtual void UnlockBuffers() {}
-    void MoveToCacheListFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
-    bool GetHashPrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &);
+    void MoveToCacheListFront(MeshCacheListType list, MeshCacheItem *p) {
+        if (p)
+            p->MoveToCacheListFront(list);
+    }
+    bool GetHashPrimitive(PrimitiveBatch *pbatch, MeshCacheItem::MeshContent &mc) {
+        MeshCacheItem **ppitem = BatchCacheItemHash.GetAlt(mc);
+        if (ppitem) {
+            pbatch->SetCacheItem(*ppitem);
+            return true;
+        }
+        return false;
+    }
     Scaleform::Render::MeshCache::MeshResult GenerateMesh(Scaleform::Render::Mesh *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, bool);
     bool PrepareComplexMesh(Scaleform::Render::ComplexMesh *, bool);
     Scaleform::MemoryHeap * pHeap;  // 0x10

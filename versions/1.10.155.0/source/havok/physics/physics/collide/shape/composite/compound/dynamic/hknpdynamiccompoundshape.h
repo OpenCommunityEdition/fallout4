@@ -25,7 +25,7 @@ struct hknpShapeInstance;
 struct hknpShapeInstanceIdDiscriminant;
 struct hknpShapeQueryInfo;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpDynamicCompoundShape : public hknpCompoundShape {
 public:

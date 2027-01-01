@@ -25,7 +25,7 @@ namespace {
 
 class AudioLoadTask : public QueuedFile {
 public:
-    AudioLoadTask(BSGameSound *);
+    AudioLoadTask(BSGameSound *apSound);
     virtual ~AudioLoadTask();
     virtual void Run() = 0;
     static unsigned int GetOutstandingTaskCount();
@@ -130,9 +130,9 @@ public:
     unsigned short GetAttenuationAt(unsigned __int64);
 private:
     FadeMessageInterface & operator=(const FadeMessageInterface &);
-    static const unsigned int uiStartAttnIndex;
-    static const unsigned int uiEndAttnIndex;
-    static const unsigned int uiFollowupActionIndex;
+    static const unsigned int uiStartAttnIndex = 0;
+    static const unsigned int uiEndAttnIndex = 1;
+    static const unsigned int uiFollowupActionIndex = 2;
     BSSoundMessage & rMsg;  // 0x0
 };
 

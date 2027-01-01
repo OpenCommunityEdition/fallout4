@@ -3,7 +3,7 @@
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h"
 
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 
 class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {

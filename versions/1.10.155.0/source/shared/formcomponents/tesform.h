@@ -102,10 +102,17 @@ public:
                 unsigned int uitype2 = formEnumString[ap2->cFormType].iFormString;
                 if (uitype1 == uitype2) {
                     iretval = _stricmp(ap1->GetFormEditorID(), ap2->GetFormEditorID());
-                    if (iretval == 0 && ap1->iFormID != ap2->iFormID)
-                        iretval = ap1->iFormID > ap2->iFormID ? 1 : -1;
+                    if (iretval == 0 && ap1->iFormID != ap2->iFormID) {
+                        if (ap1->iFormID > ap2->iFormID)
+                            iretval = 1;
+                        else
+                            iretval = -1;
+                    }
                 } else {
-                    iretval = uitype1 > uitype2 ? 1 : -1;
+                    if (uitype1 > uitype2)
+                        iretval = 1;
+                    else
+                        iretval = -1;
                 }
             } else if (ap1) {
                 iretval = 1;
@@ -146,8 +153,8 @@ public:
         AllFormsByEditorID(unsigned int auiSize) : AllFormsByEditorIDBase(auiSize) {}
         AllFormsByEditorID();
         ~AllFormsByEditorID() { Clear(true); }
-        bool GetAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::GetAt(apStr, apValue); }
-        bool SetAt(const char *apStr, TESForm *apValue) { return AllFormsByEditorIDBase::SetAt(apStr, apValue); }
+        bool GetAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::GetAt(BSFixedString(apStr), apValue); }
+        bool SetAt(const char *apStr, TESForm *apValue) { return AllFormsByEditorIDBase::SetAt(BSFixedString(apStr), apValue); }
         bool RemoveAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::RemoveAt(apStr, apValue); }
     };
     template <class T>

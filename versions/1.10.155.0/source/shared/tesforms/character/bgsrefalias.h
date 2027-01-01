@@ -123,8 +123,8 @@ public:
     BGSLocationRefType *QForcedRefType() const { return eFillType == FROMALIAS ? reinterpret_cast<const FromAliasFillData *>(&FillData)->pForcedRefType : 0; }
     unsigned int QForcedFromEvent() const { return eFillType == FROMEVENT ? static_cast<unsigned int>(reinterpret_cast<const FromEventFillData *>(&FillData)->uiForcedFromEvent) : uiInvalidAliasIDC; }
     unsigned int QFromNearAlias() const { return eFillType == NEARALIAS ? static_cast<unsigned int>(reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearAlias) : uiInvalidAliasIDC; }
-    bool QFromNearAliasLinkedChildren() const { return eFillType == NEARALIAS && reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDCHILDREN; }
-    bool QFromNearAliasLinkedParents() const { return eFillType == NEARALIAS && reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDPARENTS; }
+    bool QFromNearAliasLinkedChildren() const { return eFillType == NEARALIAS ? reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDCHILDREN : false; }
+    bool QFromNearAliasLinkedParents() const { return eFillType == NEARALIAS ? reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDPARENTS : false; }
     unsigned int QForcedEventData() const { return eFillType == FROMEVENT ? static_cast<unsigned int>(reinterpret_cast<const FromEventFillData *>(&FillData)->uiForcedEventData) : uiInvalidAliasIDC; }
     bool QRunOnAllEventRefs() const { return QForcedEventData() == 0x7FFFFFFF; }
     TESBoundObject *QCreateObject() const { return eFillType == CREATED ? reinterpret_cast<const CreatedFillData *>(&FillData)->pCreateObject : 0; }
@@ -148,7 +148,7 @@ public:
     bool HasKeyword(const BGSKeyword *apKeyword) const {
         BGSKeywordForm *pKeywordData = 0;
         AllKeywordDataMap.GetAt(this, pKeywordData);
-        return pKeywordData && pKeywordData->HasKeyword(apKeyword, 0);
+        return pKeywordData ? pKeywordData->HasKeyword(apKeyword, 0) : false;
     }
     const BSTArray<TESPackage *, BSTArrayHeapAllocator> *QAliasPackageArray() const {
         BSTArray<TESPackage *, BSTArrayHeapAllocator> *pPackageA = 0;

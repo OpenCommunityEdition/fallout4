@@ -4,7 +4,7 @@
 #include "bscore/bscoremath.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatbehaviorstack.inl"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatBehaviorStack.inl"
 
 inline CombatBehaviorStack::CombatBehaviorStack() : pBuffer(0), uiBufferSize(0), uiSize(0) {}
 

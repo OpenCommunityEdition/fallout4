@@ -13,7 +13,7 @@ class hknpSimulationContext;
 class hknpWorld;
 struct hkAabb16;
 struct hknpBodyIdPair;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkBlockStream;
 
 class hknpHybridBroadPhaseTaskContext {

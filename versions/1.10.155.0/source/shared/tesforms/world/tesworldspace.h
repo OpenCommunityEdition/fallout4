@@ -10,6 +10,8 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/testexture.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 
 class BGSEncounterZone;
@@ -209,7 +211,13 @@ public:
         int uikey = GetKeyForCellCoord(aiX, aiY);
         return GetCellFromKey(uikey);
     }
-    TESObjectCELL *GetCellFromKey(unsigned int auiKey) const;
+    TESObjectCELL *GetCellFromKey(unsigned int auiKey) const {
+        TESObjectCELL *pcell = 0;
+        CellMap.GetAt(auiKey, pcell);
+        if (pcell && !pcell->GetInitialized() && !TESDataHandler::QInstance().GetSaveLoad())
+            pcell = 0;
+        return pcell;
+    }
     TESObjectCELL *GetCellByIndex(unsigned int aiIndex) const;
     unsigned int GetCellCount() const;
     bool AddCell(TESObjectCELL *apCell);

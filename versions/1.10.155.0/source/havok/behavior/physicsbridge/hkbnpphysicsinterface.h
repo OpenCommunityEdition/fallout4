@@ -49,7 +49,7 @@ struct hknpBodyCinfo;
 struct hknpBodyId;
 struct hknpConstraintIdDiscriminant;
 struct hknpWorldCinfo;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> struct hkbnpRefCountedId;
 
 class hkbnpPhysicsInterface : public hkbPhysicsInterface {

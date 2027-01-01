@@ -12,7 +12,7 @@ class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry;
 struct hkContainerHeapAllocator;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 
 class hkcdVertexGeometry : public hkcdPlanarEntity {

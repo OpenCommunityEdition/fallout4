@@ -43,7 +43,7 @@ public:
     void SetFlags(char);
     bool GetRespawn() const { return (Data.cContFlags & 0x2) ? true : false; }
     void SetRespawn(bool);
-    bool QShowOwner() const { return (Data.cContFlags & 4u) >> 2; }
+    bool QShowOwner() const { return (Data.cContFlags & 0x4) != 0; }
     void SetShowOwner(bool);
     BGSSoundDescriptorForm *GetOpenSound() const { return pOpenSound; }
     void SetOpenSound(BGSSoundDescriptorForm *apSound) { pOpenSound = apSound; }

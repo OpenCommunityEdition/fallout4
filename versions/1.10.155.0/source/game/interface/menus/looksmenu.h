@@ -89,8 +89,13 @@ public:
         float fIntensity;
     };
     struct QueuedSaveData {
-        QueuedSaveData() : Type(BGSChargenUtils::UNDO_NONE) {}
-        void Clear() { Type = BGSChargenUtils::UNDO_NONE; }
+        QueuedSaveData() : Type(BGSChargenUtils::UNDO_NONE), Region(0) {}
+
+        void Clear() {
+            Type = BGSChargenUtils::UNDO_NONE;
+            Region = 0;
+        }
+
         BGSChargenUtils::UndoType Type;
         unsigned int Region;
     };

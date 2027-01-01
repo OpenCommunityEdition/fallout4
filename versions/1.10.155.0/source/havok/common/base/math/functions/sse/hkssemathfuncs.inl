@@ -53,7 +53,7 @@ extern const __declspec(align(16)) __int64 hkSse_D_cosCoeff5[2];
 // One step of Newton and Raphson behind the estimate of the processor.
 static __forceinline __m128 quadReciprocal(const __m128 &r) {
     const __m128 rb = _mm_rcp_ps(r);
-    const __m128 rbr = _mm_mul_ps(r, rb);
+    const __m128 rbr = _mm_mul_ps(rb, r);
     const __m128 d = _mm_sub_ps(HK_SSE_CONSTANT(hkSse_floatTwo), rbr);
     return _mm_mul_ps(rb, d);
 }

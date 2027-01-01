@@ -1,5 +1,7 @@
 #pragma once
 #include "shared/misc/xgamesetting.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bscoretypes.h"
@@ -128,7 +130,41 @@ public:
             delete pKeywords;
             pKeywords = 0;
         }
-        const TESNPC::InstanceData &operator=(const TESNPC::InstanceData &arData);
+        const TESNPC::InstanceData &operator=(const TESNPC::InstanceData &arData) {
+            if (arData.pForcedInventory && arData.pForcedInventory->QSize() > 0) {
+                if (!pForcedInventory)
+                    pForcedInventory = new BSTArray<TESBoundObject *, BSTArrayHeapAllocator>;
+                arData.pForcedInventory->CopyTo(*pForcedInventory);
+            } else {
+                delete pForcedInventory;
+                pForcedInventory = 0;
+            }
+            if (arData.pEnchantments && arData.pEnchantments->QSize() > 0) {
+                if (!pEnchantments)
+                    pEnchantments = new BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>;
+                arData.pEnchantments->CopyTo(*pEnchantments);
+            } else {
+                delete pEnchantments;
+                pEnchantments = 0;
+            }
+            if (arData.pMaterialSwapA && arData.pMaterialSwapA->QSize() > 0) {
+                if (!pMaterialSwapA)
+                    pMaterialSwapA = new BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator>;
+                arData.pMaterialSwapA->CopyTo(*pMaterialSwapA);
+            } else {
+                delete pMaterialSwapA;
+                pMaterialSwapA = 0;
+            }
+            if (arData.pKeywords && !arData.pKeywords->IsEmpty()) {
+                if (!pKeywords)
+                    pKeywords = new BGSKeywordForm;
+                pKeywords->CopyComponent(arData.pKeywords);
+            } else {
+                DeleteKeywordData();
+            }
+            sXPOffset = arData.sXPOffset;
+            return *this;
+        }
         virtual void PostAttach3D(NiAVObject *ap3D, TESObjectREFR *apRef) const;
         virtual BGSKeywordForm *GetKeywordData() const;
         virtual void CreateKeywordData();
@@ -251,7 +287,7 @@ public:
     NPC_DATA *GetData() { return &data; }
     bool QDoesntBleed() const { return actorData.iActorBaseFlags & 0x10000; }
     void SetDoesntBleed(bool);
-    bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags & 0x80000) != 0; }
+    bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags & 0x80000) ? true : false; }
     void SetUseOppositeGenderAnimations(bool abVal) { SetFlagBit(0x80000, abVal, true); }
     bool QDiffuseAlphaTest() const { return actorData.iActorBaseFlags & 0x1000000; }
     void SetDiffuseAlphaTest(bool);

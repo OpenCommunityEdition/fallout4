@@ -153,7 +153,7 @@ public:
     unsigned int QComplexionCount() const { return pComplexionsA->QSize(); }
 
     BGSTextureSet *GetComplexion(unsigned int auiIndex) const {
-        return auiIndex < pComplexionsA->QSize() ? (*pComplexionsA)[auiIndex] : nullptr;
+        return auiIndex < pComplexionsA->QSize() ? pComplexionsA->GetAt(auiIndex) : nullptr;
     }
 
     unsigned int GetComplexionDefaultIndex() const;

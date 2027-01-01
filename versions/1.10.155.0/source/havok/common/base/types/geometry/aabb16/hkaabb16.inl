@@ -24,12 +24,13 @@ inline void hkAabb16::setEmpty() {
 
 // Comes after all others in a list that is sorted along x.
 inline void hkAabb16::setEndMarker() {
-    m_min[0] = m_min[1] = m_min[2] = 0x7fff;
+    m_min[0] = 0xffff;
+    m_min[1] = m_min[2] = 0x7fff;
     m_max[0] = m_max[1] = m_max[2] = 0;
 }
 
 inline bool hkAabb16::isEndMarker() const {
-    return m_min[0] == 0x7fff && m_max[0] == 0;
+    return m_min[0] == 0xffff && m_max[0] == 0;
 }
 
 inline void hkAabb16::set(const hkAabb16 &other) {
@@ -37,7 +38,7 @@ inline void hkAabb16::set(const hkAabb16 &other) {
 }
 
 inline bool hkAabb16::isEmpty() const {
-    return static_cast<unsigned short>(~m_min[2] | ~m_min[1] | m_max[2] | m_max[1] | m_max[0] | ~m_min[0]) == 0;
+    return 0 == static_cast<unsigned short>(~m_min[1] | ~m_min[2] | m_max[2] | m_max[1] | m_max[0] | ~m_min[0]);
 }
 
 inline void hkAabb16::setEmptyKeyUnchanged() {
@@ -46,7 +47,7 @@ inline void hkAabb16::setEmptyKeyUnchanged() {
 }
 
 inline bool hkAabb16::isValid() const {
-    return m_min[0] < m_max[0] && m_min[1] < m_max[1] && m_min[2] < m_max[2];
+    return m_max[0] > m_min[0] && m_max[1] > m_min[1] && m_max[2] > m_min[2];
 }
 
 inline unsigned int hkAabb16::getMinXSortKey() const {
@@ -57,19 +58,19 @@ inline unsigned int hkAabb16::getMaxXSortKey() const {
     return m_max[0];
 }
 
-inline void hkAabb16::getExtent(unsigned int *extent) const {
+inline void hkAabb16::getExtent(unsigned int extent[3]) const {
     extent[0] = m_max[0] - m_min[0];
     extent[1] = m_max[1] - m_min[1];
     extent[2] = m_max[2] - m_min[2];
 }
 
-inline void hkAabb16::getCenter(unsigned int *c) const {
+inline void hkAabb16::getCenter(unsigned int c[3]) const {
     c[0] = (m_min[0] >> 1) + (m_max[0] >> 1);
     c[1] = (m_min[1] >> 1) + (m_max[1] >> 1);
     c[2] = (m_min[2] >> 1) + (m_max[2] >> 1);
 }
 
-inline void hkAabb16::getCenter2(unsigned int *c) const {
+inline void hkAabb16::getCenter2(unsigned int c[3]) const {
     c[0] = m_min[0] + m_max[0];
     c[1] = m_min[1] + m_max[1];
     c[2] = m_min[2] + m_max[2];
@@ -88,7 +89,7 @@ inline unsigned int hkAabb16::overlaps(const hkAabb16 &testAabb) const {
     return !disjoint(testAabb);
 }
 
-inline void hkAabb16::includePoint(unsigned int *c) {
+inline void hkAabb16::includePoint(unsigned int c[3]) {
     m_max[0] = hkMath::max2(m_max[0], static_cast<unsigned short>(c[0]));
     m_max[1] = hkMath::max2(m_max[1], static_cast<unsigned short>(c[1]));
     m_max[2] = hkMath::max2(m_max[2], static_cast<unsigned short>(c[2]));
@@ -143,8 +144,8 @@ inline unsigned int hkAabb16::yzDisjoint(const hkAabb16 &a, const hkAabb16 &b) {
 }
 
 inline void hkAabb16::setIntersection(const hkAabb16 &aabb0, const hkAabb16 &aabb1) {
-    const __m128i a = _mm_load_si128(reinterpret_cast<const __m128i *>(&aabb0));
-    const __m128i b = _mm_load_si128(reinterpret_cast<const __m128i *>(&aabb1));
+    const __m128i &a = reinterpret_cast<const __m128i &>(aabb0);
+    const __m128i &b = reinterpret_cast<const __m128i &>(aabb1);
     const __m128i min = _mm_max_epi16(a, b);
     const __m128i max = _mm_min_epi16(a, b);
     _mm_store_si128(reinterpret_cast<__m128i *>(this), max);

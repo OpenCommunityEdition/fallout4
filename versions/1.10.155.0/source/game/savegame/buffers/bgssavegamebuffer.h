@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstpoint2.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -162,8 +163,7 @@ public:
 
     template <class T, class U>
     void SaveFormID(BSPointerHandle<T, U> ahHandle, unsigned int aiUnusuedMetaDataArg) {
-        NiPointer<T> spObject;
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<T, HandleManager> > spObject(ahHandle);
         SaveFormID(spObject, aiUnusuedMetaDataArg);
     }
 

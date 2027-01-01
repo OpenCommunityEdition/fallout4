@@ -6,7 +6,7 @@ class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkcdPlanarGeometryPolygonCollection;
 struct hkInternalClassMember;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 
 class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {

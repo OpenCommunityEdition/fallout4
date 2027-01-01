@@ -96,10 +96,20 @@ public:
     void SetupDefaultInterpolators();
     void MakeDefaultGetHit();
     static void AllowGetHit(bool);
-    static TESImageSpaceModifier *GetGetHit();
+    static TESImageSpaceModifier *GetGetHit() {
+        if (!bAllowGetHit)
+            return 0;
+        if (!pGetHit)
+            pGetHit = dynamic_cast<TESImageSpaceModifier *>(GetFormByNumericID(0x162));
+        return pGetHit;
+    }
     static TESImageSpaceModifier *GetConcussion();
     static TESImageSpaceModifier *GetPowerArmorHudRain();
-    static TESImageSpaceModifier *GetExplosionInFace();
+    static TESImageSpaceModifier *GetExplosionInFace() {
+        if (!pExplosionInFace)
+            pExplosionInFace = dynamic_cast<TESImageSpaceModifier *>(GetFormByNumericID(0x166));
+        return pExplosionInFace;
+    }
     static TESImageSpaceModifier *GetDialogueIMod();
     static TESImageSpaceModifier *QDefault();
     static TESImageSpaceModifier *GetInspectIMod(const char *apMenuName);

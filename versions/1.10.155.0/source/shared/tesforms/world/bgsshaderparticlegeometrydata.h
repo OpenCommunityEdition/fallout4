@@ -95,3 +95,8 @@ protected:
     TESTexture rParticleTexture;
     BSFixedString MaterialName;
 };
+
+inline BGSShaderParticleGeometryData::DataID &operator++(BGSShaderParticleGeometryData::DataID &areDataID) {
+    areDataID = static_cast<BGSShaderParticleGeometryData::DataID>(areDataID + 1);
+    return areDataID;
+}

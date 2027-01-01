@@ -17,7 +17,7 @@ struct hknpConstraintIdDiscriminant;
 struct hknpMotionCinfo;
 struct hknpMotionId;
 struct hknpStepInput;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkRefPtr;
 
 struct hknpWorldSignals {

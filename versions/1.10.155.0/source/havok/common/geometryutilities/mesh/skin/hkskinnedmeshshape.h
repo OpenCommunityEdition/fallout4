@@ -14,7 +14,7 @@ struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hkMeshBoneIndexMapping;
 template <class T, class Allocator> class hkArray;
-template <class TYPE, int INVALID_VALUE, class DISCRIMINANT> struct hkHandle;
+template <class TYPE, TYPE INVALID_VALUE, class DISCRIMINANT> struct hkHandle;
 
 class hkSkinnedMeshShape : public hkReferencedObject {
 public:

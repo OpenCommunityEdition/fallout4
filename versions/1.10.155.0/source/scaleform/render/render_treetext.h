@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/text/text_docview.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_textlayout.h"
 #include "scaleform/render/render_treenode.h"

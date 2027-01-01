@@ -29,7 +29,7 @@ struct hknpIdxRange;
 struct hknpIslandIdDiscriminant;
 struct hknpMotionId;
 template <class T, class U, class V> class hkPointerMap;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T> class hkFixedArray;
 template <class TYPE> class hknpGrid;
 

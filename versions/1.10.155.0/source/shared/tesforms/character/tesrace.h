@@ -179,11 +179,11 @@ public:
     const char *GetModel(SEX aeSex, bool abChargen) const;
     const TESModel *GetTESModel(SEX aeSex, bool abChargen) const {
         const TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
-        return pretmodel->GetModelLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+        return pretmodel->GetModelLength() == 0 ? &pSkeletonModel[SEX_MALE] : pretmodel;
     }
     TESModel *GetTESModel(SEX aeSex, bool abChargen) {
         TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
-        return pretmodel->GetModelLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+        return pretmodel->GetModelLength() == 0 ? &pSkeletonModel[SEX_MALE] : pretmodel;
     }
     virtual void InitializeData();
     virtual void ClearData();
@@ -209,7 +209,7 @@ public:
     bool GetTiltFrontBack() const { return (Data.iFlags & 0x8) != 0; }
     bool GetTiltLeftRight() const { return (Data.iFlags & 0x10) != 0; }
     bool DoesSwim() const { return (Data.iFlags & 0x40) != 0; }
-    bool FightsInWater() const;
+    bool FightsInWater() const { return !((Data.iFlags & 0x40) ? true : false) ? false : ((Data.iFlags & 0x800) == 0); }
     bool GoesOverWater() const { return ((Data.iFlags & 0x80) ? true : false) || ((Data.uiFlags2 & 0x4) ? true : false); }
     bool DoesWalk() const { return (Data.iFlags & 0x100) != 0; }
     bool DoesFly() const { return (Data.iFlags & 0x80) != 0; }
@@ -227,7 +227,7 @@ public:
     bool QCanPickupItems() const { return (Data.iFlags & 0x10000000) != 0; }
     bool QAllowMultipleShaderEffects() const { return (Data.iFlags & 0x20000000) != 0; }
     bool QCanDualWield() const;
-    bool AvoidsRoads() const { return (Data.iFlags & 0x80000000) != 0; }
+    bool AvoidsRoads() const { return (Data.iFlags & static_cast<int>(0x80000000)) != 0; }
     bool QNonHostile() const { return (Data.uiFlags2 >> 1) & 1; }
     bool QMountSupportsDirectControl() const { return (Data.uiFlags2 >> 3) & 1; }
     bool QAllowMountCombat() const { return (Data.uiFlags2 >> 4) & 1; }
@@ -387,7 +387,9 @@ public:
     }
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const { return Find(EquipSlotArray, apEquipSlot); }
     unsigned int GetEquipIndexCount() const;
-    const BSFixedString &GetEquipSlotNode(BGSEquipIndex aEquipIndex) const;
+    const BSFixedString &GetEquipSlotNode(BGSEquipIndex aEquipIndex) const {
+        return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].EquipSlotNode : BSFixedString::QEmptyString();
+    }
     void SetUnarmedWeapon(TESObjectWEAP *apWeapon);
     TESObjectWEAP *QUnarmedWeapon() const { return pUnarmedWeapon; }
     bool QCanUseWeaponType(WEAPON_TYPE aeType) const;
@@ -396,7 +398,10 @@ public:
     void SetCanUseEquipType(unsigned int auiEquipType, bool abValue);
     bool QCanUseEquipType(unsigned int auiEquipType) const;
     static float GetSexFaceOffset(SEX aeSex) { return aeSex == 0 ? -2.0f : 2.0f; }
-    unsigned int GetPhonemeTargetCount() const;
+    unsigned int GetPhonemeTargetCount() const {
+        unsigned int uicount = pPhonemeTargetsA.QSize();
+        return uicount == 0 && ((Data.iFlags & 0x2) ? true : false) ? uicount + 43 : uicount;
+    }
     const BSFixedString &GetPhonemeString(unsigned int) const;
     const BSTArray<BSFixedString, BSTArrayHeapAllocator> &GetPhonemeNames() const { return pPhonemeTargetsA; }
     bool QNoKnockedDowns() const { return (Data.iFlags & 0x400000) != 0; }
@@ -454,15 +459,41 @@ public:
     }
     void SetWrinkleMapPath(SEX aSex, const char *apPath);
     const char *GetWrinkleMapPath(SEX aSex) const { return pFaceRelatedData[aSex] ? pFaceRelatedData[aSex]->WrinkleMapPath.QString() : 0; }
-    float GetChatterMinValue() const;
-    float GetChatterMaxValue() const;
-    void SetChatterMinValue(float afMin);
-    void SetChatterMaxValue(float afMax);
+    float GetChatterMinValue() const {
+        IDLE_CHATTER_VALUE value;
+        AllIdleChatterMinMaxMap.GetAt(this, value);
+        return value.fMin;
+    }
+    float GetChatterMaxValue() const {
+        IDLE_CHATTER_VALUE value;
+        AllIdleChatterMinMaxMap.GetAt(this, value);
+        return value.fMax;
+    }
+    void SetChatterMinValue(float afMin) {
+        IDLE_CHATTER_VALUE value;
+        AllIdleChatterMinMaxMap.GetAt(this, value);
+        if (value.fMax == 0.0f && afMin == 0.0f) {
+            AllIdleChatterMinMaxMap.Remove(this);
+        } else {
+            value.fMin = afMin;
+            AllIdleChatterMinMaxMap.SetAt(this, value);
+        }
+    }
+    void SetChatterMaxValue(float afMax) {
+        IDLE_CHATTER_VALUE value;
+        AllIdleChatterMinMaxMap.GetAt(this, value);
+        if (value.fMin == 0.0f && afMax == 0.0f) {
+            AllIdleChatterMinMaxMap.Remove(this);
+        } else {
+            value.fMax = afMax;
+            AllIdleChatterMinMaxMap.SetAt(this, value);
+        }
+    }
     const BSFixedString &GetBipedObjectNameFixedString(BIPED_OBJECT aiIndex) const;
     const char *GetBipedObjectName(BIPED_OBJECT aiIndex) const;
     unsigned int GetBipedObjectCount();
     static const BSFixedString &QUnnamedBipedObjectString();
-    const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex < 32 ? pBipedObjectConditionA[aiIndex] : 0; }
+    const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex >= 32 ? 0 : pBipedObjectConditionA[aiIndex]; }
     BGSTextureSet *GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const;
     BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const {
         if (pFaceRelatedData[aeSex])

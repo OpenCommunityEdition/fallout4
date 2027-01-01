@@ -13,6 +13,7 @@
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_utf8util.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_constants.h"
 #include "scaleform/render/render_context.h"
@@ -30,12 +31,6 @@ namespace Scaleform { namespace Render { class DrawableImageContext; class Font;
 namespace Scaleform { namespace Render { namespace Text { class Allocator; }}}
 
 namespace Scaleform {
-
-namespace UTF8Util {
-
-UPInt DecodeString(wchar_t *pbuff, const char *putf8str, SPInt bytesLen);
-
-}  // namespace UTF8Util
 
 namespace GFx {
 
@@ -91,7 +86,7 @@ public:
 };
 
 struct FocusGroupDescr {
-    FocusGroupDescr(Scaleform::MemoryHeap * pheap) : TabableArray(pheap ? pheap : Memory::GetGlobalHeap()), LastFocusKeyCode(0), LastFocusedRect(0), FocusRectShown(false), TabableArrayStatus(0) {
+    FocusGroupDescr(Scaleform::MemoryHeap * pheap) : TabableArray(pheap ? pheap : Memory::GetHeapByAddress(this)), LastFocusKeyCode(0), LastFocusedRect(0), FocusRectShown(false), TabableArrayStatus(0) {
     }
 
     bool IsFocused(const Scaleform::GFx::InteractiveObject * ch) const {
@@ -214,7 +209,7 @@ public:
         Scaleform::Ptr<Scaleform::GFx::InteractiveObject> pSprite;  // 0x8
     };
     struct ReturnValueHolder : public Scaleform::NewOverrideBase<323> {
-        ReturnValueHolder(Scaleform::GFx::ASStringManager * pmgr) : CharBuffer(NULL), CharBufferSize(0), StringArray(pmgr->CreateEmptyString()), StringArrayPos(0) {
+        ReturnValueHolder(Scaleform::GFx::ASStringManager * pmgr) : CharBuffer(NULL), CharBufferSize(0), StringArray(pmgr->CreateConstString("")), StringArrayPos(0) {
         }
 
         ~ReturnValueHolder() {
@@ -278,6 +273,7 @@ public:
             TransformParent = NULL;
             Obj = NULL;
             OriginalParent = NULL;
+            OrigParentDepth = -1;
         }
 
         Scaleform::Ptr<Scaleform::Render::TreeNode> TransformParent;  // 0x0
@@ -311,7 +307,7 @@ public:
 
     virtual bool AcceptAnimMovesWith3D() const { return (Flags2 & Flag2_AcceptAnimMovesWith3D) != 0; }
     Scaleform::Log * GetCachedLog() const {
-        if (!(Flags & Flag_CachedLogFlag))
+        if (!((Flags >> 1) & 1))
             pCachedLog = GetLog();
         return pCachedLog;
     }
@@ -437,7 +433,7 @@ public:
     void ClearIntervalTimer(int);
     void ShutdownTimers();
     void ShutdownTimersForMovieDef(Scaleform::GFx::MovieDefImpl *);
-    bool IsShutdowning() const { return !pRenderRoot || (Flags2 & Flag2_Restarting) != 0; }
+    bool IsShutdowning() const { return !pRenderRoot || ((Flags2 >> 2) & 1); }
     virtual Scaleform::GFx::MovieDef * GetMovieDef() const;
     Scaleform::GFx::LoaderImpl * GetLoaderImpl() const { return pMainMovieDef->pLoaderImpl; }
     Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const { return pMainMovieDef; }

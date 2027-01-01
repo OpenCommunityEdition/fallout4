@@ -275,7 +275,7 @@ public:
     bool QAddIdleToHello() const { return (data.usFlags >> 2) & 1; }
     void SetAddIdleToHello(bool);
     bool QWantDormant() const { return (data.usFlags >> 14) & 1; }
-    bool QHasDialogueData() const { return data.usFlags >> 15; }
+    bool QHasDialogueData() const { return (data.usFlags & 0x8000) != 0; }
     void SetHasDialogueData(bool abVal) {
         if (abVal)
             data.usFlags |= 0x8000;

@@ -105,7 +105,7 @@ public:
     virtual bool DoIt() { return false; }
     virtual ~BGSActionData() {}
 protected:
-    BGSActionData() : ActionInput(ActionInput::AP_IMPERATIVE, nullptr, nullptr, nullptr, 0), uiFlags(0) {}
+    BGSActionData() : ActionInput(ActionInput::AP_IMPERATIVE, nullptr, nullptr, nullptr, 0.0f), uiFlags(0) {}
 public:
     BGSActionData(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR * apRef, BGSAction * apAction, TESObjectREFR * apTargetRef, ActionInput::Data aActionData)
         : ActionInput(aePriority, apRef, apAction, apTargetRef, aActionData), uiFlags(0) {}

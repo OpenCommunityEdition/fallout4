@@ -86,7 +86,7 @@ public:
 protected:
     void destroyHelper();
     void addToPropagateImpl();
-    EntryPage *getEntryPage() const { return (EntryPage *)((UPInt)this & ~(UPInt)(4096 - 1)); }
+    EntryPage *getEntryPage() const;
     Scaleform::Render::ContextImpl::Snapshot * getSnapshot() const;
     Scaleform::Render::ContextImpl::Context * getContext() const;
     void setHasRTHandle() { pNative = (EntryData *)((UPInt)pNative | 1); }
@@ -111,11 +111,12 @@ public:
     void ClearNative() { pNative = 0; }
     Scaleform::Render::TreeCacheNode * GetRenderData() const { return pRenderer; }
     void SetRenderData(Scaleform::Render::TreeCacheNode *apTreeCacheNode) { pRenderer = apTreeCacheNode; }
-    TreeCacheNode *GetRenderDataClean() const { return pRenderer == badRenderData() ? 0 : pRenderer; }
+    TreeCacheNode *GetRenderDataClean() const { return pRenderer != badRenderData() ? pRenderer : 0; }
     void SetRenderDataAsBAD() { pRenderer = badRenderData(); }
     unsigned CalcDepth() const {
         unsigned depth = 0;
-        for (Entry *p = pParent; p; p = p->pParent)
+        const Entry *p = this;
+        while ((p = p->pParent) != 0)
             depth++;
         return depth;
     }
@@ -175,7 +176,7 @@ public:
         ET_Mesh,
         ET_Text,
     };
-    virtual ~EntryData() { }
+    virtual ~EntryData();
     virtual Scaleform::Render::ContextImpl::EntryData * ConstructCopy(Scaleform::Render::LinearHeap &) const = 0;
     virtual void CopyTo(void *) const = 0;
     virtual void ReleaseNodes() const {}
@@ -286,7 +287,7 @@ struct EntryPage : public Scaleform::Render::ContextImpl::EntryPageBase {
 struct SnapshotPage : public Scaleform::ListNode<Scaleform::Render::ContextImpl::SnapshotPage> {
     // Bit 0 of a pointer in pData is set when the entry was destroyed.
     void MarkAsDestroyed(unsigned index) { *(UPInt *)&pData[index] |= 1; }
-    bool IsDestroyed(unsigned index) const { return ((UPInt)pData[index] & 1) != 0; }
+    bool IsDestroyed(unsigned index) const { return ((UPInt)pData[index] & 1) ? true : false; }
     void SetData_KeepDestroyedBit(unsigned index, EntryData *pdata) {
         *(UPInt *)&pData[index] &= 1;
         *(UPInt *)&pData[index] |= (UPInt)pdata;
@@ -314,8 +315,6 @@ inline EntryData *EntryRef::GetCleanData() const { return pPage->pSnapshotPage->
 inline void EntryRef::SetData_KeepDestroyedBit(EntryData *pdata) { pPage->pSnapshotPage->SetData_KeepDestroyedBit(Index, pdata); }
 inline EntryData *EntryRef::GetDisplayData() const { return pPage->pDisplaySnapshotPage->GetCleanData(Index); }
 inline EntryData *&EntryRef::GetDataRef() const { return pPage->pSnapshotPage->pData[Index]; }
-
-inline Snapshot *Entry::getSnapshot() const { return getEntryPage()->pSnapshot; }
 
 inline const EntryData *Entry::GetReadOnlyDataBase() const {
     EntryRef ref(this);

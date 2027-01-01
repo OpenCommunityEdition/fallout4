@@ -86,8 +86,8 @@ public:
     void SetOffGridItems(bool aValue) { OffGridItems = aValue; }
 
     template <class Functor>
-    void ForEachDeletedItem(const Functor &arVisitor) const {
-        for (const Workshop::DeletedItemInfo *pinfo : DeletedItemA) {
+    void ForEachDeletedItem(const Functor &arVisitor) {
+        for (Workshop::DeletedItemInfo *pinfo : DeletedItemA) {
             if (arVisitor(pinfo) == BSContainer::Stop)
                 break;
         }

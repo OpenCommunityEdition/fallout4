@@ -78,13 +78,16 @@ public:
     };
     struct ImpactSoundDebugData {
         ImpactSoundDebugData(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet,
-                             BGSImpactManager::ISDD_LOG_LEVEL aeLogLevel) {}
-
+                             BGSImpactManager::ISDD_LOG_LEVEL aeLogLevel)
 #ifdef BETAVERSION
+            : pInitiatingForm(apInitiatingForm), pImpactedMaterial(apImpactedMat), pImpactDataSet(apImpactDataSet), eLogLevel(aeLogLevel) {}
+
         const TESForm *pInitiatingForm;
         const BGSMaterialType *pImpactedMaterial;
         const BGSImpactDataSet *pImpactDataSet;
         ISDD_LOG_LEVEL eLogLevel;
+#else
+        {}
 #endif
     };
     class IBGSImpactHarvester {

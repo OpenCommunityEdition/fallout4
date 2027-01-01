@@ -320,7 +320,7 @@ template <class T, class Allocator>
 unsigned int BSTArray<T, Allocator>::Add(T &&amValue) {
     unsigned int iindex = AddUninitialized();
     T *ploc = static_cast<T *>(this->QBuffer()) + iindex;
-    new (ploc) T(static_cast<T &&>(amValue));
+    new (ploc) T(std::move(amValue));
     return iindex;
 }
 
@@ -415,7 +415,7 @@ bool BSTArray<T, Allocator>::Insert(unsigned int aiIndex, T &&amValue) {
     bool bres = InsertUninitialized(aiIndex);
     if (bres) {
         T *ploc = static_cast<T *>(this->QBuffer()) + aiIndex;
-        new (ploc) T(static_cast<T &&>(amValue));
+        new (ploc) T(std::move(amValue));
     }
     return bres;
 }
@@ -484,7 +484,7 @@ typename BSTArray<T, Allocator>::Iterator BSTArray<T, Allocator>::Insert(Iterato
 template <class T, class Allocator>
 typename BSTArray<T, Allocator>::Iterator BSTArray<T, Allocator>::Insert(Iterator aWhere, T &&amValue) {
     unsigned int iindex = GetIndex(aWhere);
-    if (!Insert(iindex, static_cast<T &&>(amValue)))
+    if (!Insert(iindex, std::move(amValue)))
         return end();
     return Iterator(static_cast<T *>(this->QBuffer()) + iindex);
 }

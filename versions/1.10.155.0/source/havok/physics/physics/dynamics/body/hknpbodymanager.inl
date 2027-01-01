@@ -9,7 +9,7 @@ inline hknpBodyManager::BodyIterator::BodyIterator(const hknpBodyManager &manage
 
 inline void hknpBodyManager::BodyIterator::next() {
     const int peakIndex = m_bodyManager.getPeakBodyId().value();
-    for (++m_bodyIndex; m_bodyIndex <= peakIndex; ++m_bodyIndex) {
+    while (++m_bodyIndex <= peakIndex) {
         if (m_bodyManager.m_bodies[m_bodyIndex].isValid()) {
             return;
         }
@@ -119,7 +119,7 @@ inline bool hknpBodyManager::isBodyWaitingToBeAdded(hknpBodyId id) const {
     return m_scheduledBodyChanges[changeIndex].m_pendingAddIndex != hknpBodyId::INVALID;
 }
 
-inline void hknpBodyManager::setScheduledBodyFlags(hknpBodyId id, hkFlags<ScheduledBodyFlagsEnum, unsigned short> flags) {
+__forceinline void hknpBodyManager::setScheduledBodyFlags(hknpBodyId id, hkFlags<ScheduledBodyFlagsEnum, unsigned short> flags) {
     unsigned int &changeIndex = m_scheduledBodyChangeIndices[id.value()];
     ScheduledBodyChange *change;
     if (changeIndex != hknpBodyId::INVALID) {
@@ -152,8 +152,11 @@ inline void hknpBodyManager::setProperty(hknpBodyId bodyId, unsigned short key, 
 template <class T>
 inline T *hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const {
     const PropertyBuffer *buf = m_propertyMap.getWithDefault(key, 0);
-    if (buf && bodyId.value() < static_cast<unsigned int>(buf->m_occupancy.getSize()) && buf->m_occupancy.get(bodyId.value())) {
-        return &static_cast<T *>(buf->m_properties)[bodyId.value()];
+    if (buf) {
+        const unsigned int index = bodyId.value();
+        if (static_cast<unsigned int>(buf->m_occupancy.getSize()) > index && buf->m_occupancy.get(index)) {
+            return &static_cast<T *>(buf->m_properties)[index];
+        }
     }
     return 0;
 }

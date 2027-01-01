@@ -114,7 +114,9 @@ extern TES *tes;
 extern float CELL_WIDTH_FLOAT;
 
 // A cell is 4096 units wide: between coordinates in the world and those of cells.
-inline int WorldToCellCoord(float afVal) { return static_cast<int>(afVal < 0.0f ? afVal - 1.0f : afVal) >> 12; }
+inline int WorldToCellCoord(float afVal) { float fval = static_cast<float>(static_cast<int>(afVal));
+    return static_cast<int>(afVal - fval < 0.0f ? fval - 1.0f : fval) >> 12;
+}
 inline int WorldToCellCoordInt(int aiVal) { return aiVal >> 12; }
 inline float CellToWorldCoord(int aiVal) { return static_cast<float>(aiVal << 12); }
 inline int CellToWorldCoordInt(int aiVal) { return aiVal << 12; }

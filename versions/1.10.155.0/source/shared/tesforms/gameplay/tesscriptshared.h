@@ -1615,7 +1615,11 @@ struct SCRIPT_FUNCTION {
 };
 
 struct SCRIPT_REFERENCED_OBJECT {
-    SCRIPT_REFERENCED_OBJECT(SCRIPT_REFERENCED_OBJECT *apCopy);
+    SCRIPT_REFERENCED_OBJECT(SCRIPT_REFERENCED_OBJECT *apCopy) {
+        cEditorID = apCopy->cEditorID;
+        pForm = apCopy->pForm;
+        uiVariableID = apCopy->uiVariableID;
+    }
     SCRIPT_REFERENCED_OBJECT() : pForm(0), uiVariableID(0) {}
     BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;
     TESForm *pForm;

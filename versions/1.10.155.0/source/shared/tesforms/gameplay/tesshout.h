@@ -62,3 +62,13 @@ public:
 protected:
     TESShout::Variation pVariationsA[3];
 };
+
+inline TESShout::VariationID &operator++(TESShout::VariationID &areVariationID) {
+    areVariationID = static_cast<TESShout::VariationID>(areVariationID + 1);
+    return areVariationID;
+}
+
+inline TESShout::VariationID &operator--(TESShout::VariationID &areVariationID) {
+    areVariationID = static_cast<TESShout::VariationID>(areVariationID - 1);
+    return areVariationID;
+}

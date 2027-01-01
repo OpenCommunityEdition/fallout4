@@ -16,7 +16,7 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatblackboard.inl"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatBlackboard.inl"
 
 template <class T>
 void CombatBlackboard::Set(const CombatBlackboardKey<T> &arKey, const T &arData) {
@@ -337,7 +337,7 @@ void CombatBlackboardMember<T, U>::LoadObject(BGSLoadGameBuffer *apLoadGameBuffe
 
 template <class T>
 CombatBlackboardKey<T>::CombatBlackboardKey(const char *apName) : CombatBlackboardMember<CombatBlackboardMemberBase, T>(apName) {
-    AutoMemContext tempMemContext(MC_AI_COMBAT, false, __FILE__, __LINE__);
+    AutoMemContext tempMemContext(MC_AI_COMBAT, false, BS_FILE, __LINE__);
     CombatBlackboardManager::QInstance().AddMember(this);
 }
 

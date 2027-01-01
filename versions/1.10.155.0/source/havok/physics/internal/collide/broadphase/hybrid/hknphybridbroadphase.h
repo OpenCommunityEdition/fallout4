@@ -29,7 +29,7 @@ struct hknpPointQuery;
 struct hknpRayCastQuery;
 struct hknpShapeCastQuery;
 template <class KEY, class VALUE, class AABB> class hknpHybridAabbTree;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpHybridBroadPhase : public hknpBroadPhase {
 public:

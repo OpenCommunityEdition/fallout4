@@ -194,15 +194,49 @@ public:
     void SetGodRays(unsigned int, BGSGodRays *);
     float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const { return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin; }
     unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const { return ucWeatherData[aeType]; }
-    void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 *apOut, float fMax, float fMin) const;
+    void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 *apOut, float fMax, float fMin) const {
+        unsigned char ucspeedY = 51;
+        unsigned char ucspeedX = 51;
+        if (uiNumCloudLayers) {
+            if (auiLayer >= uiNumCloudLayers)
+                auiLayer = 0;
+            ucspeedY = ucCloudLayerSpeedY[auiLayer];
+            ucspeedX = ucCloudLayerSpeedX[auiLayer];
+        }
+        apOut->x = ucspeedX / 254.0f * (fMax - fMin) + fMin;
+        apOut->y = ucspeedY / 254.0f * (fMax - fMin) + fMin;
+    }
     unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const { return uiColorData[aeColorType][aeColorTime]; }
     void SetColor(TESWeather::ColorType, TESWeather::ColorTime, unsigned int);
-    float GetFogColorScale(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime);
+    float GetFogColorScale(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) {
+        unsigned int uiindex = 0;
+        switch (aeColorType) {
+        case FOG_NEAR:
+            break;
+        case FOG_FAR:
+            uiindex = 1;
+            break;
+        case FOG_HIGH_NEAR:
+            uiindex = 2;
+            break;
+        case FOG_HIGH_FAR:
+            uiindex = 3;
+            break;
+        default:
+            uiindex = 4;
+            break;
+        }
+        if (uiindex < 4)
+            return FogColorScales[uiindex][aeColorTime];
+        return 1.0f;
+    }
     void SetFogColorScale(TESWeather::ColorType, TESWeather::ColorTime, float);
     unsigned int GetCloudColor(unsigned int auiLayer, TESWeather::ColorTime aeColorTime) const;
     void SetCloudColor(unsigned int auiLayer, TESWeather::ColorTime aeColorTime, unsigned int auiColor);
     float GetCloudAlpha(unsigned int auiLayer, TESWeather::ColorTime aeColorTime) const;
-    unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
+    unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const {
+        return DirectionalAmbientLightingColors[aeColorTime].QColor(aeAxis);
+    }
     void SetDirectionalAmbientLightingColor(TESWeather::ColorTime, BGSDirectionalAmbientLightingColors::ColorIndex, unsigned int);
     float GetAmbientFresnelPower(TESWeather::ColorTime aeColorTime) const {
         return DirectionalAmbientLightingColors[aeColorTime].QFresnel();
@@ -214,7 +248,7 @@ public:
     bool IsRain() const { return (ucWeatherData[11] >> 2) & 1; }
     bool IsSnow() const { return (ucWeatherData[11] >> 3) & 1; }
     bool QEnableRainOcclusion() const { return (ucWeatherData[11] >> 6) & 1; }
-    bool QEnableHUDRain() const { return ucWeatherData[11] >> 7; }
+    bool QEnableHUDRain() const { return (ucWeatherData[11] & 0x80) != 0; }
     bool QAurora() const { return Aurora.GetModelLength() != 0; }
     const char *QAuroraModel() const { return Aurora.GetModel(); }
     BGSLensFlare *QLensFlare() const { return pSunGlareLensFlare; }

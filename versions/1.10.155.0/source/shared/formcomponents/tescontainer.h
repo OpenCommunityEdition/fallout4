@@ -59,7 +59,13 @@ public:
         ruiCount = uiNumContainerObjects;
         return pContainerObjectsA;
     }
-    void AllocateNewContainerArray(unsigned int auiCount);
+    void AllocateNewContainerArray(unsigned int auiCount) {
+        if (!pContainerObjectsA && auiCount) {
+            pContainerObjectsA = new ContainerObject *[auiCount];
+            memset(pContainerObjectsA, 0, auiCount * sizeof(ContainerObject *));
+            uiNumContainerObjects = auiCount;
+        }
+    }
     // Calls arFunc(object) for what the container has until it returns Stop.
     template <class Functor>
     BSContainer::ForEachResult ForEachContainerObject(Functor &arFunc) {

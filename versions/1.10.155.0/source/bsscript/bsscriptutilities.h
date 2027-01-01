@@ -10,6 +10,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+class TypeInfo;
 class Object;
 class BSFixedString;
 class BSStorage;
@@ -24,6 +25,8 @@ class Stack;
 class StackFrame;
 class StructTypeInfo;
 bool IsTypeOrParentType(const BSFixedString &asType, const Object &arObjToCheck);
+bool StringAsType(const BSFixedString &asType, IVirtualMachine &arVM, TypeInfo &arTypeInfo);
+bool TypeAsString(const TypeInfo &akTypeInfo, BSFixedString &arsTypeAsString);
 
 }
 

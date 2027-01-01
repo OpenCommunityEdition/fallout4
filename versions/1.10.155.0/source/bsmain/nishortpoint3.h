@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nimath.h"
 
 class NiNPShortPoint3;
 class NiPoint3;

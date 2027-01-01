@@ -8,7 +8,7 @@ class hknpCollisionFilter;
 class hknpWorld;
 struct hkInternalClassMember;
 struct hknpConstraintIdDiscriminant;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpConstraintCollisionFilter : public hknpPairCollisionFilter {
 public:

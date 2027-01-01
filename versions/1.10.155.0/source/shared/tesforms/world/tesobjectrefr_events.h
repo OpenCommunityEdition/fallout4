@@ -578,7 +578,7 @@ public:
 class TESHitEvent {
     TESHitEvent(const TESHitEvent &arHitData);
 public:
-    TESHitEvent(const HitData &arHitData) : HitData(arHitData), uiSourceFormID(0), uiProjectileFormID(0), bUsesHitData(false) {}
+    TESHitEvent(const HitData &arHitData) : HitData(arHitData), uiSourceFormID(0), uiProjectileFormID(0), bUsesHitData(true) {}
     TESHitEvent(const NiPointer<TESObjectREFR> &aspTarget, const NiPointer<TESObjectREFR> &aspCause, unsigned int auiSourceFormID, unsigned int auiProjectileFormID, const BSFixedString &arMaterial)
         : spTarget(aspTarget), spCause(aspCause), Material(arMaterial), uiSourceFormID(auiSourceFormID), uiProjectileFormID(auiProjectileFormID), bUsesHitData(false) {}
     TESObjectREFR *GetTarget() const;

@@ -7,7 +7,7 @@ class hknpConstraint;
 class hknpWorld;
 struct hkContainerHeapAllocator;
 struct hknpConstraintIdDiscriminant;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 
 class hknpEaseConstraintsAction : public hknpArrayAction {
 public:

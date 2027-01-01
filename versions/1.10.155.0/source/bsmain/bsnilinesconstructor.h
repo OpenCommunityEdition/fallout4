@@ -1,8 +1,8 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiColorA;
-class NiNode;
 class NiPoint3;
 template <class T> class BSScrapArray;
 

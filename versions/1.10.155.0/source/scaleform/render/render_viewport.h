@@ -37,12 +37,9 @@ public:
     }
     Viewport(int, int, int, int, int, int, int, int, int, int, unsigned int);
     Viewport() {
-        Height = 1;
-        Width = 1;
-        BufferWidth = 0;
-        BufferHeight = 0;
-        Left = 0;
-        Top = 0;
+        BufferWidth = BufferHeight = 0;
+        Left = Top = 0;
+        Width = Height = 1;
         ScissorWidth = 0;
         ScissorHeight = 0;
         ScissorLeft = 0;

@@ -16,7 +16,7 @@ class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { template <class COLLECTION> class CollectionManager; }
 
 class hkcdPlanarCsgOperand : public hkReferencedObject {

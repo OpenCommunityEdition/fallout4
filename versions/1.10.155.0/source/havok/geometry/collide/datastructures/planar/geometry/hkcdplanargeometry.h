@@ -18,7 +18,7 @@ struct hkContainerHeapAllocator;
 struct hkGeometry;
 struct hkInternalClassMember;
 struct hkQTransform;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {

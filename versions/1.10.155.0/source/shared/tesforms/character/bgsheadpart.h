@@ -71,11 +71,11 @@ public:
     void SetCanBeMale(bool);
     void SetCanBeFemale(bool);
     bool GetIsValidForSex(SEX aeSex) { return aeSex == SEX_MALE ? ((cFlags & 0x4) ? false : true) : ((cFlags & 0x2) ? false : true); }
-    bool QIsExtraPart() const { return (cFlags & 8u) >> 3; }
+    bool QIsExtraPart() const { return (cFlags & 8) != 0; }
     void SetIsExtraPart(bool);
-    bool QUseSolidTint() const { return (cFlags & 0x10u) >> 4; }
+    bool QUseSolidTint() const { return (cFlags & 0x10) != 0; }
     void SetUseSolidTint(bool);
-    bool QUseBodyTexture() const { return (cFlags & 0x20u) >> 5; }
+    bool QUseBodyTexture() const { return (cFlags & 0x20) != 0; }
     void SetUseBodyTexture(bool);
     const TESCondition &QChargenConditions() const { return ChargenConditions; }
     bool IsHeadPartInList(BGSHeadPart *apPart) const {

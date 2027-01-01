@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/bscompoundfrustum.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitpointerlist.h"
@@ -15,7 +16,6 @@ class BSPortalGraphEntry;
 class BSPortalSharedNode;
 class BSTArrayHeapAllocator;
 class NiAVObject;
-class NiNode;
 template <class T, class U> struct BSTDefaultScatterTable;
 
 class BSPortalGraphEntry : public NiRefObject {
@@ -109,6 +109,10 @@ public:
     void RemoveUnboundNode(NiNode *apNode);
     BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> &QUnboundNodes() { return kUnboundNodes; }
     const BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *QAlwaysRenderArray() const { return &m_kAlwaysRenderChildren; }
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAlwaysRenderChild(const Functor &functor) {
+        return m_kAlwaysRenderChildren.ForEach(functor);
+    }
     unsigned int QWorldID() const { return uiWorldID; }
     void SetWorldID(unsigned int auiWorldID) { uiWorldID = auiWorldID; }
     bool IsCompatibleEntry(BSPortalGraphEntry *apEntry);

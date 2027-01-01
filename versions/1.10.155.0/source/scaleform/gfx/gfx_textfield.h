@@ -59,7 +59,7 @@ public:
         Link_rollout,
     };
     struct ShadowParams : public Scaleform::NewOverrideBase<323> {
-        ShadowParams(Scaleform::GFx::ASStringManager * psm) : ShadowColor(0, 0, 0, 255), ShadowStyleStr(psm->CreateEmptyString()) { }
+        ShadowParams(Scaleform::GFx::ASStringManager * psm) : ShadowStyleStr(psm->CreateEmptyString()) { ShadowColor = Render::Color(0, 0, 0, 255); }
         Scaleform::Render::Color ShadowColor;  // 0x0
         Scaleform::GFx::ASString ShadowStyleStr;  // 0x8
         Scaleform::ArrayLH<Scaleform::Render::Point<float>, 2, Scaleform::ArrayDefaultPolicy> ShadowOffsets;  // 0x10
@@ -428,10 +428,10 @@ public:
     double GetTextHeight() const;
     Scaleform::Render::Text::DocView::ViewVAlignment GetVAlignment() const { return pDocument->GetVAlignment(); }
     unsigned int GetVScrollOffset() const { return pDocument->GetVScrollOffset(); }
-    bool HasBackground() const { return (pDocument->GetBackgroundColor() & 0xFF000000) != 0; }
-    bool HasBorder() const { return (pDocument->GetBorderColor() & 0xFF000000) != 0; }
+    bool HasBackground() const { return GetBackgroundColor().GetAlpha() != 0; }
+    bool HasBorder() const { return GetBorderColor().GetAlpha() != 0; }
     bool HasEditorKit() const { return pDocument->HasEditorKit(); }
-    bool HasMaxLength() const { return pDocument->HasMaxLength(); }
+    bool HasMaxLength() const { return pDocument->GetMaxLength() != 0; }
     bool HasStyleSheet() const;
     bool IsAAForReadability() const { return pDocument->IsAAForReadability(); }
     bool IsAutoFit() const;
@@ -547,7 +547,7 @@ public:
     Scaleform::GFx::FontResource * GetFontResource();
     void SetCandidateListFont(Scaleform::GFx::Sprite *);
     void HighlightCompositionStringText(unsigned __int64, unsigned __int64, Scaleform::GFx::Text::IMEStyle::Category);
-    bool IsIMEEnabled() const { return (Flags & Flags_IMEDisabled) == 0 && !IsReadOnly() && (Flags & Flags_Password) == 0; }
+    bool IsIMEEnabled() const { return !IsIMEDisabledFlag() && !IsReadOnly() && !IsPassword(); }
     void ReleaseCompositionString();
     void SetCompositionStringText(const wchar_t *, unsigned __int64);
     void SetCompositionStringPosition(unsigned __int64);

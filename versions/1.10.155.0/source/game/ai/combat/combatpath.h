@@ -28,7 +28,7 @@ class CombatDebugText;
 #endif
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpath.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatPath.h"
 
 class Actor;
 class BGSLoadGameBuffer;

@@ -8,18 +8,19 @@ inline void hknpMotion::operator=(const hknpMotion &other) {
 
 inline void hknpMotion::reset() {
     hkString::memSet16<sizeof(hknpMotion)>(this, &hkVector4f::getZero());
-    m_cellIndex = 0xFF;
     m_orientation.setIdentity();
+    m_cellIndex = 0xFF;
     m_motionPropertiesId = hknpMotionPropertiesId(0);
 }
 
 inline void hknpMotion::_getPointVelocity(const hkVector4f &position, hkVector4f &velocity) const {
-    hkVector4f angularVelocity;
-    _getAngularVelocity(angularVelocity);
     hkVector4f arm;
     arm.setSub(position, getCenterOfMassInWorld());
-    velocity.setCross(angularVelocity, arm);
-    velocity.add(m_linearVelocity);
+    hkVector4f angularVelocity;
+    _getAngularVelocity(angularVelocity);
+    hkVector4f v;
+    v.setCross(angularVelocity, arm);
+    velocity.setAdd(v, m_linearVelocity);
 }
 
 inline void hknpMotion::getInverseInertiaLocal(hkVector4f &invInertiaOut) const {
@@ -49,9 +50,9 @@ inline hkSimdFloat32 hknpMotion::getMass() const {
 inline void hknpMotion::setInverseMass(const hkSimdFloat32 &invMass) {
     hkVector4f inverseInertia;
     getInverseInertiaLocal(inverseInertia);
+    const hkSimdFloat32 oldInvMass = inverseInertia.getComponent<3>();
     hkSimdFloat32 factor;
-    factor.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(inverseInertia.getComponent<3>());
-    factor.mul(invMass);
+    factor.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(invMass, oldInvMass);
     inverseInertia.mul(factor);
     inverseInertia.setW(invMass);
     inverseInertia.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(m_inverseInertia);
@@ -125,7 +126,8 @@ inline void hknpMotion::_applyAngularImpulse(const hkVector4f &impulse) {
     getInverseInertiaLocal(inverseInertia);
     hkVector4f impulseLocal;
     impulseLocal._setRotatedInverseDir(m_orientation, impulse);
-    m_angularVelocity.addMul(impulseLocal, inverseInertia);
+    impulseLocal.mul(inverseInertia);
+    m_angularVelocity.add(impulseLocal);
 }
 
 inline void hknpMotion::setLinearVelocity(const hkVector4f &velocity) {

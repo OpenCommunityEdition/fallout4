@@ -382,9 +382,12 @@ inline void lua_pushvalue(lua_State * state, int index) { hksi_lua_pushvalue(sta
 
 inline void hksi_lua_remove(lua_State * state, int index) {
     HksObject * top = state->m_apistack.top;
-    if (index > 0)
-        index -= static_cast<int>(top - state->m_apistack.base), --index;
-    for (__int64 i = index; i < 0; ++i)
+    int i = index;
+    if (index > 0) {
+        i = index - static_cast<int>(top - state->m_apistack.base);
+        --i;
+    }
+    for (; i < 0; ++i)
         top[i] = top[i + 1];
     state->m_apistack.top = top - 1;
 }
@@ -393,13 +396,10 @@ inline void lua_remove(lua_State * state, int index) { hksi_lua_remove(state, in
 
 inline void hksi_lua_insert(lua_State * state, int index) {
     HksObject * top = state->m_apistack.top;
-    const __int64 count = index > 0 ? static_cast<int>(top - state->m_apistack.base) - index + 1 : -index;
-    const HksObject object = top[-1];
-    HksObject * place = top - 1;
-    for (__int64 i = 1; i < count; ++i) {
-        --place;
-        place[1] = place[0];
-    }
+    int count = index > 0 ? static_cast<int>(top - state->m_apistack.base) - index + 1 : -index;
+    HksObject object = top[-1];
+    for (int i = 1; i < count; ++i)
+        top[-i] = top[-i - 1];
     top[-count] = object;
     state->m_apistack.top = top;
 }

@@ -30,8 +30,8 @@ struct hknpCharacterProxyProperty {
 class hknpCharacterProxy : public hkReferencedObject {
 public:
     struct Contact {
-        void set(const hknpShapeCastQueryResult &, const hkVector4f &);
-        void set(const hknpClosestPointsQueryResult &);
+        void set(const hknpShapeCastQueryResult &result, const hkVector4f &path);
+        void set(const hknpClosestPointsQueryResult &result);
         hkVector4f m_position;
         hkVector4f m_normal;
         float m_distance;
@@ -49,9 +49,9 @@ public:
         hkVector4f m_impulsePosition;
     };
     struct TriggerShape {
-        TriggerShape(hknpBodyId, unsigned int);
-        TriggerShape();
-        bool operator==(const TriggerShape &);
+        TriggerShape(hknpBodyId bodyId, unsigned int shapeKey) : m_bodyId(bodyId), m_shapeKey(shapeKey), m_isOverlapping(true) {}
+        TriggerShape() {}
+        bool operator==(const TriggerShape &other) { return m_bodyId == other.m_bodyId && m_shapeKey == other.m_shapeKey; }
         hknpBodyId m_bodyId;
         unsigned int m_shapeKey;
         hkBool m_isOverlapping;
@@ -61,17 +61,17 @@ public:
     virtual ~hknpCharacterProxy();
     void addListener(hknpCharacterProxyListener *);
     void removeListener(hknpCharacterProxyListener *);
-    void checkSupport(const hkVector4f &, hknpCharacterSurfaceInfo &);
+    void checkSupport(const hkVector4f &direction, hknpCharacterSurfaceInfo &ground);
     void checkSupportWithCollector(const hkVector4f &, hknpCharacterSurfaceInfo &, hknpAllHitsCollector &);
-    void integrate(const hkStepInfo &, const hkVector4f &);
+    void integrate(const hkStepInfo &stepInfo, const hkVector4f &gravity);
     void integrateWithCollectors(const hkStepInfo &, const hkVector4f &, hknpAllHitsCollector &, hknpAllHitsCollector &, hkArray<ObjectInteraction, hkContainerHeapAllocator> *);
     void refreshManifold(hknpAllHitsCollector &);
     void applyDeferredUpdates(const hkArray<ObjectInteraction, hkContainerHeapAllocator> &);
     const hkArray<hknpCharacterProxy::Contact, hkContainerHeapAllocator> &getManifold() const { return m_manifold; }
     const hkVector4f &getPosition() const;
-    void setPosition(const hkVector4f &);
+    void setPosition(const hkVector4f &position);
     const hkVector4f &getLinearVelocity() const { return m_velocity; }
-    void setLinearVelocity(const hkVector4f &);
+    void setLinearVelocity(const hkVector4f &velocity);
     const hkTransformf &getTransform() const { return m_transform; }
     void getAabb(hkAabb &) const;
     void setShape(const hknpShape *);
@@ -113,3 +113,5 @@ protected:
     int m_maxCastIterations;
     hkBool m_refreshManifoldInCheckSupport;
 };
+
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.inl"

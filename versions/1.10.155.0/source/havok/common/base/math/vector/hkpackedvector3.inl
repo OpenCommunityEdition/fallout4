@@ -100,7 +100,7 @@ __forceinline void hkPackedUnitVector<N>::unpack(hkVector4f *__restrict vecOut) 
     iv32.setCombineHead16To32(iv32, zero);
     hkIntVector packedOffset;
     packedOffset.load<4>(hkPackedUnitVector_m_offset);
-    packedOffset.setAddU32(packedOffset, iv32);
+    packedOffset.setAddU32(iv32, packedOffset);
     hkVector4f v;
     packedOffset.convertS32ToF32(v);
     vecOut->setMul(v, hkSimdFloat32::getConstant<HK_QUADREAL_UNPACK16_UNIT_VEC>());

@@ -217,7 +217,7 @@ public:
 private:
     Palette(const BGSCharacterTint::Template::Palette &);
 public:
-    Palette(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID);
+    Palette(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID) : Entry(aeSlot, ausID) { uiDefaultIndex = 0xFFFFFFFF; }
     virtual float GetDefaultValue() const;
     unsigned int GetDefaultColor() const;
     unsigned short GetDefaultSwatchID() const;

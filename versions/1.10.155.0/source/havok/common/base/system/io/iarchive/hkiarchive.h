@@ -34,7 +34,7 @@ public:
     void readArrayFloat32(double *, int);
     void readArrayFloat32(float *, int);
     void readArrayDouble32u(double *, int);
-    void readArrayGeneric(void *, int, int);
+    void readArrayGeneric(void *array, int elementSize, int arraySize);
     int readRaw(void *, int);
     void setByteSwap(hkBool);
     hkBool getByteSwap() const;
@@ -45,3 +45,5 @@ protected:
     hkRefPtr<hkStreamReader> m_streamReader;
     hkBool m_byteSwap;
 };
+
+#include "havok/common/base/system/io/iarchive/hkiarchive.inl"

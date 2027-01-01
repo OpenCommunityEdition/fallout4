@@ -2,7 +2,7 @@
 #include "havok/physics/physics/dynamics/constraint/hknpconstraint.h"
 
 inline void hknpConstraintManager::Iterator::next() {
-    for (++m_index; m_index < m_numConstraints; ++m_index) {
+    while (++m_index < m_numConstraints) {
         if (m_constraints[m_index].isValid()) {
             return;
         }

@@ -18,7 +18,7 @@ private:
     virtual void DoPlay();
     virtual void DoPause();
     virtual void DoFinish(bool abImmediate, float afFadeTime);
-    virtual unsigned int GetType() const;
+    virtual unsigned int GetType() const { return GetTrackTypeS(); }
     virtual float GetDurationImpl() const { return fDuration; }
 
     template <class Functor>

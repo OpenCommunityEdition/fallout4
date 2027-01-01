@@ -59,6 +59,8 @@ namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BGSTypedFormValuePair { union SharedVal; }
 namespace BSStreamer { class ScrapStreamer; }
 
+extern const char *weaponTypeString[];
+
 class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESEnchantableForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPreloadable, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSBlockBashData, public BGSKeywordForm, public TESDescription, public BGSInstanceNamingRulesForm {
 public:
     struct RangedData {
@@ -259,20 +261,34 @@ public:
     float GetAttackTime(const TESObjectWEAP::InstanceData *apData) const {
         return (apData ? apData->fAttackSeconds : WeaponData.fAttackSeconds) / (apData ? apData->fSpeed : WeaponData.fSpeed);
     }
-    float GetFireSeconds(const TESObjectWEAP::InstanceData *apData) const;
+    float GetFireSeconds(const TESObjectWEAP::InstanceData *apData) const {
+        float fseconds = fDefaultFireSeconds;
+        if (apData && apData->pRangedData)
+            fseconds = apData->pRangedData->fFireSeconds;
+        else if (WeaponData.pRangedData)
+            fseconds = WeaponData.pRangedData->fFireSeconds;
+        return fseconds;
+    }
     void SetFireSeconds(float afVal);
     float GetFireTime(const TESObjectWEAP::InstanceData *apData) const {
         float fval = GetFireSeconds(apData);
         return fval / GetSpeed(apData);
     }
-    float GetReloadSeconds(const TESObjectWEAP::InstanceData *apData) const;
+    float GetReloadSeconds(const TESObjectWEAP::InstanceData *apData) const {
+        float fseconds = 0.0f;
+        if (apData && apData->pRangedData)
+            fseconds = apData->pRangedData->fReloadSeconds;
+        else if (WeaponData.pRangedData)
+            fseconds = WeaponData.pRangedData->fReloadSeconds;
+        return fseconds;
+    }
     void SetReloadSeconds(float afSeconds);
     float GetReloadTime(const TESObjectWEAP::InstanceData *apData) const {
         float fval = GetReloadSeconds(apData);
         return fval / GetReloadSpeed(apData);
     }
     float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData *apData) const {
-        return apData ? !apData->pRangedData ? WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f : apData->pRangedData->fBoltChargeSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
+        return apData && apData->pRangedData ? apData->pRangedData->fBoltChargeSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
     }
     void SetBoltChargeSeconds(float afSeconds);
     float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const {
@@ -282,9 +298,23 @@ public:
         return apData ? !apData->pRangedData ? WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds : fDefaultSightedTransitionSeconds : apData->pRangedData->fSightedTransitionSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds : fDefaultSightedTransitionSeconds);
     }
     void SetSightedTransitionSeconds(float afSeconds);
-    unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData *apData) const;
+    unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData *apData) const {
+        if (apData && apData->pRangedData)
+            return apData->pRangedData->cNumProjectiles;
+        else if (WeaponData.pRangedData)
+            return WeaponData.pRangedData->cNumProjectiles;
+        else
+            return ucDefaultNumProjectiles;
+    }
     void SetNumProjectiles(unsigned char aucProjectiles);
-    BGSProjectile *GetOverrideProjectile(const TESObjectWEAP::InstanceData *apData) const;
+    BGSProjectile *GetOverrideProjectile(const TESObjectWEAP::InstanceData *apData) const {
+        if (apData && apData->pRangedData)
+            return apData->pRangedData->pOverrideProjectile;
+        else if (WeaponData.pRangedData)
+            return WeaponData.pRangedData->pOverrideProjectile;
+        else
+            return 0;
+    }
     BGSProjectile *GetProjectile(const TESAmmo *apAmmo, const TESObjectWEAP::InstanceData *apData) const;
     void SetOverrideProjectile(BGSProjectile *apProj);
     float GetIronSightFOV(const TESObjectWEAP::InstanceData *apData) const;
@@ -403,8 +433,21 @@ public:
         return bresult;
     }
     bool IsTwoHandedWeapon() const { return IsTwoHandedWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
-    static bool IsOneHandedWeapon(WEAPON_TYPE aeType) { return static_cast<unsigned int>(aeType) <= 4 || aeType == WEAPON_STAFF; }
-    bool IsOneHandedWeapon() const;
+    static bool IsOneHandedWeapon(WEAPON_TYPE aeType) {
+        bool bresult = false;
+        switch (aeType) {
+        case WEAPON_HAND_TO_HAND:
+        case WEAPON_ONE_HAND_SWORD:
+        case WEAPON_ONE_HAND_DAGGER:
+        case WEAPON_ONE_HAND_AXE:
+        case WEAPON_ONE_HAND_MACE:
+        case WEAPON_STAFF:
+            bresult = true;
+            break;
+        }
+        return bresult;
+    }
+    bool IsOneHandedWeapon() const { return IsOneHandedWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
     static bool IsMeleeWeapon(WEAPON_TYPE aeType) {
         bool bresult = false;
         switch (aeType) {
@@ -422,7 +465,7 @@ public:
         return bresult;
     }
     bool IsMeleeWeapon() const { return IsMeleeWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
-    bool IsRangedWeapon() const { return WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_STAFF || WeaponData.eType == WEAPON_GUN; }
+    bool IsRangedWeapon() const { return (WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_STAFF || WeaponData.eType == WEAPON_GUN) ? true : false; }
     bool IsGunWeapon() const { return WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_GUN; }
     bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const {
         return WeaponData.eType == 7 || (apData != 0 ? apData->fFullPowerSeconds : WeaponData.fFullPowerSeconds) > 0.0f;
@@ -487,7 +530,7 @@ public:
     WEAPON_ATTACK_TYPE GetWeaponAttackType(const TESObjectWEAP::InstanceData *apData) const;
     const BSFixedString &GetFireNodeName() const;
     NiAVObject *GetFireNode(NiAVObject *apObject, NiAVObject *apWeaponBone, bool abActorShooter) const;
-    virtual const char *GetObjectTypeName() const;
+    virtual const char *GetObjectTypeName() const { return weaponTypeString[WeaponData.eType]; }
     float GetSneakAttackMultiplier() const;
     bool IsBoundWeapon() const { return (WeaponData.uiFlags >> 13) & 1; }
     TESObjectWEAP *QTemplate() const;
@@ -565,7 +608,7 @@ public:
     static const float fDefaultSightedTransitionSeconds;
     static const unsigned int fDefaultFiringRumblePeriod = 0;
     static const WEAPON_RUMBLE_PATTERN eDefaultFiringRumblePattern = RUMBLE_CONSTANT;
-    static const unsigned char ucDefaultNumProjectiles = 1;
+    static const unsigned char ucDefaultNumProjectiles;
 private:
     TESObjectWEAP::Data WeaponData;
     BGSModelMaterialSwap *p1stPersonModel;

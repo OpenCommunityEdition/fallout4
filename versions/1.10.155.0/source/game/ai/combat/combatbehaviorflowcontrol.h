@@ -7,6 +7,7 @@
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatevent.h"
+#include "shared/misc/xgamesetting.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -338,5 +339,14 @@ public:
     void Enter() { Descend(0u); }
     void Update() { Finish(false); }
 };
+
+// For expressions: a setting, read when the tree comes to the node. A value in the definition of a tree is read only once.
+template <class T>
+T GetGameSettingValue(SettingT<GameSettingCollection> *apGameSetting);
+
+template <>
+inline float GetGameSettingValue<float>(SettingT<GameSettingCollection> *apGameSetting) {
+    return apGameSetting->Float();
+}
 
 #include "game/ai/combat/combatbehaviorflowcontrol.inl"

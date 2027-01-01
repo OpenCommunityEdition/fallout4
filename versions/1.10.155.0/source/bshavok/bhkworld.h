@@ -69,7 +69,7 @@ struct hknpMotionCinfo;
 struct hknpMotionId;
 struct hknpWorldCinfo;
 template <class T, class U> class BSTArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 template <class T, template <class> class U> class BSAutoLock;
 template <class T> class SettingT;
 template <class T> class hkRefPtr;

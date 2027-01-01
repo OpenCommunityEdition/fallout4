@@ -108,12 +108,8 @@ private:
     bool QIsTypePtr() const { return uData.eRawType >= ARRAY_TYPE_MAX; }
 
     IComplexType *QComplexTypePtr() const {
-        if (QIsTypePtr()) {
-            if (QIsArrayType())
-                return reinterpret_cast<IComplexType *>(uData.uiComplexType & ~uiComplexTypeIsArrayFlagC);
-            return uData.pComplexTypeInfo;
-        }
-        return 0;
+        return QIsTypePtr() ? (QIsArrayType() ? reinterpret_cast<IComplexType *>(uData.uiComplexType & ~uiComplexTypeIsArrayFlagC)
+                                              : uData.pComplexTypeInfo) : 0;
     }
 
     static const unsigned __int64 uiComplexTypeIsArrayFlagC = 1;
@@ -131,9 +127,12 @@ public:
 };
 
 inline TypeInfo::RawType TypeInfo::GetRawType() const {
-    if (QIsTypePtr())
-        return static_cast<RawType>((QIsArrayType() ? ARRAY_TYPE_START : 0) + QComplexTypePtr()->GetRawType());
-    return uData.eRawType;
+    RawType eretVal = uData.eRawType;
+    if (QIsTypePtr()) {
+        IComplexType *pcomplexType = QComplexTypePtr();
+        eretVal = static_cast<RawType>((QIsArrayType() ? ARRAY_TYPE_START : 0) + pcomplexType->GetRawType());
+    }
+    return eretVal;
 }
 
 }  // namespace BSScript

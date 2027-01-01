@@ -34,7 +34,7 @@ struct hknpShapeInstanceIdDiscriminant;
 struct hknpShapeKeyMask;
 struct hknpShapeQueryInfo;
 template <class T, class U> class hkArray;
-template <class T, int U, class V> struct hkHandle;
+template <class T, T U, class V> struct hkHandle;
 namespace hkcdDynamicTree { struct DynamicStorage16; }
 namespace hkcdStaticTree { class DynamicStorage6; }
 
