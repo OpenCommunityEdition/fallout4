@@ -50,7 +50,7 @@ public:
         hkRefPtr<hknpShapeViewerImpl::UpdateDisplayGroupsTask> m_updateDisplayGroupsTask;
     };
     static const char *getName() { return "NP Shapes"; }
-    static const char *getLowDetailName();
+    static const char *getLowDetailName() { return "NP Shapes (low detail)"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static hkProcess *createWithoutRadius(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
@@ -70,7 +70,7 @@ public:
     unsigned __int64 composeDisplayObjectId(int, hknpBodyId) const;
     unsigned __int64 composeDisplayObjectId(const hknpWorld *, hknpBodyId) const;
     void decomposeDisplayObjectId(unsigned __int64, hknpWorld *&, hknpBodyId &) const;
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return m_tag; }
     virtual void worldAddedCallback(hknpWorld *);
     virtual void worldRemovedCallback(hknpWorld *);
     virtual void getConsumableCommands(unsigned char *&, int &);

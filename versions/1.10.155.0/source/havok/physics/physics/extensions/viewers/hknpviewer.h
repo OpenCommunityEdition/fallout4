@@ -17,7 +17,7 @@ template <class T, class U> class hkArray;
 
 class hknpViewer : public hkReferencedObject, public hkProcess, protected hknpProcessContextListener {
 public:
-    virtual void onSetViewerSpecificBody();
+    virtual void onSetViewerSpecificBody() {}
     static void displayOrientedPoint(hkDebugDisplayHandler *, const hkVector4f &, const hkRotationf &, const hkSimdFloat32 &, unsigned int, int, int);
     static void displayArrow(hkDebugDisplayHandler *, const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int, const hkSimdFloat32 &, int, int);
     HK_DECLARE_CLASS_ALLOCATOR(hknpViewer);
@@ -25,12 +25,16 @@ public:
     virtual ~hknpViewer() {}
     void setViewerSpecificBody(const hknpWorld *, hknpBodyId);
     virtual void init();
-    virtual void step(float);
+    virtual void step(float) {}
     virtual void getConsumableCommands(unsigned char *&, int &);
-    virtual void consumeCommand(unsigned char);
-    virtual void worldAddedCallback(hknpWorld *);
-    virtual void worldRemovedCallback(hknpWorld *);
-    virtual hkProcess *getProcess();
+    virtual void consumeCommand(unsigned char) {}
+    virtual void worldAddedCallback(hknpWorld *) {}
+    virtual void worldRemovedCallback(hknpWorld *) {}
+    virtual hkProcess *getProcess() {
+        if (this)
+            return this;
+        return 0;
+    }
 protected:
     hknpProcessContext *m_context;
     hknpBodyId m_selectedBody;

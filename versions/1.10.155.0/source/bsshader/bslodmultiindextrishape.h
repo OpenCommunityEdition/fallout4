@@ -24,7 +24,9 @@ public:
     unsigned int GetPrimitiveCount(unsigned int) const;
     unsigned int GetStartIndex(unsigned int aLodLevel, unsigned int auiMaterial) const;
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const;
-    unsigned int QNumIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial) const;
+    unsigned int QNumIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial) const {
+        return uiNumPrimitivesA[auiLevel][auiMaterial];
+    }
     void SetNumLODIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial, unsigned int auiNumIndeices) {
         uiNumPrimitivesA[auiLevel][auiMaterial] = auiNumIndeices;
     }

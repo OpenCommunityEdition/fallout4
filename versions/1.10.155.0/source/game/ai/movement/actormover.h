@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class Actor;
 class BSPathingAvoidNodeArray;
@@ -71,7 +72,7 @@ public:
     bool IsMovementBlocked() const { return false; }
     unsigned short GetPreferredMoveMode() const;
     unsigned int GetMoveMode() const;
-    NiPoint3 GetNextNodeLocation() const;
+    NiPoint3 GetNextNodeLocation() const { return NiPoint3::INFINITY_POINT3; }
     unsigned int GetCurrentNodeIndex() const { return 0; }
     bool GetNodeLocation(unsigned int, NiPoint3 &) const { return false; }
     BSPathingLocation * GetFailedPathDestination() { return 0; }

@@ -13,7 +13,7 @@ public:
     const char * QEmailAddress() const { return sEmailAddress.QString(); }
     void SetEmailAddress(const char * apEmailAddress) { sEmailAddress.Set(apEmailAddress, 0); }
     const char * QUsername() const { return sUsername.QString(); }
-    void SetUsername(const char * apUsername);
+    void SetUsername(const char * apUsername) { sUsername.Set(apUsername, 0); }
     bool QNewsOptIn() const { return bNewsOptIn; }
     void SetNewsOptIn(bool abNewsOptIn) { bNewsOptIn = abNewsOptIn; }
     bool QCoppaCompliant() const { return bCoppaCompliant; }

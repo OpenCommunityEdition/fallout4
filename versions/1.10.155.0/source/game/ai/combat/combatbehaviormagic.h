@@ -21,7 +21,7 @@ protected:
     CombatBehaviorContextMagic(CombatBehaviorContextMagic & apEquippedItem);
 public:
     CombatBehaviorContextMagic(CombatInventoryItem * apEquippedItem);
-    CombatBehaviorContextMagic() {}
+    CombatBehaviorContextMagic();
     ~CombatBehaviorContextMagic();
     bool CastSpell(bool abDualCast) const;
     bool CheckReady() const;

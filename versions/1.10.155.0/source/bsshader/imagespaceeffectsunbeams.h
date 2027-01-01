@@ -28,7 +28,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectSunbeams"; }
 #endif
     static float fIntensity;
     static NiPoint2 SunPos;

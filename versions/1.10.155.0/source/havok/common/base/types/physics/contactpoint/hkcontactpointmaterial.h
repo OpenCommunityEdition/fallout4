@@ -16,14 +16,19 @@ public:
     static const hkClass &staticClass();
     float getFriction() const;
     void setFriction(float);
-    float getRestitution() const;
+    float getRestitution() const { return static_cast<float>(m_restitution) * 0.0078125f; }
     void setRestitution(float);
     unsigned __int64 getUserData() const;
     void setUserData(unsigned __int64);
     unsigned int isPotential();
     void setMaxImpulsePerStep(hkUFloat8);
     float getMaxImpulsePerStep();
-    void reset();
+    void reset() {
+        m_friction.m_value = 0;
+        m_restitution = 0;
+        m_maxImpulse.m_value = 0;
+        m_flags = 1;
+    }
 protected:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContactPointMaterial);
 public:

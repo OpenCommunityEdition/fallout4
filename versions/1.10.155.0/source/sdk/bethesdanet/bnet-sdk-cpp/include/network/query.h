@@ -17,7 +17,7 @@ public:
     const char *c_str() const;
     unsigned __int64 size() const;
     void Append(const char *key, const QueryArray &value);
-    void Append(const char *key, const char *value);
+    void Append(const char *key, const char *value) { m_query.AppendQuery(key, value); }
 private:
     Url m_query;
 };

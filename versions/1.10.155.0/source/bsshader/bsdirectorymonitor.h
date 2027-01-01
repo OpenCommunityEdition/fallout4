@@ -7,7 +7,7 @@ public:
     class NotificationReceiver {
     public:
         virtual ~NotificationReceiver();
-        virtual void OnFileChanged(const char * apFilePath);
+        virtual void OnFileChanged(const char * apFilePath) {}
     };
     BSDirectoryMonitor();
     ~BSDirectoryMonitor();

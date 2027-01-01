@@ -108,8 +108,8 @@ public:
     void sampleFullPose(hkQsTransformf *, float *, float) const;
     virtual int getSizeInBytes() const;
     static void samplePartialWithDataChunks(int, float, int, int, const hkQsTransformf *, const float *, const hkaAnimation::DataChunk *, int, hkQsTransformf *, float *);
-    int getNumBones() const;
-    int getNumFloatSlots() const;
+    int getNumBones() const { return m_numBones; }
+    int getNumFloatSlots() const { return m_numFloatSlots; }
 private:
     void build(const hkaAnimationBinding &, const hkaSkeleton &, const hkaPredictiveCompressedAnimation::CompressionParams &);
     void computeMaxCompressedBytesPerFrame();

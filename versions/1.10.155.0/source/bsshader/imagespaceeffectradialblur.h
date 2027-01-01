@@ -25,7 +25,7 @@ public:
     static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectRadialBlur"; }
 #endif
     static void GetBoundParams(const NiBound & aBound, NiPoint2 & aCenter, float & afStartBias);
     static NiCamera * pWorldCamera;

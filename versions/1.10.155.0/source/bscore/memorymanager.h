@@ -166,7 +166,7 @@ public:
     bool GetPoolStats(unsigned int auiPoolIndex, MemoryPoolStats *apStats) const;
     bool GetPoolContextInfo(unsigned int auiPoolIndex, unsigned int *apInfoDest) const;
     unsigned __int64 Size(const void *apPtr) const;
-    unsigned int GetNumHeaps() const;
+    unsigned int GetNumHeaps() const { return iNumPhysicalHeaps + iNumHeaps; }
     unsigned int GetNumPhysicalHeaps() const;
     int GetCalculatedMemoryUsed();
     int GetReportedMemoryUsed();

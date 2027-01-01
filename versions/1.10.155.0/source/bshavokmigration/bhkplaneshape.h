@@ -18,7 +18,7 @@ template <class T> class NiTPrimitiveArray;
 struct hkPlaneShapeCinfo : public hkHeightFieldShapeCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     void Scale(float afScale);
-    bhkVector4 m_plane;
+    __declspec(align(16)) bhkVector4 m_plane;
     bhkVector4 m_aabbHalfExtents;
     bhkVector4 m_aabbCenter;
 };

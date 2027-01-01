@@ -22,7 +22,7 @@ struct hkSpringActionCinfo : public hkBinaryActionCinfo {
     void setInWorldSpace(hkpRigidBody *, hkpRigidBody *, const hkVector4f &, const hkVector4f &);
     void setInBodySpace(hkpRigidBody *, hkpRigidBody *, const hkVector4f &, const hkVector4f &);
     void WriteCInfo(NiStream &arStream) const;
-    bhkVector4 m_pivotA;
+    __declspec(align(16)) bhkVector4 m_pivotA;
     bhkVector4 m_pivotB;
     float m_restLength;
     float m_strength;

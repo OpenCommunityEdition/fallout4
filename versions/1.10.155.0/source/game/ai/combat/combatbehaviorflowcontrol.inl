@@ -165,6 +165,14 @@ const CombatBehaviorTreeNode *CombatBehaviorDynamicSelector<T>::GetSelectedNode(
     return pThread->QChildThreadCount() ? pThread->QChildThread(0)->QStackNode(0) : 0;
 }
 
+#ifdef BETAVERSION
+template <class T>
+void CombatBehaviorDynamicSelector<T>::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    DisplayDebugTextHeader(arDebugText);
+    arDebugText.PrintLine(" (%.2f/%.2f)", UpdateTimer.ElapsedTime(), UpdateTimer.QTargetTime());
+}
+#endif
+
 template <class T>
 void CombatBehaviorDynamicSelector<T>::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     T::SaveGame(apSaveGameBuffer);

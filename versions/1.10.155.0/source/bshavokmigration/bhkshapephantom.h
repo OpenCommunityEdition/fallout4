@@ -22,7 +22,7 @@ struct hkShapePhantomCinfo : public hkPhantomCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkShapePhantomCinfo();
     void WriteCInfo(NiStream &arStream) const;
-    bhkTransform m_transform;
+    __declspec(align(16)) bhkTransform m_transform;
 };
 
 class bhkShapePhantom : public bhkPhantom {

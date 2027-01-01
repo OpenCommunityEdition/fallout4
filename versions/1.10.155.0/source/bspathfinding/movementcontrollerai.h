@@ -101,7 +101,7 @@ public:
     unsigned int QArbiterCount() const { return spArbitersA.QSize(); }
     unsigned int QAgentCount() const { return spAgentsA.QSize(); }
 protected:
-    unsigned int QID() const;
+    unsigned int QID() const { return MyID; }
 private:
     void DestroyAllAgents();
     bool BuildDescriptionDeltas(const MovementControllerActiveSetDescription & arSetDescription, BSScrapArray<unsigned int> & arOutArbitersActiveNotInDescription, BSScrapArray<unsigned int> & arOutAgentsActiveNotInDescription, BSScrapArray<BSTTuple<unsigned int, unsigned int> > & arOutArbitersActiveInDescription, BSScrapArray<BSTTuple<unsigned int, unsigned int> > & arOutAgentsActiveInDescription, BSScrapArray<unsigned int> & arOutArbitersNotActiveNotInDescription, BSScrapArray<unsigned int> & arOutAgentsNotActiveNotInDescription, BSScrapArray<BSTTuple<unsigned int, unsigned int> > & arOutArbitersNotActiveInDescription, BSScrapArray<BSTTuple<unsigned int, unsigned int> > & arOutAgentsNotActiveInDescription);

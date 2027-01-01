@@ -76,12 +76,19 @@ private:
 
 class DebugRenderer {
 public:
-    virtual ~DebugRenderer();
-    virtual void addLine(const Umbra::Vector3 & start, const Umbra::Vector3 & end, const Umbra::Vector4 & color);
-    virtual void addPoint(const Umbra::Vector3 & pt, const Umbra::Vector4 & color);
-    virtual void addAABB(const Umbra::Vector3 & mn, const Umbra::Vector3 & mx, const Umbra::Vector4 & color);
-    virtual void addQuad(const Umbra::Vector3 & x0y0, const Umbra::Vector3 & x0y1, const Umbra::Vector3 & x1y1, const Umbra::Vector3 & x1y0, const Umbra::Vector4 & color);
-    virtual void addStat(const char * stat, int val);
+    virtual ~DebugRenderer() {}
+    virtual void addLine(const Umbra::Vector3 & start, const Umbra::Vector3 & end, const Umbra::Vector4 & color) {}
+    virtual void addPoint(const Umbra::Vector3 & pt, const Umbra::Vector4 & color) { addLine(pt, pt, color); }
+    virtual void addAABB(const Umbra::Vector3 & mn, const Umbra::Vector3 & mx, const Umbra::Vector4 & color) {
+        addAABBLines(this, mn, mx, color);
+    }
+    virtual void addQuad(const Umbra::Vector3 & x0y0, const Umbra::Vector3 & x0y1, const Umbra::Vector3 & x1y1, const Umbra::Vector3 & x1y0, const Umbra::Vector4 & color) {
+        addLine(x0y0, x0y1, color);
+        addLine(x0y1, x1y1, color);
+        addLine(x1y1, x1y0, color);
+        addLine(x1y0, x0y0, color);
+    }
+    virtual void addStat(const char * stat, int val) {}
     static void addAABBLines(Umbra::DebugRenderer *, const Umbra::Vector3 &, const Umbra::Vector3 &, const Umbra::Vector4 &);
 };
 

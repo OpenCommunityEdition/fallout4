@@ -63,7 +63,7 @@ public:
     void FullSet(unsigned __int64, EUniverse, EAccountType);
     void SetFromUint64(unsigned __int64);
     void Clear();
-    unsigned __int64 ConvertToUint64() const;
+    unsigned __int64 ConvertToUint64() const { return m_steamid.m_unAll64Bits; }
     unsigned __int64 GetStaticAccountKey() const;
     void CreateBlankAnonLogon(EUniverse);
     void CreateBlankAnonUserLogon(EUniverse);

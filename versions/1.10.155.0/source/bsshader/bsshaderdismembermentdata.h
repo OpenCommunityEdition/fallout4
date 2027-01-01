@@ -35,7 +35,7 @@ class BSShaderDismembermentExtraData : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSShaderDismembermentExtraData(BSDismember::Blade & abSeveredLimb);
-    BSShaderDismembermentExtraData(bool abSeveredLimb);
+    BSShaderDismembermentExtraData(bool abSeveredLimb = false);
     virtual ~BSShaderDismembermentExtraData();
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);

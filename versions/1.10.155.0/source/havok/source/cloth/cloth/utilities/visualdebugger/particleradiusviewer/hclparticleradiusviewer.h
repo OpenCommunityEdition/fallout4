@@ -23,8 +23,8 @@ public:
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
     virtual void init();
-    virtual int getProcessTag();
-    static const char * getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char * getName() { return "Cloth Sim - Particle Radius"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     __int64 getUnitSphereID();
     static int m_tag;

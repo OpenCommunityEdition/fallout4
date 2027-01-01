@@ -45,10 +45,10 @@ protected:
     static BSTPoint2<unsigned int> GetCursorPos();
     virtual void DoSetDimensions();
 public:
-    static const unsigned int uiBUTTONH = 20;
-    static const unsigned int uiTITLEBARBUTTONW = 20;
-    static const unsigned int uiMINHEIGHT = 20;
-    static const unsigned int uiFONTSIZE = 10;
+    static const unsigned int uiBUTTONH;
+    static const unsigned int uiTITLEBARBUTTONW;
+    static const unsigned int uiMINHEIGHT;
+    static const unsigned int uiFONTSIZE;
 protected:
     BSTArray<IBSButtonBar::ButtonDefinition> ControlButtons;
     BSTPoint2<unsigned int> OldPos;

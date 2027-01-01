@@ -21,9 +21,9 @@ public:
     float QErrorXY() const { return fTotalErrorXY; }
     float QTime() const { return fTotalTime; }
     float QPredictedDisplacement() const { return fTotalPredictedDisplacement; }
-    float QActualDisplacement() const;
+    float QActualDisplacement() const { return fTotalActualDisplacement; }
     bool QBuffering() const { return Buffering; }
-    unsigned int QNumFrames() const;
+    unsigned int QNumFrames() const { return Frames.QSize(); }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
 private:

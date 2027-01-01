@@ -45,7 +45,9 @@ public:
     CombatSharedPathT();
     virtual ~CombatSharedPathT();
     BSPointerHandle<Actor> QPartner() const {
-        return PartnerArray.QSize() ? PartnerArray[0] : BSPointerHandle<Actor>(BSPointerHandle<Actor>::hNull);
+        if (PartnerArray.QSize())
+            return PartnerArray.GetFirst();
+        return BSUntypedPointerHandle<>::hNull;
     }
     virtual void BuildRequest(CombatFlagsT<__int64> aParameters);
     virtual void Update();

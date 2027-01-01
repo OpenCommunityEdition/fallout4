@@ -23,7 +23,7 @@ public:
     virtual void releaseObject();
     HK_DECLARE_CLASS_ALLOCATOR(hclGeometryViewer);
     static void registerViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return m_tag; }
     hclGeometryViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclGeometryViewer();
     virtual void clothAddedCallback(hclClothInstance *);
@@ -31,7 +31,7 @@ public:
     virtual void postSimulationCallback(hclWorld *, float);
     virtual void worldAddedCallback(hclWorld *);
     virtual void worldRemovedCallback(hclWorld *);
-    static const char * getName();
+    static const char * getName() { return "Cloth Geometry"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual void init();
     virtual void getConsumableCommands(unsigned char *&, int &);

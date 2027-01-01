@@ -154,7 +154,14 @@ public:
 class CombatMeleeDebugData : public CombatObject {
 public:
     struct AttackData {
-        AttackData(const BSFixedString & arAttackName, const NiPoint3 & arLocation1, const NiPoint3 & arLocation2, const NiPoint3 & arRotation, float afDistance, MELEE_ATTACK_RESULT aeResult);
+        AttackData(const BSFixedString & arAttackName, const NiPoint3 & arLocation1, const NiPoint3 & arLocation2, const NiPoint3 & arRotation, float afDistance, MELEE_ATTACK_RESULT aeResult) :
+            AttackName(arAttackName),
+            Rotation(arRotation),
+            fDistance(afDistance),
+            eResult(aeResult) {
+            LocationArray[0] = arLocation1;
+            LocationArray[1] = arLocation2;
+        }
         AttackData() {}
         BSFixedString AttackName;  // 0x0
         NiPoint3 LocationArray[2];  // 0x8

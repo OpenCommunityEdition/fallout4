@@ -220,7 +220,7 @@ public:
         : hkReferencedObject(flag), m_instanceName(flag), m_templateName(flag), m_fullPathToProject(flag), m_localScriptsPath(flag),
           m_remoteScriptsPath(flag), m_skeleton(flag), m_poseModelSpace(flag) {}
 
-    hkbCharacterAddedInfo();
+    hkbCharacterAddedInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkStringPtr m_instanceName;  // 0x18
@@ -245,7 +245,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterInfo);
     hkbCharacterInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hkbCharacterInfo();
+    hkbCharacterInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkEnum<hkbCharacterInfo::Event, unsigned char> m_event;  // 0x18
@@ -298,7 +298,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorInfo);
     hkbBehaviorInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_data(flag), m_idToNamePairs(flag) {}
-    hkbBehaviorInfo();
+    hkbBehaviorInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkRefPtr<hkbBehaviorGraphData> m_data;  // 0x18
@@ -336,7 +336,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbSimulationStateInfo);
     hkbSimulationStateInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hkbSimulationStateInfo();
+    hkbSimulationStateInfo() {}
     static const hkInternalClassMember Members[0];
     hkEnum<hkbWorldEnums::SimulationState, unsigned char> m_simulationState;  // 0x10
 };
@@ -346,7 +346,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbLinkedSymbolInfo);
     hkbLinkedSymbolInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventNames(flag), m_variableNames(flag) {}
-    hkbLinkedSymbolInfo();
+    hkbLinkedSymbolInfo() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_eventNames;  // 0x10
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_variableNames;  // 0x20
@@ -390,7 +390,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSelectedInfo);
     hkbCharacterSelectedInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hkbCharacterSelectedInfo();
+    hkbCharacterSelectedInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     int m_scriptDebuggingPort;  // 0x18

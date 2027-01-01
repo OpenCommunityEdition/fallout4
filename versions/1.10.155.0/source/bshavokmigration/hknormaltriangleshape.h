@@ -13,7 +13,7 @@ struct hkpShapeRayCastOutput;
 struct hkNormalTriangleShapeCinfo : public hkTriangleShapeCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkNormalTriangleShapeCinfo();
-    bhkVector4 Normal;
+    __declspec(align(16)) bhkVector4 Normal;
 };
 
 class hkNormalTriangleShape : public hkpTriangleShape {

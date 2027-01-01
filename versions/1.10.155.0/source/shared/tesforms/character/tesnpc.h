@@ -270,7 +270,9 @@ public:
     void SetFacialBoneMorphIntensity(float aIntensity);
     float GetFacialBoneMorphIntensity() const;
     void ResetFacialBoneValues();
-    const BSTHashMap<unsigned int, BGSCharacterMorph::Transform> *QFacialBoneRegionSliderValues() const;
+    const BSTHashMap<unsigned int, BGSCharacterMorph::Transform> *QFacialBoneRegionSliderValues() const {
+        return pFacialBoneRegionSliderValues;
+    }
     TESFurniture *QPowerArmorFurniture() const { return pPowerArmorFurn; }
     BGSOutfit *QDefaultOutfit() const { return pDefOutfit; }
     void SetDefaultOutfit(BGSOutfit *apOutfit);
@@ -393,7 +395,7 @@ public:
     void FreeTintingData(bool abOnlyIfUnused);
     void SetTintingData(unsigned short ausID, float afValue, unsigned int auiColor);
     const BGSCharacterTint::Template::Groups *GetTintingTemplate() const;
-    const BSTHashMap<unsigned int, float> *QFaceMorphSliders() const;
+    const BSTHashMap<unsigned int, float> *QFaceMorphSliders() const { return pMorphSliderValues; }
     void CopyMorphSlidersTo(BSTHashMap<unsigned int, float> &arCopyTo) const {
         arCopyTo.Clear(false);
         if (pMorphSliderValues)

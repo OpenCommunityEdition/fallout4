@@ -53,7 +53,7 @@ public:
     float GetCostForPoint(const NiPoint3 & arPoint) const;
     BSPathingAvoidNode::AVOID_NODE_TYPE GetType() const { return eType; }
     const NiPoint3 & GetPoint1() const { return Point1; }
-    const NiPoint3 & GetPoint2() const;
+    const NiPoint3 & GetPoint2() const { return Point2; }
     float GetRadius() const { return fRadius; }
     float GetCost() const { return fCost; }
     void Write(BSPathingStreamWrite & arStream) const;

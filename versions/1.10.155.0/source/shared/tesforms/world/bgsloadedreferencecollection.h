@@ -43,10 +43,11 @@ public:
     // Only the references that still exist.
     template <class Functor>
     void ForEachRef(const Functor &arFunctor) const {
-        ForEach([&](unsigned int, const BSPointerHandle<TESObjectREFR> &ahRef) -> BSContainer::ForEachResult {
+        auto aFunctor = [&](unsigned int, BSPointerHandle<TESObjectREFR> ahRef) -> BSContainer::ForEachResult {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahRef);
             return spref ? arFunctor(*spref) : BSContainer::Continue;
-        });
+        };
+        ForEach(aFunctor);
     }
 
 private:

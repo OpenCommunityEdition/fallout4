@@ -76,7 +76,7 @@ struct hkMeshSectionCinfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMeshSectionCinfo);
     static const hkClass &staticClass();
     hkMeshSectionCinfo(hkFinishLoadedObjectFlag f) : m_boneMatrixMap(f) {}
-    hkMeshSectionCinfo();
+    hkMeshSectionCinfo() : m_vertexBuffer(0), m_material(0), m_numPrimitives(0), m_indices(0) {}
     static const hkInternalClassMember Members[];
     hkMeshVertexBuffer *m_vertexBuffer;
     hkMeshMaterial *m_material;

@@ -37,7 +37,7 @@ protected:
 #ifdef BETAVERSION
 class BGSStoryEventDebugText {
 public:
-    BGSStoryEventDebugText(const BGSStoryEvent &arEvent, unsigned __int64 auiTimeStamp);
+    BGSStoryEventDebugText(const BGSStoryEvent &arEvent, unsigned __int64 auiTimeStamp) : Event(arEvent), uiTimeStamp(auiTimeStamp) {}
     BGSStoryEventDebugText();
     const BGSStoryEvent &QEvent() const { return Event; }
     unsigned __int64 QTimeStamp() const { return uiTimeStamp; }
@@ -80,5 +80,9 @@ protected:
     BSSpinLock EventArrayLock;  // 0x60
 #ifdef BETAVERSION
     BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator> EventDebugTextArray;  // 0x70
+#endif
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    const BSTArray<BGSStoryEventDebugText> *QDebugTextArray() const { return &EventDebugTextArray; }
 #endif
 };

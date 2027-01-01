@@ -15,9 +15,9 @@ public:
     static const hkClass & staticClass();
     hclCapsuleShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclCapsuleShape(const hkVector4f &, const hkVector4f &, float);
-    const hkVector4f & getStart() const;
-    const hkVector4f & getEnd() const;
-    float getRadius() const;
+    const hkVector4f & getStart() const { return m_start; }
+    const hkVector4f & getEnd() const { return m_end; }
+    float getRadius() const { return m_radius; }
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;
     hclCapsuleShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;

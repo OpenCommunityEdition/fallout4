@@ -942,7 +942,7 @@ public:
     void SetVoiceTimer(float afTime) { fVoiceTimer = afTime; }
     float QVoiceTimer() { return fVoiceTimer; }
     float GetPercentVoiceDone();
-    float QVoiceLengthTotal();
+    float QVoiceLengthTotal() { return fVoiceLengthTotal; }
     bool ShouldRestoreActorValue(CachedValues::Flags aeWhichFlag);
     void HandleRestoreActorValue(const ActorValueInfo & arInfo, float afSecondsElapsed);
     float GetRestoreActorValueRate(const ActorValueInfo & arInfo);

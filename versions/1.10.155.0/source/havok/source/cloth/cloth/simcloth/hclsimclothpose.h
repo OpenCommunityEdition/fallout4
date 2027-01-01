@@ -15,7 +15,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimClothPose);
     static const hkClass & staticClass();
     hclSimClothPose(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_positions(flag) {}
-    hclSimClothPose();
+    hclSimClothPose() {}
     virtual ~hclSimClothPose() {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10

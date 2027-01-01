@@ -28,7 +28,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectModMenu"; }
 #endif
     static float fTime;
     static bool bHighlightAll;

@@ -56,13 +56,13 @@ public:
     bool GetIsQuestStarted(TESQuest * apQuest) const;
     void AddWaitingStageForQuest(unsigned int auiQuestID, unsigned int auiStageID, unsigned int auiStageItemID);
     bool QStartUpQuestsInitted() { return bStartUpQuestsInitted; }
-    const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QImmediateEvents();
-    const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QStoryEventQueue();
-    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStartQuests();
+    const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QImmediateEvents() { return ImmediateEventsA; }
+    const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QStoryEventQueue() { return StoryEventQueueA; }
+    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStartQuests() { return QueuedStartQuestsA; }
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> &QRunningQuests() { return RunningQuestsA; }
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QGreetingTopicQuests();
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QHelloTopicQuests();
-    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStopQuests();
+    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStopQuests() { return QueuedStopQuestsA; }
     void AddQuestToTopicArrays(TESQuest & arQuest);
 protected:
     void ShutDownQuestHelper(TESQuest & arQuest);

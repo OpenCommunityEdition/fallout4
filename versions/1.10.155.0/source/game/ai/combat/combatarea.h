@@ -83,8 +83,8 @@ class CombatAreaShape : public CombatArea {
 public:
     CombatAreaShape(CombatController * apCombatController, TESForm * apSpace, const CombatMathUtilities::GenericShape & arShape);
     CombatAreaShape() {}
-    const CombatMathUtilities::GenericShape & QShape() const;
-    TESForm * QSpace() const;
+    const CombatMathUtilities::GenericShape & QShape() const { return Shape; }
+    TESForm * QSpace() const { return pSpace; }
     virtual bool CheckLocation(const BSPathingLocation & arLocation, float afBufferRadius) const;
     virtual bool CheckLocation(const BGSWorldLocation & arLocation, float afBufferRadius) const;
     virtual bool CheckLocation(const NiPoint3 & arLocation, float afBufferRadius) const;

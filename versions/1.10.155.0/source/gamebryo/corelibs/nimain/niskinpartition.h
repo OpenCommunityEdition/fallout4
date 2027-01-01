@@ -41,7 +41,7 @@ public:
         bool IsEqual(const Partition &kPartition);
         void PostPrecache(bool bKeepTriList);
         unsigned int GetStripLengthSum() const;
-        BSGeometrySegmentData *QSegmentData() const;
+        BSGeometrySegmentData *QSegmentData() const { return spSegmentData; }
         bool QLevelActive(unsigned int auiSingleLevelLOD, unsigned int auiLODIndex);
         static bool IsLevelActive(unsigned int auiSingleLevelLOD, unsigned int auiLODIndex, unsigned int auiLODLevel);
     protected:

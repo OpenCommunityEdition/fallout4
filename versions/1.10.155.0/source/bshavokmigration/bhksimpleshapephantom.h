@@ -13,7 +13,7 @@ struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
 template <class T> class NiTPrimitiveArray;
 
-struct hkSimpleShapePhantomCinfo : public hkShapePhantomCinfo {
+struct __declspec(align(16)) hkSimpleShapePhantomCinfo : public hkShapePhantomCinfo {
     hkSimpleShapePhantomCinfo();
 };
 

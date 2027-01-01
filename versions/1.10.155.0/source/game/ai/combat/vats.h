@@ -166,7 +166,7 @@ public:
     const NiPointer<TESObjectREFR> & QTarget() const { return spVATSTarget; }
     bool CanActivateCriticals() const;
     void IncrementKillCount() { ++iKillCount; }
-    int QKillCount() const;
+    int QKillCount() const { return iKillCount; }
     bool ApplyCritical();
     void SetProjectileLaunchData(ProjectileLaunchData & arLaunchData, NiAVObject * apFireObject);
     void CreateVATSLight();

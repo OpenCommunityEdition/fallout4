@@ -24,7 +24,7 @@ struct hkCylinderShapeCinfo : public hkConvexShapeCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkCylinderShapeCinfo();
     void Scale(float afScale);
-    bhkVector4 m_vertexA;
+    __declspec(align(16)) bhkVector4 m_vertexA;
     bhkVector4 m_vertexB;
     float fCylinderRadius;
 };

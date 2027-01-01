@@ -9,7 +9,7 @@ class hkpShape;
 class hkpShapeContainer;
 struct hkpProcessCollisionInput;
 
-class hkpCpuDoubleContainerIterator {
+class __declspec(align(16)) hkpCpuDoubleContainerIterator {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCpuDoubleContainerIterator);
     hkpCpuDoubleContainerIterator(const hkpShapeContainer *, const hkpShapeContainer *, const hkpShapeKeyPair *);

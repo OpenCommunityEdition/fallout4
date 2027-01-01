@@ -53,7 +53,7 @@ public:
     bool QValid() const { return hSuppressor && GetRefCount() >= (QSelfSuppression() ? 1u : 2u); }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSuppressor() const { return hSuppressor; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QRequester() const { return hRequester; }
-    unsigned int QRequesterCount() const;
+    unsigned int QRequesterCount() const { return m_uiRefCount - (hSuppressor != hRequester); }
     const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     void ClearSuppressor();
     bool CheckReady() const;

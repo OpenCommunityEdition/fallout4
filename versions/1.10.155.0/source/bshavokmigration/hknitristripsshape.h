@@ -41,7 +41,7 @@ public:
     void WriteCInfo(NiStream &arStream) const;
     float m_radius;
     NiTLargePrimitiveArray<hkNiTriStripsData> pShapesA;
-    bhkVector4 Scale;
+    __declspec(align(16)) bhkVector4 Scale;
 };
 
 class hkNiTriStripsShape : public hkpShapeCollection {

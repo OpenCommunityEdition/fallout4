@@ -14,6 +14,8 @@ public:
         HKCD_WINGED_EDGE_OUT_OF_MEMORY,
         HKCD_WINGED_EDGE_FAIL,
     };
+    struct Edge;
+    struct Triangle;
     struct Vertex {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
         hkVector4f m_position;

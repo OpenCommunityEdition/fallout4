@@ -90,7 +90,7 @@ public:
     virtual void EnableDebugRendering();
     virtual void DisableDebugRendering();
 #endif
-    MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE QCurrentState() const;
+    MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE QCurrentState() const { return State.ePathFollowerState; }
 private:
     bool GetStopAtGoal() const;
     bool GetIsLastCurveOnPath() const;

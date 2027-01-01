@@ -335,7 +335,10 @@ public:
     static void GetRadialBlurCenterFromWorldBound(const NiBound & aWorldBound, NiPoint2 & aCenter);
     static void GetDepthOfFieldParamsFromPoint(const NiPoint3 & aWorldPoint, NiPoint2 & aParams);
     static void GetDepthOfFieldParamsFromWorldBound(const NiBound & aWorldBound, NiPoint2 & aParams);
-    void EnablePartialRender(bool abEnable, BSTriShape * apPartialScreenGeometry);
+    void EnablePartialRender(bool abEnable, BSTriShape * apPartialScreenGeometry) {
+        bEnablePartialRender = abEnable;
+        spPartialScreenTriShape = apPartialScreenGeometry;
+    }
     BSTriShape * CreatePartialScreenGeometry(unsigned int afWidthRatio, unsigned int afHeightRatio);
     BSTriShape * CreatePartialScreenGeometry(float afWidthRatio, float afHeightRatio);
     static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture> & arspOutTexture, const BSFixedString & arFilename);

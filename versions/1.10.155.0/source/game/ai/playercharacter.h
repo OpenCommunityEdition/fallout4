@@ -1524,7 +1524,7 @@ public:
     void SetTransporting(bool abTransporting) { bTransporting = abTransporting; }
     bool QTravelUseDoor() const { return bTravelUseDoor; }
     bool QTransporting() const { return bTransporting; }
-    bool QOverAutoAimTarget() const;
+    bool QOverAutoAimTarget() const { return bOverAutoAimTarget; }
     unsigned int QCharGenHUDMode() const { return CharGenHUDMode; }
     void SetCharGenHUDMode(unsigned int aValue) { CharGenHUDMode = aValue; }
     bool QInsideMemoryHUDMode() const { return bInsideMemoryHUDMode; }

@@ -24,7 +24,7 @@ struct hkCapsuleShapeCinfo : public hkConvexShapeCinfo {
     hkCapsuleShapeCinfo();
     void Scale(float afScale);
     void WriteCInfo(NiStream &) const;
-    bhkVector4 m_vertexA;
+    __declspec(align(16)) bhkVector4 m_vertexA;
     bhkVector4 m_vertexB;
 };
 

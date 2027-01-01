@@ -38,7 +38,7 @@ public:
     virtual void Shutdown() {}
     virtual bool IsActive() const { return true; }
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectWaterDisplacement"; }
 #endif
     static float fBlendAmount;
     static float fDamp;

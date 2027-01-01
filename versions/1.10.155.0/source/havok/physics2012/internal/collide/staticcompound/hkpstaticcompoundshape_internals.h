@@ -18,7 +18,7 @@ struct hkpShapeRayCastOutput;
 template <class T, class U> class hkArray;
 namespace hkcdStaticTree { class DefaultTreeStorage6; }
 
-class hkpStaticCompoundShape_Internals : public hkpStaticCompoundShape {
+class __declspec(align(16)) hkpStaticCompoundShape_Internals : public hkpStaticCompoundShape {
 public:
     struct AabbQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AabbQueryBase);

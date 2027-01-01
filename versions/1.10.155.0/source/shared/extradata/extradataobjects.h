@@ -2547,6 +2547,10 @@ private:
     void BreakOffBody(bhkNPCollisionObject &arColObj) const;
     ExtraObjectBreakable &operator=(const ExtraObjectBreakable &);
     BSTArray<float> BodyHealthA;
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    void DisplayDebugText(IDebugText &, const TESObjectREFR &) const;
+#endif
 };
 
 class ExtraObjectSavedDynamicIdles : public BSExtraData {

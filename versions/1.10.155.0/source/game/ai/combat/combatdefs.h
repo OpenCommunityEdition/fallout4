@@ -131,8 +131,8 @@ public:
         return afDistanceSquared >= fMinRange * fMinRange && afDistanceSquared <= fMaxRange * fMaxRange;
     }
 
-    bool CheckInside(const CombatRange &arRange) const;
-    bool CheckContains(const CombatRange &arRange) const;
+    bool CheckInside(const CombatRange &arRange) const { return fMinRange >= arRange.fMinRange && fMaxRange <= arRange.fMaxRange; }
+    bool CheckContains(const CombatRange &arRange) const { return fMinRange <= arRange.fMinRange && fMaxRange >= arRange.fMaxRange; }
     float ClampDistance(float afDistance) const { return BSLimit(afDistance, fMinRange, fMaxRange); }
     float CalculateRange(float afRangePercent) const { return QSize() * afRangePercent + fMinRange; }
     float CalculateRangePercent(float afRange) const;

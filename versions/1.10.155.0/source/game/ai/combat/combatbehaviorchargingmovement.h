@@ -169,7 +169,7 @@ protected:
 
 class CombatBehaviorChargePast : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement>, public CombatBehaviorEventSink<CombatBehaviorChargePast, const CombatNonSupportContactEvent> {
 public:
-    CombatBehaviorChargePast(bool abFront = false) : bSide(false), bFront(abFront), Sprint(true) {}
+    CombatBehaviorChargePast(bool abFront = false) : bFront(abFront), Sprint(true) {}
     void Enter();
     void Update();
     bool BuildPath();

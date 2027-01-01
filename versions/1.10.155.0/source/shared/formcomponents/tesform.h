@@ -541,28 +541,32 @@ namespace TESFormUtils {
 
 class IDComparator {
 public:
-    IDComparator(const TESFormUtils::IDComparator &arCopy);
-    IDComparator(const char *arCopy);
-    IDComparator();
-    bool operator<=(const TESFormUtils::IDComparator &arComp) const;
+    IDComparator(const TESFormUtils::IDComparator &arCopy) : pData(arCopy.pData) {}
+    IDComparator(const char *arCopy) : pData(arCopy) {}
+    IDComparator() : pData(0) {}
+    bool operator<=(const TESFormUtils::IDComparator &arComp) const { return _stricmp(pData, arComp.pData) <= 0; }
     bool operator>=(const TESFormUtils::IDComparator &) const;
-    bool operator==(const TESFormUtils::IDComparator &arComp) const;
+    bool operator==(const TESFormUtils::IDComparator &arComp) const { return _stricmp(pData, arComp.pData) == 0; }
     bool operator!=(const TESFormUtils::IDComparator &) const;
-    const char *QData() const;
+    const char *QData() const { return pData; }
 private:
     const char *pData;
 };
 
 struct SortedFormEntry {
-    SortedFormEntry(const TESFormUtils::SortedFormEntry &arEntry);
+    SortedFormEntry(const TESFormUtils::SortedFormEntry &arEntry) : Key(arEntry.Key), pValue(arEntry.pValue) {}
     SortedFormEntry(const TESFormUtils::IDComparator &, const TESForm *);
-    SortedFormEntry();
-    const TESFormUtils::SortedFormEntry &operator=(const TESFormUtils::SortedFormEntry &arEntry);
-    const TESFormUtils::IDComparator &QKey() const;
-    const TESForm *QValue() const;
+    SortedFormEntry() : pValue(0) {}
+    const TESFormUtils::SortedFormEntry &operator=(const TESFormUtils::SortedFormEntry &arEntry) {
+        Key = arEntry.Key;
+        pValue = arEntry.pValue;
+        return *this;
+    }
+    const TESFormUtils::IDComparator &QKey() const { return Key; }
+    const TESForm *QValue() const { return pValue; }
     void Set(const TESFormUtils::IDComparator &arKey, const TESForm *apValue);
     void SetKey(const TESFormUtils::IDComparator &);
-    void SetValue(const TESForm *apValue);
+    void SetValue(const TESForm *apValue) { pValue = apValue; }
     TESFormUtils::IDComparator Key;
     const TESForm *pValue;
 };

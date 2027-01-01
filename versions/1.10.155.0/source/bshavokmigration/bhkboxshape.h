@@ -21,7 +21,7 @@ struct hkBoxShapeCinfo : public hkConvexShapeCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkBoxShapeCinfo();
     void Scale(float afScale);
-    bhkVector4 m_halfExtents;
+    __declspec(align(16)) bhkVector4 m_halfExtents;
 };
 
 class bhkBoxShape : public bhkConvexShape {

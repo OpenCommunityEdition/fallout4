@@ -217,8 +217,8 @@ public:
     float GetBaseScore() const;
     float GetScore() const;
     float GetModifiedScore(const BGSWorldLocation &arMemberWorldLoc) const;
-    CombatSearchLocation::PRIORITY GetBasePriority() const;
-    CombatSearchLocation::PRIORITY GetPriority() const;
+    CombatSearchLocation::PRIORITY GetBasePriority() const { return CalculatePriority(GetBaseScore()); }
+    CombatSearchLocation::PRIORITY GetPriority() const { return CalculatePriority(GetScore()); }
     // The time of an investigated location is the end of time, and that of an invalid one its beginning.
     void SetInvestigated() { fTimeStamp = FLT_MAX; }
     bool QInvestigated() const { return fTimeStamp == FLT_MAX; }

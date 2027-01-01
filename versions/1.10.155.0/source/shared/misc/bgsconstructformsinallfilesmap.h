@@ -86,7 +86,7 @@ public:
 };
 
 struct BGSVerifiedFormData {
-    BGSVerifiedFormData();
+    BGSVerifiedFormData() : iVerifiedCount(0), iPartiallyVerifiedCount(0) {}
     unsigned int iVerifiedCount;  // 0x0
     unsigned int iPartiallyVerifiedCount;  // 0x4
 };

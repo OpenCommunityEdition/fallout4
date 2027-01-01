@@ -15,8 +15,9 @@ public:
         const hkTypeInfo *info = m_map.getWithDefault(className, 0);
         if (info) {
             info->finishLoadedObject(object, m_finishFlag);
+            return info;
         }
-        return info;
+        return 0;
     }
 
     virtual const hkTypeInfo *cleanupLoadedObject(void *object, const char *className) const {

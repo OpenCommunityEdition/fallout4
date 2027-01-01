@@ -237,7 +237,7 @@ public:
     unsigned int anyIsSet(STORAGE mask) const { return m_storage & mask; }
     unsigned int noneIsSet(STORAGE mask) const { return (m_storage & mask) == 0; }
     bool allAreSet(STORAGE mask) const { return (m_storage & mask) == mask; }
-    bool operator==(const hkFlags<BITS, STORAGE> &f) const { return m_storage == f.m_storage; }
+    bool operator==(const hkFlags<BITS, STORAGE> &f) const { return f.m_storage == m_storage; }
     unsigned int operator!=(const hkFlags<BITS, STORAGE> &f) const { return m_storage != f.m_storage; }
 
 private:

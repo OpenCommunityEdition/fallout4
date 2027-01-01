@@ -55,10 +55,14 @@ struct hkVertexFormat {
     struct Element {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Element);
-        bool operator==(const Element &) const;
-        bool operator!=(const Element &) const;
+        bool operator==(const Element &other) const {
+            return m_dataType == other.m_dataType && m_numValues == other.m_numValues && m_usage == other.m_usage && m_subUsage == other.m_subUsage &&
+                   m_flags == other.m_flags;
+        }
+
+        bool operator!=(const Element &other) const { return !(*this == other); }
         void set(ComponentUsage, ComponentType, int, int, int);
-        int calculateAlignedSize() const;
+        int calculateAlignedSize() const { return (calculateSize() + 3) & ~3; }
         int calculateSize() const {
             if (m_dataType.val() == 8)
                 return 4;

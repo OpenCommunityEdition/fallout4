@@ -16,7 +16,7 @@ public:
     static const hkClass & staticClass();
     hclSphereShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclSphereShape(const hkSphere &);
-    const hkSphere & getSphere() const;
+    const hkSphere & getSphere() const { return m_sphere; }
     hclSphereShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;

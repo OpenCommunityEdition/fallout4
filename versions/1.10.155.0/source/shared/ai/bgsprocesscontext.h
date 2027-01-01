@@ -167,8 +167,21 @@ private:
 
 class BGSProcedureTreeDebugInfoContext {
 public:
-    BGSProcedureTreeDebugInfoContext(BGSProcedureTreeDebugInfoContext & arParentContext, IProcedureTreeExecState * apChildExecState);
-    BGSProcedureTreeDebugInfoContext(Actor & arActor, const BGSPackageDataList & arPackageData, IDebugText & arDebugText, IProcedureTreeExecState * apExecState);
+    BGSProcedureTreeDebugInfoContext(BGSProcedureTreeDebugInfoContext & arParentContext, IProcedureTreeExecState * apChildExecState) :
+        rDebugActor(arParentContext.rDebugActor),
+        rPackageData(arParentContext.rPackageData),
+        rDebugText(arParentContext.rDebugText) {
+        int iIndent2 = arParentContext.iIndent;
+        pExecState = apChildExecState;
+        iIndent = iIndent2 + 25;
+    }
+    BGSProcedureTreeDebugInfoContext(Actor & arActor, const BGSPackageDataList & arPackageData, IDebugText & arDebugText, IProcedureTreeExecState * apExecState) :
+        rDebugActor(arActor),
+        rPackageData(arPackageData),
+        rDebugText(arDebugText),
+        iIndent(20),
+        pExecState(apExecState) {
+    }
     ~BGSProcedureTreeDebugInfoContext() {}
     Actor &QActor() const { return rDebugActor; }
     const BGSPackageDataList &QPackageData() const { return rPackageData; }

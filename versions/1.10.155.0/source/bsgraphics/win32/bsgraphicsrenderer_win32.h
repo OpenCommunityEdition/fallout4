@@ -416,8 +416,83 @@ public:
 };
 
 struct RendererShadowState {
-    RendererShadowState();
-    void Invalidate();
+    RendererShadowState() :
+        bReadOnlyDepth(false),
+        bReadOnlyStencil(false),
+        UsesVertexIndexBuffer(true),
+        iCubeMapRenderTarget(-1),
+        iCubeMapRenderTargetView(-1),
+        eSetDepthStencilMode(SRTM_CLEAR),
+        eSetCubeMapRenderTargetMode(SRTM_CLEAR),
+        CurrentRenderTargetIndex(-1),
+        CurrentDepthStencilTargetIndex(-1),
+        CurrentCubeMapRenderTargetIndex(-1),
+        eDepthStencilDepthMode(DEPTH_STENCIL_DEPTH_MODE_DISABLED),
+        eDepthStencilStencilMode(DEPTH_STENCIL_STENCIL_MODE_DISABLED),
+        eDepthStencilExMode(DEPTH_STENCIL_EX_DISABLED),
+        bAlphaTestEnabled(false),
+        fAlphaTestRef(0.0f),
+        eTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST),
+        PosAdjust(NiPoint3::ZERO),
+        PreviousPosAdjust(NiPoint3::ZERO),
+        ClearStencil(0) {
+        for (unsigned int i = 0; i < 8; i++) {
+            iRenderTargets[i] = -1;
+            eSetRenderTargetMode[i] = SRTM_CLEAR;
+        }
+        for (unsigned int i = 0; i < 16; i++) {
+            eDSTextureAddressMode[i] = TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+            ePSTextureAddressMode[i] = TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+            eCSTextureAddressMode[i] = TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+            eDSTextureFilterMode[i] = TEXTURE_FILTER_MODE_ANISO;
+            ePSTextureFilterMode[i] = TEXTURE_FILTER_MODE_ANISO;
+            eCSTextureFilterMode[i] = TEXTURE_FILTER_MODE_ANISO;
+            uiDSTextureMinLodMode[i] = 0;
+            uiPSTextureMinLodMode[i] = 0;
+            uiCSTextureMinLodMode[i] = 0;
+            eVSTextureAddressMode[i] = TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+            eVSTextureFilterMode[i] = TEXTURE_FILTER_MODE_ANISO;
+            uiVSTextureMinLodMode[i] = 0;
+        }
+        ClearColor[0] = PreviousClearColor[0] = 0.3f;
+        ClearColor[1] = PreviousClearColor[1] = 0.3f;
+        ClearColor[2] = PreviousClearColor[2] = 0.3f;
+        ClearColor[3] = PreviousClearColor[3] = 1.0f;
+        Invalidate();
+    }
+
+    // Forgets what is set, so that the next flush sets everything again.
+    void Invalidate() {
+        uiDirty = 0xFFFFFFFF;
+        uiVSTextureDirty = 0xFFFF;
+        uiVSTextureStateDirty = 0xFFFF;
+        uiDSTextureDirty = 0xFFFF;
+        uiDSTextureStateDirty = 0xFFFF;
+        uiPSTextureDirty = 0xFFFF;
+        uiPSTextureStateDirty = 0xFFFF;
+        uiCSTextureDirty = 0xFFFF;
+        uiCSTextureStateDirty = 0xFFFF;
+        uiCSUAVDirty = 0xFF;
+        for (unsigned int i = 0; i < 16; i++) {
+            pVSTexture[i] = nullptr;
+            pDSTexture[i] = nullptr;
+            pPSTexture[i] = nullptr;
+            pCSTexture[i] = nullptr;
+        }
+        for (unsigned int i = 0; i < 8; i++)
+            pCSUAV[i] = nullptr;
+        for (unsigned int i = 0; i < 3; i++) {
+            pVertexConstantBuffer[i] = nullptr;
+            pPixelConstantBuffer[i] = nullptr;
+            pDomainConstantBuffer[i] = nullptr;
+            pHullConstantBuffer[i] = nullptr;
+        }
+        pCurrentVertexShader = nullptr;
+        pCurrentDomainShader = nullptr;
+        pCurrentHullShader = nullptr;
+        pCurrentPixelShader = nullptr;
+    }
+
     void SetDirty(int aiFlag) { uiDirty |= 1 << aiFlag; }
     void SetClean(int aiFlag) { uiDirty &= ~(1 << aiFlag); }
     void SetTextureDirty(int aiFlag) { uiPSTextureDirty |= 1 << aiFlag; }

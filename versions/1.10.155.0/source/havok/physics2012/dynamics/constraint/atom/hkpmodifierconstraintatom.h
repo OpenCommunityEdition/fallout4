@@ -21,7 +21,7 @@ public:
     int addModifierDataToConstraintInfo(hkpConstraintInfo &, unsigned char &) const;
     static int addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom *, hkpConstraintInfo &, unsigned char &);
     static const hkInternalClassMember Members[];
-    unsigned short m_modifierAtomSize;
+    __declspec(align(16)) unsigned short m_modifierAtomSize;
     unsigned short m_childSize;
     hkpConstraintAtom *m_child;
     unsigned int m_pad[2];

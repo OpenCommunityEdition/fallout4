@@ -31,10 +31,10 @@ public:
     NiSkinInstance(NiSkinInstance &arInstance, NiCloningProcess &kCloning);
     NiSkinInstance(NiSkinData *, NiAVObject *, NiAVObject **);
     virtual ~NiSkinInstance();
-    NiSkinData *GetSkinData() const;
+    NiSkinData *GetSkinData() const { return m_spSkinData; }
     NiAVObject *GetRootParent() const { return m_pkRootParent; }
-    NiAVObject *const *GetBones() const;
-    const NiTransform **GetBoneWorldTransforms() const;
+    NiAVObject *const *GetBones() const { return reinterpret_cast<NiAVObject *const *>(m_ppkBones); }
+    const NiTransform **GetBoneWorldTransforms() const { return m_ppkBoneWorldTransforms; }
     bool GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef &arOutBoneRef) const;
     void UseGlobalVB(bool abTF);
     NiSkinPartition *GetSkinPartition() const { return m_spSkinPartition; }

@@ -37,7 +37,9 @@ CombatSharedPathT<T>::CombatSharedPathT() : InternalFlags(0) {}
 
 template <class T>
 CombatSharedPathT<T>::CombatSharedPathT(Actor *apActor, CombatFlagsT<__int64> aParameters)
-    : T(apActor, aParameters), eInternalState(CombatPath::NONE), InternalFlags(static_cast<int>(aParameters >> 32)) {}
+    : T(apActor, aParameters), eInternalState(CombatPath::NONE), InternalFlags(0) {
+    InternalFlags = static_cast<int>(aParameters >> 32);
+}
 
 template <class T>
 void CombatSharedPathT<T>::BuildRequest(CombatFlagsT<__int64> aParameters) {
@@ -49,7 +51,7 @@ void CombatSharedPathT<T>::BuildRequest(CombatFlagsT<__int64> aParameters) {
 
 template <class T>
 void CombatSharedPathT<T>::Update() {
-    if (eState < CombatPath::PAUSED || eState > CombatPath::FAILED) {
+    if (!QPaused() && !QFinished()) {
         SetLastState(eState);
         if (eInternalState == CombatPath::FOLLOWING)
             UpdatePath();
@@ -61,7 +63,7 @@ void CombatSharedPathT<T>::Update() {
             UpdatePartnerSearch();
         else
             SetStates(CombatPath::FAILED, CombatPath::FAILED);
-    } else if (eState == CombatPath::PAUSED) {
+    } else if (QPaused()) {
         T::Update();
     }
 }
@@ -100,7 +102,7 @@ void CombatSharedPathT<T>::RetryPath() {
     } else if (eInternalState == CombatPath::QUEUED) {
         CombatPath::STATE estate = StartRetryWaitTimer() ? CombatPath::REQUEUING : CombatPath::FAILED;
         SetStates(estate == CombatPath::FAILED ? CombatPath::FAILED : eState, estate);
-    } else if (RetryTimer.Check()) {
+    } else if (WaitTimer.Check()) {
         Repath();
     }
 }
@@ -139,18 +141,20 @@ void CombatSharedPathT<T>::ClearCurrentPartner() {
 
 template <class T>
 bool CombatSharedPathT<T>::GetPathDestination(BSPathingLocation &arDestination) const {
-    if (spPath && spPath->GetNodeCount()) {
+    bool bresult = true;
+    if (spPath && spPath->GetNodeCount())
         arDestination = QDestination();
-        return true;
-    }
-    return T::GetPathDestination(arDestination);
+    else
+        bresult = T::GetPathDestination(arDestination);
+    return bresult;
 }
 
 template <class T>
 bool CombatSharedPathT<T>::GetPathDistance(float &arfPathDistance) const {
-    if (spPath && spPath->GetNodeCount()) {
+    bool bresult = true;
+    if (spPath && spPath->GetNodeCount())
         arfPathDistance = fPathLength;
-        return true;
-    }
-    return T::GetPathDistance(arfPathDistance);
+    else
+        bresult = T::GetPathDistance(arfPathDistance);
+    return bresult;
 }

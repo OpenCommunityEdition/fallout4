@@ -22,7 +22,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual bool IsActive() const;
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectMotionBlur"; }
 #endif
     static bool bEnable;
     static float fThreshold;

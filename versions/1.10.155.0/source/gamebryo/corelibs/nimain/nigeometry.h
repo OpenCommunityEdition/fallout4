@@ -77,7 +77,7 @@ public:
     bool HasColors() const;
     void CreateTextures(bool, unsigned short);
     unsigned short GetTextureSets() const;
-    const NiGeometryData::TPtrAllocation<NiPoint2> &GetTextures() const;
+    const NiGeometryData::TPtrAllocation<NiPoint2> &GetTextures() const { return m_spModelData->GetTextures(); }
     const NiGeometryData::TPtrAllocation<NiPoint2> &GetTextureSet(unsigned short) const;
     void AppendTextureSet(NiPoint2 *);
     bool HasTextures() const;

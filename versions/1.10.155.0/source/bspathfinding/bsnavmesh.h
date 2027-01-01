@@ -222,7 +222,7 @@ public:
     void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData> & apObstacle, const NiPoint3 & afFudge, BSScrapArray<unsigned short> & arRetTriangles);
     unsigned int AddObstacleUndoData(BSNavmeshObstacleUndoData * apUndoData);
     void RemoveObstacleUndoData(unsigned int aiUndoDataIndex);
-    unsigned int GetUndoDataCount() const;
+    unsigned int GetUndoDataCount() const { return Obstacles.QSize(); }
     NiPointer<BSNavmeshObstacleUndoData> & GetUndoDataByIndex(unsigned int);
     unsigned int GetUndoDataIndexForObstacle(const NiPointer<BSNavmeshObstacleData> & aBox);
     unsigned int GetUndoDataForObstacle(const NiPointer<BSNavmeshObstacleData> & aBox, BSNavmeshObstacleUndoData *& apRetUndoData);
@@ -238,7 +238,7 @@ public:
     unsigned int GetGridIndex(const NiPoint3 & arLoc) const;
     unsigned int GetGridIndicesForTriangle(unsigned short ausTriangleIndex, BSScrapArray<unsigned int> & arGridCells) const;
     const BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> & GetVertexArray() const { return Vertices; }
-    const BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> & GetTriangleArray() const;
+    const BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> & GetTriangleArray() const { return Triangles; }
     const BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> & GetEdgeExtraInfoArray() const { return ExtraEdgeInfo; }
     void SetEdgeExtraInfoArray(BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> &);
     const BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator> & GetDoorPortalArray() const;
@@ -249,7 +249,9 @@ public:
     void RemoveDisabledWaypoints();
     void ClipByPlane(const NiPoint3 & arPlaneNormal, const float afPlaneDistance, const float afVertWeldDistance);
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> & QWaypoints() { return WaypointsA; }
-    const BSTHashMap<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> & QPrecuts() const;
+    const BSTHashMap<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> & QPrecuts() const {
+        return Precuts;
+    }
     void AddPrecut(const unsigned int aPrecutID, const unsigned short aTriangleIndex);
     void RemovePrecutsForTriangle(const unsigned short aTriangleIndex);
     void RemovePrecutsForID(const unsigned int aPrecutID);

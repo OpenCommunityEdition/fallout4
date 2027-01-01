@@ -293,7 +293,7 @@ public:
         };
         class ArrVisitor {
         public:
-            virtual ~ArrVisitor();
+            virtual ~ArrVisitor() {}
             virtual void Visit(unsigned int, const Scaleform::GFx::Value &) = 0;
         };
         virtual ~ObjectInterface() { }

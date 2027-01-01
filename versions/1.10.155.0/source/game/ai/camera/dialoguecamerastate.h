@@ -38,8 +38,8 @@ public:
     virtual void HandleEvent(const MouseMoveEvent * apEvent);
     virtual void HandleEvent(const ThumbstickEvent * apEvent);
     virtual void HandleEvent(const ButtonEvent * apEvent);
-    int QCameraAction() const;
-    BGSCameraPath * QCameraPath() const;
+    int QCameraAction() const { return eDialogueCameraAction; }
+    BGSCameraPath * QCameraPath() const { return pCameraPath; }
     virtual void GetRotation(NiQuaternion & arRotation) const;
     virtual void GetTranslation(NiPoint3 & arTranslation) const;
     void SetCameraRotation(float afXRot, float afYRot, float afZRot);
@@ -48,19 +48,19 @@ public:
     void SetPlayOpening(bool abPlayOpening);
     void SetEnteredFrom1stP(bool abEnteredFrom1stP);
     void SetAllow1stP(bool abAllow1stP);
-    BSSimpleList<BGSCameraShot *> * GetCameraList() const;
-    BGSCameraShot * GetCurrentCamera() const;
-    float GetCurrentCameraTimer() const;
-    float GetCurrentCameraMinTimer() const;
+    BSSimpleList<BGSCameraShot *> * GetCameraList() const { return pCameraList; }
+    BGSCameraShot * GetCurrentCamera() const { return pCamera; }
+    float GetCurrentCameraTimer() const { return fCameraTimer; }
+    float GetCurrentCameraMinTimer() const { return fCameraMinTimer; }
     float GetCurrentPlaybackTimer() const { return fPlaybackTimer; }
-    float GetNextSceneTimer() const;
+    float GetNextSceneTimer() const { return fNextSceneTimer; }
     const NiPointer<Actor> & QAttacker() const;
     const NiPointer<TESObjectREFR> & QTarget() const { return spDialogueTarget; }
     const NiPointer<TESObjectREFR> & QSpeaker() const { return spDialogueSpeaker; }
     const NiPointer<TESObjectREFR> & QListener() const { return spDialogueListener; }
     const NiPointer<TESObjectREFR> & QPrimary() const { return spDialoguePrimary; }
     const NiPointer<TESObjectREFR> & QEventCamRef() const { return spDialogueEventCamRef; }
-    const NiPointer<TESObjectREFR> & QEventCamTargetRef() const;
+    const NiPointer<TESObjectREFR> & QEventCamTargetRef() const { return spDialogueEventCamTargetRef; }
     bool QEnteredFrom1stP() const { return bEnteredFrom1stP; }
     bool QAllow1stP() const { return bAllow1stP; }
     void PlayEventCamera(BGSCameraShot * apCameraList, TESObjectREFR * apLocationRef, TESObjectREFR * apTargetRef);

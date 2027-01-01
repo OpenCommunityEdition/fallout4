@@ -97,7 +97,7 @@ public:
     static void InitSDM();
     static void KillSDM();
     NiLight * GetLight() const { return spLight; }
-    float GetLuminance() const;
+    float GetLuminance() const { return fLuminance; }
     float UpdateLuminance(NiCamera * apCamera);
     float GetLuminanceAtPoint(const NiPoint3 & apPoint, NiLight * apIgnore);
     float GetLuminanceToBound(NiBound * apBound);
@@ -116,8 +116,8 @@ public:
     float GetLODDimmer() const { return fLODDimmer; }
     unsigned int GetFrustumCull() { return usFrustumCull; }
     void SetFrustumCull(unsigned int uiCull) { usFrustumCull = uiCull; }
-    void ShowDebugTexture(bool abShow);
-    bool QShowDebugTexture();
+    void ShowDebugTexture(bool abShow) { bShowDebugTexture = abShow; }
+    bool QShowDebugTexture() { return bShowDebugTexture; }
     void InsertUnusedFence();
     void RemoveUnusedGeom();
     void ClearRenderPasses();

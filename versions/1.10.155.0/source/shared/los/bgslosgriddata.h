@@ -9,7 +9,7 @@ class BGSLOSQuadGrid;
 class BGSLOSGridData {
 public:
     const NiPointer<BGSLOSQuadGrid> & QGrid() const;
-    const NiPointer<BGSLOSData> & QLOSData() const;
+    const NiPointer<BGSLOSData> & QLOSData() const { return spLOSData; }
     void SetGrid(BGSLOSQuadGrid *apGrid) { spGrid = apGrid; }
     void SetLOSData(BGSLOSData *apLOSData) { spLOSData = apLOSData; }
 protected:

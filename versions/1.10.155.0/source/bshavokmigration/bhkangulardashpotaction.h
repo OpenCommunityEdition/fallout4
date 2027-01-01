@@ -16,7 +16,7 @@ template <class T> class NiTPrimitiveArray;
 struct hkAngularDashpotActionCinfo : public hkBinaryActionCinfo {
     hkAngularDashpotActionCinfo();
     void WriteCInfo(NiStream &arStream) const;
-    bhkVector4 m_rotation;
+    __declspec(align(16)) bhkVector4 m_rotation;
     float m_strength;
     float m_damping;
 };

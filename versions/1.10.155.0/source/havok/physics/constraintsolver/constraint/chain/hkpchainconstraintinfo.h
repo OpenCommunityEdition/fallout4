@@ -22,7 +22,7 @@ class hkpVelocityAccumulatorOffset {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpVelocityAccumulatorOffset);
     hkpVelocityAccumulatorOffset(const hkpVelocityAccumulator *, const hkpVelocityAccumulator *);
-    hkpVelocityAccumulatorOffset();
+    hkpVelocityAccumulatorOffset() {}
     const hkpVelocityAccumulator &getAccumulator(const hkpVelocityAccumulator *);
     hkpVelocityAccumulator &getAccumulator(hkpVelocityAccumulator *);
     unsigned int m_offset;

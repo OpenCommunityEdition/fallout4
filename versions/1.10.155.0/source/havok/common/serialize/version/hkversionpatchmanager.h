@@ -122,7 +122,7 @@ public:
     int getClassVersion(unsigned __int64) const;
     int getPatchIndex(unsigned __int64 uid) const { return m_patchIndexFromUid.getWithDefault(uid, -1); }
     const PatchInfo *getPatch(int patchIndex) const { return m_patchInfos[patchIndex]; }
-    int getNumPatches() const;
+    int getNumPatches() const { return m_patchInfos.getSize(); }
     int findLastPatchIndexForUid(unsigned __int64, unsigned int) const;
     void clearPatches();
     void clearProductPatches(const char *);

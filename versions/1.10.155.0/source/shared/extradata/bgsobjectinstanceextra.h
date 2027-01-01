@@ -125,8 +125,8 @@ public:
             const BGSMod::Attachment::Mod *pcurrentmod = 0;
             unsigned char ccurrentrank = 1;
             BGSMod::Property::OP efilter = abInOpOrder ? BGSMod::Property::OP_SET : BGSMod::Property::OP_COUNT;
-            bool bfoundadd = false;
             bool bfoundmul = false;
+            bool bfoundadd = false;
             auto propvisitor = [&](const BGSMod::Property::Mod &arProp) -> BSContainer::ForEachResult {
                 if (efilter != BGSMod::Property::OP_COUNT) {
                     if (arProp.QOp() == BGSMod::Property::OP_MUL)
@@ -134,15 +134,16 @@ public:
                     else if (arProp.QOp() == BGSMod::Property::OP_ADD)
                         bfoundadd = true;
                 }
+                BSContainer::ForEachResult eresult = BSContainer::Continue;
                 if (efilter == BGSMod::Property::OP_COUNT || arProp.QOp() == efilter)
-                    return arFunctor(pcurrentmod, arProp, ccurrentrank);
-                return BSContainer::Continue;
+                    eresult = arFunctor(pcurrentmod, arProp, ccurrentrank);
+                return eresult;
             };
 
-            BSScrapArray<char> priorityA;
-            priorityA.Add(0);
+            BSScrapArray<char> priorityA(32);
+            priorityA.Add(static_cast<char>(0));
             if (abInOpOrder) {
-                ForEachAttachmentAndIndex([&priorityA](const BGSMod::Attachment::Mod &arMod, unsigned char) -> BSContainer::ForEachResult {
+                ForEachAttachmentAndIndex([&priorityA](const BGSMod::Attachment::Mod &arMod, unsigned int) -> BSContainer::ForEachResult {
                     char cnewpri = arMod.QPriority();
                     unsigned int uiindex;
                     for (uiindex = 0; uiindex < priorityA.QSize(); ++uiindex) {
@@ -160,12 +161,13 @@ public:
                 }, true);
             }
 
-            for (unsigned int uiindex = 0; uiindex < priorityA.QSize(); ++uiindex) {
+            unsigned int uiindex = 0;
+            while (uiindex < priorityA.QSize()) {
                 char cpri = priorityA[uiindex];
+                ++uiindex;
                 efilter = abInOpOrder ? BGSMod::Property::OP_SET : BGSMod::Property::OP_COUNT;
-                bfoundadd = false;
-                bfoundmul = false;
-                for (unsigned int uipass = 0; uipass < BGSMod::Property::OP_COUNT; ++uipass) {
+                unsigned int uipass = 0;
+                while (uipass < BGSMod::Property::OP_COUNT) {
                     if (apObject && cpri == 0) {
                         const BGSMod::Template::Item *pitem = GetItem(*apObject);
                         while (pitem) {
@@ -187,12 +189,14 @@ public:
 
                     if (!abInOpOrder)
                         break;
-                    if (uipass == 0) {
+                    ++uipass;
+                    if (uipass == BGSMod::Property::OP_MUL) {
                         if (!bfoundmul)
-                            ++uipass;
-                        efilter = BGSMod::Property::OP_MUL;
+                            uipass = BGSMod::Property::OP_ADD;
+                        else
+                            efilter = BGSMod::Property::OP_MUL;
                     }
-                    if (uipass == 1) {
+                    if (uipass == BGSMod::Property::OP_ADD) {
                         if (!bfoundadd)
                             break;
                         efilter = BGSMod::Property::OP_ADD;

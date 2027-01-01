@@ -5,7 +5,7 @@
 class hkpWorld;
 struct hkpToiEvent;
 
-class hkpBackstepSimulation : public hkpContinuousSimulation {
+class __declspec(align(16)) hkpBackstepSimulation : public hkpContinuousSimulation {
 public:
     enum BackstepMode {
         SIMPLE,

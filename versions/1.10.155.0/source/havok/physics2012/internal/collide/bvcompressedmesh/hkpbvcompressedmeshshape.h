@@ -82,5 +82,5 @@ protected:
     hkArray<unsigned int, hkContainerHeapAllocator> m_collisionFilterInfoPalette;
     hkArray<unsigned int, hkContainerHeapAllocator> m_userDataPalette;
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_userStringPalette;
-    unsigned char m_tree[160];
+    __declspec(align(16)) unsigned char m_tree[160];
 };

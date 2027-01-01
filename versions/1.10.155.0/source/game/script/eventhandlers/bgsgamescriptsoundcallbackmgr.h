@@ -34,7 +34,7 @@ public:
 private:
     void HandleSoundCompletion(unsigned int auiSoundHandleID, bool abSucceeded);
     static void SoundCompletionCallback(void *apContext, bool abSucceeded);
-    BSSpinLock kWaitingOnSoundFinishedLock;
+    mutable BSSpinLock kWaitingOnSoundFinishedLock;
     BSTHashMap<unsigned int, BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts>, BSTDefaultScatterTable> kWaitingOnSoundFinished;
 };
 

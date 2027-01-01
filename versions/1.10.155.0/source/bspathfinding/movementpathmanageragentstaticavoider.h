@@ -53,7 +53,7 @@ public:
     virtual void EnableDebugRendering();
     virtual void DisableDebugRendering();
 #endif
-    const MovementErrorTracker & QErrorTracker() const;
+    const MovementErrorTracker & QErrorTracker() const { return ErrorTracker; }
 private:
     unsigned int MyID;  // 0x30
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0x38

@@ -282,7 +282,7 @@ public:
     };
     class KillAllFunctor {
     public:
-        KillAllFunctor();
+        KillAllFunctor() {}
         BSContainer::ForEachResult operator()(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > & aspProjectile) const;
     };
     typedef unsigned __int64 ProjectileFlags;

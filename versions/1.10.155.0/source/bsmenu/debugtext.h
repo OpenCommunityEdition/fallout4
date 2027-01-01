@@ -50,7 +50,7 @@ public:
     static DebugText * Instance(bool abCreate);
     static void Free();
     static void ToggleDebugPages();
-    static bool QDebugPagesShown();
+    static bool QDebugPagesShown() { return bDebugPages; }
     static void ToggleFullHelp();
     static bool QFullHelpShown() { return bFullHelp; }
     static void ResetDebugMenu();

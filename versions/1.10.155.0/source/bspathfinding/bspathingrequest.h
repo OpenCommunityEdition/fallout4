@@ -228,7 +228,7 @@ public:
     MovementActorAvoidanceParameters & QActorAvoidanceParameters();
     const MovementActorAvoidanceParameters & QActorAvoidanceParameters() const;
     BSPathingActorAttributes & QActorAttributes() { return ActorAttributes; }
-    const BSPathingActorAttributes & QActorAttributes() const;
+    const BSPathingActorAttributes & QActorAttributes() const { return ActorAttributes; }
     void SetActorAvoidanceParametersAllActors();
     void SetActorAvoidanceParametersNoActor();
     void SetActorAvoidanceParametersIgnoreOneActor(unsigned int aiActorID);

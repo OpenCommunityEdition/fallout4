@@ -275,7 +275,7 @@ public:
     ValueIteratorBase(const std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const Json::Value::CZString, Json::Value> > > > &);
     ValueIteratorBase();
     bool operator==(const Json::ValueIteratorBase &) const;
-    bool operator!=(const Json::ValueIteratorBase & other) const;
+    bool operator!=(const Json::ValueIteratorBase & other) const { return !isEqual(other); }
     int operator-(const Json::ValueIteratorBase &) const;
     Json::Value key() const;
     unsigned int index() const;
@@ -327,11 +327,14 @@ public:
     ValueIterator(const Json::ValueConstIterator &);
     ValueIterator();
     Json::ValueIterator & operator=(const Json::ValueIterator &);
-    Json::ValueIterator & operator++();
+    Json::ValueIterator & operator++() {
+        increment();
+        return *this;
+    }
     Json::ValueIterator operator++(int);
     Json::ValueIterator & operator--();
     Json::ValueIterator operator--(int);
-    Json::Value & operator*() const;
+    Json::Value & operator*() const { return deref(); }
     Json::Value * operator->() const;
 };
 

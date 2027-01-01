@@ -82,7 +82,11 @@ struct DetectionFormulaData {
     bool bFlying;  // 0x71
 };
 
-float GetDetectionPriorityThreshold(DETECTION_PRIORITY aePriority);
+extern float fPriorityThresholds[][2];
+
+inline float GetDetectionPriorityThreshold(DETECTION_PRIORITY aePriority) {
+    return fPriorityThresholds[aePriority][1];
+}
 
 struct DetectionData : public DetectionFormulaData {
     DetectionData();

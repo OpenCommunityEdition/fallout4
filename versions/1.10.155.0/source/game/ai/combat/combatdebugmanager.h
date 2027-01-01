@@ -1,11 +1,16 @@
 #pragma once
 #include "bscore/bstsingleton.h"
 #ifdef BETAVERSION
+#include <limits.h>
+#include "bscore/bsassert.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorycontexttracker.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatobject.h"
@@ -38,6 +43,9 @@ class Projectile;
 #endif
 #ifdef BETAVERSION
 #include "game/ai/combat/combatdefs.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatDebugManager.h"
 #endif
 
 class BGSLoadGameBuffer;
@@ -54,8 +62,9 @@ public:
     typedef BSTTuple<AITimeStamp, NiPointer<T> > DebugDataItem;
     typedef BSTArray<BSTTuple<AITimeStamp, NiPointer<T> >, BSTArrayHeapAllocator> DebugDataArray;
     typedef BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArray<BSTTuple<AITimeStamp, NiPointer<T> >, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> DebugDataMap;
-    CombatDebugDataMap(unsigned int auiMaxCount, float afMaxTime);
-    ~CombatDebugDataMap();
+    CombatDebugDataMap(unsigned int auiMaxCount, float afMaxTime)
+        : uiActiveIndex(UINT_MAX), uiActiveSecondaryIndex(UINT_MAX), uiActiveTertiaryIndex(UINT_MAX), uiMaxCount(auiMaxCount), fMaxTime(afMaxTime) {}
+    ~CombatDebugDataMap() {}
     void AddDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const NiPointer<T> &arspDebugData);
     void RemoveDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void UpdateDebugData() const;
@@ -63,15 +72,37 @@ public:
     T *GetLastDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
     unsigned int GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
     T *GetActiveDebugData() const;
-    void SetActiveActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    void SetActiveIndex(unsigned int auiIndex);
-    void SetActiveSecondaryIndex(unsigned int auiIndex);
-    void SetActiveTertiaryIndex(unsigned int auiIndex);
-    unsigned int QActiveIndex() const;
-    unsigned int QActiveSecondaryIndex() const;
-    unsigned int QActiveTertiaryIndex() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActiveActor() const;
-    BSReadWriteLock &QLock() const;
+
+    // What is shown: the data of one actor, and of those one item, or the last when none is chosen.
+    void SetActiveActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) {
+        hActiveActor = ahActor;
+        uiActiveIndex = UINT_MAX;
+        uiActiveSecondaryIndex = UINT_MAX;
+        uiActiveTertiaryIndex = UINT_MAX;
+    }
+
+    void SetActiveIndex(unsigned int auiIndex) {
+        uiActiveIndex = auiIndex;
+        uiActiveSecondaryIndex = UINT_MAX;
+        uiActiveTertiaryIndex = UINT_MAX;
+    }
+
+    void SetActiveSecondaryIndex(unsigned int auiIndex) {
+        uiActiveIndex = uiActiveIndex == UINT_MAX ? GetLastDebugDataIndex(hActiveActor) : uiActiveIndex;
+        uiActiveSecondaryIndex = auiIndex;
+        uiActiveTertiaryIndex = UINT_MAX;
+    }
+
+    void SetActiveTertiaryIndex(unsigned int auiIndex) {
+        uiActiveIndex = uiActiveIndex == UINT_MAX ? GetLastDebugDataIndex(hActiveActor) : uiActiveIndex;
+        uiActiveTertiaryIndex = auiIndex;
+    }
+
+    unsigned int QActiveIndex() const { return uiActiveIndex; }
+    unsigned int QActiveSecondaryIndex() const { return uiActiveSecondaryIndex; }
+    unsigned int QActiveTertiaryIndex() const { return uiActiveTertiaryIndex; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActiveActor() const { return hActiveActor; }
+    BSReadWriteLock &QLock() const { return Lock; }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -82,13 +113,13 @@ protected:
     unsigned int uiActiveTertiaryIndex;
     unsigned int uiMaxCount;
     float fMaxTime;
-    BSReadWriteLock Lock;
+    mutable BSReadWriteLock Lock;
 };
 
 class CombatDebugTask : public CombatObject {
 public:
     virtual bool Update(TESObjectREFR &) = 0;
-    virtual ~CombatDebugTask();
+    virtual ~CombatDebugTask() {}
 };
 
 class CombatDebugTaskArray : public BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>, public NiRefObject {
@@ -97,7 +128,7 @@ class CombatDebugTaskArray : public BSTArray<NiPointer<CombatDebugTask>, BSTArra
 class CombatDebugManager : public BSTSingletonSDM<CombatDebugManager, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct AnticipatedLocationSample {
-        AnticipatedLocationSample();
+        AnticipatedLocationSample() : AnticipatedLocation(NiPoint3::ZERO), ActualLocation(NiPoint3::ZERO), fTimeStamp(0.0f) {}
         NiPoint3 AnticipatedLocation;
         NiPoint3 ActualLocation;
         AITimeStamp fTimeStamp;
@@ -108,15 +139,15 @@ public:
     void Debug(const char *apInput, TESObjectREFR *apRef);
     void ToggleDebug(const char *apInput, TESObjectREFR *apRef);
     void SetToggleCommandValue(const CombatToggleDebugCommand &arCommand, bool abValue);
-    CombatDebugDataMap<CombatPathingDebugData> *QPathingDebugMap();
-    CombatDebugDataMap<CombatCoverSearchDebugData> *QCoverSearchDebugMap();
-    CombatDebugDataMap<CombatCoveredPathDebugData> *QCoveredPathDebugMap();
-    CombatDebugDataMap<CombatMeleeDebugData> *QMeleeDebugMap();
-    CombatDebugDataMap<CombatProjectileDebugData> *QProjectileDebugMap();
-    CombatDebugDataMap<CombatAcquireSearchDebugData> *QAcquireSearchDebugMap();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDebugReference() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QDebugActor() const;
-    const NiPointer<NiNode> &QDebugGeometry() const;
+    CombatDebugDataMap<CombatPathingDebugData> *QPathingDebugMap() { return &PathingDebugMap; }
+    CombatDebugDataMap<CombatCoverSearchDebugData> *QCoverSearchDebugMap() { return &CoverSearchDebugMap; }
+    CombatDebugDataMap<CombatCoveredPathDebugData> *QCoveredPathDebugMap() { return &CoveredPathDebugMap; }
+    CombatDebugDataMap<CombatMeleeDebugData> *QMeleeDebugMap() { return &MeleeDebugMap; }
+    CombatDebugDataMap<CombatProjectileDebugData> *QProjectileDebugMap() { return &ProjectileDebugMap; }
+    CombatDebugDataMap<CombatAcquireSearchDebugData> *QAcquireSearchDebugMap() { return &AcquireSearchDebugMap; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDebugReference() const { return hDebugReference; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QDebugActor() const { return hDebugActor; }
+    const NiPointer<NiNode> &QDebugGeometry() const { return spDebugGeometry; }
     void AddActor(Actor *apActor);
     void RemoveActor(Actor *apActor);
     void ProcessEvent(const CombatProjectileFiredEvent &arEvent);
@@ -200,6 +231,96 @@ protected:
     CombatDebugDataMap<CombatAcquireSearchDebugData> AcquireSearchDebugMap;
     BSTHashMap<unsigned int, NiPointer<CombatDebugTaskArray>, BSTDefaultScatterTable> DebugTaskMap;
 };
+
+template <class T>
+void CombatDebugDataMap<T>::AddDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const NiPointer<T> &arspDebugData) {
+    AutoMemContext tempMemContext(MC_DEBUG_DATA, true, BS_FILE, 281);
+    BSScrapArray<NiPointer<T> > removedItemArray;
+    if (arspDebugData) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoWriteLock(Lock);
+        DebugDataArray *parray;
+        if (!Map.GetAt(ahActor, parray)) {
+            parray = new DebugDataArray;
+            Map.SetAt(ahActor, parray);
+        } else {
+            // What is too much or too old goes, but not before the lock is given back.
+            unsigned int uiremoveCount = parray->QSize() > uiMaxCount ? parray->QSize() - uiMaxCount : 0;
+            for (unsigned int i = uiremoveCount; i < parray->QSize(); i++) {
+                if (parray->GetAt(i).First.ElapsedTime() > fMaxTime)
+                    uiremoveCount = i + 1;
+                else
+                    break;
+            }
+
+            if (uiremoveCount > 0) {
+                for (unsigned int i = 0; i < uiremoveCount; i++)
+                    removedItemArray.Add(parray->GetAt(i).Second);
+                parray->Remove(0, uiremoveCount);
+                if (ahActor == hActiveActor && uiActiveIndex != UINT_MAX)
+                    uiActiveIndex = uiActiveIndex >= uiremoveCount ? uiActiveIndex - uiremoveCount : UINT_MAX;
+            }
+        }
+
+        parray->Add(AITimeStamp(AITimer::QTimer()), arspDebugData);
+    }
+}
+
+template <class T>
+void CombatDebugDataMap<T>::RemoveDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) {
+    AutoMemContext tempMemContext(MC_DEBUG_DATA, true, BS_FILE, 332);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoWriteLock(Lock);
+    DebugDataArray *parray = nullptr;
+    if (Map.RemoveAt(ahActor, parray))
+        delete parray;
+}
+
+template <class T>
+void CombatDebugDataMap<T>::UpdateDebugData() const {
+    Map.ForEach([](const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, DebugDataArray *apArray) -> BSContainer::ForEachResult {
+        apArray->ForEach([](DebugDataItem &arItem) -> BSContainer::ForEachResult {
+            arItem.Second->Update();
+            return BSContainer::Continue;
+        });
+        return BSContainer::Continue;
+    });
+}
+
+template <class T>
+typename CombatDebugDataMap<T>::DebugDataArray *CombatDebugDataMap<T>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(Lock);
+    DebugDataArray *pdebugDataArray = nullptr;
+    Map.GetAt(ahActor, pdebugDataArray);
+    return pdebugDataArray;
+}
+
+template <class T>
+T *CombatDebugDataMap<T>::GetLastDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(Lock);
+    DebugDataArray *pdebugDataArray;
+    return Map.GetAt(ahActor, pdebugDataArray) && pdebugDataArray && !pdebugDataArray->QEmpty() ? pdebugDataArray->GetLast().Second : NiPointer<T>();
+}
+
+template <class T>
+unsigned int CombatDebugDataMap<T>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(Lock);
+    DebugDataArray *pdebugDataArray;
+    return Map.GetAt(ahActor, pdebugDataArray) && pdebugDataArray ? pdebugDataArray->QSize() - 1 : UINT_MAX;
+}
+
+template <class T>
+T *CombatDebugDataMap<T>::GetActiveDebugData() const {
+    T *pdebugData = nullptr;
+    if (hActiveActor) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(Lock);
+        DebugDataArray *pdebugDataArray;
+        if (Map.GetAt(hActiveActor, pdebugDataArray)) {
+            unsigned int uiindex = BSMIN(uiActiveIndex, pdebugDataArray->QSize() - 1);
+            pdebugData = pdebugDataArray->GetAt(uiindex).Second;
+        }
+    }
+    return pdebugData;
+}
+
 #else
 class CombatDebugManager : public BSTSingletonSDM<CombatDebugManager, BSTSingletonSDMOpStaticBuffer> {
 public:

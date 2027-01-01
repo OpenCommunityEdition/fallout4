@@ -268,10 +268,12 @@ public:
     static bool IsSilhouetteRenderMode(unsigned int auiRenderMode) { return auiRenderMode + 4294967274 <= 1; }
     static unsigned int GetRenderMode() { return usRenderMode; }
     static void SetDebugMode(BSShaderManager::etRenderMode aeDebugMode) { St.usDebugMode = aeDebugMode; }
-    static void SetDebugChannels(unsigned int auiWriteMask);
+    static void SetDebugChannels(unsigned int auiWriteMask) { St.uiDebugColorWrite = auiWriteMask; }
     static BSShaderManager::etRenderMode GetDebugMode() { return St.usDebugMode; }
-    static unsigned int GetDebugChannels();
-    static bool IsDebugColorMode();
+    static unsigned int GetDebugChannels() { return St.uiDebugColorWrite; }
+    static bool IsDebugColorMode() {
+        return St.usDebugMode >= BSSM_RENDER_NUMSHADOWLIGHTS && St.usDebugMode <= BSSM_RENDER_FADENODETRIDEBUG;
+    }
     static void SetFlatAmbientColor(const NiColor & arColor);
     static void SetDirectionalAmbientColors(const NiColor (*aColorA)[2], const NiColor & arSpecularTint, float afFresnelTerm);
     static void GetDirectionalAmbientColors(NiColor (*aOutColorsA)[2], bool abOriginalSettings);
@@ -283,7 +285,7 @@ public:
     static bool QAmbientSpecularEnabled();
     static bool GetRenderFlag(unsigned int);
     static void SetRenderFlag(unsigned int, bool);
-    static void EnableImageSpaceEffects(bool abEnable);
+    static void EnableImageSpaceEffects(bool abEnable) { bImageSpaceEffects = abEnable; }
     static bool GetImageSpaceEffects();
     static void SetTintMipMaps(bool);
     static bool GetTintMipMaps();

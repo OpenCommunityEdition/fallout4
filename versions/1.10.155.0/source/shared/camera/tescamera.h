@@ -21,7 +21,7 @@ protected:
 public:
     TESCamera();
     void AddRotationInput(float afPitch, float afYaw);
-    const BSTPoint2<float, BSTPointDefaultOps<float> > & QRotationInput();
+    const BSTPoint2<float, BSTPointDefaultOps<float> > & QRotationInput() { return RotationInput; }
     void AddTranslationInput(float afX, float afY, float afZ);
     const BSTPoint3<float, BSTPointDefaultOps<float> > & QTranslationInput() { return TranslationInput; }
     void AddZoomInput(float afZoom);

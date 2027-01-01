@@ -26,10 +26,10 @@ public:
     void setCoreFromWorldMatrix(const hkMatrix3f &rot);
     void setCoreFromWorldMatrixToIdentity();
     const hkRotationf &getCoreFromWorldMatrix() const;
-    const hkVector4f &getSumLinearVel() const;
-    hkVector4f &getSumLinearVel();
-    const hkVector4f &getSumAngularVel() const;
-    hkVector4f &getSumAngularVel();
+    const hkVector4f &getSumLinearVel() const { return m_scratch0; }
+    hkVector4f &getSumLinearVel() { return m_scratch0; }
+    const hkVector4f &getSumAngularVel() const { return m_scratch1; }
+    hkVector4f &getSumAngularVel() { return m_scratch1; }
     const hkQuaternionf &getCoreFromWorldQuaternion() const;
     hkQuaternionf &getCoreFromWorldQuaternion();
     void convertToSolverType();

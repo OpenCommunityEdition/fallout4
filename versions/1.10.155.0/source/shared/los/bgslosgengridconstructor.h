@@ -30,14 +30,28 @@ public:
     const BGSLOSGenQuadGroup *QQuadGroup(unsigned int auiIndex) const { return QuadGroupArray[auiIndex]; }
     const BGSLOSGenQuadGroup *QQuadGroupByIndex(unsigned int auiIndex) const { return QuadGroupArray[pQuadGroupNewIndexArray[auiIndex]]; }
     void SetGridData(BGSLOSQuadGrid *apGrid, BGSLOSData *apLOSData);
-    void SetDimensions(const BSTPoint2<int, BSTPointDefaultOps<int> > &arDimensions);
-    void SetMinGridCorner(const BSTPoint2<int, BSTPointDefaultOps<int> > &arMinGridCorner);
-    void SetMinCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > &arMinCorner);
-    void SetMaxCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > &arMaxCorner);
-    const BSTPoint2<int, BSTPointDefaultOps<int> > &QDimensions() const;
-    const BSTPoint2<int, BSTPointDefaultOps<int> > &QMinGridCorner() const;
-    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMinCorner() const;
-    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const;
+    void SetDimensions(const BSTPoint2<int, BSTPointDefaultOps<int> > &arDimensions) {
+        Dimensions.x = arDimensions.x;
+        Dimensions.y = arDimensions.y;
+    }
+    void SetMinGridCorner(const BSTPoint2<int, BSTPointDefaultOps<int> > &arMinGridCorner) {
+        MinGridCorner.x = arMinGridCorner.x;
+        MinGridCorner.y = arMinGridCorner.y;
+    }
+    void SetMinCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > &arMinCorner) {
+        MinCorner.x = arMinCorner.x;
+        MinCorner.y = arMinCorner.y;
+        MinCorner.z = arMinCorner.z;
+    }
+    void SetMaxCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > &arMaxCorner) {
+        MaxCorner.x = arMaxCorner.x;
+        MaxCorner.y = arMaxCorner.y;
+        MaxCorner.z = arMaxCorner.z;
+    }
+    const BSTPoint2<int, BSTPointDefaultOps<int> > &QDimensions() const { return Dimensions; }
+    const BSTPoint2<int, BSTPointDefaultOps<int> > &QMinGridCorner() const { return MinGridCorner; }
+    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMinCorner() const { return MinCorner; }
+    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const { return MaxCorner; }
     const BGSLOSGridData *QGridData() const { return &GridData; }
     unsigned short QReorderedIndex(unsigned int ausOldIndex) const { return pQuadGroupReorderedIndexArray[ausOldIndex]; }
     unsigned short QOriginalIndex(unsigned int ausNewIndex) const { return pQuadGroupOriginalIndexArray[ausNewIndex]; }

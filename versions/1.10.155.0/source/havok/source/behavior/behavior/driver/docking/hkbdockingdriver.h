@@ -17,10 +17,10 @@ public:
     void setWorldFromReference(const hkQsTransformf &);
     void updateWorldFromReference(const hkQsTransformf &);
     const hkQsTransformf & getWorldFromReference() const { return m_worldFromNewReference; }
-    const hkQsTransformf & getLastTarget() const;
-    const hkQsTransformf & getFirstTarget() const;
-    const hkQsTransformf & getLastDesiredTarget() const;
-    float getLastBlendParam() const;
+    const hkQsTransformf & getLastTarget() const { return m_lastTarget; }
+    const hkQsTransformf & getFirstTarget() const { return m_firstTarget; }
+    const hkQsTransformf & getLastDesiredTarget() const { return m_lastDesiredTarget; }
+    float getLastBlendParam() const { return m_lastBlend; }
 protected:
     void getError(const hkQsTransformf &, const hkQsTransformf &, float, float, hkQsTransformf &);
 public:

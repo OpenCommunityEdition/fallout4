@@ -20,8 +20,9 @@ public:
             if (element) {
                 m_numElem--;
                 m_head = element->m_next;
+                return element;
             }
-            return element;
+            return 0;
         }
 
         FreeList::FreeElem *m_head;
@@ -50,7 +51,27 @@ public:
         return m_large_size_to_row_lut[(size - 1) >> 10];
     }
 
-    static int constSizeToRow(int);
+    static int constSizeToRow(int size) {
+        if (size <= 16) return 1;
+        if (size <= 32) return 2;
+        if (size <= 48) return 3;
+        if (size <= 64) return 4;
+        if (size <= 96) return 5;
+        if (size <= 128) return 6;
+        if (size <= 160) return 7;
+        if (size <= 192) return 8;
+        if (size <= 256) return 9;
+        if (size <= 320) return 10;
+        if (size <= 512) return 11;
+        if (size <= 640) return 12;
+        if (size <= 1024) return 13;
+        if (size <= 2048) return 14;
+        if (size <= 4096) return 15;
+        if (size <= 8192) return 16;
+        __debugbreak();
+        return -1;
+    }
+
     int rowToSize(int row) const { return m_row_to_size_lut[row]; }
 protected:
     void *onRowEmpty(int);

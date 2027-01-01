@@ -185,7 +185,7 @@ public:
     bool GetInIronSights() const { return QGunSighted(); }
     void SetStance(ACTOR_STANCE aeStance) { nStance = aeStance; }
     ACTOR_STANCE GetStance() const { return static_cast<ACTOR_STANCE>(nStance); }
-    ACTOR_STANCE_MODIFIER GetStanceModifier() const;
+    ACTOR_STANCE_MODIFIER GetStanceModifier() const { return static_cast<ACTOR_STANCE_MODIFIER>(QGunSighted()); }
     bool IsCrouching() const { return nStance - 1 <= 3; }
     bool IsInCover() const { return nStance - 2 <= 3; }
     bool IsInCrouchCover() const;

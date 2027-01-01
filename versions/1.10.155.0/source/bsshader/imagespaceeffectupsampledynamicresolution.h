@@ -23,6 +23,6 @@ public:
     virtual bool IsActive() const;
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectUpsampleDynamicResolution"; }
 #endif
 };

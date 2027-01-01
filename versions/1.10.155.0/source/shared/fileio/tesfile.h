@@ -134,7 +134,7 @@ public:
     unsigned int GetFileSize() const { return m_filesize; }
     const BSSystemFile::Info &GetFileData() const { return m_FileInfo; }
     void GetCreateTime(_SYSTEMTIME *ptime) const;
-    void GetLastWriteTime(_FILETIME *ft) const;
+    void GetLastWriteTime(_FILETIME *ft) const { *ft = m_FileInfo.ModifyTime; }
     void GetLastWriteTime(_SYSTEMTIME *ft) const;
     BSString *GetCreator();
     BSString *GetSummary();

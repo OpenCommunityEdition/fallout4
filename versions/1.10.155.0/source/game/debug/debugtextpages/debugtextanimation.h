@@ -65,7 +65,7 @@ public:
     static bool AddVariableFilter(const BSFixedString &arFilter);
     static bool RemoveVariableFilter(const BSFixedString &arFilter);
     static void ClearVariableFilters();
-    static void SetDependentManagerDebugID(int aiDependentManagerToDebug);
+    static void SetDependentManagerDebugID(int aiDependentManagerToDebug) { iDependentManagerID = aiDependentManagerToDebug; }
     static void RenderBehaviorNodes(IDebugText &arDebugText, const TESRace *apRace, const BShkbAnimationGraph &arhkbGraph);
     static void RenderBehaviorVariables(IDebugText &arDebugText, DEBUGTEXT_LOCATION aeLoc, DEBUGTEXT_JUSTIFY aeJustify,
                                         const BShkbAnimationGraph &arhkbGraph, const BSAnimationGraphManager &arGraphManager,

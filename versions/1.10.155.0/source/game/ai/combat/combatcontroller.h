@@ -140,7 +140,7 @@ public:
     bool CheckAim(const NiPoint3 & arLocation) const;
     bool CheckLOS(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arTargetLocation) const;
     bool CheckLOS(const ActorStance & arStance, const NiPoint3 & arLocation) const;
-    CombatViewController * QActiveViewController() const;
+    CombatViewController * QActiveViewController() const { return pActiveViewController; }
     void AddViewController(CombatViewController * apViewController);
     void RemoveViewController(CombatViewController * apViewController);
     bool GetViewLocation(NiPoint3 & arViewLocation) const;

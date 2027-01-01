@@ -36,7 +36,7 @@ struct hkpBvCompressedMeshShapeTree : public hkcdStaticMeshTree<hkcdStaticMeshTr
     static const hkInternalClassMember Members[];
 };
 
-struct hkpBvCompressedMeshShape_Internals : public hkpBvCompressedMeshShape {
+struct __declspec(align(16)) hkpBvCompressedMeshShape_Internals : public hkpBvCompressedMeshShape {
     struct PrimitiveData {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PrimitiveData);
         PrimitiveData(unsigned int);

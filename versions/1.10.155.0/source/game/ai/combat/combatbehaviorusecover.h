@@ -59,7 +59,7 @@ public:
     float CalculateSuppressiveFireScore(const CombatSuppressiveFireRequest & arRequest) const;
     bool StartSuppressiveFireBehavior(CombatSuppressiveFireRequest & arRequest);
     void StopSuppressiveFireBehavior();
-    const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const;
+    const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const { return spSuppressiveFireBehavior; }
     float QDuration() const { return UpdateTimer.ElapsedTime(); }
     float GetTimeInCover() const { return fEnteredCoverTimeStamp.ElapsedTime(); }
     void DisplayDebugText(const CombatDebugText & arDebugText) const;

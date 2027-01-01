@@ -39,7 +39,7 @@ public:
     virtual void Revert(BGSLoadFormBuffer *);
     float QSittingRotation() { return fSittingRotation; }
     void SetSittingRotation(float afNewRotation) { fSittingRotation = afNewRotation; }
-    float QSittingPitch();
+    float QSittingPitch() { return fSittingPitch; }
     void SetSittingPitch(float afValue) { fSittingPitch = afValue; }
     void GetDampeningOffset(NiPoint3 & arOffset) const {
         arOffset.x = DampeningOffset.x;

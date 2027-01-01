@@ -60,7 +60,10 @@ public:
     virtual void UpdateTransforms(NiUpdateData &arData);
     virtual void OnVisible(NiCullingProcess &kCuller);
     static bool SameTopology(NiAVObject *pkObj0, NiAVObject *pkObj1);
-    void RemoveAllChildren();
+    void RemoveAllChildren() {
+        m_kChildren.RemoveAll();
+        SetScenegraphChange();
+    }
     void CompactChildArray();
 
     // Calls the functor for each child until it returns Stop.

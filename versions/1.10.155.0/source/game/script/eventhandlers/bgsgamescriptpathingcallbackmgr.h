@@ -51,7 +51,7 @@ public:
     void DropAllRunningData();
 private:
     virtual BSEventNotifyControl ProcessEvent(const BSPathEvent &, BSTEventSource<BSPathEvent> *);
-    BSSpinLock kLatentCallsLock;
+    mutable BSSpinLock kLatentCallsLock;
     BSTHashMap<unsigned int, Internal::LatentPathingCallback, BSTDefaultScatterTable> LatentCalls;
 };
 

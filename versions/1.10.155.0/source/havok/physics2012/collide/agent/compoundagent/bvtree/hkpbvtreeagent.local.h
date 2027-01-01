@@ -13,5 +13,5 @@ public:
     const hkpShapeContainer *getShapeContainerB();
     const hkpShapeContainer *m_container;
     hkpCdBody m_bodyB;
-    hkpShapeBufferStorage m_shapeBuffer;
+    __declspec(align(16)) hkpShapeBufferStorage m_shapeBuffer;
 };

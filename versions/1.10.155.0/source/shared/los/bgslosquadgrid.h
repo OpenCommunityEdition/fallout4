@@ -16,8 +16,16 @@ public:
     const BSTPoint3<int, BSTPointDefaultOps<int> > & QMaxCorner() const;
     bool ContainsPoint(const BSTPoint3<int, BSTPointDefaultOps<int> > & arPoint) const;
 protected:
-    void SetMinCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > & arMinCorner);
-    void SetMaxCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > & arMaxCorner);
+    void SetMinCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > & arMinCorner) {
+        MinCorner.x = arMinCorner.x;
+        MinCorner.y = arMinCorner.y;
+        MinCorner.z = arMinCorner.z;
+    }
+    void SetMaxCorner(const BSTPoint3<int, BSTPointDefaultOps<int> > & arMaxCorner) {
+        MaxCorner.x = arMaxCorner.x;
+        MaxCorner.y = arMaxCorner.y;
+        MaxCorner.z = arMaxCorner.z;
+    }
 public:
     static const unsigned int OVERLAPPING_QUAD_FLAG = 0x8000;
 protected:

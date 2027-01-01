@@ -221,7 +221,7 @@ protected:
     float CalculateMaximumRange(CombatInventoryItem::CATEGORY aeCategory) const;
     float CalculateMaximumOptimalRange(CombatInventoryItem::CATEGORY aeCategory) const;
     float CalculateOptimalRange(float afOptimalRange) const;
-    float CalculateOptimalRange(const CombatInventoryItem * afOptimalRange) const;
+    float CalculateOptimalRange(const CombatInventoryItem * apItem) const { return CalculateOptimalRange(apItem->GetOptimalRange()); }
     float CalculateModifiedOptimalRange(const CombatInventoryItem * apItem) const;
     void VerifyEquippedItems();
     void SetupItemRestrictions();

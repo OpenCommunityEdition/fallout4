@@ -12,7 +12,7 @@ class hkpMoppSphereVirtualMachine : public hkpMoppVirtualMachine {
 public:
     struct hkpMoppSphereVirtualMachineQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppSphereVirtualMachineQuery);
-        int m_x;
+        __declspec(align(16)) int m_x;
         int m_y;
         int m_z;
         int m_radius;
@@ -30,7 +30,7 @@ public:
     void querySphereP4(const hkpMoppCode *, const hkSphere &, hkArray<hkpMoppPrimitiveInfo, hkContainerHeapAllocator> *);
 protected:
     void querySphereOnTree(const hkpMoppSphereVirtualMachineQuery *, const unsigned char *);
-    int m_x;
+    __declspec(align(16)) int m_x;
     int m_y;
     int m_z;
     int m_radius;

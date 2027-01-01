@@ -31,7 +31,7 @@ public:
     BGSLOSGenQuad(const BSTPoint2<int, BSTPointDefaultOps<int> > &arGridPoint, const NiPoint3 &arWorldCenter, unsigned short ausBaseHeight, unsigned short ausHeight, unsigned char aucValidDirections, TESObjectCELL *apCell, NiPoint3 *apQuadDirections);
     BGSLOSGenQuad() {}
     const NiPoint3 &QWorldCenter() const { return WorldCenter; }
-    const BSTPoint2<int, BSTPointDefaultOps<int> > &QGridPoint() const;
+    const BSTPoint2<int, BSTPointDefaultOps<int> > &QGridPoint() const { return GridPoint; }
     const NiPoint3 &QDirection(unsigned int auiDirection) const { return Directions[auiDirection]; }
     unsigned short QHeight() const { return usHeight; }
     unsigned short QBaseHeight() const { return usBaseHeight; }
@@ -69,7 +69,7 @@ protected:
 
 class BGSLOSGenQuadGroup : public BSTArray<const BGSLOSGenQuad *, BSTArrayHeapAllocator> {
 public:
-    BGSLOSGenQuadGroup();
+    BGSLOSGenQuadGroup() : usQuadGroupIndex(0xFFFF), usNextQuadGroupIndex(0xFFFF), usPrevQuadGroupIndex(0xFFFF) {}
     unsigned short QQuadGroupIndex() const { return usQuadGroupIndex; }
     void SetQuadGroupIndex(unsigned short ausQuadGroupIndex) { usQuadGroupIndex = ausQuadGroupIndex; }
     unsigned short QNextQuadGroupIndex() const { return usNextQuadGroupIndex; }

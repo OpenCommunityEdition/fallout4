@@ -95,5 +95,5 @@ protected:
     hkArray<Instance, hkContainerHeapAllocator> m_instances;
     hkArray<unsigned short, hkContainerHeapAllocator> m_instanceExtraInfos;
     hkpShapeKeyTable m_disabledLargeShapeKeyTable;
-    unsigned char m_tree[48];
+    __declspec(align(16)) unsigned char m_tree[48];
 };

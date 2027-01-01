@@ -23,7 +23,7 @@ struct hkpRayCastQueryJob : public hkJob {
 protected:
     hkpRayCastQueryJob(JobSubType, unsigned short);
 public:
-    hkSemaphore *m_semaphore;
+    __declspec(align(16)) hkSemaphore *m_semaphore;
     hkpCollisionQueryJobHeader *m_sharedJobHeaderOnPpu;
     unsigned int *m_jobDoneFlag;
     const hkpProcessCollisionInput *m_collisionInput;
@@ -69,7 +69,7 @@ struct hkpWorldRayCastBundleCommand {
     int m_numActiveRays;
     hkBool m_stopAfterFirstHit;
     hkpWorldRayCastOutput *m_results[4];
-    int m_numResultsOut[4];
+    __declspec(align(16)) int m_numResultsOut[4];
     hkBool m_useCollector;
 };
 

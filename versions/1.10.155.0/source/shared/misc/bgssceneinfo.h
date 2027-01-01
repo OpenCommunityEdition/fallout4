@@ -54,7 +54,7 @@ class BGSSceneInfo {
 public:
     class TextureUse : public BSShaderProperty::ForEachVisitor {
     public:
-        TextureUse();
+        TextureUse() {}
         virtual int operator()(NiTexture * apTexture);
     };
     virtual ~BGSSceneInfo();

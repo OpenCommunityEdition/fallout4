@@ -41,7 +41,7 @@ public:
     hkbBehaviorGraphInternalState(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag), m_nodeInternalStateInfos(flag), m_variableValueSet(flag) {}
 
-    hkbBehaviorGraphInternalState();
+    hkbBehaviorGraphInternalState() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator> m_nodeInternalStateInfos;  // 0x10
     hkRefPtr<hkbVariableValueSet> m_variableValueSet;  // 0x20

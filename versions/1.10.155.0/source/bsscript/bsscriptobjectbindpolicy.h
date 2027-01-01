@@ -30,7 +30,7 @@ struct IFindBoundObjectFunctor {
 private:
     IFindBoundObjectFunctor(const IFindBoundObjectFunctor &);
 public:
-    IFindBoundObjectFunctor();
+    IFindBoundObjectFunctor() {}
 private:
     IFindBoundObjectFunctor &operator=(const IFindBoundObjectFunctor &);
 };

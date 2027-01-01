@@ -21,7 +21,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectFullScreenColor"; }
 #endif
     static float FullScreenColorA[4];
 };

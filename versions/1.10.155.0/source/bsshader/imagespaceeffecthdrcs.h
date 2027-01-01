@@ -37,7 +37,7 @@ public:
     static void SetUsePipboyScreenMask(bool);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectHDRCS"; }
 #endif
     static bool bShowDebugTextures;
     static bool bEditor;

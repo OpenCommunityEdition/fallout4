@@ -67,7 +67,7 @@ public:
     void LockForDebugGeometry();
     void Begin(unsigned int auiSwapChain);
     void End();
-    void SkipNextPresent();
+    void SkipNextPresent() { bSkipNextPresent = true; }
     void Suspend();
     void Resume();
     void Flush();
@@ -342,7 +342,7 @@ public:
     ID3D11View * GetScaleformSurfaceType(unsigned int auiTarget);
     ID3D11View * GetScaleformDepthSurfaceType(unsigned int auiTarget);
     void GetScaleformRendererParameters(BSGraphics::ScaleformRendererParameters & aRendererParameters);
-    void SetResetRenderTargetsFunc(void (*apFunc)());
+    void SetResetRenderTargetsFunc(void (*apFunc)()) { ResetRenderTargets = apFunc; }
     void ProcessCommandBuffer(char ** apBuffer);
     void BuildTextureCommandBuffer(unsigned int auiSlot, BSGraphics::Texture ** apTexture, BSGraphics::TextureAddressMode aeAddressMode, BSGraphics::TextureFilterMode aeFilterMode, BSGraphics::CommandBufferTexture * apBuffer);
     void BuildVSStructuredBufferSRCommandBuffer(unsigned int aSlot, BSGraphics::StructuredBuffer * apStructuredBuffer, BSGraphics::CommandBufferShaderResource * apBufferSR);

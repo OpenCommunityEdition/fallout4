@@ -36,7 +36,7 @@ public:
     float GetFireConeRadius() const;
     void ApplyAimAdjust(NiPoint2 & arRecoilEulerRad);
     float QLastShotDeltaMs() const { return fLastShotDeltaMs; }
-    unsigned int QContinuousShots() const;
+    unsigned int QContinuousShots() const { return uiContinuousShots; }
     const Actor & QActor() const { return rActor; }
 private:
     AimModel & operator=(const AimModel &);

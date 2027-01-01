@@ -49,7 +49,7 @@ public:
     virtual void BorrowTextures(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectDepthOfFieldSplitScreen"; }
 #endif
     void DoStandard();
 protected:

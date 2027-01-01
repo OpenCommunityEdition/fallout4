@@ -27,7 +27,7 @@ private:
 
 class BSOverlayMenuData : public IUIMessageData {
 public:
-    BSOverlayMenuData(BSOverlayRenderInfo * apRenderInfo);
+    BSOverlayMenuData(BSOverlayRenderInfo * apRenderInfo) : pRenderInfo(apRenderInfo) {}
     BSOverlayRenderInfo * GetRenderInfo() const;
 private:
     BSOverlayRenderInfo * pRenderInfo;  // 0x18

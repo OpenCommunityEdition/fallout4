@@ -114,7 +114,7 @@ public:
     void SetEventNotificationCallback(void (*apCallback)(BSSystemUtility::EVENT_NOTIFICATION)) { pEventNotificationCallback = apCallback; }
     void SetFocusNotificationCallback(void (*)(bool));
     void SetUserAuthNotificationCallback(void (*apCallback)(int)) { pUserAuthNotificationCallback = apCallback; }
-    const unsigned int QMainThreadID() const;
+    const unsigned int QMainThreadID() const { return MainThreadID; }
     const bool QVisible() const;
     void SetLostFocus(bool abLostFocus);
     const bool QLostFocus() const { return bLostFocus; }

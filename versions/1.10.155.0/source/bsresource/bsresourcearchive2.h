@@ -153,7 +153,11 @@ public:
     virtual ~ReaderStream();
     unsigned __int64 QStartOffset() const;
     const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &QSource() const;
-    unsigned int QSizeInArchive() const;
+    unsigned int QSizeInArchive() const {
+        if ((Flags & 0x300) != 0)
+            return CompressedSize;
+        return UncompressedSize;
+    }
 private:
     const BSResource::Archive2::ReaderStream & operator=(const BSResource::Archive2::ReaderStream &);
     virtual void DoClone(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arspResult) const;

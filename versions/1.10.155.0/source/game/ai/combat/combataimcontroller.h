@@ -412,6 +412,7 @@ public:
     }
 
 #ifdef BETAVERSION
+    void Update();
     void AddProjectile(Actor *apAttacker, Projectile *apProjectile);
     float GetHitPercent() const;
 

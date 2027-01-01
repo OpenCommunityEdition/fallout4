@@ -11,7 +11,7 @@ class hkpMoppPrimitiveInfo;
 struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
 
-struct hkpMoppObbVirtualMachineQuery {
+struct __declspec(align(16)) hkpMoppObbVirtualMachineQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppObbVirtualMachineQuery);
     int m_xHi;
     int m_yHi;
@@ -41,7 +41,7 @@ protected:
     void queryAabbOnTree(const hkpMoppObbVirtualMachineQuery *, const unsigned char *, int);
     void generateQueryFromNode(const hkVector4f &, const hkTransformf &, const float, hkpMoppObbVirtualMachineQuery &);
     void generateQueryFromAabb(const hkVector4f &, const hkVector4f &, hkpMoppObbVirtualMachineQuery &);
-    int m_xHi;
+    __declspec(align(16)) int m_xHi;
     int m_yHi;
     int m_zHi;
     int m_HiPadding;

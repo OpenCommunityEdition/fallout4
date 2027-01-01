@@ -36,7 +36,7 @@ public:
     virtual bool SetRenderStates(ImageSpaceEffectParam * apParam) { return false; }
     virtual bool RestoreRenderStates(ImageSpaceEffectParam * apParam) { return false; }
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffect"; }
 #endif
     ImageSpaceEffect();
     void AcquireRenderTargets();

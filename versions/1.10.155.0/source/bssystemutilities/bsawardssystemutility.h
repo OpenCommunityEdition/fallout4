@@ -19,7 +19,7 @@ public:
         DoInitialize();
     }
     void Destroy() { DoDestroy(); }
-    void ClearAward(int aiID);
+    void ClearAward(int aiID) { DoClearAward(aiID); }
     void Register() { DoRegister(); }
     void UnlockAward(int aiID) { DoUnlockAward(aiID); }
     bool GetUltimateAwardEarned() const;

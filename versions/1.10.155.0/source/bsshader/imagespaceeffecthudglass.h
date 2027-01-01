@@ -38,7 +38,7 @@ public:
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectHUDGlass"; }
 #endif
     bool UpdateGeometry(BSDynamicTriShape * apGeom);
     BSDynamicTriShape * QGeometry() {

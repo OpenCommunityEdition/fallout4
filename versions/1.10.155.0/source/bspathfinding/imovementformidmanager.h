@@ -8,7 +8,7 @@ struct IMovementControllerFunctor;
 struct IMovementState;
 
 struct IMovementControllerFunctor {
-    virtual ~IMovementControllerFunctor();
+    virtual ~IMovementControllerFunctor() {}
     virtual BSContainer::ForEachResult operator()(MovementControllerAI &) = 0;
 };
 

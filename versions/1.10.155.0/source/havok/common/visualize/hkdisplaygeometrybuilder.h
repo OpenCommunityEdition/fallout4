@@ -11,6 +11,6 @@ class hkDisplayGeometryBuilder : public hkReferencedObject {
 public:
     virtual void buildDisplayGeometries(const hkReferencedObject *, hkArray<hkDisplayGeometry *, hkContainerHeapAllocator> &) = 0;
     virtual hkBool buildPartialDisplayGeometries(const hkReferencedObject *, int &, hkReferencedObject *, hkArray<hkDisplayGeometry *, hkContainerHeapAllocator> &);
-    virtual hkReferencedObject *getInitialContinueData(const hkReferencedObject *);
+    virtual hkReferencedObject *getInitialContinueData(const hkReferencedObject *) { return 0; }
     HK_DECLARE_CLASS_ALLOCATOR(hkDisplayGeometryBuilder);
 };

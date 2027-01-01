@@ -129,7 +129,7 @@ struct RACE_DATA {
 };
 
 struct EquipSlotData {
-    EquipSlotData(BGSEquipSlot *apEquipSlot, const BSFixedString &arEquipSlotNode)
+    EquipSlotData(BGSEquipSlot *apEquipSlot, const BSFixedString &arEquipSlotNode = BSFixedString::QEmptyString())
         : pEquipSlot(apEquipSlot), EquipSlotNode(arEquipSlotNode) {}
     bool operator==(const BGSEquipSlot *apEquipSlot) const { return pEquipSlot == apEquipSlot; }
     bool operator==(const EquipSlotData &apEquipSlot) const;
@@ -561,21 +561,23 @@ public:
 
     template <class Functor>
     BSContainer::ForEachResult ForEachTintGroup(const Functor &t, SEX aeSex) const {
+        BSContainer::ForEachResult eres = BSContainer::Continue;
         if (pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pTintingTemplate)
-            return pFaceRelatedData[aeSex]->pTintingTemplate->ForEachGroup(t);
-        return BSContainer::Continue;
+            eres = pFaceRelatedData[aeSex]->pTintingTemplate->ForEachGroup(t);
+        return eres;
     }
 
     template <class Functor>
     BSContainer::ForEachResult ForEachTintGroupEntry(const Functor &t, SEX aeSex) const {
-        BSContainer::ForEachResult eres = BSContainer::Continue;
-        return ForEachTintGroup([&](BGSCharacterTint::Template::Group *apGroup) -> BSContainer::ForEachResult {
+        BSContainer::ForEachResult eres;
+        eres = ForEachTintGroup([&](BGSCharacterTint::Template::Group *apGroup) -> BSContainer::ForEachResult {
             apGroup->ForEachEntry([&](BGSCharacterTint::Template::Entry *apEntry) -> BSContainer::ForEachResult {
-                eres = t(apEntry);
+                eres = t(apGroup, apEntry);
                 return eres;
             });
             return eres;
         }, aeSex);
+        return eres;
     }
 protected:
     static SettingT<GameSettingCollection> sRaceBodyTextureModelMale;

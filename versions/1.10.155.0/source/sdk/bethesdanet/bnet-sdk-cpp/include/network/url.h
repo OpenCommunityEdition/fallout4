@@ -18,7 +18,7 @@ public:
     Url &operator=(Url &&);
     Url &operator=(const Url &);
     const char *c_str() const;
-    unsigned __int64 size() const;
+    unsigned __int64 size() const { return m_url.size(); }
     void AppendPath(const char *);
     void AppendQuery(const char *, const QueryArray &);
     void AppendQuery(const char *, const char *);

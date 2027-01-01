@@ -433,8 +433,8 @@ public:
     virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
     virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
 #endif
-    NiTexture * QParentDiffuseTexture() const;
-    NiTexture * QParentNormalTexture() const;
+    NiTexture * QParentDiffuseTexture() const { return spParentDiffuseTexture; }
+    NiTexture * QParentNormalTexture() const { return spParentNormalTexture; }
     NiTexture * QLandscapeNoiseTexture() const { return spLandscapeNoiseTexture; }
     NiTexture * QLandscapeDetailNormalTexture() const { return spLandscapeDetailNormalTexture; }
     NiPointer<NiTexture> spParentDiffuseTexture;  // 0xc0
@@ -484,9 +484,9 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
-    NiTexture * QLayerTexture() const;
-    NiTexture * QEnvTexture() const;
-    NiTexture * QEnvMaskTexture() const;
+    NiTexture * QLayerTexture() const { return spLayerTexture; }
+    NiTexture * QEnvTexture() const { return spEnvTexture; }
+    NiTexture * QEnvMaskTexture() const { return spEnvMaskTexture; }
 private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);

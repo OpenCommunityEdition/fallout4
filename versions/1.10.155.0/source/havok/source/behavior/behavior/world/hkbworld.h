@@ -95,7 +95,7 @@ public:
     const char * getEventName(int) const;
     int getVariableId(const char *) const;
     const char * getVariableName(int) const;
-    const hkbSymbolLinker & getEventLinker() const;
+    const hkbSymbolLinker & getEventLinker() const { return m_eventLinker; }
     hkbSymbolLinker & accessEventLinker() { return m_eventLinker; }
     hkbSymbolLinker & accessVariableLinker() { return m_variableLinker; }
     hkbSymbolLinker & accessAttributeLinker() { return m_attributeLinker; }

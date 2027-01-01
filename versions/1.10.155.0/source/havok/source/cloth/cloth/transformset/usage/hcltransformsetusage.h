@@ -47,7 +47,7 @@ struct hclTransformSetUsage {
     hkBool isComponentFullyWritten(hclTransformSetUsage::Component) const;
     hkBool isComponentReadBeforeWrite(hclTransformSetUsage::Component) const;
     hkBool isComponentUsed(hclTransformSetUsage::Component) const;
-    hkBool trackingPerTransformUsage() const;
+    hkBool trackingPerTransformUsage() const { return hkBool(m_perComponentTransformTrackers.getSize() == 2); }
     hkBool isComponentTransformRead(hclTransformSetUsage::Component, unsigned int) const;
     hkBool isComponentTransformWritten(hclTransformSetUsage::Component, unsigned int) const;
     hkBool isComponentTransformReadBeforeWrite(hclTransformSetUsage::Component, unsigned int) const;

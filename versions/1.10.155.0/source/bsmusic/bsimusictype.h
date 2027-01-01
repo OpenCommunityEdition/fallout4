@@ -16,7 +16,7 @@ protected:
 public:
     virtual ~BSIMusicType() {}
 #ifdef BETAVERSION
-    virtual const char * GetDebugName() const;
+    virtual const char * GetDebugName() const { return "N/A"; }
 #endif
 protected:
     void SetTypeStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTypeStatus = aeNewStatus; }

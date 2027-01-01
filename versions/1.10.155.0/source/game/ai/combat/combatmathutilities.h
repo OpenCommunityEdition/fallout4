@@ -397,7 +397,9 @@ public:
 
     const GenericShape &QShape(unsigned int auiIndex) const { return ShapeArray[auiIndex]; }
     unsigned int QShapeCount() const { return ShapeArray.QSize(); }
-    unsigned int GetShapeIndex(unsigned short ausID) const;
+    unsigned int GetShapeIndex(unsigned short ausID) const {
+        return Find(ShapeArray, ausID, 0, [](const GenericShape &arShape, unsigned short ausShapeID) { return arShape.QShape().QID() == ausShapeID; });
+    }
     void Clear() { ShapeArray.Clear(); }
     void CopyTo(ShapeCollection &arShapeCollection) const { ShapeArray.CopyTo(arShapeCollection.ShapeArray); }
     void AppendTo(ShapeCollection &arShapeCollection) const { ShapeArray.AppendTo(arShapeCollection.ShapeArray); }

@@ -7,7 +7,7 @@ class hkpCdBody;
 class hkpShapeContainer;
 struct hkpProcessCollisionInput;
 
-class hkpCpuSingleContainerIterator {
+class __declspec(align(16)) hkpCpuSingleContainerIterator {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCpuSingleContainerIterator);
     hkpCpuSingleContainerIterator(const hkpShapeContainer *, const unsigned int *);

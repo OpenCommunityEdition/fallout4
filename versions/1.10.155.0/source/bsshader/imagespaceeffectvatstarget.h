@@ -27,7 +27,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectVatsTarget"; }
 #endif
     static void SetVatsEffectColor(const NiColor & arColor);
     static void SetOverrideColor(float aRed, float aGreen, float aBlue);

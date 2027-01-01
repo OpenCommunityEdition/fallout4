@@ -119,8 +119,8 @@ public:
     bool CheckMovement(const BGSWorldLocation & arWorldLocation);
     void AddUnreachableLocation(const BGSWorldLocation & arWorldLocation);
     bool IsLocationUnreachable(const BGSWorldLocation & arWorldLocation, float afRadius);
-    unsigned int QUnreachableLocationCount() const;
-    const BGSWorldLocation & QUnreachableLocation(unsigned int auiIndex) const;
+    unsigned int QUnreachableLocationCount() const { return UnreachableLocations.QSize(); }
+    const BGSWorldLocation & QUnreachableLocation(unsigned int auiIndex) const { return UnreachableLocations[auiIndex].Location; }
     unsigned char GetCurrentConfidence();
     float GetConfidenceModifier();
     bool BoostConfidence();

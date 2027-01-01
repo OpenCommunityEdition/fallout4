@@ -56,10 +56,12 @@ extern const hkbInternal::hks::HksOpcodeDesc s_opcodeDesc[];
 // An instruction is A in bits 0-7, C in 8-16, B in 17-25 and the opcode in 25-31. B and the opcode share a bit, so an opcode whose B can be
 // a constant is always even.
 static inline unsigned int GET_OPCODE(unsigned int insn) { return (insn >> 25) & 0x7f; }
+static inline unsigned int GET_OPERAND_A(unsigned int insn) { return insn & 0xff; }
 static inline unsigned int GET_OPERAND_B(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 17) & 0xff); }
 static inline unsigned int GET_OPERAND_BK(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 17) & 0x1ff); }
 static inline unsigned int GET_OPERAND_C(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 8) & 0xff); }
 static inline unsigned int GET_OPERAND_CK(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 8) & 0x1ff); }
+static inline unsigned int GET_OPERAND_Bx(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 8) & 0x1ffff); }
 
 inline unsigned int insertInstructionBits(unsigned int insn, unsigned int mask, unsigned __int64 bits, int shift) {
     return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) & mask) | (bits << shift));

@@ -54,7 +54,7 @@ public:
         Key(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, unsigned int auiPosition)
             : BSTTuple<BSPointerHandle<Actor>, CombatPositionMap::POSITION>(ahActor, static_cast<CombatPositionMap::POSITION>(auiPosition)) {}
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const { return First; }
-        CombatPositionMap::POSITION QPosition() const;
+        CombatPositionMap::POSITION QPosition() const { return Second; }
     };
     typedef BSTHashMap<CombatPositionMap::Key, CombatPosition, BSTDefaultScatterTable> PositionMap;
     CombatPositionMap();

@@ -11,7 +11,7 @@ class hkpChainLinkData : public hkpStableBallSocketSchema {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpChainLinkData);
 };
 
-class hkpJacobianStabilizedBallSocketChainSchema {
+class __declspec(align(16)) hkpJacobianStabilizedBallSocketChainSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianStabilizedBallSocketChainSchema);
     void initStabilizedBallSocketChainSchema(int, hkpVelocityAccumulatorOffset *, float, float, float, float);

@@ -30,7 +30,7 @@ public:
     static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectGetHit"; }
 #endif
     static const float DAMPING_CONST;
     static const float BLUR_DAMPING_CONSTANT;

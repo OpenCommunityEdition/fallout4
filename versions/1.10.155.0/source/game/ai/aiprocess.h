@@ -229,7 +229,9 @@ public:
     void SetFireNode(NiAVObject * apFireNode) { pFireNode = apFireNode; }
     void SetAttackState(ATTACK_STATE_ENUM aeAttackState) { eAttackState = aeAttackState; }
     const AnimationStanceFireLocationData<NiPoint3> * GetFireLocationData(unsigned int auiStanceKey) const;
-    const BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> >, BSTArrayHeapAllocator> & QFireLocationDataArray() const;
+    const BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> >, BSTArrayHeapAllocator> & QFireLocationDataArray() const {
+        return FireLocationArray;
+    }
     void GenerateFireLocationData(const Actor & arActor, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void ClearFireLocationData();
     void PreloadWeapon(Actor * apActor, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon);

@@ -29,13 +29,13 @@ public:
     void setHeight(int, int, int, unsigned char);
     unsigned char getHeight(int, int, int) const;
     int getResolution() const { return m_res; }
-    int getResolutionIncBorder() const;
+    int getResolutionIncBorder() const { return m_resIncBorder; }
     const unsigned char * getAllHeights() const;
     unsigned char * accessHeights();
     unsigned char * getFace(int);
     const unsigned char * getFace(int) const;
-    const hkVector4f & getLocalToMapScale() const;
-    const hkTransformf & getLocalToMapTransform() const;
+    const hkVector4f & getLocalToMapScale() const { return m_localToMapScale; }
+    const hkTransformf & getLocalToMapTransform() const { return m_localToMapTransform; }
     hclConvexHeightFieldShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;

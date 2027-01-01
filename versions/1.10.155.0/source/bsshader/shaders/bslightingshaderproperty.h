@@ -67,7 +67,7 @@ public:
     float QWetnessControl_Metalness() const;
     NiColor GetSpecularColor() const;
     float QEnvmapScale() const;
-    float QRefractionPower() const;
+    float QRefractionPower() const { return pMaterial[2].kTexCoordOffset[1].x; }
     const NiColor & QTintColor() const;
     const NiColorA & QLandBlendParams() const;
     float GetTerrainTexOffsetX() const;
@@ -109,7 +109,7 @@ public:
     }
     void ReplaceEmitColor(NiColor * apColor);
     static void SetRefractionRecurse(NiAVObject * apObject, bool abEnable, float afRefractionPower, bool abTinted);
-    float QSpecularLODFade() const;
+    float QSpecularLODFade() const { return fSpecularLODFade; }
     float QEnvmapLODFade() const { return fEnvmapLODFade; }
     static void SetSpecularLODFadeStart(float);
     static void SetSpecularLODFadeEnd(float);

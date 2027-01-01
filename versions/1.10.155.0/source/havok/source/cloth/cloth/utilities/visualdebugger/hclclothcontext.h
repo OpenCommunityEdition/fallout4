@@ -10,7 +10,7 @@ struct hkContainerHeapAllocator;
 
 class hclClothContextWorldListener {
 public:
-    virtual ~hclClothContextWorldListener();
+    virtual ~hclClothContextWorldListener() {}
     virtual void worldAddedCallback(hclWorld *) = 0;
     virtual void worldRemovedCallback(hclWorld *) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclClothContextWorldListener);
@@ -22,10 +22,10 @@ public:
     hclClothContext();
     virtual ~hclClothContext();
     static void registerAllClothProcesses();
-    virtual const char * getType();
+    virtual const char * getType() { return "cloth"; }
     void addWorld(hclWorld *);
     void removeWorld(hclWorld *);
-    int getNumWorlds();
+    int getNumWorlds() { return m_worlds.getSize(); }
     hclWorld * getWorld(int);
     void addContextWorldListener(hclClothContextWorldListener *);
     void removeContextWorldListener(hclClothContextWorldListener *);

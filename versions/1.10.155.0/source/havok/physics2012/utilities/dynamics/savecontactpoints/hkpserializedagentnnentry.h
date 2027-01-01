@@ -63,7 +63,7 @@ struct hkpSerializedAgentNnEntry : public hkReferencedObject {
     unsigned __int64 m_bodyBId;
     hkBool m_useEntityIds;
     hkEnum<SerializedAgentType, signed char> m_agentType;
-    hkpSimpleContactConstraintAtom m_atom;
+    __declspec(align(16)) hkpSimpleContactConstraintAtom m_atom;
     hkArray<unsigned char, hkContainerHeapAllocator> m_propertiesStream;
     hkArray<hkContactPoint, hkContainerHeapAllocator> m_contactPoints;
     hkArray<unsigned char, hkContainerHeapAllocator> m_cpIdMgr;

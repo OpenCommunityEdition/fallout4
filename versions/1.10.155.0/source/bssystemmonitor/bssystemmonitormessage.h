@@ -301,7 +301,12 @@ protected:
 
 class BSSystemMonitorMessageMemoryCaptureBegin : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageMemoryCaptureBegin(unsigned __int64 auiSysReportTotal, unsigned __int64 auiSysReportMemUsed, unsigned __int64 auiMallocSize);
+    BSSystemMonitorMessageMemoryCaptureBegin(unsigned __int64 auiSysReportTotal, unsigned __int64 auiSysReportMemUsed, unsigned __int64 auiMallocSize) :
+        BSSystemMonitorMessage(40, BSSystemMonitorMessage::TYPE_REPLY_MEMORY_CAPTURE_BEGIN),
+        uiSysReportTotal(auiSysReportTotal),
+        uiSysReportMemUsed(auiSysReportMemUsed),
+        uiMallocSize(auiMallocSize) {
+    }
     unsigned __int64 QSysReportMemTotal() const;
     unsigned __int64 QSysReportMemUsed() const;
     unsigned __int64 QMallocSize() const;
@@ -672,7 +677,9 @@ public:
 
 class BSSystemMonitorMessageForceRequestMemAllocCapture : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageForceRequestMemAllocCapture();
+    BSSystemMonitorMessageForceRequestMemAllocCapture() :
+        BSSystemMonitorMessage(12, BSSystemMonitorMessage::TYPE_FORCE_REQUEST_MEMALLOC_CAPTURE) {
+    }
 };
 
 class BSSystemMonitorMessageToggleCellInfo : public BSSystemMonitorMessage {

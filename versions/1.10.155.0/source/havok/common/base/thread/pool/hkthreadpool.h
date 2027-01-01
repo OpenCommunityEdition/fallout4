@@ -21,5 +21,5 @@ public:
     virtual void clearTimerData() = 0;
     virtual void gcThreadMemoryOnNextCompletion() = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkThreadPool);
-    virtual ~hkThreadPool();
+    virtual ~hkThreadPool() {}
 };

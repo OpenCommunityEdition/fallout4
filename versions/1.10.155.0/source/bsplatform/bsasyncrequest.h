@@ -47,7 +47,7 @@ public:
     void CancelRequest() { asyncProxy.Cancel(); }
     bnet::BNetError GetTerminationState() const { return asyncProxy.GetTerminationState(); }
     __int64 GetCreateTime() const { return iCreateTime; }
-    const char * GetName() const;
+    const char * GetName() const { return sName.QString(); }
     unsigned int GetNameCrc32() const { return uNameCrc32; }
 protected:
     void SetName(const char *apName) {

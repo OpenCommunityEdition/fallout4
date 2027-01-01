@@ -7,6 +7,10 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesnpcdef.h"
+#ifdef BETAVERSION
+#include "sdk/facefx/fxsdk/inc/fxphonemeenum.h"
+#include "shared/facegen/bsfacegendef.h"
+#endif
 
 class BSFaceGenAnimationData;
 class LipSynchAnim;
@@ -107,5 +111,10 @@ protected:
 #ifdef BETAVERSION
     bool bFaceEmotionalStateEnabled;  // 0x2e4
     bool bSpeechIsForced;  // 0x2e5
+#endif
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    float GetModifierValue(BS_FACEGEN_MODIFIER aeModifier) const;
+    float GetPhonemeValue(OC3Ent::Face::FxPhoneme aePhoneme) const;
 #endif
 };

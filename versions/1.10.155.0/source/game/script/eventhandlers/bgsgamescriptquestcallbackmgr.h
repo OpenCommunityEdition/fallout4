@@ -63,11 +63,11 @@ private:
     void WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID,
                                BSScript::IVirtualMachine *apVM);
     void WaitForProcessEventImpl(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
-    BSSpinLock kWaitingOnQuestStartLock;
+    mutable BSSpinLock kWaitingOnQuestStartLock;
     BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts>, BSTDefaultScatterTable> kWaitingOnQuestStart;
-    BSSpinLock kWaitingOnQuestStageLock;
+    mutable BSSpinLock kWaitingOnQuestStageLock;
     BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts>, BSTDefaultScatterTable> kWaitingOnQuestStage;
-    BSSpinLock kWaitingOnProcessEventLock;
+    mutable BSSpinLock kWaitingOnProcessEventLock;
     BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts>, BSTDefaultScatterTable>
         kWaitingOnProcessEvent;
 };

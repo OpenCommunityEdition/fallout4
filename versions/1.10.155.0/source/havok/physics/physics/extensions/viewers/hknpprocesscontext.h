@@ -18,7 +18,7 @@ public:
     virtual ~hknpProcessContextListener() {}
     virtual void worldAddedCallback(hknpWorld *) = 0;
     virtual void worldRemovedCallback(hknpWorld *) = 0;
-    virtual hkProcess *getProcess();
+    virtual hkProcess *getProcess() { return 0; }
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpProcessContextListener);
 };
 
@@ -28,18 +28,18 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpProcessContext);
     hknpProcessContext();
     void setColorScheme(hknpViewerColorScheme *);
-    hknpViewerColorScheme *getColorScheme();
+    hknpViewerColorScheme *getColorScheme() { return m_colorScheme; }
     void addWorld(hknpWorld *);
     void removeWorld(hknpWorld *);
     int findWorld(hknpWorld *);
-    int getNumWorlds();
+    int getNumWorlds() { return m_worlds.getSize(); }
     hknpWorld *getWorld(int);
     void addWorldListener(hknpProcessContextListener *);
     void removeWorldListener(hknpProcessContextListener *);
     const hkArray<hknpProcessContextListener *, hkContainerHeapAllocator> &getWorldListeners() const;
     hkArray<hknpProcessContextListener *, hkContainerHeapAllocator> &accessWorldListeners();
     void onWorldDestroyedSignal(hknpWorld *);
-    virtual const char *getType();
+    virtual const char *getType() { return "Physics"; }
     virtual void setOwner(hkVisualDebugger *);
 protected:
     virtual ~hknpProcessContext() {}

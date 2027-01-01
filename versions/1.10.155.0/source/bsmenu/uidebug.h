@@ -58,10 +58,15 @@ namespace nsUIDebug {
 template <class T>
 class DebugStringMaker : public BSStaticStringT<384> {
 public:
-    DebugStringMaker(const T &arVar);
+    DebugStringMaker(const T &arVar) { ValueToString(arVar); }
 private:
     void ValueToString(const T &arVar);
 };
+
+template <class T>
+DebugStringMaker<T> ConstructDebugStringMaker(const T &arVar) {
+    return DebugStringMaker<T>(arVar);
+}
 
 }  // namespace nsUIDebug
 #endif

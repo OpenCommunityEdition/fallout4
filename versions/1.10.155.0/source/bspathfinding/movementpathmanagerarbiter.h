@@ -69,7 +69,7 @@ public:
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
     void SetDataTracker(IMovementPathManagerDataTracker & arTracker);
-    MovementPathManagerArbiter::PATH_MANAGER_STATE QCurrentState() const;
+    MovementPathManagerArbiter::PATH_MANAGER_STATE QCurrentState() const { return eState; }
     virtual bool DidPathingFail() const;
     virtual bool IsPathingComplete() const;
     virtual bool IsPathing() const;
@@ -80,8 +80,8 @@ public:
     virtual void EnableDebugRendering();
     virtual void DisableDebugRendering();
 #endif
-    bool TryLockForRead();
-    void UnlockRead();
+    bool TryLockForRead() { return Lock.TryLockForRead(); }
+    void UnlockRead() { Lock.UnlockRead(); }
 private:
     void Update(const MovementPathManagerUpdateData & arUpdateData);
     void UpdateBuildingPath(const MovementPathManagerUpdateData &);

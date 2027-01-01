@@ -101,7 +101,7 @@ public:
 protected:
     HeldStateHandler(const HeldStateHandler & arData);
 public:
-    HeldStateHandler(PlayerControlsData & arData);
+    HeldStateHandler(PlayerControlsData & arData) : PlayerInputHandler(arData), bHeldStateActive(false), bTriggerReleaseEvent(false) {}
     bool QHeldStateActive() const { return bHeldStateActive; }
     bool QTriggerForceRelease() const { return bTriggerReleaseEvent; }
     void SetTriggerForceRelease(bool abProcRelease) { bTriggerReleaseEvent = abProcRelease; }

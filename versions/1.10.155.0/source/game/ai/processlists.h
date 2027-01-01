@@ -215,7 +215,7 @@ public:
                         unsigned int &arClothInstanceCount, float &arCurrentClothTiming);
     void UpdateActorTransformWithFootIKResults();
     void FixupCollisionForLandedFlyingActors();
-    unsigned int CountHighActors();
+    unsigned int CountHighActors() { return HighActorHandleArray.QSize(); }
     static void UpdateActorAnimScenegraph(const NiPointer<Actor> &aspActor);
     BSPointerHandle<Actor> FindOwnerSellsObject(TESObjectREFR *pRef);
     void SpawnReferenceMuzzleFlash(Projectile *apProjectile, TESObjectREFR *apParentRef);
@@ -259,13 +259,13 @@ public:
     void LoadTempEffects(BGSLoadGameBuffer *apLoadGameBuffer);
     void FinishLoadTempEffects(BGSLoadGameBuffer *apLoadGameBuffer);
     void RevertTempEffects(BGSLoadGameBuffer *);
-    const BSTArray<BSPointerHandle<Actor>> *QAllProcessArrays() const;
+    const BSTArray<BSPointerHandle<Actor>> *QAllProcessArrays() const { return *AllProcessArrays; }
     const BSTArray<BSPointerHandle<Actor>> *QHighProcessArray() const {
         return &HighActorHandleArray;
     }
-    const BSTArray<BSPointerHandle<Actor>> *QMiddleHighProcessArray() const;
-    const BSTArray<BSPointerHandle<Actor>> *QMiddleLowProcessArray() const;
-    const BSTArray<BSPointerHandle<Actor>> *QLowProcessArray() const;
+    const BSTArray<BSPointerHandle<Actor>> *QMiddleHighProcessArray() const { return &MiddleHighActorHandleArray; }
+    const BSTArray<BSPointerHandle<Actor>> *QMiddleLowProcessArray() const { return &MiddleLowActorHandleArray; }
+    const BSTArray<BSPointerHandle<Actor>> *QLowProcessArray() const { return &LowActorHandleArray; }
     void GetActorsWithinRangeOfReference(TESObjectREFR *apReference, float afRadius, BSScrapArray<NiPointer<Actor> > &aRetArray) const;
     void GetActorsWithinRangeOfPointFilter(const NiPoint3 &arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> > &aRetArray,
                                            ProcessLists::GetActorsFilter &arFilter) const;
@@ -357,9 +357,9 @@ public:
     bool QInInitAnimationPositionQueue(BSPointerHandle<Actor> ahActor) const;
     void AddToSyncQueue(const BSTSmartPointer<SyncQueueObj> &arspQueueObj);
     BSTempEffect *FindBipedAnimHitEffect(BSPointerHandle<TESObjectREFR> ahActor, BGSArtObject *apArtObj);
-    unsigned int QCurrentLowActor() const;
-    unsigned int QCurrentMiddleHighActor() const;
-    unsigned int QCurrentMiddleLowActor() const;
+    unsigned int QCurrentLowActor() const { return iCurrentLowActor; }
+    unsigned int QCurrentMiddleHighActor() const { return iCurrentMiddleHighActor; }
+    unsigned int QCurrentMiddleLowActor() const { return iCurrentMiddleLowActor; }
 protected:
     void AddTempEffectNow(BSTempEffect *apTempEffect);
     void RemoveTempEffectNow(BSTempEffect *apTempEffect);

@@ -225,7 +225,7 @@ public:
     float QMeshLODFadeAmount() const { return fMeshLODFadeAmount; }
     int QFrameCounter() const { return iFrameCounter; }
     static float QFadeDistanceOverride() { return fFadeDistanceOverride; }
-    const BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator> & QGeomArray();
+    const BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator> & QGeomArray() { return kGeomArray; }
     const BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator> & QMergedGeomBounds() { return MergedGeomBounds; }
     bool AtomicUpdateGeomArray(bool abBreak);
     bool UpdateGeomArray(unsigned int aRenderObjects);
@@ -258,7 +258,7 @@ public:
     template <class Functor>
     void ForEachGeometry(const Functor &aFunctor) const {
         for (const FlattenedGeometryData &arData : kGeomArray) {
-            if (!aFunctor(arData.spGeometry))
+            if (!aFunctor(arData.QGeometry()))
                 break;
         }
     }

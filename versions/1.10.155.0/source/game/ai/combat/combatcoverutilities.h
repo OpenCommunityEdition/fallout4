@@ -266,7 +266,7 @@ public:
     float QActorSpeed() const { return fActorSpeed; }
     const CombatRange & QOptimalRange() const { return OptimalRange; }
     const CombatRange & QMaximumRange() const { return MaximumRange; }
-    const NiPoint3 QActorLocation() const;
+    const NiPoint3 QActorLocation() const { return ActorLocation; }
     const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     const NiPoint3 & QThreatAimLocation() const { return ThreatAimLocation; }
     const BSTArray<NiPoint3, BSTArrayHeapAllocator> & QSecondaryThreatArray() const { return SecondaryThreatArray; }
@@ -419,7 +419,7 @@ public:
     const CombatPathingRequest * QRequest() const;
     unsigned char QTraversalFlags() const { return pRequest ? pRequest->QTraversalFlags() : 1; }
     void SetSearchArea(CombatPathingSearchArea * apSearchArea);
-    const NiPointer<CombatPathingSearchArea> & QSearchArea() const;
+    const NiPointer<CombatPathingSearchArea> & QSearchArea() const { return spSearchArea; }
     bool CheckSearchArea(const NiPoint3 & arLocation);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

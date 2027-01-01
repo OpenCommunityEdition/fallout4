@@ -21,6 +21,10 @@ struct HksGcWeights {
     int m_sweepTraverse;  // 0x2c
 };
 
+// The names that a script uses for the weights, and the weights in the same order.
+extern const char * const hksGcWeightNames[];
+extern int HksGcWeights::* const hksGcWeightMembers[];
+
 }  // namespace hks
 
 }  // namespace hkbInternal

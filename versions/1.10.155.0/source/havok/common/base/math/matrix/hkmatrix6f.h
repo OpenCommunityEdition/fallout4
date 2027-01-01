@@ -27,7 +27,7 @@ public:
 class hkMatrix6f {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix6f);
-    hkMatrix6f();
+    hkMatrix6f() {}
     void operator=(const hkMatrix6f &);
     void setZero();
     void setIdentity();

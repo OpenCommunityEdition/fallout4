@@ -19,9 +19,9 @@ struct hkContainerHeapAllocator;
 
 class hkbBehaviorContextWorldListener {
 public:
-    virtual ~hkbBehaviorContextWorldListener();
-    virtual void worldAddedCallback(hkbWorld *);
-    virtual void worldRemovedCallback(hkbWorld *);
+    virtual ~hkbBehaviorContextWorldListener() {}
+    virtual void worldAddedCallback(hkbWorld *) {}
+    virtual void worldRemovedCallback(hkbWorld *) {}
     virtual void characterAddedToContextCallback(hkbCharacter *);
     virtual void characterRemovedFromContextCallback(hkbCharacter *);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorContextWorldListener);

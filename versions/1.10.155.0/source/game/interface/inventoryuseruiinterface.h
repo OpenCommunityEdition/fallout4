@@ -235,7 +235,8 @@ public:
     unsigned int QNumEntries() const { return StackedEntriesA.QSize(); }
 
     InventoryUserUIInterfaceEntry &GetEntry(int aEntryIndex) {
-        return bEntriesInvalid ? INVALID_ENTRY : GetEntryRaw(aEntryIndex);
+        return !bEntriesInvalid && aEntryIndex >= 0 && static_cast<unsigned int>(aEntryIndex) < StackedEntriesA.QSize() ?
+                   StackedEntriesA[aEntryIndex] : INVALID_ENTRY;
     }
 
     InventoryUserUIInterfaceEntry &GetEntryRaw(int aEntryIndex) {

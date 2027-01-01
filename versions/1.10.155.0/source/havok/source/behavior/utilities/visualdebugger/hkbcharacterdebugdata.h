@@ -39,9 +39,11 @@ public:
     void unloadSkins(hkbSkinLoader *);
     void refreshSkins(hkArray<hkbCharacterDebugData::MeshBodyIdPair, hkContainerHeapAllocator> &, hkArray<hkbCharacterDebugData::AttachmentIdPair, hkContainerHeapAllocator> &, hkArray<hkbCharacterDebugData::MeshBodyIdPair, hkContainerHeapAllocator> &, hkArray<hkbCharacterDebugData::AttachmentIdPair, hkContainerHeapAllocator> &, hkbSkinLoader *, bool &);
     void getSkinIds(hkbCharacterSkinInfo &);
-    const hkArray<hkbCharacterDebugData::MeshBodyIdPair, hkContainerHeapAllocator> & getSkins() const;
-    const hkArray<hkbCharacterDebugData::AttachmentIdPair, hkContainerHeapAllocator> & getBoneAttachments() const;
-    float getDebugSize() const;
+    const hkArray<hkbCharacterDebugData::MeshBodyIdPair, hkContainerHeapAllocator> & getSkins() const { return m_skins; }
+    const hkArray<hkbCharacterDebugData::AttachmentIdPair, hkContainerHeapAllocator> & getBoneAttachments() const {
+        return m_boneAttachments;
+    }
+    float getDebugSize() const { return m_debugSize; }
 protected:
     float computeDebugSize();
 public:

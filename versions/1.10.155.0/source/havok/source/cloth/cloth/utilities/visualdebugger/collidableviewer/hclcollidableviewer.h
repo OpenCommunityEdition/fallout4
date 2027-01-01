@@ -28,8 +28,8 @@ public:
     static void registerViewer();
     virtual void step(float);
     virtual void init();
-    virtual int getProcessTag();
-    static const char * getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char * getName() { return "Cloth Collidables"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     void collidableAddedWithTransform(const hclCollidable *, const hkQsTransformf &);
     static hkDisplayGeometry * buildDisplayGeometry(const hclShape &, const hkTransformf &, float, unsigned int &);

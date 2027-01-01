@@ -17,7 +17,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 struct BSSysMonFrameCaptured {
     BSSysMonFrameCaptured(float aTime) : Time(aTime) {}
-    float QFrameTimeMS() const;
+    float QFrameTimeMS() const { return Time; }
 protected:
     float Time;  // 0x0
 };

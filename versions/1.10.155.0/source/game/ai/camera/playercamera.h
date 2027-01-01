@@ -169,7 +169,7 @@ public:
     float QWorldFOV() const { return fWorldFOV; }
     float GetAdjustedWorldFOV() const;
     void SetWorldFOV(float afNewFOV) { fWorldFOV = afNewFOV; }
-    float Q1stPersonFOV() const;
+    float Q1stPersonFOV() const { return f1stPersonFOV; }
     float GetAdjusted1stPersonFOV() const;
     void Set1stPersonFOV(float afNewFOV) { f1stPersonFOV = afNewFOV; }
     void ResetFOVToDefaults();
@@ -177,8 +177,8 @@ public:
     void SetAnimatorFOVAdjust(float afAdjust) { fFOVAnimatorAdjust = afAdjust; }
     void SetAdjustFOVEnabled(bool abAdjust) { bAdjustFOV = abAdjust; }
     float QFOVAdjustCurrent() const { return fFOVAdjustCurrent; }
-    float QFOVAdjustTarget() const;
-    float QFOVAnimatorAjust() const;
+    float QFOVAdjustTarget() const { return fFOVAdjustTarget; }
+    float QFOVAnimatorAjust() const { return fFOVAnimatorAdjust; }
     bool GetCameraTarget(NiPointer<Actor> & arTarget) const;
     void SetCameraTarget(Actor * apNewTarget);
 
@@ -199,8 +199,10 @@ public:
     void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     bool AllowCharacterRotation() const;
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> GetCameraCurrentState() const { return spCurrentState; }
-    BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13> * GetCameraReturnArray();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QHiddenActor() const;
+    BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13> * GetCameraReturnArray() {
+        return &TempReturnStatesA;
+    }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QHiddenActor() const { return hSavedCollidedActor; }
     float QCollisionDistancePercentage() const { return fCollisionDistPercent; }
     static unsigned int SetReferenceCollisionGroupToCamera(TESObjectREFR & arReference);
     static void RestoreReferenceCollisionGroup(TESObjectREFR & arReference, unsigned int auiCollisionGroup);

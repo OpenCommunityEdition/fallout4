@@ -68,10 +68,10 @@ public:
     CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aRhs);
     CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::CDXInfoKey::ResourceType aeType,
                unsigned int aDir, unsigned int aFile);
-    CDXInfoKey(const TESObjectCELL &aRhs);
+    CDXInfoKey(const TESObjectCELL &aCell);
     CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, const BSResource::ID &aResourceID);
     CDXInfoKey(unsigned int, int, int, bool, const BSResource::ID &);
-    CDXInfoKey(unsigned int aCellKey, int aeType, int aDir, bool aFile);
+    CDXInfoKey(unsigned int aFormID, int aCellX, int aCellY, bool abInterior);
     CDXInfoKey();
     const BGSCombinedCellGeometryDB::CDXInfoKey &operator=(const BGSCombinedCellGeometryDB::CDXInfoKey &aRhs);
     bool operator==(const BGSCombinedCellGeometryDB::CDXInfoKey &aRhs) const;
@@ -177,6 +177,8 @@ private:
 };
 
 class LoadTask : public BGSCombinedCellGeometryDB::ModelDB::QueuedHandles {
+    friend class CDX;
+
     bool GetDataReady() const;
 public:
     LoadTask(BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,

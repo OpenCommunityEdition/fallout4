@@ -92,7 +92,7 @@ struct hkpBuildJacobianTaskHeader {
     signed char m_exportFinished;
     signed char m_splitCheckRequested;
     hkpImpulseLimitBreachedHeader *m_impulseLimitsBreached;
-    hkpVelocityAccumulator *m_accumulatorsBase;
+    __declspec(align(16)) hkpVelocityAccumulator *m_accumulatorsBase;
     hkpVelocityAccumulator *m_accumulatorsEnd;
     unsigned short m_numApplyGravityJobs;
     unsigned short m_numIntegrateVelocitiesJobs;

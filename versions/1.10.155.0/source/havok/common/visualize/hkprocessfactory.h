@@ -28,7 +28,7 @@ public:
     int getProcessId(const char *);
     hkProcess *createProcess(int, hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     hkProcess *createProcess(const char *, hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    const hkArray<ProcessIdPair, hkContainerHeapAllocator> &getName2CreationFunction() const;
+    const hkArray<ProcessIdPair, hkContainerHeapAllocator> &getName2CreationFunction() const { return m_name2creationFunction; }
 protected:
     int m_freeTag;
     hkArray<ProcessIdPair, hkContainerHeapAllocator> m_name2creationFunction;

@@ -21,7 +21,7 @@ public:
     virtual bool IsActive() const;
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectMap"; }
 #endif
     static unsigned int GetLocalMapTextureSize();
 private:

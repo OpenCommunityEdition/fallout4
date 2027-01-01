@@ -55,7 +55,7 @@ public:
     hkpDynamicsJob(JobSubType, unsigned short, NoJob, hkJobSpuType);
     hkpDynamicsJob(JobSubType, unsigned short, const hkpDynamicsJob &, hkJobSpuType);
     hkJobQueue::JobPopFuncResult popDynamicsJobTask(hkpDynamicsJob &);
-    unsigned short m_islandIndex;
+    __declspec(align(16)) unsigned short m_islandIndex;
     hkpSimulationIsland *m_island;
     hkpBuildJacobianTaskHeader *m_taskHeader;
     hkpMtThreadStructure *m_mtThreadStructure;
@@ -206,7 +206,7 @@ public:
     unsigned short m_numElementsPerTask;
     hkEnum<hkpAgentNnTrackType, unsigned char> m_agentNnTrackType;
     void *const *m_elements;
-    hkStepInfo m_stepInfo;
+    __declspec(align(16)) hkStepInfo m_stepInfo;
 };
 
 class hkpAgentSectorBaseJob : public hkpAgentBaseJob {

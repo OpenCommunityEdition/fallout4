@@ -97,10 +97,10 @@ public:
     void SetEnvCubeEmitter(BSParticleShaderCubeEmitter * apEmitter) { pEnvCubeEmitter = apEmitter; }
     BSParticleShaderCubeEmitter * QEnvCubeEmitter() const { return pEnvCubeEmitter; }
     const NiColor * QExternalEmitColor() const { return pExternalEmitColor; }
-    static void SetLightingEnabled(bool abLighting);
-    static bool QLightingEnabled();
-    static void SetShadowLightingEnabled(bool abShadowLighting);
-    static bool QShadowLightingEnabled();
+    static void SetLightingEnabled(bool abLighting) { bLightingEnabled = abLighting; }
+    static bool QLightingEnabled() { return bLightingEnabled; }
+    static void SetShadowLightingEnabled(bool abShadowLighting) { bShadowLightingEnabled = abShadowLighting; }
+    static bool QShadowLightingEnabled() { return bShadowLightingEnabled; }
     unsigned int DetermineTechniqueID(BSGeometry * apGeom, NiAlphaProperty * apAlpha) const;
 protected:
     BSEffectShaderMaterial * QEffectShaderMaterial() { return static_cast<BSEffectShaderMaterial *>(pMaterial); }

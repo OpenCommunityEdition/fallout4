@@ -72,7 +72,7 @@ public:
     virtual void Update() {}
     virtual void Clear() {}
 #ifdef BETAVERSION
-    virtual void DisplayDebugText(const CombatDebugText &) const;
+    virtual void DisplayDebugText(const CombatDebugText &) const {}
 #endif
     CombatMovementRequest::PRIORITY QPriority() const { return static_cast<PRIORITY>(Flags.GetValue(27, 3)); }
     void SetPriority(CombatMovementRequest::PRIORITY aValue) { Flags.SetValue(27, 3, aValue); }

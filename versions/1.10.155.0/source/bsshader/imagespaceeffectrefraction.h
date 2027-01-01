@@ -27,7 +27,7 @@ public:
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectRefraction"; }
 #endif
     static NiPoint3 kRenderNormalScreenSpaceBoundMin;
     static NiPoint3 kRenderNormalScreenSpaceBoundMax;

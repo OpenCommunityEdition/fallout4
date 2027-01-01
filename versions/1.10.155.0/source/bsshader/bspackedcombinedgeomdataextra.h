@@ -104,7 +104,7 @@ public:
     BSPackedSharedGeometryBuilder(BSSystemFile && amOutFile, const BSResource::ID & aOutFileID, bool abLockRenderer);
     virtual ~BSPackedSharedGeometryBuilder();
     void Build(BSPackedCombinedSharedGeomDataExtra & aExtra);
-    bool QAnyFailure() const;
+    bool QAnyFailure() const { return bAnyFailure; }
 private:
     BSPackedSharedGeometryBuilder & operator=(const BSPackedSharedGeometryBuilder &);
     BSSystemFile OutFile;  // 0x90

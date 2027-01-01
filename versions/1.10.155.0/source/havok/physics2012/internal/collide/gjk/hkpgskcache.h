@@ -34,7 +34,7 @@ public:
     unsigned char m_gskFlags;
 };
 
-class hkGskCache16 : public hkpGskCache {
+class __declspec(align(16)) hkGskCache16 : public hkpGskCache {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkGskCache16);
     void set(const hkGskCache16 &);

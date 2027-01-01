@@ -107,7 +107,7 @@ public:
 #else
     hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator> m_newlyDeactivatedIslands;
 #endif
-    hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator> m_inactiveIslands;
+    __declspec(align(16)) hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator> m_inactiveIslands;
     int m_totalGarbage;
     int m_garbageIterator;
     int m_garbageIteratorEnd;

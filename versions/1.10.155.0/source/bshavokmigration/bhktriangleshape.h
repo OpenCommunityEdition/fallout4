@@ -16,7 +16,7 @@ template <class T> class NiTPrimitiveArray;
 struct hkTriangleShapeCinfo : public hkConvexShapeCinfo {
     hkTriangleShapeCinfo();
     void Scale(float afScale);
-    bhkVector4 m_vertexA;
+    __declspec(align(16)) bhkVector4 m_vertexA;
     bhkVector4 m_vertexB;
     bhkVector4 m_vertexC;
 };

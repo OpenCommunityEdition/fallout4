@@ -211,8 +211,8 @@ public:
     static void RenderPassImmediatelySameTechnique(BSRenderPass * apRenderpass, bool abAlphaPass);
     static void RenderPassInstanceGroup(BSRenderPass * apRenderpass, unsigned int auiInstanceCount);
     static void InitSDM();
-    static void SetRegisterCommandBuffers(bool abVal);
-    static bool QRegisterCommandBuffers();
+    static void SetRegisterCommandBuffers(bool abVal) { bRegisterCommandBuffers = abVal; }
+    static bool QRegisterCommandBuffers() { return bRegisterCommandBuffers; }
     static bool BeginPass(unsigned int auiPass, BSShader * apShader);
     static void EndPass();
     void SetPassRange(unsigned int, unsigned int);

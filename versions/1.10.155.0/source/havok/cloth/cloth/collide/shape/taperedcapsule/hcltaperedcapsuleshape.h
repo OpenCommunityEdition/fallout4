@@ -21,10 +21,10 @@ public:
     static const hkClass & staticClass();
     hclTaperedCapsuleShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclTaperedCapsuleShape(const hkVector4f &, const hkVector4f &, float, float);
-    const hkVector4f & getSmall() const;
-    const hkVector4f & getBig() const;
-    float getSmallRadius() const;
-    float getBigRadius() const;
+    const hkVector4f & getSmall() const { return m_small; }
+    const hkVector4f & getBig() const { return m_big; }
+    float getSmallRadius() const { return m_smallRadius; }
+    float getBigRadius() const { return m_bigRadius; }
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;
     hclTaperedCapsuleShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;

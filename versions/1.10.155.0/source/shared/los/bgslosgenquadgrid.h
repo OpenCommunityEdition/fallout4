@@ -19,12 +19,12 @@ public:
     void Clear();
     void Init();
     void FindQuads();
-    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMinCorner() const;
-    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const;
-    const BSTPoint3<int, BSTPointDefaultOps<int> > &QExtents() const;
-    const BSTPoint2<int, BSTPointDefaultOps<int> > &QDimensions() const;
+    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMinCorner() const { return MinCorner; }
+    const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const { return MaxCorner; }
+    const BSTPoint3<int, BSTPointDefaultOps<int> > &QExtents() const { return Extents; }
+    const BSTPoint2<int, BSTPointDefaultOps<int> > &QDimensions() const { return Dimensions; }
     int QQuadSize() const { return iQuadSize; }
-    const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> *QCellArray() const;
+    const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> *QCellArray() const { return &CellArray; }
     unsigned int QQuadCount() const { return QuadArray.QSize(); }
     const BGSLOSGenQuad *GetQuad(const NiPoint3 &arPoint) const;
     const BGSLOSGenQuad *GetQuad(unsigned int arPoint) const;

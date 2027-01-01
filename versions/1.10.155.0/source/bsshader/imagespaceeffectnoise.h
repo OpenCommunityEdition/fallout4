@@ -42,7 +42,7 @@ public:
     bool IsLoaded() { return bIsLoaded; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectNoise"; }
 #endif
 private:
     float ImprovedNoise2(float x, float y, const unsigned int frequencyX, const unsigned int frequencyY, const bool tileX, const bool tileY);

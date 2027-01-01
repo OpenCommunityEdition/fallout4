@@ -37,7 +37,7 @@ public:
     static void SetUsePipboyScreenMask(bool aUseMask) { UsePipboyScreenMask = aUseMask; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectHDR"; }
 #endif
     static bool bShowDebugTextures;
     static bool bEditor;

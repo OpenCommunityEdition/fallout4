@@ -84,7 +84,7 @@ struct hknpStepInput;
 template <class T, class U> class hkFlags;
 template <class T, T U, class V> struct hkHandle;
 
-class hknpWorld : public hkReferencedObject {
+class __declspec(align(16)) hknpWorld : public hkReferencedObject {
 public:
     enum AdditionMode {
         DO_NOT_ADD_BODY,

@@ -515,7 +515,7 @@ public:
     bool HasReferences() const { return ReferencesA.QSize() != 0; }
     bool HasUndeletedReferences() const;
     int GetReferenceCount() const { return ReferencesA.QSize(); }
-    bool ContainsReference(const NiPointer<TESObjectREFR> &aspRef) const;
+    bool ContainsReference(const NiPointer<TESObjectREFR> &aspRef) const { return IsInArray(ReferencesA, aspRef); }
     void CollectRefCounts(bool abCountDeleted, unsigned int &aiOutAll, unsigned int *apOutCounts);
     void ClearRefList();
     void RemoveReference(BSPointerHandle<TESObjectREFR> apRef);

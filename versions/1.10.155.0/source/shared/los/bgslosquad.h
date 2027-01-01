@@ -20,7 +20,7 @@ public:
     unsigned int QHeight() const { return ((uiData >> 6) & 0x70) + 64; }
     static BGSLOSQuad::QUAD_TYPE QType() { return INTERIOR; }
     bool TestPoint(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint, unsigned int auiHeight) const;
-    unsigned int GetBaseHeight(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint) const;
+    unsigned int GetBaseHeight(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint) const { return (uiData & 0x3FF) << 4; }
 protected:
     void SetData(unsigned short ausBaseHeight, unsigned short ausHeight, unsigned int auiOffset);
 public:

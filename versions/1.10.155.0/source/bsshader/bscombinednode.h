@@ -11,6 +11,6 @@ public:
     virtual void UpdateSelectedDownwardPass(NiUpdateData &, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData &, unsigned int);
 #ifdef BETAVERSION
-    virtual bool IsCombined();
+    virtual bool IsCombined() { return true; }
 #endif
 };

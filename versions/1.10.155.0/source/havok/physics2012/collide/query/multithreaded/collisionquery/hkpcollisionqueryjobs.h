@@ -13,7 +13,7 @@ class hkpShapeCollectionFilter;
 struct hkpProcessCollisionInput;
 struct hkpRootCdPoint;
 
-struct hkpCollisionQueryJobHeader {
+struct __declspec(align(16)) hkpCollisionQueryJobHeader {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCollisionQueryJobHeader);
     int m_openJobs;
 };
@@ -32,7 +32,7 @@ struct hkpCollisionQueryJob : public hkJob {
 protected:
     hkpCollisionQueryJob(JobSubType, unsigned short);
 public:
-    hkSemaphore *m_semaphore;
+    __declspec(align(16)) hkSemaphore *m_semaphore;
     hkpCollisionQueryJobHeader *m_sharedJobHeaderOnPpu;
     const hkpProcessCollisionInput *m_collisionInput;
     unsigned int *m_jobDoneFlag;
@@ -111,7 +111,7 @@ public:
     int m_numCommands;
 };
 
-struct hkpPairGetClosestPointsCommand {
+struct __declspec(align(16)) hkpPairGetClosestPointsCommand {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPairGetClosestPointsCommand);
     const hkpCollidable *m_collidableA;
     const hkpCollidable *m_collidableB;

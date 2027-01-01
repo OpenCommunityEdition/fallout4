@@ -45,7 +45,8 @@ public:
     virtual void DrawableCopyback(Texture *tex, const Matrix2x4<float> &mvp, const Matrix2x4<float> &texgen, unsigned fillflags);
 
 protected:
-    virtual void drawFilter(const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders,
+    virtual void drawFilter(const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets,
+        unsigned *shaders,
                             unsigned pass, unsigned passes, const VertexFormat *pvf, BlurFilterState &leBlur);
     virtual void drawBlendPrimitive(BlendPrimitive *prim, Texture *tex0, Texture *tex1, Texture *tex2);
 
@@ -58,8 +59,10 @@ protected:
     virtual void setInstancedStreamSource(UPInt, UPInt) { }
 
     virtual void drawPrimitive(unsigned indexCount, unsigned meshCount) = 0;
-    virtual void drawIndexedPrimitive(unsigned indexCount, unsigned vertexCount, unsigned meshCount, UPInt indexPtr, UPInt vertexOffset) = 0;
-    virtual void drawIndexedInstanced(unsigned indexCount, unsigned vertexCount, unsigned meshCount, UPInt indexPtr, UPInt vertexOffset) = 0;
+    virtual void drawIndexedPrimitive(unsigned indexCount, unsigned vertexCount, unsigned meshCount, UPInt indexPtr, UPInt vertexOffset) =
+        0;
+    virtual void drawIndexedInstanced(unsigned indexCount, unsigned vertexCount, unsigned meshCount, UPInt indexPtr, UPInt vertexOffset) =
+        0;
 
     bool initHAL(const HALInitParams &params);
     bool shutdownHAL();
@@ -112,8 +115,9 @@ unsigned ShaderHAL<ShaderManager, ShaderInterface>::GetMaximumBatchCount(Primiti
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::drawFilter(const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders,
-                    unsigned pass, unsigned passes, const VertexFormat *pvf, BlurFilterState &) {
+void ShaderHAL<ShaderManager, ShaderInterface>::drawFilter(
+    const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders, unsigned pass,
+    unsigned passes, const VertexFormat *pvf, BlurFilterState &) {
     SManager.SetFilterFill(mvp, cx, filter, targets, shaders, pass, passes, pvf, &ShaderData);
     setBatchUnitSquareVertexStreamPerDraw();
     drawPrimitive(6, 1);
@@ -138,27 +142,31 @@ void ShaderHAL<ShaderManager, ShaderInterface>::DrawableCompare(Texture **tex, c
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawableMerge(Texture **tex, const Matrix2x4<float> *texgen, const Matrix4x4<float> *cxmul) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawableMerge(
+    Texture **tex, const Matrix2x4<float> *texgen, const Matrix4x4<float> *cxmul) {
     ScopedRenderEvent GPUEvent(GetEvent(Event_DIMerge), "HAL::DrawableMerge");
     RenderTarget *prt = RenderTargetStack.Back().pRenderTarget;
-    SManager.SetDrawableMergeFill(tex, texgen, prt->GetRect().GetSize(), cxmul, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], &ShaderData,
+    SManager.SetDrawableMergeFill(tex, texgen, prt->GetRect().GetSize(), cxmul, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch],
+        &ShaderData,
                                   ShaderManager::GetDrawableImageFlags());
     drawScreenQuad();
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawableCopyPixels(Texture **tex, const Matrix2x4<float> *texgen, const Matrix2x4<float> &mvp, bool mergeAlpha, bool destAlpha) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawableCopyPixels(
+    Texture **tex, const Matrix2x4<float> *texgen, const Matrix2x4<float> &mvp, bool mergeAlpha, bool destAlpha) {
     ScopedRenderEvent GPUEvent(GetEvent(Event_DICopyPixels), "HAL::DrawableCopyPixels");
     RenderTarget *prt = RenderTargetStack.Back().pRenderTarget;
     SManager.SetDrawableCopyPixelsFill(tex, texgen, prt->GetRect().GetSize(), mvp, mergeAlpha, destAlpha,
-                                       MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], &ShaderData, ShaderManager::GetDrawableImageFlags());
+                                       MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], &ShaderData,
+                                           ShaderManager::GetDrawableImageFlags());
     drawScreenQuad();
 }
 
 // The palette is a texture with a row for each channel. A channel that is not mapped gets its own values.
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawablePaletteMap(Texture **tex, const Matrix2x4<float> *texgen, const Matrix2x4<float> &mvp, unsigned channelMask,
-                            const UInt32 *values) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawablePaletteMap(
+    Texture **tex, const Matrix2x4<float> *texgen, const Matrix2x4<float> &mvp, unsigned channelMask, const UInt32 *values) {
     ScopedRenderEvent GPUEvent(GetEvent(Event_DIPaletteMap), "HAL::DrawablePaletteMap");
     ImageData data;
     TextureManager *pmanager = GetTextureManager();
@@ -186,11 +194,13 @@ void ShaderHAL<ShaderManager, ShaderInterface>::DrawablePaletteMap(Texture **tex
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawableCopyback(Texture *tex, const Matrix2x4<float> &mvp, const Matrix2x4<float> &texgen, unsigned) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawableCopyback(
+    Texture *tex, const Matrix2x4<float> &mvp, const Matrix2x4<float> &texgen, unsigned) {
     ScopedRenderEvent GPUEvent(GetEvent(Event_DICopyback), "HAL::DrawableCopyback");
     unsigned fillflags = 0;
     const typename ShaderInterface::Shader &pso =
-        SManager.SetFill(PrimFill_Texture, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], &ShaderData);
+        SManager.SetFill(PrimFill_Texture, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch],
+            &ShaderData);
     Matrix2x4<float> m(mvp);
     ShaderData.SetMatrix(pso, ShaderManager::UniformType::SU_mvp, m);
     ShaderData.SetMatrix(pso, ShaderManager::UniformType::SU_texgen, texgen);
@@ -206,7 +216,8 @@ bool ShaderHAL<ShaderManager, ShaderInterface>::initHAL(const HALInitParams &par
     MapVertexFormat(PrimFill_Texture, &VertexXY16iAlpha::Format, (const VertexFormat **)&MappedXY16iAlphaTexture[PrimitiveBatch::DP_Single],
                     (const VertexFormat **)&MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch],
                     (const VertexFormat **)&MappedXY16iAlphaTexture[PrimitiveBatch::DP_Instanced], 0);
-    MapVertexFormat(PrimFill_SolidColor, &VertexXY16iAlpha::Format, (const VertexFormat **)&MappedXY16iAlphaSolid[PrimitiveBatch::DP_Single],
+    MapVertexFormat(PrimFill_SolidColor, &VertexXY16iAlpha::Format,
+        (const VertexFormat **)&MappedXY16iAlphaSolid[PrimitiveBatch::DP_Single],
                     (const VertexFormat **)&MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch],
                     (const VertexFormat **)&MappedXY16iAlphaSolid[PrimitiveBatch::DP_Instanced], 0);
     return true;
@@ -232,7 +243,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::drawMaskClearRectangles(const Ma
     ScopedRenderEvent GPUEvent(GetEvent(Event_MaskClear), "HAL::drawMaskClearRectangles");
     unsigned fillflags = 0;
     const typename ShaderInterface::Shader &pso =
-        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch], &ShaderData);
+        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch],
+            &ShaderData);
     setBatchUnitSquareVertexStream();
 
     unsigned drawCount = Alg::Min<unsigned>((unsigned)count, 24);
@@ -269,7 +281,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::clearSolidRectangle(const Rect<i
 
     unsigned fillflags = 0;
     const typename ShaderInterface::Shader &pso =
-        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch], &ShaderData);
+        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch],
+            &ShaderData);
     ShaderData.SetMatrix(pso, ShaderManager::UniformType::SU_mvp, mvp);
     ShaderData.SetUniform(pso, ShaderManager::UniformType::SU_cxmul, colorf, 4);
     ShaderData.Finish(1);
@@ -286,7 +299,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::profilerDrawCacheablePrimArea(co
     Profiler.GetColor(Color(0xFFFFFFFF)).GetRGBAFloat(&colorf[0], &colorf[1], &colorf[2], &colorf[3]);
     unsigned fillflags = 0;
     const typename ShaderInterface::Shader &pso =
-        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch], &ShaderData);
+        SManager.SetFill(PrimFill_SolidColor, fillflags, PrimitiveBatch::DP_Batch, MappedXY16iAlphaSolid[PrimitiveBatch::DP_Batch],
+            &ShaderData);
     Matrix2x4<float> mvp(prim->GetAreaMatrix(0).GetMatrix2D(), Matrices->UserView);
     ShaderData.SetMatrix(pso, ShaderManager::UniformType::SU_mvp, mvp);
     ShaderData.SetUniform(pso, ShaderManager::UniformType::SU_cxmul, colorf, 4);
@@ -332,7 +346,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::PushBlendMode(BlendPrimitive *pr
             BGSTextureUseDebug::LogTextureUse("PushBlendMode-Uncached", size);
             entry.pRenderTarget = *CreateTempRenderTarget(size, prim->GetMaskPresent());
             if (entry.pRenderTarget)
-                PushRenderTarget(Rect<float>(area.Tx(), area.Ty(), area.Tx() + area.Sx(), area.Ty() + area.Sy()), entry.pRenderTarget, 0, Color(0));
+                PushRenderTarget(Rect<float>(area.Tx(), area.Ty(), area.Tx() + area.Sx(), area.Ty() + area.Sy()), entry.pRenderTarget, 0,
+                    Color(0));
             if (prim->GetBlendMode() == Blend_Layer) {
                 Size<UInt32> alphaSize((UInt32)area.Sx(), (UInt32)area.Sy());
                 BGSTextureUseDebug::LogTextureUse("PushBlendMode-Layer", alphaSize);
@@ -483,14 +498,16 @@ void ShaderHAL<ShaderManager, ShaderInterface>::drawBlendPrimitive(BlendPrimitiv
         // the part of the destination that is below the primitive
         texgen[1].AppendScaling(area.Sx() / tex1->ImgSize.Width, area.Sy() / tex1->ImgSize.Height);
         RenderTargetEntry e = RenderTargetStack.Back();
-        texgen[1].AppendTranslation((area.Tx() - e.OldViewRect.x1) / tex1->ImgSize.Width, (area.Ty() - e.OldViewRect.y1) / tex1->ImgSize.Height);
+        texgen[1].AppendTranslation((area.Tx() - e.OldViewRect.x1) / tex1->ImgSize.Width, (area.Ty() - e.OldViewRect.y1)
+            / tex1->ImgSize.Height);
     }
     SManager.SetBlendFill(prim->GetBlendMode(), mvp, textures, texgen, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], &ShaderData);
     drawScreenQuad();
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedPrimitive(Primitive *pprimitive, PrimitiveBatch *pstart, PrimitiveBatch *pend) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedPrimitive(
+    Primitive *pprimitive, PrimitiveBatch *pstart, PrimitiveBatch *pend) {
     if (!checkState(HS_InDisplay, "HAL::DrawProcessedPrimitive"))
         return;
     if (pprimitive->GetMeshCount() == 0)
@@ -537,7 +554,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedPrimitive(Primitive
 }
 
 template <class ShaderManager, class ShaderInterface>
-void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedComplexMeshes(ComplexMesh *complexMesh, const StrideArray<MatrixPoolImpl::HMatrix> &matrices) {
+void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedComplexMeshes(
+    ComplexMesh *complexMesh, const StrideArray<MatrixPoolImpl::HMatrix> &matrices) {
     MeshCacheItem *pmesh = complexMesh->GetCacheItem();
     if (!checkState(HS_InDisplay, "HAL::DrawProcessedComplexMeshes") || !pmesh)
         return;
@@ -579,7 +597,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::DrawProcessedComplexMeshes(Compl
         }
 
         PrimitiveFillType fillType = Profiler.GetFillType(fr.pFill->GetType());
-        const typename ShaderInterface::Shader &pso = SManager.SetFill(fillType, fillFlags, batchType, fr.pFormats[formatIndex], &ShaderData);
+        const typename ShaderInterface::Shader &pso = SManager.SetFill(fillType, fillFlags, batchType, fr.pFormats[formatIndex],
+            &ShaderData);
         Profiler.SetBatch(this, complexMesh, fillIndex);
         applyBlendModeEnable((fillFlags & FF_Blending) != 0 || fr.pFill->RequiresBlend());
         Profiler.SetFillFlags(fillFlags);
@@ -685,7 +704,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::drawUncachedFilter(const FilterS
             const Rect<int> &rect = pdest->GetRect();
             PushRenderTarget(Rect<float>((float)rect.x1, (float)rect.y1, (float)rect.x2, (float)rect.y2), pdest, 0, Color(0));
             Matrix2x4<float> mvp(Matrices->GetFullViewportMatrix(Size<int>(pdest->GetBufferSize().Width, pdest->GetBufferSize().Height)));
-            drawFilter(mvp, Cxform::Identity, filter, targets, shaders, pass, passes, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], leBlur);
+            drawFilter(mvp, Cxform::Identity, filter, targets, shaders, pass, passes, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch],
+                leBlur);
 
             if (requireSource && pass == 0) {
                 targets[Target_Source] = *CreateTempRenderTarget(size, false);
@@ -809,7 +829,8 @@ void ShaderHAL<ShaderManager, ShaderInterface>::drawCachedFilter(FilterPrimitive
         PushRenderTarget(Rect<float>(0, 0, (float)size.Width, (float)size.Height), targets[Target_Destination], 0, Color(0));
         Matrix2x4<float> mvp(Matrices->GetFullViewportMatrix(Size<int>(size.Width, size.Height)));
         applyBlendMode(Blend_Normal, true, true);
-        drawFilter(mvp, Cxform::Identity, filter, targets, shaders, passes - 1, passes, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch], leBlur);
+        drawFilter(mvp, Cxform::Identity, filter, targets, shaders, passes - 1, passes, MappedXY16iAlphaTexture[PrimitiveBatch::DP_Batch],
+            leBlur);
         PopRenderTarget(0);
 
         RenderTarget *presult = targets[Target_Destination];

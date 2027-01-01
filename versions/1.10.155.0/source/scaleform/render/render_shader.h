@@ -105,10 +105,12 @@ void ShaderInterfaceBase<Uniforms, ShaderPair>::SetUniform(const ShaderPair &sd,
                                                            unsigned batch) {
     if (sd->pVDesc->BatchUniforms[var].Offset >= 0)
         SetUniform0(sd, sd->pVDesc->BatchUniforms[var].Array, v, n,
-                    sd->pVDesc->BatchUniforms[var].Offset + index + batch * sd->pVDesc->Uniforms[sd->pVDesc->BatchUniforms[var].Array].BatchSize, 0);
+                    sd->pVDesc->BatchUniforms[var].Offset + index +
+                        batch * sd->pVDesc->Uniforms[sd->pVDesc->BatchUniforms[var].Array].BatchSize, 0);
     else if (sd->pFDesc->BatchUniforms[var].Offset >= 0)
         SetUniform0(sd, sd->pFDesc->BatchUniforms[var].Array, v, n,
-                    sd->pFDesc->BatchUniforms[var].Offset + index + batch * sd->pFDesc->Uniforms[sd->pFDesc->BatchUniforms[var].Array].BatchSize, 0);
+                    sd->pFDesc->BatchUniforms[var].Offset + index +
+                        batch * sd->pFDesc->Uniforms[sd->pFDesc->BatchUniforms[var].Array].BatchSize, 0);
     else
         SetUniform0(sd, var, v, n, index, batch);
 }
@@ -125,13 +127,15 @@ void ShaderInterfaceBase<Uniforms, ShaderPair>::SetColor(const ShaderPair &sd, u
 }
 
 template <class Uniforms, class ShaderPair>
-void ShaderInterfaceBase<Uniforms, ShaderPair>::SetMatrix(const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m, unsigned index, unsigned batch) {
+void ShaderInterfaceBase<Uniforms, ShaderPair>::SetMatrix(
+    const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m, unsigned index, unsigned batch) {
     SetUniform(sd, var, &m.M[0][0], 8, index * 2, batch);
 }
 
 template <class Uniforms, class ShaderPair>
-void ShaderInterfaceBase<Uniforms, ShaderPair>::SetMatrix(const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m0, const MatrixPoolImpl::HMatrix &m1,
-                                                          const MatrixState *mst, unsigned index, unsigned batch) {
+void ShaderInterfaceBase<Uniforms, ShaderPair>::SetMatrix(
+    const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m0, const MatrixPoolImpl::HMatrix &m1, const MatrixState *mst,
+    unsigned index, unsigned batch) {
     if (m1.Has3D()) {
         Matrix3x4<float> m3(m1.GetMatrix3D(), m0);
         Matrix4x4<float> m(mst->GetUVP(), m3);
@@ -187,7 +191,8 @@ void ShaderInterfaceBase<Uniforms, ShaderPair>::SetUserUniforms(const ShaderPair
 }
 
 struct SourceFormatHash {
-    SourceFormatHash(PrimitiveFillType fill, const VertexFormat *source, unsigned flags) : FillType(fill), FormatFlags(flags), SourceFormat(source) { }
+    SourceFormatHash(PrimitiveFillType fill, const VertexFormat *source, unsigned flags) : FillType(fill), FormatFlags(flags),
+        SourceFormat(source) { }
     bool operator==(const SourceFormatHash &other) const {
         return other.FillType == FillType && other.SourceFormat == SourceFormat && other.FormatFlags == FormatFlags;
     }
@@ -238,7 +243,8 @@ public:
 
     Shader &SetPrimitiveFill(PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat, unsigned meshCount,
                              const MatrixState *matrices, const Primitive::MeshEntry *pmeshes, ShaderInterface *psi);
-    Shader &SetFill(PrimitiveFillType fillType, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat, ShaderInterface *psi) {
+    Shader &SetFill(PrimitiveFillType fillType, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat,
+        ShaderInterface *psi) {
         psi->SetStaticShader(StaticShaderForFill(fillType, fillflags, batchType), pFormat);
         psi->BeginPrimitive();
         return psi->GetCurrentShaders();
@@ -255,13 +261,15 @@ public:
                                    bool mergeAlpha, bool destAlpha, const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
     bool SetDrawableMergeFill(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix4x4<float> *cxmul,
                               const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
-    bool SetDrawableCxform(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Cxform *cx, const VertexFormat *pvf,
+    bool SetDrawableCxform(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Cxform *cx,
+        const VertexFormat *pvf,
                            ShaderInterface *psi, unsigned fillflags);
     bool SetDrawableCompare(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const VertexFormat *pvf,
                             ShaderInterface *psi, unsigned fillflags);
     bool SetDrawablePaletteMap(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
                                Texture *palette, const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
-    bool DrawableFinish(unsigned passes, Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
+    bool DrawableFinish(unsigned passes, Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize,
+        const Matrix2x4<float> &mvp,
                         ShaderInterface *psi, unsigned fillflags);
     void SetBlendFill(BlendMode mode, const Matrix2x4<float> &mvp, Texture **tex, const Matrix2x4<float> *texgen, const VertexFormat *pvf,
                       ShaderInterface *psi);
@@ -383,8 +391,9 @@ typename ShaderDesc::ShaderType StaticShaderManager<ShaderDesc, VShaderDesc, Uni
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::MapVertexFormat(PrimitiveFillType fill, const VertexFormat *sourceFormat, const VertexFormat **single, const VertexFormat **batch,
-                      const VertexFormat **instanced, unsigned flags) {
+void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::MapVertexFormat(
+    PrimitiveFillType fill, const VertexFormat *sourceFormat, const VertexFormat **single, const VertexFormat **batch,
+    const VertexFormat **instanced, unsigned flags) {
     fill = Profiler->GetFillType(fill);
 
     SourceFormatHash key(fill, sourceFormat, flags);
@@ -429,7 +438,8 @@ void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
             elements[count++].Offset = size + 3;
             size += 4;
         } else {
-            const VertexElement *pelement = sourceFormat->GetElement(attr & (VET_Usage_Mask | VET_Index_Mask), VET_Usage_Mask | VET_Index_Mask);
+            const VertexElement *pelement = sourceFormat->GetElement(attr & (VET_Usage_Mask | VET_Index_Mask),
+                VET_Usage_Mask | VET_Index_Mask);
             if (!pelement) {
                 *single = *batch = *instanced = 0;
                 return;
@@ -492,9 +502,10 @@ void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-typename StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::Shader &StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetPrimitiveFill(PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat,
-                                                          unsigned meshCount, const MatrixState *matrices, const Primitive::MeshEntry *pmeshes,
-                                                          ShaderInterface *psi) {
+typename StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::Shader &
+StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetPrimitiveFill(
+    PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat, unsigned meshCount,
+    const MatrixState *matrices, const Primitive::MeshEntry *pmeshes, ShaderInterface *psi) {
     PrimitiveFillType fillType = Profiler->GetFillType(pfill->GetType());
     if (!(fillflags & FF_Blending) && pfill->RequiresBlend())
         fillflags |= FF_Blending;
@@ -559,8 +570,9 @@ typename StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface,
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetFilterFill(const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders,
-                    unsigned pass, unsigned passes, const VertexFormat *pvf, ShaderInterface *psi) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetFilterFill(
+    const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders, unsigned pass,
+    unsigned passes, const VertexFormat *pvf, ShaderInterface *psi) {
     if (!psi->SetStaticShader((typename ShaderDesc::ShaderType)shaders[pass], pvf))
         return false;
     psi->BeginPrimitive();
@@ -653,7 +665,8 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
         psi->SetUniform(pso, Uniforms::SU_cxmul, m[0], 16);
     } else if (filter->GetFilterType() == Filter_DisplacementMap) {
         const DisplacementMapFilter *pdisplacement = (const DisplacementMapFilter *)filter;
-        ImageFillMode fillMode(pdisplacement->Mode == DisplacementMapFilter::DisplacementMode_Wrap ? Wrap_Repeat : Wrap_Clamp, Sample_Linear);
+        ImageFillMode fillMode(pdisplacement->Mode == DisplacementMapFilter::DisplacementMode_Wrap ? Wrap_Repeat : Wrap_Clamp,
+            Sample_Linear);
         Texture *pmap = pdisplacement->DisplacementMap->GetTexture(0);
         psi->SetTexture(pso, Uniforms::SU_maptex, pmap, fillMode, 0);
 
@@ -713,7 +726,8 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 
 // The shaders for the passes of a filter. All but the last pass of a blur, shadow, glow or bevel are plain blurs.
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-unsigned StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::GetFilterPasses(const Filter *filter, unsigned fillFlags, unsigned *passes) const {
+unsigned StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::GetFilterPasses(
+    const Filter *filter, unsigned fillFlags, unsigned *passes) const {
     if (filter->GetFilterType() <= Filter_Blur_End) {
         const BlurFilterParams &params = ((const BlurFilterImpl *)filter)->GetParams();
         unsigned passCount = params.Passes;
@@ -735,7 +749,8 @@ unsigned StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface,
                     passes[last] = ShaderDesc::ST_Box2InnerShadowKnockout;
                 else
                     passes[last] = ShaderDesc::ST_Box2InnerShadow;
-            } else if ((params.Mode & (BlurFilterParams::Mode_Knockout | BlurFilterParams::Mode_HideObject)) == BlurFilterParams::Mode_HideObject)
+            } else if ((params.Mode & (BlurFilterParams::Mode_Knockout | BlurFilterParams::Mode_HideObject)) ==
+                BlurFilterParams::Mode_HideObject)
                 passes[last] = ShaderDesc::ST_Box2Shadowonly;
             else {
                 passes[last] = ShaderDesc::ST_Box2Shadow;
@@ -790,8 +805,9 @@ unsigned StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface,
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCopyPixelsFill(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
-                                bool mergeAlpha, bool destAlpha, const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCopyPixelsFill(
+    Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp, bool mergeAlpha, bool destAlpha,
+    const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags) {
     unsigned shader = tex[2] ? ShaderDesc::ST_DrawableCopyPixelsAlpha : ShaderDesc::ST_DrawableCopyPixels;
     if (!destAlpha)
         shader += ShaderDesc::ST_DrawableCopyPixelsNoDestAlpha - ShaderDesc::ST_DrawableCopyPixels;
@@ -804,8 +820,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableMergeFill(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix4x4<float> *cxmul,
-                           const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableMergeFill(
+    Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix4x4<float> *cxmul, const VertexFormat *pvf,
+    ShaderInterface *psi, unsigned fillflags) {
     if (!psi->SetStaticShader(ShaderDesc::ST_DrawableMerge, pvf))
         return false;
     psi->BeginPrimitive();
@@ -816,8 +833,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCxform(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Cxform *cx, const VertexFormat *pvf,
-                        ShaderInterface *psi, unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCxform(
+    Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Cxform *cx, const VertexFormat *pvf,
+    ShaderInterface *psi, unsigned fillflags) {
     if (!psi->SetStaticShader(ShaderDesc::ST_TexTGCxform, pvf))
         return false;
     psi->BeginPrimitive();
@@ -827,8 +845,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCompare(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const VertexFormat *pvf, ShaderInterface *psi,
-                         unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawableCompare(
+    Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const VertexFormat *pvf, ShaderInterface *psi,
+    unsigned fillflags) {
     if (!psi->SetStaticShader(ShaderDesc::ST_DrawableCompare, pvf))
         return false;
     psi->BeginPrimitive();
@@ -837,8 +856,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawablePaletteMap(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp, Texture *palette,
-                            const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetDrawablePaletteMap(
+    Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp, Texture *palette,
+    const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags) {
     if (!psi->SetStaticShader(ShaderDesc::ST_DrawablePaletteMap, pvf))
         return false;
     psi->BeginPrimitive();
@@ -847,8 +867,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::DrawableFinish(unsigned passes, Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
-                     ShaderInterface *psi, unsigned fillflags) {
+bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::DrawableFinish(
+    unsigned passes, Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
+    ShaderInterface *psi, unsigned fillflags) {
     Matrix2x4<float> m(mvp);
     if (fillflags & CPF_InvertedViewport) {
         m.PrependTranslation(0, 1);
@@ -867,8 +888,9 @@ bool StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, Tex
 }
 
 template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
-void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetBlendFill(BlendMode mode, const Matrix2x4<float> &mvp, Texture **tex, const Matrix2x4<float> *texgen, const VertexFormat *pvf,
-                   ShaderInterface *psi) {
+void StaticShaderManager<ShaderDesc, VShaderDesc, Uniforms, ShaderInterface, TextureType>::SetBlendFill(
+    BlendMode mode, const Matrix2x4<float> &mvp, Texture **tex, const Matrix2x4<float> *texgen, const VertexFormat *pvf,
+    ShaderInterface *psi) {
     typename ShaderDesc::ShaderType shader = ShaderDesc::ST_Solid;
     switch (mode) {
     case Blend_Layer:

@@ -206,7 +206,7 @@ public:
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
-    const BSShaderProperty::RenderPassArray * QRenderPasses() const;
+    const BSShaderProperty::RenderPassArray * QRenderPasses() const { return &kRenderPassList; }
     BSShaderProperty::RenderPassArray * GetDebugRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode);
     BSShaderProperty::RenderPassArray * GetSilhouetteRenderPass(BSGeometry * apGeom);
     bool CompareFlags(BSShaderProperty *);
@@ -249,8 +249,8 @@ public:
     static void ToggleMotionBlurRecurse(NiAVObject * apObject);
     static void SetMotionBlurRecurse(NiAVObject * apObject, bool abMotionBlur);
     static bool SetFlagRecurse(NiAVObject * apObject, BSShaderProperty::EShaderPropertyFlag aeFlag, bool abEnable, bool abLightingShaderOnly, BSShaderProperty::EShaderPropertyFlag aDontSetFlag);
-    static void ClearDebugStats();
-    static void GetDebugStats(unsigned int & auiNewRenderPassCount);
+    static void ClearDebugStats() {}
+    static void GetDebugStats(unsigned int & auiNewRenderPassCount) {}
     void SetLastAccumTime(unsigned int auiTime) { uiLastAccumTime = auiTime; }
     unsigned int QLastAccumTime() const { return uiLastAccumTime; }
     void SetMotionBlurred(bool abIsMotionBlurred);

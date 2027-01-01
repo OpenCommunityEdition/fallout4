@@ -29,8 +29,8 @@ public:
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
-    float QLODBeginDist() const;
-    float QLODEndDist() const;
+    float QLODBeginDist() const { return fBeginLODDist; }
+    float QLODEndDist() const { return fEndLODDist; }
     static const NiRTTI ms_RTTI;
 protected:
     float fBeginLODDist;  // 0x30

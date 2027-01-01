@@ -25,7 +25,7 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectPipboyScreen"; }
 #endif
     static float fBurstAmount;
     static float fVHoldAmount;

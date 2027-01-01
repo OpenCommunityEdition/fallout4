@@ -62,7 +62,7 @@ public:
     virtual void UpdateComputeShaderParam(unsigned int aEffect);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
 #ifdef BETAVERSION
-    virtual const char *GetEffectName();
+    virtual const char *GetEffectName() { return "ImageSpaceEffectScalableAmbientObscuranceCS"; }
 #endif
     void ActivateEditorMode();
     void ActivateDownsample2X();

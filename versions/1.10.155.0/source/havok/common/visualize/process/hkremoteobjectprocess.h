@@ -13,7 +13,7 @@ struct hkContainerHeapAllocator;
 
 class hkRemoteObjectServerSideListener {
 public:
-    virtual ~hkRemoteObjectServerSideListener();
+    virtual ~hkRemoteObjectServerSideListener() {}
     virtual void receiveObjectCallback(hkReferencedObject *, const hkClass *) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRemoteObjectServerSideListener);
 };

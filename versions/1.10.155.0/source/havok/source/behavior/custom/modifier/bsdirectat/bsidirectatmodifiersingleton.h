@@ -32,7 +32,7 @@ private:
 protected:
     BSIDirectAtModifierSingleton();
     static void SetInstance(BSIDirectAtModifierSingleton * apInstance) { pInstanceS = apInstance; }
-    static BSIDirectAtModifierSingleton * GetInstance();
+    static BSIDirectAtModifierSingleton * GetInstance() { return pInstanceS; }
 private:
     BSIDirectAtModifierSingleton & operator=(const BSIDirectAtModifierSingleton &);
     static BSIDirectAtModifierSingleton * pInstanceS;

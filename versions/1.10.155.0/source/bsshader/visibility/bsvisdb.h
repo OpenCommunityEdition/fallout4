@@ -37,10 +37,17 @@ struct DBTraits {
     static bool IsReleasable(const BSResource::ID &, const BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> &);
 };
 
-typedef BSResource::EntryDB<DBTraits> DB;
+extern const BSResource::ID VisID;
 
-BSResource::ErrorCode Demand(const BSResource::ID &arNameID, DB::HandleType &arResult);
-BSResource::ErrorCode Demand(const char *apNameText, DB::HandleType &arResult);
+typedef BSResource::RHandleType<
+        BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>,
+                          BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
+        BSResource::EntryDB<DBTraits> > VisDataHandle;
+
+BSResource::ErrorCode Demand(const BSResource::ID &arNameID, VisDataHandle &arResult);
+BSResource::ErrorCode Demand(const char *apNameText, VisDataHandle &arResult);
+BSResource::ErrorCode Request(const BSResource::ID &arNameID, VisDataHandle &arResult, unsigned int auiPriority);
+BSResource::ErrorCode Request(const char *apNameText, VisDataHandle &arResult, unsigned int auiPriority);
 
 }  // namespace BSVisDB
 

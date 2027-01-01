@@ -63,7 +63,7 @@ public:
     virtual void Update(const MovementHandlerOutputDataSmallDelta &, MovementTweenerAgentOutputData &);
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
-    MovementHandlerAgentStandard::STATE QStateEnum() const;
+    MovementHandlerAgentStandard::STATE QStateEnum() const { return State.eState; }
 private:
     bool SelectIdleForMovementParameters(const MovementHandlerUpdateDataSmallDelta & arUpdateDataC, const NiPoint3 & arLastFrameMovementVectorC, const NiPoint3 & arLastFrameRotationSpeedC, const NiPoint3 & arDesiredOrientationDeltaC, const NiPoint3 & arDesiredMovementAngleC, const float & afDesiredSpeedC, const bool abRequestQuickTurnC, MovementLargeDelta::IdleSelectionData & arCalculatedIdleEnum);
     void UpdateCurrentState(const MovementHandlerAgentUpdateDataSmallDelta & arUpdateDataC, const float afCurrentRequestedSpeedC, const float afCurrentAnimationSpeedC, const float aMaxSpeedOnPathC, const bool abMotionDrivenC, const bool abAllowRotationC, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequestC);

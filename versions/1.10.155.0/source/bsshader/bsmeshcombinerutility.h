@@ -91,7 +91,7 @@ public:
     static void ProcessBuffers(BSMeshCombinerUtility::VertexBufferCSData & arVBufferData);
     static BSGraphics::ComputeMode QComputeMode();
     static bool QComputeShaderEnabledS();
-    static void SetComputeShaderEnabledS(bool val);
+    static void SetComputeShaderEnabledS(bool val) { ComputeShaderEnabledS = val; }
     static BSPackedSharedGeometryBuilder * SetSharedExtraBuilder(BSPackedSharedGeometryBuilder *);
     static BSPackedSharedGeometryBuilder * GetSharedExtraBuilder();
 private:

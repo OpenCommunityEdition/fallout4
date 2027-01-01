@@ -35,7 +35,7 @@ struct PathingStreamScrapMaps {
     PathingStreamScrapMaps() { { pInstance = this; } }
     ~PathingStreamScrapMaps() { pInstance = 0; }
     static PathingStreamScrapMaps &QInstance() { return *pInstance; }
-    static bool QInitialized();
+    static bool QInitialized() { return pInstance != 0; }
 private:
     static __declspec(thread) PathingStreamScrapMaps *pInstance;
 public:

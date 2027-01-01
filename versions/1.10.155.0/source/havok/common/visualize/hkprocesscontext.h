@@ -10,7 +10,7 @@ class hkProcessContext {
 public:
     virtual ~hkProcessContext();
     virtual const char *getType() = 0;
-    virtual void setOwner(hkVisualDebugger *vdb);
+    virtual void setOwner(hkVisualDebugger *vdb) { m_owner = vdb; }
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkProcessContext);
     hkProcessContext();
     void syncTimers(hkThreadPool *);

@@ -16,7 +16,7 @@ struct hkpWorldRayCastOutput;
 template <class T, class U> class hkArray;
 template <class T> class NiTPrimitiveArray;
 
-class hkCachingShapePhantomCinfo : public hkShapePhantomCinfo {
+class __declspec(align(16)) hkCachingShapePhantomCinfo : public hkShapePhantomCinfo {
 public:
     hkCachingShapePhantomCinfo();
 };
